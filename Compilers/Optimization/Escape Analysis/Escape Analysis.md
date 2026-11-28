@@ -183,7 +183,7 @@ A speculative [[JIT Compilation|JIT]] keeps *[[Deoptimization and Speculation|de
 
 ## ***How We Got Here***
 ---
-*Escape analysis came from functional-language closure and region work, became a Java topic in a burst of four papers in 1999, shipped in HotSpot C2 by default from JDK 6u23, got its control-flow-sensitive form in Graal in 2014, and in the 2020s spread toward cheaper stack allocation and language-level value types.*
+*Escape analysis came from functional-language closure and [[Region-Based Memory Management|region]] work, became a Java topic in a burst of four papers in 1999, shipped in HotSpot C2 by default from JDK 6u23, got its control-flow-sensitive form in Graal in 2014, and in the 2020s spread toward cheaper stack allocation and language-level value types.*
 
 ```mermaid
 timeline
@@ -679,3 +679,4 @@ quadrantChart
 - [[Verified Compilers]] — Proving these transformations correct is still largely open.
 - [[Safepoints and Stack Maps]] — Scalar-replaced objects must still be described at every safepoint for deopt.
 - [[Green Threads and Virtual Threads]] — Go can move goroutine stacks because escape analysis keeps pointers to stack data on the stack.
+- [[Region-Based Memory Management]] — Type-checked lifetimes for the same goal: Tofte-Talpin regions, Cyclone, Rust lifetimes and OxCaml's `local` stack allocation.

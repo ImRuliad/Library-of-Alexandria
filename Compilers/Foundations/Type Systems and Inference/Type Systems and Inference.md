@@ -479,3 +479,4 @@ Open problems:
 - [[Dependent and Refinement Types]] — Planned: Lean, Idris, Agda and LiquidHaskell in depth.
 - [[Effect Types]] — Extending HM with effect rows, Boolean effects or capabilities, and generalizing only total expressions.
 - [[Language Servers and IDE Tooling]] — Incremental, error-tolerant front ends behind editors.
+- [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.

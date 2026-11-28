@@ -558,3 +558,4 @@ quadrantChart
 - [[Safepoints and Stack Maps]] — Deferred RC and LXR scan roots the same way tracing collectors do.
 - [[Verified Compilers]] — Garbage-freedom and frame-limited proofs, and the PLDI 2024 Coq/Iris equivalence proofs.
 - [[Classic Optimizations]] — Count elision is a cousin of redundancy elimination and code motion.
+- [[Region-Based Memory Management]] — Gay and Aiken's per-region reference counts, and regions as the bulk-freeing alternative to per-object counts.
