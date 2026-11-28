@@ -28,7 +28,7 @@ sources:
   - https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5
   - https://www.euronews.com/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -454,6 +454,7 @@ Open problems worth tracking:
 - [[Reliability Patterns]] — Timeouts and retries, measured with monotonic clocks.
 - [[Deterministic Simulation Testing]] — Injecting clock skew and jumps on purpose.
 - [[Clock Synchronization]] — How NTP, PTP and cloud time services produce the clocks and error bounds used here.
+- [[PTP in Practice]] — How a PTP deployment builds the window of uncertainty: grandmasters, holdover and the error budget.
 - [[Clock-Assisted Consensus]] — Clocks used only for speed: deadline-ordered multicast and future timestamps, with a safe fallback when clocks are wrong.
 - [[2. Design Overview|GFS: Design Overview]] — GFS's master grants chunk leases, a time-based mechanism.
 - [[Stream Processing]] — Event time versus processing time, watermarks, and Chandy-Lamport-style snapshots of running dataflows.

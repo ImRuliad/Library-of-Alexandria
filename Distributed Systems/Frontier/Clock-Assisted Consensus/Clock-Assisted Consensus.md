@@ -32,7 +32,7 @@ sources:
   - https://arxiv.org/html/2607.02275
   - https://arxiv.org/pdf/2610.30114
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -395,6 +395,7 @@ Open problems worth tracking:
 
 - [[Leaderless Consensus]] — The fast paths that clocks make likely: Fast Paxos, EPaxos, Accord and their quorum sizes.
 - [[Clock Synchronization]] — How NTP, PTP, Huygens and cloud time services produce the clocks and error bounds used here.
+- [[PTP in Practice]] — What it takes to run the sub-µs clocks these fast paths assume, and how they fail over.
 - [[Time and Clocks]] — Lamport clocks, hybrid logical clocks, and clocks used for safety (TrueTime, commit wait).
 - [[Paxos]] — The leader-based baseline and the slow path most of these fall back to.
 - [[Raft]] — The deployable baseline Nezha set out to match on ease of deployment.

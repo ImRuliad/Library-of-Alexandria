@@ -29,7 +29,7 @@ sources:
   - https://muratbuffalo.blogspot.com/2025/01/use-of-time-in-distributed-databases_14.html
   - https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -241,6 +241,8 @@ NTP timestamps are taken in software, so interrupt latency, the kernel's network
 - **Best Master Clock Algorithm (BMCA):** clocks advertise their quality, and the network elects the best grandmaster automatically, re-electing on failure.
 - **From NIC to OS:** a daemon disciplines the host system clock from the PHC, and the bound must cover that last hop too.
 
+Profiles, the BMCA's comparison order, transparent vs boundary clocks, grandmaster holdover, the Time Card and the Linux daemons (`ptp4l`, `phc2sys`, `ts2phc`, chrony) are covered in depth in [[PTP in Practice]].
+
 Meta's deployment gives a feel for the numbers: around 92 ns end-to-end error and a window of uncertainty of about 436 ns at six nines, exposed to applications through its `fbclock` library ([Meta, Nov 2022](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)).
 
 #### **Huygens and Sundial**
@@ -341,6 +343,7 @@ Open problems worth tracking:
 ## Related Notes
 
 - [[Time and Clocks]] — What systems do with synchronized clocks: HLC, TrueTime, commit wait and uncertainty restarts.
+- [[PTP in Practice]] — Running PTP: profiles, BMCA, transparent vs boundary clocks, holdover, ptp4l and chrony.
 - [[Leases and Fencing]] — Lease safety depends on a bound on clock rate, which sync provides.
 - [[Distributed SQL]] — Spanner, CockroachDB, YugabyteDB and Aurora DSQL each spend clock bounds differently.
 - [[Distributed Transactions]] — Commit timestamps, snapshot reads and commit wait.

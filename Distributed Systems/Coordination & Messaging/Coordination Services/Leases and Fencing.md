@@ -247,6 +247,7 @@ Open problems:
 - [[Coordination Services]] — the lock services that hand out leases
 - [[Time and Clocks]] — why lease safety depends on clock rate and bounded uncertainty
 - [[Clock Synchronization]] — where the clock-rate and error bounds behind leases come from
+- [[PTP in Practice]] — grandmaster failover and holdover, the seconds of free-running drift a lease must budget for
 - [[Failure Models]] — a paused process looks dead but is not
 - [[Raft]] — terms work like fencing tokens; LeaseGuard builds leases into the log
 - [[Paxos]] — ballot numbers are fencing for proposers
