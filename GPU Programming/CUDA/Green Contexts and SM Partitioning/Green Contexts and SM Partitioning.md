@@ -361,7 +361,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 - **Alignment wastes SMs.** On 132-SM Hoppers, 4 SMs never land in an aligned group; on two-die parts the stable per-domain count left SMs out until 13.5's supplemental SMs.
 - **Locality is workload-specific.** Pinning to a die can help a GEMM by 1.37x or halve a streaming copy. There is no automatic policy yet; the Scitix advice is to benchmark both dies with the real rank mapping.
 - **Interaction with other scheduling features.** Large [[Thread Block Clusters and Distributed Shared Memory|clusters]] need partitions with matching `coscheduledSmCount`; [[Persistent Kernels and Stream-K|persistent kernels]] sized by `multiProcessorCount` must read the partition's SM count instead; and [[Forward Progress and Inter-Block Synchronization|co-residency assumptions]] change when a grid only sees part of the GPU.
-- **Open question:** whether CUDA will grow true block-level preemption or bandwidth partitioning so that reserving SMs is no longer the only lever. LithOS-style TPC-level OS scheduling ([[MIG and MPS - Sharing a GPU]]) is the research answer today.
+- **Open question:** whether CUDA will grow true block-level preemption or bandwidth partitioning so that reserving SMs is no longer the only lever. LithOS-style TPC-level OS scheduling ([[MIG and MPS - Sharing a GPU]]) is the research answer today; the hardware and software preemption options are compared in [[GPU Preemption and Time-Slicing]].
 
 ## ***Resources***
 ---
@@ -403,3 +403,4 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 - [[Numba and CuPy]] — Python access through cuda.core.
 - [[LLM Serving]] — Prefill/decode multiplexing on one GPU.
 - [[Mixture of Experts]] — The models behind dispatch/GEMM overlap.
+- [[GPU Preemption and Time-Slicing]] — Preempting instead of reserving SMs.

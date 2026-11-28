@@ -36,7 +36,7 @@ sources:
   - https://nvidia.github.io/cccl/unstable/cudax/coop/group/index.html
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -414,7 +414,7 @@ Megakernel runtimes go the other way. Mirage Persistent Kernel (MPK) notes that 
 Open problems and pitfalls:
 
 - **Co-residency is fragile.** The limit depends on registers chosen by the compiler, shared memory, the MPS share or MIG slice the process got, and other work on the GPU. A kernel tuned on one build can fail to launch after a compiler upgrade adds a few registers ([[Register Pressure and Spilling]]).
-- **Sharing the GPU.** Under MPS, cooperative launch is supported only on CC 7.0+, and Crovella notes that inter-process preemption does not rescue deadlocks under MIG or MPS ([forums](https://forums.developer.nvidia.com/t/cudalaunchcooperativekernel-behaviour/341549)). A partitioned GPU also means fewer SMs and a smaller legal grid ([[MIG and MPS - Sharing a GPU]]).
+- **Sharing the GPU.** Under MPS, cooperative launch is supported only on CC 7.0+, and Crovella notes that inter-process preemption does not rescue deadlocks under MIG or MPS ([forums](https://forums.developer.nvidia.com/t/cudalaunchcooperativekernel-behaviour/341549); [[GPU Preemption and Time-Slicing]]). A partitioned GPU also means fewer SMs and a smaller legal grid ([[MIG and MPS - Sharing a GPU]]).
 - **Generic group sync is not free.** Multi-warp tile `sync()` busy-waits on a memory location rather than using a hardware named barrier, which a 2024 forum thread blamed for CG being slower than CUB in one case ([forums](https://forums.developer.nvidia.com/t/re-cooperative-groups-are-much-slower-than-cub/316928)). Hand-written `bar.sync` with a thread count, or CUB's block primitives, can be faster.
 - **Debugging deadlocks.** A partition created inside a branch, a `sync()` that not every member reaches, or a grid that is too large under a hand-rolled barrier all hang silently. For warp-level misuse NVIDIA points to `compute-sanitizer`'s racecheck and synccheck tools, which "can help with locating violations" ([Volta Tuning Guide](https://docs.nvidia.com/cuda/volta-tuning-guide)); a hung grid barrier is found by attaching a debugger and seeing which blocks never arrived ([[Debugging with compute-sanitizer and cuda-gdb]]).
 - **No barrier across kernels or GPUs.** With multi-grid removed, there is no CG primitive above a single launch; cross-GPU synchronization is a communication-library problem.

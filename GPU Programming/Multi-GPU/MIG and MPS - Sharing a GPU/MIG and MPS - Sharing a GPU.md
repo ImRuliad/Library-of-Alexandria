@@ -95,7 +95,7 @@ updated: 2026-11-28
 
 - Inside one context, [[Streams, Events and Async Execution|streams]] let kernels overlap freely. Kepler's Hyper-Q gave many hardware work queues, but "GPUs with Hyper-Q have a concurrent scheduler to schedule work from work queues belonging to a single CUDA context". Work from *different* contexts is time-sliced ([MPS architecture](https://docs.nvidia.com/deploy/mps/architecture.html)).
 - Each context also costs memory: NVIDIA measured about 300 MB per CUDA context on V100 ([NVIDIA MPS deck, 2021](https://www.olcf.ornl.gov/wp-content/uploads/2021/06/MPS_ORNL_20210817.pdf)).
-- Since Pascal GP100 (2016), compute preemption "allows compute tasks running on the GPU to be interrupted at instruction-level granularity", saving registers and shared memory to DRAM, so a long kernel cannot starve others for its whole run ([Pascal Tuning Guide](https://docs.nvidia.com/cuda/pdf/Pascal_Tuning_Guide.pdf)).
+- Since Pascal GP100 (2016), compute preemption "allows compute tasks running on the GPU to be interrupted at instruction-level granularity", saving registers and shared memory to DRAM, so a long kernel cannot starve others for its whole run ([Pascal Tuning Guide](https://docs.nvidia.com/cuda/pdf/Pascal_Tuning_Guide.pdf)). Slice lengths, switch costs and what preemption can rescue are in [[GPU Preemption and Time-Slicing]].
 
 ### Four Ways to Share
 
@@ -340,3 +340,4 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 - [[Virtualization and Hypervisors]] — vGPU and VMs on MIG slices.
 - [[GPU Fault Tolerance in Production]] — How Xid responses differ with MIG on, and DCGM in production.
 - [[Green Contexts and SM Partitioning]] — In-process SM partitions, work queues and per-die locality domains.
+- [[GPU Preemption and Time-Slicing]] — Time-slicing and compute preemption in depth.

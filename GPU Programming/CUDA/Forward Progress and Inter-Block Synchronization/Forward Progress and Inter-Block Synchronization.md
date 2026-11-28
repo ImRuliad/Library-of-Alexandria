@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://escholarship.org/content/qt3j76d3td/qt3j76d3td.pdf
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -403,7 +403,7 @@ Open problems:
 - **The spec and practice disagree.** CUDA guarantees nothing between ordinary blocks, yet NVIDIA's own CUB depends on in-order dispatch. Either the guarantee should be written (an LOBE-style rule for 1D grids) or the libraries should stop relying on it.
 - **Occupancy is not a stable number.** Registers chosen by the compiler, shared memory carve-outs, [[MIG and MPS - Sharing a GPU|MIG and MPS]] partitions, and [[Green Contexts and SM Partitioning|green contexts]] all change $N$. Any code that bakes in a grid size for a hand-rolled barrier is one toolchain upgrade from a hang ([[Register Pressure and Spilling]]).
 - **No portable query.** The 2021 paper proposed letting devices advertise which progress model they support; no API (CUDA, Vulkan, Metal, WebGPU) exposes one today ([OOPSLA 2021](https://arxiv.org/pdf/2109.06132)).
-- **Preemption and sharing.** Time-slicing between processes can preempt a resident block, and sharing modes change what preemption can rescue ([NVIDIA forums](https://forums.developer.nvidia.com/t/cudalaunchcooperativekernel-behaviour/341549)). How OBE interacts with preemption is mostly folklore.
+- **Preemption and sharing.** Time-slicing between processes can preempt a resident block, and sharing modes change what preemption can rescue ([NVIDIA forums](https://forums.developer.nvidia.com/t/cudalaunchcooperativekernel-behaviour/341549)). How OBE interacts with preemption is mostly folklore; what time-slicing can and cannot rescue is in [[GPU Preemption and Time-Slicing]].
 - **Hardware support for waiting.** Proposals like AWG would let a waiting block yield its resources; without it, every wait burns a slot, and oversubscribed grids can't wait at all.
 - **Verification.** Litmus testing exists for progress models ([[GPU Memory Model Testing and Verification]]), but there is no widely used tool that flags "this loop waits on a block that may not be resident".
 
@@ -459,3 +459,4 @@ Open problems:
 - [[Locks and Synchronization]] — The CPU side: spin locks, ticket locks and fairness.
 - [[Lock-Free Data Structures and Memory Ordering]] — Algorithms that need no scheduler fairness.
 - [[CPU Scheduling]] — Fair schedulers, the model GPUs do not provide.
+- [[GPU Preemption and Time-Slicing]] — What inter-process preemption can and cannot rescue for spin-waits.
