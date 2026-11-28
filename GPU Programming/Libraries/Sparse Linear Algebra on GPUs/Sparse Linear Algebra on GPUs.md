@@ -343,7 +343,7 @@ Iterative solvers call SpMV hundreds of times per solve, so a 10% SpMV win is a 
 | **Pruned weights** | Unstructured or 2:4 | 2:4 through cuSPARSELt or CUTLASS sparse GEMMs; unstructured through research kernels (Sputnik, Flash-LLM) |
 | **[[Mixture of Experts]]** | Block-sparse (each token touches a few experts) | MegaBlocks expressed MoE as block-sparse matmuls to avoid dropping tokens ([arXiv:2211.15841](https://arxiv.org/abs/2211.15841)); today grouped GEMM is more common ([[Grouped GEMM and Ragged Batches]]) |
 | **[[Sparse Attention]]** | Block masks or per-query top-k keys | Gather the selected keys into dense tiles and run dense attention kernels; cuDNN's frontend ships a DeepSeek Sparse Attention (DSA) API ([cuDNN docs](https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html)) |
-| **Graph neural networks** | Graph adjacency (power-law) | Message passing is SpMM (aggregate) plus SDDMM (edge scores); SparseTIR reports 1.20–2.34x over vendor libraries on GNN operators ([arXiv:2207.04606](https://arxiv.org/abs/2207.04606)) |
+| **Graph neural networks** | Graph adjacency (power-law) | Message passing is SpMM (aggregate) plus SDDMM (edge scores); mini-batch training adds sampling and feature gathers ([[Graph Neural Network Data Loading on GPUs]]); SparseTIR reports 1.20–2.34x over vendor libraries on GNN operators ([arXiv:2207.04606](https://arxiv.org/abs/2207.04606)) |
 | **Recommenders, embeddings** | Sparse lookups | Gathers and segmented reductions rather than sparse BLAS |
 
 The pattern across rows: ML only gets real speed when sparsity is coarse enough (blocks, experts, tiles) to turn back into dense Tensor Core work.
@@ -461,3 +461,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Batched Small-Matrix Linear Algebra]] — Batched dense factorizations for frontal matrices and block preconditioners, and cuDSS batches.
 - [[Dense LU and Cholesky Factorization on GPUs]] — The dense LU and Cholesky kernels that sparse direct solvers apply to frontal matrices.
 - [[Krylov Solvers on GPUs]] — CG, GMRES and their preconditioners: the iterative solvers built on SpMV and SpTRSV.
+- [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling over CSR and the feature gathers that feed GNN SpMM.

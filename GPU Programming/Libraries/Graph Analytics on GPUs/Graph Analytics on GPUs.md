@@ -306,7 +306,7 @@ cuGraph is "a collection of packages focused on GPU-accelerated graph analytics"
 | **pylibcugraph** | Thin Python bindings to libcugraph for tight integration |
 | **cuGraph (Python)** | A NetworkX-like API over [[GPU Databases and Dataframes|cuDF]] edge lists; multi-GPU through Dask |
 | **nx-cugraph** | A NetworkX backend: existing NetworkX code runs supported algorithms on the GPU unchanged |
-| **cuGraph-PyG, WholeGraph** | Graph neural network support: PyTorch Geometric integration and a distributed feature store |
+| **cuGraph-PyG, WholeGraph** | Graph neural network support: PyTorch Geometric integration and a distributed feature store ([[Graph Neural Network Data Loading on GPUs]]) |
 
 Turning on the NetworkX backend is one environment variable:
 
@@ -341,7 +341,7 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - **BFS on [[Tensor Cores]].** BLEST (Elbek and Kaya) reformulates pull-based BFS as bit-level sparse matrix–vector work on Tensor Cores: 3.58×, 4.64× and 4.9× average over BerryBees, Gunrock and GSWITCH ([arXiv, Dec 2025](https://arxiv.org/abs/2512.21967v1)). The June 2026 version reports 22.0×, 7.7×, 8.1× and 5.9× over GAP, Gunrock, GSWITCH and BerryBees, and exact closeness centrality on a 3.6-billion-edge social network with 100 H100s ([arXiv 2606.05081](https://arxiv.org/abs/2606.05081)).
 - **Reusable load balancing.** Separating the schedule from the work, as in the PPoPP 2023 abstraction, turns graph-specific tricks into components shared with SpMV and other irregular kernels ([[Work Stealing and Dynamic Load Balancing]]).
 - **GPU-initiated communication.** The Graph500 record moved the bottleneck from kernels to messaging; NVSHMEM-style device-side sends are now the tool for distributed traversal.
-- **GNN sampling over analytics.** Much of cuGraph's recent work sits in GNN data loading (cuGraph-PyG, WholeGraph) rather than classic analytics, following where users are.
+- **GNN sampling over analytics.** Much of cuGraph's recent work sits in [[Graph Neural Network Data Loading on GPUs|GNN data loading]] (cuGraph-PyG, WholeGraph) rather than classic analytics, following where users are.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -399,3 +399,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[GEMM Autotuning and Kernel Selection]] — Choosing a schedule per input is the same selection problem.
 - [[GPU Regex and Automata Matching]] — NFA simulation as frontier traversal with worklists.
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA active-message layer behind the Graph500 record.
+- [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling as a bounded frontier expansion, plus GPU feature stores (cuGraph-PyG, WholeGraph).
