@@ -272,7 +272,7 @@ Plain NTP is unauthenticated UDP, so an attacker on the path can shift a client'
 | **Roughtime** | Signed replies (Ed25519) with a midpoint and a radius; servers sign batches of requests via a Merkle tree; a client chains requests across several servers so a lying server leaves cryptographic proof. Accuracy is "rough", for bootstrapping things like certificate validation. | RFC 10049, Oct 2026, Experimental ([RFC 10049](https://www.rfc-editor.org/rfc/rfc10049.html)) |
 | **Multiple independent sources** | Majority selection (above) discards a minority of lying or broken servers. | Built into NTP and chrony |
 
-The physical layer is a separate risk: GNSS signals are weak and can be jammed or spoofed, which is why serious deployments keep atomic holdover and several independent references.
+The physical layer is a separate risk: GNSS signals are weak and can be jammed or spoofed, which is why serious deployments keep atomic holdover and several independent references. The full threat model, delay attacks, Khronos, Roughtime malfeasance reports, PTP security and GNSS defenses are in [[Securing Time]].
 
 #### **Which Technique for Which Job**
 | Need | Technique | Typical error |
@@ -345,6 +345,7 @@ Open problems worth tracking:
 - [[Time and Clocks]] — What systems do with synchronized clocks: HLC, TrueTime, commit wait and uncertainty restarts.
 - [[PTP in Practice]] — Running PTP: profiles, BMCA, transparent vs boundary clocks, holdover, ptp4l and chrony.
 - [[Time in Virtual Machines]] — kvmclock, steal time, host PHCs, VMClock and what live migration does to a guest's bound.
+- [[Securing Time]] — Attacks on NTP, PTP and GNSS, and the defenses: NTS, Khronos, Roughtime, OSNMA and resilient timing.
 - [[Leases and Fencing]] — Lease safety depends on a bound on clock rate, which sync provides.
 - [[Distributed SQL]] — Spanner, CockroachDB, YugabyteDB and Aurora DSQL each spend clock bounds differently.
 - [[Distributed Transactions]] — Commit timestamps, snapshot reads and commit wait.

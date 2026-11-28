@@ -278,7 +278,7 @@ $$
 
 Worked example (illustrative): a rubidium oscillator disciplined to a residual frequency error $y_0 = 3\times10^{-12}$ gains $3\times10^{-12} \times 86{,}400\text{ s} \approx 260$ ns in a day. Ageing of $5\times10^{-11}$ per month is about $1.9\times10^{-17}$ per second, adding only $\tfrac12 \times 1.9\times10^{-17} \times 86{,}400^2 \approx 0.07$ ns. So a day of holdover is dominated by $y_0$, and the result sits inside the SA-53's 300 ns spec. A quartz oscillator left with $y_0 = 10^{-9}$ (1 ppb) would drift 86 µs in the same day.
 
-Meta's servers also adjust the holdover estimate with temperature and vibration telemetry, and the client widens its window at a rate derived from its oscillator's recent stability ([Meta](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)). Jamming, spoofing and other attacks on GNSS are their own subject, queued as Securing Time.
+Meta's servers also adjust the holdover estimate with temperature and vibration telemetry, and the client widens its window at a rate derived from its oscillator's recent stability ([Meta](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)). Jamming, spoofing and other attacks on GNSS are covered in [[Securing Time]].
 
 #### **The Host Side: ptp4l, phc2sys, ts2phc and chrony**
 On Linux the open-source **linuxptp** suite and **chrony** split the work:
@@ -396,6 +396,7 @@ Open problems:
 - [[Clock Synchronization]] — The overview: offset, delay, error bounds, NTP, Huygens, Sundial and cloud time services.
 - [[Time and Clocks]] — What systems do with the bound PTP produces: HLC, TrueTime, commit wait.
 - [[Time in Virtual Machines]] — How host time reaches guests, and what migration does to it.
+- [[Securing Time]] — GNSS jamming and spoofing, PTP authentication (Annex P, NTS4PTP) and resilient timing.
 - [[Clock-Assisted Consensus]] — Protocols whose fast paths need sub-µs clocks.
 - [[Leases and Fencing]] — Lease safety must budget for failover and holdover drift.
 - [[Distributed Transactions]] — Commit wait shrinks with the window of uncertainty.
