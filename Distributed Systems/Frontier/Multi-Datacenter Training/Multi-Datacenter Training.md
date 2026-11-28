@@ -95,7 +95,7 @@ So the systems question is: which bytes must cross the gap, how often, and how d
 | Tier | Reach | Typical latency | Bandwidth picture | Source |
 |---|---|---|---|---|
 | Scale-up (NVLink, ICI) | Rack or pod | Sub-µs | 1.8 TB/s per Blackwell GPU | [[GPU Cluster Infrastructure]] |
-| Scale-out (one building) | Up to about 20,736 GPUs per Meta building fabric | Few µs | 400 to 800 Gbps per GPU | [Meta, Oct 2026](https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/) |
+| Scale-out (one building) | Up to about 20,736 GPUs per Meta building fabric | Few µs | 400 to 800 Gbps per GPU | [[GPU Cluster Infrastructure]]; [Meta, Oct 2026](https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/) |
 | Cross-zone (same campus) | About 5 km | 20 to 30 µs | 1:2 to 1:4 oversubscribed | [Li et al.](https://arxiv.org/pdf/2605.24326) |
 | Cross-building | 10s to 100s of km | 50 µs and up | 1:3 or worse | [Li et al.](https://arxiv.org/pdf/2605.24326) |
 | Multi-region | Over 200 km | 100 µs to several ms | 1:8 or worse | [Li et al.](https://arxiv.org/pdf/2605.24326) |
@@ -205,7 +205,7 @@ Meta's Backend Aggregation (BAG) is the most detailed public example ([Meta, Feb
 - **Shape:** a hub-and-spoke, Ethernet super-spine above each building's spine layer, linking building fabrics 2 km to over 100 km apart. Inter-BAG capacity is 16 to 48 Pb/s per region pair.
 - **Oversubscription:** about 4.5:1 from a building's L2 spine to BAG (4.98:1 in one example).
 - **Hardware and optics:** modular Arista 7800-series chassis on Broadcom Jericho3, up to 432 × 800G ports per line card; 800G-ZR coherent optics beyond about 10 km.
-- **Routing:** eBGP with link-bandwidth attributes for unequal-cost multipath, so traffic follows each path's remaining capacity even when degraded; damping limits churn after one link fails. Links are encrypted with MACsec.
+- **Routing:** eBGP with link-bandwidth attributes for unequal-cost multipath, so traffic follows each path's remaining capacity even when degraded; damping limits churn after one link fails. BAG-to-BAG links are encrypted with MACsec.
 - **Buffers:** shallow-buffer switches near the building edge, deep-buffer switches on long BAG-to-BAG runs, sized so PFC (lossless) still works.
 
 ```mermaid
