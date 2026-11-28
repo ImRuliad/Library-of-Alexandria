@@ -417,4 +417,4 @@ The common pattern is the same as for MoE: replace a padded dense tensor with pa
 - [[FlashAttention]] — Variable-length attention with `cu_seqlens`.
 - [[Batched Small-Matrix Linear Algebra]] — Variable-size batched factorizations (MAGMA vbatched) and per-thread vs per-block solvers.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible ragged reductions.
-- [[GPU-Initiated Communication with NVSHMEM]] — Device-side dispatch for fused MoE kernels (planned).
+- [[GPU-Initiated Communication with NVSHMEM]] — Device-side dispatch and combine: DeepEP, PyTorch all_to_all_vdev, Triton-distributed.

@@ -31,7 +31,7 @@ sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/programmatic-dependent-launch.html
   - https://docs.nvidia.com/cuda/archive/13.4.1/cuda-programming-guide/04-special-topics/cooperative-groups.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -459,3 +459,4 @@ Open problems:
 - [[Work Stealing and Dynamic Load Balancing]] — Static vs dynamic task scheduling, global work queues and CLC.
 - [[Forward Progress and Inter-Block Synchronization]] — The progress rules behind co-residency and dependency-counter waits.
 - [[Instruction Cache and Code Size on GPUs]] — Why 200-300 KB megakernels refetch code, and how to warm L2 with it.
+- [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM signals that multi-GPU megakernels use for transfer tasks.

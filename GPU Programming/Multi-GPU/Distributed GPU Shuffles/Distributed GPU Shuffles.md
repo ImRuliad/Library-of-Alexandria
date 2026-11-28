@@ -364,5 +364,5 @@ The same machinery appears outside databases. Expert parallelism in [[Mixture of
 - [[Distributed SQL]] — Distributed query execution on CPU clusters.
 - [[Hot Keys and Cache Stampedes]] — Skew, the same problem one level up.
 - [[Gang and Topology-Aware Scheduling]] — Keeping chatty exchanges inside one NVLink domain.
-- [[GPU-Initiated Communication with NVSHMEM]] — Device-side puts, a possible future transport for shuffles (planned).
+- [[GPU-Initiated Communication with NVSHMEM]] — Device-side puts and signals, a possible future transport for shuffles.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Fusing the all-to-all into compute kernels (planned).

@@ -454,3 +454,4 @@ Open problems:
 - [[Forward Progress and Inter-Block Synchronization]] — The scheduling half: whether the writer you wait on ever runs.
 - [[Coherent CPU-GPU Superchips]] — Where system-scope atomics and release/acquire cross a real CPU-GPU link.
 - [[Deterministic and Batch-Invariant Kernels]] — Replacing float atomics with fixed trees or reproducible accumulators.
+- [[GPU-Initiated Communication with NVSHMEM]] — fence, quiet and put-with-signal: the memory model extended across GPUs.

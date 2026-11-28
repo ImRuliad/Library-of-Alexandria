@@ -341,3 +341,4 @@ ncclCommDestroy(comm);
 - [[Coherent CPU-GPU Superchips]] — The CPU-GPU NVLink-C2C link inside each GH200 and GB200 node.
 - [[GPU Data Compression]] — Lossless compression of collective traffic (DietGPU, ZipCCL, UCCL-Zip) and when it loses to NVLink.
 - [[Distributed GPU Shuffles]] — Variable-size all-to-all for database joins and group-bys, over NCCL send/recv groups or UCX.
+- [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.

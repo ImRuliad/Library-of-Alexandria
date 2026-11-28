@@ -305,3 +305,4 @@ The two devices "must share the same upstream PCI Express root complex", and bec
 - [[GPU Data Compression]] — Shrinking checkpoints, columns and KV cache before they cross storage and network links.
 - [[Distributed GPU Shuffles]] — Query-engine exchanges (Spark RAPIDS, GPU Presto) that ride on GPUDirect RDMA across nodes.
 - [[GPU Parquet and File Decoding]] — A main GDS user in analytics: cuDF Parquet scans, and why they need MiB-scale row groups.
+- [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM's symmetric heap and device API, the main user of IBGDA.

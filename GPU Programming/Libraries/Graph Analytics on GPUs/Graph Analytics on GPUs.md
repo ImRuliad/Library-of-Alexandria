@@ -398,3 +398,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[GPUDirect RDMA and Storage]] — GPU-initiated networking behind the Graph500 record.
 - [[GEMM Autotuning and Kernel Selection]] — Choosing a schedule per input is the same selection problem.
 - [[GPU Regex and Automata Matching]] — NFA simulation as frontier traversal with worklists.
+- [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA active-message layer behind the Graph500 record.

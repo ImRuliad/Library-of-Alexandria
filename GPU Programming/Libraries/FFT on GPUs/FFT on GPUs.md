@@ -34,7 +34,7 @@ sources:
   - https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2008-62.pdf
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -426,3 +426,4 @@ FlashFFTConv also adds two sparse variants: **partial convolutions** (zero the t
 - [[State Space Models]] — Long-convolution models that run on FFT convolutions.
 - [[Long Context]] — FlashFFTConv's motivation: convolutions over very long sequences.
 - [[Device-Side Math Libraries (MathDx)]] — cuFFTDx alongside cuBLASDx, cuSolverDx, cuRANDDx and nvCOMPDx.
+- [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM, one of cuFFTMp's communication backends.
