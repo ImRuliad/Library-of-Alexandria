@@ -422,5 +422,5 @@ sequenceDiagram
 - [[ROCm and HIP]] — RCCL on AMD GPUs.
 - [[In-Network Computing]] — Planned: programmable switches for aggregation, caching and coordination.
 - [[Checkpointing]] — The fallback when a group cannot shrink and continue.
-- [[Multi-Datacenter Training]] — Planned: collectives across sites and WANs.
+- [[Multi-Datacenter Training]] — Site-aware rings and trees, and collectives across WANs.
 - [[Elastic Training and Job Migration]] — Planned: growing and shrinking whole jobs.

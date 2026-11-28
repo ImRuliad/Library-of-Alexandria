@@ -310,7 +310,7 @@ Open problems:
 - **Interval math assumes memoryless, independent failures.** Young and Daly assume exponential inter-failure times. Real failures cluster (bad batches of hardware, correlated rack events), and the tier systems above assume failure domains are known. How to set intervals and peer placement for correlated, bursty failures is still mostly heuristic.
 - **Checkpoint storms.** Thousands of GPUs pausing and writing at once create load spikes on storage and on the power grid: Llama 3's run saw job-wide power swings "on the order of tens of megawatts" from synchronized pauses such as checkpoints ([Llama 3 paper](https://arxiv.org/pdf/2407.21783)).
 - **Is this checkpoint good?** A checkpoint can be complete, consistent and wrong (corrupted by SDC, or saved just before a loss spike). Deciding which checkpoint to restart from is an operational judgment more than a protocol.
-- **Multi-datacenter jobs.** When a job spans sites, the durable tier is far away and the failure domains are huge; see [[Multi-Datacenter Training]] (planned).
+- **Multi-datacenter jobs.** When a job spans sites, the durable tier is far away and the failure domains are huge; see [[Multi-Datacenter Training]].
 
 ## ***Resources***
 ---

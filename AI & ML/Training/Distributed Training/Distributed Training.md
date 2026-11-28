@@ -362,7 +362,7 @@ The frontier labs (OpenAI, Anthropic, Google DeepMind, xAI) do not publish per-r
 
 #### **Training Across Datacenters**
 
-A single site cannot supply the power, so jobs now span sites:
+A single site cannot supply the power, so jobs now span sites ([[Multi-Datacenter Training]]):
 
 - **Google, 2023:** Gemini Ultra trained on TPUv4 SuperPods of 4,096 chips in multiple datacenters, with model parallelism inside a pod and data parallelism across pods ([Gemini Team](https://arxiv.org/abs/2312.11805)).
 - **Microsoft, Nov 2025:** the Fairwater "AI superfactory" links datacenters in different states (Wisconsin and Atlanta) over a dedicated AI WAN (120,000 miles of fiber) into a network of sites "supporting that one job", with GB200 NVL72 racks scaling to hundreds of thousands of Blackwell GPUs. Mark Russinovich: "You really need to make it so that you can train across multiple regions" ([Microsoft](https://news.microsoft.com/source/features/ai/from-wisconsin-to-atlanta-microsoft-connects-datacenters-to-build-its-first-ai-superfactory/)).

@@ -32,6 +32,7 @@ sources:
   - https://www.networkworld.com/article/4235340/ultra-ethernet-1-1-extends-the-specification-to-scale-up-networks-and-adds-programmable-congestion-control.html
   - https://www.servethehome.com/broadcom-thor-ultra-ethernet-nic-at-hot-chips-2026/
   - https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/
+  - https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/
   - https://lwn.net/Articles/1094511/
   - https://www.usenix.org/conference/usenixsecurity21/presentation/rothenberger
 created: 2026-11-28
@@ -294,7 +295,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 |---|---|
 | Jun 2025 | Ultra Ethernet 1.0: a new transport with packet spraying, new congestion control and a libfabric API ([UET paper](https://arxiv.org/html/2508.08906v1)) |
 | Sep 2025 | Falcon paper at SIGCOMM; first hardware is an ASIC block in Intel's 200 Gb/s E2100 IPU at 5 to 6% of die area ([Falcon](https://courses.grainger.illinois.edu/ece509/fa2026/papers/falcon.pdf)) |
-| Aug 24, 2026 | Meta describes MetaRoCE: verbs API kept, no PFC, out-of-order placement, 256-bit per-path SACK bitmaps. Validated on AMD Pensando NICs in a 64-node cluster; no production rollout described; spec and a DPDK reference implementation planned for the October 2026 OCP summit ([Meta](https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/)) |
+| Aug 24, 2026 | Meta describes MetaRoCE: verbs API kept, no PFC, out-of-order placement, 256-bit per-path SACK bitmaps. Validated on AMD Pensando NICs in a 64-node cluster; no production rollout described; Meta had planned a spec and DPDK reference implementation for the October 2026 OCP summit ([Meta](https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/)), and there announced open-source MetaRoCE implementations ([Meta, Oct 2026](https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/)) |
 | Aug 25, 2026 | Broadcom's Thor Ultra at Hot Chips: 800 GbE, PCIe Gen6, sprays across up to eight planes, out-of-order placement, selective ACK/NACK, receiver credit-based congestion control, over 64K queue pairs, P4-like programmable congestion control ([ServeTheHome](https://www.servethehome.com/broadcom-thor-ultra-ethernet-nic-at-hot-chips-2026/)) |
 | Sep 14, 2026 | John Ousterhout posts a net-next series to begin upstreaming Homa into Linux; I found no sign it has merged ([LWN](https://lwn.net/Articles/1094511/)) |
 | Oct 12, 2026 | Ultra Ethernet 1.1: a scale-up profile for short links between accelerators, a smaller forwarding header, in-network collectives, congestion signalling (CSIG) from the bottleneck switch, programmable congestion management, and an RDMA verbs mapping ([Network World, Oct 14, 2026](https://www.networkworld.com/article/4235340/ultra-ethernet-1-1-extends-the-specification-to-scale-up-networks-and-adds-programmable-congestion-control.html)) |
