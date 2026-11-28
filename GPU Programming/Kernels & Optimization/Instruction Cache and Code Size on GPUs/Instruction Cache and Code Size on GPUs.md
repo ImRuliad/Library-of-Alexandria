@@ -34,7 +34,7 @@ sources:
   - https://github.com/pytorch/pytorch/pull/146265
   - https://arxiv.org/html/2501.01005v2
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -132,7 +132,7 @@ What has been measured or documented, generation by generation:
 | Hopper, Blackwell | L0 per partition on GH100, listed as "unified" on GB203, no size | not published | not published | [Jarmusch et al. 2025](https://arxiv.org/html/2507.10789v2) |
 | AMD CDNA 3 (MI300X) | none | 64 KiB, 8-way, shared by two CUs (double CDNA 2) | L2 | [AMD CDNA 3 white paper](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf) |
 
-Nsight Compute's own unit glossary names two of these: the **ICC**, an "instruction cache that services all SM sub-partitions in the TPC", whose misses are "fetched from the GCC", and the **GCC**, an "L1.5 constant cache in the General Processing Cluster" that caches "constant data and instructions" ([Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html)). Two things follow. Instructions and `__constant__` data compete for the same mid-level cache. And the exact sharing (per SM or per TPC of two SMs) differs between the docs and the older papers, so treat any single number as approximate.
+Nsight Compute's own unit glossary names two of these: the **ICC**, an "instruction cache that services all SM sub-partitions in the TPC", whose misses are "fetched from the GCC", and the **GCC**, an "L1.5 constant cache in the General Processing Cluster" that caches "constant data and instructions" ([Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html)). Two things follow. Instructions and `__constant__` data compete for the same mid-level cache ([[Constant Memory and the Constant Caches]]). And the exact sharing (per SM or per TPC of two SMs) differs between the docs and the older papers, so treat any single number as approximate.
 
 There is **no branch predictor**. Fetch appears to be sequential: one user profiling a fully unrolled 122 KB kernel on a P100 saw a "No Instruction" stall every 0x100 = 256 bytes of SASS, consistent with 256-byte lines being fetched as straight-line code streams past ([NVIDIA forums, 2019](https://forums.developer.nvidia.com/t/no-instruction-stalls-every-256-bytes-of-the-binary-code/70424)). AMD exposed the prefetcher to software on its GFX10 and GFX11 (RDNA 1 to 3) GPUs with `s_set_inst_prefetch_distance`, which LLVM's tests show bracketing loops; on RDNA 4 (GFX12) the instruction "can still encode" but "has no effect" ([LLVM, Jan 2024](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20240115/1277418.html)). NVIDIA has no such instruction.
 
@@ -362,3 +362,4 @@ Open problems:
 - [[JIT Compilation]] — Compiling variants at run time instead of shipping them.
 - [[GPU Kernel Compilers]] — Where GPU compilers make unrolling and inlining decisions.
 - [[GPU Data Compression]] — nvCOMP and GPU-side LZ4/Zstd for data, the counterpart to fatbin compression.
+- [[Constant Memory and the Constant Caches]] — The other tenant of the GCC: `__constant__` data and kernel parameters.

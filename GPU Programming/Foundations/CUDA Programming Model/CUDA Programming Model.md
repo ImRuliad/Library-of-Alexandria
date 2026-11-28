@@ -125,7 +125,7 @@ Sources: [Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-gu
 | Registers | One thread | The thread | Fastest |
 | Shared memory | One block (or a cluster, on CC 9.0+) | The block | On-chip, near register speed |
 | Global memory | Every thread, and the host | Until freed | Off-chip HBM, hundreds of cycles |
-| Constant memory | Every thread, read-only | Until freed | Cached; fast when all threads read the same address |
+| Constant memory | Every thread, read-only | Until freed | Cached; fast when all threads read the same address ([[Constant Memory and the Constant Caches]]) |
 
 Source: [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html). Details, sizes and bandwidths are in [[GPU Memory Hierarchy]].
 
@@ -330,3 +330,4 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — Programming many GPUs: NVLink and NCCL collectives.
 - [[Cooperative Groups]] — Explicit groups of threads at every level, up to the grid.
 - [[CUDA Memory Model and Atomics]] — What one thread is guaranteed to see of another's writes.
+- [[Constant Memory and the Constant Caches]] — How `__constant__` and kernel parameters are stored and read.

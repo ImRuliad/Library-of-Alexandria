@@ -150,7 +150,7 @@ STG.E desc[UR4][R6.64], R9 ;
 EXIT ;
 ```
 
-- `LDC R1, c[0x0][0x37c]` loads a value from the constant bank (where kernel parameters and launch constants live) into physical register `R1`.
+- `LDC R1, c[0x0][0x37c]` loads a value from the constant bank (where kernel parameters and launch constants live; see [[Constant Memory and the Constant Caches]]) into physical register `R1`.
 - `LDG.E R2, desc[UR4][R2.64]` is "load global": it reads through a 64-bit address held in the register pair `R2:R3`, using a memory descriptor kept in the **uniform register** `UR4` (one value shared by the whole warp).
 - `FADD R9, R2, R5` adds two floats in physical registers.
 - `STG.E ...` is "store global"; `EXIT` ends the thread.
@@ -418,3 +418,4 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — PTX's scopes, fences and memory orderings.
 - [[Instruction Cache and Code Size on GPUs]] — 16-byte SASS instructions, kernel size from `cuobjdump`, and fatbin size.
 - [[Query Compilation and JIT on GPUs]] — NVRTC, LLVM NVPTX and nvJitLink producing PTX, CUBIN and LTO-IR at runtime for database queries.
+- [[Constant Memory and the Constant Caches]] — `c[bank][offset]` operands, `LDC` and the constant banks behind them.

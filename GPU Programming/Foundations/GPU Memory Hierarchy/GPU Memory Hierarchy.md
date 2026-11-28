@@ -26,7 +26,7 @@ sources:
   - https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm
   - https://arxiv.org/abs/2205.14135
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -182,7 +182,7 @@ The one rule: HBM is fast only for wide, aligned, contiguous accesses. A warp's 
 
 #### **Local and Constant Memory**
 - **Local memory** is per-thread but lives in HBM, cached in L1 and L2 ([Best Practices Guide](https://docs.nvidia.com/cuda/pdf/CUDA_C_Best_Practices_Guide.pdf)). Each thread can have up to 512 KB ([Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html)). You rarely ask for it; the compiler uses it for spills and for arrays indexed with values it cannot resolve at compile time.
-- **Constant memory** is 64 KB, read-only from the kernel, served through a per-SM constant cache ([Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html); [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)). It is fastest when all threads of a warp read the same address, which makes it a good home for kernel parameters and small coefficient tables.
+- **Constant memory** is 64 KB, read-only from the kernel, served through a per-SM constant cache ([Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html); [CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)). It is fastest when all threads of a warp read the same address, which makes it a good home for kernel parameters and small coefficient tables ([[Constant Memory and the Constant Caches]]).
 
 #### **Worked Example, Why Reuse Matters**
 Multiply two $N \times N$ FP32 matrices with $N = 4096$.
@@ -272,3 +272,4 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink, the next level out from HBM.
 - [[Register Pressure and Spilling]] — What spills to local memory and what it costs.
 - [[Coherent CPU-GPU Superchips]] — Host memory reached over NVLink-C2C instead of PCIe.
+- [[Constant Memory and the Constant Caches]] — The constant caches in detail, the broadcast rule and kernel parameters.

@@ -34,7 +34,7 @@ sources:
   - https://hazyresearch.stanford.edu/blog/2024-05-12-tk
   - https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -218,7 +218,7 @@ Two kinds of copy exist ([async-copies guide](https://docs.nvidia.com/cuda/cuda-
 
 ### Tensor Maps
 
-A tensor map (`CUtensorMap`) is an opaque 128-byte descriptor built on the host, usually with `cuTensorMapEncodeTiled`, and passed to the kernel as a `const __grid_constant__` parameter ([driver API](https://docs.nvidia.com/cuda/cuda-driver-api/structCUtensorMap.html), [async-copies guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html)). It records the tensor's base address, shape, strides, element type, the **box** (tile) size, the swizzle pattern and what to do out of bounds. Main constraints ([driver API](https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__TENSOR__MEMORY.html)):
+A tensor map (`CUtensorMap`) is an opaque 128-byte descriptor built on the host, usually with `cuTensorMapEncodeTiled`, and passed to the kernel as a `const __grid_constant__` parameter ([[Constant Memory and the Constant Caches]]; [driver API](https://docs.nvidia.com/cuda/cuda-driver-api/structCUtensorMap.html), [async-copies guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/async-copies.html)). It records the tensor's base address, shape, strides, element type, the **box** (tile) size, the swizzle pattern and what to do out of bounds. Main constraints ([driver API](https://docs.nvidia.com/cuda/cuda-driver-api/group__CUDA__TENSOR__MEMORY.html)):
 
 | Field | Rule |
 |---|---|
@@ -392,3 +392,4 @@ Open problems:
 - [[FlashAttention]] — FlashAttention-3 and -4 are built on TMA pipelines.
 - [[Kernel Fusion]] — Fused kernels lean on async pipelines to overlap their memory and math.
 - [[Thread Block Clusters and Distributed Shared Memory]] — Clusters, TMA multicast and remote shared-memory stores.
+- [[Constant Memory and the Constant Caches]] — `__grid_constant__` parameters and the 32 KB parameter limit.

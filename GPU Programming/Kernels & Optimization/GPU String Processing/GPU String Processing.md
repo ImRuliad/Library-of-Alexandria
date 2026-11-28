@@ -309,7 +309,7 @@ __global__ void contains_warp(const char* chars, const int* offsets, int n_rows,
 - Each warp gets row number `warp`; with `blockDim.x` a multiple of 32, the early `return` is the same for all 32 lanes, so the later full-mask vote is safe.
 - Lane $k$ tests match start positions $k, k+32, k+64, \dots$. At each inner step $j$, the 32 lanes read 32 consecutive bytes `s[i + j]`: one coalesced load.
 - `__any_sync` is a warp vote: true if any lane found a match ([[Warp Divergence and Warp-Level Primitives]]). Lane 0 writes the answer.
-- A lane that matches stops early but the others keep scanning; a production kernel would vote inside the loop so the whole warp stops. The pattern `pat` would normally sit in shared or constant memory ([[Shared Memory and Bank Conflicts]]).
+- A lane that matches stops early but the others keep scanning; a production kernel would vote inside the loop so the whole warp stops. The pattern `pat` would normally sit in shared or constant memory ([[Shared Memory and Bank Conflicts]], [[Constant Memory and the Constant Caches]]).
 
 Eiger generalizes the group size: 2, 4, 8 or more threads per string via [[Cooperative Groups]], plus "packed" 4-byte loads that compare several characters at once. To handle misalignment it keeps $k$ shifted copies of the pattern in shared memory so one is always aligned with the load ([Wu et al., Jul 2026](https://arxiv.org/pdf/2607.04489)).
 
