@@ -393,3 +393,4 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — Hiding weight loads behind AllReduce.
 - [[LLM Serving]] — The decode loop where PDL matters most.
 - [[Green Contexts and SM Partitioning]] — Reserving SMs for latency-critical kernels instead of overlapping them.
+- [[CUDA Dynamic Parallelism and Device Graph Launch]] — Taking the CPU off the launch path entirely, at microseconds per device launch.

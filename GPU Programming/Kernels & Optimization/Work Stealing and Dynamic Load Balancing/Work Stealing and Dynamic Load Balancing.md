@@ -91,7 +91,7 @@ Most of the vault's kernels assume every thread does the same work: a GEMM tile,
 | Causal or local attention ([[FlashAttention]]) | Later query tiles see more keys | Blocks across SMs |
 | LLM decode batches ([[LLM Serving]]) | KV length per request | Blocks across SMs |
 | [[Mixture of Experts]] | Tokens routed to each expert | Grouped GEMM tiles, SMs, GPUs |
-| Recursive or generated work (subdivision, octrees, search) | Work created at runtime | Everything; total work is unknown up front |
+| Recursive or generated work (subdivision, octrees, search) | Work created at runtime | Everything; total work is unknown up front ([[CUDA Dynamic Parallelism and Device Graph Launch]] covers launching it from the device) |
 | "Uniform" work on real hardware | L2 hits and misses, clock and contention jitter | SMs, at large scale |
 
 The last row matters more than it looks. Hazy Research's tensor-parallel Llama-70B megakernel ran nearly identical schedules on its GPUs and still saw runtime spread, which they blamed on jitter, and a dynamic queue recovered 14.2% at batch 8192 ([Hazy Research, Sep 2025](https://hazyresearch.stanford.edu/blog/2025-09-28-tp-llama-main)). Colfax saw the same effect inside one B200 GEMM: with a hardware dynamic scheduler, SMs completed between 54 and 59 tiles of a nominally uniform problem ([Colfax, May 2026](https://research.colfax-intl.com/dynamic-persistent-tile-scheduling-with-cluster-launch-control-clc-on-nvidia-blackwell-gpus/)).
@@ -454,3 +454,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[FlashAttention]] — Longest-first dynamic scheduling for causal attention.
 - [[LLM Serving]] — Variable-length batches that plan-then-run schedulers balance.
 - [[Mixture of Experts]] — Data-dependent expert loads.
+- [[CUDA Dynamic Parallelism and Device Graph Launch]] — Child grids for work discovered at runtime, and the thresholding and aggregation that make them pay.

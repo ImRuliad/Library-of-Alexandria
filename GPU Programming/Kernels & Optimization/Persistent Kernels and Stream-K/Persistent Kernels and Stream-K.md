@@ -445,3 +445,4 @@ Open problems and pitfalls:
 - [[Work Stealing and Dynamic Load Balancing]] — The general picture: static vs dynamic balancing, queues, stealing and plan-then-run schedules.
 - [[Forward Progress and Inter-Block Synchronization]] — Why waits between persistent blocks assume co-residency, and the safe patterns.
 - [[Deterministic and Batch-Invariant Kernels]] — Why batch-invariant matmul gives up split-K and Stream-K, and what that costs.
+- [[CUDA Dynamic Parallelism and Device Graph Launch]] — The launch-based alternative to pulling work inside a resident grid.

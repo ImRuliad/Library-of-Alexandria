@@ -460,3 +460,4 @@ Open problems:
 - [[Forward Progress and Inter-Block Synchronization]] — The progress rules behind co-residency and dependency-counter waits.
 - [[Instruction Cache and Code Size on GPUs]] — Why 200-300 KB megakernels refetch code, and how to warm L2 with it.
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM signals that multi-GPU megakernels use for transfer tasks.
+- [[CUDA Dynamic Parallelism and Device Graph Launch]] — Launching work from the device with CDP2 or device graphs, and why queue-based schedulers beat it for fine-grained tasks.

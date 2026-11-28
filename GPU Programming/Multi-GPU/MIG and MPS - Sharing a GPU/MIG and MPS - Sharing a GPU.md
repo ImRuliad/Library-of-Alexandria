@@ -170,7 +170,7 @@ flowchart LR
 
 - Three pieces: the control daemon `nvidia-cuda-mps-control`, the server `nvidia-cuda-mps-server` ("the clients' shared connection to the GPU and owner of the GPU scheduling resources"), and a client runtime inside `libcuda.so`. Applications need no code changes ([MPS docs](https://docs.nvidia.com/deploy/mps/index.html)).
 - On Volta and later, "a client CUDA context manages most of the hardware resources" and the server mediates only shared ones ([MPS architecture](https://docs.nvidia.com/deploy/mps/architecture.html)).
-- Limits: "up to 60 client CUDA contexts per-device"; Linux and QNX, 64-bit only; no dynamic parallelism; one user's server at a time unless run as root in multi-user mode ([MPS docs](https://docs.nvidia.com/deploy/mps/when-to-use-mps.html)).
+- Limits: "up to 60 client CUDA contexts per-device"; Linux and QNX, 64-bit only; no [[CUDA Dynamic Parallelism and Device Graph Launch|dynamic parallelism]]; one user's server at a time unless run as root in multi-user mode ([MPS docs](https://docs.nvidia.com/deploy/mps/when-to-use-mps.html)).
 - **Faults are shared.** A fatal GPU fault is reported to *all* clients on the affected GPUs, without saying which one caused it; the server goes to a FAULT state and refuses new clients until the existing ones exit (same source). In multi-user mode, "a fatal fault from one client may bring down a different user's client" ([MPS architecture](https://docs.nvidia.com/deploy/mps/architecture.html)).
 - Each MPS client still has overhead: about 164 MB on V100 and 221 MB on A100 ([NVIDIA MPS deck](https://www.olcf.ornl.gov/wp-content/uploads/2021/06/MPS_ORNL_20210817.pdf)).
 

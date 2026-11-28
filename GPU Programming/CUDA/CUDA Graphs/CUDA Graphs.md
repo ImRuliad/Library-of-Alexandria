@@ -19,7 +19,7 @@ sources:
   - https://developer.nvidia.com/docs/drive/drive-os/7.2.5/public/drive-os-migration-guide/cudart_changes.html
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -237,7 +237,7 @@ Kernel arguments in a graph are frozen, including pointers, so the buffers a gra
 A plain graph has no branches. Two features add them without going back to the CPU:
 
 - **Conditional nodes (CUDA 12.4+).** Create a handle with `cudaGraphConditionalHandleCreate`; a kernel in the graph sets it with `cudaGraphSetConditional`; a conditional node then runs its body graph IF the value is non-zero, WHILE it is non-zero, or (since 12.8) the $n$-th body of a SWITCH; IF can also take an ELSE body. Body graphs are restricted in which node types they may hold. A convergence loop can therefore run entirely on the GPU: the body computes, a check kernel writes "not converged" into the handle, and the WHILE node repeats ([NVIDIA, May 2024](https://developer.nvidia.com/blog/dynamic-control-flow-in-cuda-graphs-with-conditional-nodes)).
-- **Device graph launch (CUDA 12.0+).** Instantiate with `cudaGraphInstantiateFlagDeviceLaunch`, upload it, and a kernel can launch it. *Fire-and-forget* launches run independently (up to 120 pending per parent); a *tail launch* runs after the launching graph finishes, which lets a scheduler kernel relaunch itself in a loop; *sibling* launch runs the new graph as a peer of the launching one. Device-launchable graphs support a restricted set of node types ([CUDA Programming Guide 4.2](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html)).
+- **Device graph launch (CUDA 12.0+; full treatment in [[CUDA Dynamic Parallelism and Device Graph Launch]]).** Instantiate with `cudaGraphInstantiateFlagDeviceLaunch`, upload it, and a kernel can launch it. *Fire-and-forget* launches run independently (up to 120 pending per parent); a *tail launch* runs after the launching graph finishes, which lets a scheduler kernel relaunch itself in a loop; *sibling* launch runs the new graph as a peer of the launching one. Device-launchable graphs support a restricted set of node types ([CUDA Programming Guide 4.2](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cuda-graphs.html)).
 
 ```mermaid
 flowchart TD
@@ -329,3 +329,4 @@ Open problems:
 - [[Benchmarking GPU Kernels Correctly]] — Timing graph replay to remove launch overhead, and why a flush can't sit inside the graph.
 - [[Krylov Solvers on GPUs]] — A device-resident CG loop captured as a graph, as in the conjugateGradientCudaGraphs sample.
 - [[GPU Tokenization for LLMs]] — GraphTok captures a whole tokenizer as a ladder of graphs, one per input size class.
+- [[CUDA Dynamic Parallelism and Device Graph Launch]] — Device graph launch modes, limits and GPU-resident scheduler loops, plus kernels launching kernels.
