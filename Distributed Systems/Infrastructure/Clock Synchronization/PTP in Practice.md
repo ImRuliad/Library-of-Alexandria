@@ -5,7 +5,7 @@ tags:
   - clock-synchronization
   - ptp
   - time-and-clocks
-status: draft
+status: complete
 sources:
   - https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/
   - https://engineering.fb.com/2024/02/07/production-engineering/simple-precision-time-protocol-sptp-meta/
@@ -26,7 +26,8 @@ sources:
   - https://datatracker.ietf.org/meeting/126/materials/slides-126-ntp-ieee-1588-update-00
   - https://1.ieee802.org/maintenance/802-1as-2025-revision-timing-and-synchronization-for-time-sensitive-applications/
   - https://www.opencompute.org/wp-content/uploads/2026/10/White-Paper-Time-Synchronization-in-AI-Distributed-Infrastructure-v0.9.1.pdf
-  - https://docs.kernel.org/next/networking/devlink/ptp_ocp.html
+  - https://www.kernelconfig.io/CONFIG_PTP_1588_CLOCK_OCP
+  - https://www.shoshin.co.jp/c/endrun/1588ptp/IEEE1588v1_vs_IEEE1588v2.pdf
 created: 2026-11-28
 updated: 2026-11-28
 ---
@@ -142,7 +143,7 @@ timeline
 
 | Year | Step | Problem it answered | Source |
 |---|---|---|---|
-| 2002 to 2008 | **IEEE 1588 v1, then v2.** v2 added transparent clocks and the idea of profiles, with a default profile in an annex. | Industrial and test equipment needed sub-µs sync over Ethernet. | [Timebeat](https://timebeat.app/learn/ptp-profile-selection) |
+| 2002 to 2008 | **IEEE 1588 v1, then v2.** v2 added transparent clocks, the peer-delay mechanism, separate Announce messages, TLV extensions and the idea of profiles, with a default profile in an annex. | Industrial and test equipment needed sub-µs sync over Ethernet; cascaded switches compounded error. | [EndRun v1 vs v2](https://www.shoshin.co.jp/c/endrun/1588ptp/IEEE1588v1_vs_IEEE1588v2.pdf), [Timebeat](https://timebeat.app/learn/ptp-profile-selection) |
 | 2010s | **Telecom profiles** (ITU-T G.8275.1 and G.8275.2) and **SMPTE ST 2059-2** for broadcast. | Mobile networks needed phase sync at cell sites; IP studios needed frame-accurate time. | [Timebeat](https://timebeat.app/learn/ptp-profile-selection) |
 | 2019 | **High Accuracy (HA) profile.** CERN's White Rabbit, generalized into IEEE 1588-2019: Layer-1 syntonization, asymmetry correction and calibration, for sub-ns. | Particle accelerators needed sub-nanosecond timing. | [OHWR](https://ohwr.org/project/wr-std/wikis/wrin1588) |
 | 2021 | **OCP Time Card.** An open PCIe card with GNSS and an atomic oscillator. | Grandmasters were costly, closed appliances. | [Meta, Aug 2021](https://engineering.fb.com/2021/08/11/open-source/time-appliance/) |
@@ -257,7 +258,7 @@ flowchart LR
 ```
 
 - **Antenna path.** GNSS travels to the roof over fiber at about 4.9 ns per metre plus about 45 ns per box, a few hundred ns end to end, compensated on the appliance. Time mode needs a GNSS 3D error under 10 m ([Meta](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)).
-- **The Time Card** is the OCP Time Appliance Project's open grandmaster card: PCIe x4, FPGA gateware, PPS and 10 MHz outputs, and swappable oscillators ([Timebeat Time Card](https://timebeat.app/hardware/ocp-tap-timecard)). Linux supports it with the `ptp_ocp` driver, which exposes it as a PHC ([kernel docs](https://docs.kernel.org/next/networking/devlink/ptp_ocp.html)).
+- **The Time Card** is the OCP Time Appliance Project's open grandmaster card: PCIe x4, FPGA gateware, PPS and 10 MHz outputs, and swappable oscillators ([Timebeat Time Card](https://timebeat.app/hardware/ocp-tap-timecard)). Linux supports it in mainline with the `ptp_ocp` driver (`CONFIG_PTP_1588_CLOCK_OCP`), described as "an atomic clock along with a GPS receiver that provides a Grandmaster clock source for a PTP enabled network" ([kernelconfig.io](https://www.kernelconfig.io/CONFIG_PTP_1588_CLOCK_OCP)).
 
 Holdover specs for the Time Card's oscillator options ([Timebeat Time Card](https://timebeat.app/hardware/ocp-tap-timecard)):
 
@@ -382,7 +383,8 @@ Open problems:
 - [Open Sourcing a More Precise Time Appliance](https://engineering.fb.com/2021/08/11/open-source/time-appliance/): Meta, Aug 2021.
 - [linuxptp default configuration](https://linuxptp.nwtime.org/documentation/default), [phc2sys(8)](https://man.archlinux.org/man/phc2sys.8.en), [ts2phc(8)](https://man.archlinux.org/man/ts2phc.8.en.txt).
 - [Chrony with hardware timestamping](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_time_synchronization/chrony-with-hw-timestamping): Red Hat, RHEL 10; [Gentoo wiki](https://wiki.gentoo.org/wiki/Chrony_with_hardware_timestamping) for `refclock PHC`.
-- [ptp_ocp devlink docs](https://docs.kernel.org/next/networking/devlink/ptp_ocp.html): Linux kernel.
+- [CONFIG_PTP_1588_CLOCK_OCP](https://www.kernelconfig.io/CONFIG_PTP_1588_CLOCK_OCP): the Linux Time Card driver.
+- [IEEE 1588 v1 vs v2](https://www.shoshin.co.jp/c/endrun/1588ptp/IEEE1588v1_vs_IEEE1588v2.pdf): EndRun Technologies, what PTPv2 added.
 
 **Explainers and analysis**
 - [PTP Profile Selection](https://timebeat.app/learn/ptp-profile-selection) and [OCP-TAP Time Card](https://timebeat.app/hardware/ocp-tap-timecard): Timebeat.
