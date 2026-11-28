@@ -244,7 +244,7 @@ A worked example. Suppose a library ships one fatbin containing:
 | H100 | 9.0 | `sm_90a` cubin (exact CC) | Full speed, `wgmma` and TMA |
 | B200 | 10.0 | No cubin with major 10; JIT the `compute_90` PTX | Runs, but without the Hopper-only fast path, and pays a one-time JIT cost |
 
-The last row is the trap: the program "works" on the new GPU, so nobody notices it is running a fallback path. The rules come from [CUDA Programming Guide §1.3.4](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html) and [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-and-nvidia-cuda-12-9-introduce-family-specific-architecture-features/).
+The last row is the trap: the program "works" on the new GPU, so nobody notices it is running a fallback path. The rules come from [CUDA Programming Guide §1.3.4](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html) and [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-and-nvidia-cuda-12-9-introduce-family-specific-architecture-features/). The full set of rules, the container format, the compute cache and the driver-version side are in [[CUDA Binary Compatibility and Fatbins]].
 
 ### Architecture-Specific and Family-Specific PTX
 
@@ -419,3 +419,4 @@ Open problems:
 - [[Instruction Cache and Code Size on GPUs]] — 16-byte SASS instructions, kernel size from `cuobjdump`, and fatbin size.
 - [[Query Compilation and JIT on GPUs]] — NVRTC, LLVM NVPTX and nvJitLink producing PTX, CUBIN and LTO-IR at runtime for database queries.
 - [[Constant Memory and the Constant Caches]] — `c[bank][offset]` operands, `LDC` and the constant banks behind them.
+- [[CUDA Binary Compatibility and Fatbins]] — What a fatbin holds, how the driver picks an image, JIT caching and driver/toolkit compatibility.

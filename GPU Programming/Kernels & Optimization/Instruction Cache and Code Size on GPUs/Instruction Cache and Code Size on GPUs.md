@@ -257,7 +257,7 @@ The structural answer to an oversized fused kernel is to stop copying code. Inst
 
 ### The Other Code Size: Shipping Binaries
 
-The same habits that bloat a kernel's hot path bloat the files a library ships. A CUDA fatbinary contains SASS for each target architecture plus PTX for future ones ([[PTX and SASS]]), and every template instance is a separate kernel.
+The same habits that bloat a kernel's hot path bloat the files a library ships. A CUDA fatbinary contains SASS for each target architecture plus PTX for future ones ([[PTX and SASS]], [[CUDA Binary Compatibility and Fatbins]]), and every template instance is a separate kernel.
 
 | Problem | Example | Tools |
 |---|---|---|
@@ -363,3 +363,4 @@ Open problems:
 - [[GPU Kernel Compilers]] — Where GPU compilers make unrolling and inlining decisions.
 - [[GPU Data Compression]] — nvCOMP and GPU-side LZ4/Zstd for data, the counterpart to fatbin compression.
 - [[Constant Memory and the Constant Caches]] — The other tenant of the GCC: `__constant__` data and kernel parameters.
+- [[CUDA Binary Compatibility and Fatbins]] — Which targets to ship, what the driver does when one is missing, and nvFatbin.
