@@ -234,6 +234,7 @@ $$
 - **In-network reduction.** NVLink SHARP (the "NVLS" algorithms) and InfiniBand SHARP do the summing inside the switches. NCCL 2.27 extended them to all-gather and reduce-scatter and cut the GPU cores (SMs) spent on communication from 16 or more to 6 or fewer ([NVIDIA, Jul 2025](https://developer.nvidia.com/blog/enabling-fast-inference-and-resilient-training-with-nccl-2-27)).
 - **Hierarchy.** Collectives reduce inside the scale-up domain first and only send the reduced data over the slower NICs, which is why the parallelism table puts TP on NVLink.
 - **Forks.** Large operators maintain their own: Llama 3 used NCCLX, "based on a fork of Nvidia's NCCL library", which "significantly improves the performance of NCCL, especially for higher latency networks" ([Llama 3 paper](https://arxiv.org/pdf/2407.21783)).
+- **The wider catalogue.** Recursive doubling, Rabenseifner's algorithm, Bruck all-to-all, synthesized schedules and in-network reduction, with their alpha-beta costs and crossover points, are compared in [[Collective Communication]].
 
 ### Fabrics and Topology
 
@@ -502,3 +503,4 @@ Open problems worth tracking:
 - [[Blackwell Architecture]] — The B200/GB300 chips and NVL72 racks.
 - [[Fleet Health and Hardware Screening]] — Keeping bad nodes out of jobs: burn-in, health checks, lemon nodes, quarantine and spares.
 - [[RDMA and Datacenter Transports]] — RDMA as a systems building block and how transports moved from PFC to lossy multipath (IRN, SRD, Falcon, UET, MetaRoCE).
+- [[Collective Communication]] — The algorithms, cost models and fault-tolerance protocols of the collectives every step ends with.

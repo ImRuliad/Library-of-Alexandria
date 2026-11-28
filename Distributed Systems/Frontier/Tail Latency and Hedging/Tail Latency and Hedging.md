@@ -355,7 +355,7 @@ From [Dean and Barroso](https://pdos.csail.mit.edu/6.824/papers/tail-dean.pdf):
 - **LATE.** Hadoop's original rule speculated any task 20% behind average progress, which in heterogeneous clusters launched far too many copies (80% of reducers in one 900-node EC2 run). LATE instead estimates each task's time left as $(1 - \text{progress}) / \text{progress rate}$, speculates the one finishing furthest in the future, caps speculation at 10% of slots and avoids slow nodes ([Zaharia et al., OSDI 2008](https://www.usenix.org/legacy/event/osdi08/tech/full_papers/zaharia/zaharia_html/)).
 - **Clones.** Dolly observed that small jobs, which are most jobs but a small share of resources, still had stragglers averaging 8x slower than the median task. Cloning them up front for about 5% extra resources made them 34–46% faster ([NSDI 2013](https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/ananthanarayanan)).
 
-In synchronous [[Distributed Training]] the job waits for the slowest GPU every step, so the same problem shows up as a fleet health problem ([[Gray and Fail-Slow Failures]], [[GPU Cluster Infrastructure]]).
+In synchronous [[Distributed Training]] the job waits for the slowest GPU every step, because each step ends in a [[Collective Communication|collective]] that needs every rank, so the same problem shows up as a fleet health problem ([[Gray and Fail-Slow Failures]], [[GPU Cluster Infrastructure]]).
 
 ### Hedging in Practice, Safety Rules
 
@@ -497,3 +497,4 @@ Open problems:
 - [[RDMA and Datacenter Transports]] — Microsecond fabrics and their tails; Homa's SRPT scheduling for short messages.
 - [[Fair LLM Serving]] — Per-token latency bounds for tenants sharing a batched LLM server.
 - [[Fault Injection and Chaos Engineering]] — Injecting slowness to test tail tolerance; FIS gray-failure scenarios and Xinda.
+- [[Collective Communication]] — Lockstep group operations where hedging cannot help and one straggler stalls everyone.

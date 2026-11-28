@@ -153,7 +153,7 @@ $$
 
 *In plain English:* every GPU ships about twice the gradient size $S$, and because the ring moves in lock-step, each step runs at the speed of the slowest link $B_{\min}$ in the ring. One slow hop slows every GPU.
 
-*Worked example (simplified model, ignoring latency and the hierarchical algorithms real libraries use):* $N = 8$ GPUs all-reduce $S = 1$ GB, so each GPU sends $1.75$ GB.
+*Worked example (simplified model, ignoring latency and the hierarchical algorithms real libraries use, which [[Collective Communication]] covers):* $N = 8$ GPUs all-reduce $S = 1$ GB, so each GPU sends $1.75$ GB.
 - All 8 in one NVL72 domain, about 900 GB/s per direction (half of 1.8 TB/s bidirectional): $T \approx 1.75 / 900 \approx 2$ ms.
 - Split 4 + 4 across two domains, so two hops of the ring cross the scale-out network at a typical 50 GB/s: $T \approx 1.75 / 50 = 35$ ms, about 18× slower.
 
@@ -405,3 +405,4 @@ Kueue counts a node as failed when it is missing, or not Ready with its workload
 - [[Fleet Health and Hardware Screening]] — Finding the bad nodes that hot swap replaces, and why a TPU slice is repaired whole.
 - [[Checkpointing]] — Planned: what an evicted gang restarts from.
 - [[Elastic Training and Job Migration]] — Planned: shrinking or moving a gang instead of killing it.
+- [[Collective Communication]] — The all-or-nothing group operations that make gangs necessary, and how placement sets their cost.

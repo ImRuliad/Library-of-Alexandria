@@ -490,3 +490,4 @@ Open problems worth tracking:
 - [[Zonal Isolation and Cell-Based Architecture]] — Siloing services by zone so a gray-failing AZ can be drained; zonal shift and autoshift.
 - [[Multi-Tenant Storage QoS]] — Schedulers that keep a noisy neighbor's IO from making a healthy device look slow.
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks, lemon nodes and the quarantine loop that eviction feeds.
+- [[Collective Communication]] — How one slow or silent rank stalls a collective, and how tracing finds it.

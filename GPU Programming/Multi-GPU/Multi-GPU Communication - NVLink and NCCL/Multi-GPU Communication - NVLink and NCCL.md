@@ -342,3 +342,4 @@ ncclCommDestroy(comm);
 - [[GPU Data Compression]] — Lossless compression of collective traffic (DietGPU, ZipCCL, UCCL-Zip) and when it loses to NVLink.
 - [[Distributed GPU Shuffles]] — Variable-size all-to-all for database joins and group-bys, over NCCL send/recv groups or UCX.
 - [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.
+- [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).

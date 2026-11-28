@@ -486,4 +486,5 @@ DiLoCo (Nov 2023) lets each worker group run many local AdamW steps and synchron
 - [[FlashAttention]] — Avoids storing attention scores, the biggest activation term.
 - [[Attention]] — Why sequence splitting is hard: every query needs every key.
 - [[Multi-GPU Communication - NVLink and NCCL]] — How NCCL implements the collectives these strategies use.
+- [[Collective Communication]] — Collective algorithms, their cost models and fault tolerance, from the distributed-systems side.
 - [[Expert Parallelism and MoE Serving]] — Expert parallelism at inference: DP attention plus wide EP, decode all-to-all kernels and load balancing.

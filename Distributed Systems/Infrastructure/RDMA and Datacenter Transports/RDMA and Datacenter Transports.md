@@ -300,7 +300,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 | Oct 12, 2026 | Ultra Ethernet 1.1: a scale-up profile for short links between accelerators, a smaller forwarding header, in-network collectives, congestion signalling (CSIG) from the bottleneck switch, programmable congestion management, and an RDMA verbs mapping ([Network World, Oct 14, 2026](https://www.networkworld.com/article/4235340/ultra-ethernet-1-1-extends-the-specification-to-scale-up-networks-and-adds-programmable-congestion-control.html)) |
 
 - **Ordinary cloud traffic is RDMA too.** Azure reported around 70% of its traffic as RDMA, with intra-region RDMA in all public regions, measured in early 2023 ([Bai et al.](https://www.usenix.org/system/files/nsdi23-bai.pdf)); no newer public figure was found.
-- **Where one-sided designs live now.** Remote memory pools and buffer pools ([[Disaggregated Systems]]), KV-cache transfer between prefill and decode GPUs ([[Prefill-Decode Disaggregation]], [[GPUDirect RDMA and Storage]]) and collective communication ([[Multi-GPU Communication - NVLink and NCCL]]). Inside a rack, [[CXL Memory Pooling and Sharing]] now competes with RDMA: shared CXL beat TCP but not RDMA for messaging on a PCIe 4.0 prototype.
+- **Where one-sided designs live now.** Remote memory pools and buffer pools ([[Disaggregated Systems]]), KV-cache transfer between prefill and decode GPUs ([[Prefill-Decode Disaggregation]], [[GPUDirect RDMA and Storage]]) and [[Collective Communication|collective communication]] ([[Multi-GPU Communication - NVLink and NCCL]]). Inside a rack, [[CXL Memory Pooling and Sharing]] now competes with RDMA: shared CXL beat TCP but not RDMA for messaging on a PCIe 4.0 prototype.
 - **The verbs API survives the transport change.** MetaRoCE keeps verbs, UEC 1.1 adds a verbs mapping, and Falcon maps verbs onto its transactions, so existing RDMA software can move to the new transports.
 
 ## ***Trade-offs & Open Problems***
@@ -375,3 +375,4 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 - [[Fleet Health and Hardware Screening]] — Multi-node RDMA tests before nodes take work.
 - [[Prefill-Decode Disaggregation]] — KV-cache transfer over RDMA.
 - [[Linux Networking Stack]] — The kernel path RDMA bypasses.
+- [[Collective Communication]] — The all-reduce and all-to-all algorithms that run over RDMA between nodes.
