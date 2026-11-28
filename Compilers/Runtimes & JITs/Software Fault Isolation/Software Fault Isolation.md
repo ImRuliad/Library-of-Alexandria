@@ -63,7 +63,7 @@ sources:
   - https://www.phoronix.com/news/Kage-Linux-Driver-Isolation
   - https://lpc.events/event/20/contributions/2398/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -564,3 +564,4 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Memory Models and Pointer Provenance]] — CHERI capabilities make provenance a hardware property.
 - [[Sanitizers]] — ASan, HWASan and MTE: memory-error detection by shadow memory and tags, from testing to production.
 - [[Bounds Check Elimination]] — Proving checks redundant or hoisting them, the compiler side of cheap bounds enforcement.
+- [[Capture Checking and Capabilities]] — Least authority by types instead of by sandbox: object capabilities and Scala's safe mode for agent-written code.

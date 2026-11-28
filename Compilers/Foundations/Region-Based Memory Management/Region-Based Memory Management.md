@@ -390,4 +390,4 @@ Two currents are visible. The first is *checking* becoming more precise and more
 - [[Safepoints and Stack Maps]] — What a collector must know about frames, including frames that hold region or local-stack pointers.
 - [[Software Fault Isolation]] — Memory isolation enforced at run time rather than by types.
 - [[Linear and Uniqueness Types]] — Planned: ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
-- [[Capture Checking and Capabilities]] — Planned: Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"
+- [[Capture Checking and Capabilities]] — Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"

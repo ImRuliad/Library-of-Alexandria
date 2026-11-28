@@ -493,3 +493,4 @@ The handler is just a block label, and the continuation is a typed reference. Bo
 - [[Compiler Pipeline]] — Where CPS conversion or evidence translation runs.
 - [[Green Threads and Virtual Threads]] — Handlers plus a scheduler: Go goroutines, JVM virtual threads and OCaml Eio, and how each grows or copies its stacks.
 - [[Stack Unwinding and Exception Tables]] — DWARF CFI, zero-cost exceptions, and how unwinders follow a fiber to its parent stack.
+- [[Capture Checking and Capabilities]] — How capture sets and boxes keep a handler's capability from escaping its scope, and how Effekt compiles second-class capabilities.

@@ -44,7 +44,7 @@ sources:
   - https://www.ralfj.de/blog/2025/07/07/tree-borrows-paper.html
   - https://www.ralfj.de/blog/2025/12/22/miri.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -662,3 +662,4 @@ Open problems:
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Memory Models and Pointer Provenance]] — The memory model behind NoAlias answers: exposure at casts, `ptrtoaddr`, Tree Borrows and CHERI.
 - [[Sanitizers]] — TypeSanitizer checks the type-based aliasing rules at run time.
+- [[Capture Checking and Capabilities]] — Separation checking and Pony's reference capabilities: alias facts stated in types.

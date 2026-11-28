@@ -680,3 +680,4 @@ quadrantChart
 - [[Safepoints and Stack Maps]] — Scalar-replaced objects must still be described at every safepoint for deopt.
 - [[Green Threads and Virtual Threads]] — Go can move goroutine stacks because escape analysis keeps pointers to stack data on the stack.
 - [[Region-Based Memory Management]] — Type-checked lifetimes for the same goal: Tofte-Talpin regions, Cyclone, Rust lifetimes and OxCaml's `local` stack allocation.
+- [[Capture Checking and Capabilities]] — Non-escape proved by the type checker: Scala capture sets, Effekt's second-class blocks and boxes.
