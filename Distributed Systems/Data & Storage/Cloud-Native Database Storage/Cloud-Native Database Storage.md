@@ -453,5 +453,5 @@ Open problems:
 - [[Distributed SQL]] — Aurora DSQL, where writes scale out instead of going through one primary.
 - [[Sharded Postgres]] — Aurora Limitless and other ways to get more than one writer.
 - [[Hot Keys and Cache Stampedes]] — Cache hit rate as the lever on average latency.
-- [[Serverless Databases]] — Planned: scale to zero and the cold-cache cost of waking up.
+- [[Serverless Databases]] — Scale to zero, in-place autoscaling and the cold-cache cost of waking up.
 - [[Database Branching and Zero-Copy Clones]] — Planned: branches as LSN pointers into a versioned page store.

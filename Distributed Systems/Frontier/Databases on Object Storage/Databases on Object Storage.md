@@ -395,6 +395,6 @@ Open problems:
 - [[Shared Logs]] — Planned: sequencer plus shared storage.
 - [[Cloud-Native Database Storage]] — Page servers and GetPage@LSN in Aurora, Socrates, Taurus, Neon, AlloyDB and HorizonDB.
 - [[Disaggregated LSMs and Compaction Offload]] — Compaction as a service: remote workers, scheduling, zombie results.
-- [[Serverless Databases]] — Planned: scale to zero and branching.
+- [[Serverless Databases]] — Scale to zero, autoscaling and branching for agent-created databases.
 - [[Backup and Point-in-Time Recovery]] — Planned: PITR as a pointer to an older LSN.
 - [[Tail Latency and Hedging]] — Hedged GETs against object-store tails.

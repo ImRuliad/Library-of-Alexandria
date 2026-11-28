@@ -430,3 +430,4 @@ Open problems:
 - [[Containers, Namespaces and cgroups]] — `io.weight`, `io.max` and `io.latency` as container settings.
 - [[Rate Limiting]] — Token and leaky buckets in general (planned).
 - [[HTAP and Workload Isolation]] — Separating analytics from transactions on shared storage (planned).
+- [[Serverless Databases]] — CockroachDB's fair queues and per-tenant CPU token buckets in a shared KV layer.

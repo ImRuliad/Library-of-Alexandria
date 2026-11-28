@@ -130,7 +130,7 @@ timeline
 
 **Commodity rebuilds (published 2020).** CockroachDB replaced TrueTime with hybrid logical clocks plus restarts when clock uncertainty matters, and Raft for Paxos; TiDB built on Percolator's transaction model over a Raft-replicated store, with a central timestamp oracle ([Demirbas on CockroachDB](https://muratbuffalo.blogspot.com/2022/03/cockroachdb-resilient-geo-distributed.html); [TiDB](https://www.cs.purdue.edu/homes/csjgwang/CloudNativeDB/TiDBVLDB20.pdf)). YugabyteDB put PostgreSQL's query layer on Raft-replicated tablets ([Yugabyte docs](https://docs.yugabyte.com/preview/architecture/key-concepts/)).
 
-**[[Disaggregated Systems|Disaggregated]] and serverless (2024–now).** Aurora DSQL split query processing, conflict checking, replication and storage into separate services, buffered all writes until commit, and validated optimistically, so cross-region coordination happens once per transaction ([Brooker, Dec 2024](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes/); [DSQL paper, Jul 2026](https://arxiv.org/abs/2607.13276)).
+**[[Disaggregated Systems|Disaggregated]] and [[Serverless Databases|serverless]] (2024–now).** Aurora DSQL split query processing, conflict checking, replication and storage into separate services, buffered all writes until commit, and validated optimistically, so cross-region coordination happens once per transaction ([Brooker, Dec 2024](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes/); [DSQL paper, Jul 2026](https://arxiv.org/abs/2607.13276)).
 
 ## ***How It Works***
 ---
@@ -291,3 +291,4 @@ Open problems worth tracking:
 - [[Secondary Indexes]] — Why indexes here are global and written in the row's transaction, and what that costs.
 - [[Cluster Metadata and Routing]] — Meta ranges, PD and the gateway caches that route each request to a leaseholder.
 - [[MVCC and Version Garbage Collection]] — GC windows, protected timestamps and service safe points in these systems.
+- [[Serverless Databases]] — CockroachDB's virtual clusters: stateless SQL nodes per tenant over shared KV.

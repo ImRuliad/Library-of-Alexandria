@@ -493,3 +493,4 @@ Open problems worth tracking:
 - [[Cloud-Native Database Storage]] — The log and page tiers in depth: Aurora's consistency points, GetPage@LSN, page partitioning, Taurus and HorizonDB.
 - [[Multi-Tenant Storage QoS]] — Isolating tenants on shared remote flash: ReFlex and Gimbal.
 - [[RDMA and Datacenter Transports]] — One-sided versus RPC designs (FaRM, FaSST, eRPC, Mu) and the lossy multipath transports under them.
+- [[Serverless Databases]] — What the compute/storage split buys: in-place autoscaling, scale to zero and branching.
