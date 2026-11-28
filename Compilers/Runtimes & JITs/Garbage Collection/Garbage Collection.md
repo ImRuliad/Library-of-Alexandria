@@ -265,7 +265,7 @@ Obj *forward(Obj *o, char **free) {
 }
 ```
 
-**Immix** divides the heap into 32 KB blocks of 128-byte lines. Marking records live lines; the allocator bump-allocates into runs of free lines; during a collection it copies objects out of only the most fragmented blocks ([Blackburn & McKinley, 2008](https://www.cs.williams.edu/~dbarowy/cs334s18/assets/immix-pldi-2008.pdf)). **LXR** (PLDI 2022) puts reference counting on top of an Immix heap, reclaiming most memory without copying and using a concurrent trace only as needed to find cyclic garbage; on the Lucene search engine with a generous heap it reported 6x higher throughput and 30x lower 99.9th-percentile latency than Shenandoah in its default configuration ([Zhao, Blackburn & McKinley, 2022](https://arxiv.org/abs/2210.17175v1)).
+**Immix** divides the heap into 32 KB blocks of 128-byte lines. Marking records live lines; the allocator [[Arena and Bump Allocators|bump-allocates]] into runs of free lines; during a collection it copies objects out of only the most fragmented blocks ([Blackburn & McKinley, 2008](https://www.cs.williams.edu/~dbarowy/cs334s18/assets/immix-pldi-2008.pdf)). **LXR** (PLDI 2022) puts reference counting on top of an Immix heap, reclaiming most memory without copying and using a concurrent trace only as needed to find cyclic garbage; on the Lucene search engine with a generous heap it reported 6x higher throughput and 30x lower 99.9th-percentile latency than Shenandoah in its default configuration ([Zhao, Blackburn & McKinley, 2022](https://arxiv.org/abs/2210.17175v1)).
 
 ### Write Barriers and Remembered Sets
 
@@ -476,3 +476,4 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [[Safepoints and Stack Maps]] — Polls, time-to-safepoint, derived pointers and the stack-map formats collectors read.
 - [[Green Threads and Virtual Threads]] — Millions of small stacks: precise maps for copying them, stack chunks as heap objects, and Go's GC-based goroutine leak profile.
 - [[Region-Based Memory Management]] — Freeing whole regions at once instead of tracing; the ML Kit's regions with GC as a fallback (not G1-style heap regions).
+- [[Arena and Bump Allocators]] — TLABs and the bump-pointer fast path, and arenas as the no-tracing alternative.

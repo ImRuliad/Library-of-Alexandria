@@ -504,3 +504,4 @@ The second round of area-team elections (members serve one-year terms) closed on
 - [[Safepoints and Stack Maps]] — `stackmap`, `patchpoint`, `gc.statepoint` and the `.llvm_stackmaps` section.
 - [[Inline Caches and Code Patching]] — How JITs use `llvm.experimental.patchpoint` and `anyregcc` to host inline caches.
 - [[Stack Unwinding and Exception Tables]] — `invoke`, `landingpad`, funclet pads, and the libunwind runtime.
+- [[Arena and Bump Allocators]] — `BumpPtrAllocator`, `SpecificBumpPtrAllocator` and how Clang allocates AST nodes.

@@ -230,7 +230,7 @@ IR'95 runs these checks on each node as the parser creates it ([Click and Palecz
 1. **Constant folding.** A virtual function asks the node whether it computes a constant; if so it is replaced by a constant node.
 2. **Identities.** A virtual `Identity()` returns an existing equivalent node, as in `x - 0` becoming `x`.
 3. **Value numbering.** A hash table keyed by opcode and inputs (the opcode is the address of the class's virtual `Name()` function) finds an existing identical node. Each class supplies its own hash and compare, so `Add` can ignore input order. Nodes that cannot raise exceptions are hashed without their control input, so equal computations in different branches merge.
-4. **Cheap undo.** Arena allocation makes "build, then discard because a better node exists" nearly free: deleting the most recently allocated node just pushes the high-water mark back.
+4. **Cheap undo.** [[Arena and Bump Allocators|Arena allocation]] makes "build, then discard because a better node exists" nearly free: deleting the most recently allocated node just pushes the high-water mark back.
 
 Because the rest of the program has not been parsed yet, these optimizations are **pessimistic** and look through a small window; the paper calls them essentially a local, peephole analysis. That was enough: on 52 mostly-FORTRAN routines, the peephole pass "saved 6.3% on total compile times" by shrinking what later passes see, and the paper concludes that "most constants and common subexpressions are easy to find" ([IR'95](https://bernsteinbear.com/assets/img/click-ssa.pdf)).
 
@@ -525,3 +525,4 @@ Open problems:
 - [[Compiler Testing and Fuzzing]] — Graph-invariant checkers like C2's catch malformed IR early.
 - [[Lexing and Parsing]] — Sea of nodes is built directly by the parser with peepholes applied.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — How Truffle turns an AST interpreter into Graal IR by partial evaluation.
+- [[Arena and Bump Allocators]] — Why graph IRs live in arenas and V8's zones.

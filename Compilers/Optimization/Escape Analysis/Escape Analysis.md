@@ -104,7 +104,7 @@ updated: 2026-11-28
 ---
 *Languages with garbage collection make every object a heap object by default, and many of those objects are tiny, short-lived temporaries. Escape analysis is how a compiler proves that a temporary does not need the heap, so the abstraction (an iterator, a boxed integer, a `Point`) costs nothing at run time.*
 
-Look at what a heap allocation costs in a managed runtime: bump-pointer allocation in a thread-local buffer, header initialization, field zeroing, later a share of garbage collection work proportional to allocation rate, plus [[Pointer and Alias Analysis|aliasing]] uncertainty that blocks other optimizations because the fields now live in memory. A `new Point(x, y)` that is created, read twice and dropped pays all of that for nothing.
+Look at what a heap allocation costs in a managed runtime: [[Arena and Bump Allocators|bump-pointer allocation]] in a thread-local buffer, header initialization, field zeroing, later a share of garbage collection work proportional to allocation rate, plus [[Pointer and Alias Analysis|aliasing]] uncertainty that blocks other optimizations because the fields now live in memory. A `new Point(x, y)` that is created, read twice and dropped pays all of that for nothing.
 
 Programmers in these languages are encouraged to write such code: small immutable value-like objects, lambdas, iterators, `Optional`, boxed numbers in generic collections, defensive copies. The Oracle HotSpot documentation's own example is a getter that returns a defensive copy of a `Person`, which the compiler can eliminate when the caller never lets it escape ([Oracle docs](https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html)). Without escape analysis, that idiomatic style is measurably slower than hand-flattened code.
 
@@ -681,3 +681,4 @@ quadrantChart
 - [[Green Threads and Virtual Threads]] — Go can move goroutine stacks because escape analysis keeps pointers to stack data on the stack.
 - [[Region-Based Memory Management]] — Type-checked lifetimes for the same goal: Tofte-Talpin regions, Cyclone, Rust lifetimes and OxCaml's `local` stack allocation.
 - [[Capture Checking and Capabilities]] — Non-escape proved by the type checker: Scala capture sets, Effekt's second-class blocks and boxes.
+- [[Arena and Bump Allocators]] — The bump-pointer fast path that makes heap allocation cheap, and why Go's arenas blocked stack allocation.

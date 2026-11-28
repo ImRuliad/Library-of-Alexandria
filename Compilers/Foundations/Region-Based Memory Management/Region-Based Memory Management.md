@@ -99,7 +99,7 @@ The other side of the ledger is *space*. A region holds everything until all of 
 
 The same mechanism goes by several names:
 
-- **Arena** (Hanson, Zig, many C++ codebases) and **pool** (Apache) usually mean a programmer-managed region with no safety checks.
+- **Arena** (Hanson, Zig, many C++ codebases) and **pool** (Apache) usually mean a programmer-managed region with no safety checks; [[Arena and Bump Allocators]] covers how they are built and where compilers use them.
 - **Obstack** (GCC) is a region with stack-like partial freeing; Berger et al. count it as a region variant ([OOPSLA 2002](https://people.cs.umass.edu/~emery/pubs/berger-oopsla2002.pdf)).
 - **Region** in the PL literature means a region with a static or dynamic safety argument. In Rust and the NLL RFC, "region" is also the compiler's name for what users call a lifetime ([RFC 2094](https://rust-lang.github.io/rfcs/2094-nll.html)), and that region never frees anything.
 - **Region-based GC** (G1, .NET regions, Immix) is unrelated: it divides the heap into fixed blocks that a tracing collector evacuates. See [[Garbage Collection]].
@@ -392,3 +392,4 @@ Two currents are visible. The first is *checking* becoming more precise and more
 - [[Linear and Uniqueness Types]] — Planned: ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
 - [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes in depth: NLL point sets, Polonius loan sets and the 2026 alpha.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"
+- [[Arena and Bump Allocators]] — The unchecked engineering side: bump pointers, obstacks, pools, LLVM and rustc arenas, Go's arena hold.
