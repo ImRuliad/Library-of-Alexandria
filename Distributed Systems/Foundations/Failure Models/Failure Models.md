@@ -334,4 +334,5 @@ Open problems worth tracking:
 - [[GPU Cluster Infrastructure]] — Failures, stragglers and SDC at AI-training scale, where one fault stops thousands of GPUs.
 - [[Write-Ahead Logging]] — How crash-recovery with stable storage is built, and fsyncgate.
 - [[Fault Injection and Chaos Engineering]] — Injecting the faults a model claims to tolerate, in tests and in production.
+- [[Partial Failure in Shared Memory]] — Partial failure when machines share memory: a crashed host leaves locks, half-done updates and lost cache lines behind in CXL and RDMA pools.
 - [[Fleet Health and Hardware Screening]] — Finding and removing the hardware that produces these faults before it fails a job.

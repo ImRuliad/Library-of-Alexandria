@@ -315,7 +315,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 | RoCE with PFC | Works with existing NICs | Deadlocks, pause storms, head-of-line blocking; heavy tuning |
 | Lossy multipath transports | No PFC, survives loss and path failures | New NICs; competing specs (UEC, Falcon, MetaRoCE, SRD) |
 
-- **Failure semantics of shared memory.** A machine can crash between two one-sided writes, leaving a lock held or a half-applied update in another machine's memory, and nothing on the remote side notices. FaRM handles it with leases plus precise membership and log draining; Mu with permissions. A general answer is open; see [[Partial Failure in Shared Memory]] and [[Failure Models]].
+- **Failure semantics of shared memory.** A machine can crash between two one-sided writes, leaving a lock held or a half-applied update in another machine's memory, and nothing on the remote side notices. FaRM handles it with leases plus precise membership and log draining; Mu with permissions. Fully disaggregated designs recover a crashed client from logs it left in the pool (FUSEE, rTX, Lotus), but a general answer is open; see [[Partial Failure in Shared Memory]] and [[Failure Models]].
 - **Ordering assumptions.** FaRM's ring buffers and lock-free reads rely on how NICs write memory (increasing addresses, cache-line granularity). Out-of-order placement in UET and MetaRoCE changes what a poller can safely assume about partially arrived data; protocols that poll memory need explicit completion signals.
 - **Security.** One-sided access means a valid key grants access to memory with no software check. ReDMArk showed packet injection by impersonation, unauthorized memory access and denial-of-service against InfiniBand-style designs and RDMA NICs ([Rothenberger et al., USENIX Security 2021](https://www.usenix.org/conference/usenixsecurity21/presentation/rothenberger)). Falcon adds PSP encryption to its connections ([Google, 2023](https://cloud.google.com/blog/topics/systems/introducing-falcon-a-reliable-low-latency-hardware-transport/)).
 - **Gray failures.** A misbehaving NIC can pause a whole network (Microsoft) and NIC generations interact badly (Azure). These are classic [[Gray and Fail-Slow Failures]], and [[Fleet Health and Hardware Screening]] runs multi-node RDMA tests for the same reason.
@@ -363,7 +363,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 - [[Disaggregated Systems]] — Remote memory pools and the latency ladder that RDMA sits on.
 - [[CXL Memory Pooling and Sharing]] — The rack-scale load-store alternative measured against RDMA.
 - [[Disaggregated Memory Indexes]] — Planned: B-trees and LSMs built for RDMA and CXL memory pools.
-- [[Partial Failure in Shared Memory]] — Planned: crashed lock holders in RDMA and CXL shared memory.
+- [[Partial Failure in Shared Memory]] — Crashed clients and lock holders in RDMA and CXL shared memory: FUSEE's embedded logs, rTX's repairable lease locks, Lotus's disposable lock tables.
 - [[Distributed Transactions]] — FaRM's optimistic commit in the wider family of commit protocols.
 - [[Raft]] — Replicated in 5.5 µs over eRPC.
 - [[Paxos]] — The protocol Mu runs over RDMA writes.

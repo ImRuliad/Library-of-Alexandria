@@ -414,7 +414,7 @@ Three readings. First, at 10 Gb/s the transfer dominates; from 100 Gb/s on, the 
 
 Open problems worth tracking:
 - **Blast radius.** A shared storage or memory pool is a shared dependency: when it is slow, every compute node attached to it is slow. Slow-but-not-dead storage nodes are exactly the [[Gray and Fail-Slow Failures]] problem, and Aurora's quorum writes exist partly to ride out such nodes ([[Replication]]).
-- **Failure semantics for memory.** A crashed RDMA memory node or a failed CXL device takes memory with it, which operating systems traditionally treat as fatal. LegoOS estimated better MTTF from splitting components ([Shan et al.](https://www.usenix.org/system/files/osdi18-shan.pdf)), but replicating or recovering pooled memory without a big latency cost is open; see [[Failure Models]].
+- **Failure semantics for memory.** A crashed RDMA memory node or a failed CXL device takes memory with it, which operating systems traditionally treat as fatal. LegoOS estimated better MTTF from splitting components ([Shan et al.](https://www.usenix.org/system/files/osdi18-shan.pdf)), but replicating or recovering pooled memory without a big latency cost is open; see [[Failure Models]]. What a crashed *client* leaves behind in a memory pool (locks, half-done updates) is in [[Partial Failure in Shared Memory]].
 - **Sharing, not just pooling.** CXL 3.x memory sharing allows several hosts to access the same bytes, but coherence across hosts and failure handling for shared regions are early. Most real use is expansion or pooling.
 - **Emulation vs reality.** Much CXL research used remote NUMA nodes to emulate CXL; real devices differ by up to 26% in latency and widely in bandwidth ([Sun et al.](https://arxiv.org/pdf/2303.15375)), so older results need re-checking on hardware.
 - **Network is now the bottleneck again.** One SSD can fill a 56 Gb/s link ([Haas and Leis](https://www.vldb.org/pvldb/vol16/p2090-haas.pdf)); 800 Gb/s NICs move the wall but don't remove it. Designs keep minimizing bytes on the wire (log shipping, pushdown, compression).
@@ -480,6 +480,7 @@ Open problems worth tracking:
 - [[Gray and Fail-Slow Failures]] — Slow shared storage or memory slows every attached node.
 - [[Silent Data Corruption]] — More tiers, more places for pages and logs to diverge.
 - [[Cluster Scheduling]] — Placing compute next to its cached data.
+- [[Partial Failure in Shared Memory]] — Recovering locks and half-done updates left in a memory pool by a crashed host or client.
 - [[CXL Memory Pooling and Sharing]] — Multi-host CXL: pod topologies (Octopus), coherence limits, partial failure, databases on a CXL pod.
 - [[Overcommit and Vertical Autoscaling]] — The other answer to stranded and idle memory: oversell it, offload it, or shrink the request (Coach, TMO).
 - [[GPU Cluster Infrastructure]] — Prefill/decode pools and KV cache transfer fabrics.

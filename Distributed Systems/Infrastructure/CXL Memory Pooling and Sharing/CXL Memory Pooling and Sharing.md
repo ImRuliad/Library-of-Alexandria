@@ -35,6 +35,9 @@ sources:
   - https://lpc.events/event/19/contributions/2178/attachments/1843/4003/famfs-lpc-2025.pdf
   - https://lwn.net/Articles/1085643/
   - https://phoronix.com/news/Linux-7.4-CXL
+  - https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf
+  - https://www.cs.utexas.edu/users/witchel/pubs/ni26asplos-cxlalloc.pdf
+  - https://huilucs.github.io/pubs/aep.pdf
   - https://futurumgroup.com/insights/marvell-scales-ai-memory-to-48tb-behind-a-single-cxl-switch-at-fms-2026/
 created: 2026-11-28
 updated: 2026-11-28
@@ -244,7 +247,7 @@ Flushing makes shared CXL **2.8x** slower; on this PCIe 4.0 prototype it beats T
 
 ### Partial Failure: Shared Memory Is a Distributed System
 
-In one process, a crash takes everything with it. In a CXL pod, a host can die while the memory, and the other hosts, keep running. Whatever it was in the middle of stays in shared memory. This is the [[Failure Models|partial failure]] problem, now at load-store granularity.
+In one process, a crash takes everything with it. In a CXL pod, a host can die while the memory, and the other hosts, keep running. Whatever it was in the middle of stays in shared memory. This is the [[Failure Models|partial failure]] problem, now at load-store granularity; the full treatment, including RDMA memory pools, is in [[Partial Failure in Shared Memory]].
 
 **What can go wrong.** A host holds a lock in shared memory and crashes: everyone else blocks forever, the reason [[Leases and Fencing]] exist. A host passes an object reference to another host and crashes: free it and the other host has a dangling pointer; don't free it and it may leak forever ([CXL-SHM](https://madsys.cs.tsinghua.edu.cn/publication/partial-failure-resilient-memory-management-system-for-cxl-based-distributed-shared-memory/SOSP23-zhang.pdf)).
 
@@ -257,7 +260,9 @@ In one process, a crash takes everything with it. In a CXL pod, a host can die w
 
 It ran on real CXL 2.0 hardware (two hosts, one shared device) with software cache invalidation, recovered about **23.5 million objects per second**, and found no leaks, double frees or wild pointers across 100,000+ fault-injection runs. Its pass-by-reference RPC reached 3.8 to 4.6 times the throughput of RDMA RPC for 64-byte payloads, because nothing is copied.
 
-**Most others assume fail-stop.** Tigon and MEGALON treat any host or memory failure as a whole-pod failure and recover from logs or disk ([Tigon](https://dx-tang.github.io/paper/tigon-osdi25.pdf); [MEGALON](https://www.usenix.org/system/files/osdi26-hu-jiyu.pdf)). Pasha's authors name the goal they haven't reached: a dead process should recover and rejoin (they estimate 1 to 15 ms restart, about 10 ms recovery) while the rest stay up, which needs non-blocking structures or lock ownership plus logs ([Pasha slides](https://www.cs.utexas.edu/~vijay/slides/pasha-slides.pdf)).
+**Later CXL work** added recoverable locks with owner generations and heartbeat-based failure detection for a whole pod ([Lupin, DIMES 2024](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)), a lock-free crash-safe allocator ([cxlalloc, ASPLOS 2026](https://www.cs.utexas.edu/users/witchel/pubs/ni26asplos-cxlalloc.pdf)) and kernel-deferred process termination ([AEP, EuroSys 2026](https://huilucs.github.io/pubs/aep.pdf)); see [[Partial Failure in Shared Memory]].
+
+**Most databases still assume fail-stop.** Tigon and MEGALON treat any host or memory failure as a whole-pod failure and recover from logs or disk ([Tigon](https://dx-tang.github.io/paper/tigon-osdi25.pdf); [MEGALON](https://www.usenix.org/system/files/osdi26-hu-jiyu.pdf)). Pasha's authors name the goal they haven't reached: a dead process should recover and rejoin (they estimate 1 to 15 ms restart, about 10 ms recovery) while the rest stay up, which needs non-blocking structures or lock ownership plus logs ([Pasha slides](https://www.cs.utexas.edu/~vijay/slides/pasha-slides.pdf)).
 
 **The pool itself can fail too.** Pond limits blast radius by not interleaving a host's memory across controllers: a controller failure hits only VMs with memory on that controller, and a Pool Manager failure blocks reallocation but not the data path ([Pond §4.2](https://arxiv.org/pdf/2203.00241)). That is [[Zonal Isolation and Cell-Based Architecture|cell thinking]] at rack scale.
 
@@ -292,7 +297,7 @@ Two caveats apply to the whole table. Tigon, Pasha and MEGALON were evaluated on
 
 famfs is worth knowing because it is the first mainstream-kernel answer to "Linux cannot online memory shared with other hosts": format the shared DAX device as a file system, let one master node create pre-allocated files, and let every host `mmap` them. It targets mostly static data loaded once and read by many hosts (Micron showed a 4.6 TB graph analysed across four nodes); for writes, "the application is responsible" ([LPC 2025 slides](https://lpc.events/event/19/contributions/2178/attachments/1843/4003/famfs-lpc-2025.pdf); [LWN](https://lwn.net/Articles/1082687/)).
 
-**Research.** Octopus (NSDI 2026) moved the topology question from "how big a switch" to "how sparse a graph." MEGALON (OSDI 2026) moved the coherence question from "fit all metadata in the coherent region" to "keep only per-object coherence records there." Partial-failure tolerance beyond CXL-SHM's allocator is still mostly an open problem.
+**Research.** Octopus (NSDI 2026) moved the topology question from "how big a switch" to "how sparse a graph." MEGALON (OSDI 2026) moved the coherence question from "fit all metadata in the coherent region" to "keep only per-object coherence records there." Partial-failure tolerance now covers allocators (CXL-SHM, cxlalloc, AEP) and locks (Lupin) in research prototypes; general data structures and databases that survive one host's crash are still open ([[Partial Failure in Shared Memory]]).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -310,7 +315,7 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 
 **Open problems.**
 
-- **Partial failure at load-store speed.** Locks, references and half-written records left by a dead host. Leases need a clock or a fencing check on the access path ([[Leases and Fencing]]); CXL-SHM's era-based approach covers memory management, not general data structures.
+- **Partial failure at load-store speed.** Locks, references and half-written records left by a dead host. Leases need a clock or a fencing check on the access path ([[Leases and Fencing]]); CXL-SHM, cxlalloc and AEP cover memory management, not general data structures; see [[Partial Failure in Shared Memory]].
 - **How big is the coherent region, really?** Every design is tuned for "tens to hundreds of MB," an estimate, not a measured product.
 - **Emulation gap.** Most sharing results run on one machine pretending to be several. Earlier CXL measurements found NUMA-based emulation off by 35% to 3x on plain loads ([Sun et al., MICRO 2023](https://arxiv.org/pdf/2303.15375)); inter-host coherence costs are likely worse.
 - **Is pooling worth the box?** Octopus models a 3% capex saving, but a switched design *increases* capex by 3.3% against servers with no CXL ([Octopus](https://arxiv.org/html/2501.09020v3)). Savings depend entirely on topology and on how much memory workloads let you pool.
@@ -334,6 +339,9 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 **Sharing and failure**
 - [Revisiting Distributed Memory in the CXL Era](https://www.sigops.org/2024/revisiting-distributed-memory-in-the-cxl-era/): Teng Ma and Mingxing Zhang, SIGOPS blog, Jan 2024.
 - [Partial Failure Resilient Memory Management System for (CXL-based) Distributed Shared Memory](https://madsys.cs.tsinghua.edu.cn/publication/partial-failure-resilient-memory-management-system-for-cxl-based-distributed-shared-memory/SOSP23-zhang.pdf): Zhang et al., Tsinghua, Alibaba, Intel, SOSP 2023.
+- [Lupin: Tolerating Partial Failures in a CXL Pod](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf): Zhu et al., UT Austin, DIMES 2024.
+- [Cxlalloc: Safe and Efficient Memory Allocation for a CXL Pod](https://www.cs.utexas.edu/users/witchel/pubs/ni26asplos-cxlalloc.pdf): Ni, Sun, Zhu and Witchel, ASPLOS 2026.
+- [AEP: Achieving Hierarchical Fault Tolerance in DSM Through Atomic Execution Protection](https://huilucs.github.io/pubs/aep.pdf): Wang et al., EuroSys 2026.
 - [cMPI: Using CXL Memory Sharing for MPI One-Sided and Two-Sided Inter-Node Communications](https://arxiv.org/pdf/2510.05476): Wang et al., SC 2025.
 
 **Databases on a pod**
@@ -356,6 +364,7 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 - [[Disaggregated Systems]] — The wider split of compute, memory and storage; CXL deployments (Azure, PolarDB, Marvell).
 - [[NUMA]] — How pool memory appears to a host: a CPU-less node.
 - [[Failure Models]] — Fail-stop vs partial failure, the core question for shared pools.
+- [[Partial Failure in Shared Memory]] — Crashed lock holders, half-done updates and lost cache lines in CXL and RDMA shared memory.
 - [[Leases and Fencing]] — What a crashed lock holder in shared memory needs.
 - [[Distributed Transactions]] — The two-phase commit that CXL-pod databases replace with shared-memory locks.
 - [[Consistency Models]] — What "every host sees the latest write" means, and what software coherence weakens.
