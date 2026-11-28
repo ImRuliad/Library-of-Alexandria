@@ -528,3 +528,4 @@ Open problems:
 - [[Sea of Nodes]] — Planned: Thorin and MimIR are higher-order CPS IRs in sea-of-nodes form.
 - [[Dependent and Refinement Types]] — Types that depend on values, and SMT-checked refinements.
 - [[Effect Handlers and Delimited Continuations]] — CPS is one of four ways to implement handlers; fibers, evidence passing and stack copying are the others.
+- [[Control-Flow Analysis for Higher-Order Programs]] — Shivers's CFA runs on CPS, where every control transfer is a call.

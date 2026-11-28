@@ -158,7 +158,7 @@ $$\mathrm{pts}(p) \cap \mathrm{pts}(q) = \emptyset \implies \text{NoAlias}(p, q)
 | Knob | Insensitive version | Sensitive version | Cost |
 |---|---|---|---|
 | **Flow** | One points-to set per variable for the whole program | One set per variable per program point (respects order of statements, kills on strong update) | Sets per point; usually done sparsely on SSA |
-| **Context** | One analysis of each function, results merged across all callers | Function analyzed separately per call string (k-CFA) or per receiver object (object sensitivity) | Can blow up exponentially with k |
+| **Context** | One analysis of each function, results merged across all callers | Function analyzed separately per call string ([[Control-Flow Analysis for Higher-Order Programs|k-CFA]]) or per receiver object (object sensitivity) | Can blow up exponentially with k |
 | **Field** | A struct is one blob: `s.f` and `s.g` alias | Each field is its own sub-object | More objects; C casts and pointer arithmetic complicate it |
 | **Heap** | One object for all heap memory | One per allocation site, optionally cloned by context | More objects |
 
@@ -664,3 +664,4 @@ Open problems:
 - [[Sanitizers]] — TypeSanitizer checks the type-based aliasing rules at run time.
 - [[Flow-Sensitive Borrow Checking]] — How rustc proves the exclusivity that `noalias` relies on.
 - [[Capture Checking and Capabilities]] — Separation checking and Pony's reference capabilities: alias facts stated in types.
+- [[Control-Flow Analysis for Higher-Order Programs]] — The same problem for function values: which closures reach each call, and why k-CFA is exponential for closures but polynomial for objects.

@@ -597,3 +597,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Abstract Interpretation]] — Planned: Galois connections, relational domains, widening strategies.
 - [[Pointer and Alias Analysis]] — Planned: field and flow sensitivity, cycle detection, memory SSA.
 - [[Flow-Sensitive Borrow Checking]] — Rust's borrow checker as liveness plus loans-in-scope, and Polonius's Datalog and reachability formulations.
+- [[Control-Flow Analysis for Higher-Order Programs]] — Interprocedural analysis when call targets are themselves data: 0CFA as set constraints, pushdown call/return matching.
