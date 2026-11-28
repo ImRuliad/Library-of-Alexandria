@@ -459,6 +459,6 @@ sequenceDiagram
 - [[Type Systems and Inference]] — Kinds, layouts and levity classify types by representation.
 - [[Closure Conversion and Defunctionalization]] — Typed closure conversion keeps the types needed for unboxed representations.
 - [[Memory Models and Pointer Provenance]] — Niches and null markers are bit-level facts about valid representations.
-- [[Monomorphization]] — Planned: specializing generic code per type, the .NET and Rust answer to boxing in generics.
+- [[Monomorphization]] — Specializing generic code per type, the .NET and Rust answer to boxing in generics.
 - [[Linear and Uniqueness Types]] — Planned: Swift noncopyable types and ownership, which pair with inline storage.
 - [[Concurrency Memory Models]] — Planned: why flattened values may tear under a data race.

@@ -471,4 +471,4 @@ Liu's 2025 *Foundations and Trends* survey ties incremental computation back to 
 - [[Pointer and Alias Analysis]] — Whole-program analyses in Datalog that incremental solvers aim to update after edits.
 - [[Type Systems and Inference]] — ty, Pyrefly and TypeScript's checkers, built around incremental re-checking.
 - [[Compiler Testing and Fuzzing]] — Checking that incremental output matches a clean build.
-- [[Monomorphization]] — Planned: why generic instantiation spreads one edit across many crates.
+- [[Monomorphization]] — Why generic instantiation spreads one edit across many crates.

@@ -92,7 +92,7 @@ updated: 2026-11-28
 - **What it does for a compiler.** Types rule out whole classes of crashes, pick which code runs (overloads, trait methods), fix data layout and calling conventions, and give the optimizer facts it would otherwise have to prove. Everything after the front end in the [[Compiler Pipeline]] consumes the typed program.
 - **Hindley-Milner (HM).** Generate equations between type variables, solve them by *unification*, and generalize at `let`. It infers the most general type of any well-typed ML program with no annotations at all ([Damas & Milner, POPL 1982](https://classes.cs.uchicago.edu/archive/2012/spring/22300-1/papers/Damas-Milner.pdf)).
 - **Bidirectional / local inference.** Push known types *down* into expressions (checking) and pull types *up* out of them (synthesis), using only nearby information ([Pierce & Turner, TOPLAS 2000](https://www.cis.upenn.edu/%7Ebcpierce/papers/lti-toplas.pdf); [Dunfield & Krishnaswami survey](https://arxiv.org/abs/1908.05839)). Rust, Swift, Kotlin, TypeScript and Scala 3 all take this road because it copes with subtyping, overloading and higher-rank types where full HM can't, and errors stay local.
-- **Generics cost something.** Monomorphization (Rust, C++) gives fast code but more compile time and binary size; erasure (Java, TypeScript) gives one copy and no runtime type info; dictionary passing (Haskell, unspecialized Swift) gives one copy plus indirect calls.
+- **Generics cost something.** [[Monomorphization]] (Rust, C++) gives fast code but more compile time and binary size; erasure (Java, TypeScript) gives one copy and no runtime type info; dictionary passing (Haskell, unspecialized Swift) gives one copy plus indirect calls.
 - **As of November 2026:** Rust's new trait solver is on by default in nightly and heading for stabilization; TypeScript 7.0 shipped as a Go port about 10x faster than 6.0; Astral's ty (beta) and Meta's Pyrefly (1.0) are Rust-written Python checkers; Swift 6.3 and 6.4 rebuilt how the expression solver orders and prunes overload choices.
 
 ## ***The Problem***
@@ -468,6 +468,7 @@ Open problems:
 - [[Dataflow Analysis]] — Flow-sensitive narrowing is a dataflow problem over the CFG.
 - [[Classic Optimizations]] — Inlining and specialization that monomorphization enables.
 - [[Linking and LTO]] — Duplicate generic instances across compilation units.
+- [[Monomorphization]] — How Rust, C++, MLton, .NET, Go, Swift and GHC actually compile generic code, and what each choice costs.
 - [[LLVM]] — A typed low-level IR fed by many front ends.
 - [[MLIR]] — Dialects with their own type systems and verifiers.
 - [[JIT Compilation]] — Recovering types at run time for dynamic languages.

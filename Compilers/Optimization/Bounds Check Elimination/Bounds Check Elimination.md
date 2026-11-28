@@ -518,5 +518,5 @@ Wasmtime's default 4 GiB reservation plus a 32 MiB guard "allows eliminating alm
 - [[Undefined Behavior and Compiler Semantics]] — What happens in C and C++ when no check exists.
 - [[Dependent and Refinement Types]] — Types that prove indices in range so no check is emitted.
 - [[Translation Validation]] — Checking that an optimizer's removal of a check was sound.
-- [[Monomorphization]] — Planned: specialization that exposes constant lengths to the prover.
+- [[Monomorphization]] — Specialization that exposes constant lengths to the prover.
 - [[On-Stack Replacement]] — Entering an optimized, check-free loop mid-execution.
