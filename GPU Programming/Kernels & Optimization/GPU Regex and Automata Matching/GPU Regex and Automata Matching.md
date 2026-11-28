@@ -455,3 +455,4 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 - [[GPUDirect RDMA and Storage]] — Getting packets and files onto the GPU without a PCIe round trip.
 - [[ROCm and HIP]] — hipDF's regex string methods on AMD.
 - [[Tokenization and Embeddings]] — Regex pre-tokenization in LLM tokenizers.
+- [[GPU Tokenization for LLMs]] — Pre-tokenizer regexes compiled to per-position boundary predicates on the GPU.

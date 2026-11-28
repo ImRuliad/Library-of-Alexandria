@@ -438,3 +438,4 @@ The October 2026 scaling study (East China Normal and Fudan, 200M to 3B) gives t
 - [[Attention]] — Its cost grows with sequence length, which is what larger vocabularies shrink.
 - [[KV Cache]] — Fewer tokens per document means a smaller cache.
 - [[Mixture of Experts]] — DeepSeek-V3 config used here for its 129,280-entry vocabulary; MoE models still pay full embedding cost.
+- [[GPU Tokenization for LLMs]] — Running BPE and WordPiece on the GPU, and why tokenization now matters for TTFT.
