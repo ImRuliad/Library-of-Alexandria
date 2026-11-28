@@ -476,7 +476,7 @@ The store `*t = 7` may touch `b` or `c` but never `a`; only `a` escapes into `si
 
 ### Rust's &mut as noalias
 
-*Rust's borrow checker guarantees that a live `&mut T` is the only way to reach its target, which is exactly what LLVM's `noalias` means; emitting it was easy, but it took years because it exposed LLVM bugs that C code rarely triggered.*
+*Rust's [[Flow-Sensitive Borrow Checking|borrow checker]] guarantees that a live `&mut T` is the only way to reach its target, which is exactly what LLVM's `noalias` means; emitting it was easy, but it took years because it exposed LLVM bugs that C code rarely triggered.*
 
 Real output, rustc 1.97.0 at `-C opt-level=2`:
 
@@ -662,4 +662,5 @@ Open problems:
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Memory Models and Pointer Provenance]] — The memory model behind NoAlias answers: exposure at casts, `ptrtoaddr`, Tree Borrows and CHERI.
 - [[Sanitizers]] — TypeSanitizer checks the type-based aliasing rules at run time.
+- [[Flow-Sensitive Borrow Checking]] — How rustc proves the exclusivity that `noalias` relies on.
 - [[Capture Checking and Capabilities]] — Separation checking and Pony's reference capabilities: alias facts stated in types.

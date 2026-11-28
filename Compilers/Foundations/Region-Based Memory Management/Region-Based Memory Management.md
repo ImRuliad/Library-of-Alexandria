@@ -289,7 +289,7 @@ fn get_default<'r, K: Hash + Eq + Copy, V: Default>(
 }
 ```
 
-Because the returned reference must live for `'r`, NLL keeps the first borrow alive across the whole function, including the `None` arm where no reference from it exists. Polonius alpha accepts this because it checks outlives relationships flow-sensitively ([Rust blog, Aug 2026](https://blog.rust-lang.org/2026/08/04/enabling-polonius-alpha-on-nightly)). In region terms, Polonius lets a region be a *different* set of loans at different program points, which the Tofte-Talpin stack discipline never needed because its regions were lexical.
+Because the returned reference must live for `'r`, NLL keeps the first borrow alive across the whole function, including the `None` arm where no reference from it exists. [[Flow-Sensitive Borrow Checking|Polonius alpha]] accepts this because it checks outlives relationships flow-sensitively ([Rust blog, Aug 2026](https://blog.rust-lang.org/2026/08/04/enabling-polonius-alpha-on-nightly)). In region terms, Polonius lets a region be a *different* set of loans at different program points, which the Tofte-Talpin stack discipline never needed because its regions were lexical.
 
 ### OxCaml - Locality as a Mode
 
@@ -390,4 +390,5 @@ Two currents are visible. The first is *checking* becoming more precise and more
 - [[Safepoints and Stack Maps]] — What a collector must know about frames, including frames that hold region or local-stack pointers.
 - [[Software Fault Isolation]] — Memory isolation enforced at run time rather than by types.
 - [[Linear and Uniqueness Types]] — Planned: ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
+- [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes in depth: NLL point sets, Polonius loan sets and the 2026 alpha.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"

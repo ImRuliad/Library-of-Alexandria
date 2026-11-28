@@ -106,7 +106,7 @@ Lowering too early fails the other way: once a loop nest is branches or a tensor
 | Level | Keeps | Typical passes | Examples |
 |---|---|---|---|
 | **AST** | Syntax, scopes, nesting | Name resolution, [[Type Systems and Inference\|type checking]] | Clang AST, rustc HIR. See [[Lexing and Parsing]] |
-| **High-level IR** | Language semantics: ownership, generics, dispatch | Borrow checking, definite initialization, devirtualization | Swift SIL, Rust MIR, ClangIR |
+| **High-level IR** | Language semantics: ownership, generics, dispatch | [[Flow-Sensitive Borrow Checking\|Borrow checking]], definite initialization, devirtualization | Swift SIL, Rust MIR, ClangIR |
 | **Mid-level IR** | Language-neutral ops, CFG, SSA, typed memory | [[Classic Optimizations]], [[Loop Optimizations]], [[Vectorization]] | LLVM IR, GIMPLE, Cranelift CLIF |
 | **Machine IR** | Target instructions, virtual then physical registers | [[Instruction Selection]], scheduling, [[Register Allocation]] | LLVM Machine IR, GCC RTL, WebKit Air |
 | **Assembly / object** | Encodings, relocations | Assembling, [[Linking and LTO\|linking]] | See [[Compiler, Assembler, Linker, and Loader]] |
@@ -499,4 +499,5 @@ Status per that post: Turbofan's whole JavaScript backend and the whole Wasm pip
 - [[Compiler, Assembler, Linker, and Loader]] — The C build stages below the IR.
 - [[Sea of Nodes]] — Planned: Click's IR, HotSpot C2, Graal and V8's departure in depth.
 - [[CPS and ANF]] — Planned: functional-compiler IRs, join points and contification.
+- [[Flow-Sensitive Borrow Checking]] — The analysis MIR was built to make possible.
 - [[Irreducible Control Flow]] — Why structured IRs need multi-entry loops rewritten first.

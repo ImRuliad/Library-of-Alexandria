@@ -387,7 +387,7 @@ Lower down the types get simpler but don't vanish: [[LLVM]] IR and [[MLIR]] valu
 - **History.** Work began at the end of 2022; coherence checking has used the new solver since Rust 1.84 (late 2024), and it replaced `chalk` in rust-analyzer ([Rust project goal](https://goals.rust-lang.org/2026/next-solver.html)).
 - **August 2026.** Enabled by default on nightly. The team calls it "the largest single change to the Rust compiler since its initial release"; it fixes more than 200 tracked issues, reworks opaque (`impl Trait`) types, and is the prerequisite for fixing "the remaining type system unsoundnesses" and for TAIT and RTN ([Rust Blog, Aug 2026](https://blog.rust-lang.org/2026/08/21/enabling-next-solver-on-nightly/)). On the top 20,000 crates performance was "effectively the same" for nearly all; `datafusion` compiles over 8x faster.
 - **Remaining issues.** Memory use is effectively quadratic in nested goals for deep auto-trait proofs (`bevy_render`, `zerocopy`), with one reproducer still running out of memory ([goal tracking issue](https://github.com/rust-lang/rust-project-goals/issues/113)). The stabilization report lists 413 crater failures, 114 non-spurious, and mixed performance: 422 of the top 10k crates over 10% slower and 96 over 10x faster ([stabilization report](https://github.com/rust-lang/trait-system-refactor-initiative/blob/main/notes/stabilization-report/meta.md)).
-- **Timing.** At the 6 October 2026 types-team meeting the plan was to start the final comment period soon and aim for Rust 1.101 (shipping just before Christmas 2026), with "a couple of soundness issues" still open and Polonius readiness tied in ([types meeting notes](https://hackmd.io/@rust-types-team/SJQA-dGsGg)). I could not confirm from an official source that the FCP has started or finished.
+- **Timing.** At the 6 October 2026 types-team meeting the plan was to start the final comment period soon and aim for Rust 1.101 (shipping just before Christmas 2026), with "a couple of soundness issues" still open and [[Flow-Sensitive Borrow Checking|Polonius]] readiness tied in ([types meeting notes](https://hackmd.io/@rust-types-team/SJQA-dGsGg)). I could not confirm from an official source that the FCP has started or finished.
 
 ### TypeScript 7 in Go
 
@@ -479,4 +479,5 @@ Open problems:
 - [[Dependent and Refinement Types]] — Planned: Lean, Idris, Agda and LiquidHaskell in depth.
 - [[Effect Types]] — Extending HM with effect rows, Boolean effects or capabilities, and generalizing only total expressions.
 - [[Language Servers and IDE Tooling]] — Incremental, error-tolerant front ends behind editors.
+- [[Flow-Sensitive Borrow Checking]] — Rust's region inference and borrow checking, from NLL to Polonius.
 - [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.

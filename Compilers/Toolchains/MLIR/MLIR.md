@@ -105,7 +105,7 @@ LLVM's abstraction suits C-like code, but loop nests have become branches, tenso
 | Project | Private IR | Why it needed one |
 |---|---|---|
 | Swift | SIL | Definite initialization, ARC optimization, devirtualization |
-| Rust | MIR | Borrow checking, drop elaboration |
+| Rust | MIR | [[Flow-Sensitive Borrow Checking\|Borrow checking]], drop elaboration |
 | Flang (Fortran) | FIR, later HLFIR | Array semantics, descriptors, dispatch tables for devirtualization |
 | TensorFlow | TF Graph, XLA HLO, TPU IR, TF Lite, Grappler, TensorRT, nGraph, NNAPI, Core ML | Graph fusion, layout and device placement |
 

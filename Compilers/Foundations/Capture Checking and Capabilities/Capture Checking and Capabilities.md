@@ -439,4 +439,4 @@ The pattern across 2026 is that the motivation shifted. The 2023 papers sold cap
 - [[Green Threads and Virtual Threads]] — Async capabilities like Scala's `Async` and the function-colouring problem.
 - [[Dependent and Refinement Types]] — Another way to put more program facts into types.
 - [[Linear and Uniqueness Types]] — Planned: the ownership end of the spectrum that Capybara and Pony's `iso` approach.
-- [[Flow-Sensitive Borrow Checking]] — Planned: Rust's lifetimes as CFG point sets, the flow-sensitive alternative to separation checking.
+- [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes as CFG point sets, the flow-sensitive alternative to separation checking.
