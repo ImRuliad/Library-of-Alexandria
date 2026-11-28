@@ -440,3 +440,4 @@ The pattern across 2026 is that the motivation shifted. The 2023 papers sold cap
 - [[Dependent and Refinement Types]] — Another way to put more program facts into types.
 - [[Linear and Uniqueness Types]] — The ownership end of the spectrum that Capybara and Pony's `iso` approach.
 - [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes as CFG point sets, the flow-sensitive alternative to separation checking.
+- [[View Types and Place-Based Lifetimes]] — Rust's plan to name borrowed places in types, close kin to naming captured capabilities.

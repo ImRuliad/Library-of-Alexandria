@@ -551,5 +551,5 @@ Two currents are visible. First, **linearity is coming back as an opt-in on top 
 - [[Sanitizers]] — Run-time detection of the use-after-free and double free these types rule out statically.
 - [[Pointer and Alias Analysis]] — The optimizer's inferred aliasing facts; uniqueness is a declared one.
 - [[Typestate and Session Types]] — Planned: protocols in types, built on linear resources (Idris 2's session types, Rust typestate).
-- [[View Types and Place-Based Lifetimes]] — Planned: Rust's next step for partial borrows, compared with Hylo and Swift's value semantics.
+- [[View Types and Place-Based Lifetimes]] — Rust's next step for partial borrows, compared with Hylo and Swift's value semantics.
 - [[Tail Recursion Modulo Cons]] — Planned: destination-passing style, which needs unique holes to write into.

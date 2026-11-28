@@ -391,5 +391,6 @@ Two currents are visible. The first is *checking* becoming more precise and more
 - [[Software Fault Isolation]] — Memory isolation enforced at run time rather than by types.
 - [[Linear and Uniqueness Types]] — Ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
 - [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes in depth: NLL point sets, Polonius loan sets and the 2026 alpha.
+- [[View Types and Place-Based Lifetimes]] — Lifetimes that name places (`'self.text`) instead of regions, and why that enables internal references.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"
 - [[Arena and Bump Allocators]] — The unchecked engineering side: bump pointers, obstacks, pools, LLVM and rustc arenas, Go's arena hold.
