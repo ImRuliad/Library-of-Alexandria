@@ -301,7 +301,7 @@ DHS's Resilient PNT Conformance Framework gives a vocabulary for how a timing sy
 
 Mapped to a data center:
 
-- **Diversity at the top.** Two constellations plus authenticated data, a terrestrial source (time over fibre from a national lab, eLoran where it exists), and atomic holdover. The UK's 2025 package funds eLoran (£71m), a distributed National Timing Centre run by NPL (£68m) and interference monitoring (£13m), citing an estimated £1.4bn cost of a 24-hour GNSS outage ([GOV.UK](https://www.gov.uk/government/news/landmark-government-investment-to-safeguard-the-essential-signals-we-all-rely-on)).
+- **Diversity at the top.** Two constellations plus authenticated data, a terrestrial source (time over fibre from a national lab, often over [[White Rabbit and Sub-Nanosecond Timing]], eLoran where it exists), and atomic holdover. The UK's 2025 package funds eLoran (£71m), a distributed National Timing Centre run by NPL (£68m) and interference monitoring (£13m), citing an estimated £1.4bn cost of a 24-hour GNSS outage ([GOV.UK](https://www.gov.uk/government/news/landmark-government-investment-to-safeguard-the-essential-signals-we-all-rely-on)).
 - **Cross-checking, not just failover.** A grandmaster that compares GNSS against its own holdover prediction can notice a spoof that walks time faster than the oscillator could drift.
 - **Independent servers.** Use several operators and networks; counting addresses overstates independence (only 19.7% of active NTP Pool servers are fully independent; [Beverly and Rye](https://arxiv.org/abs/2602.12321)).
 - **Refuse big jumps after boot.** `maxchange` and `minsources` in chrony; step only at startup with `makestep` ([chrony.conf](https://man.archlinux.org/man/chrony.conf.5.txt)).
@@ -380,6 +380,7 @@ Open problems:
 
 - [[Clock Synchronization]] — The overview: offset, delay, strata, error bounds and the short summary of NTS and Roughtime.
 - [[PTP in Practice]] — Grandmasters, GNSS antennas and holdover, the layer GNSS attacks hit.
+- [[White Rabbit and Sub-Nanosecond Timing]] — Time over fibre from national labs and research networks, a terrestrial alternative to GNSS.
 - [[Time in Virtual Machines]] — The hypervisor as one more party that hands the guest its time.
 - [[Time and Clocks]] — HLC, TrueTime and commit wait, which consume the error bound.
 - [[Leases and Fencing]] — Why fencing tokens keep a lying clock from causing split brain.

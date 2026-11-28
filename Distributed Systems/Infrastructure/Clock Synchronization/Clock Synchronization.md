@@ -344,6 +344,7 @@ Open problems worth tracking:
 
 - [[Time and Clocks]] — What systems do with synchronized clocks: HLC, TrueTime, commit wait and uncertainty restarts.
 - [[PTP in Practice]] — Running PTP: profiles, BMCA, transparent vs boundary clocks, holdover, ptp4l and chrony.
+- [[White Rabbit and Sub-Nanosecond Timing]] — Sub-ns time over fibre: SyncE, phase tracking and per-link asymmetry calibration (IEEE 1588 High Accuracy profile).
 - [[Time in Virtual Machines]] — kvmclock, steal time, host PHCs, VMClock and what live migration does to a guest's bound.
 - [[Securing Time]] — Attacks on NTP, PTP and GNSS, and the defenses: NTS, Khronos, Roughtime, OSNMA and resilient timing.
 - [[Leases and Fencing]] — Lease safety depends on a bound on clock rate, which sync provides.
