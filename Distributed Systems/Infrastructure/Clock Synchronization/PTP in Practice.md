@@ -161,7 +161,7 @@ A profile is a contract: every device in the domain agrees on transport, rates, 
 | Profile | Transport and delay | Election | Used for |
 |---|---|---|---|
 | **IEEE 1588 default** | Multicast over Ethernet or IP; Sync and Delay_Req at 1 Hz. | Standard BMCA, permissive. | Labs and proofs of concept; rarely right for production ([Timebeat](https://timebeat.app/learn/ptp-profile-selection)). |
-| **High Accuracy ([[White Rabbit and Sub-Nanosecond Timing|White Rabbit]])** | Default-profile compatible, plus Layer-1 syntonization, asymmetry and hardware-delay calibration. | Fixed port roles can enforce the topology. | Sub-ns timing in calibrated networks (accelerators, research) ([OHWR](https://ohwr.org/project/wr-std/wikis/wrin1588), [OCP](https://www.opencompute.org/wp-content/uploads/2026/10/White-Paper-Time-Synchronization-in-AI-Distributed-Infrastructure-v0.9.1.pdf)). |
+| **High Accuracy ([[White Rabbit and Sub-Nanosecond Timing\|White Rabbit]])** | Default-profile compatible, plus Layer-1 syntonization, asymmetry and hardware-delay calibration. | Fixed port roles can enforce the topology. | Sub-ns timing in calibrated networks (accelerators, research) ([OHWR](https://ohwr.org/project/wr-std/wikis/wrin1588), [OCP](https://www.opencompute.org/wp-content/uploads/2026/10/White-Paper-Time-Synchronization-in-AI-Distributed-Infrastructure-v0.9.1.pdf)). |
 | **ITU-T G.8275.1** (full timing support) | Layer-2 multicast; every hop a boundary or transparent clock; Announce 1/s, Sync and Delay_Req 16/s. | Alternate BMCA; priority1 fixed at 128 so clockClass and accuracy decide. | 5G fronthaul and O-RAN, mobile backhaul, targets of ±1.5 µs or ±1.1 µs ([Timebeat](https://timebeat.app/learn/ptp-profile-selection)). |
 | **ITU-T G.8275.2** (partial timing support) | Unicast over IP, crosses PTP-unaware routers. | Alternate BMCA. | Backhaul over third-party transport; less accurate because hops aren't corrected ([Timebeat](https://timebeat.app/learn/ptp-profile-selection)). |
 | **SMPTE ST 2059-2** | IP multicast, about 8 Sync and 8 Delay_Req per second. | Tuned for one stable grandmaster plus a backup. | IP broadcast studios (ST 2110), AES67 audio ([Timebeat](https://timebeat.app/learn/ptp-profile-selection)). |
@@ -332,7 +332,7 @@ One hardware limit to remember: a NIC's timestamp buffer may hold only 128 packe
 | Better than NTP with no new switches | chrony with `hwtimestamp` and `xleave`, or G.8275.2-style unicast PTP | Tens to hundreds of ns stability, worse under queuing |
 | Sub-µs fleet time with a bound, for [[Distributed Transactions|commit wait]] or [[Clock-Assisted Consensus|clock fast paths]] | Unicast PTP or SPTP, transparent-clock switches, redundant GNSS grandmasters, `fbclock`- or ClockBound-style interval API | Hundreds of ns window ([Meta](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)) |
 | Cell sites, fronthaul | G.8275.1 with Class C boundary clocks and SyncE | ±1.1 to ±1.5 µs at the radio |
-| Sub-ns, calibrated links | High Accuracy profile ([[White Rabbit and Sub-Nanosecond Timing|White Rabbit]]) | Sub-ns |
+| Sub-ns, calibrated links | High Accuracy profile ([[White Rabbit and Sub-Nanosecond Timing\|White Rabbit]]) | Sub-ns |
 | Cloud VMs | The provider's PHC or time service, read through chrony or ClockBound | See [[Time in Virtual Machines]] |
 
 ## ***Where It Is Now***
