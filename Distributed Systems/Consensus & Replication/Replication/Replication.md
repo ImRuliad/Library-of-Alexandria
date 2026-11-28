@@ -26,7 +26,7 @@ sources:
   - https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking
   - https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -395,3 +395,4 @@ Open problems worth tracking:
 - [[Anti-Entropy and Repair]] — Hinted handoff, read repair and Merkle-tree repair in detail.
 - [[Cluster Metadata and Routing]] — How coordinators learn replica sets, and Cassandra's epoch-staged ownership changes.
 - [[Erasure Coding]] — Durability from coded fragments instead of full copies, and CRaft's coded Raft log.
+- [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.

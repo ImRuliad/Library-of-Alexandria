@@ -44,7 +44,7 @@ sources:
   - https://www.vldb.org/pvldb/vol19/p3786-zablotchi.pdf
   - https://arxiv.org/abs/2602.01873
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -413,7 +413,7 @@ $$
 - **DynamoDB log replicas.** Some members of a partition's Paxos group "only persist recent write-ahead log entries" and hold no key-value data, which makes them cheap to add during repair ([ATC 2022](https://usenix.org/system/files/atc22-elhemali.pdf); [[Witness Replicas]]).
 - **Aurora DSQL.** After the adjudicator approves a transaction it is written to the Journal, and "at this point, the transaction *is committed*"; storage replicas "just consume the journal, and apply its changes locally" ([Brooker, 2024](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes/); [[Distributed SQL]]). Only committed transactions go on the Journal, so there is nothing to undo.
 
-The common thread: durability is decided at the log, and everything downstream of it (pages, indexes, replicas) is a deterministic, replayable function of the log. More detail on page servers is planned in [[Cloud-Native Database Storage]].
+The common thread: durability is decided at the log, and everything downstream of it (pages, indexes, replicas) is a deterministic, replayable function of the log. Page servers, log tiers and GetPage@LSN are covered in depth in [[Cloud-Native Database Storage]].
 
 ### WAL on Object Storage and WAL as Storage
 
@@ -519,5 +519,5 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Message Queues]] — NATS JetStream's timer-based fsync and Jepsen's findings.
 - [[Deterministic Simulation Testing]] — Checking that replicas agree on the WAL.
 - [[MVCC and Version Garbage Collection]] — Old versions kept in place change what undo has to do; vacuum, purge and the xmin horizon.
-- [[Cloud-Native Database Storage]] — Planned: page servers and log tiers in depth.
+- [[Cloud-Native Database Storage]] — Page servers and log tiers in depth: Aurora's consistency points, which LSN to request, and full-page writes turned off.
 - [[Databases on Object Storage]] — Commit-point designs on object storage, and logging to S3 Express One Zone.

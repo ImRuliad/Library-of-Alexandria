@@ -260,7 +260,7 @@ flowchart LR
 
 **AlloyDB** (Google, May 2022) writes WAL synchronously to low-latency regional log storage at commit; a *log processing service* replays it asynchronously into blocks stored in sharded regional block storage, once per zone across three zones. Because storage replays the WAL, the primary needs no checkpoints or full-page writes, and read pool instances attach to the same storage instead of copying the database ([Murthy and Goindi, 2022](https://cloud.google.com/blog/products/databases/alloydb-for-postgresql-intelligent-scalable-storage/)).
 
-**The read path is the same in all three:** compute asks for page $p$ *as of* log position $L$. The page server applies any log records up to $L$ that it hasn't yet folded in, then returns the page.
+**The read path is the same in all three:** compute asks for page $p$ *as of* log position $L$. The page server applies any log records up to $L$ that it hasn't yet folded in, then returns the page. Which $L$ to ask for, and how page tiers are partitioned and cached, is in [[Cloud-Native Database Storage]].
 
 ```mermaid
 sequenceDiagram
@@ -490,5 +490,6 @@ Open problems worth tracking:
 - [[Stream Processing]] — Flink 2.0's disaggregated state (ForSt): remote primary state with a local cache.
 - [[Diskless Streaming]] — Kafka-style logs split into stateless brokers, object storage and a metadata coordinator.
 - [[Write-Ahead Logging]] — The log these designs make into the database: Aurora, Socrates, Neon, AlloyDB and DSQL's journal.
+- [[Cloud-Native Database Storage]] — The log and page tiers in depth: Aurora's consistency points, GetPage@LSN, page partitioning, Taurus and HorizonDB.
 - [[Multi-Tenant Storage QoS]] — Isolating tenants on shared remote flash: ReFlex and Gimbal.
 - [[RDMA and Datacenter Transports]] — One-sided versus RPC designs (FaRM, FaSST, eRPC, Mu) and the lossy multipath transports under them.

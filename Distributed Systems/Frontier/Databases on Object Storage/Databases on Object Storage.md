@@ -393,7 +393,7 @@ Open problems:
 - [[Consistency Models]] — Strong vs eventual reads over a cached object store.
 - [[Lakehouse Table Formats]] — Delta, Iceberg, Hudi and DuckLake commit protocols and catalogs.
 - [[Shared Logs]] — Planned: sequencer plus shared storage.
-- [[Cloud-Native Database Storage]] — Planned: page servers and GetPage@LSN.
+- [[Cloud-Native Database Storage]] — Page servers and GetPage@LSN in Aurora, Socrates, Taurus, Neon, AlloyDB and HorizonDB.
 - [[Disaggregated LSMs and Compaction Offload]] — Compaction as a service: remote workers, scheduling, zombie results.
 - [[Serverless Databases]] — Planned: scale to zero and branching.
 - [[Backup and Point-in-Time Recovery]] — Planned: PITR as a pointer to an older LSN.
