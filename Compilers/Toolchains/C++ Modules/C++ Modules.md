@@ -405,4 +405,4 @@ Open problems:
 - [[LLVM]] — Home of Clang, `clang-scan-deps` and the `.pcm` format.
 - [[Lexing and Parsing]] — The front-end work modules avoid repeating, and the preprocessor they sidestep.
 - [[Compiler Pipeline]] — The per-file pipeline that a BMI short-circuits after semantic analysis.
-- [[Reproducible Builds]] — Planned: deterministic outputs, which BMIs need if they are ever to be shared or cached.
+- [[Reproducible Builds]] — Deterministic outputs, which BMIs need if they are ever to be shared or cached.

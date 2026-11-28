@@ -171,7 +171,7 @@ The paper's table places them by scheduler too: Make and Ninja are *topological*
 
 Bazel's definition: "When given the same input source code and product configuration, a hermetic build system always returns the same output." Its docs list the usual leaks: host binaries from `/usr/bin`, absolute paths, system compilers, steps that embed timestamps or build IDs, and steps that write into the source tree. The cures are to "treat tools as source code" (download and pin the compiler instead of using the host's) and to "enable strict sandboxing at the per-action level" ([Bazel hermeticity](https://bazel.build/basics/hermeticity)).
 
-Reproducibility is the outward-facing version. The Reproducible Builds project defines it: a build is reproducible if, "given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts" ([reproducible-builds.org](https://reproducible-builds.org/docs/definition/)). Every non-deterministic byte a compiler emits (a timestamp in a header, a random symbol suffix, an absolute path in debug info) is both a reproducibility bug and a cache miss.
+Reproducibility is the outward-facing version ([[Reproducible Builds]] covers it in depth). The Reproducible Builds project defines it: a build is reproducible if, "given the same source code, build environment and build instructions, any party can recreate bit-by-bit identical copies of all specified artifacts" ([reproducible-builds.org](https://reproducible-builds.org/docs/definition/)). Every non-deterministic byte a compiler emits (a timestamp in a header, a random symbol suffix, an absolute path in debug info) is both a reproducibility bug and a cache miss.
 
 ## ***How We Got Here***
 ---
@@ -494,5 +494,5 @@ The **Build Server Protocol** goes further: instead of a static file, the IDE as
 - [[LLVM]] — Home of Clang, clang-scan-deps and the compilation database.
 - [[Persistent Compiler Caches]] — ccache, sccache, Go's build cache, rustc's on-disk cache and CAS-based compiler caching: the layer between a build system and a compiler.
 - [[C++ Modules]] — The language side: module units, BMIs, header units, `import std` and the module permissions debate.
-- [[Reproducible Builds]] — Planned: deterministic compiler output, `SOURCE_DATE_EPOCH`, path remapping and bootstrapping trust.
+- [[Reproducible Builds]] — Deterministic compiler output, `SOURCE_DATE_EPOCH`, path remapping, diverse double-compiling and bootstrapping trust.
 - [[Profile-Guided Optimization]] — Another case where a build must feed data from one run back into the compiler.

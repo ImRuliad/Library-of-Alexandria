@@ -562,3 +562,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Profile-Guided Optimization]] — Planned: a deeper note on instrumentation, sampling and profile matching.
 - [[The Boot Process]] — Linker scripts place kernels and bootloaders at fixed addresses.
 - [[Stack Unwinding and Exception Tables]] — The `.eh_frame` sections the linker merges and indexes into `.eh_frame_hdr`.
+- [[Reproducible Builds]] — Deterministic link output: content-hash build IDs, archive ordering and LTO partitions.

@@ -482,6 +482,6 @@ Open problems:
 - [[Compiler Pipeline]] — Where preprocessing, codegen units and object files sit in a compile.
 - [[Tiering Policies and Warm-up]] — The runtime cousin: JITs persisting profiles and code across runs.
 - [[AOT Caches and Training Runs]] — Planned: Leyden's AOT cache and shipped profiles, persistent caches for JIT runtimes.
-- [[Reproducible Builds]] — Planned: deterministic outputs, the precondition for stable keys and good hit rates.
+- [[Reproducible Builds]] — Deterministic outputs, the precondition for stable keys and good hit rates.
 - [[C++ Modules]] — BMIs, dependency scanning and flag matching: the reasons ccache cannot cache modules yet.
 - [[Object Storage]] — S3-style stores that back sccache, Go helpers and Bazel remote caches.

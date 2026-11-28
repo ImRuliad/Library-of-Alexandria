@@ -550,3 +550,4 @@ Open problems as of late 2026:
 - [[Sanitizers]] — How ASan, MSan, TSan and UBSan turn silent bugs into the crashes fuzzers look for.
 - [[Floating-Point Semantics]] — Why reassociated or contracted results have no single expected output.
 - [[Concurrency Memory Models]] — cmmtest and Téléchat: model-based testing for concurrency miscompilations.
+- [[Reproducible Builds]] — Diverse double-compiling uses an independent compiler as a check, like differential testing does.

@@ -527,5 +527,5 @@ Two results show the range of fixes:
 - [[WebAssembly]] — Deterministic floats except NaN bits and relaxed SIMD.
 - [[JIT Compilation]] — The JVM went back to always-strict floating point in JDK 17.
 - [[Abstract Interpretation]] — GCC's `frange` extends range analysis to floating-point values.
-- [[Reproducible Builds]] — Planned: deterministic compiler output, a neighbour of deterministic program output.
+- [[Reproducible Builds]] — Deterministic compiler output, a neighbour of deterministic program output.
 - [[Calling Conventions and ABIs]] — Planned: x87 return values are one of LLVM's documented NaN-semantics violations.
