@@ -553,3 +553,4 @@ Open problems:
 - [[Persistent Compiler Caches]] — Why rust-analyzer still has no on-disk cache, and how salsa's persistence feature and Turbopack's file-system cache restart warm.
 - [[Incremental Datalog and Differential Dataflow]] — Updating whole-program Datalog analyses in milliseconds after an edit.
 - [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.
+- [[C++ Modules]] — Why clangd and IntelliSense still call C++20 modules experimental in 2026: BMIs must match the compiler and be built before the editor can see them.

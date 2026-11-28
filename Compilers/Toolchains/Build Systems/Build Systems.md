@@ -79,7 +79,7 @@ updated: 2026-11-28
 - **Ninja (2010 onward) made the low level fast.** It is "an assembler" for builds: a generator such as CMake writes an exact list of commands, and Ninja runs them, recording the headers each compile read and a hash of every command line ([Ninja manual](https://ninja-build.org/manual.html); [AOSA: Ninja](https://aosabook.org/en/posa/ninja.html)).
 - **Bazel, Buck2 and Nix decide by content hashes.** A build step's identity is a hash of its exact command and the content of every input. If that hash has been seen before, on this machine or any other, the output can be reused. That turns a build into a lookup in a shared cache and lets steps run on remote machines.
 - **Hermeticity is the price of caching.** A shared cache is only safe if a step cannot read anything it did not declare: not `/usr/bin/gcc`, not the clock, not a stray header. Bazel defines a hermetic build as one that, given the same source and configuration, "always returns the same output" ([Bazel docs](https://bazel.build/basics/hermeticity)).
-- **Compilers and build systems now have to talk.** C++20 modules mean one compile must finish before another starts, so compilers emit a scan result in the P1689 JSON format and build tools schedule from it ([P1689R5](https://isocpp.org/files/papers/P1689R5.html)). In the other direction, IDEs learn how files are compiled from `compile_commands.json` or the Build Server Protocol.
+- **Compilers and build systems now have to talk.** [[C++ Modules|C++20 modules]] mean one compile must finish before another starts, so compilers emit a scan result in the P1689 JSON format and build tools schedule from it ([P1689R5](https://isocpp.org/files/papers/P1689R5.html)). In the other direction, IDEs learn how files are compiled from `compile_commands.json` or the Build Server Protocol.
 - **As of November 2026,** Bazel 9 (LTS since January 2026) has removed its legacy WORKSPACE system and moved C++ rules out of the core; Bazel 9.3 (October 2026) turned on action rewinding so builds survive remote cache eviction; CMake 4.4 (July 2026) extends C++ module support to clang-cl.
 
 ## ***The Problem***
@@ -364,7 +364,7 @@ Meta's Buck2 (open-sourced April 2023) is "an extensible and performant build sy
 In Nix every build output lives at a path like `/nix/store/bwacc7a5c5n3qx37nz5drwcgd2lv89w6-hello-2.1.1`, where the prefix is a hash of all build inputs: sources, build script, arguments, environment and every build-time dependency, computed recursively. Dolstra's thesis gives two purposes: hashes "prevent interference between components, and they allow complete identification of dependencies". Because nothing lives in global paths like `/usr/lib`, a build that uses an undeclared dependency cannot find it and "will fail deterministically" ([Dolstra 2006](https://grosskurth.ca/bib/2006/dolstra-thesis.pdf)). In BSALC's terms this is a *deep constructive trace*: a change to the compiler changes the hash of every package built with it, so caches of prebuilt binaries are safe to share.
 
 ### C++ Modules - When Compiles Must Be Ordered
-*Modules turn independent compiles into a dependency graph between compiles, so the build must scan sources before it can schedule them.*
+*Modules turn independent compiles into a dependency graph between compiles, so the build must scan sources before it can schedule them. The modules themselves are covered in [[C++ Modules]].*
 
 ```cpp
 // math.cppm
@@ -493,6 +493,6 @@ The **Build Server Protocol** goes further: instead of a static file, the IDE as
 - [[Compiler Pipeline]] — The per-file pipeline that a build system invokes thousands of times.
 - [[LLVM]] — Home of Clang, clang-scan-deps and the compilation database.
 - [[Persistent Compiler Caches]] — ccache, sccache, Go's build cache, rustc's on-disk cache and CAS-based compiler caching: the layer between a build system and a compiler.
-- [[C++ Modules]] — Planned: BMIs, header units, `import std` and why modules took years to reach build tools.
+- [[C++ Modules]] — The language side: module units, BMIs, header units, `import std` and the module permissions debate.
 - [[Reproducible Builds]] — Planned: deterministic compiler output, `SOURCE_DATE_EPOCH`, path remapping and bootstrapping trust.
 - [[Profile-Guided Optimization]] — Another case where a build must feed data from one run back into the compiler.

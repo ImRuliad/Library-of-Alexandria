@@ -77,7 +77,7 @@ updated: 2026-11-28
 - **Internal caches need stable names.** In-memory ids are handed out by counters and shift when code changes. rustc therefore keys its on-disk cache with 128-bit `DefPathHash`es, hashes of an item's path, which survive unrelated edits ([rustc dev guide](https://rustc-dev-guide.rust-lang.org/queries/incremental-compilation-in-detail.html)).
 - **Toolchain changes wipe the cache.** rustc writes the compiler's git commit hash into every incremental file and silently ignores files from another version ([file_format.rs](https://doc.rust-lang.org/nightly/nightly-rustc/src/rustc_incremental/persist/file_format.rs.html)); ccache hashes the compiler's mtime and size by default.
 - **A shared cache is a supply-chain surface.** Whoever can write the cache can change what trusted builds ship. CVE-2025-36852 (June 2025) describes pull-request contributors poisoning bucket-based remote build caches ([Rapid7](https://www.rapid7.com/db/vulnerabilities/cve-2025-36852/)).
-- **As of November 2026,** ccache is at 4.14.3 (8 November 2026) and still does not cache C++20 modules; sccache 0.15.0 has partial Clang-only module support; Go's `GOCACHEPROG` (stable since Go 1.24) lets anyone plug in a remote cache; Turbopack's file-system cache became the default for `next build` in Next.js 16.3; Apple shipped CAS-based compilation caching in Xcode 26 and a July 2026 pitch would bring it to SwiftPM.
+- **As of November 2026,** ccache is at 4.14.3 (8 November 2026) and still does not cache [[C++ Modules|C++20 modules]]; sccache 0.15.0 has partial Clang-only module support; Go's `GOCACHEPROG` (stable since Go 1.24) lets anyone plug in a remote cache; Turbopack's file-system cache became the default for `next build` in Next.js 16.3; Apple shipped CAS-based compilation caching in Xcode 26 and a July 2026 pitch would bring it to SwiftPM.
 
 ## ***The Problem***
 ---
@@ -247,7 +247,7 @@ The manifest is exactly the "remember which headers it used last time" idea from
 | **Direct** (default) | Common info + source + options, then a manifest of include files and their hashes | Hashing the source and listed headers | A new header shadowing an old one can be missed |
 | **Depend** | Direct-mode hash + dependency info from `-MD`/`-MMD` or MSVC `/showIncludes`; "will not use the preprocessor at all" | Like direct, never preprocesses even on a miss | Relies on the compiler's dependency output being complete |
 
-Path handling matters for sharing: `base_dir` makes ccache convert "absolute paths to relative paths" under listed directories before hashing, so two checkouts at different paths can share entries. What ccache refuses to cache is also telling: link steps, several source files in one call, `.incbin` directives (the assembler reads a file ccache cannot see) and, as of the 4.14.3 manual, "standard C++20 modules" ([ccache manual](https://ccache.dev/manual/4.14.3.html)). Modules break the one-file-in, one-object-out model, which [[Build Systems]] discusses under P1689 scanning.
+Path handling matters for sharing: `base_dir` makes ccache convert "absolute paths to relative paths" under listed directories before hashing, so two checkouts at different paths can share entries. What ccache refuses to cache is also telling: link steps, several source files in one call, `.incbin` directives (the assembler reads a file ccache cannot see) and, as of the 4.14.3 manual, "standard C++20 modules" ([ccache manual](https://ccache.dev/manual/4.14.3.html)). Modules break the one-file-in, one-object-out model, which [[Build Systems]] discusses under P1689 scanning and [[C++ Modules]] explains in full.
 
 Remote sharing: the 4.14 manual documents file, HTTP and Redis backends plus a CRSH backend that talks to a running storage helper. It marks the built-in HTTP and Redis backends as "deprecated and will be removed in the next non-bug-fix ccache version", with other schemes served by external `ccache-storage-<scheme>` helpers.
 
@@ -483,5 +483,5 @@ Open problems:
 - [[Tiering Policies and Warm-up]] — The runtime cousin: JITs persisting profiles and code across runs.
 - [[AOT Caches and Training Runs]] — Planned: Leyden's AOT cache and shipped profiles, persistent caches for JIT runtimes.
 - [[Reproducible Builds]] — Planned: deterministic outputs, the precondition for stable keys and good hit rates.
-- [[C++ Modules]] — Planned: BMIs and dependency scanning, the reason ccache cannot cache modules yet.
+- [[C++ Modules]] — BMIs, dependency scanning and flag matching: the reasons ccache cannot cache modules yet.
 - [[Object Storage]] — S3-style stores that back sccache, Go helpers and Bazel remote caches.

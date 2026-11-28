@@ -338,7 +338,7 @@ clang -O2 -w t.c -o opt && timeout 5 ./opt > opt.out || exit 1
 ! cmp -s ref.out opt.out      # interesting only if outputs differ
 ```
 
-Sanitizers are not enough. In the PLDI 2012 study, without the KCC semantic interpreter or Frama-C's value analysis, **12 of 41** reduced wrong-code cases (29%) still executed UB. With them, C-Reduce got a median wrong-code case from about 56 KB to roughly 190-200 bytes, versus about 6.5 KB for Berkeley delta ([Regehr et al., PLDI 2012](https://www-old.cs.utah.edu/~regehr/papers/pldi12-preprint.pdf)). Regehr's warning applies to every interestingness test: "it is easy to accidentally write a test which believes that the empty file is interesting." Reducers are still being extended for new language features: a 2025 LLVM Developers' Meeting talk added C++ modules support to the C-Vise reducer ([LLVM Dev Meeting 2025](https://www.llvm.org/devmtg/2025-10)).
+Sanitizers are not enough. In the PLDI 2012 study, without the KCC semantic interpreter or Frama-C's value analysis, **12 of 41** reduced wrong-code cases (29%) still executed UB. With them, C-Reduce got a median wrong-code case from about 56 KB to roughly 190-200 bytes, versus about 6.5 KB for Berkeley delta ([Regehr et al., PLDI 2012](https://www-old.cs.utah.edu/~regehr/papers/pldi12-preprint.pdf)). Regehr's warning applies to every interestingness test: "it is easy to accidentally write a test which believes that the empty file is interesting." Reducers are still being extended for new language features: a 2025 LLVM Developers' Meeting talk added [[C++ Modules|C++ modules]] support to the C-Vise reducer ([LLVM Dev Meeting 2025](https://www.llvm.org/devmtg/2025-10)).
 
 ### Worked Example
 
