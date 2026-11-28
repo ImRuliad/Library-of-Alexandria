@@ -29,7 +29,7 @@ sources:
   - https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory
   - https://hpcwire.com/off-the-wire/asus-ramps-up-nvidia-vera-rubin-nvl72-shipments-showcases-ai-factory-reference-architecture-at-sc26
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -122,7 +122,7 @@ timeline
 
 - **2018, POWER9 + V100.** Summit's nodes linked each POWER9 to its V100s over NVLink 2.0 (150 GB/s per GPU in the 2-GPU layout), "giving the V100s coherent access to system memory" ([Cornell CVW](https://cvw.cac.cornell.edu/gpu-architecture/gpu-example-tesla-v100/v100_mem_nvlink2)). OLCF's 2019 training slides list the same three features Grace would later bring back: "ATS: GPU can access all system memory (malloc, stack, etc.)", "CPU can directly access and cache GPU memory; native CPU-GPU atomics", and access counters guiding migration of managed memory ([Abbott, OLCF, Feb 2019](https://www.olcf.ornl.gov/wp-content/uploads/2019/02/STF_Feb_UVM_feb.pdf)). x86 CPUs never got NVLink, so most developers never saw it.
 - **2022, NVLink-C2C.** NVIDIA opened its die-to-die link for custom silicon, claiming "up to 25x more energy efficiency" and "90x more area-efficient than PCIe Gen 5", support for Arm's AMBA CHI coherence protocol and CXL, and work with Arm "to enhance AMBA CHI to support fully coherent, secure accelerators" ([NVIDIA, Mar 2022](https://nvidianews.nvidia.com/news/nvidia-opens-nvlink-for-custom-silicon-integration)).
-- **2023, Grace Hopper.** GH200 put a 72-core Grace (up to 512 GB LPDDR5X at 546 GB/s, 117 MB L3) and an H100 (96 GB HBM3 at 3,000 GB/s, 60 MB L2) on one module over 900 GB/s C2C ([NVIDIA](https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/)). Extended GPU Memory (EGM) let GPUs in an NVLink Switch System address "up to 150 TBs of system memory" across nodes (same source).
+- **2023, Grace Hopper.** GH200 put a 72-core Grace (up to 512 GB LPDDR5X at 546 GB/s, 117 MB L3) and an H100 (96 GB HBM3 at 3,000 GB/s, 60 MB L2) on one module over 900 GB/s C2C ([NVIDIA](https://developer.nvidia.com/blog/nvidia-grace-hopper-superchip-architecture-in-depth/)). Extended GPU Memory (EGM; see [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]]) let GPUs in an NVLink Switch System address "up to 150 TBs of system memory" across nodes (same source).
 - **2024 to 2025, Grace Blackwell.** GB200 pairs one Grace with two Blackwell GPUs: 372 GB HBM3E and up to 480 GB LPDDR5X per superchip, 36 such superchips per NVL72 rack ([NVIDIA GB200 NVL72](https://www.nvidia.com/en-us/data-center/gb200-nvl72/); [multi-node tuning guide](https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/overview.html)). Blackwell Ultra raised HBM to 288 GB per GPU for GB300 ([The Register, Mar 2025](https://www.theregister.com/2025/03/18/nvidia_blackwell_ultra/)). See [[Blackwell Architecture]].
 - **2025 to 2026, software catches up.** CDMM (Oct 2025) changed how the OS sees GPU memory; DGX Station GB300 introduced a "mixed coherency" desktop with one coherent and one PCIe GPU; Vera doubled the link.
 
@@ -380,6 +380,7 @@ Open problems:
 - [[GPU Memory Hierarchy]] — HBM, L2 and L1, and where host memory sits below them.
 - [[Roofline Model and Arithmetic Intensity]] — The bandwidth reasoning behind the spill example.
 - [[Multi-GPU Communication - NVLink and NCCL]] — The GPU-GPU NVLink fabric that EGM and cross-superchip accesses ride on.
+- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — GPUs reaching other superchips' CPU memory across the NVLink Switch fabric.
 - [[GPUDirect RDMA and Storage]] — NICs and storage still on PCIe, and what changes on Grace.
 - [[ROCm and HIP]] — AMD's stack, including MI300A's unified physical memory.
 - [[MIG and MPS - Sharing a GPU]] — Partitioning one GPU between tenants, the GPU-side half of the isolation story CDMM addresses for memory.

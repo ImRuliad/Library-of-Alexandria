@@ -398,6 +398,7 @@ Kueue counts a node as failed when it is missing, or not Ready with its workload
 - [[Disaggregated Systems]] — Pooled resources and the rack as the unit of design.
 - [[Distributed Training]] — Data, tensor and pipeline parallelism, the workloads that need gangs.
 - [[Multi-GPU Communication - NVLink and NCCL]] — The collectives whose speed depends on placement.
+- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — What IMEX domains and channels share across an NVLink rack.
 - [[Blackwell Architecture]] — GB200 and NVL72, the rack-scale NVLink domain.
 - [[Mixture of Experts]] — All-to-all traffic that makes locality matter even more.
 - [[Queueing Theory for Systems]] — Why waiting grows so fast near full load.

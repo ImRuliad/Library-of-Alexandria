@@ -197,7 +197,7 @@ flowchart TB
 - `cudaDeviceCanAccessPeer()` says whether two GPUs can talk directly; `cudaDeviceEnablePeerAccess()` turns it on and "operates globally on all previous and subsequent GPU memory allocations on the peer device" ([Programming Guide: multi-GPU](https://docs.nvidia.com/cuda/cuda-programming-guide/03-advanced/multi-gpu-systems.html)).
 - With unified virtual addressing (UVA), "a unified virtual address space is used for both devices", so a pointer identifies its GPU and kernels can load and store through it. Copies use `cudaMemcpyPeer()` / `cudaMemcpyPeerAsync()` or plain `cudaMemcpy` with `cudaMemcpyDefault` (same source).
 - Limits: whether P2P works depends on "the PCIe and/or NVLink topology", and "on non-NVSwitch enabled systems, each device can support a system-wide maximum of eight peer connections" (same source).
-- **Across processes and nodes:** the virtual memory management (VMM) API allocates with `cuMemCreate`, maps with `cuMemMap` and grants access with `cuMemSetAccess`. Since CUDA 12.4 a `CU_MEM_HANDLE_TYPE_FABRIC` handle can be shared with other processes and other nodes in a multi-node NVLink rack, provided the administrator has enabled IMEX channels ([Programming Guide: VMM](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/virtual-memory-management.html)). This explicit sharing, rather than page migration as in [[Unified Memory]], is the plumbing NCCL and NVSHMEM build on.
+- **Across processes and nodes:** the virtual memory management (VMM) API allocates with `cuMemCreate`, maps with `cuMemMap` and grants access with `cuMemSetAccess`. Since CUDA 12.4 a `CU_MEM_HANDLE_TYPE_FABRIC` handle can be shared with other processes and other nodes in a multi-node NVLink rack, provided the administrator has enabled IMEX channels (see [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]]; [Programming Guide: VMM](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/virtual-memory-management.html)). This explicit sharing, rather than page migration as in [[Unified Memory]], is the plumbing NCCL and NVSHMEM build on.
 
 ### NVSwitch and NVLink SHARP
 
@@ -325,6 +325,7 @@ ncclCommDestroy(comm);
 
 - [[GPU Cluster Infrastructure]] — Ring all-reduce math, fabrics, failures at thousands of GPUs.
 - [[GPUDirect RDMA and Storage]] — How NCCL's network transport reaches the NIC without host copies.
+- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Fabric handles, IMEX and CPU memory across a multi-node NVLink rack.
 - [[MIG and MPS - Sharing a GPU]] — The opposite problem: many jobs on one GPU (NCCL can now run 2 ranks per GPU under MPS).
 - [[Blackwell Architecture]] — NVLink 5, NVL72 and the GPUs on the end of the links.
 - [[Distributed Training]] — Data, tensor, pipeline and expert parallelism and the traffic each creates.

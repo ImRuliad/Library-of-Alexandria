@@ -35,7 +35,7 @@ sources:
   - https://arxiv.org/html/2509.16293v4
   - https://arxiv.org/abs/2602.00277v1
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -380,6 +380,7 @@ Open problems: letting multi-GPU jobs survive an uncorrectable memory error with
 - [[Profiling with Nsight Compute and Nsight Systems]] — The sister tools for performance, not health.
 - [[MIG and MPS - Sharing a GPU]] — Fault isolation between partitions changes the reset playbook.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink Xids, NCCL timeouts and communicator shrink.
+- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — The IMEX service DCGM watches, and why fabric faults kill contexts.
 - [[GPU Memory Hierarchy]] — The HBM, L2 and SRAM structures that ECC protects.
 - [[GPU Architecture Basics]] — Where GSP, the MMU and the memory controllers sit.
 - [[ROCm and HIP]] — AMD's stack and its RAS tooling.

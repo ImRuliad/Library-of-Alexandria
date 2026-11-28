@@ -23,7 +23,7 @@ sources:
   - https://developer.nvidia.com/blog/accelerate-large-scale-llm-inference-and-kv-cache-offload-with-cpu-gpu-memory-sharing
   - https://docs.nvidia.com/dccpu/vera-perf-tuning-guide/vera-cpu-and-superchip.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -320,7 +320,7 @@ Open problems:
 - **The driver bottleneck.** Faults arrive from thousands of warps, but servicing runs largely serially on the host. SC21 suggests per-SM parallel handling; research systems such as [GPUVM](https://arxiv.org/abs/2411.05309) (2024) let GPU threads handle paging themselves through an RDMA-capable NIC, bypassing the CPU.
 - **Predicting access.** The built-in prefetcher is reactive and local to a 2 MiB block. Learned and compiler-guided prefetching are active research topics.
 - **Page size mismatch on coherent systems.** On Grace systems the GPU walks the CPU's page tables, so default 4 or 64 KiB CPU pages can cause heavy GPU TLB misses on large arrays; huge pages help but are not always preserved through migration.
-- **Multi-GPU and multi-node.** Coherence across a whole NVLink domain (Extended GPU Memory lets a Hopper GPU address up to 150 TB across nodes) raises placement questions nobody fully automates yet; see [[GPU Cluster Infrastructure]].
+- **Multi-GPU and multi-node.** Coherence across a whole NVLink domain (Extended GPU Memory lets a Hopper GPU address up to 150 TB across nodes; see [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]]) raises placement questions nobody fully automates yet; see [[GPU Cluster Infrastructure]].
 
 ## ***Resources***
 ---

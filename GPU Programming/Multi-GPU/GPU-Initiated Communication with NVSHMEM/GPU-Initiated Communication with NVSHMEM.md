@@ -365,7 +365,7 @@ The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism
 - [[ROCm and HIP]] — AMD's stack, home of rocSHMEM.
 - [[FFT on GPUs]] — cuFFTMp, a library user of NVSHMEM.
 - [[Coherent CPU-GPU Superchips]] — Grace platforms, where IBGDA support has been experimental.
-- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Rack-scale NVLink memory, the next place symmetric heaps live (planned).
+- [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Rack-scale NVLink memory, IMEX and the CFT handles NVSHMEM can route through.
 - [[Mixture of Experts]] — The models whose expert parallelism drives DeepEP.
 - [[Expert Parallelism and MoE Serving]] — EP layouts, DeepEP and NCCL EP from the serving side.
 - [[GPU Cluster Infrastructure]] — The InfiniBand and RoCE fabrics IBGDA runs on.
