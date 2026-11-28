@@ -18,7 +18,7 @@ sources:
   - https://www.usenix.org/system/files/osdi25-shen-weihai.pdf
   - https://www.instaclustr.com/blog/apache-cassandra-6-accord-transactions-what-you-need-to-know/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -322,3 +322,4 @@ Open problems worth tracking:
 - [[Message Queues]] — The queues sagas run on, and inbox tables for exactly-once processing.
 - [[MVCC and Version Garbage Collection]] — Keeping snapshot versions, resolving stale locks before GC, and snapshot-too-old.
 - [[Lakehouse Table Formats]] — Optimistic single-table commits on object storage, and why multi-table transactions are still a catalog feature.
+- [[RDMA and Datacenter Transports]] — FaRM's optimistic commit built from one-sided RDMA writes, and FaSST's RPC-based alternative.

@@ -19,7 +19,7 @@ sources:
   - https://www.simonwillison.net/2024/Aug/30/leader-election-with-s3-conditional-writes
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -261,3 +261,4 @@ Open problems:
 - [[Cluster Metadata and Routing]] — the same owner-checks-the-version idea applied to routing caches: epochs that turn a stale route into a retry
 - [[Message Queues]] — the visibility timeout is a lease on one message, with the same slow-holder problem and lease IDs as fencing tokens
 - [[Databases on Object Storage]] — writer epochs, Litestream's lease and a GC watermark, all built on S3 conditional writes
+- [[RDMA and Datacenter Transports]] — leases when the server never sees the read: FaRM's precise membership, and Mu fencing an old leader by revoking RDMA write permission

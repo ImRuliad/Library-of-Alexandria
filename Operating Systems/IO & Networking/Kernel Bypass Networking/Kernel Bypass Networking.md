@@ -446,4 +446,5 @@ Drop rates from the [XDP paper](https://courses.grainger.illinois.edu/ece598hpn/
 - [[GPU Cluster Infrastructure]] — RDMA fabrics in AI clusters.
 - [[Distributed Training]] — The collective traffic RDMA carries.
 - [[Disaggregated Systems]] — DPUs and moving work off the host.
+- [[RDMA and Datacenter Transports]] — What distributed systems build on RDMA, and the lossy multipath transports replacing PFC.
 - [[TCP]] — The protocol user-space stacks reimplement.

@@ -335,7 +335,7 @@ Pooling and sharing are different: pooling gives each host its own slice of a sh
 
 ### RDMA and Fast RPC
 
-*RDMA lets a NIC read or write another machine's memory without involving that machine's CPU. It's the tool behind remote memory pools and microsecond-scale distributed transactions, but well-engineered ordinary RPC gets surprisingly close.*
+*RDMA lets a NIC read or write another machine's memory without involving that machine's CPU. It's the tool behind remote memory pools and microsecond-scale distributed transactions, but well-engineered ordinary RPC gets surprisingly close. [[RDMA and Datacenter Transports]] covers the design debate and the transports in depth.*
 
 - **Verbs.** *Two-sided* verbs (send/receive) are a message exchange: the receiver's CPU handles each message. *One-sided* verbs (READ, WRITE, atomics) are served entirely by the remote NIC: "One-sided RDMA uses no remote CPU" ([Dragojević et al., §1](https://pdos.csail.mit.edu/6.824/papers/farm-2015.pdf)).
 - **FaRM (SOSP 2015)** built transactions on that. Single-object reads are lock-free one-sided RDMA reads; commit uses one-sided writes into log buffers on primaries and backups, $P_w(f + 3)$ writes where $P_w$ is the number of primaries written, against $4P(2f + 1)$ messages for Paxos-based 2PC in Spanner (§4). On 90 machines with 56 Gb/s InfiniBand it ran 140 million TATP transactions per second at 58 µs median latency (9 µs at low load) and recovered from failures in under 50 ms ([Dragojević et al.](https://pdos.csail.mit.edu/6.824/papers/farm-2015.pdf)). Its 10 ms leases are an example of [[Leases and Fencing]] at microsecond scale.
@@ -490,3 +490,4 @@ Open problems worth tracking:
 - [[Diskless Streaming]] — Kafka-style logs split into stateless brokers, object storage and a metadata coordinator.
 - [[Write-Ahead Logging]] — The log these designs make into the database: Aurora, Socrates, Neon, AlloyDB and DSQL's journal.
 - [[Multi-Tenant Storage QoS]] — Isolating tenants on shared remote flash: ReFlex and Gimbal.
+- [[RDMA and Datacenter Transports]] — One-sided versus RPC designs (FaRM, FaSST, eRPC, Mu) and the lossy multipath transports under them.

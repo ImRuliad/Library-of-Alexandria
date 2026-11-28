@@ -291,6 +291,7 @@ The two devices "must share the same upstream PCI Express root complex", and bec
 - [[Multi-GPU Communication - NVLink and NCCL]] — NCCL's NET transport is the main user of GPUDirect RDMA; its device API brings GIN.
 - [[GPU Cluster Infrastructure]] — Rail-optimised fabrics, RoCE vs InfiniBand, at cluster scale.
 - [[Kernel Bypass Networking]] — RDMA and verbs from the operating-system side.
+- [[RDMA and Datacenter Transports]] — RDMA transports and the systems built on them, from the distributed-systems side.
 - [[Unified Memory]] — Why migratable memory and GPUDirect do not mix.
 - [[Streams, Events and Async Execution]] — Stream ordering, which GDS async APIs and RDMA ordering rely on.
 - [[GPU Memory Hierarchy]] — HBM, the destination of every GPUDirect transfer.

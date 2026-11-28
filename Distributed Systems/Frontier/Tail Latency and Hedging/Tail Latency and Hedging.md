@@ -401,7 +401,7 @@ Writes are harder but, as Dean and Barroso note, often more tail-tolerant alread
 
 **Smarter balancing.** Prequal's success at YouTube has pushed load balancing toward requests-in-flight and probed latency instead of CPU, which reduces how often hedging is needed in the first place.
 
-**Microsecond tails.** As fabrics reach about 2 µs per RDMA operation, software overheads can turn them into "a nearly 100µs datacenter fabric", and queueing across host, application and network adds "tens to hundreds of microseconds" that hit the tail hardest ([Barroso et al.](https://cacm.acm.org/research/attack-of-the-killer-microseconds)). At that scale a hedge's own overhead competes with the latency it saves; planned [[RDMA and Datacenter Transports]] covers the transports.
+**Microsecond tails.** As fabrics reach about 2 µs per [[RDMA and Datacenter Transports|RDMA]] operation, software overheads can turn them into "a nearly 100µs datacenter fabric", and queueing across host, application and network adds "tens to hundreds of microseconds" that hit the tail hardest ([Barroso et al.](https://cacm.acm.org/research/attack-of-the-killer-microseconds)). At that scale a hedge's own overhead competes with the latency it saves; planned [[RDMA and Datacenter Transports]] covers the transports.
 
 **LLM serving.** Output lengths vary by orders of magnitude, so tails dominate. Two 2026 directions:
 
@@ -494,6 +494,6 @@ Open problems:
 - [[Performance Isolation and Colocation]] — Planned: interference-driven tails.
 - [[Load Testing and Benchmarking]] — Planned: open-loop load and coordinated omission.
 - [[Probabilistic Sketches]] — Planned: quantile sketches for mergeable percentiles.
-- [[RDMA and Datacenter Transports]] — Planned: microsecond fabrics and their tails.
+- [[RDMA and Datacenter Transports]] — Microsecond fabrics and their tails; Homa's SRPT scheduling for short messages.
 - [[Fair LLM Serving]] — Per-token latency bounds for tenants sharing a batched LLM server.
 - [[Fault Injection and Chaos Engineering]] — Injecting slowness to test tail tolerance; FIS gray-failure scenarios and Xinda.
