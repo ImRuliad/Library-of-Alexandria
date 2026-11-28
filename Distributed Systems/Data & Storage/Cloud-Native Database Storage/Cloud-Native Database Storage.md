@@ -454,4 +454,4 @@ Open problems:
 - [[Sharded Postgres]] — Aurora Limitless and other ways to get more than one writer.
 - [[Hot Keys and Cache Stampedes]] — Cache hit rate as the lever on average latency.
 - [[Serverless Databases]] — Scale to zero, in-place autoscaling and the cold-cache cost of waking up.
-- [[Database Branching and Zero-Copy Clones]] — Planned: branches as LSN pointers into a versioned page store.
+- [[Database Branching and Zero-Copy Clones]] — Branches as LSN pointers into a versioned page store.

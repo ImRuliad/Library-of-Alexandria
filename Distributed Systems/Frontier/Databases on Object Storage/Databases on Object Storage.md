@@ -293,7 +293,7 @@ OSWALD's protocol was specified in P, model-checked in TLA+ by Jack Vanlightly i
 - **Branches.** In Lakebase, "Creating a branch does not copy pages, it creates a pointer to a specific LSN"; a branch of a 2 TB database appears in seconds, its writes are deltas against the parent, and point-in-time restore is the same operation with an older LSN ([Murray and Soto](https://www.databricks.com/blog/object-storage-wal-lakebase-postgres-agentic-era); [[Backup and Point-in-Time Recovery]], [[Serverless Databases]]).
 - **Read replicas as metadata.** Lakebase read replicas request pages from the same storage layer, so creating one is a metadata operation (ibid.). Litestream is building a VFS layer that reads SQLite pages straight from object storage with caching and prefetching ([Johnson](https://fly.io/blog/litestream-revamped/)).
 
-The cost is in garbage collection: every reader, checkpoint and branch is a reference that holds files alive, the object-storage version of the [[MVCC and Version Garbage Collection#The Horizon|MVCC horizon]].
+The cost is in garbage collection: every reader, checkpoint and branch is a reference that holds files alive, the object-storage version of the [[MVCC and Version Garbage Collection#The Horizon|MVCC horizon]]. How each system tracks those references is compared in [[Database Branching and Zero-Copy Clones]].
 
 ### The Low-Latency Tier: Logging to S3 Express One Zone
 
@@ -396,5 +396,6 @@ Open problems:
 - [[Cloud-Native Database Storage]] — Page servers and GetPage@LSN in Aurora, Socrates, Taurus, Neon, AlloyDB and HorizonDB.
 - [[Disaggregated LSMs and Compaction Offload]] — Compaction as a service: remote workers, scheduling, zombie results.
 - [[Serverless Databases]] — Scale to zero, autoscaling and branching for agent-created databases.
+- [[Database Branching and Zero-Copy Clones]] — Clones, checkpoints and branches in depth, and the GC that has to honour them.
 - [[Backup and Point-in-Time Recovery]] — Planned: PITR as a pointer to an older LSN.
 - [[Tail Latency and Hedging]] — Hedged GETs against object-store tails.

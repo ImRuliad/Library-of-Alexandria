@@ -434,4 +434,4 @@ Open problems:
 - [[CRDTs]] — Merge-later semantics, the idea behind Hudi's non-blocking writers.
 - [[Time and Clocks]] — Monotonic commit timestamps for Hudi's TrueTime-style ordering.
 - [[Streams as Lakehouse Tables]] — Planned: Ursa, Lakestream and Iceberg-native topics in depth.
-- [[Database Branching and Zero-Copy Clones]] — Planned: lakeFS, Nessie and table branches pinning files.
+- [[Database Branching and Zero-Copy Clones]] — lakeFS, Nessie and table branches pinning files.

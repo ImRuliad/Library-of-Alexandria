@@ -481,3 +481,4 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Object Storage]] — Where held history could be tiered.
 - [[Bloom and Range Filters]] — Skipping files full of dead versions.
 - [[Lakehouse Table Formats]] — Snapshots, time travel and vacuum at the granularity of files.
+- [[Database Branching and Zero-Copy Clones]] — Branches, clones and tags as extra roots that hold old versions alive.

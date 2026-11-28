@@ -353,7 +353,7 @@ The effect: with no limits, a well-behaved tenant next to a noisy one had a p99 
 
 - **How it works.** In Lakebase, "Creating a branch does not copy pages, it creates a pointer to a specific LSN"; a 2 TB database branches in seconds, the branch's writes are deltas against the parent, and point-in-time restore is the same operation at an older LSN ([Murray and Soto, Aug 2026](https://www.databricks.com/blog/object-storage-wal-lakebase-postgres-agentic-era)). Neon describes a branch as "a copy-on-write clone of your data," isolated from its parent from the moment it is created, with sequences copied at their current values, so parent and branch can hand out the same IDs ([Neon](https://neon.com/docs/introduction/branching)).
 - **Why it fits serverless.** A branch with its own compute that scales to zero costs only its deltas when idle. Branching from the past depends on a "history window" of retained WAL: 6 hours on Neon's Free plan, 1 day by default on paid plans, up to 30 days, and longer windows cost more storage (ibid.).
-- **The catch.** Every branch and every restore point holds old data alive, so garbage collection needs to track references, the same horizon problem as in [[MVCC and Version Garbage Collection#The Horizon|MVCC]]. The storage side, other engines (SlateDB, RocksDB-Cloud) and table-format branches (lakeFS, Nessie) are in [[Databases on Object Storage#Readers, Checkpoints, Clones and Branches|Databases on Object Storage]] and the planned [[Database Branching and Zero-Copy Clones]].
+- **The catch.** Every branch and every restore point holds old data alive, so garbage collection needs to track references, the same horizon problem as in [[MVCC and Version Garbage Collection#The Horizon|MVCC]]. The storage side, other engines (SlateDB, RocksDB-Cloud) and table-format branches (lakeFS, Nessie) are in [[Databases on Object Storage#Readers, Checkpoints, Clones and Branches|Databases on Object Storage]] and [[Database Branching and Zero-Copy Clones]].
 
 **How agents use it.** On Lakebase, agents create about four times as many databases as people; projects average about 10 branches, some nested over 500 deep; and about half of agentic apps have a database compute lifetime under 10 seconds ([Pandis, Shamgunov and Xin, Mar 2026](https://www.databricks.com/blog/how-agentic-software-development-will-change-databases)). An agent trying a schema change branches production, runs its migration and tests against the branch's own compute, and discards the branch, paying for seconds of compute and a few megabytes of deltas.
 
@@ -431,7 +431,7 @@ CockroachDB's switch is instructive: customers found RUs "opaque," so it moved t
 - [[Cloud-Native Database Storage]] — The log and page tiers that let compute be resized, moved and suspended.
 - [[Disaggregated Systems]] — The compute/storage split in general; PolarDB Serverless's resource pools.
 - [[Databases on Object Storage]] — Lakebase's commit point and branches as manifests over immutable files.
-- [[Database Branching and Zero-Copy Clones]] — Planned: branch mechanics and reference-tracking GC in depth.
+- [[Database Branching and Zero-Copy Clones]] — Branch mechanics and reference-tracking GC in depth.
 - [[Overcommit and Vertical Autoscaling]] — Ballooning, overcommit and in-place resizing in cluster schedulers.
 - [[Multi-Tenant Storage QoS]] — Admission control and fair queues in shared storage.
 - [[Resource Fairness]] — Fair sharing among tenants with different demands.
