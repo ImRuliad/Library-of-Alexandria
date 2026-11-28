@@ -130,7 +130,7 @@ $$
 W(\tau) \approx \frac{\delta}{\tau} + \frac{\tau}{2M} + \frac{R}{M}, \qquad \tau^*_{\text{Young}} = \sqrt{2\delta M}, \qquad W(\tau^*) \approx \sqrt{\frac{2\delta}{M}} + \frac{R}{M}
 $$
 
-where $R$ is restart time. Young derived the first-order optimum in 1974 ([Young, CACM 17(9)](https://graal.ens-lyon.fr/~abenoit/CR02/papers/young.pdf)). Daly's higher-order estimate, for $\delta < 2M$, is
+where $R$ is restart time. Young derived the first-order optimum in 1974; his own example, a 15 s save with 14.72 hours between failures, gives about 21 minutes ([Young, CACM 17(9)](https://graal.ens-lyon.fr/~abenoit/CR02/papers/young.pdf)). Daly's higher-order estimate, for $\delta < 2M$, is
 
 $$
 \tau^*_{\text{Daly}} = \sqrt{2\delta M}\left[1 + \frac{1}{3}\left(\frac{\delta}{2M}\right)^{1/2} + \frac{1}{9}\left(\frac{\delta}{2M}\right)\right] - \delta
@@ -215,7 +215,7 @@ sequenceDiagram
     Note over S: checkpoint k now restorable from storage
 ```
 
-PyTorch's Distributed Checkpoint (DCP) `async_save` works this way: it "first copying models into internal CPU-buffers", then writes in the background, returning a future, and recommends one asynchronous request at a time; it costs host memory of about checkpoint size per rank times ranks per host, and a pinned staging buffer can be kept between saves to speed up the copy ([PyTorch recipe](https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html)). Since PyTorch 2.9 a `DefaultStager` moves even the device-to-host copy to a background thread so it overlaps the next step's forward and backward pass (same source). PyTorch measured async saves cutting a 7B model's checkpoint downtime from 148.8 s to 6.3 s ([PyTorch, 2024](https://pytorch.org/blog/reducing-checkpointing-times/)).
+PyTorch's Distributed Checkpoint (DCP) `async_save` works this way: it "first copying models into internal CPU-buffers", then writes in the background, returning a future, and recommends one asynchronous request at a time; it costs host memory of about checkpoint size per rank times ranks per host, and a pinned staging buffer can be kept between saves to speed up the copy ([PyTorch recipe](https://docs.pytorch.org/tutorials/recipes/distributed_async_checkpoint_recipe.html)). Since PyTorch 2.9 a `DefaultStager` moves even the device-to-host copy to a background thread so it overlaps the next step's forward and backward pass (same source). PyTorch measured async saves cutting a 7B model's checkpoint downtime from 148.8 s to 6.3 s, 23.62x faster ([PyTorch, Jun 2024](https://pytorch.org/blog/reducing-checkpointing-times/)).
 
 **How async changes the math.** Our reading of the two sources above (not a published formula): with stall $s$ and background persist time $p$, the cost term in Young's rule becomes $s$, so $\tau^* \approx \sqrt{2sM}$, subject to $\tau \geq p$ because only one save is in flight, and a failure during persistence loses up to one extra interval. *Worked example:* $s = 6$ s, $M = 4$ h: $\tau^* \approx \sqrt{2 \cdot 6 \cdot 14{,}400} \approx 416$ s (about 7 min) and waste $\approx \sqrt{12/14{,}400} \approx 2.9\%$, against 9.1% for the 60 s blocking save. If the background write takes 120 s, $416 \geq 120$, so the constraint does not bind.
 
