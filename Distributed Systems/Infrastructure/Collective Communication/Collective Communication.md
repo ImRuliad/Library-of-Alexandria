@@ -421,6 +421,6 @@ sequenceDiagram
 - [[GPU Fault Tolerance in Production]] — NCCL timeouts and Xid errors from the device side (GPU Programming area).
 - [[ROCm and HIP]] — RCCL on AMD GPUs.
 - [[In-Network Computing]] — Planned: programmable switches for aggregation, caching and coordination.
-- [[Checkpointing]] — Planned: the fallback when a group cannot shrink and continue.
+- [[Checkpointing]] — The fallback when a group cannot shrink and continue.
 - [[Multi-Datacenter Training]] — Planned: collectives across sites and WANs.
 - [[Elastic Training and Job Migration]] — Planned: growing and shrinking whole jobs.

@@ -343,7 +343,7 @@ sequenceDiagram
 
 ### Checkpointing
 
-*A checkpoint bounds how much work a failure throws away. Writing one stalls training, so the goal is checkpoints that are cheap enough to take often: asynchronous, in memory, and loadable into a different parallel layout.*
+*A checkpoint bounds how much work a failure throws away. Writing one stalls training, so the goal is checkpoints that are cheap enough to take often: asynchronous, in memory, and loadable into a different parallel layout. The full treatment (consistency, Daly's correction, multi-level tiers, formats) is in [[Checkpointing]].*
 
 Young's classic first-order approximation for the best interval $\tau$ between checkpoints, given a checkpoint cost $C$ and a job MTBF $M$:
 
@@ -504,3 +504,4 @@ Open problems worth tracking:
 - [[Fleet Health and Hardware Screening]] — Keeping bad nodes out of jobs: burn-in, health checks, lemon nodes, quarantine and spares.
 - [[RDMA and Datacenter Transports]] — RDMA as a systems building block and how transports moved from PFC to lossy multipath (IRN, SRD, Falcon, UET, MetaRoCE).
 - [[Collective Communication]] — The algorithms, cost models and fault-tolerance protocols of the collectives every step ends with.
+- [[Checkpointing]] — Consistent cuts, interval math, async and multi-tier checkpoints, reshardable formats.

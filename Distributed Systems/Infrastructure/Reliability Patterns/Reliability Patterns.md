@@ -278,3 +278,4 @@ Open problems:
 - [[Tail Latency and Hedging]] — hedged requests are retries that fire on slowness; they need the same budgets and idempotency
 - [[Fault Injection and Chaos Engineering]] — experiments that exercise timeouts, fallbacks and recovery on purpose; ChAP found mismatched timeouts
 - [[Zonal Isolation and Cell-Based Architecture]] — bulkheads at zone and cell grain, static stability, and draining a sick zone
+- [[Checkpointing]] — checkpoint/restart: bounding how much work a failure throws away

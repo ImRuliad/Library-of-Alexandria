@@ -376,7 +376,7 @@ At this scale a failure is not an exception but a schedule. Llama 3's run saw at
 
 | Technique | What it does | Example |
 |---|---|---|
-| Frequent, asynchronous checkpoints | Save each GPU's shard (1 MB to 4 GB) quickly to a fast distributed file system | Llama 3 on Tectonic (240 PB, about 2 TB/s sustained) ([Llama 3](https://arxiv.org/abs/2407.21783)) |
+| Frequent, asynchronous [[Checkpointing|checkpoints]] | Save each GPU's shard (1 MB to 4 GB) quickly to a fast distributed file system | Llama 3 on Tectonic (240 PB, about 2 TB/s sustained) ([Llama 3](https://arxiv.org/abs/2407.21783)) |
 | In-memory redundant copies | Restore from a replica's HBM instead of storage | Gemini: goodput 85% to 97% ([Gemini Team](https://arxiv.org/abs/2312.11805)); SemiAnalysis estimates about 1.6 s to restore over the backend fabric |
 | Per-replica fault tolerance | Drop a failed replica group, keep training, recover it peer-to-peer | torchft, Jun 2025: training continued through about 2,000 synthetic failures with checkpoints turned off ([PyTorch](https://pytorch.org/blog/fault-tolerant-llama-training-with-2000-synthetic-failures-every-15-seconds-and-no-checkpoints-on-crusoe-l40s/)) |
 | Silent data corruption hunting | Deterministic replay, scanners, hot standbys | Gemini expected SDC "every week or two" ([Gemini Team](https://arxiv.org/abs/2312.11805)) |

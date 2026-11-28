@@ -366,7 +366,7 @@ Meta's Llama 3 report put it plainly: "Even a single straggler can slow down tho
 | What-if analysis (OSDI 2025) | 3,079 ByteDance LLM pretraining jobs, Jan to May 2024, each 128+ GPUs | 42.5% of jobs were at least 10% slower because of stragglers; at the tail a job wasted 45% of its resources. Slowdowns persist across steps. Single-server hardware or software faults were *not* a significant cause; pipeline stage imbalance, sequence-length imbalance and Python garbage collection were ([Lin et al.](https://arxiv.org/html/2505.05713v2)) |
 | ByteRobust (SOSP 2025) | ByteDance, 9,600-GPU jobs for one to three months | Fail-slow shows up as "MFU decline"; stack traces are grouped every 10 s, the parallel group with the most outliers over five rounds is evicted and replaced with warm standbys, accepting a few extra machines evicted to recover faster ([ByteDance and HKU, SOSP 2025](https://arxiv.org/html/2509.16293v4)) |
 
-Greyhound's mitigation is a ladder, cheapest first, inspired by the ski-rental problem: do nothing; shift micro-batches away from the slow data-parallel group; re-plan the parallel topology to route around congested links and pack stragglers into fewer pipeline stages; finally checkpoint and restart on healthy nodes. It climbs a rung only once the slowdown accumulated so far equals the next rung's cost ([preprint](https://arxiv.org/html/2410.12588v1)). Collectives, topology and checkpointing are covered in [[GPU Cluster Infrastructure]].
+Greyhound's mitigation is a ladder, cheapest first, inspired by the ski-rental problem: do nothing; shift micro-batches away from the slow data-parallel group; re-plan the parallel topology to route around congested links and pack stragglers into fewer pipeline stages; finally [[Checkpointing|checkpoint and restart]] on healthy nodes. It climbs a rung only once the slowdown accumulated so far equals the next rung's cost ([preprint](https://arxiv.org/html/2410.12588v1)). Collectives, topology and checkpointing are covered in [[GPU Cluster Infrastructure]].
 
 ### Gray Failures and Metastable Failures
 
@@ -491,3 +491,4 @@ Open problems worth tracking:
 - [[Multi-Tenant Storage QoS]] — Schedulers that keep a noisy neighbor's IO from making a healthy device look slow.
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks, lemon nodes and the quarantine loop that eviction feeds.
 - [[Collective Communication]] — How one slow or silent rank stalls a collective, and how tracing finds it.
+- [[Checkpointing]] — The last rung of the mitigation ladder: checkpoint and restart elsewhere.

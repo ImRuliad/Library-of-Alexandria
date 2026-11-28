@@ -73,7 +73,7 @@ updated: 2026-11-28
 |---|---|---|
 | Run twice and compare (DMR) | About 2x compute; V-ABFT's authors put DMR at over 200% overhead for GEMM ([Gao et al., 2026](https://www.arxiv.org/pdf/2602.08043)) | Can't say which copy is wrong |
 | Run three times and vote (TMR) | About 3x | Nothing, if faults are independent |
-| Checkpoint and restart | Time to write state, plus rework after each failure | Corruption written into the checkpoint |
+| [[Checkpointing|Checkpoint and restart]] | Time to write state, plus rework after each failure | Corruption written into the checkpoint |
 | Loss or NaN monitoring | Nearly free | Most SDCs, which never show in the loss |
 
 Most of the compute in scientific codes and in neural networks is dense linear algebra: matrix multiplies, factorizations, convolutions written as matrix multiplies. Linear operations have structure that a general check doesn't use: sums commute with them. ABFT exploits that structure to check an $O(n^3)$ multiply with $O(n^2)$ extra work.
@@ -377,3 +377,4 @@ Open problems:
 - [[GPU Fault Tolerance in Production]] — ECC, Xids and health checks, which don't see silent errors.
 - [[Fleet Health and Hardware Screening]] — Finding and quarantining the bad devices before ABFT has to catch their math.
 - [[End-to-End Data Integrity]] — Checksums for data at rest and in flight, the storage counterpart.
+- [[Checkpointing]] — Checkpoint/restart in depth, the alternative fail-stop ABFT avoids.

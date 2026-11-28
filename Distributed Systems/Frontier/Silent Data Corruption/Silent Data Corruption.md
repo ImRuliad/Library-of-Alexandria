@@ -333,7 +333,7 @@ What SDC does to a training run, from the 2025 and 2026 evidence:
 
 The Gemini team planned around it: SDC was expected "every week or two", handled with "deterministic replay to isolate incorrect computations" plus "proactive SDC scanners on idle machines and hot standbys" ([Gemini, 2023](https://arxiv.org/pdf/2312.11805)). Meta's toolbox adds *reductive triage* (binary search over shrinking sub-clusters to find the bad node), *hyper-checkpointing* (checkpoints at increasing frequency to narrow the window), deterministic training, shadow nodes that recompute random steps, and *algorithmic fault tolerance*, which Meta describes as building tolerance of corruption into the training algorithm itself, alongside gradient clipping ([Meta, Jul 2025](https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/)). See [[GPU Cluster Infrastructure]].
 
-**Checkpoints are the dangerous part.** A checkpoint written from a corrupted replica preserves the corruption, and restarting from it can bring the problem back. AWS's guide says its weight-fingerprint check "is the only one that can stop a checkpoint from being written out of a corrupted copy", so it forces that check on checkpoint steps ([AWS, Nov 2026](https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/)).
+**[[Checkpointing|Checkpoints]] are the dangerous part.** A checkpoint written from a corrupted replica preserves the corruption, and restarting from it can bring the problem back. AWS's guide says its weight-fingerprint check "is the only one that can stop a checkpoint from being written out of a corrupted copy", so it forces that check on checkpoint steps ([AWS, Nov 2026](https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/)).
 
 ### From Suspicion to Quarantine
 
@@ -509,3 +509,4 @@ Open problems worth tracking:
 - [[Algorithm-Based Fault Tolerance]] — Checksummed computation in depth, from 1984 processor arrays to GPU training.
 - [[Fleet Health and Hardware Screening]] — The wider screening and quarantine lifecycle: burn-in, health checks, lemon nodes, remediation.
 - [[End-to-End Data Integrity]] — The end-to-end argument, checksum placement and scrubbing designs behind the storage defenses here.
+- [[Checkpointing]] — How checkpoints are taken and tiered, and why they need verifying.

@@ -110,7 +110,7 @@ The workloads that dominate bulk storage don't need most of that:
 | Media (photos, video) | Write once, read many, never modify; Facebook stored over 260 billion images (20+ PB) in 2010 ([Beaver et al., §1](https://web.stanford.edu/class/cs240/old/sp2014/readings/haystack.pdf)) | Rename, append, directories |
 | Analytics data lakes | Write large immutable files (Parquet), scan them | In-place updates |
 | Logs and backups | Append new files, read them sequentially, expire old ones | Random writes |
-| ML training data and checkpoints | Write big blobs, read in parallel from thousands of machines | Locking |
+| ML training data and [[Checkpointing|checkpoints]] | Write big blobs, read in parallel from thousands of machines | Locking |
 
 So the problem object storage solves is: *store an effectively unbounded number of immutable blobs, durably and cheaply, and serve them to many clients at high aggregate throughput, without a metadata system that has to keep a global tree consistent.* The cost is the API: no in-place edits, higher per-request latency, and, until 2020 at S3, weak consistency (see [[Consistency Models]]).
 
@@ -548,3 +548,4 @@ Open problems worth tracking:
 - [[Databases on Object Storage]] — Engines whose only durable state is in an object store: commit protocols, batching, caching and GC.
 - [[Erasure Coding]] — Reed-Solomon, LRCs, regenerating codes, wide stripes and repair in depth.
 - [[End-to-End Data Integrity]] — Client-to-bucket checksums, CRC64NVME and scrubbing in context of the end-to-end argument.
+- [[Checkpointing]] — Training checkpoints: the durable tier behind in-memory copies.

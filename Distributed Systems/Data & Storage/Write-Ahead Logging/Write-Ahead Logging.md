@@ -296,7 +296,7 @@ The last two rows are the distributed version of the same trade: replace the loc
 
 ### Checkpoints
 
-*A checkpoint bounds how much log recovery must replay and how much log must be kept. Fuzzy checkpoints do it without stopping transactions or forcing pages at checkpoint time.*
+*A checkpoint bounds how much log recovery must replay and how much log must be kept. Fuzzy checkpoints do it without stopping transactions or forcing pages at checkpoint time. The same bounded-replay idea for multi-machine jobs is in [[Checkpointing]].*
 
 Haerder and Reuter's classes, from most to least disruptive ([1983](https://pages.cs.wisc.edu/~nil/764/Trans/17_p287-haerder.pdf)):
 
@@ -521,3 +521,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[MVCC and Version Garbage Collection]] — Old versions kept in place change what undo has to do; vacuum, purge and the xmin horizon.
 - [[Cloud-Native Database Storage]] — Page servers and log tiers in depth: Aurora's consistency points, which LSN to request, and full-page writes turned off.
 - [[Databases on Object Storage]] — Commit-point designs on object storage, and logging to S3 Express One Zone.
+- [[Checkpointing]] — Checkpoint/restart for distributed jobs: consistent cuts, interval math and multi-tier saves.

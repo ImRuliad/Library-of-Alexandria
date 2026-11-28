@@ -432,3 +432,4 @@ Open problems worth tracking:
 - [[Object Storage]] — Disk fleets where scrubbing and replacement run continuously.
 - [[Erasure Coding]] — Redundancy that buys time between a disk failing and its replacement.
 - [[End-to-End Data Integrity]] — Checksums and scrubbing that catch what screening misses in stored data.
+- [[Checkpointing]] — What a job falls back to when a node fails screening mid-run.
