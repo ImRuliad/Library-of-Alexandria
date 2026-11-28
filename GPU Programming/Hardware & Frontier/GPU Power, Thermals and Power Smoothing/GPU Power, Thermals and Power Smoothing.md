@@ -151,7 +151,7 @@ Each GPU publishes a ladder of temperatures ([nvidia-smi docs](https://docs.nvid
 | **Memory max operating temp** | Software lowers memory clocks; HBM has its own thermal limit |
 | **T.Limit** | Where supported, thresholds are reported relative to it; "A T.Limit temperature of 0 C or lower indicates that the GPU may optimize its clock based on thermal conditions" |
 
-Temperature also swings with load. Google measured chip hotspot fluctuations of about 20 °C per training step on TPUs before mitigation, and warns that such cycles drive "warpage, changes to thermal interface material property, and electromigration" ([Google Cloud](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)). So power smoothing is a reliability measure for the chip as well as for the grid.
+Temperature also swings with load. Google measured chip hotspot temperature fluctuations of about 20 °C on TPUs before mitigation (about 10 °C after), and warns that such cycles drive "warpage, changes to thermal interface material property, and electromigration" ([Google Cloud](https://cloud.google.com/blog/topics/systems/mitigating-power-and-thermal-fluctuations-in-ml-infrastructure)). So power smoothing is a reliability measure for the chip as well as for the grid.
 
 ## ***How We Got Here***
 ---
