@@ -36,7 +36,7 @@ sources:
   - https://jepsen.io/analyses/particledb-1.1.4
   - https://jepsen.io/blog/2026-10-16-jepsen-0.3.15
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -294,7 +294,7 @@ and proves $n^{3/2}$ is a lower bound for combinatorial algorithms at any level 
 - **IsoVista (PVLDB 2024)** packages PolySI and Plume-style checking for six levels behind a web interface that draws each violation as a dependency graph ([Gu et al.](https://vldb.org/pvldb/vol17/p4325-liu.pdf)).
 
 ### Predicates, SQL and Gray-Box Checking
-Black-box key-value checkers see item reads only. A predicate read (`SELECT ... WHERE balance > 100`) depends on rows that *don't* exist, and Elle's paper says plainly that "we cannot distinguish between repeatable read and serializability" for that reason ([Elle](https://arxiv.org/abs/2003.10554)). Three lines of work attack this:
+Black-box key-value checkers see item reads only ([[Predicate and SQL Isolation Checking]] goes deeper on everything in this section). A predicate read (`SELECT ... WHERE balance > 100`) depends on rows that *don't* exist, and Elle's paper says plainly that "we cannot distinguish between repeatable read and serializability" for that reason ([Elle](https://arxiv.org/abs/2003.10554)). Three lines of work attack this:
 
 | Approach | Idea | Example | Result |
 |---|---|---|---|
@@ -348,7 +348,7 @@ Differential testing helps too: Jepsen's 2026 ParticleDB test generated random t
 
 Open problems:
 - **Absence of bugs.** As Jepsen puts it, "we can prove the presence of bugs, but not their absence" ([Jepsen](https://jepsen.io/analyses/amazon-rds-for-postgresql-17.4)). Coverage depends on the workload, the faults and luck; [[Deterministic Simulation Testing]] attacks the luck part.
-- **Predicates in the black box.** Without help from the database, phantoms remain undetectable to Elle-style checkers ([Elle](https://arxiv.org/abs/2003.10554)).
+- **Predicates in the black box.** Without help from the database, phantoms remain undetectable to Elle-style checkers ([Elle](https://arxiv.org/abs/2003.10554)); see [[Predicate and SQL Isolation Checking]].
 - **Realistic SQL at scale.** Troubadour handles real SQL, but in five minutes it checked only 445 to 2,860 serializable transactions on TPC-C, RUBiS and Twitter workloads, against hundreds of thousands for Elle on list-append ([Pick et al.](https://pages.cs.wisc.edu/~aws/papers/oopsla25b.pdf)).
 - **Trusting the checker.** A checker bug can turn into false confidence, as Elle's 2026 rw-register fix showed ([Jepsen](https://jepsen.io/blog/2026-10-16-jepsen-0.3.15)). Cross-checking with a second, independent checker is cheap insurance.
 - **Fault models.** Many anomalies appear only during failover or clock trouble, so the nemesis must reflect real [[Failure Models]], [[Gray and Fail-Slow Failures|gray failures]] and [[Clock Synchronization|clock faults]].
@@ -386,6 +386,7 @@ Open problems:
 ## Related Notes
 
 - [[Consistency Models]] — The models and anomalies these tests check for.
+- [[Predicate and SQL Isolation Checking]] — Predicates, phantoms and SQL-level checkers (Emme, Troubadour, TxCheck, WriteCheck) in depth.
 - [[Distributed Transactions]] — How serializable and snapshot isolation are built, and where the races live.
 - [[Distributed SQL]] — The databases most often tested this way.
 - [[Deterministic Simulation Testing]] — Inside-out invariants and reproducible fault schedules, the complement to history checking.

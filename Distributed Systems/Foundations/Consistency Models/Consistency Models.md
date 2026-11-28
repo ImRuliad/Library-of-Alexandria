@@ -20,7 +20,7 @@ sources:
   - https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/spanner.pdf
   - https://cockroachlabs.com/blog/living-without-atomic-clocks/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -296,7 +296,7 @@ The pattern: isolation names in documentation are claims, and Elle-style history
 
 Open problems worth tracking:
 - **Claims vs reality.** Jepsen's 2025 to 2026 reports on RDS for PostgreSQL, Galera and ParticleDB all found isolation or durability weaker than documented ([Jepsen analyses](https://jepsen.io/analyses)). Making isolation claims precise and checked is still not standard practice.
-- **Predicate anomalies.** Elle can't detect predicate-based anomalies like phantoms ([Kingsbury and Alvaro](https://arxiv.org/abs/2003.10554)); black-box checking of them is open.
+- **Predicate anomalies.** Elle can't detect predicate-based anomalies like phantoms ([Kingsbury and Alvaro](https://arxiv.org/abs/2003.10554)); black-box checking of them is open, though gray-box and SQL-level checkers now detect them ([[Predicate and SQL Isolation Checking]]).
 - **Choosing a level.** Applications mostly run on their database's default, and defaults are weak: only 3 of 18 databases surveyed in 2013 defaulted to serializable ([Bailis et al.](https://www.vldb.org/pvldb/vol7/p181-bailis.pdf)). Knowing which anomalies your default allows is still on the developer.
 - **Cheap strong consistency across regions.** Clock-based approaches shrink the cost but don't remove the round trip to a quorum; see [[Paxos]] and [[Distributed Transactions]].
 
