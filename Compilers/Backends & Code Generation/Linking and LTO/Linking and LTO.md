@@ -325,7 +325,7 @@ The linker keeps the first group with a given signature and discards later ones 
 
 *Inputs grew to gigabytes and builds became incremental everywhere except the link; mold showed every phase can run in parallel.*
 
-Three trends made the link the slow step. Big C++ programs (Chrome, Clang, game engines) produce thousands of object files and gigabytes of debug info. Distributed and cached compilation (ccache, distcc, Bazel remote execution; see [[Build Systems]]) made the compile step fast and incremental, but the final link still runs from scratch on one machine. And LTO moved optimization and code generation *into* the link.
+Three trends made the link the slow step. Big C++ programs (Chrome, Clang, game engines) produce thousands of object files and gigabytes of debug info. Distributed and cached compilation (ccache, distcc, Bazel remote execution; see [[Build Systems]] and [[Persistent Compiler Caches]]) made the compile step fast and incremental, but the final link still runs from scratch on one machine. And LTO moved optimization and code generation *into* the link.
 
 The generations differ mostly in data structures and parallelism:
 
@@ -548,6 +548,7 @@ The gains stack because each layer works with information the earlier ones lacke
 ## Related Notes
 
 - [[Compiler, Assembler, Linker, and Loader]] — The owner's basic note on build stages, ELF/COFF and sections that this note builds on.
+- [[Persistent Compiler Caches]] — Compile caches like ccache and sccache, which skip compiles but cannot cache the link.
 - [[Compiler Pipeline]] — Where linking sits after code generation, and where LTO moves the optimizer.
 - [[Intermediate Representations]] — The bitcode and GIMPLE that LTO object files carry.
 - [[LLVM]] — lld, ThinLTO, WholeProgramDevirt, BOLT and PGO all live in the LLVM project.

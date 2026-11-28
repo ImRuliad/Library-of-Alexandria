@@ -381,7 +381,7 @@ $$
 
 ## ***Where It Is Now***
 ---
-*As of November 2026: query-based incrementality is standard in new compilers and language servers, persistent on-disk caches are spreading, and the open work is about sharing caches between tools and processes, not about inventing new algorithms.*
+*As of November 2026: query-based incrementality is standard in new compilers and language servers, persistent on-disk caches are spreading ([[Persistent Compiler Caches]]), and the open work is about sharing caches between tools and processes, not about inventing new algorithms.*
 
 ### Rust
 
@@ -472,4 +472,5 @@ Liu's 2025 *Foundations and Trends* survey ties incremental computation back to 
 - [[Type Systems and Inference]] — ty, Pyrefly and TypeScript's checkers, built around incremental re-checking.
 - [[Compiler Testing and Fuzzing]] — Checking that incremental output matches a clean build.
 - [[Monomorphization]] — Why generic instantiation spreads one edit across many crates.
+- [[Persistent Compiler Caches]] — Saving this note's memo tables to disk: rustc's incremental directory, salsa persistence, Turbopack's file-system cache, and whole-invocation caches like ccache.
 - [[Incremental Datalog and Differential Dataflow]] — Incremental maintenance of recursive Datalog analyses: DRed, differential dataflow, DBSP and LADDDER.

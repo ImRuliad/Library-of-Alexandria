@@ -550,5 +550,6 @@ Open problems:
 - [[Build Systems]] — Where `compile_commands.json` comes from, and the build graphs BSP servers expose.
 - [[Compiler Testing and Fuzzing]] — Fuzzing parsers and analyzers that must never crash on broken input.
 - [[Abstract Interpretation]] — Static analyses that IDEs surface as diagnostics.
+- [[Persistent Compiler Caches]] — Why rust-analyzer still has no on-disk cache, and how salsa's persistence feature and Turbopack's file-system cache restart warm.
 - [[Incremental Datalog and Differential Dataflow]] — Updating whole-program Datalog analyses in milliseconds after an edit.
 - [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.

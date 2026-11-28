@@ -41,7 +41,7 @@ sources:
   - https://mail.kde.org/pipermail/kde-devel/2026-July/004349.html
   - https://blog.jetbrains.com/idea/2025/07/bazel-ga-release/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -449,7 +449,7 @@ The **Build Server Protocol** goes further: instead of a static file, the IDE as
 - **Determinism is a property of the whole toolchain.** A compiler that embeds a timestamp, build ID or absolute path in its output breaks both reproducibility and cache hits ([Bazel hermeticity](https://bazel.build/basics/hermeticity)). Every compiler, linker and code generator in the chain has to cooperate.
 - **Trusting the cache.** An action-cache entry maps a key to outputs that nobody recomputes on a hit. That is the source of the speed, and also means whoever can write to the cache decides what every client links, so cache write access is effectively build-integrity access.
 - **Losing bytes.** Build without the Bytes trades download time for a dependence on the remote CAS keeping blobs alive; action rewinding (default since Bazel 9.3) recovers but reruns work.
-- **Header-heavy C and C++.** Editing a widely included header still rebuilds every translation unit that includes it; build systems can parallelize and cache, but cannot cut off what the language makes a real dependency. Modules and finer-grained compiler caches ([[Persistent Compiler Caches]]) attack this from the compiler side.
+- **Header-heavy C and C++.** Editing a widely included header still rebuilds every translation unit that includes it; build systems can parallelize and cache (see [[Persistent Compiler Caches]] for ccache's per-header manifests), but cannot cut off what the language makes a real dependency. Modules and finer-grained compiler caches ([[Persistent Compiler Caches]]) attack this from the compiler side.
 - **One project model for all tools.** IDEs need the build's view of the code. `compile_commands.json` is static and C-family-only; BSP is dynamic but mostly adopted in the JVM world; Bazel needs third-party extractors. There is still no universal build-to-tool protocol ([[Language Servers and IDE Tooling]]).
 - **Granularity.** Build systems cache whole compiler invocations; compilers cache individual queries. Joining the two, so a cache hit can happen at the function level across machines, is open work at the boundary with [[Incremental Computation]].
 
@@ -492,7 +492,7 @@ The **Build Server Protocol** goes further: instead of a static file, the IDE as
 - [[Linking and LTO]] — The final, usually uncached link step, and why it became the bottleneck once compiles were cached and distributed.
 - [[Compiler Pipeline]] — The per-file pipeline that a build system invokes thousands of times.
 - [[LLVM]] — Home of Clang, clang-scan-deps and the compilation database.
-- [[Persistent Compiler Caches]] — Planned: ccache, sccache and on-disk compiler caches, the layer between a build system and a compiler.
+- [[Persistent Compiler Caches]] — ccache, sccache, Go's build cache, rustc's on-disk cache and CAS-based compiler caching: the layer between a build system and a compiler.
 - [[C++ Modules]] — Planned: BMIs, header units, `import std` and why modules took years to reach build tools.
 - [[Reproducible Builds]] — Planned: deterministic compiler output, `SOURCE_DATE_EPOCH`, path remapping and bootstrapping trust.
 - [[Profile-Guided Optimization]] — Another case where a build must feed data from one run back into the compiler.

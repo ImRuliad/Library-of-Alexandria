@@ -428,6 +428,7 @@ Open problems:
 - [[Control-Flow Analysis for Higher-Order Programs]] — CFA in Datalog and why it scales poorly.
 - [[Flow-Sensitive Borrow Checking]] — Polonius, Rust's Datalog-formulated borrow checker.
 - [[Language Servers and IDE Tooling]] — The interactive setting that motivates millisecond analysis updates.
+- [[Persistent Compiler Caches]] — Keeping incremental state across process restarts, the step after in-memory incremental analysis.
 - [[E-Graphs and Equality Saturation]] — egglog, which recasts e-graphs as a Datalog database.
 - [[Stream Processing]] — Streams, tables and DBSP from the streaming-systems side.
 - [[Incremental View Maintenance]] — Planned in Distributed Systems: DBSP, differential dataflow and streaming databases.

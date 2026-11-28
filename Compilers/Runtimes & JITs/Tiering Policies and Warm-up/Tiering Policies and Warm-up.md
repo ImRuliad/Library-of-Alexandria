@@ -58,7 +58,7 @@ sources:
   - https://www.infoq.com/news/2026/09/java-news-roundup-sep07-2026/
   - https://developer.android.com/baseline-profiles
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -540,7 +540,7 @@ quadrantChart
 - [[Inline Caches and Code Patching]] — The feedback whose stability gates tier-up, and the W^X writes that add to startup.
 - [[Compiler Benchmarking Methodology]] — Planned: measurement practice beyond warm-up, from SPEC run rules to noise control.
 - [[AOT Caches and Training Runs]] — Planned: the Leyden cache, ReadyToRun and Baseline Profiles in depth.
-- [[Persistent Compiler Caches]] — Planned: caching compiler output across runs, the build-system cousin of AOT caches.
+- [[Persistent Compiler Caches]] — Caching compiler output across runs, the build-system cousin of AOT caches.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle's compilation thresholds for partially evaluated code.
 - [[WebAssembly]] — Liftoff and dynamic tiering, a lower-speculation tiered pipeline.
 - [[ML-Guided Optimization]] — Learned heuristics, a candidate for replacing hand-tuned thresholds.
