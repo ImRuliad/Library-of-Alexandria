@@ -67,8 +67,8 @@ updated: 2026-11-28
 *When several machines share one memory, a single machine can die while the memory and every other machine keep running. Whatever it was halfway through (a lock it held, a record it was writing, a pointer it handed out) stays there, and nobody's process exit cleans it up. Every design that survives this does the same four things: notice the death, take over its locks, finish or undo its half-done work, and make sure the dead machine can't write again.*
 
 - **The shape of the problem.** In a CXL pod or an RDMA memory pool, the data lives in a separate failure domain from the processes that use it ([Xu et al., 2024](https://arxiv.org/html/2405.19626v2)). A host that crashes while holding a lock blocks everyone else forever; one that crashes mid-update leaves torn data; one that crashes after handing out a reference leaves a choice between a leak and a dangling pointer ([CXL-SHM, SOSP 2023](https://madsys.cs.tsinghua.edu.cn/publication/partial-failure-resilient-memory-management-system-for-cxl-based-distributed-shared-memory/SOSP23-zhang.pdf)).
-- **The default answer is still "restart everything."** Most CXL-pod databases assume fail-stop for the whole pod, and an OS reboot takes **79 to 147 s** ([Lupin, DIMES 2024](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)), which is why recovering one member in place matters.
-- **The recipe.** Put the owner's identity (with a generation number) in the lock word; log intent before acting; make every step idempotent so *anyone* can redo it; detect death with heartbeats or leases; and fence the dead owner, by power-cycling it or revoking its access, before handing its work to others.
+- **The default answer is still "restart everything."** Most CXL-pod databases assume fail-stop for the whole pod, and an OS restart took **79 s (a VM) to 147 s (a physical server)** in Lupin's measurements ([Lupin, DIMES 2024](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)), which is why recovering one member in place matters.
+- **The recipe.** Put the owner's identity (with a generation number) in the lock; log intent before acting; make every step idempotent so *anyone* can redo it; detect death with heartbeats or leases; and fence the dead owner, by power-cycling it or revoking its access, before handing its work to others.
 - **2026 brought tools, not products.** A recoverable allocator ([cxlalloc, ASPLOS 2026](https://www.cs.utexas.edu/users/witchel/pubs/ni26asplos-cxlalloc.pdf)), kernel-deferred process death ([AEP, EuroSys 2026](https://huilucs.github.io/pubs/aep.pdf)), a formal model of CXL with partial crashes ([CXL0, ASPLOS 2026](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf)), a hardware proposal for surviving CPU crashes ([DIKTAMO, arXiv 2026](https://www.arxiv.org/pdf/2602.08271)) and a fault-tolerant shared log on a CXL device ([Borges, SOSP 2026](https://www.cs.utexas.edu/~witchel/pubs/chen26sosp-borges.pdf)). All run on emulated pods, FPGAs or simulators.
 
 ## ***The Problem***
@@ -124,7 +124,7 @@ RME assumes the crashed process **comes back**. Shared-memory systems across mac
 
 ### Ownership With Generations
 
-A host ID alone is not enough to name an owner: a host that crashes and reboots gets the same ID, and its old locks would look like its new ones. So designs pair the ID with a **generation** (also called an era, epoch or incarnation) that increases every time that host is declared dead. Lupin stores both in the lock word and keeps the current generation per host in shared memory ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)).
+A host ID alone is not enough to name an owner: a host that crashes and reboots gets the same ID, and its old locks would look like its new ones. So designs pair the ID with a **generation** (also called an era, epoch or incarnation) that increases every time that host is declared dead. Lupin stores this instance ID (fixed ID plus generation) in the lock structure, packed so one 64-bit access reads it atomically, and keeps the current generation per host in CXL memory ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)).
 
 $$\text{held}(\ell) \iff \ell.\text{owner} = (h, g) \;\wedge\; g = \text{gen}[h]$$
 
@@ -149,7 +149,7 @@ timeline
     title Surviving a dead writer in shared memory
     Single machine : Robust futexes, owner TID plus owner-died bit
     2014 : FaRM, leases and precise membership for one-sided RDMA
-    2016 : Recoverable mutual exclusion (Golab and Ramaraju, PODC)
+    2016 : Recoverable mutual exclusion (Golab and Ramaraju)
     2023 : FUSEE (FAST), embedded logs for crashed RDMA clients
          : rTX (arXiv), lease locks repaired by any client
          : CXL-SHM (SOSP), crash-safe reference counting with eras
@@ -186,8 +186,8 @@ The lease-in-the-lock approach is the cheapest because detection piggybacks on n
 
 Three strategies, from most to least work at recovery time:
 
-- **Take over and finish (Lupin).** Recoverable test-and-test-and-set and [[Locks and Synchronization|MCS]] locks store the owner's ID and generation in the lock word, and each thread and OS keeps a log in CXL memory of the locks it holds. On a failure, survivors CAS the owner field; the single winner completes or aborts the dead owner's action from its log. "Lupin protects the kernel memory allocator with a single recoverable lock." The cost on the happy path is small: 5.50 µs vs 5.43 µs for recoverable vs plain TATAS on DRAM, 7.86 vs 7.42 µs for MCS ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)).
-- **Repair whoever you trip over (rTX).** Any client that hits an expired lease lock reads the holder's log and either aborts the holder's transaction or re-runs its commit, with no coordination with other clients: "as long as the commit is idempotent, different clients can correctly commit the same rTX without coordination." The repair is "finished in a few microseconds" ([rTX](https://arxiv.org/pdf/2308.02501)).
+- **Take over and finish (Lupin).** Recoverable test-and-test-and-set and [[Locks and Synchronization|MCS]] (qspin) locks store the owner's ID and generation in the lock, and each thread and OS keeps a log in CXL memory of the locks it holds. On a failure, survivors CAS the owner field; the single winner completes or aborts the dead owner's action from its log. "Lupin protects the kernel memory allocator with a single recoverable lock." The cost on the happy path is small: on DRAM, 5.50 µs vs 5.43 µs for recoverable vs plain TATAS and 7.86 vs 7.42 µs for MCS; on CXL memory, 5.56 vs 5.42 µs and 8.09 vs 7.49 µs ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)).
+- **Repair whoever you trip over (rTX).** Any client that hits an expired lease lock reads the holder's log and either aborts the holder's transaction or re-runs its commit, with no coordination with other clients: "as long as the commit is idempotent, different clients can correctly commit the same rTX without coordination." The authors put each repair at "a few microseconds" (stated, not separately measured); recovering a failed RaceHashing rehash took 185 ms ([rTX](https://arxiv.org/pdf/2308.02501)).
 - **Throw the locks away (Lotus).** Lotus keeps lock tables on compute nodes, not in the memory pool. When one dies, its lock table is "treated as ephemeral and is not rebuilt": survivors finish transactions whose logs show a commit timestamp, abort the rest, release locks held by the dead node, and abort new requests to it until it restarts empty. Three simultaneous compute-node crashes cut throughput 30.6% and recovery finished within 233 ms ([Lotus](https://arxiv.org/html/2512.16136v1)).
 
 ### 3. Finish or Undo the Half-Done Operation
@@ -274,8 +274,8 @@ A lease *alone*, checked only by the holder, is not enough here for the same rea
 
 Numbers worth comparing:
 - **Recovery throughput.** CXL-SHM recovered about 23.5 million objects per second in its own paper ([CXL-SHM](https://madsys.cs.tsinghua.edu.cn/publication/partial-failure-resilient-memory-management-system-for-cxl-based-distributed-shared-memory/SOSP23-zhang.pdf)); AEP measured CXL-SHM at 17.4 million and AEP-DSM at 253.4 million on its own setup ([AEP](https://huilucs.github.io/pubs/aep.pdf)). Different hardware, so compare within a paper, not across.
-- **Running through failures.** With half its processes failing and restarting, Lupin's MapReduce slowed by at most 7.8% ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)). After a client crash on the Sherman index, rTX showed "no observable performance collapse in the interval of 1 ms" ([rTX](https://arxiv.org/pdf/2308.02501)).
-- **Price of being recoverable.** cxlalloc: 0.3%; Lupin locks: about 1% to 6%; rTX: "up to 42%" over a non-fault-tolerant index, though 1.2 to 2x faster than full distributed transactions; DIKTAMO: about 30% in simulation.
+- **Running through failures.** With half its processes failing and restarting, Lupin's MapReduce slowed by at most 7.8% ([Lupin](https://cs.utexas.edu/~witchel/pubs/zhu24dimes-lupin.pdf)). After a client was killed on the Sherman index, rTX's throughput, sampled every 1 ms, showed no collapse beyond losing that client's share (6.5 to 4.2 million requests per second) ([rTX](https://arxiv.org/pdf/2308.02501)).
+- **Price of being recoverable.** cxlalloc: 0.3%; Lupin locks: about 1% to 8%; rTX: "up to 42%" over a non-fault-tolerant index, though 1.2 to 2x faster than distributed transactions on skewed YCSB A and B (and about 7% slower on read-only work); DIKTAMO: about 30% in simulation.
 
 ## ***Where It Is Now***
 ---
@@ -285,7 +285,7 @@ Numbers worth comparing:
 - **The spec doesn't cover CPU crashes.** DIKTAMO's authors point out the gap and propose filling it in hardware; it is an arXiv paper with simulated results, not a spec change ([DIKTAMO](https://www.arxiv.org/pdf/2602.08271)).
 - **Databases still restart the pod.** Tigon and MEGALON assume fail-stop for the whole pod; Pasha lists recovering one dead process (1 to 15 ms restart, about 10 ms recovery) as future work ([Pasha slides](https://www.cs.utexas.edu/~vijay/slides/pasha-slides.pdf); details in [[CXL Memory Pooling and Sharing]]). Borges (SOSP 2026) handles server, sequencer and device failures but still under a fail-stop model, and reports throughput recovery as a trace rather than a measured recovery time ([Borges](https://www.cs.utexas.edu/~witchel/pubs/chen26sosp-borges.pdf)).
 - **The memory-management layer is closest to done.** Between CXL-SHM, cxlalloc and AEP-DSM, a crash-safe allocator for a CXL pod exists in three designs with different trade-offs: reference counting (CXL-SHM), lock-free with redo records (cxlalloc) and kernel-assisted (AEP).
-- **RDMA disaggregated memory is ahead on recovery.** FUSEE, rTX and Lotus all recover a crashed client in place, in microseconds (rTX) to hundreds of milliseconds (FUSEE, Lotus), because RDMA memory pools exist today and CXL shared pools mostly don't.
+- **RDMA disaggregated memory is ahead on recovery.** FUSEE, rTX and Lotus all recover a crashed client in place, from repairs the rTX authors put at microseconds to a measured 177 ms (FUSEE) and 233 ms (Lotus, three nodes at once), because RDMA memory pools exist today and CXL shared pools mostly don't.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -295,7 +295,7 @@ Numbers worth comparing:
 |---|---|---|
 | Whole-pod fail-stop | Simple: recover everything from logs or disk | One crash stops every host; OS reboot is minutes |
 | Recoverable locks with owner logs | Survivors keep going; small happy-path cost | Every lock op updates a log; a takeover must run the dead owner's recovery code |
-| Lease locks repaired by anyone | No failure detector process; repair in microseconds | Lease timing must exceed jitter; up to 42% overhead in rTX's indexes |
+| Lease locks repaired by anyone | No failure detector process; fast online repair | Lease timing must exceed jitter; up to 42% overhead in rTX's indexes |
 | Disposable locks, abort on failure | No lock rebuild; fast restart | Aborts in-flight work; locks must live somewhere other than the shared pool |
 | Lock-free and single-writer designs | Nothing to recover | Harder to write; needs atomics the hardware may not provide across hosts |
 | Kernel-deferred termination | Process deaths can't tear critical sections | Kernel change; useless when the whole host dies |
@@ -316,7 +316,7 @@ Numbers worth comparing:
 
 **Foundations**
 - [The robust futex ABI](https://kernel.org/doc/html/latest/locking/robust-futex-ABI.html): Linux kernel documentation.
-- [Recoverable Mutual Exclusion](https://ece.uwaterloo.ca/~wgolab/research/RME.pdf): Wojciech Golab and Aditya Ramaraju, University of Waterloo (PODC 2016; journal version 2019).
+- [Recoverable Mutual Exclusion](https://ece.uwaterloo.ca/~wgolab/research/RME.pdf): Wojciech Golab and Aditya Ramaraju, University of Waterloo (journal version, accepted 2019; a conference version came first).
 - [CXL Shared Memory Programming: Barely Distributed and Almost Persistent](https://arxiv.org/html/2405.19626v2): Xu, Mahar, Liu, Shen and Swanson, UC Berkeley and UC San Diego, arXiv 2024.
 
 **CXL**
