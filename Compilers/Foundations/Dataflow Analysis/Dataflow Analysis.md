@@ -43,7 +43,7 @@ sources:
   - https://gcc.gnu.org/gcc-16/changes.html
   - https://gcc.gnu.org/pipermail/gcc-announce/2026/000190.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -469,7 +469,7 @@ InstanceFieldPointsTo(?baseheap, ?signature, ?heap) <-
 
 These four rules are Andersen's analysis with field sensitivity. Bottom-up Datalog evaluation *is* a worklist fixed-point iteration (semi-naive evaluation only re-derives from new facts), and the relations only grow, a finite powerset lattice. Doop reported being more than 15x faster than the Paddle framework for 1-call-site-sensitive analysis of DaCapo, and could run deeper contexts Paddle could not.
 
-Soufflé (CAV 2016) compiles Datalog to parallel C++; its authors report points-to analysis of OpenJDK 7 (about 1.4M variables, 350K objects, 160K methods) in under a minute, and Oracle Labs used it for Java security analyses ([Soufflé](https://souffle-lang.github.io/cav-paper)). Plain Datalog lacks lattices beyond sets, so constant propagation and intervals need extensions; LADDDER (PLDI 2021) is an incremental Datalog solver with lattice aggregation that kept points-to, constant and interval facts current "in milliseconds" on real Java code ([PLDI 2021](https://pldi21.sigplan.org/details/pldi-2021-papers/1/Incremental-Whole-Program-Analysis-in-Datalog-with-Lattices)).
+Soufflé (CAV 2016) compiles Datalog to parallel C++; its authors report points-to analysis of OpenJDK 7 (about 1.4M variables, 350K objects, 160K methods) in under a minute, and Oracle Labs used it for Java security analyses ([Soufflé](https://souffle-lang.github.io/cav-paper)). Plain Datalog lacks lattices beyond sets, so constant propagation and intervals need extensions; LADDDER (PLDI 2021) is an incremental Datalog solver with lattice aggregation ([[Incremental Datalog and Differential Dataflow]]) that kept points-to, constant and interval facts current "in milliseconds" on real Java code ([PLDI 2021](https://pldi21.sigplan.org/details/pldi-2021-papers/1/Incremental-Whole-Program-Analysis-in-Datalog-with-Lattices)).
 
 ## ***Where It Is Now***
 ---
@@ -514,7 +514,7 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 *Recent work targets scale and incrementality of declarative analyses.*
 
 - **Bounded Datalog analysis.** Antoniadis, Tsatiris, Grech and Smaragdakis (OOPSLA 2025) cap how many facts a relation can hold per key using Soufflé's choice construct. On Doop with a 2objH analysis they report a 23.29x average speedup; three benchmarks that didn't finish in 24 hours finished in under an hour, while reachable application methods fell only from 62.99% to 59.96% ([Antoniadis et al.](https://yanniss.github.io/choice-oopsla25.pdf)).
-- **Datalog on differential dataflow.** FlowLog (arXiv, 2025) compiles Datalog through a relational IR onto Differential Dataflow; on its authors' 64-core machine it ran Andersen's analysis about 11.7x faster than Soufflé at 4 threads and Doop benchmarks several times faster, though Soufflé won some cases at low thread counts ([FlowLog](https://arxiv.org/html/2511.00865v3)).
+- **Datalog on differential dataflow.** FlowLog (arXiv, 2025) compiles Datalog through a relational IR onto Differential Dataflow; on its authors' 64-core machine it ran Andersen's analysis about 11.7x faster than Soufflé at 4 threads and Doop benchmarks several times faster, though Soufflé won some cases at low thread counts ([FlowLog](https://arxiv.org/html/2511.00865v3)). [[Incremental Datalog and Differential Dataflow]] covers its incremental mode.
 - **Safety analyses in mainstream compilers.** Clang lifetime safety and Polonius are both loan/origin dataflow analyses aimed at temporal memory safety, an application the field mostly left to separate tools before.
 
 ## ***Trade-offs & Open Problems***
@@ -536,7 +536,7 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 
 - **Non-distributive precision.** Path sensitivity recovers the `a + b = 5` case but at exponential cost; Clang's framework bounds it with SAT queries and iteration caps ([Clang doxygen](https://clang.llvm.org/doxygen/DataflowAnalysis_8h_source.html)).
 - **Composition.** MLIR's RFC itself called composing optimistic analyses "almost" composable and unresolved ([RFC](https://discourse.llvm.org/t/rfc-a-dataflow-analysis-framework/63340)).
-- **Incrementality.** Re-analyzing a whole program per edit is too slow for IDEs ([[Incremental Computation]]); LADDDER-style incremental solvers point the way, but mainstream compilers still recompute per function.
+- **Incrementality.** Re-analyzing a whole program per edit is too slow for IDEs ([[Incremental Computation]]); LADDDER-style incremental solvers ([[Incremental Datalog and Differential Dataflow]]) point the way, but mainstream compilers still recompute per function.
 - **Scaling vs soundness.** Bounded Datalog trades completeness and determinism for termination ([Antoniadis et al.](https://yanniss.github.io/choice-oopsla25.pdf)); acceptable for bug finding, not for optimization.
 - **Compile-time budgets.** Polonius alpha's worst case of 2-3x and Clang lifetime safety's worst case near 200% on generated code show the cost of moving richer analyses into the default build.
 - **Trusting the analysis.** A wrong "always true" fact silently miscompiles; verifying analyses ([[Verified Compilers]]) and differential testing ([[Compiler Testing and Fuzzing]]) are the defenses, and [[Formal Methods in Practice]] covers the proof side.
@@ -597,4 +597,5 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Abstract Interpretation]] — Planned: Galois connections, relational domains, widening strategies.
 - [[Pointer and Alias Analysis]] — Planned: field and flow sensitivity, cycle detection, memory SSA.
 - [[Flow-Sensitive Borrow Checking]] — Rust's borrow checker as liveness plus loans-in-scope, and Polonius's Datalog and reachability formulations.
+- [[Incremental Datalog and Differential Dataflow]] — Keeping Datalog analysis results current after an edit: DRed, differential dataflow, DBSP, IncA and LADDDER.
 - [[Control-Flow Analysis for Higher-Order Programs]] — Interprocedural analysis when call targets are themselves data: 0CFA as set constraints, pushdown call/return matching.

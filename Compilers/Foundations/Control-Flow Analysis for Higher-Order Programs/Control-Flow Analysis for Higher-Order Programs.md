@@ -408,5 +408,5 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - [[Type Systems and Inference]] — Lambda sets put flow information in types.
 - [[Linking and LTO]] — The whole-program view CFA-based compilers need.
 - [[Monomorphization]] — MLton's first step before 0CFA: one copy of every polymorphic function per type, so the program is simply typed.
-- [[Incremental Datalog and Differential Dataflow]] — Re-running Datalog-encoded analyses after an edit; planned note.
+- [[Incremental Datalog and Differential Dataflow]] — Re-running Datalog-encoded analyses after an edit.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Bondorf adapted Sestoft's closure analysis for the Similix partial evaluator.

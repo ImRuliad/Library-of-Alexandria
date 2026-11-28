@@ -535,4 +535,5 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Lakehouse Table Formats]] — Iceberg and Paimon as streaming sinks, and the commit-rate ceiling they impose.
 - [[Checkpointing]] — Checkpoint intervals and costs in training clusters, the same trade-off.
 - [[Incremental View Maintenance]] — Planned: DBSP, Differential Dataflow and streaming databases.
+- [[Incremental Datalog and Differential Dataflow]] — DBSP and differential dataflow applied to recursive program analyses.
 - [[Watermarks and Late Data]] — Planned: watermark generation, idleness and lateness policies in depth.

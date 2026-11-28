@@ -47,7 +47,7 @@ sources:
   - https://circleci.com/blog/claude-code-lsp/
   - https://www.how2shout.com/news/claude-code-v2-0-74-lsp-language-server-protocol-update.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -550,4 +550,5 @@ Open problems:
 - [[Build Systems]] — Where `compile_commands.json` comes from, and the build graphs BSP servers expose.
 - [[Compiler Testing and Fuzzing]] — Fuzzing parsers and analyzers that must never crash on broken input.
 - [[Abstract Interpretation]] — Static analyses that IDEs surface as diagnostics.
+- [[Incremental Datalog and Differential Dataflow]] — Updating whole-program Datalog analyses in milliseconds after an edit.
 - [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.

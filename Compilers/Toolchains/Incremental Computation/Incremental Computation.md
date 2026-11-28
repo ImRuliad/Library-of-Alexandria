@@ -40,7 +40,7 @@ sources:
   - https://research.vmware.com/announcements/vrg-paper-wins-a-vldb-23-best-research-paper-award
   - https://arxiv.org/html/2312.07946v2
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -377,7 +377,7 @@ $$
 (Q_1 \circ Q_2)^{\Delta} = Q_1^{\Delta} \circ Q_2^{\Delta}
 $$
 
-*In words: to incrementalize a big query, incrementalize each operator and chain them. Linear operators (filter, projection, union and the like) are their own incremental versions, and "Almost all relational and Datalog queries are based on linear operators"* ([DBSP](https://ar5iv.labs.arxiv.org/html/2203.16684)). This is the route by which incremental program analyses in Datalog, such as the incremental solvers mentioned in [[Dataflow Analysis]] and [[Pointer and Alias Analysis]], can update after an edit.
+*In words: to incrementalize a big query, incrementalize each operator and chain them. Linear operators (filter, projection, union and the like) are their own incremental versions, and "Almost all relational and Datalog queries are based on linear operators"* ([DBSP](https://ar5iv.labs.arxiv.org/html/2203.16684)). This is the route by which incremental program analyses in Datalog, such as the incremental solvers mentioned in [[Dataflow Analysis]] and [[Pointer and Alias Analysis]], can update after an edit; [[Incremental Datalog and Differential Dataflow]] covers recursion, deletion and those solvers in depth.
 
 ## ***Where It Is Now***
 ---
@@ -472,3 +472,4 @@ Liu's 2025 *Foundations and Trends* survey ties incremental computation back to 
 - [[Type Systems and Inference]] — ty, Pyrefly and TypeScript's checkers, built around incremental re-checking.
 - [[Compiler Testing and Fuzzing]] — Checking that incremental output matches a clean build.
 - [[Monomorphization]] — Why generic instantiation spreads one edit across many crates.
+- [[Incremental Datalog and Differential Dataflow]] — Incremental maintenance of recursive Datalog analyses: DRed, differential dataflow, DBSP and LADDDER.

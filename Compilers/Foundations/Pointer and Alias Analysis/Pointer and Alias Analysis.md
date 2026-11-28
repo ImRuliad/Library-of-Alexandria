@@ -577,7 +577,7 @@ Miri, now the subject of a POPL 2026 paper ("Miri: Practical Undefined Behavior 
 | **SVF** | Still the reference framework for LLVM IR; now supports LLVM 22; adds abstract-execution work (OOPSLA 2025, ECOOP 2025) and on-demand slicing (ISSTA 2026) | [GitHub](https://github.com/SVF-tools/SVF) |
 | **Bounded Datalog** (Antoniadis et al.) | Caps facts per key to make deep context sensitivity finish | [OOPSLA 2025](https://yanniss.github.io/choice-oopsla25.pdf) |
 
-Demand-driven analysis (answer one query precisely instead of computing every set) and incremental analysis (update after an edit) remain the main routes to precision at IDE or compiler speed: SVF ships demand-driven flow- and context-sensitive points-to, and incremental Datalog solvers like LADDDER are covered in [[Dataflow Analysis]]. The PIP result is the most compiler-relevant: a sound Andersen analysis per translation unit, measured against BasicAA, at millisecond cost.
+Demand-driven analysis (answer one query precisely instead of computing every set) and incremental analysis (update after an edit) remain the main routes to precision at IDE or compiler speed: SVF ships demand-driven flow- and context-sensitive points-to, and incremental Datalog solvers like LADDDER are covered in [[Dataflow Analysis]] and [[Incremental Datalog and Differential Dataflow]]. The PIP result is the most compiler-relevant: a sound Andersen analysis per translation unit, measured against BasicAA, at millisecond cost.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -665,3 +665,4 @@ Open problems:
 - [[Flow-Sensitive Borrow Checking]] — How rustc proves the exclusivity that `noalias` relies on.
 - [[Capture Checking and Capabilities]] — Separation checking and Pony's reference capabilities: alias facts stated in types.
 - [[Control-Flow Analysis for Higher-Order Programs]] — The same problem for function values: which closures reach each call, and why k-CFA is exponential for closures but polynomial for objects.
+- [[Incremental Datalog and Differential Dataflow]] — Updating Doop-style points-to results after an edit instead of re-running them.
