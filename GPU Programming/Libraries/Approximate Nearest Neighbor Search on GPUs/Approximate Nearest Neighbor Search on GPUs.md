@@ -470,3 +470,4 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — Sharding indexes and multi-GPU builds.
 - [[ROCm and HIP]] — hipVS on AMD Instinct.
 - [[Benchmarking GPU Kernels Correctly]] — Compare at fixed recall, with build time and memory.
+- [[Dynamic and Streaming Graphs on GPUs]] — The general GPU dynamic-graph structures behind streaming index updates like GrAND.

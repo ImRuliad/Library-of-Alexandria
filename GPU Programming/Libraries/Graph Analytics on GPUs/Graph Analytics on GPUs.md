@@ -351,7 +351,7 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - **High-diameter graphs.** A road network needs thousands of tiny rounds; each pays a launch and a global sync. Persistent kernels and [[CUDA Graphs]] help, but the GPU is mostly idle when the frontier is a few hundred vertices.
 - **Memory capacity.** CSR plus CSC plus per-vertex state for a billion-vertex, tens-of-billions-edge graph exceeds one GPU's HBM. Options are partitioning across GPUs (communication-bound), [[Unified Memory]] oversubscription (fault-bound), or compression.
 - **Random access is the real cost.** Even perfectly balanced, every edge is a gather. Reordering vertices for locality and using bitmaps that fit in L2 help; [[TMA and Asynchronous Copies|TMA gather4]] on Blackwell helps row fetches but not fine-grained neighbor checks.
-- **Dynamic graphs.** Gunrock 2.x supports only static graphs, and cuGraph's core is built around static CSR snapshots. Streaming updates (edge inserts and deletes) on GPUs remain mostly research.
+- **Dynamic graphs.** Gunrock 2.x supports only static graphs, and cuGraph's core is built around static CSR snapshots. Streaming updates (edge inserts and deletes) on GPUs remain mostly research ([[Dynamic and Streaming Graphs on GPUs]]).
 - **Two programming models, little convergence.** Vertex-centric (Gunrock, cuGraph primitives) and linear-algebra (GraphBLAS) can express the same algorithms, but there is no shared GPU runtime; SuiteSparse's CUDA path has not shipped as production as of its last public notes.
 - **Determinism.** Push BFS with atomics gives correct depths but run-to-run-varying parent trees; floating-point PageRank with atomic accumulation varies in low bits ([[CUDA Memory Model and Atomics]]).
 - **Vendor lock-in.** cuGraph is CUDA-only; Gunrock and GraphBLAST target CUDA. Portable GPU graph analytics on [[ROCm and HIP]] has no equivalent production library.
@@ -400,3 +400,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[GPU Regex and Automata Matching]] — NFA simulation as frontier traversal with worklists.
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA active-message layer behind the Graph500 record.
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling as a bounded frontier expansion, plus GPU feature stores (cuGraph-PyG, WholeGraph).
+- [[Dynamic and Streaming Graphs on GPUs]] — Hornet, faimGraph, slab-hash and packed-memory-array adjacency, plus incremental BFS, SSSP and PageRank.

@@ -481,3 +481,4 @@ Open problems:
 - [[Forward Progress and Inter-Block Synchronization]] — The progress assumption under Onesweep's chained look-back.
 - [[GPU String Processing]] — Sorting and grouping on string keys: dictionary codes and prefix extraction.
 - [[Distributed GPU Shuffles]] — Hash and radix partitioning across GPUs before a distributed join.
+- [[Dynamic and Streaming Graphs on GPUs]] — One slab hash per vertex as a dynamic adjacency list, and radix-sorted update batches.

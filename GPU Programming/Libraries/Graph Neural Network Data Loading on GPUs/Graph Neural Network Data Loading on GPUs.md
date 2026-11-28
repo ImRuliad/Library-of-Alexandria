@@ -391,3 +391,4 @@ Trends worth naming:
 - [[GPU Databases and Dataframes]] — cuDF edge lists and the RAPIDS stack around cuGraph.
 - [[Approximate Nearest Neighbor Search on GPUs]] — Another gather-dominated workload over large embedding tables.
 - [[Roofline Model and Arithmetic Intensity]] — Why a GNN step is bandwidth-bound.
+- [[Dynamic and Streaming Graphs on GPUs]] — Graphs that change between batches; streaming temporal GNN serving recomputes only nodes near new edges.
