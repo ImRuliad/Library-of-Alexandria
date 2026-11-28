@@ -27,6 +27,7 @@ sources:
   - https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf
   - https://www.top500.org/resources/top-systems/el-capitan-doennsallnl
   - https://www.hpcwire.com/2026/11/16/no-change-at-the-top-of-top500-lineshine-still-no-1/
+  - https://top500.org/lists/top500/2026/11/highs/
   - https://www.hlrs.de/news/detail/first-benchmark-study-of-the-amd-mi300a-apu-for-training-large-language-models
   - https://www.techradar.com/pro/amd-unveils-puzzling-new-mi355x-ai-gpu-as-it-acknowledges-there-wont-be-any-ai-apu-for-now
   - https://www.tomshardware.com/pc-components/gpus/amd-to-split-flagship-ai-gpus-into-specialized-lineups-for-for-ai-and-hpc-add-ualink-instinct-mi400-series-models-takes-a-different-path
@@ -112,7 +113,7 @@ The practical consequence: a virtual address is only usable by the GPU once the 
 
 XNACK is "the AMD GPU's ability to retry memory accesses that fail due to a page fault" ([HLRS APU course, 2025](https://fs.hlrs.de/projects/par/events/2025/GPU-AMD/day1/02.APU_Programming_Model.pdf)). With it on, a wavefront that misses in the GPU page table stalls, the driver asks HMM for the CPU's mapping (creating the page if needed), writes the GPU entry, and the access is replayed.
 
-- **Default:** off. `rocminfo | grep xnack` shows `xnack-` on MI300A, "meaning XNACK is available but disabled by default" ([ROCm blog](https://rocm.blogs.amd.com/software-tools-optimization/mi300a-programming/README.html)). "By default, the MI300A GPU does not resolve page faults, i.e., it cannot access on-demand mapped pages" ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)).
+- **Default:** off. `rocminfo | grep xnack` shows `xnack-` on MI300A, "xnack- means that XNACK is available but is disabled by default" ([ROCm blog](https://rocm.blogs.amd.com/software-tools-optimization/mi300a-programming/README.html)). "By default, the MI300A GPU does not resolve page faults, i.e., it cannot access on-demand mapped pages" ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)).
 - **Turn it on:** `HSA_XNACK=1` per process, or the `noretry` kernel boot parameter system-wide ([ROCm blog](https://rocm.blogs.amd.com/software-tools-optimization/mi300a-programming/README.html)).
 - **Compile for it:** `--offload-arch=gfx942` produces code that runs either way; `gfx942:xnack+` requires XNACK on and `gfx942:xnack-` requires it off (same source). See [[ROCm and HIP]] for the target-ID scheme.
 
@@ -138,7 +139,7 @@ The ROCm blog's table says the same thing in access terms: `hipMalloc` memory is
 
 GPU translation caches are small, so large mappings matter. On AMD GPUs "each PTE has a 5-bit fragment field", and "the amdgpu driver sets the fragment field opportunistically by scanning for maximal contiguous page ranges"; "the GPU L1 TLB can store a single entry for a whole fragment, greatly increasing its reach" ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)). In plain English: if the driver finds 512 physically contiguous 4 KiB pages, the GPU can cover all 2 MiB with one TLB entry instead of 512.
 
-`hipMalloc` "already requests 2 MB pages" ([LLNL huge-pages guide, Oct 2025](https://hpc.llnl.gov/sites/default/files/2025-10/MI300A_HugePages.pdf)), so its memory is contiguous and fragment-friendly. `malloc` memory comes from the CPU's default 4 KB pages, which LLNL says "can cause a 15% GPU performance overhead" due to the GPU TLB size ([LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management)). See [[Virtual Memory and Paging]] for TLBs and huge pages in general.
+`hipMalloc` "already requests 2MB huge pages regardless if these mechanisms are enabled" ([LLNL huge-pages guide, Oct 2025](https://hpc.llnl.gov/sites/default/files/2025-10/MI300A_HugePages.pdf)), so its memory is contiguous and fragment-friendly. `malloc` memory comes from the CPU's default 4 KB pages, which LLNL says "can cause a 15% performance overhead on the GPU (due to the GPU TLB size)" ([LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management)). See [[Virtual Memory and Paging]] for TLBs and huge pages in general.
 
 A rough sense of scale for a 64 GB array:
 
@@ -260,8 +261,8 @@ xychart-beta
 
 Two separate effects explain the gaps:
 
-1. **TLB reach.** In STREAM, `hipMalloc` produced about 158K GPU TLB misses against 1.0 to 1.2 million for the other allocators, which the authors attribute to "larger fragments from higher physical and virtual contiguity."
-2. **Infinity Cache placement.** CPU-initialized `malloc` memory uses the Infinity Cache poorly (at 512 MiB its GPU latency is already about 230 ns instead of cache-like). The authors suggest a "physical page mapping bias" from CPU first touch and recommend "up-front memory allocation (e.g. hipMalloc) or first-touch data on the GPU."
+1. **TLB reach.** In STREAM, `hipMalloc` produced about 158K GPU TLB misses against 1.0 to 1.2 million for the other allocators, because "up-front allocators can more easily ensure high contiguity by allocating all pages at once" and so get larger fragments.
+2. **Infinity Cache placement.** CPU-initialized `malloc` memory uses the Infinity Cache poorly (at 512 MiB its GPU latency is already about 230 ns instead of cache-like). The authors note that "any bias in the physical address mapping would result in less effective utilization of the Infinity Cache", suspect such a bias in CPU-initialized `malloc` memory, and recommend "up-front memory allocation (e.g. hipMalloc) or first-touch data on the GPU."
 
 The CPU side is a different story: 181 GB/s with `malloc` and 208 GB/s with HIP allocators, about 3% of the HBM peak. MI300A's HBM is a GPU-class memory that the 24 cores can only sip from.
 
@@ -360,12 +361,12 @@ One MI300A can appear as one, three or six GPUs. El Capitan defaults to SPX, and
 | TPX | 3 | 76 | not stated |
 | CPX | 6 | 38 (one XCD) | 18 GB per GPU |
 
-Memory limits are from the [LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management); LLNL notes CPX "showed better L2 cache hit rates in one study" ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)). CPX is the APU's version of the per-die locality problem in [[Multi-Die GPUs and Locality Domains]], and a cousin of [[MIG and MPS - Sharing a GPU]].
+Memory limits are from the [LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management); LLNL notes that an "SC25 study found better L2 cache hit rate in CPX mode due to higher data locality in stencil loops" ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)). CPX is the APU's version of the per-die locality problem in [[Multi-Die GPUs and Locality Domains]], and a cousin of [[MIG and MPS - Sharing a GPU]].
 
 An El Capitan node holds four MI300As as four NUMA domains: "Each node has 4 GPUs, 84 user cores and 12 system cores and 512GB HBM3 memory", with four Slingshot-11 NICs ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)). The APUs talk over Infinity Fabric ([Schieffer et al.](https://arxiv.org/html/2508.11298v2)):
 
 - Two 64 GB/s-per-direction links per APU pair, 128 GB/s per direction; in-kernel copies reach 103 to 104 GB/s (about 81%).
-- Remote HBM latency is 690 ns from the GPU (346 ns local) and 500 ns from the CPU (240 ns local). LLNL warns that cross-socket access "can be up to 30X slower in microbenchmarks" ([LLNL](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)); see [[NUMA]].
+- Remote HBM latency is 690 ns from the GPU (346 ns local) and 500 ns from the CPU (240 ns local). LLNL warns that "microbenchmarks run up to 30X slower if GPU accessing memory from different socket" ([LLNL](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)); see [[NUMA]].
 - `hipMalloc` is the only allocator that consistently reached full link bandwidth for MPI and `hipMemcpy`: MPI moved 82 GB/s between `hipMalloc` buffers but about 11.7 GB/s from a `malloc` source. RCCL reached 88 GB/s with any allocator. For collectives above 4 KB, RCCL was 5 to 38x faster than MPI ([Schieffer et al.](https://arxiv.org/html/2508.11298v2)); see [[Collective Communication]] and [[Multi-GPU Communication - NVLink and NCCL]].
 - Legacy `hipMemcpy` within one APU peaks at only 58 GB/s through the SDMA engines (850 GB/s with SDMA disabled), so on MI300A an explicit copy is often slower than not copying at all ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)).
 
@@ -375,7 +376,7 @@ LLNL's guidance, consolidated from its user guides ([memory guide, updated Jun 2
 
 | Situation | What LLNL says to do |
 |---|---|
-| Memory the GPU touches (C/C++) | `hipMalloc` and `hipFree`, "then set the pointer to nullptr" |
+| Memory the GPU touches (C/C++) | Device allocators "to maximize performance": `hipMalloc`, then `hipFree` and null the pointer |
 | Fortran with OpenMP | `omp_target_alloc` (backed by `hipMalloc`) and `omp_target_free` |
 | CPU allocations the GPU will touch | `HSA_XNACK=1` plus transparent huge pages: `flux alloc --setattr=thp=always`; allocate more than 2 MB, 2 MB aligned |
 | Many CPU allocations | HugeTLB via libhugetlbfs (`HUGETLB_MORECORE=yes`, 2M pages); do not load `craype-hugepages2M` |
@@ -383,7 +384,7 @@ LLNL's guidance, consolidated from its user guides ([memory guide, updated Jun 2
 | Rank layout | 4 MPI ranks per node, each bound to one GPU with same-socket cores and memory |
 | Memory budget | about 118 GB per APU in SPX; OS, runtime and RAM disks share the same HBM |
 
-The huge-pages guide's production example is MARBL, a radiation-diffusion code: with 4 KB pages the network's memory-registration cache filled up on long runs and performance degraded; with 2 MB pages the cache stayed manageable. The COE "considers huge pages a best practice on MI300A systems."
+The huge-pages guide's production example is MARBL, a radiation-diffusion code: with 4 KB pages the network's memory-registration cache filled up on long runs and performance degraded; with 2 MB pages the cache stayed manageable. The COE "considers the use of huge pages as a best practice on MI300A systems."
 
 The KTH/LLNL porting checklist adds ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)):
 
@@ -397,8 +398,9 @@ The KTH/LLNL porting checklist adds ([Wahlgren et al.](https://arxiv.org/html/25
 ---
 *As of late November 2026, MI300A is a mature, well-measured platform anchored by El Capitan, with settled best practices. It is also a one-generation design: AMD's newer Instinct parts went back to separate GPUs.*
 
-- **El Capitan is No. 2.** The November 2026 TOP500 (SC26) kept the same top five: LineShine at 2.2 EFLOP/s, then El Capitan at 1.8, Frontier at 1.4, Aurora and JUPITER Booster at 1.0 ([HPCwire, Nov 16, 2026](https://www.hpcwire.com/2026/11/16/no-change-at-the-top-of-top500-lineshine-still-no-1/)). El Capitan has 11,104 compute nodes, 2.8 EFLOP/s DP peak and 34.8 MW peak power ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)).
-- **Software is on ROCm 7.** LLNL installed rocm/7.2.1 on Mar 31, 2026 alongside the still-recommended rocm/6.4.3, added `--amd-gpumode` for TPX/CPX, and made `HSA_ENABLE_IPC_MODE_LEGACY=1` the default for cray-mpich 9.1.0 ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)). The out-of-memory killer now "kills user tasks first, because GPU memory is not visible to the kernel" (same source), a reminder that the OS and the GPU share one budget.
+- **El Capitan is No. 2.** The November 2026 TOP500 (SC26) kept the same top five: LineShine at 2.2 EFLOP/s, then El Capitan at 1.8 (1.809 EFLOP/s measured, 2.821 EFLOP/s Rpeak), Frontier at 1.4, Aurora and JUPITER Booster at 1.0 ([HPCwire, Nov 16, 2026](https://www.hpcwire.com/2026/11/16/no-change-at-the-top-of-top500-lineshine-still-no-1/); [TOP500](https://top500.org/lists/top500/2026/11/highs/)). El Capitan has 11,104 compute nodes, 2.8 EFLOP/s DP peak and 34.8 MW peak power ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)).
+- **It still leads mixed precision.** El Capitan tops the November 2026 HPL-MxP list at 16.7 EFLOP/s, 9.2x its FP64 HPL score ([TOP500, Nov 2026](https://top500.org/lists/top500/2026/11/highs/)), and is second on HPCG at 17.41 PFLOP/s behind LineShine's 22.00 (same source). See [[Mixed-Precision Iterative Refinement and HPL-MxP]] and [[Krylov Solvers on GPUs]].
+- **Software is on ROCm 7.** LLNL installed rocm/7.2.1 on Mar 31, 2026 alongside the still-recommended rocm/6.4.3, added `--amd-gpumode` for TPX/CPX, and made `HSA_ENABLE_IPC_MODE_LEGACY=1` the default for cray-mpich 9.1.0 ([LLNL, Mar 2026](https://hpc.llnl.gov/sites/default/files/2026-03/Getting-started-March-2026.pdf)). "Running out of memory now kills user tasks first" instead of breaking nodes (same source), a reminder that the OS and the GPU share one budget.
 - **Upstream Linux is converging.** AMD's amdgpu SVM rewrite on the kernel's shared GPU-SVM helpers is in review, starting with XNACK-on, single-GPU support; see [[Heterogeneous Memory and GPU Drivers]].
 - **The measurement record is deep.** Beyond the 2025 memory and Infinity Fabric studies, Delaware's Feb 2026 paper characterized MI300A's FP8 matrix cores and concurrent streams: 8 streams overlapped 64 to 65% for a 2.8x speedup, but fairness collapsed ([Jarmusch et al., 2026](https://arxiv.org/html/2602.10262v1)). HLRS's Hunter showed LLM training scaling "almost linearly on up to 64 nodes (256 APUs)" once memory contention between pipeline stages in the shared pool was fixed ([HLRS](https://www.hlrs.de/news/detail/first-benchmark-study-of-the-amd-mi300a-apu-for-training-large-language-models)).
 - **No successor APU in sight.** MI355X dropped the APU approach in favor of "modular deployment and rack-scale flexibility" ([TechRadar, Jun 2025](https://www.techradar.com/pro/amd-unveils-puzzling-new-mi355x-ai-gpu-as-it-acknowledges-there-wont-be-any-ai-apu-for-now)); the HPC-focused MI430X is a GPU for FP32/FP64 work in the second half of 2026 ([Tom's Hardware, May 2025](https://www.tomshardware.com/pc-components/gpus/amd-to-split-flagship-ai-gpus-into-specialized-lineups-for-for-ai-and-hpc-add-ualink-instinct-mi400-series-models-takes-a-different-path)), slated for France's Alice Recoque exascale system ([AMD, Jun 2026](https://www.amd.com/en/blogs/2026/amd-powers-4-of-10-most-powerful-supercomputers.html)). Code written for MI300A's zero-copy model will run on those parts only through HMM page migration.
@@ -458,6 +460,7 @@ How MI300A compares with NVIDIA's coherent superchips (GH200 numbers from [[Cohe
 - [AMD hUMA](https://www.theregister.com/2013/05/01/amd_huma/): The Register, May 2013.
 - [LLVM: Enable automatic unified shared memory on MI300A](https://lists.llvm.org/pipermail/openmp-commits/2024-January/027394.html): Jan 2024.
 - [El Capitan TOP500 page](https://www.top500.org/resources/top-systems/el-capitan-doennsallnl): TOP500.
+- [TOP500 highlights, November 2026](https://top500.org/lists/top500/2026/11/highs/): TOP500. HPL, HPL-MxP and HPCG leaders.
 - [No change at the top of TOP500, LineShine still No. 1](https://www.hpcwire.com/2026/11/16/no-change-at-the-top-of-top500-lineshine-still-no-1/): HPCwire, Nov 16, 2026.
 - [First benchmark study of the MI300A for training LLMs](https://www.hlrs.de/news/detail/first-benchmark-study-of-the-amd-mi300a-apu-for-training-large-language-models): HLRS, May 2025.
 - [MI355X drops the APU approach](https://www.techradar.com/pro/amd-unveils-puzzling-new-mi355x-ai-gpu-as-it-acknowledges-there-wont-be-any-ai-apu-for-now): TechRadar, Jun 2025.
@@ -482,7 +485,8 @@ How MI300A compares with NVIDIA's coherent superchips (GH200 numbers from [[Cohe
 - [[Multi-GPU Communication - NVLink and NCCL]] — NCCL, whose AMD counterpart RCCL runs El Capitan's GPU collectives.
 - [[Multi-Die GPUs and Locality Domains]] — XCDs as locality domains, and CPX partitioning.
 - [[MIG and MPS - Sharing a GPU]] — NVIDIA's partitioning, the analogue of TPX and CPX.
-- [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Mixed-precision solvers and the HPL-MxP benchmark on exascale machines.
+- [[Mixed-Precision Iterative Refinement and HPL-MxP]] — The HPL-MxP benchmark El Capitan leads.
+- [[Krylov Solvers on GPUs]] — HPCG and memory-bound solvers, where MI300A's bandwidth decides speed.
 - [[Batched Small-Matrix Linear Algebra]] — MAGMA and rocSOLVER results on MI300A.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — The NVIDIA route to more GPU-reachable capacity.
 - [[GPU Cluster Infrastructure]] — Where APU nodes sit among cluster designs.

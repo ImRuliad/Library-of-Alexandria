@@ -488,3 +488,4 @@ Open problems:
 - [[Floating-Point Emulation on Tensor Cores]] — FP64 on FP64-poor GPUs.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible reductions.
 - [[Graph Analytics on GPUs]] — PageRank and power iteration, the same SpMV-plus-reduction loop.
+- [[AMD MI300A and APU Programming]] — The MI300A APU in El Capitan, and how its allocator choice sets solver bandwidth.

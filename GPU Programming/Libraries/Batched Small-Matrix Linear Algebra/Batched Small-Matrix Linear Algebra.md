@@ -412,3 +412,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[ROCm and HIP]] — rocSOLVER and hipSOLVER batched routines.
 - [[Dense LU and Cholesky Factorization on GPUs]] — Single large factorizations with cuSOLVER and MAGMA.
 - [[Krylov Solvers on GPUs]] — Iterative solvers that use batched blocks as preconditioners, and batched Krylov for many small systems.
+- [[AMD MI300A and APU Programming]] — The MI300A APU behind the rocSOLVER and MAGMA comparisons.

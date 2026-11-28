@@ -328,3 +328,4 @@ The pattern: AMD's hardware is competitive on paper, especially in memory capaci
 - [[Roofline Model and Arithmetic Intensity]] — The ridge-point arithmetic above.
 - [[AI Accelerators]] — The wider accelerator landscape.
 - [[Analytical GPU Performance Models]] — Origami and tritonBLAS, AMD's GEMM performance models.
+- [[AMD MI300A and APU Programming]] — Programming the MI300A APU: one HBM pool for CPU and GPU, XNACK, allocator choice and El Capitan practice.

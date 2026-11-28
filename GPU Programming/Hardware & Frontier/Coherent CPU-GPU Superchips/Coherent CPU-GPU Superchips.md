@@ -316,7 +316,7 @@ NVIDIA calls CDMM "the recommended mode for most workloads", and says it becomes
 - **Coherence reached the desktop.** DGX Station GB300 is a "mixed coherency environment": a GB300 coherent with Grace through ATS, plus a PCIe RTX PRO that uses HMM. `nvmlDeviceGetAddressingMode` reports ATS or HMM per GPU, and NVIDIA still advises `cudaMalloc` plus explicit copies for best performance, using unified memory "mainly for programming convenience or when the working set exceeds GB300 memory" ([DGX Station guide, Jul 2026](https://docs.nvidia.com/dgx/dgx-station-development-guide/coherency.html)).
 - **Training systems use the CPU side on purpose.** SuperOffload (UIUC, Anyscale, Snowflake) trains up to 25B parameters on one GH200, 7x larger than GPU-only, with up to 2.5x the throughput of earlier offloading systems, by keeping some optimizer buckets on the GPU, running Adam on Grace (GraceAdam), and casting on the GPU because CPU casting was about 2x slower ([Lian et al., 2025](https://arxiv.org/html/2509.21271v1)). They found C2C transfers saturate at about 64 MB tensors.
 - **Measurement and verification are mature.** Microbenchmark studies (Fusco et al., Schieffer et al.) and the ISMM 2026 coherence study give a public, consistent picture of GH200; equivalent public studies of GB200 and Vera Rubin coherence were not available as of this note. Testing context is in [[GPU Memory Model Testing and Verification]].
-- **AMD took the other path.** MI300A has no CPU-GPU link: CPU and GPU share 128 GiB of HBM3 (5.3 TB/s peak) and a 256 MiB Infinity Cache that "does not participate in coherency". It still keeps two page tables synced by HMM, and its GPU reaches 3.5 to 3.6 TB/s with `hipMalloc` but only 1.8 to 1.9 TB/s with plain `malloc` because of TLB misses and page fragmentation ([Wahlgren et al., 2025](https://arxiv.org/html/2508.12743v1)). See [[ROCm and HIP]].
+- **AMD took the other path.** MI300A has no CPU-GPU link: CPU and GPU share 128 GiB of HBM3 (5.3 TB/s peak) and a 256 MiB Infinity Cache that "does not participate in coherency". It still keeps two page tables synced by HMM, and its GPU reaches 3.5 to 3.6 TB/s with `hipMalloc` but only 1.8 to 1.9 TB/s with plain `malloc` because of TLB misses and page fragmentation ([Wahlgren et al., 2025](https://arxiv.org/html/2508.12743v1)). See [[AMD MI300A and APU Programming]] and [[ROCm and HIP]].
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -382,6 +382,7 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — The GPU-GPU NVLink fabric that EGM and cross-superchip accesses ride on.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — GPUs reaching other superchips' CPU memory across the NVLink Switch fabric.
 - [[GPUDirect RDMA and Storage]] — NICs and storage still on PCIe, and what changes on Grace.
+- [[AMD MI300A and APU Programming]] — AMD's no-link alternative: CPU and GPU on one HBM pool, two page tables synced by HMM.
 - [[ROCm and HIP]] — AMD's stack, including MI300A's unified physical memory.
 - [[MIG and MPS - Sharing a GPU]] — Partitioning one GPU between tenants, the GPU-side half of the isolation story CDMM addresses for memory.
 - [[GPU Databases and Dataframes]] — Why GH200 is a favorite box for GPU analytics.
