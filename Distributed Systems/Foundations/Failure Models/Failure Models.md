@@ -167,7 +167,7 @@ Partitions are the case that turns into the [[CAP and PACELC]] trade-off. Partia
 | Asynchronous | No bounds at all | Nothing can be inferred from silence. Deterministic consensus is impossible with one crash (FLP). |
 | Partially synchronous | Bounds exist but are unknown, **or** known bounds hold only after an unknown Global Stabilization Time (GST) | Consensus is possible: safe always, live after GST ([DLS](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)). |
 
-Real data centers are best described as partially synchronous: usually fast, occasionally arbitrarily slow (GC pauses, congestion, VM migration).
+Real data centers are best described as partially synchronous: usually fast, occasionally arbitrarily slow (GC pauses, congestion, [[Time in Virtual Machines|VM migration]]).
 
 #### **FLP Impossibility**
 The model: asynchronous, no clocks, reliable messages that can be arbitrarily delayed, at most one process that may crash. The theorem: "No consensus protocol is totally correct in spite of one fault" ([FLP](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf)).

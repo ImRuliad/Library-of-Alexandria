@@ -50,7 +50,7 @@ updated: 2026-11-28
 
 - **Lease:** a time-bounded grant; while it lasts, nobody else may act on the resource without the holder's say ([Gray and Cheriton 1989, reviewed by Davis](https://emptysqua.re/blog/review-leases-for-distributed-file-cache-consistency/)).
 - **Clock rate matters, not clock value:** leases assume the parties "mostly agree on how long a second is" ([Brooker](https://brooker.co.za/blog/2023/11/27/about-time.html)).
-- **Pauses break leases:** a garbage-collection pause can outlast the lease, and the holder never notices ([Kleppmann](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)).
+- **Pauses break leases:** a garbage-collection pause can outlast the lease, and the holder never notices ([Kleppmann](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)). VM pauses and live migration do the same, and can also step the clock; see [[Time in Virtual Machines]].
 - **Fencing tokens fix it:** the lock service hands out 33, then 34; storage that has seen 34 rejects a late write carrying 33 ([Kleppmann](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)). Chubby called these sequencers ([Chubby paper](https://static.usenix.org/event/osdi06/tech/full_papers/burrows/burrows_html/index.html)); Jepsen recommends etcd's revision for the job ([Jepsen](https://jepsen.io/analyses/etcd-3.4.3)).
 
 ## ***The Problem***
@@ -264,3 +264,4 @@ Open problems:
 - [[Databases on Object Storage]] — writer epochs, Litestream's lease and a GC watermark, all built on S3 conditional writes
 - [[Partial Failure in Shared Memory]] — leases and fencing when the resource is DRAM: lease locks with holder IDs, owner generations, and fencing by power-cycling or revoking access
 - [[RDMA and Datacenter Transports]] — leases when the server never sees the read: FaRM's precise membership, and Mu fencing an old leader by revoking RDMA write permission
+- [[Time in Virtual Machines]] — VM pauses and live migration break leases like GC pauses do, and can also step the clock under the holder

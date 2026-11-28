@@ -333,7 +333,7 @@ One hardware limit to remember: a NIC's timestamp buffer may hold only 128 packe
 | Sub-µs fleet time with a bound, for [[Distributed Transactions|commit wait]] or [[Clock-Assisted Consensus|clock fast paths]] | Unicast PTP or SPTP, transparent-clock switches, redundant GNSS grandmasters, `fbclock`- or ClockBound-style interval API | Hundreds of ns window ([Meta](https://engineering.fb.com/2022/11/21/production-engineering/precision-time-protocol-at-meta/)) |
 | Cell sites, fronthaul | G.8275.1 with Class C boundary clocks and SyncE | ±1.1 to ±1.5 µs at the radio |
 | Sub-ns, calibrated links | High Accuracy profile (White Rabbit) | Sub-ns |
-| Cloud VMs | The provider's PHC or time service, read through chrony or ClockBound | See [[Clock Synchronization#Where It Is Now|Clock Synchronization]] |
+| Cloud VMs | The provider's PHC or time service, read through chrony or ClockBound | See [[Time in Virtual Machines]] |
 
 ## ***Where It Is Now***
 ---
@@ -395,6 +395,7 @@ Open problems:
 
 - [[Clock Synchronization]] — The overview: offset, delay, error bounds, NTP, Huygens, Sundial and cloud time services.
 - [[Time and Clocks]] — What systems do with the bound PTP produces: HLC, TrueTime, commit wait.
+- [[Time in Virtual Machines]] — How host time reaches guests, and what migration does to it.
 - [[Clock-Assisted Consensus]] — Protocols whose fast paths need sub-µs clocks.
 - [[Leases and Fencing]] — Lease safety must budget for failover and holdover drift.
 - [[Distributed Transactions]] — Commit wait shrinks with the window of uncertainty.

@@ -389,7 +389,7 @@ Spanner pays latency on every write to get real-time order; CockroachDB pays occ
 - On 15 October 2026 the 28th CGPM went further: **continuous UTC becomes effective on 20 May 2027**, and $|UT1 - UTC|$ may grow to 3,600 s, enough for several centuries ([Resolution 5](https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5), [Euronews](https://www.euronews.com/2026/10/16/global-timekeeping-rules-change-leap-second-scrapped-from-2027)).
 - Part of the motivation was the risk of the first-ever **negative** leap second, which the resolution's recitals call high-risk for critical infrastructure and which a 2025 workshop estimated had a 30% chance by 2035 ([Resolution 5](https://www.bipm.org/committees/cg/cgpm/28-2026/resolution-5)).
 
-For systems this removes one cause of clocks jumping, but not the others: sync corrections, VM pauses and bad time sources still happen.
+For systems this removes one cause of clocks jumping, but not the others: sync corrections, VM pauses (see [[Time in Virtual Machines]]) and bad time sources still happen.
 
 ## ***Trade-offs & Open Problems***
 ---
