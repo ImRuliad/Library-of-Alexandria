@@ -643,3 +643,4 @@ Open problems:
 - [[LLVM]] — The IR whose UB semantics this note describes.
 - [[Rust in the Linux Kernel]] — Where Rust's no-UB-in-safe-code contract meets C's UB-heavy kernel code.
 - [[Floating-Point Semantics]] — `nnan` and `ninf` make NaNs and infinities `poison`, floating point's version of UB.
+- [[Concurrency Memory Models]] — Data races as UB, atomics, happens-before and the out-of-thin-air problem.

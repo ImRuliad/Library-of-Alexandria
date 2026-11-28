@@ -465,5 +465,6 @@ The P3692 recipe is worth reading closely because it is how compilers are now to
 - [[Green Threads and Virtual Threads]] and [[JIT Compilation]]: runtimes that must emit correct barriers.
 - [[GPU Kernel Compilers]]: atomics and ordering on accelerators.
 - [[Lock-Free Data Structures and Memory Ordering]], [[Locks and Synchronization]] and [[Read-Copy-Update (RCU)]]: the programmer's and kernel's view, including LKMM.
+- [[Rust in the Linux Kernel]]: Rust atomics mapped onto the kernel memory model.
 - [[CUDA Memory Model and Atomics]] and [[GPU Memory Model Testing and Verification]]: scoped GPU models.
 - [[Consistency Models]]: the same vocabulary (sequential consistency, linearizability) for distributed systems.

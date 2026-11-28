@@ -472,7 +472,7 @@ quadrantChart
 Open problems as of late 2026:
 
 - **Oracles for unspecified semantics.** [[Floating-Point Semantics|Floating point under fast-math]], GPU shaders and tensor compilers often have no exact expected output. NNSmith's NaN-avoiding inputs and GLFuzz's same-device comparison are workarounds, not solutions. See [[GPU Kernel Compilers]].
-- **Loops, memory and concurrency.** YARPGen v2 made loops tractable; aliasing-heavy code, atomics and memory models remain thin in generators. Rustlantis shows an aliasing model (Stacked or Tree Borrows) can be built into a generator.
+- **Loops, memory and concurrency.** YARPGen v2 made loops tractable; aliasing-heavy code, atomics and [[Concurrency Memory Models|memory models]] remain thin in generators. Rustlantis shows an aliasing model (Stacked or Tree Borrows) can be built into a generator.
 - **UB in LLM-written tests.** LLM generators produce realistic code but cannot promise UB-freedom; LegoFuzz filters with sanitizers and profiling, and LLVM's fuzzer-report guidelines say outright that a clean sanitizer run is not proof.
 - **Triage and deduplication.** Bug counts in papers keep rising; maintainer time does not. Clustering by root cause, automatic bisection and Alive2 explanations help; papers that report "confirmed" counts measure maintainer attention as much as fuzzer quality.
 - **Missed optimizations.** Fuzzers can find code the optimizer *should* have improved, but LLVM rejects such reports from random code unless they matter in practice. Finding the ones that do is close to [[Superoptimization]] and [[ML-Guided Optimization]].
@@ -549,3 +549,4 @@ Open problems as of late 2026:
 - [[Proof Assistant Kernels]] — Differential testing of proof checkers: several Lean kernels and the Kernel Arena.
 - [[Sanitizers]] — How ASan, MSan, TSan and UBSan turn silent bugs into the crashes fuzzers look for.
 - [[Floating-Point Semantics]] — Why reassociated or contracted results have no single expected output.
+- [[Concurrency Memory Models]] — cmmtest and Téléchat: model-based testing for concurrency miscompilations.

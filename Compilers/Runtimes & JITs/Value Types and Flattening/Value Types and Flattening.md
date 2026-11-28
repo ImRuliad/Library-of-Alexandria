@@ -461,4 +461,4 @@ sequenceDiagram
 - [[Memory Models and Pointer Provenance]] — Niches and null markers are bit-level facts about valid representations.
 - [[Monomorphization]] — Specializing generic code per type, the .NET and Rust answer to boxing in generics.
 - [[Linear and Uniqueness Types]] — Planned: Swift noncopyable types and ownership, which pair with inline storage.
-- [[Concurrency Memory Models]] — Planned: why flattened values may tear under a data race.
+- [[Concurrency Memory Models]] — Data races, atomicity and why flattened values may tear.

@@ -495,5 +495,5 @@ Open problems:
 - [[Software Fault Isolation]]: memory safety in software, compared with CHERI's hardware capabilities.
 - [[LLVM]] and [[Intermediate Representations]]: where the IR-level model is being written.
 - [[Garbage Collection]]: non-integral pointers and address spaces also serve GC'd languages.
-- [[Concurrency Memory Models]]: planned; the other meaning of "memory model".
+- [[Concurrency Memory Models]]: the other meaning of "memory model": atomics, happens-before, hardware mappings and out-of-thin-air.
 - [[Sanitizers]]: run-time checking of memory errors with shadow memory and pointer tags (ASan, HWASan, MSan, TSan, MTE).

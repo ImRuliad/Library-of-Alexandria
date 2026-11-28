@@ -496,3 +496,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[On-Stack Replacement]] — JITs count back-edges and enter optimized code at loop headers; an extra loop entry weakens LICM.
 - [[Sampling Profilers and Safepoint Bias]] — Poll-free counted loops are where safepoint-biased profilers misplace time.
 - [[Irreducible Control Flow]] — Multi-entry cycles that loop passes skip, and how compilers rewrite them into natural loops.
+- [[Concurrency Memory Models]] — Why LICM may not introduce a store on a path that never stored: another thread could see it.

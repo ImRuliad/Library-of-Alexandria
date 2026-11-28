@@ -551,7 +551,7 @@ quadrantChart
 - [[Closure Conversion and Defunctionalization]] — Closure environments are reference counted too, and are outside reuse analysis.
 - [[CPS and ANF]] — λpure and Koka's core IR are A-normal form, which makes last-use analysis simple.
 - [[Memory Models and Pointer Provenance]] — Ordering needed at the decrement that frees a shared object.
-- [[Concurrency Memory Models]] — Planned: atomics and happens-before behind biased and atomic RC.
+- [[Concurrency Memory Models]] — Atomics and happens-before behind biased and atomic RC.
 - [[Dataflow Analysis]] — Liveness decides where the last use is, and so where `drop` goes.
 - [[Type Systems and Inference]] — Linear and uniqueness types are the static cousins of run-time uniqueness.
 - [[Value Types and Flattening]] — Value types avoid counting altogether by having no identity; Swift's copy-on-write sits on top of RC uniqueness.
