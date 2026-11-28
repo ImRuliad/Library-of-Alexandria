@@ -293,7 +293,7 @@ NVIDIA's No. 1 Graph500 BFS (31st list, Nov 2025) used 8,192 H100 GPUs on just o
 - **PyTorch symmetric memory** has an NVSHMEM backend (integration "available in PyTorch 2.8"; [forum](https://dev-discuss.pytorch.org/t/pytorch-symmetricmemory-harnessing-nvlink-programmability-with-ease/2798)) with `all_to_all_vdev`, "an all-to-all-v operation using NVSHMEM, with split information provided on device", and 2D variants that reorder rank-major data to expert-major for dispatch and back for combine. Triton kernels can call NVSHMEM device functions such as `nvshmem.put(...)` under `@requires_nvshmem` ([PyTorch docs](https://docs.pytorch.org/docs/main/symmetric_memory.html)).
 - **Triton-distributed** (ByteDance Seed, 2025) added OpenSHMEM primitives (`putmem_signal`, `signal_wait_until`, ...) to [[Triton]], lowered through NVSHMEM's bitcode library (rocSHMEM on AMD), with tile loads waiting on per-tile signals. It reported 1.09x to 44.97x over NCCL/RCCL baselines and 1.18x (dispatch) and 1.44x (combine) over DeepEP, though DeepEP won at 64 GPUs; at the time the bitcode library lacked IBGDA, so inter-node traffic used IBRC ([Zheng et al.](https://arxiv.org/pdf/2504.19442)).
 
-The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism and MoE Serving]]. How these feed expert GEMMs is in [[Grouped GEMM and Ragged Batches]]; fusing the two is the planned [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]].
+The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism and MoE Serving]]. How these feed expert GEMMs is in [[Grouped GEMM and Ragged Batches]]; fusing the two is in [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]].
 
 ## ***Where It Is Now***
 ---
@@ -355,7 +355,7 @@ The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism
 - [[Graph Analytics on GPUs]] — The Graph500 record built on NVSHMEM active messages.
 - [[Distributed GPU Shuffles]] — Query-engine all-to-all exchanges, a candidate for device-side puts.
 - [[Grouped GEMM and Ragged Batches]] — The expert GEMMs that MoE dispatch feeds.
-- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Fusing NVSHMEM-style dispatch with expert GEMMs (planned).
+- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Fusing NVSHMEM-style dispatch with expert GEMMs.
 - [[Megakernels]] — All-reduce as NVSHMEM-signaled tasks inside one persistent kernel.
 - [[CUDA Memory Model and Atomics]] — Scopes, fences and system-scope atomics behind fence and quiet.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spin-waiting kernels deadlock without co-residency.

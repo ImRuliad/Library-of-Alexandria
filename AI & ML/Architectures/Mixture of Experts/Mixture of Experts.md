@@ -477,5 +477,6 @@ The pattern: returns from sparsity are real but diminishing (1.69x, then 1.39x, 
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why decode is memory-bound and why experts need large batches.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Inference cost model that MoE changes.
 - [[Expert Parallelism and MoE Serving]] — How MoE models are served: DP attention plus wide EP, all-to-all kernels, redundant experts.
+- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — GPU kernels that fuse token dispatch, expert GEMMs and combine.
 - [[Prefill-Decode Disaggregation]] — Separate prefill and decode pools, each with its own EP width.
 - [[Pruning]] — Expert pruning (REAP) removes rarely useful experts to cut MoE memory.

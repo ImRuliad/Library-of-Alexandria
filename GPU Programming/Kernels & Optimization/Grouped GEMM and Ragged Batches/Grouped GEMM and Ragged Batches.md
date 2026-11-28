@@ -290,7 +290,7 @@ The permute and unpermute in the MoE flowchart are pure memory traffic: an $8T \
 - **Gather in the prologue.** SonicMoE loads routed rows of $X$ straight from their original positions during the global-to-shared copy (`cp.async`), so the gathered input "is never materialized"; on Blackwell's 2-CTA MMA this needs a relay warp to forward completion signals ([Guo et al.](https://arxiv.org/abs/2512.14080)).
 - **Activation in the epilogue.** The up-projection's epilogue applies SwiGLU, and the backward kernel applies dSwiGLU, so the intermediate never makes a round trip to HBM ([[Kernel Fusion]]). cuDNN's frontend ships Grouped GEMM + SwiGLU, + dSwiGLU and + Quant variants for SM100 ([cuDNN frontend](https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/gemm_fusions/grouped_gemm.html)).
 - **Weighted scatter in the epilogue.** The down-projection multiplies each row by its router weight and adds it into the token's output row; TensorRT-LLM's dense formulation applies the router weights in FC2's mainloop and FC1's epilogue ([TRT-LLM blog](https://nvidia.github.io/TensorRT-LLM/1.3.0rc29/blogs/tech_blog/blog24_MoE_as_Dense_GEMM.html)).
-- **Communication in the kernel.** The furthest step fuses expert-parallel dispatch and combine with the GEMMs into one MoE kernel ([[Megakernels]]; [[Mixture of Experts]]).
+- **Communication in the kernel.** The furthest step fuses expert-parallel dispatch and combine with the GEMMs into one MoE kernel ([[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]]; [[Megakernels]]; [[Mixture of Experts]]).
 
 ### The Backward Pass - Varlen-K
 
@@ -418,3 +418,4 @@ The common pattern is the same as for MoE: replace a padded dense tensor with pa
 - [[Batched Small-Matrix Linear Algebra]] — Variable-size batched factorizations (MAGMA vbatched) and per-thread vs per-block solvers.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible ragged reductions.
 - [[GPU-Initiated Communication with NVSHMEM]] — Device-side dispatch and combine: DeepEP, PyTorch all_to_all_vdev, Triton-distributed.
+- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Dispatch, expert GEMMs and combine fused into one or two kernels.

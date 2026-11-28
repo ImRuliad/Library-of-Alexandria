@@ -329,6 +329,7 @@ ncclCommDestroy(comm);
 - [[Blackwell Architecture]] — NVLink 5, NVL72 and the GPUs on the end of the links.
 - [[Distributed Training]] — Data, tensor, pipeline and expert parallelism and the traffic each creates.
 - [[Mixture of Experts]] — All-to-all traffic for expert parallelism.
+- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Hiding the expert-parallel all-to-all under expert GEMMs, and when NVLink bandwidth makes that possible.
 - [[LLM Serving]] — Tensor-parallel inference, where small all-reduces dominate.
 - [[Streams, Events and Async Execution]] — How NCCL calls overlap with compute.
 - [[Unified Memory]] — The other way to share memory across devices, by page migration.

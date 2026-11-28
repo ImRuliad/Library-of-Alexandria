@@ -353,3 +353,4 @@ Open problems:
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why tokens per expert decides whether decode is memory- or compute-bound.
 - [[Pruning]] — Expert pruning shrinks the weights each EP group must hold; active compute stays the same.
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA layer DeepEP V1 was built on, and how it compares with NCCL GIN.
+- [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Kernel-level view of MegaMoE, Comet, Mixture-of-Kittens and other fused dispatch-GEMM-combine designs.
