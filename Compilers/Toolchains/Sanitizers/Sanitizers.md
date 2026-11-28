@@ -663,4 +663,4 @@ xychart-beta
 - [[Bounds Check Elimination]] — Proving checks redundant, the same problem ASan-- attacks.
 - [[Concurrency Memory Models]] — Happens-before and data races, the semantics TSan checks.
 - [[Stack Unwinding and Exception Tables]] — The unwinding every sanitizer report depends on.
-- [[Linear and Uniqueness Types]] — Planned: static ownership that rules out use-after-free at compile time.
+- [[Linear and Uniqueness Types]] — Static ownership that rules out use-after-free at compile time.

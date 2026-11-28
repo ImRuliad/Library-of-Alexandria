@@ -460,5 +460,5 @@ sequenceDiagram
 - [[Closure Conversion and Defunctionalization]] — Typed closure conversion keeps the types needed for unboxed representations.
 - [[Memory Models and Pointer Provenance]] — Niches and null markers are bit-level facts about valid representations.
 - [[Monomorphization]] — Specializing generic code per type, the .NET and Rust answer to boxing in generics.
-- [[Linear and Uniqueness Types]] — Planned: Swift noncopyable types and ownership, which pair with inline storage.
+- [[Linear and Uniqueness Types]] — Swift noncopyable types and ownership, which pair with inline storage.
 - [[Concurrency Memory Models]] — Data races, atomicity and why flattened values may tear.

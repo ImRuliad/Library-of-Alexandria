@@ -389,7 +389,7 @@ Two currents are visible. The first is *checking* becoming more precise and more
 - [[Value Types and Flattening]] — The other way to keep values off the heap: don't box them at all.
 - [[Safepoints and Stack Maps]] — What a collector must know about frames, including frames that hold region or local-stack pointers.
 - [[Software Fault Isolation]] — Memory isolation enforced at run time rather than by types.
-- [[Linear and Uniqueness Types]] — Planned: ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
+- [[Linear and Uniqueness Types]] — Ownership and uniqueness, the half of Rust and OxCaml that actually frees memory.
 - [[Flow-Sensitive Borrow Checking]] — Rust's lifetimes in depth: NLL point sets, Polonius loan sets and the 2026 alpha.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, another type-level answer to "what can this value reach after it escapes?"
 - [[Arena and Bump Allocators]] — The unchecked engineering side: bump pointers, obstacks, pools, LLVM and rustc arenas, Go's arena hold.

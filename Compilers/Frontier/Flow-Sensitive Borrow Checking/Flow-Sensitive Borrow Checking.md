@@ -436,5 +436,5 @@ The direction is clear even without a stable release: the checker is becoming mo
 - [[Intermediate Representations]] — Why rustc borrow-checks MIR rather than the AST or LLVM IR.
 - [[Compiler Pipeline]] — Where borrow checking sits in rustc's AST → HIR → THIR → MIR flow.
 - [[Verified Compilers]] — Mechanized semantics as an oracle for a production pass.
-- [[Linear and Uniqueness Types]] — Planned: ownership and uniqueness, the half of Rust's discipline this note takes as given.
+- [[Linear and Uniqueness Types]] — Ownership and uniqueness, the half of Rust's discipline this note takes as given.
 - [[Incremental Datalog and Differential Dataflow]] — The engine family Polonius was first written on, and how it maintains Datalog results after an edit.

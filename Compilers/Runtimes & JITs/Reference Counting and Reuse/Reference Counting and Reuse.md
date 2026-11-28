@@ -553,7 +553,8 @@ quadrantChart
 - [[Memory Models and Pointer Provenance]] — Ordering needed at the decrement that frees a shared object.
 - [[Concurrency Memory Models]] — Atomics and happens-before behind biased and atomic RC.
 - [[Dataflow Analysis]] — Liveness decides where the last use is, and so where `drop` goes.
-- [[Type Systems and Inference]] — Linear and uniqueness types are the static cousins of run-time uniqueness.
+- [[Type Systems and Inference]] — The unrestricted baseline that substructural types restrict.
+- [[Linear and Uniqueness Types]] — The static cousins of run-time uniqueness: Clean and Futhark prove the count would be 1, OxCaml's `unique` mode, Swift's `consuming`.
 - [[Value Types and Flattening]] — Value types avoid counting altogether by having no identity; Swift's copy-on-write sits on top of RC uniqueness.
 - [[Safepoints and Stack Maps]] — Deferred RC and LXR scan roots the same way tracing collectors do.
 - [[Verified Compilers]] — Garbage-freedom and frame-limited proofs, and the PLDI 2024 Coq/Iris equivalence proofs.

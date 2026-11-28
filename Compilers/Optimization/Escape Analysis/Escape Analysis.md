@@ -682,3 +682,4 @@ quadrantChart
 - [[Region-Based Memory Management]] — Type-checked lifetimes for the same goal: Tofte-Talpin regions, Cyclone, Rust lifetimes and OxCaml's `local` stack allocation.
 - [[Capture Checking and Capabilities]] — Non-escape proved by the type checker: Scala capture sets, Effekt's second-class blocks and boxes.
 - [[Arena and Bump Allocators]] — The bump-pointer fast path that makes heap allocation cheap, and why Go's arenas blocked stack allocation.
+- [[Linear and Uniqueness Types]] — Ownership types state what escape analysis has to infer.

@@ -405,6 +405,6 @@ The interesting convergence is personnel as much as ideas: the modal-effects aut
 - [[Classic Optimizations]] — CSE, hoisting and dead-code elimination that purity facts license.
 - [[Incremental Computation]] — Systems that depend on purity but cannot enforce it.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Staging, the technique that erases capability-passing handlers.
-- [[Linear and Uniqueness Types]] — Planned: the uniqueness and affinity modes OxCaml reuses for one-shot continuations.
+- [[Linear and Uniqueness Types]] — The uniqueness and affinity modes OxCaml reuses for one-shot continuations.
 - [[Region-Based Memory Management]] — Tofte and Talpin's effect-typed regions, the ML Kit, and stack allocation via locality.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, boxes and separation checking, System C, and the object-capability lineage behind effects-as-capabilities.

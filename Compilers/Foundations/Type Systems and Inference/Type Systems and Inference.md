@@ -482,3 +482,4 @@ Open problems:
 - [[Language Servers and IDE Tooling]] — Incremental, error-tolerant front ends behind editors.
 - [[Flow-Sensitive Borrow Checking]] — Rust's region inference and borrow checking, from NLL to Polonius.
 - [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.
+- [[Linear and Uniqueness Types]] — Substructural types: dropping contraction and weakening to track ownership, moves and in-place update.

@@ -468,6 +468,7 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [[Classic Optimizations]] — Barrier elision and retain/release pair removal.
 - [[WebAssembly]] — Linear memory vs WasmGC.
 - [[Type Systems and Inference]] — Types that make data acyclic or unique, which Perceus exploits.
+- [[Linear and Uniqueness Types]] — Affine ownership, the way Rust and Swift free memory without a tracing collector.
 - [[Reference Counting and Reuse]] — The RC family in depth: Perceus, Lean's reset/reuse, borrowing, biased RC, trial deletion, LXR.
 - [[Compiler Pipeline]] — Where GC lowering sits in a compiler.
 - [[Closure Conversion and Defunctionalization]] — Heap closures and their environments, and why linked environments retain dead data.
