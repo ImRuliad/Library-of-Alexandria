@@ -434,7 +434,7 @@ None of these is exotic, and single rows already move results by double digits: 
 - [[Programmatic Dependent Launch]] — Overlap between neighbors that isolated benchmarks miss.
 - [[MIG and MPS - Sharing a GPU]] — Measuring kernels on a shared GPU.
 - [[GPU Fault Tolerance in Production]] — DCGM and clock-event monitoring that also flags throttling.
-- [[GPU Power, Thermals and Power Smoothing]] — DVFS and power capping behind clock drift (planned).
+- [[GPU Power, Thermals and Power Smoothing]] — DVFS and power capping behind clock drift.
 - [[Analytical GPU Performance Models]] — Predicting instead of timing.
 - [[Deterministic and Batch-Invariant Kernels]] — What "correct" means when results may vary run to run.
 - [[Green Contexts and SM Partitioning]] — Benchmarking with only part of the GPU (planned).

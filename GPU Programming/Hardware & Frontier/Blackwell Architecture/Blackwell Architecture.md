@@ -276,7 +276,7 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - **Harder to program.** TMEM allocation, CTA pairs, scale-factor staging and single-thread issue make a hand-written GEMM a pipeline-design exercise; the move to Python DSLs ([[CUTLASS and CuTe]], [[CUDA Tile and cuTile]]) is partly a response.
 - **Compute outran everything else.** The Tensor Core doubled but exponentials, shared-memory bandwidth and HBM did not keep pace ([FlashAttention-4](https://arxiv.org/html/2603.05451v1)). Kernels now hide softmax and data movement behind the MMA instead of the reverse.
 - **FP4 accuracy is model-specific.** NVIDIA reports "1% or less accuracy degradation" for DeepSeek-R1 going from FP8 to NVFP4, but that is the vendor's own evaluation; training in FP4 is newer still.
-- **Power and cooling.** At 120 kW per NVL72 rack, liquid cooling is mandatory and many data centers cannot host it; NVIDIA offers a two-rack NVL36x2 for sites that "cannot support 120 kW racks" ([Lockwood](https://glennklockwood.com/garden/processors/b200)).
+- **Power and cooling.** At 120 kW per NVL72 rack, liquid cooling is mandatory and many data centers cannot host it; NVIDIA offers a two-rack NVL36x2 for sites that "cannot support 120 kW racks" ([Lockwood](https://glennklockwood.com/garden/processors/b200)). Power smoothing and rack energy storage arrived with this generation ([[GPU Power, Thermals and Power Smoothing]]).
 - **Benchmarks disagree.** One paper measured only 4.1 TB/s STREAM bandwidth on B200 while SemiAnalysis reached 6.6 TB/s with asynchronous copies ([arXiv 2512.02189](https://arxiv.org/html/2512.02189v3); [SemiAnalysis](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)). How you measure matters as much as the chip.
 
 ## ***Resources***
@@ -322,5 +322,6 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[FlashAttention]] — The kernel that shows Blackwell's balance most clearly.
 - [[AI Accelerators]] — Blackwell against TPUs, MI355X and others.
 - [[GPU Cluster Infrastructure]] — Power, cooling and networking around NVL72.
+- [[GPU Power, Thermals and Power Smoothing]] — DVFS, power capping and GB200/GB300 power smoothing.
 - [[Coherent CPU-GPU Superchips]] — Grace, NVLink-C2C and coherence in GB200, GB300 and Vera Rubin.
 - [[GPU Data Compression]] — The Decompression Engine (LZ4, Snappy, Deflate) and how nvCOMP uses it.

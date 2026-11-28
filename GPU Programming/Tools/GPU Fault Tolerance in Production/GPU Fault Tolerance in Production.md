@@ -269,7 +269,7 @@ For fleet dashboards, `dcgm-exporter` ships these reliability metrics in its def
 | **r1** short | `software` | under 2.5 s | under 2.5 s | Job prolog |
 | **r2** medium | `pcie`, `memory`, `memory_bandwidth` | under 2.5 min | under 10.5 min | Epilog, after a suspicious Xid |
 | **r3** long | `diagnostic`, `targeted_stress`, `targeted_power`, `nvbandwidth`, `nccl_tests` | under 10 min | under 35 min | Before returning a node to service |
-| **r4** extra long | `memtest`, `pulse` | under 45 min | under 2.25 h | Deep validation, suspected memory or power faults |
+| **r4** extra long | `memtest`, `pulse` | under 45 min | under 2.25 h | Deep validation, suspected memory or power faults ([[GPU Power, Thermals and Power Smoothing\|pulse test]]) |
 
 NVIDIA's triage guide recommends `dcgmi diag -r 3` for node checks and shorter levels as pre-flight checks ([GPU Node Triage](https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html)). DCGM warns that all of these are *online* diagnostics: full hardware validation and RMA require NVIDIA's separate offline **field diagnostics**, "the authoritative and comprehensive NVIDIA tool for determining the health of GPUs" ([DCGM Health Monitoring](https://docs.nvidia.com/datacenter/dcgm/latest/learn/modules/health-monitoring.html), [GPU Node Triage](https://docs.nvidia.com/deploy/gpu-debug-guidelines/gpu-node-triage.html)).
 
@@ -390,3 +390,4 @@ Open problems: letting multi-GPU jobs survive an uncorrectable memory error with
 - [[Distributed Training]] — The parallelism a failure interrupts.
 - [[Cluster Scheduling]] — Cordon, drain and reliability-aware placement.
 - [[GPU Data Compression]] — GPU ANS checkpoint compression that shortens checkpoint stalls.
+- [[GPU Power, Thermals and Power Smoothing]] — Throttle reasons, power smoothing Xids 162 to 165 and the DCGM pulse test.

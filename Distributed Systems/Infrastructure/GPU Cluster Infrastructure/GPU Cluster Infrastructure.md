@@ -432,7 +432,7 @@ Open problems worth tracking:
 - **Gray failures.** A slow NIC, a flapping link or a throttled GPU slows everyone without failing anything; detection still leans on heuristics and timeouts ([[Gray and Fail-Slow Failures]], [[Failure Models]]).
 - **Silent corruption.** Corruption is rare per chip but routine per job; detection without recomputation is open beyond the matrix multiplies that [[Algorithm-Based Fault Tolerance]] covers ([[Silent Data Corruption]]).
 - **Which Ethernet transport wins.** UEC 1.0, Spectrum-X, MetaRoCE and Microsoft's own stack all target the same problem with different trade-offs; interoperability at scale is unproven in public data as of November 2026.
-- **Power as a distributed systems constraint.** Tens-of-megawatt swings from synchronized steps ([Llama 3 paper](https://arxiv.org/pdf/2407.21783)) couple the job to the grid, and power, not GPUs, pushes training across sites.
+- **Power as a distributed systems constraint.** Tens-of-megawatt swings from synchronized steps ([Llama 3 paper](https://arxiv.org/pdf/2407.21783)) couple the job to the grid, and power, not GPUs, pushes training across sites. GPU power smoothing and rack energy storage are the hardware response ([[GPU Power, Thermals and Power Smoothing]]).
 - **Scheduling and fragmentation.** Placement decides whether traffic stays inside a pod; fragmented allocations cost Meta over 30% in one routing scheme ([[Cluster Scheduling]]).
 
 ## ***Resources***
@@ -479,6 +479,7 @@ Open problems worth tracking:
 
 - [[Failure Models]] — Why job MTBF falls as $1/N$; the Llama 3 interruption data.
 - [[Gray and Fail-Slow Failures]] — Stragglers, flapping links and throttled GPUs that slow a lockstep job.
+- [[GPU Power, Thermals and Power Smoothing]] — GPU, rack and site mechanisms that flatten training power swings.
 - [[Silent Data Corruption]] — Wrong answers from accelerators, about one per thousand chips by Meta's 2025 count.
 - [[Algorithm-Based Fault Tolerance]] — Checksummed matrix multiplies that catch wrong math inside training jobs.
 - [[Cluster Scheduling]] — Topology-aware placement, Slurm and Kubernetes for GPU jobs.

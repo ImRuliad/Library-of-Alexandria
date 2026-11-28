@@ -385,5 +385,6 @@ Open problems:
 - [[MIG and MPS - Sharing a GPU]] — Partitioning one GPU between tenants, the GPU-side half of the isolation story CDMM addresses for memory.
 - [[GPU Databases and Dataframes]] — Why GH200 is a favorite box for GPU analytics.
 - [[GPU Cluster Infrastructure]] — Superchip nodes in racks and clusters.
+- [[GPU Power, Thermals and Power Smoothing]] — Module-scope power limits shared by the CPU and GPU.
 - [[KV Cache]] — The inference memory pressure that drives CPU-memory spill.
 - [[GPU Data Compression]] — Blackwell's Decompression Engine decompresses host data in transit over NVLink-C2C.
