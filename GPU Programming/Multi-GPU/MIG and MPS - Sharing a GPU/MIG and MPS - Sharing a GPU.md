@@ -41,7 +41,7 @@ sources:
   - https://proceedings.mlr.press/v235/duan24a.html
   - https://arxiv.org/abs/2207.11428v1
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -262,7 +262,7 @@ Source: [MIG getting started](https://docs.nvidia.com/datacenter/tesla/mig-user-
 
 ### Green Contexts - Partitioning Inside One Process
 
-*Sometimes the two jobs sharing a GPU are parts of the same program, like an LLM server's prefill and decode. Green contexts give one process several SM partitions without the cost of a full context each.*
+*Sometimes the two jobs sharing a GPU are parts of the same program, like an LLM server's prefill and decode. Green contexts give one process several SM partitions without the cost of a full context each. The full treatment is in [[Green Contexts and SM Partitioning]].*
 
 - A green context is a "lightweight context" bound at creation to a set of SMs and work queues; work launched into it only runs on those SMs, and kernels need no changes ([Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/green-contexts.html)).
 - Driver API since CUDA 12.4 (`cuGreenCtxCreate`, `cuDevSmResourceSplitByCount`); runtime API since 13.1 (`cudaGreenCtxCreate`, `cudaDevSmResourceSplitByCount`, `cudaExecutionCtxStreamCreate`), which the guide now recommends (same source; [12.4.1 driver API](https://docs.nvidia.com/cuda/archive/12.4.1/cuda-driver-api/group__CUDA__GREEN__CONTEXTS.html)).
@@ -339,3 +339,4 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 - [[Containers, Namespaces and cgroups]] — The OS-level isolation that MIG mirrors in hardware.
 - [[Virtualization and Hypervisors]] — vGPU and VMs on MIG slices.
 - [[GPU Fault Tolerance in Production]] — How Xid responses differ with MIG on, and DCGM in production.
+- [[Green Contexts and SM Partitioning]] — In-process SM partitions, work queues and per-die locality domains.

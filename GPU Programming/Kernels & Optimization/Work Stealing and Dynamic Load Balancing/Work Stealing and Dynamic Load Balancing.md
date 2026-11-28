@@ -450,7 +450,7 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Forward Progress and Inter-Block Synchronization]] — Why spin-waiting queues can deadlock, and the ticket, cooperative-launch and fallback fixes.
 - [[Grouped GEMM and Ragged Batches]] — Balancing MoE expert GEMMs.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducibility under dynamic schedules.
-- [[Green Contexts and SM Partitioning]] — Reserving SMs, the opposite of stealing them (planned).
+- [[Green Contexts and SM Partitioning]] — Reserving SMs, the opposite of stealing them.
 - [[FlashAttention]] — Longest-first dynamic scheduling for causal attention.
 - [[LLM Serving]] — Variable-length batches that plan-then-run schedulers balance.
 - [[Mixture of Experts]] — Data-dependent expert loads.

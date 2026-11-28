@@ -20,7 +20,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-cuda-13-1-powers-next-gen-gpu-programming-with-nvidia-cuda-tile-and-performance-gains/
   - https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -261,7 +261,7 @@ Every CUDA API call returns a `cudaError_t`. A kernel launch itself returns noth
 
 - **CUDA 13.5 is current** (the Programming Guide is at v13.5, Oct 2026), and it presents SIMT and tile programming side by side. Tile code is written per thread block on "tiles" with the compiler mapping operations to threads, and the guide states that "Tile programming does not replace SIMT programming"; both kinds of kernel can live in one application ([CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)).
 - **CUDA Tile timeline.** CUDA 13.1 (Dec 2025) introduced CUDA Tile, a virtual ISA (Tile IR) and cuTile Python, on Ampere, Ada and Blackwell. CUDA 13.3 (May 2026) added CUDA Tile C++ and Hopper support ([NVIDIA, Dec 2025](https://developer.nvidia.com/blog/nvidia-cuda-13-1-powers-next-gen-gpu-programming-with-nvidia-cuda-tile-and-performance-gains/); [NVIDIA, May 2026](https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/)).
-- **Python is a first-class host language.** CUDA Python reached 1.0 in CUDA 13.3 with a semantic-versioning commitment, adding *green contexts* (split one GPU's SMs into separate partitions) and inter-process memory sharing ([NVIDIA, May 2026](https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/)).
+- **Python is a first-class host language.** CUDA Python reached 1.0 in CUDA 13.3 with a semantic-versioning commitment, adding *[[Green Contexts and SM Partitioning|green contexts]]* (split one GPU's SMs into separate partitions) and inter-process memory sharing ([NVIDIA, May 2026](https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/)).
 - **Most new kernels are written one layer up.** Tile-level languages ([[Triton]], [[CUTLASS and CuTe|CuTe DSL]], cuTile) all keep the grid of independent blocks from this note but hide threads and warps inside the block. The block-level contract (independent blocks, cooperation only inside a block or cluster) is what all of them inherit.
 - **Compiler autotuning.** CUDA 13.3 also shipped CompileIQ, which searches compiler settings per kernel and reports up to 15% speedups on already-tuned Triton attention and CUTLASS GEMM kernels ([NVIDIA, May 2026](https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/)).
 

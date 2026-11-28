@@ -30,7 +30,7 @@ sources:
   - https://github.com/NVIDIA/cccl/releases
   - https://developer.nvidia.com/blog/constant-time-launch-for-straight-line-cuda-graphs-and-other-performance-enhancements
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -392,3 +392,4 @@ Open problems:
 - [[Numba and CuPy]] — Python launches that `cuda.core` 1.2 can now mark for PDL.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Hiding weight loads behind AllReduce.
 - [[LLM Serving]] — The decode loop where PDL matters most.
+- [[Green Contexts and SM Partitioning]] — Reserving SMs for latency-critical kernels instead of overlapping them.

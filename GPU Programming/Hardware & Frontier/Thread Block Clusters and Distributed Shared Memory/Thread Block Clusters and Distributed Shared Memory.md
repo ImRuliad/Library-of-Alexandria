@@ -42,7 +42,7 @@ sources:
   - https://github.com/xinhao-luo/ClusterFusion
   - https://github.com/HazyResearch/ThunderKittens
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -322,7 +322,7 @@ Source: [arXiv 2501.12084](https://arxiv.org/html/2501.12084v2). "DSM does not a
 - **Remote is not local.** DSMEM is 6x better than global memory but about 6x worse than local shared memory in latency, and its bandwidth drops as clusters grow. Kernels that treat it like local memory slow down.
 - **Correctness burden.** Every remote access needs the peer to exist; a missing `cluster.sync()` before exit is a use-after-free on another SM. Tools like compute-sanitizer help (see [[Debugging with compute-sanitizer and cuda-gdb]]).
 - **Portability.** Multicast is `sm_90a`-specific on Hopper, 2-SM MMA is data-center Blackwell only, and CUTLASS fixes GeForce Blackwell kernels at a 1x1x1 cluster because "there is no multicast feature" there ([CUTLASS](https://github.com/NVIDIA/cutlass/blob/main/media/docs/cpp/blackwell_functionality.md)). MIG slices get smaller limits ([[MIG and MPS - Sharing a GPU]]).
-- **Interaction with other tenants.** A large cluster competes poorly with other kernels or green-context partitions for whole free GPCs; CUTLASS lets callers override the maximum active cluster count for that reason.
+- **Interaction with other tenants.** A large cluster competes poorly with other kernels or [[Green Contexts and SM Partitioning|green-context]] partitions for whole free GPCs; CUTLASS lets callers override the maximum active cluster count for that reason.
 
 ## ***Resources***
 ---

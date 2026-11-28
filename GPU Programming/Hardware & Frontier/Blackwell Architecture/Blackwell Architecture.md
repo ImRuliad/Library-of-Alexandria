@@ -38,7 +38,7 @@ sources:
   - https://mlc.ai/modern-gpu-programming-for-mlsys/chapter_tmem/index.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -263,7 +263,7 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - **Blackwell Ultra in production.** GB300 NVL72 made its MLPerf debut in Inference v5.1 (Sep 2025) with 5,842 tokens/s per GPU offline on DeepSeek-R1, "45% higher performance per GPU" than GB200 NVL72, using NVFP4 weights and disaggregated serving ([NVIDIA](https://developer.nvidia.com/blog/nvidia-blackwell-ultra-sets-new-inference-records-in-mlperf-debut)).
 - **Kernels caught up.** [[FlashAttention]]-4 (Mar 2026) reaches "up to 1613 TFLOPs/s (71% utilization)" in BF16 on B200, 1.3x over cuDNN 9.13, written entirely in CuTe DSL with "20-30× faster compile times" than C++ templates ([arXiv 2603.05451](https://arxiv.org/html/2603.05451v1)). CUTLASS claims "up to 98% relative peak" on Tensor Core operations ([NVIDIA](https://developer.nvidia.com/blog/cuda-toolkit-12-8-delivers-nvidia-blackwell-support/)).
 - **Rack-scale vs per-GPU.** SemiAnalysis's InferenceX v2 (Feb 2026) found each GB200 NVL72 GPU gives "slightly less than triple" a B200's throughput at 60 tokens/s per user but "nearly no advantage" at 130, and that Blackwell Ultra beats Blackwell by "up to 1.5x" in FP8 but only about 1.1x in FP4 ([SemiAnalysis](https://newsletter.semianalysis.com/p/inferencex-v2-nvidia-blackwell-vs)).
-- **Blackwell at the edge.** Jetson Thor and DGX Spark bring the architecture to robots and desks; CUDA 13.0 unified the Arm toolkit and gave Thor MPS and green contexts ([NVIDIA, Sep 2025](https://developer.nvidia.com/blog/whats-new-in-cuda-toolkit-13-0-for-jetson-thor-unified-arm-ecosystem-and-more/); see [[MIG and MPS - Sharing a GPU]]).
+- **Blackwell at the edge.** Jetson Thor and DGX Spark bring the architecture to robots and desks; CUDA 13.0 unified the Arm toolkit and gave Thor MPS and [[Green Contexts and SM Partitioning|green contexts]] ([NVIDIA, Sep 2025](https://developer.nvidia.com/blog/whats-new-in-cuda-toolkit-13-0-for-jetson-thor-unified-arm-ecosystem-and-more/); see [[MIG and MPS - Sharing a GPU]]).
 - **Next: Rubin.** Due in the second half of 2026: two reticle-sized dies, 288 GB of HBM4 at 22 TB/s, NVLink 6 at 3.5 to 3.6 TB/s per GPU (sources differ), and 35 PF dense NVFP4. NVIDIA kept the "NVL72" name for the Vera Rubin rack ([Lockwood, Apr 2026](https://glennklockwood.com/garden/processors/R200)). [[Tensor Cores]] tracks its production status.
 - **Competition.** AMD's MI355X is "quite competitive with B200" in FP8 serving but trails in FP4 disaggregated serving, per SemiAnalysis ([Feb 2026](https://newsletter.semianalysis.com/p/inferencex-v2-nvidia-blackwell-vs)); see [[AI Accelerators]].
 
@@ -325,3 +325,4 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[GPU Power, Thermals and Power Smoothing]] — DVFS, power capping and GB200/GB300 power smoothing.
 - [[Coherent CPU-GPU Superchips]] — Grace, NVLink-C2C and coherence in GB200, GB300 and Vera Rubin.
 - [[GPU Data Compression]] — The Decompression Engine (LZ4, Snappy, Deflate) and how nvCOMP uses it.
+- [[Green Contexts and SM Partitioning]] — Locality domains: pinning SMs and memory to one of the two dies.
