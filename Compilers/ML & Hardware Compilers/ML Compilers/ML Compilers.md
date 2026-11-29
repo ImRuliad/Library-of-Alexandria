@@ -411,14 +411,14 @@ The lesson: for [[LLM Serving]], the heavy kernels ([[FlashAttention]], MoE GEMM
 | Symbolic shapes | One compile covers many sizes | Less specialized kernels, guard complexity |
 | Aggressive fusion | Fewer DRAM round trips and launches | Recomputation, register pressure, harder profiling |
 | Generated kernels | Fusion across arbitrary ops | May lose to cuBLAS/cuDNN on big GEMMs |
-| Autotuning | Fastest kernel per shape and chip | Minutes of compile time, nondeterminism without care |
+| Autotuning | Fastest kernel per shape and chip | Minutes of compile time, nondeterminism without care ([[Determinism in ML Compilers]]) |
 
 **Open problems.**
 
 - **Compile time.** vLLM and SGLang both name startup cost as the top pain; SGLang went compiler-free for prefill graphs partly for this reason. Caching, compile-on-one-rank and precompiled artifacts are partial answers.
 - **Dynamic shapes and control flow.** Ragged batches, MoE routing and variable-length attention still push systems toward bucketing; `torch.cond`/`torch.switch`/`while_loop` and Relax's symbolic shapes are steps toward real dynamism.
 - **Fusion decisions.** Greedy fusion is the norm; searching over fusion choices with rewrite systems is an active research area (see [[E-Graphs and Equality Saturation]]), as are learned cost models ([[ML-Guided Optimization]]).
-- **Correctness and numerics.** Fusion reorders floating-point math, so compiled and eager outputs differ slightly; PyTorch 2.10's deterministic mode and DebugMode tensor hashing exist to find such divergence. Compiler bugs are tested with fuzzing and differential testing ([[Compiler Testing and Fuzzing]]).
+- **Correctness and numerics.** Fusion reorders floating-point math, so compiled and eager outputs differ slightly; PyTorch 2.10's deterministic mode and DebugMode tensor hashing exist to find such divergence ([[Determinism in ML Compilers]]). Compiler bugs are tested with fuzzing and differential testing ([[Compiler Testing and Fuzzing]]).
 - **Portability vs peak.** The best kernels on new NVIDIA parts appear first in CUTLASS/CuTeDSL, which is why Inductor added them as backends; staying portable across AMD, Intel, TPU and Trainium while matching that remains open (see [[GPU Kernel Compilers]]).
 - **Who owns the graph.** Interchange formats (StableHLO, `torch.export`, ONNX) and ABIs (TVM FFI, DLPack) are converging, but there's still no single IR that every framework emits and every vendor consumes.
 
@@ -462,3 +462,4 @@ The lesson: for [[LLM Serving]], the heavy kernels ([[FlashAttention]], MoE GEMM
 - [[Transformer]] — The workload most of these optimizations target.
 - [[Mixture of Experts]] — Dynamic routing that strains static-shape compilers.
 - [[Verified Lifting]] — Getting legacy C++ loops into tensor frameworks in the first place, with a proof (Tenspiler, C2TACO, STAGG).
+- [[Determinism in ML Compilers]] — Autotuning noise, shape-dependent split reductions and the deterministic and batch-invariant modes that pin them.

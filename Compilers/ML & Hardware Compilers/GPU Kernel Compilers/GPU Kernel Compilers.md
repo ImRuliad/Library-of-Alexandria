@@ -480,3 +480,4 @@ KernelBench (Ouyang et al., Stanford, Feb 2025) has 250 PyTorch workloads in thr
 - [[Profile-Guided Optimization]] — Using run-time profiles to guide inlining, layout and splitting.
 - [[Instruction Scheduling]] — Ordering instructions for pipelines, including modulo scheduling.
 - [[LLM-Written Kernels]] — Agents writing GPU kernels, and how their speedups get audited.
+- [[Determinism in ML Compilers]] — Why autotuned tile configs and FMA contraction change results, and how to pin them.

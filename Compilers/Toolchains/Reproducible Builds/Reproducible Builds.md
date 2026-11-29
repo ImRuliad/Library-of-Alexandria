@@ -405,3 +405,4 @@ Open problems:
 - [[Compiler Pipeline]] — Where in the pipeline each kind of leak enters.
 - [[Boot Process]] — Measured boot records hashes of each stage; reproducible builds let anyone predict those hashes.
 - [[Deterministic and Batch-Invariant Kernels]] — Determinism of GPU kernel results, the run-time cousin of build determinism.
+- [[Determinism in ML Compilers]] — ML compilers that emit the same code but give batch-dependent numbers.

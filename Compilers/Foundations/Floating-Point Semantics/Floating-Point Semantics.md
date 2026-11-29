@@ -433,7 +433,7 @@ flowchart LR
 Two results show the range of fixes:
 
 - **ReproBLAS** (Demmel and Nguyen, Berkeley) makes a sum independent of order and processor count by accumulating into *binned* floating-point numbers, a 6-word accumulator with "at least 80 bits of precision". The cost is about $9n$ flops instead of $n$, a 4x slowdown for a dot product on one Sandy Bridge core but under 1.2x for a million doubles across more than 512 Ivy Bridge cores ([ReproBLAS](https://bebop.cs.berkeley.edu/reproblas)).
-- **Batch-invariant inference.** Running Qwen3-235B 1,000 times at temperature 0 on the same prompt gave 80 unique completions, the first divergence at token 103. The cause was not atomics ("there is usually not a single atomic add present" in a forward pass) but RMSNorm, split-K matmuls and split-KV attention picking different reduction orders for different batch sizes, and batch size depends on server load. With batch-invariant kernels all 1,000 matched; vLLM went from 26 s to 55 s, then 42 s with a better attention kernel ([He et al., Sept 2025](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)). This is a compiler problem as much as a kernel one: [[ML Compilers]] and [[GPU Kernel Compilers]] choose those reduction strategies.
+- **Batch-invariant inference.** Running Qwen3-235B 1,000 times at temperature 0 on the same prompt gave 80 unique completions, the first divergence at token 103. The cause was not atomics ("there is usually not a single atomic add present" in a forward pass) but RMSNorm, split-K matmuls and split-KV attention picking different reduction orders for different batch sizes, and batch size depends on server load. With batch-invariant kernels all 1,000 matched; vLLM went from 26 s to 55 s, then 42 s with a better attention kernel ([He et al., Sept 2025](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)). This is a compiler problem as much as a kernel one: [[ML Compilers]] and [[GPU Kernel Compilers]] choose those reduction strategies ([[Determinism in ML Compilers]]).
 
 ## ***Where It Is Now***
 ---
@@ -530,3 +530,4 @@ Two results show the range of fixes:
 - [[Reproducible Builds]] — Deterministic compiler output, a neighbour of deterministic program output.
 - [[Calling Conventions and ABIs]] — X87 return values are one of LLVM's documented NaN-semantics violations.
 - [[Correctly Rounded Math Libraries]] — CORE-MATH, LLVM libc and glibc: one right answer for `exp` and `sin`, and how compilers fold them.
+- [[Determinism in ML Compilers]] — How TorchInductor and XLA pick reduction orders, and the switches that pin them.

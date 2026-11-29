@@ -485,3 +485,4 @@ Open problems:
 - [[Reproducible Builds]] — Deterministic outputs, the precondition for stable keys and good hit rates.
 - [[C++ Modules]] — BMIs, dependency scanning and flag matching: the reasons ccache cannot cache modules yet.
 - [[Object Storage]] — S3-style stores that back sccache, Go helpers and Bazel remote caches.
+- [[Determinism in ML Compilers]] — Persisted autotuning results as a way to make compiled models reproducible.
