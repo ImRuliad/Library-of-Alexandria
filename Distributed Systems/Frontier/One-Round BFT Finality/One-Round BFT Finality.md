@@ -7,7 +7,7 @@ tags:
   - quorums
   - blockchain
   - frontier
-status: draft
+status: complete
 sources:
   - https://arxiv.org/abs/2508.10862v7
   - https://arxiv.org/pdf/2508.10862v7
@@ -18,6 +18,7 @@ sources:
   - https://arxiv.org/abs/2102.12825v3
   - https://decentralizedthoughts.github.io/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1
   - https://eprint.iacr.org/2026/1520
+  - https://arxiv.org/abs/2102.07240v3
   - https://anza.xyz/blog/alpenglow-a-new-consensus-for-solana
   - https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0326-alpenglow.md
   - https://helius.dev/blog/alpenglow
@@ -77,7 +78,7 @@ updated: 2026-11-29
 
 - **Rounds are the latency.** Leader-based BFT protocols such as PBFT, Tendermint and Simplex finalize after a proposal and two voting rounds, three message delays in the good case. At $n = 3f + 1$, three rounds is optimal, which Minimmit's authors cite as the known result ([Minimmit](https://arxiv.org/pdf/2508.10862v7)), and why newer DAG protocols like Mysticeti also stop at three (see [[Byzantine Fault Tolerance]] and [[Leaderless Consensus]]).
 - **Across a planet, a round is about 100 ms.** In Minimmit's 50-node, ten-region simulation, a full view of the three-round Simplex protocol took about 195 ms and end-to-end transaction latency about 494 ms; every round cut removes a wide-area hop ([Minimmit v7, Table 3](https://arxiv.org/pdf/2508.10862v7)). [[Wide-Area Consensus]] covers why those hops dominate.
-- **On Ethereum, a round is minutes.** Casper FFG justifies and then finalizes checkpoints a full epoch apart, so finality takes about 16 minutes (two 6.4-minute epochs plus expected waiting); the Ethereum Foundation's consensus team estimates that saving one voting round could speed finality by up to 40% ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). See [[Proof-of-Stake Consensus]].
+- **On Ethereum, a round is minutes.** Casper FFG justifies and then finalizes checkpoints a full epoch apart, so finality takes about 16 minutes (two 6.4-minute epochs plus expected waiting); an Ethereum Foundation research note estimates that saving one voting round could speed finality by up to 40% ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). See [[Proof-of-Stake Consensus]].
 - **The catch.** Finality is the property people pay for: an exchange credits a deposit, a bridge releases funds. Making it faster by lowering the fault threshold changes what an attacker has to control, so the question is not only "how fast" but "safe against whom".
 
 ## ***Foundations***
@@ -161,9 +162,9 @@ timeline
          : Oct 21, Votor live on Solana mainnet
 ```
 
-- **FaB Paxos (2004 tech report).** Martin and Alvisi showed Byzantine consensus can decide in two message delays with $5f + 1$ acceptors, against $3f + 1$ for slower protocols, and argued $5f + 1$ was necessary ([UT Austin TR-04-07](https://www.cs.utexas.edu/ftp/techreports/tr04-07.pdf)). It is the Byzantine cousin of Fast Paxos (see [[Paxos]]), which also buys a round with bigger quorums.
-- **The bound corrected (2021).** Kuznetsov, Tonkikh and Zhang showed the "$5f + 1$ is necessary" claim was a mistake for authenticated protocols where processes play every role; $5f - 1$ is tight ([arXiv](https://arxiv.org/abs/2102.12825v3)). Abraham, Nayak, Ren and Xiang reached the same number via good-case latency of Byzantine broadcast ([Decentralized Thoughts](https://decentralizedthoughts.github.io/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1)).
-- **Blockchains pick it up (2025).** Anza's Alpenglow (May 2025) replaced Solana's TowerBFT and Proof-of-History with Votor ([Anza](https://anza.xyz/blog/alpenglow-a-new-consensus-for-solana)). Kudzu (DISC 2025) and Hydrangea (USENIX Security 2026) made the fast path conditional on a tunable number of faults ([Kudzu](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2025.42); [Hydrangea](https://www.usenix.org/conference/usenixsecurity26/presentation/shrestha)). Minimmit (August 2025) dropped the slow path entirely ([arXiv](https://arxiv.org/abs/2508.10862v7)), and Odontoceti (September 2025) ported $5f + 1$ to a Mysticeti-style DAG ([arXiv](https://arxiv.org/abs/2510.01216v1)).
+- **FaB Paxos (UT Austin TR-04-07, 2004).** Martin and Alvisi showed Byzantine consensus can decide in two message delays with $5f + 1$ acceptors, against $3f + 1$ for slower protocols, and argued $5f + 1$ was necessary ([UT Austin TR-04-07](https://www.cs.utexas.edu/ftp/techreports/tr04-07.pdf)). It is the Byzantine cousin of Fast Paxos (see [[Paxos]]), which also buys a round with bigger quorums.
+- **The bound corrected (2021).** Kuznetsov, Tonkikh and Zhang showed the "$5f + 1$ is necessary" claim was a mistake for authenticated protocols where processes play every role; $5f - 1$ is tight ([arXiv](https://arxiv.org/abs/2102.12825v3)). Abraham, Nayak, Ren and Xiang reached the same number via good-case latency of Byzantine broadcast: 2-round PBFT-style partially synchronous broadcast is possible if and only if $n \ge 5f - 1$ ([arXiv 2102.07240](https://arxiv.org/abs/2102.07240v3); [Decentralized Thoughts](https://decentralizedthoughts.github.io/2021-03-03-2-round-bft-smr-with-n-equals-4-f-equals-1)).
+- **Blockchains pick it up (2025).** Anza's Alpenglow (May 2025) proposed replacing Solana's TowerBFT and Proof-of-History, with Votor for voting and Rotor for data ([Anza](https://anza.xyz/blog/alpenglow-a-new-consensus-for-solana)). Kudzu (DISC 2025) and Hydrangea (USENIX Security 2026) made the fast path conditional on a tunable number of faults ([Kudzu](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2025.42); [Hydrangea](https://www.usenix.org/conference/usenixsecurity26/presentation/shrestha)). Minimmit (August 2025) dropped the slow path entirely ([arXiv](https://arxiv.org/abs/2508.10862v7)), and Odontoceti (September 2025) ported $5f + 1$ to a Mysticeti-style DAG ([arXiv](https://arxiv.org/abs/2510.01216v1)).
 - **Adoption (2026).** Minimmit appears in the Financial Cryptography 2026 pre-proceedings ([FC 2026](https://fc26.ifca.ai/preproceedings/171.pdf)), Ethereum's strawmap names it as the path to seconds-level finality, and Votor went live on Solana on October 21, 2026.
 
 ## ***How It Works***
@@ -299,7 +300,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - Finality today takes about 16 minutes under Casper FFG ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)).
 - The strawmap published by Justin Drake on February 25, 2026 sketches seven forks through 2029, with slots shrinking from 12 seconds toward 2 seconds and finality falling to 6 to 16 seconds via Minimmit ([crypto.news, Feb 26, 2026](https://crypto.news/vitalik-buterin-breaks-down-ethereum-strawmaps-plan-for-faster-slots-and-finality/)).
 - In March 2026 Vitalik Buterin wrote that, under the parameters then proposed, Minimmit's formal fault tolerance falls from Casper FFG's 33% to about 17%, while the stake needed to finalize a bad history rises from 67% to 83% and censorship still needs 50% ([crypto.news, Mar 6, 2026](https://crypto.news/ethereum-eyes-faster-tougher-finality-with-minimmit/)). Those figures match finalizing at about five sixths of stake; we could not read his original thread.
-- The EF consensus team's explainer frames the threshold as a choice between 80% and 83% and lists the open parts: economic security, safety while finality is stalled, combining a one-round gadget with an available chain, and fork choice ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)).
+- An Ethereum Foundation research note on one-round finality considers raising the threshold to 80% or 83% and lists the open parts: economic security, safety while finality is stalled, combining a one-round gadget with an available chain, and fork choice ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)).
 - ethereum.org's November 24, 2026 roadmap audit records the path as single-slot finality, then three-slot finality, then Minimmit under Lean Ethereum, and calls finality in seconds a roughly 2029 target with no fork assignment ([issue #19895](https://github.com/ethereum/ethereum-org-website/issues/19895)).
 
 **Elsewhere.** Tempo, whose researcher Dankrad Feist wrote the Minimmit explainer above, documents Simplex BFT with the classic one-third bound, sub-second finality and about 600 ms blocks on a permissioned validator set; it does not mention Minimmit ([Tempo docs](https://tempo.com/developers/docs/protocol/blockspace/consensus)).
