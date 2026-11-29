@@ -472,7 +472,9 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - **Polyhedral and MLIR docs:** [Polly](https://polly.llvm.org/) and its [release notes](https://polly.llvm.org/docs/ReleaseNotes.html); [isl](https://en.wikipedia.org/wiki/Integer_set_library); [GCC optimization options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html); [MLIR affine dialect](https://mlir.llvm.org/docs/Dialects/Affine/).
 - **Status threads:** [interchange RFC](https://discourse.llvm.org/t/enabling-loop-interchange/82589) and [enabling commit](https://lists.llvm.org/pipermail/all-commits/Week-of-Mon-20260601/303617.html); [2026 loop round table](https://discourse.llvm.org/t/loop-transformations-round-table-notes-llvm-us-dev-meet-2026/92735); [state of Graphite, Dec 2025](https://gcc.gnu.org/pipermail/gcc/2025-December/247204.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The analyses loop passes depend on, the passes that run around them, and the other meaning of "loop invariant."*
 
 - [[Classic Optimizations]] — The scalar passes (GVN, PRE, DCE) that clean up after LICM and strength reduction.
 - [[Dataflow Analysis]] — Dominators and the analyses loop detection is built on.
@@ -497,3 +499,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[Sampling Profilers and Safepoint Bias]] — Poll-free counted loops are where safepoint-biased profilers misplace time.
 - [[Irreducible Control Flow]] — Multi-entry cycles that loop passes skip, and how compilers rewrite them into natural loops.
 - [[Concurrency Memory Models]] — Why LICM may not introduce a store on a path that never stored: another thread could see it.
+- [[Loop Invariants and Hoare Logic]] — The other meaning of "loop invariant": a predicate true at the loop head, used in proofs.

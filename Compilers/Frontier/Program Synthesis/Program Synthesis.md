@@ -463,7 +463,7 @@ Three generations, roughly:
 2. **Sample massively, filter by tests.** AlphaCode generated up to a million samples per competitive-programming problem, filtered them on the problem's example tests (removing about 99%), clustered the survivors by behaviour on generated inputs, and submitted at most 10; it averaged a ranking around the top 54.3% in 10 Codeforces contests ([Li et al., 2022](https://ar5iv.labs.arxiv.org/html/2203.07814)). This is observational equivalence reused as a de-duplication step, but there is no verifier, so it sits in the "filtered by tests" row.
 3. **LLM plus formal checker.** The model proposes, a solver checks, counterexamples go back:
    - **LLM-guided enumeration.** Li, Parsert and Polgreen prompt an LLM for SyGuS solutions, turn its (often wrong) answers into a probabilistic grammar that weights an enumerator inside CEGIS, or let the enumerator call the LLM for helper functions mid-search. On 609 SyGuS benchmarks, the LLM alone solved 303, cvc5 415, and "LLM first, then the LLM-weighted A* enumerator" 488 ([CAV 2024](https://arxiv.org/abs/2403.03997v2)).
-   - **[[Verified Lifting]].** LLMLift has GPT-4 write a program summary in a Python-embedded IR plus loop invariants, proves equivalence with an SMT-based checker, then pattern-matches the summary into a DSL (Spark, TACO, a switch language, a tensor IR). It solved 44 of 45 Spark benchmarks against MetaLift's 40 and all 60 TACO benchmarks against C2TACO's 57, without the roughly 1,000 lines of hand-written search-space description the symbolic tools needed ([Bhatia et al., NeurIPS 2024](https://arxiv.org/html/2406.03003v1)).
+   - **[[Verified Lifting]].** LLMLift has GPT-4 write a program summary in a Python-embedded IR plus [[Loop Invariants and Hoare Logic|loop invariants]], proves equivalence with an SMT-based checker, then pattern-matches the summary into a DSL (Spark, TACO, a switch language, a tensor IR). It solved 44 of 45 Spark benchmarks against MetaLift's 40 and all 60 TACO benchmarks against C2TACO's 57, without the roughly 1,000 lines of hand-written search-space description the symbolic tools needed ([Bhatia et al., NeurIPS 2024](https://arxiv.org/html/2406.03003v1)).
    - **Evaluator-driven evolution.** AlphaEvolve pairs Gemini proposals with automated evaluators and an evolutionary database; it found a 48-multiplication algorithm for 4x4 complex matrices, a Borg scheduling heuristic recovering about 0.7% of Google's compute, and a 23% faster Gemini matmul kernel ([DeepMind, May 2025](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)). Whether a result is *proved* depends entirely on the evaluator: a matrix-multiplication identity can be checked exactly, a scheduling heuristic only scored.
 
 ```mermaid
@@ -586,7 +586,9 @@ Open problems as of late 2026:
 - [Inductive Program Synthesis by Meta-Analysis-Guided Hole Filling](https://popl26.sigplan.org/details/POPL-2026-popl-research-papers/54/Inductive-Program-Synthesis-by-Meta-Analysis-Guided-Hole-Filling): Lee, Lee and Yi, POPL 2026.
 - [Presynthesis](https://arxiv.org/abs/2604.13290v2): Dong et al., PLDI 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Synthesis in its compiler uses (superoptimization, rewrite rules, lifting) and the verification machinery its guarantees rest on.*
 
 - [[Superoptimization]] — Synthesis with an existing program as the spec; covers CEGIS queries, Brahma, Souper and Hydra in depth.
 - [[E-Graphs and Equality Saturation]] — Shares equivalent programs in one structure; Ruler and Enumo synthesize its rules.
@@ -605,3 +607,4 @@ Open problems as of late 2026:
 - [[LLVM]] — Where synthesized peepholes and transformers end up.
 - [[MLIR]] — Hydride's input and NiceToMeetYou's SMT dialect.
 - [[Verified Lifting]] — Synthesis with legacy code as the spec and a DSL as the target: STNG, Dexter, MetaLift, Tenspiler, LLMLift, STAGG.
+- [[Loop Invariants and Hoare Logic]] — Invariant inference as a synthesis problem, from Houdini and ICE to LLM proposers.

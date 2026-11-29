@@ -330,7 +330,7 @@ flowchart LR
 
 The second-generation backend has **12 intermediate languages** and targets x86-64, ARMv6, ARMv8, MIPS64 and RISC-V, 32- and 64-bit, big- and little-endian ([Tan et al., JFP 2019](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/E43ED3EA740D2DF970067F4E2BB9EF7D/S0956796818000229a.pdf/the-verified-cakeml-compiler-backend.pdf)). Its top-level theorem is honest about finite machines: the binary behaves exactly like the source, *or* behaves the same up to a point and then stops with an out-of-memory error. Behaviors are traces of foreign-function-interface events, and the proof assumes the outside world only touches memory outside CakeML's region.
 
-CakeML has also become a verified *target*: a CPP 2026 paper builds a verified verification-condition generator for a Dafny subset and a verified compiler from it into CakeML, so a proved Dafny program keeps its guarantee down to machine code ([Nezamabadi, Myreen & Tan, CPP 2026](https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny)).
+CakeML has also become a verified *target*: a CPP 2026 paper builds a verified [[Loop Invariants and Hoare Logic|verification-condition generator]] for a Dafny subset and a verified compiler from it into CakeML, so a proved Dafny program keeps its guarantee down to machine code ([Nezamabadi, Myreen & Tan, CPP 2026](https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny)).
 
 ### Vellvm and CertiCoq
 
@@ -506,7 +506,9 @@ Open problems as of late 2026:
 - [CompCert qualified for ATR 42/72 MFC_NG](https://aerospace-innovations.com/successful-qualification-of-compcert-for-the-multi-function-computer-new-generation-mfc_ng-of-atr-42-72-aircraft/): March 2026.
 - [Alive2 service proposal](https://users.cs.utah.edu/~regehr/fmitf25.pdf): Regehr, 2025. Bug counts and roadmap.
 
-## Related Notes
+## ***Related Notes***
+---
+*The testing and validation alternatives, the passes CompCert and CakeML prove, and the logic their proofs use.*
 
 - [[Compiler Testing and Fuzzing]] — Csmith, the testing counterpart that found CompCert's unverified-front-end bugs.
 - [[Classic Optimizations]] — The InstCombine folds that now need Alive2 proofs.
@@ -532,3 +534,4 @@ Open problems as of late 2026:
 - [[Mechanized Language Specifications]] — Mechanized source semantics a verified compiler is proved against: SpecTec-generated Wasm, WasmCert, MiniRust, K's C semantics, Sail ISA models.
 - [[Constant-Time Code Generation]] — Constant-time-preserving CompCert and Jasmin: compilers proven not to add timing leaks.
 - [[Binary Lifting and Decompilation]] — Lifting and decompiling machine code, the unverified relative of seL4's proof-producing decompiler.
+- [[Loop Invariants and Hoare Logic]] — What a VC generator computes: weakest preconditions over invariant-annotated loops.

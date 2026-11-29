@@ -172,7 +172,7 @@ Necula's validator is the classic black-box example: it calls two executions equ
 
 ### Bounded Versus Unbounded Checking
 
-*Straight-line code reduces to one SMT query. Loops do not, so a validator either unrolls them a fixed number of times (bounded, misses deep bugs) or finds loop invariants (unbounded, harder and less automatic).*
+*Straight-line code reduces to one SMT query. Loops do not, so a validator either unrolls them a fixed number of times (bounded, misses deep bugs) or finds [[Loop Invariants and Hoare Logic|loop invariants]] (unbounded, harder and less automatic).*
 
 | | Bounded (Alive2) | Unbounded (simulation-relation style) |
 |---|---|---|
@@ -548,7 +548,9 @@ Open problems:
 - [Translation validation for LLVM's RISC-V Backend](https://llvm.org/devmtg/2025-10/slides/student_talks/briles.pdf): Briles and Regehr, LLVM Developers' Meeting 2025.
 - [Alive2 service proposal](https://users.cs.utah.edu/~regehr/fmitf25.pdf): Regehr, 2025. Usage numbers and the online instance's infrastructure.
 
-## Related Notes
+## ***Related Notes***
+---
+*The proof-the-compiler alternative, the passes and IRs being validated, and the SMT and invariant machinery validators run on.*
 
 - [[Verified Compilers]] — The proof-the-compiler alternative, plus CompCert's validators, seL4's binary validation and Cranelift rule verification.
 - [[Classic Optimizations]] — Poison, undef and freeze, and the InstCombine folds Alive2 checks.
@@ -575,3 +577,4 @@ Open problems:
 - [[Mechanized Language Specifications]] — The formal semantics each validator compares source and target against, and how languages are getting them.
 - [[Calling Conventions and ABIs]] — The ABI obligations arm-tv checks at each call.
 - [[Binary Lifting and Decompilation]] — How lifters model machine state as IR, and how lifters themselves are validated.
+- [[Loop Invariants and Hoare Logic]] — The invariants and verification conditions an unbounded validator needs.

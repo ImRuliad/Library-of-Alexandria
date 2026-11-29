@@ -114,7 +114,7 @@ updated: 2026-11-29
 - **Checking needs evaluation.** If `Vec α (n + 0)` and `Vec α n` are to be the same type, the checker has to run `+`. Definitional equality is decided by reducing terms, which is why total, terminating languages (Lean, Agda, Rocq, Idris) restrict recursion and why the elaborator is the hardest part of these compilers.
 - **Lean 4 is the production case study.** It is written in Lean, elaborates surface syntax into small kernel terms, and since Lean 4.22 (August 2025) compiles through a new pipeline: kernel-style terms become LCNF (an A-normal form with types erased to `◾`), then a mono phase, then an impure phase with explicit reference counting, then C. Lean 4.30 (May 2026) completed the move of the last back-end passes onto LCNF ([release notes](https://lean-lang.org/doc/reference/latest/releases/v4.30.0/)).
 - **Erasure is the compiler's job.** Lean erases by kind (types and proofs), Idris 2 by usage annotation (quantity 0), Agda by `@0`, Rocq by extracting only the non-`Prop` parts to OCaml, Haskell or Scheme. The design decides whether a length index costs a machine word at run time.
-- **Refinement checkers call an SMT solver.** LiquidHaskell (a GHC plugin), Flux (a rustc plugin over MIR), F* and Verus turn code into logical verification conditions and hand them to Z3 or similar; liquid inference cuts annotations to near zero for common properties ([Rondon et al., PLDI 2008](https://goto.ucsd.edu/~rjhala/papers/liquid_types.html)).
+- **Refinement checkers call an SMT solver.** LiquidHaskell (a GHC plugin), Flux (a rustc plugin over MIR), F* and Verus turn code into logical [[Loop Invariants and Hoare Logic|verification conditions]] and hand them to Z3 or similar; liquid inference cuts annotations to near zero for common properties ([Rondon et al., PLDI 2008](https://goto.ucsd.edu/~rjhala/papers/liquid_types.html)).
 - **As of November 2026:** Lean is at 4.36 and bundles external kernel checkers after a kernel soundness bug surfaced in July; Mathlib passes 296,000 theorems; Lean is the target language for AlphaProof, Seed-Prover and Aristotle; Flux verified process isolation in the Tock OS (SOSP 2025); and Scala 3 grew first-class refinement types checked inside the ordinary type checker (OOPSLA 2026).
 
 ## ***The Problem***
@@ -568,7 +568,9 @@ Open problems:
 - AI provers: [AlphaProof](https://research.google/pubs/olympiad-level-formal-mathematical-reasoning-with-reinforcement-learning/) (Nature 2025), [Seed-Prover](https://arxiv.org/pdf/2507.23726v1) (2025), [Aristotle](https://arxiv.org/abs/2510.01346) (2025).
 - [Rocq 9.0 release](https://rocq-prover.org/releases/9.0.0); [Dafny README](https://raw.githubusercontent.com/dafny-lang/dafny/master/README.md); [TypeScript narrowing](https://microsoft.github.io/TypeScript-New-Handbook/chapters/narrowing).
 
-## Related Notes
+## ***Related Notes***
+---
+*The type theory this builds on, the compilers and verifiers that use it, and where its verification conditions come from.*
 
 - [[Type Systems and Inference]] — The foundation: HM, bidirectional checking, unification and a first look at refinements.
 - [[Verified Compilers]] — CompCert, CertiCoq and Lean as a compiler-verification platform; the main consumer of these type theories.
@@ -588,3 +590,4 @@ Open problems:
 - [[Bounds Check Elimination]] — The compiler-analysis route to the same goal DML's types reach statically.
 - [[Effect Types]] — The other big extension of types with facts the compiler can use: what a computation does, not what its value satisfies.
 - [[Normalization by Evaluation]] — How checkers decide definitional equality by evaluating terms into values and reading them back.
+- [[Loop Invariants and Hoare Logic]] — Where verification conditions come from, and how loop invariants are found.

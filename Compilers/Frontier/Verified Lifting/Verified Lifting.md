@@ -123,7 +123,7 @@ $$
 
 *In words: find a summary $PS$ from the grammar $G$ and invariants $Inv$ from the invariant grammar $G_I$ such that, for every program state $\sigma$, the verification conditions $\varphi$ linking the source program $S$, the summary and the invariants all hold.*
 
-For a single loop `while (c) body` with output variable `out`, $\varphi$ is the classic Hoare-logic triple of conditions:
+For a single loop `while (c) body` with output variable `out`, $\varphi$ is the classic [[Loop Invariants and Hoare Logic|Hoare-logic]] triple of conditions:
 
 $$
 \begin{aligned}
@@ -423,7 +423,9 @@ Sources: as cited in [[#How We Got Here|How We Got Here]]; DL operators from [Zh
 - [Equivalence Checking of ML GPU Kernels](https://arxiv.org/pdf/2511.12638): Dubey, Driscoll, Wei, Kayal, Sharma and Aiken, 2025 (Volta).
 - [TensorLift](https://arxiv.org/html/2604.13523v2): Gao, Yang, Jin and Bleier, 2026. Semantic lifting of accelerator RTL to tensor ISA specs in MLIR.
 
-## Related Notes
+## ***Related Notes***
+---
+*The search, verification and DSL compilers a lifter is built from, and the proof theory behind its verification conditions.*
 
 - [[Program Synthesis]] — The search machinery (CEGIS, Sketch, Rosette, SyGuS, LLM-guided search) every lifter uses.
 - [[Translation Validation]] — Checking a transformation's output instead of trusting it; lifting's verify phase is the same idea.
@@ -446,3 +448,4 @@ Sources: as cited in [[#How We Got Here|How We Got Here]]; DL operators from [Zh
 - [[AI Accelerators]] — Gemmini and Gaudi, two of Tenspiler's targets.
 - [[Formal Methods in Practice]] — The SMT solvers (Z3, cvc5) the proofs run on.
 - [[Binary Lifting and Decompilation]] — Lifting machine code back to IR or C; Helium's trace-based pipeline and the machine-level lifters.
+- [[Loop Invariants and Hoare Logic]] — The Init, Preserve and Exit conditions, weakest preconditions, and how invariants are inferred.

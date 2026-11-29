@@ -522,3 +522,4 @@ Wasmtime's default 4 GiB reservation plus a 32 MiB guard "allows eliminating alm
 - [[On-Stack Replacement]] — Entering an optimized, check-free loop mid-execution.
 - [[Hardened C++ Standard Libraries]] — The checks C++ now ships in production, and a measured case where one blocks vectorization.
 - [[Spectre Mitigations in Compilers]] — Why a kept check can still be speculated past, and the masking and load-hardening fixes compilers emit.
+- [[Loop Invariants and Hoare Logic]] — Range facts like 0 <= i < len are loop invariants; this note covers proving them.

@@ -304,7 +304,7 @@ while (X >= 0) { X := X - 1; if (random()) Y := Y + 1; }
 // want: Y <= 11
 ```
 
-Intervals cannot prove $Y \le 11$; it needs the loop invariant $X + Y \le 10$, which combined with exit condition $X = -1$ gives $Y \le 11$. Polyhedra can prove it, and the octagon domain is "precise enough to treat this example" ([Miné](https://lara.epfl.ch/w/_media/sav09/article-mine-hosc06.pdf)).
+Intervals cannot prove $Y \le 11$; it needs the [[Loop Invariants and Hoare Logic|loop invariant]] $X + Y \le 10$, which combined with exit condition $X = -1$ gives $Y \le 11$. Polyhedra can prove it, and the octagon domain is "precise enough to treat this example" ([Miné](https://lara.epfl.ch/w/_media/sav09/article-mine-hosc06.pdf)).
 
 **Polyhedra** (Cousot and Halbwachs 1978) represent arbitrary conjunctions of linear inequalities $\sum_i a_i x_i \le b$ ([bibtex](https://bibtex.github.io/POPL-1978-CousotH.html)). Join is the convex hull, which can blow up the number of constraints; Miné describes polyhedra cost as theoretically unbounded and exponential in practice ([Miné](https://lara.epfl.ch/w/_media/sav09/article-mine-hosc06.pdf)). And as noted above, polyhedra have no abstraction function in general ([Rival](https://www.di.ens.fr/~rival/semverif-2026/sem-08-ai.pdf)).
 
@@ -559,7 +559,9 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [Abstract Interpretation: Semantics and applications to verification](https://www.di.ens.fr/~rival/semverif-2026/sem-08-ai.pdf): Xavier Rival, ENS, April 2026. Galois connections and soundness.
 - [Principles of Abstract Interpretation](https://mitpressbookstore.mit.edu/book/9780262044905): Patrick Cousot, MIT Press. The book-length treatment by the field's founder.
 
-## Related Notes
+## ***Related Notes***
+---
+*The analyses abstract interpretation generalizes, the optimizations that consume its facts, and the verification work that proves invariants against a spec.*
 
 - [[Dataflow Analysis]] — The lattices, monotone frameworks and worklist solver this note builds on; every dataflow analysis is a finite-height abstract interpretation.
 - [[SSA Form]] — Sparse, per-value facts make non-relational domains cheap in compilers.
@@ -579,3 +581,4 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [[Neural Network Verification]] — Abstract interpretation and SMT applied to neural networks.
 - [[Control-Flow Analysis for Higher-Order Programs]] — k-CFA and m-CFA as abstract interpreters derived from abstract machines.
 - [[Floating-Point Error Analysis Tools]] — Interval and affine domains applied to rounding error, and why symbolic Taylor forms beat them.
+- [[Loop Invariants and Hoare Logic]] — Invariants proved against a spec; abstract interpretation is invariant inference in a fixed domain.

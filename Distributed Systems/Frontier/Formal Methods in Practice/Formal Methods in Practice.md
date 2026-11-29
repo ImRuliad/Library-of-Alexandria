@@ -186,7 +186,7 @@ The lesson: write the spec before the code and fix mismatches immediately. Davis
 
 ### Full Proofs
 
-At the top of the spectrum, the code itself is proven. IronFleet combined TLA-style refinement with Hoare-logic verification to prove a Paxos library and sharded store correct, aiming to move distributed systems from "tested" to "correct" ([Microsoft Research](https://www.microsoft.com/en-us/research/publication/ironfleet-proving-practical-distributed-systems-correct/)). At AWS, Cedar's authorization engine is written in Dafny and checked against its Rust code by differential testing, Kani verified Firecracker's virtio security boundary, and HOL Light proved RSA optimizations on Graviton 2 correct, optimizations that improved throughput up to 94% ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)).
+At the top of the spectrum, the code itself is proven. IronFleet combined TLA-style refinement with [[Loop Invariants and Hoare Logic|Hoare-logic]] verification to prove a Paxos library and sharded store correct, aiming to move distributed systems from "tested" to "correct" ([Microsoft Research](https://www.microsoft.com/en-us/research/publication/ironfleet-proving-practical-distributed-systems-correct/)). At AWS, Cedar's authorization engine is written in Dafny and checked against its Rust code by differential testing, Kani verified Firecracker's virtio security boundary, and HOL Light proved RSA optimizations on Graviton 2 correct, optimizations that improved throughput up to 94% ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)).
 
 ## ***Where It Is Now***
 
