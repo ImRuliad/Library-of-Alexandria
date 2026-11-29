@@ -313,7 +313,7 @@ Meta's MySQL fleet moved to Raft because semi-sync split consensus between MySQL
 | Mode | Commit quorum | Election quorum | Survives |
 |---|---|---|---|
 | Static | Fixed rule, e.g. majority in 2 of 5 US groups *or* 2 of 3 European groups | Computed from the commit rule; for that example, majority in 4 of 5 US groups *and* 2 of 3 European groups | Loss of any whole group in that example, the leader's included |
-| Dynamic | Majority of the leader's own group | Majority in the last known leader's group if the candidate's term directly follows it; otherwise a "pessimistic" majority in every group | Losing a majority of the leader's group stops both commits and elections |
+| Dynamic | Majority of the leader's own group | Majority in the last known leader's group if the candidate's term directly follows it; with no known leader, a "pessimistic" majority in every group; if voters' histories reveal a later leader, a majority in that leader's group too, which can grow to the pessimistic quorum | Losing a majority of the leader's group stops both commits and elections |
 
 Dynamic mode is the one the paper calls "a popular choice in our setup today". Over a million commits per algorithm, average commit latency was 12 ms for semi-sync, 12 ms for FlexiRaft and 29 ms for plain Raft, and FlexiRaft's latency stayed flat as voters grew from 3 to 12 while Raft's rose. The implementation is open source in kuduraft ([Yadav and Rahut, 2023](https://mail.vldb.org/cidrdb/papers/2023/p83-yadav.pdf)). Demirbas's reading: the win is WAN latency, not tail latency, and dynamic mode "optimizes for local operations but is less available" ([Demirbas, 2024](https://muratbuffalo.blogspot.com/2024/09/flexiraft-flexible-quorums-with-raft.html)).
 
