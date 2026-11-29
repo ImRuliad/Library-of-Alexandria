@@ -449,7 +449,7 @@ V8 does the same for Ignition: `--interpreted-frames-native-stack` creates "copi
 - [[Garbage Collection]] — The other main client of safepoints and handshakes.
 - [[WebAssembly]] — Wasmtime's perf map and jitdump support.
 - [[LLVM]] — LLVM-based JITs can publish perf symbols through a perf JIT event listener.
-- [[Code Cache Management]] — Planned: freed and reused JIT code breaks naive perf maps.
+- [[Code Cache Management]] — Freed, reused and relocated JIT code breaks naive perf maps.
 - [[Stack Unwinding and Exception Tables]] — Frame pointers vs unwind tables, which native profilers need.
 - [[Tiering Policies and Warm-up]] — Profiling a program whose compiled code is still changing.
 - [[Green Threads and Virtual Threads]] — How virtual threads mount and unmount, and why an unmounted thread is invisible to a signal-based sampler.
