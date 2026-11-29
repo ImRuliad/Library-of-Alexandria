@@ -6,7 +6,7 @@ tags:
   - formal-methods
   - verification
   - transactions
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/2607.15877
   - https://cs.au.dk/~timany/publications/pub_pages/2026-arxiv-isolation-levels-for-free/
@@ -271,7 +271,7 @@ A June 2026 preprint from Cybozu Labs, NAUTILUS and LY Corporation replaces "the
 ---
 *As of November 2026 the theory is mechanized and reusable, verified code exists for key-value libraries, and industry uses model checking rather than proof. SQL engines remain untouched by full proofs.*
 
-- **Reusable results are arriving.** The Aarhus free theorem (preprint, July 2026, submitted for publication) means a new key-value store only has to meet the specs to inherit RU, RC or SI ([Timany's page](https://cs.au.dk/~timany/publications/pub_pages/2026-arxiv-isolation-levels-for-free/)). Its own comparison marks generalizing over implementations as only partly achieved, since each one still needs its own spec proof ([paper](https://arxiv.org/pdf/2607.15877)).
+- **Reusable results are arriving.** The Aarhus free theorem (preprint, July 2026, submitted for publication) means a new key-value store only has to meet the specs to inherit RU, RC or SI ([Timany's page](https://cs.au.dk/~timany/publications/pub_pages/2026-arxiv-isolation-levels-for-free/)). The authors describe it as only "partially able to generalize over database implementations", since each implementation still needs its own proof against the specs ([paper](https://arxiv.org/pdf/2607.15877)).
 - **Definitions are being machine-checked.** The October 2026 Rocq development of transactional anomalous patterns (1,057 lines) found an incomplete read-atomic characterization and inconsistencies in the definitions behind the Plume checker; the fixes were merged into Plume ([Gu, Liu and Wei](https://arxiv.org/html/2610.07665)). That links proof work directly to [[Isolation Testing]] tools.
 - **Protocol families in Lean.** CV-Rules (June 2026 preprint) covers five concurrency-control protocols in one framework ([Hoshino et al.](https://arxiv.org/html/2606.25409v1)).
 - **Industry: model checking, not proofs.** MongoDB's published approach is TLA+ with Crooks' definitions plus model-based tests of WiredTiger ([PVLDB 2025](https://www.vldb.org/pvldb/vol18/p5045-schultz.pdf)). No vendor has published a code-level proof of its isolation level as of this writing.
