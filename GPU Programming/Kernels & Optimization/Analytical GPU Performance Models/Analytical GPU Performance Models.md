@@ -42,7 +42,7 @@ sources:
   - https://pytorch.org/blog/pytorch-2-15-release-blog/
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -99,7 +99,7 @@ Four jobs need a prediction rather than a measurement:
 | Plan a deployment or training run | ML infra teams | Hundreds of parallelism and batch configurations, each needing a cluster to measure ([[LLM Serving]]) |
 | Design the next chip | Architects | The hardware does not exist; cycle-level simulation of a full workload is far too slow |
 
-Simulation is the alternative to a formula, and it is expensive. Accel-Sim, the standard validated GPU simulator, runs at about 12.5 thousand warp instructions per second in trace mode and still has 15% mean absolute cycle error on a V100 ([ISCA 2020](https://engineering.purdue.edu/tgrogers/papers/khairy.isca2020.pdf)). A single large GEMM executes billions of warp instructions, so simulating it takes hours where a formula takes microseconds.
+Simulation is the alternative to a formula, and it is expensive ([[GPU Architecture Simulators]]). Accel-Sim, the standard validated GPU simulator, runs at about 12.5 thousand warp instructions per second in trace mode and still has 15% mean absolute cycle error on a V100 ([ISCA 2020](https://engineering.purdue.edu/tgrogers/papers/khairy.isca2020.pdf)). A single large GEMM executes billions of warp instructions, so simulating it takes hours where a formula takes microseconds.
 
 The catch is that a GPU's speed comes from overlap: thousands of threads hiding each other's latency ([[Occupancy and Latency Hiding]]). Adding up costs is wrong because most of them overlap, and taking only the largest cost is wrong because overlap is never perfect. Every model in this note is a different answer to "how much overlaps?"
 
@@ -404,4 +404,5 @@ Two things follow. First, a model's error on its home GPU says little about its 
 - [[LLM Serving]] — What end-to-end simulators like Vidur are used for.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart (llvm-mca, uiCA) for basic-block throughput.
 - [[GPU Microbenchmarking]] — Measuring the latencies and bandwidths models need.
+- [[GPU Architecture Simulators]] — The cycle-level alternative these models are validated against.
 - [[GPU Power, Thermals and Power Smoothing]] — Why sustained clocks differ from peaks (planned).

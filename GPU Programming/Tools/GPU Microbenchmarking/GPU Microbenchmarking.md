@@ -34,7 +34,7 @@ sources:
   - https://rocm.docs.amd.com/projects/HIP/en/latest/understand/hardware_implementation.html
   - https://src.rcs.uwaterloo.ca/xref/llvm-project/libc/benchmarks/gpu/timing/amdgpu/timing.h
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -457,7 +457,7 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 
 - [[Benchmarking GPU Kernels Correctly]] — Timing real kernels; this note measures the hardware underneath them.
 - [[Analytical GPU Performance Models]] — The biggest consumer of microbenchmark numbers.
-- [[GPU Architecture Simulators]] — Correlating simulators against measured hardware (planned).
+- [[GPU Architecture Simulators]] — Simulators whose machine descriptions come from microbenchmarks.
 - [[GPU Memory Hierarchy]] — The levels that pointer chases measure.
 - [[PTX and SASS]] — Why serious microbenchmarks are written in PTX and checked in SASS.
 - [[Occupancy and Latency Hiding]] — How measured latency turns into the warps needed to hide it.
