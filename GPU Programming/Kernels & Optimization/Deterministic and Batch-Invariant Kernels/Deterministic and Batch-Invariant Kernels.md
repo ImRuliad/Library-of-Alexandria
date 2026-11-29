@@ -235,7 +235,7 @@ $$
 
 Read it as: the error is a tiny term from the dropped low-order bits ($2^{-80}$ per input, relative to the largest input) plus seven units of rounding on the final answer. For $n = 10^6$ inputs with largest magnitude 1 and a true sum of 1,000, the first term is about $10^6 \times 8.3 \times 10^{-25} \approx 8 \times 10^{-19}$ and the second about $7 \times 1.1 \times 10^{-16} \times 1000 \approx 7.8 \times 10^{-13}$: tighter than ordinary recursive summation and identical on every machine ([ReproBLAS](https://bebop.cs.berkeley.edu/reproblas)).
 
-CCCL's `gpu_to_gpu` level uses a Reproducible Floating-point Accumulator (RFA) of this kind: inputs are grouped into a fixed number of exponent ranges, three bins by default; more bins give more accuracy and cost more ([NVIDIA](https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl)). Requesting it:
+CCCL's `gpu_to_gpu` level uses a Reproducible Floating-point Accumulator (RFA) of this kind: inputs are grouped into a fixed number of exponent ranges, three bins by default; more bins give more accuracy and cost more ([NVIDIA](https://developer.nvidia.com/blog/controlling-floating-point-determinism-in-nvidia-cccl)). How the bins, slices and carries work, and how this compares with compensated, exact and fixed-point sums, is in [[Reproducible Floating-Point Summation]]. Requesting it:
 
 ```cpp
 auto env = cuda::execution::require(cuda::execution::determinism::gpu_to_gpu);
@@ -408,6 +408,7 @@ Open problems:
 ## Related Notes
 
 - [[Parallel Reduction and Scan]] — The trees whose shape decides the bits; CCCL's determinism levels started there.
+- [[Reproducible Floating-Point Summation]] — Binned, exact and fixed-point accumulators behind `gpu_to_gpu`, with error bounds.
 - [[CUDA Memory Model and Atomics]] — Why float atomics make sums order-dependent.
 - [[Tiled Matrix Multiplication (GEMM)]] — Tiles and the K loop whose bracketing batch invariance fixes.
 - [[Persistent Kernels and Stream-K]] — Split-K and Stream-K, the decompositions batch-invariant matmul gives up.

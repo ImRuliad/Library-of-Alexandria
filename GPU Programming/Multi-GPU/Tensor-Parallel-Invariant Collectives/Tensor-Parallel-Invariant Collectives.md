@@ -346,7 +346,7 @@ Open problems:
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Tile-level overlap, the optimization deterministic modes currently reject.
 - [[GPU-Initiated Communication with NVSHMEM]] — Symmetric memory and device-side access that custom fixed-order kernels build on.
 - [[Parallel Reduction and Scan]] — Reduction trees inside one GPU; the same bracketing question at block scale.
-- [[Reproducible Floating-Point Summation]] — Binned and order-independent accumulators (planned).
+- [[Reproducible Floating-Point Summation]] — Binned and order-independent accumulators.
 - [[Tiled Matrix Multiplication (GEMM)]] — The K-loop whose tree TBIK extends across GPUs.
 - [[Triton]] — The language TBIK's tree matmul is written in.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Expert-parallel combine, the reduction all-to-all leaves behind.

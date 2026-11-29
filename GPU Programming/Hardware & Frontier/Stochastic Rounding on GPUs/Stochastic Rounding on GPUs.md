@@ -333,6 +333,7 @@ Graphcore's UE5M3 recipe narrows it further: SR "only for the upstream-gradient 
 ---
 *SR sits between number formats, random numbers and training recipes.*
 
+- [[Reproducible Floating-Point Summation]] — Kahan and compensated sums, the deterministic way to keep small addends.
 - [[Random Number Generation on GPUs]] — Where `rbits` come from: Philox, counters and reproducible offsets.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — The FP8/FP6/FP4 formats the `.rs` converts target, and NVFP4 recipes.
 - [[Blackwell Architecture]] — The GPU generation that added `.rs`.
