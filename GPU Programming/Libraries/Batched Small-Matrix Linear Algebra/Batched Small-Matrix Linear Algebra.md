@@ -396,6 +396,7 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[Device-Side Math Libraries (MathDx)]] — cuSolverDx and cuBLASDx, for batched solves inside your own kernel.
 - [[Batched Eigenvalue and SVD Solvers on GPUs]] — Batched Jacobi eigensolvers and SVDs, the 32 limit and MAGMA's batch SVD.
 - [[cuBLAS and cuDNN]] — Batched, strided and grouped GEMM, and cuBLAS's batched LU and QR.
+- [[Dense QR and Eigensolvers on GPUs]] — QR, eigensolvers and SVDs for one large matrix.
 - [[Grouped GEMM and Ragged Batches]] — The same variable-size scheduling problem for matrix multiplies.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — The large-matrix counterpart: one big factorization instead of many small ones.
 - [[Sparse Linear Algebra on GPUs]] — Sparse direct solvers, whose frontal matrices are a classic variable-size batch.

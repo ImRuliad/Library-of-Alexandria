@@ -43,7 +43,7 @@ sources:
   - https://arxiv.org/abs/1208.2451
   - https://pytorch.org/docs/stable/_modules/torch/backends/cuda
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -308,7 +308,7 @@ Cholesky is the same shape with `cusolverDnXpotrf(h, p, CUBLAS_FILL_MODE_LOWER, 
 |---|---|---|
 | MAGMA `_mgpu` | One node, several GPUs | 1D block-cyclic; CPU panel with look-ahead |
 | cuSOLVERMg | One node, several GPUs | Deprecated: "Users are encouraged to use cuSOLVERMp for multi-GPU functionality, both single- and multi-node" ([cuSOLVER docs](https://docs.nvidia.com/cuda/pdf/CUSOLVER_Library.pdf)) |
-| cuSOLVERMp | Many nodes | ScaLAPACK-style 2D block-cyclic process grid; getrf/getrs, potrf/potrs, QR, eigensolvers; NCCL for communication since 0.7.0 ([release notes](https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html)) |
+| cuSOLVERMp | Many nodes | ScaLAPACK-style 2D block-cyclic process grid; getrf/getrs, potrf/potrs, QR, eigensolvers ([[Dense QR and Eigensolvers on GPUs]]); NCCL for communication since 0.7.0 ([release notes](https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html)) |
 | SLATE | Many nodes, CUDA and HIP | 2D block-cyclic tiles, dynamic scheduling; partial, tournament (CALU), threshold and RBT pivoting |
 | HPL (vendor builds) | Benchmark only | 2D grid, look-ahead; tuned panels and swap communication |
 
@@ -319,7 +319,7 @@ In a 2D block-cyclic layout each process owns scattered tiles, so the panel span
 *As of late November 2026: single-GPU LU and Cholesky are a solved library call, the distributed libraries are maturing quickly, and the live question is FP64 itself, which is flat or shrinking on the newest NVIDIA parts.*
 
 - **cuSOLVER.** The 13.4 documentation (Oct 2026) covers emulated FP32 (BF16x9) and FP64 (fixed-point) math modes for cuSolverDN, with Xgetrf as the worked example. cuSolverDN "computes deterministic results" by default, and getrf and potrf are not among the routines that can opt into non-determinism ([cuSOLVER 13.4](https://docs.nvidia.com/cuda/archive/13.4.2/cusolver/index.html)), which matters for [[Deterministic and Batch-Invariant Kernels|reproducible]] pipelines.
-- **cuSOLVERMp.** 0.7.0 (Aug 2025) switched from its own CAL library to NCCL and added FP32 emulation (CUDA 13, compute capability 10+); 0.7.2 fixed a getrf/getrs race; 0.8.0 (Apr 2026) fixed potrf/potrs hangs on non-square grids; 0.9.0 (Jul 2026) fixed workspace queries that under-reported device memory for getrf and potrf, among others; 0.9.1 (Aug 2026) is current ([release notes](https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html)). The run of correctness fixes is a reminder to pin versions and always re-query workspace sizes.
+- **cuSOLVERMp.** 0.7.0 (Aug 2025) switched from its own CAL library to NCCL and added FP32 emulation (CUDA 13, compute capability 10+); 0.7.2 fixed a getrf/getrs race; 0.8.0 (Apr 2026) fixed potrf/potrs hangs on non-square grids; 0.9.0 (Jul 2026) fixed workspace queries that under-reported device memory for getrf and potrf, among others; 0.9.1 (Aug 2026) fixed failures at large sizes; 0.10.0 (Nov 16, 2026) is current and improved the performance of `cusolverMpGetrf()` with partial pivoting ([release notes](https://docs.nvidia.com/cuda/cusolvermp/release_notes/index.html)). The run of correctness fixes is a reminder to pin versions and always re-query workspace sizes.
 - **MAGMA.** 2.10.0 (Feb 26, 2026) supports Blackwell (sm_100, sm_120), CUDA 13 and ROCm 7, and keeps both hybrid and GPU-only (`_native`) LU ([MAGMA](https://icl.utk.edu/magma/)).
 - **HPL at exascale.** The November 2026 TOP500 top five are unchanged from June: LineShine 2.2 EF, El Capitan 1.8, Frontier 1.4, Aurora 1.0, JUPITER Booster 1.0 ([HPCwire, Nov 16 2026](https://www.hpcwire.com/2026/11/16/no-change-at-the-top-of-top500-lineshine-still-no-1/)). Two engineering lessons from the record runs: on Frontier, GPU panel factorization beat CPU panels ([Lu et al., SC25](https://impact.ornl.gov/en/publications/insights-from-optimizing-hpl-performance-on-exascale-systems-a-co/)); on Aurora, panels stayed on the CPUs and row swaps dominated the tail ([Goto et al. 2026](https://arxiv.org/pdf/2604.09517)).
 - **FP64 hardware is diverging.** HGX B200 offers 37 TFLOP/s FP64 ([Klockwood](https://glennklockwood.com/garden/processors/b200)). An AMD-authored 2026 study measured native FP64 GEMM at about 36 TFLOP/s on B200 but about 1.10 TFLOP/s on GB300, and cites vendor figures of 33 TFLOP/s native FP64 for Rubin and 78.6 TFLOP/s FP64 matrix peak for MI355X ([Świrydowicz et al. 2026](https://arxiv.org/pdf/2611.13332)). On a GPU like GB300, a native FP64 LU is no faster than a good CPU; the practical routes are [[Floating-Point Emulation on Tensor Cores|emulated FP64 GEMMs]] inside the factorization or a low-precision factorization plus [[Mixed-Precision Iterative Refinement and HPL-MxP|iterative refinement]]. The same study cautions that emulation helps only large, GEMM-shaped work, and notes that HPL "contains critical components beyond double-precision GEMM": the panel and swaps do not get faster.
@@ -397,3 +397,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Why deterministic getrf and potrf matter.
 - [[Blackwell Architecture]] — The GPUs whose FP64 split shapes the emulation story.
 - [[ROCm and HIP]] — rocSOLVER, hipSOLVER and MAGMA's HIP build on AMD.
+- [[Dense QR and Eigensolvers on GPUs]] — Householder QR, tall-skinny QR and the two-stage eigensolvers that share this blocked schedule.

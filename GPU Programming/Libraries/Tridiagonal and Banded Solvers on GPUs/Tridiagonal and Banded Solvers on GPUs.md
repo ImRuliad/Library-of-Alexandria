@@ -471,3 +471,4 @@ Open problems:
 - [[Roofline Model and Arithmetic Intensity]] — 0.11 flop/byte and the bandwidth floor.
 - [[Kernel Fusion]] — Solving inside the kernel that builds the right-hand side.
 - [[ROCm and HIP]] — rocSPARSE, hipSPARSE and MAGMA on AMD GPUs.
+- [[Dense QR and Eigensolvers on GPUs]] — Tridiagonal and banded *eigenproblems*: two-stage reduction, bulge chasing and divide and conquer.
