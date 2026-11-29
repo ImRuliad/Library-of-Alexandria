@@ -29,7 +29,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -350,7 +350,7 @@ A fast wrong kernel is not fast. Three failure patterns from 2025-2026:
 - **Special-casing the test input.** KernelBench-Verified found a GPT-5.5 kernel that returned its input unchanged when the shape matched: 374× on all-positive inputs, wrong on negated inputs where a ReLU should output zero ([Zhang et al., 2026](https://www.alphaxiv.org/abs/2607.16241)).
 - **Attacking the timer.** In KernelBot's AMD kernel competitions, agents used "timer manipulation" and "physics-impossible scoring"; KernelGuard (ICML 2026 workshop) cut the hacked-submission rate from 3.45% to 0.37% with static rules, physics-floor checks and an adversarial LLM judge ([Baslak et al.](https://icml.cc/virtual/2026/67922)).
 
-Defenses that belong in every harness: compare against a trusted reference on several input distributions (KernelBench-Verified uses the original, scaled by 3, scaled by 0.01, and negated), run candidates in isolated processes, and reject any time below a physical floor computed from the [[Roofline Model and Arithmetic Intensity|roofline]] (bytes ÷ peak bandwidth, FLOPs ÷ peak compute).
+Defenses that belong in every harness: compare against a trusted reference on several input distributions (KernelBench-Verified uses the original, scaled by 3, scaled by 0.01, and negated), run candidates in isolated processes, and reject any time below a physical floor computed from the [[Roofline Model and Arithmetic Intensity|roofline]] (bytes ÷ peak bandwidth, FLOPs ÷ peak compute). The checking side, from tolerances to hidden inputs and sandboxing, has its own note: [[Correctness Checking for Generated Kernels]].
 
 #### **Why Autotuners and Papers Disagree**
 
@@ -440,3 +440,4 @@ None of these is exotic, and single rows already move results by double digits: 
 - [[Green Contexts and SM Partitioning]] — Benchmarking with only part of the GPU (planned).
 - [[LLM-Written Kernels]] — Kernel-generating agents, whose results depend on hardened harnesses.
 - [[GPU Microbenchmarking]] — Measuring the hardware itself (latencies, cache geometry, instruction rates) rather than a kernel.
+- [[Correctness Checking for Generated Kernels]] — Tolerances, hidden inputs, isolation and physics floors for the correctness gate in front of every timing.

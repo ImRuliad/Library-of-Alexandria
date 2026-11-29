@@ -29,7 +29,7 @@ sources:
   - https://forums.developer.nvidia.com/t/size-of-printf-buffer/160957
   - https://stackoverflow.com/questions/72565993/is-it-possible-to-get-assertion-info-from-within-a-cuda-kernel
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -473,3 +473,4 @@ HSA_XNACK=1 ./mini
 - [[ROCm and HIP]] — AMD's toolchain, ROCgdb and GPU ASan.
 - [[Silent Data Corruption]] — Wrong answers no software tool catches.
 - [[GPU Fault Tolerance in Production]] — When the fault is the hardware: Xids, ECC, row remapping and DCGM.
+- [[Correctness Checking for Generated Kernels]] — Using initcheck and racecheck alongside numerical checks when grading generated kernels.
