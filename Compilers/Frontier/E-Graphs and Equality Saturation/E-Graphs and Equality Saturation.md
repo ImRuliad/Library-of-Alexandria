@@ -464,3 +464,4 @@ Open problems as of late 2026:
 - [[Sea of Nodes]] — Click's graph IR used by HotSpot C2 and Graal.
 - [[Instruction Scheduling]] — Ordering instructions for pipelines, including modulo scheduling.
 - [[Floating-Point Semantics]] — Herbie in context: accuracy-improving rewrites versus fast-math rewrites.
+- [[Floating-Point Error Analysis Tools]] — Herbie's rewriting in depth, its egglog backend, and eggshel's e-graph search for backward-error proofs.

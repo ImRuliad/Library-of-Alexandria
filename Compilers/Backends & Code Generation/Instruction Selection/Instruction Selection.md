@@ -476,3 +476,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[Compiler, Assembler, Linker, and Loader]] — What happens to the selected instructions afterward.
 - [[Calling Conventions and ABIs]] — How calls and returns are lowered to the target's argument registers and stack.
 - [[Branch Lowering and If-Conversion]] — How selects become cmov or csel and switches become jump tables, bit tests and search trees.
+- [[Floating-Point Error Analysis Tools]] — Chassis and Herbie platforms: selecting target operators with accuracy as a second cost.

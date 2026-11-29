@@ -351,3 +351,4 @@ Graphcore's UE5M3 recipe narrows it further: SR "only for the upstream-gradient 
 - [[Floating-Point Semantics]] — IEEE rounding modes and what compilers may change.
 - [[Low-Precision Training]] — FP8 and FP4 training recipes that use SR on gradients.
 - [[Quantization]] — Formats and model-side quantization methods.
+- [[Floating-Point Error Analysis Tools]] — Sound and probabilistic error-bound tools, including ProbTaylor's concentration-inequality bounds.

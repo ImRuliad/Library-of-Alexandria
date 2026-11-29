@@ -435,6 +435,6 @@ Notes on the glibc row: the 2.43 and 2.44 entries come from the NEWS file, which
 - [[Verified Compilers]] — What it would take to carry a libm's proof through compilation.
 - [[Proof Assistant Kernels]] — Coq, used for parts of CORE-MATH's proofs.
 - [[Compiler Testing and Fuzzing]] — Correctly rounded functions give testers an exact oracle instead of a tolerance.
-- [[Floating-Point Error Analysis Tools]] — Planned: Herbie, FPTaylor and whole-expression error bounds.
+- [[Floating-Point Error Analysis Tools]] — Herbie, FPTaylor, Satire and Daisy: error bounds for whole expressions built from these calls.
 - [[Deterministic and Batch-Invariant Kernels]] — The other half of reproducible numerics, reduction order on GPUs.
 - [[Determinism in ML Compilers]] — The compiler side of reduction order: autotuning, split reductions and deterministic modes.

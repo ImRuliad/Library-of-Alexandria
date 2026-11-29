@@ -464,7 +464,7 @@ Two results show the range of fixes:
 - **Contraction is non-local.** FMA formation after inlining or LTO means a function's results depend on its callers, the problem `-ffp-contract=local` targets. Clang's front-end `fmuladd` avoids this for `on`, but not for `fast`.
 - **Value flags are undefined-behavior generators.** `nnan` and `ninf` make a NaN `poison`, "a potent tool for exploiting undefined behavior" ([Cranmer](https://discourse.llvm.org/t/rfc-improving-ir-fast-math-semantics/78736)). The measured `has_nan` deletion is the floating-point version of the signed-overflow check that disappears in C.
 - **Global state leaks.** FTZ/DAZ and rounding modes are per-thread hardware state; one library built with `-ffast-math` can change another's results, and LLVM still cannot express per-instruction denormal handling.
-- **Oracles.** With reassociation there is no single right answer, so testing uses tolerances, and tolerances can hide real bugs or deliberate shortcuts ([[LLM-Written Kernels]]). Verification over reals misses rounding; verification over IEEE floats is expensive in SMT. Mixed approaches (Herbie-style sampling against high precision, bounded-error proofs) are not yet compiler-integrated.
+- **Oracles.** With reassociation there is no single right answer, so testing uses tolerances, and tolerances can hide real bugs or deliberate shortcuts ([[LLM-Written Kernels]]). Verification over reals misses rounding; verification over IEEE floats is expensive in SMT. Mixed approaches (Herbie-style sampling against high precision, bounded-error proofs) are not yet compiler-integrated; [[Floating-Point Error Analysis Tools]] covers the tools and the first prototype passes.
 - **Low precision makes all of this worse.** With bfloat16's $u \approx 3.9 \times 10^{-3}$, summation order can change results in the second decimal place, so the order an ML compiler picks for a reduction is part of the model's numerics, not an implementation detail ([[ML Compilers]]).
 
 ## ***Resources***
@@ -531,3 +531,4 @@ Two results show the range of fixes:
 - [[Calling Conventions and ABIs]] — X87 return values are one of LLVM's documented NaN-semantics violations.
 - [[Correctly Rounded Math Libraries]] — CORE-MATH, LLVM libc and glibc: one right answer for `exp` and `sin`, and how compilers fold them.
 - [[Determinism in ML Compilers]] — How TorchInductor and XLA pick reduction orders, and the switches that pin them.
+- [[Floating-Point Error Analysis Tools]] — How wrong a result is: Herbie, FPTaylor, Satire, Daisy and mixed-precision tuners.

@@ -578,3 +578,4 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [[ML Compilers]] — Range and stride facts over tensor IRs; neural network verification reuses the same domains.
 - [[Neural Network Verification]] — Abstract interpretation and SMT applied to neural networks.
 - [[Control-Flow Analysis for Higher-Order Programs]] — k-CFA and m-CFA as abstract interpreters derived from abstract machines.
+- [[Floating-Point Error Analysis Tools]] — Interval and affine domains applied to rounding error, and why symbolic Taylor forms beat them.

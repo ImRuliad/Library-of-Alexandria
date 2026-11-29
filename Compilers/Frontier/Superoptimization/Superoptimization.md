@@ -607,3 +607,4 @@ Open problems as of late 2026:
 - [[Translation Validation]] — Checking each compiler run instead of proving the compiler.
 - [[Verified Lifting]] — Synthesis with existing code as the spec, aimed at a higher-level DSL instead of cheaper code at the same level.
 - [[Reward Hacking in Code Benchmarks]] — Why test-accepted rewrites get gamed by search and verifier-accepted ones don't.
+- [[Floating-Point Error Analysis Tools]] — Herbie as a numerical superoptimizer, and GrowLibm's search for new libm primitives.

@@ -444,3 +444,4 @@ Open problems:
 - [[Triton]] — The language of most kernels numoracle and the 2026 studies tested.
 - [[Translation Validation]] — The formal alternative to testing, not yet practical for CUDA.
 - [[GPU Memory Model Testing and Verification]] — Testing the hardware's ordering guarantees rather than a kernel's output.
+- [[Floating-Point Error Analysis Tools]] — Tools that compute rounding-error bounds and tolerances automatically (FPTaylor, Satire, Herbie).
