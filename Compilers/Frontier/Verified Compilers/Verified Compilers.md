@@ -529,3 +529,4 @@ Open problems as of late 2026:
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Proof Assistant Kernels]] — The trusted checkers under every verified compiler, and Candle, a kernel verified via CakeML.
 - [[Reproducible Builds]] — Trusting trust, diverse double-compiling and full-source bootstrapping: other ways to trust a compiler binary.
+- [[Mechanized Language Specifications]] — Mechanized source semantics a verified compiler is proved against: SpecTec-generated Wasm, WasmCert, MiniRust, K's C semantics, Sail ISA models.

@@ -371,4 +371,4 @@ I found no public progress update on goals#702 after 26 July 2026, so the loweri
 - [[Pointer and Alias Analysis]] — Disjoint field borrows are exactly the no-alias facts an optimizer wants.
 - [[Memory Models and Pointer Provenance]] — Oxide's "lifetimes approximate provenance".
 - [[Value Types and Flattening]] — Inline layout is why a move invalidates pointers into a struct's own fields.
-- [[Mechanized Language Specifications]] — Planned: a-mir-formality, where view types and place lifetimes would be modeled.
+- [[Mechanized Language Specifications]] — a-mir-formality and the 2026 executable Rust spec, where view types and place lifetimes would be modeled.

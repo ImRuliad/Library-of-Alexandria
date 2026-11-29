@@ -497,3 +497,4 @@ Open problems:
 - [[Garbage Collection]]: non-integral pointers and address spaces also serve GC'd languages.
 - [[Concurrency Memory Models]]: the other meaning of "memory model": atomics, happens-before, hardware mappings and out-of-thin-air.
 - [[Sanitizers]]: run-time checking of memory errors with shadow memory and pointer tags (ASan, HWASan, MSan, TSan, MTE).
+- [[Mechanized Language Specifications]]: Cerberus, MiniRust and other executable language specs that implement provenance models as test oracles.

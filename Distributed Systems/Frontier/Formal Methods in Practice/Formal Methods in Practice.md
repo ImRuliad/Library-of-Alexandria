@@ -251,3 +251,4 @@ Open problems:
 - [[AI-Assisted Protocol Design]] — agents that design protocols and prove them in Lean, and what their proofs found
 - [[Fault Injection and Chaos Engineering]] — testing the code under injected faults, the complement to proving the design
 - [[Verified Database Isolation]] — proofs and model checks aimed at transaction isolation: VerIso, vMVCC, the Aarhus free theorem, MongoDB's TLA+
+- [[Mechanized Language Specifications]] — the same spec-as-oracle idea for programming languages: SpecTec, a-mir-formality, K

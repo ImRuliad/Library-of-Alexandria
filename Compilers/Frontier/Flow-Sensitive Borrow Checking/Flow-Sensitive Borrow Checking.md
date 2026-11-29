@@ -439,3 +439,4 @@ The direction is clear even without a stable release: the checker is becoming mo
 - [[Linear and Uniqueness Types]] — Ownership and uniqueness, the half of Rust's discipline this note takes as given.
 - [[Incremental Datalog and Differential Dataflow]] — The engine family Polonius was first written on, and how it maintains Datalog results after an edit.
 - [[View Types and Place-Based Lifetimes]] — The next steps on the same roadmap: field sets and places in signatures, and internal references.
+- [[Mechanized Language Specifications]] — a-mir-formality, MiniRust and the 2026 executable Rust spec, where the formal borrow-checker model is meant to live.

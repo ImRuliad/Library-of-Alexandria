@@ -500,3 +500,4 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Irreducible Control Flow]] — Multi-entry loops, and the Relooper, stackifier and dispatch-block fixes producers use.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — weval specializes interpreters compiled to Wasm ahead of time, for platforms without runtime codegen.
 - [[Green Threads and Virtual Threads]] — The goroutine, virtual-thread and fiber runtimes that stack switching would let compile to Wasm.
+- [[Mechanized Language Specifications]] — SpecTec, the tool chain that produced the Wasm 3.0 standard, and the WasmCert mechanizations.

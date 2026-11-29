@@ -551,3 +551,4 @@ Open problems as of late 2026:
 - [[Floating-Point Semantics]] — Why reassociated or contracted results have no single expected output.
 - [[Concurrency Memory Models]] — cmmtest and Téléchat: model-based testing for concurrency miscompilations.
 - [[Reproducible Builds]] — Diverse double-compiling uses an independent compiler as a check, like differential testing does.
+- [[Mechanized Language Specifications]] — Executable specs (KCC, Cerberus, MiniRust, SpecTec's interpreter) as differential-testing oracles.

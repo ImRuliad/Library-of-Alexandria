@@ -324,3 +324,4 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[Formal Methods in Practice]] — Proof assistants and solvers in industrial verification.
 - [[Microkernels and seL4]] — The same small-trusted-core idea in operating systems.
 - [[RL for Reasoning]] — The AI provers that now produce most proofs the kernels check.
+- [[Mechanized Language Specifications]] — Language specs mechanized in Rocq, Isabelle and Lean (WasmCert, SpecTec's prover backends, Sail), which rely on these kernels.

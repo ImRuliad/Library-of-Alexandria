@@ -572,3 +572,4 @@ Open problems:
 - [[Proof Assistant Kernels]] — Independent re-checking of proofs, the same per-run idea applied to proof assistants.
 - [[Floating-Point Semantics]] — What IEEE rules and fast-math flags let an FP rewrite do, and how Alive-FP checked them.
 - [[Verified Lifting]] — Proving a lifted DSL program equal to the legacy loop it replaces, the same per-output check aimed up an abstraction level.
+- [[Mechanized Language Specifications]] — The formal semantics each validator compares source and target against, and how languages are getting them.
