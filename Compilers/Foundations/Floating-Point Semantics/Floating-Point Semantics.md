@@ -48,7 +48,7 @@ sources:
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2025/p3375r3.html
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2026/p3864r1.html
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -426,7 +426,7 @@ flowchart LR
 |---|---|---|
 | Contraction and flags | Cross product above; GCC `fast` contraction changes with inlining | `-ffp-contract=off`, or `on` (expression-local) |
 | Vector width | A fast-math reduction groups by the vector width chosen for `-march`, so AVX2 and AVX-512 builds can differ (as GCC and Clang did above) | Fixed-width or explicitly ordered reductions |
-| Math library | `afn`, or different libms with different ULP errors; constant folding uses the compiler's own library | Correctly rounded libraries; P3864's `cr_` functions for the basic ops |
+| Math library | `afn`, or different libms with different ULP errors; constant folding uses the compiler's own library | [[Correctly Rounded Math Libraries|Correctly rounded libraries]]; P3864's `cr_` functions for the basic ops |
 | FP environment | `crtfastmath.o`; CUDA's `--use_fast_math` implies `-ftz=true` ([CUDA guide](https://docs.nvidia.com/cuda/archive/13.2.1/cuda-programming-guide/05-appendices/mathematical-functions.html)) | Keep fast-math out of the link step |
 | Parallel order | GPU atomic adds depend on "hardware scheduling which can vary between runs" ([CUDA guide](https://docs.nvidia.com/cuda/archive/13.2.1/cuda-programming-guide/05-appendices/mathematical-functions.html)); kernels change reduction strategy with batch size | Fixed reduction trees, batch-invariant kernels, ReproBLAS |
 
@@ -460,7 +460,7 @@ Two results show the range of fixes:
 | Strict environment (`FENV_ACCESS`, constrained ops) | Slower: limits folding and motion | As written, any rounding mode | Yes | Yes, and flags are observable |
 
 - **Rewrite flags have no checkable meaning.** "Reassociation is allowed" does not say how far, which is why `reassoc` covers both splitting a sum and turning `sin/cos` into `tan`. Until the flags are defined as sets of allowed results, tools like Alive2 can't verify the rewrites they license.
-- **`afn` depends on someone else's library.** "Approximate" functions are only as accurate as the libm on the machine at build time and at run time, which may differ; even constant folding of non-correctly-rounded functions varies ([Piróg](https://www.llvm.org/devmtg/2026-04/slides/technical_talk/technical_talk_pirog.pdf)).
+- **`afn` depends on someone else's library.** "Approximate" functions are only as accurate as the libm on the machine at build time and at run time, which may differ; even constant folding of non-correctly-rounded functions varies ([Piróg](https://www.llvm.org/devmtg/2026-04/slides/technical_talk/technical_talk_pirog.pdf)). [[Correctly Rounded Math Libraries]] covers the libraries that remove this variation and how GCC and Clang fold libm calls.
 - **Contraction is non-local.** FMA formation after inlining or LTO means a function's results depend on its callers, the problem `-ffp-contract=local` targets. Clang's front-end `fmuladd` avoids this for `on`, but not for `fast`.
 - **Value flags are undefined-behavior generators.** `nnan` and `ninf` make a NaN `poison`, "a potent tool for exploiting undefined behavior" ([Cranmer](https://discourse.llvm.org/t/rfc-improving-ir-fast-math-semantics/78736)). The measured `has_nan` deletion is the floating-point version of the signed-overflow check that disappears in C.
 - **Global state leaks.** FTZ/DAZ and rounding modes are per-thread hardware state; one library built with `-ffast-math` can change another's results, and LLVM still cannot express per-instruction denormal handling.
@@ -529,3 +529,4 @@ Two results show the range of fixes:
 - [[Abstract Interpretation]] — GCC's `frange` extends range analysis to floating-point values.
 - [[Reproducible Builds]] — Deterministic compiler output, a neighbour of deterministic program output.
 - [[Calling Conventions and ABIs]] — X87 return values are one of LLVM's documented NaN-semantics violations.
+- [[Correctly Rounded Math Libraries]] — CORE-MATH, LLVM libc and glibc: one right answer for `exp` and `sin`, and how compilers fold them.

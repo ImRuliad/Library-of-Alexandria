@@ -498,3 +498,4 @@ Open problems:
 - [[Bounds Check Elimination]] — Redundancy elimination and code motion specialized to array range checks.
 - [[Tail Recursion Modulo Cons]] — Extends tail call elimination to calls wrapped in a constructor, by passing a destination.
 - [[Branch Lowering and If-Conversion]] — What happens to the selects SimplifyCFG forms, and when the backend turns them back into branches.
+- [[Correctly Rounded Math Libraries]] — Constant folding of `exp` and `sin` calls: GCC folds with MPFR, Clang with the host libm, and why only correctly rounded results fold consistently.

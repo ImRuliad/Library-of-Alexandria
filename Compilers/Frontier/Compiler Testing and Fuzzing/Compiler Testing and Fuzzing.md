@@ -51,7 +51,7 @@ sources:
   - https://www.llvm.org/devmtg/2025-10
   - https://2026.ecoop.org/details/ICOOOLPS-2026-icooolps-2026/1/Pragmatic-Approaches-to-Improving-Compiler-Correctness
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -552,3 +552,4 @@ Open problems as of late 2026:
 - [[Concurrency Memory Models]] — cmmtest and Téléchat: model-based testing for concurrency miscompilations.
 - [[Reproducible Builds]] — Diverse double-compiling uses an independent compiler as a check, like differential testing does.
 - [[Mechanized Language Specifications]] — Executable specs (KCC, Cerberus, MiniRust, SpecTec's interpreter) as differential-testing oracles.
+- [[Correctly Rounded Math Libraries]] — Correctly rounded functions give floating-point tests an exact oracle instead of a tolerance.

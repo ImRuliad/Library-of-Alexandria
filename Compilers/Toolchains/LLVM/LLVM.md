@@ -507,3 +507,4 @@ The second round of area-team elections (members serve one-year terms) closed on
 - [[Stack Unwinding and Exception Tables]] — `invoke`, `landingpad`, funclet pads, and the libunwind runtime.
 - [[Arena and Bump Allocators]] — `BumpPtrAllocator`, `SpecificBumpPtrAllocator` and how Clang allocates AST nodes.
 - [[Calling Conventions and ABIs]] — Frontends lower C ABIs before LLVM; TableGen describes the register side.
+- [[Correctly Rounded Math Libraries]] — `ConstantFolding` of libm calls with the host library, and LLVM libc's correctly rounded math behind `constexpr` builtins and MSVC.
