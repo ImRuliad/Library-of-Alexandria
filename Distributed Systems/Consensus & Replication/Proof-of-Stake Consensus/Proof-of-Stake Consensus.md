@@ -8,7 +8,7 @@ tags:
   - ethereum
   - cometbft
   - slashing
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/2003.03052
   - https://eth2book.info/latest/part2/consensus/casper_ffg
@@ -29,6 +29,9 @@ sources:
   - https://docs.cosmos.network/sdk/latest/modules/slashing/README.md
   - https://cosmos.network/blog/the-cosmos-stack-roadmap-2026
   - https://github.com/cometbft/cometbft/releases/tag/v0.39.0
+  - https://github.com/cometbft/cometbft/releases/tag/v0.40.0
+  - https://github.com/cometbft/cometbft/releases
+  - https://arxiv.org/abs/1710.09437
   - https://arxiv.org/abs/2010.06785
   - https://arxiv.org/pdf/2307.15561
   - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2025.43
@@ -163,7 +166,7 @@ Ethereum's answer is **weak subjectivity**: a node obtains a recent *checkpoint*
 timeline
     title Proof-of-stake consensus
     1999 : PBFT makes BFT practical (see Byzantine Fault Tolerance)
-    2017 : Casper FFG, a finality gadget with slashing (arXiv 1710.09437)
+    2017 : Casper FFG by Buterin and Griffith, a finality gadget with slashing
     2018 : Tendermint paper, BFT with voting power and gossip
     2020 : Gasper combines LMD-GHOST and Casper FFG
          : Ebb-and-flow paper shows a balancing attack on Gasper
@@ -176,6 +179,7 @@ timeline
          : Minimmit proposed, later Ethereum's seconds-finality candidate
     2026 : Solana activates Votor stake-weighted finality (Oct 21)
          : CometBFT v0.39 with libp2p networking (Apr)
+         : CometBFT v0.40 adds ML-DSA validator keys (Jul)
 ```
 
 Two design philosophies emerged:
@@ -234,7 +238,7 @@ Each election ([CometBFT spec](https://docs.cosmos.network/cometbft/next/spec/co
 | Election | Priorities after step 3 (p1, p2) | Proposer | After step 5 |
 |---|---|---|---|
 | 1 | 1, 3 | p2 | 1, −1 |
-| 2 | 2, 2 | p1 (tie broken by the spec's rule) | −2, 2 |
+| 2 | 2, 2 | p1 (a tie; the spec's sequence elects p1 here, without stating a rule) | −2, 2 |
 | 3 | −1, 5 | p2 | −1, 1 |
 | 4 | 0, 4 | p2 | 0, 0 |
 
@@ -362,7 +366,7 @@ Because real stake is skewed, the ticket counts are small. For Aptos (104 valida
 | Ethereum | Gasper (LMD-GHOST + Casper FFG) | ~823k active validators, ~43.76M ETH effective balance, avg 53.1 ETH each (Oct 22, 2026); 3% of keys (0x02 credentials) hold 41.5% of stake after consolidation ([stakefish](https://blog.stake.fish/ethereum-validator-consolidation-2026/)). Finality ~15 min ([ethereum.org](https://ethereum.org/roadmap/single-slot-finality/)) |
 | Ethereum, next fork | Glamsterdam: ePBS (EIP-7732), block-level access lists (EIP-7928) | Live on Sepolia since Oct 2026; Hoodi set for Dec 15, 2026 after an Oct postponement; no mainnet date ([The Block, Nov 27](https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051); [EF blog](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay)). No finality change |
 | Ethereum, research | Single-slot finality → 3SF → Minimmit | "Finality in seconds is a long-range target (~2029) with no fork assignment yet" ([ethereum.org issue #19895](https://github.com/ethereum/ethereum-org-website/issues/19895)) |
-| CometBFT / Cosmos | Tendermint, voting power | v0.39 (Apr 2026) adds libp2p networking and adaptive sync ([release](https://github.com/cometbft/cometbft/releases/tag/v0.39.0)); v1 and v2 retracted, BLS signing and v1 performance work carried into v0.39; stack targets 500 ms blocks and 5,000 TPS ([Cosmos roadmap, Jan 2026](https://cosmos.network/blog/the-cosmos-stack-roadmap-2026)) |
+| CometBFT / Cosmos | Tendermint, voting power | v0.39 (Apr 14) adds libp2p networking and adaptive sync ([release](https://github.com/cometbft/cometbft/releases/tag/v0.39.0)); v0.40.0 (Jul 27) adds a post-quantum `mldsa65` validator key type ([release](https://github.com/cometbft/cometbft/releases/tag/v0.40.0)); GitHub shows no year on either, but the Jan 2026 roadmap scheduled v0.39 for early Q2 2026. v1 and v2 retracted, BLS signing and v1 performance work carried into v0.39; stack targets 500 ms blocks and 5,000 TPS ([Cosmos roadmap, Jan 2026](https://cosmos.network/blog/the-cosmos-stack-roadmap-2026)) |
 | Solana | Alpenglow Votor (stake-weighted) | Live since Oct 21, 2026; Rotor block propagation not yet live ([Helius](https://helius.dev/blog/alpenglow)); outside sample measured 404 ms median finality at the RPC edge ([Coincub, citing TokenPost](https://coincub.com/price-prediction/solanas-alpenglow-upgrade-is-live/)) |
 
 Two newer protocol shapes, both expressed in stake:
@@ -398,6 +402,7 @@ Open problems:
 *Start with eth2book for Ethereum and the Tendermint paper for CometBFT; the rest are for depth or current status.*
 
 **Papers**
+- [Casper the Friendly Finality Gadget](https://arxiv.org/abs/1710.09437) (Buterin, Griffith, 2017): checkpoints, supermajority links, the two slashing rules.
 - [Combining GHOST and Casper (Gasper)](https://arxiv.org/pdf/2003.03052) (Buterin et al., 2020): Casper FFG plus LMD-GHOST, slashing conditions, accountable safety, plausible liveness, committees, dynamic sets.
 - [The latest gossip on BFT consensus](https://arxiv.org/pdf/1807.04938) (Buchman, Kwon, Milosevic, 2018): Tendermint with voting power, locks and gossip-based termination.
 - [Ebb-and-Flow Protocols](https://arxiv.org/pdf/2009.04987) (Neu, Tas, Tse, 2020): availability-finality dilemma, the balancing attack on Gasper.
