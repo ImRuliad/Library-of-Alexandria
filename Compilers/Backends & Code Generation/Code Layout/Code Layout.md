@@ -403,7 +403,7 @@ Results: "up to 2% compressed size reduction and up to 3% start-up time improvem
 | Splitting | `--split-functions` with `--split-strategy=profile2` (hot/cold) or `cdsplit` (hot/warm/cold) | Function splitting through basic block sections |
 | Function order | `--reorder-functions=hfsort`, `cdsort`, `pettis-hansen`, `exec-count`, `user` | Linker order of block-cluster sections |
 | Huge pages | `--hugify`, `--hot-text` | None |
-| Data | `--reorder-data` (by read counts or by hot function) | None |
+| Data | `--reorder-data` (by read counts or by hot function; see [[Data Layout Optimization]]) | None |
 
 Options from the [BOLT command-line reference](https://llvm.googlesource.com/llvm-project.git/+/refs/heads/main/bolt/docs/CommandLineArgumentReference.md).
 
@@ -477,7 +477,7 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - **Competing goals.** Speed wants hot code dense; mobile startup wants first-touched code together; download size wants similar code together. lld's priority groups in 23.1 let a build mix these per section group, but there is no single objective.
 - **Reproducibility.** A profile-dependent layout means the same source gives different binaries depending on the training run; see [[Reproducible Builds]].
 - **Huge pages are not free.** C3's authors found that putting all of HHVM's 133 MB of text on huge pages without sorting doubled iTLB misses; only hot, sorted text benefits.
-- **Open:** cheap interprocedural block layout at fleet scale; layouts that adapt as the hot set shifts (the JIT approach, for AOT binaries); joint code and data layout; and whether learned or evolved heuristics stay ahead once hand-tuned ones absorb their tricks.
+- **Open:** cheap interprocedural block layout at fleet scale; layouts that adapt as the hot set shifts (the JIT approach, for AOT binaries); joint code and [[Data Layout Optimization|data layout]]; and whether learned or evolved heuristics stay ahead once hand-tuned ones absorb their tricks.
 
 ## ***Resources***
 ---
@@ -533,3 +533,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Calling Conventions and ABIs]] — Cross-fragment and cross-function jumps must still respect the ABI.
 - [[Code Cache Management]] — Segmented code heaps and HotSpot's hot-code relocation, the JIT side of function ordering.
 - [[Branch Lowering and If-Conversion]] — The same branch probabilities decide whether a branch stays a branch, becomes a cmov, or a switch becomes a jump table.
+- [[Data Layout Optimization]] — The data side of the same idea: hot/cold fields, BOLT's reorder-data and LLVM's static data partitioning.

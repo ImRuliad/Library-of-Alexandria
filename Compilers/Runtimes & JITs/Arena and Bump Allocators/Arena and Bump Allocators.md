@@ -412,3 +412,4 @@ Two trends stand out. Systems languages are making arenas *composable*: thread-s
 - [[Capture Checking and Capabilities]] — Scoping a capability to an arena so nothing escapes it.
 - [[Intermediate Representations]] — Where pointer-based and index-based IR designs differ.
 - [[Memory Allocators]] — The OS and `malloc` side: buddy, slab, glibc, jemalloc, tcmalloc, mimalloc.
+- [[Data Layout Optimization]] — Automatic pool allocation and allocator hints that place related objects together.

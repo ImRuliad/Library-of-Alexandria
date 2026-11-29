@@ -529,3 +529,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Tiering Policies and Warm-up]] — When JITs collect profiles, and AOT caches that ship them from a training run.
 - [[Inline Caches and Code Patching]] — Inline caches as the runtime cousin of indirect-call promotion, and the source of type feedback.
 - [[Branch Lowering and If-Conversion]] — Profile-driven select-versus-branch decisions (LLVM SelectOptimize) and probability-weighted switch trees.
+- [[Data Layout Optimization]] — Profiles applied to data: hot/cold fields, static data partitioning and MemProf allocation hints.

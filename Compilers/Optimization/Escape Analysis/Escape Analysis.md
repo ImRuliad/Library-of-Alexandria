@@ -683,3 +683,4 @@ quadrantChart
 - [[Capture Checking and Capabilities]] — Non-escape proved by the type checker: Scala capture sets, Effekt's second-class blocks and boxes.
 - [[Arena and Bump Allocators]] — The bump-pointer fast path that makes heap allocation cheap, and why Go's arenas blocked stack allocation.
 - [[Linear and Uniqueness Types]] — Ownership types state what escape analysis has to infer.
+- [[Data Layout Optimization]] — Struct splitting and peeling, which need the same proof that a type never escapes.

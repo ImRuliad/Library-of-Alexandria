@@ -281,7 +281,7 @@ SROA can only do this because no pointer to the `alloca` escapes; it is the stat
 
 ### Rust - Layout, Niches and repr(C)
 
-*Rust values are unboxed by default, and the compiler owns the layout: it reorders fields to cut padding and stores enum tags in impossible bit patterns of the payload.*
+*Rust values are unboxed by default, and the compiler owns the layout: it reorders fields to cut padding (see [[Data Layout Optimization]]) and stores enum tags in impossible bit patterns of the payload.*
 
 The Rustonomicon says layout "is not specified by default" (arrays excepted), that Rust inserts padding so size is a multiple of alignment, and that it may give different monomorphizations "different field orderings". Its "null pointer optimization" means "`size_of::<Option<&T>>() == size_of::<&T>()`", because null is never a valid reference ([Rustonomicon, repr(Rust)](https://doc.rust-lang.org/nomicon/repr-rust.html)). Real sizes from rustc 1.97.0 on x86-64:
 
@@ -463,3 +463,4 @@ sequenceDiagram
 - [[Linear and Uniqueness Types]] — Swift noncopyable types and ownership, which pair with inline storage.
 - [[Concurrency Memory Models]] — Data races, atomicity and why flattened values may tear.
 - [[Calling Conventions and ABIs]] — Platform rules for passing structs in registers or by hidden reference.
+- [[Data Layout Optimization]] — Field reordering, splitting and peeling as compiler optimizations, and Rust's layout sort.

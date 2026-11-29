@@ -538,3 +538,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Escape Analysis]] — A by-reference parameter lives in the caller's frame and can be captured.
 - [[WebAssembly]] — A typed calling convention enforced by the validator rather than a document.
 - [[System Calls and the User-Kernel Boundary]] — The kernel's own register convention for system calls.
+- [[Data Layout Optimization]] — Field reordering, splitting and peeling, and why ABI-visible layouts block them.

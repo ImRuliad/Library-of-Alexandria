@@ -403,7 +403,7 @@ GCC's equivalent is `-fopt-info-vec-missed`. Here no pragma helps, since the res
 | Possible aliasing | Writes through `y` might change `x` | `restrict` / `__restrict__`; or accept the runtime check |
 | Loop-carried dependence | Real order dependence | Change the algorithm; `#pragma clang loop distribute(enable)` to split off the bad part |
 | FP reassociation | Vector reductions change rounding | `-ffast-math` / `-fassociative-math`, or `#pragma omp simd reduction(+:s)` |
-| Non-unit stride, indirect `a[idx[i]]` | Needs gathers and scatters, often costed as unprofitable | Restructure data (struct of arrays); the cost model often rejects gathers unless forced ([LLVM docs](https://www.llvm.org/docs/Vectorizers.html)) |
+| Non-unit stride, indirect `a[idx[i]]` | Needs gathers and scatters, often costed as unprofitable | Restructure data (struct of arrays, see [[Data Layout Optimization]]); the cost model often rejects gathers unless forced ([LLVM docs](https://www.llvm.org/docs/Vectorizers.html)) |
 | Calls in the body | No vector variant known | `-fveclib=libmvec`, `-fno-math-errno`, `#pragma omp declare simd` |
 | Complex control flow, unknown exits | If-conversion or early-exit support has limits | Simplify; move rare paths out of the loop |
 | Unknown trip count at `-O2` (GCC) | very-cheap model limits | `-O3`, or `-fvect-cost-model=dynamic` |
@@ -514,3 +514,4 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[Floating-Point Semantics]] — Why float reductions need reassociation permission, and what fast-math and FMA contraction change.
 - [[SIMD Text Search]] — Hand-written SIMD search loops (memchr, Teddy, FDR) that early-exit vectorization still cannot produce.
 - [[Branch Lowering and If-Conversion]] — Scalar if-conversion to cmov and select, and the tree-level if-conversion that exists to help the vectorizer.
+- [[Data Layout Optimization]] — Struct-of-arrays layouts and structure peeling that give the vectorizer unit-stride loads.

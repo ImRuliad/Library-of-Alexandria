@@ -480,3 +480,4 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [[Arena and Bump Allocators]] — TLABs and the bump-pointer fast path, and arenas as the no-tracing alternative.
 - [[Free-Threaded CPython]] — A stop-the-world, single-generation cyclic collector that also reconciles deferred reference counts.
 - [[Code Cache Management]] — HotSpot unloads cold and replaced compiled code as part of GC; V8 Wasm reference-counts code.
+- [[Data Layout Optimization]] — Copying collectors that reorder objects by hot fields, and compact object headers.
