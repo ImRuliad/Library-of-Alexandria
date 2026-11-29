@@ -296,7 +296,7 @@ $$
 
 At peak, $132 \times 4 \times 1.98\times10^9 \approx 1.05\times10^{12}$ warp instructions per second. Real kernels stall; assume $u = 0.3$, so $R_{\text{hw}} \approx 3.1\times10^{11}$/s.
 
-The slowdown is the ratio of that rate to the simulator's, $R_{\text{sim}} = 2.75\times10^4$ warp instructions per second:
+The slowdown is the ratio of that rate to the simulator's, $R_{\text{sim}} = 2.75\times10^4$ warp instructions per second (the Accel-Sim 2.0 paper writes "27.5k kilo warp instructions per second" and calls it 2.2× Accel-Sim 1.x; since 1.x ran at 12.5 thousand per second, 27.5 thousand is the consistent reading, [arXiv 2608.22602](https://arxiv.org/html/2608.22602v1)):
 
 $$
 \text{slowdown} = \frac{R_{\text{hw}}}{R_{\text{sim}}} = \frac{3.1\times10^{11}}{2.75\times10^{4}} \approx 1.1\times10^{7}
