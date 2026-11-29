@@ -455,3 +455,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[LLM Serving]] — Variable-length batches that plan-then-run schedulers balance.
 - [[Mixture of Experts]] — Data-dependent expert loads.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Child grids for work discovered at runtime, and the thresholding and aggregation that make them pay.
+- [[Task-Based Runtimes for Dense Linear Algebra]] — Host-side work stealing and HEFT scheduling of tile tasks across CPUs and GPUs.

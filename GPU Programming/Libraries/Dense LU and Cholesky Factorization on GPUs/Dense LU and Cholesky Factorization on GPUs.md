@@ -339,7 +339,7 @@ In a 2D block-cyclic layout each process owns scattered tiles, so the panel span
 
 Open problems:
 
-- **The tail.** As the trailing matrix shrinks, GEMM no longer hides the panel and swaps. Deeper look-ahead, dynamic (DAG) scheduling and recursive LU all attack it; none removes it.
+- **The tail.** As the trailing matrix shrinks, GEMM no longer hides the panel and swaps. Deeper look-ahead, dynamic (DAG) scheduling ([[Task-Based Runtimes for Dense Linear Algebra]]) and recursive LU all attack it; none removes it.
 - **Pivoting at scale** still costs a reduction per column or per block column across the process grid. Proving how far pivoting can be relaxed for a given application remains open.
 - **Portability.** Fast panels are architecture-specific kernels (fused, register-resident, cooperative). MAGMA, rocSOLVER and cuSOLVER each re-tune them per GPU generation.
 - **What FP64 means now.** With native FP64 flat or falling on some parts, libraries must decide when emulation is accurate enough, and users must decide whether a refined low-precision answer is acceptable.
@@ -382,6 +382,7 @@ Open problems:
 - [[Tiled Matrix Multiplication (GEMM)]] — The trailing update that is nearly all of the work.
 - [[cuBLAS and cuDNN]] — The GEMM, TRSM and SYRK kernels cuSOLVER calls, and the emulation modes it reuses.
 - [[Batched Small-Matrix Linear Algebra]] — The opposite regime: millions of small factorizations at once.
+- [[Task-Based Runtimes for Dense Linear Algebra]] — StarPU, PaRSEC/DPLASMA and SLATE, where look-ahead becomes a scheduling policy.
 - [[Device-Side Math Libraries (MathDx)]] — cuSolverDx for factorizations inside your own kernel.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Low-precision LU plus FP64 refinement, and the benchmark built on it.
 - [[Floating-Point Emulation on Tensor Cores]] — FP64 GEMMs from INT8 or FP8 products for FP64-poor GPUs.
