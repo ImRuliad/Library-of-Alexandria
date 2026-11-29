@@ -418,6 +418,7 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — PTX's scopes, fences and memory orderings.
 - [[Instruction Cache and Code Size on GPUs]] — 16-byte SASS instructions, kernel size from `cuobjdump`, and fatbin size.
 - [[Query Compilation and JIT on GPUs]] — NVRTC, LLVM NVPTX and nvJitLink producing PTX, CUBIN and LTO-IR at runtime for database queries.
+- [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — When to ask NVRTC for PTX vs a cubin vs LTO-IR, and how runtime output is cached.
 - [[Constant Memory and the Constant Caches]] — `c[bank][offset]` operands, `LDC` and the constant banks behind them.
 - [[CUDA Binary Compatibility and Fatbins]] — What a fatbin holds, how the driver picks an image, JIT caching and driver/toolkit compatibility.
 - [[GPU Microbenchmarking]] — Timing single PTX and SASS instructions, and why studies check the disassembly.

@@ -403,6 +403,7 @@ The 2026 releases also replaced Jitify with cuDF's own **RTCX** runtime-compilat
 - [[GPU String Processing]] — Regex and string transforms, the biggest JIT win in cuDF.
 - [[GPU Parquet and File Decoding]] — The scans feeding generated pipelines; cuDF's JIT Parquet filtering.
 - [[Kernel Fusion]] — Query compilation is fusion decided per query.
+- [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — NVRTC, nvJitLink and kernel caches in depth: options, version rules, cache keys.
 - [[Megakernels]] — Fusing further, across pipelines.
 - [[PTX and SASS]] — What NVRTC and NVPTX emit and what the driver finalizes.
 - [[CUDA Binary Compatibility and Fatbins]] — Why caches and LTO-IR expire across drivers and CUDA versions.

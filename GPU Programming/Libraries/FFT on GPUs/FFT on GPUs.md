@@ -426,4 +426,5 @@ FlashFFTConv also adds two sparse variants: **partial convolutions** (zero the t
 - [[State Space Models]] — Long-convolution models that run on FFT convolutions.
 - [[Long Context]] — FlashFFTConv's motivation: convolutions over very long sequences.
 - [[Device-Side Math Libraries (MathDx)]] — cuFFTDx alongside cuBLASDx, cuSolverDx, cuRANDDx and nvCOMPDx.
+- [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — NVRTC and nvJitLink, the runtime tools behind cuFFT's LTO callbacks.
 - [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM, one of cuFFTMp's communication backends.

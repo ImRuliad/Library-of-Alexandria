@@ -271,6 +271,7 @@ For small arrays the bottleneck flips to launch and Python overhead (several mic
 - [[CUDA Programming Model]] — What `@cuda.jit` kernels express.
 - [[Kernel Fusion]] — Why CuPy's `ElementwiseKernel` and `cp.fuse` pay off.
 - [[Triton]] — The Python tile language most AI kernels now use.
+- [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — The NVRTC and cache machinery behind CuPy's kernels and its `CUPY_CACHE_DIR` disk cache.
 - [[CUDA Tile and cuTile]] — NVIDIA's Python tile language, launched with CuPy arrays.
 - [[Streams, Events and Async Execution]] — Stream rules when sharing arrays across libraries.
 - [[CUDA Graphs]] — Cutting per-launch overhead for many small operations.
