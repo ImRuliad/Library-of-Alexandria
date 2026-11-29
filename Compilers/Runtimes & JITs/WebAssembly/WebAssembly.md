@@ -364,7 +364,7 @@ The cost is code quality: values are spilled at every merge and call, and there 
 |---|---|---|
 | **Guard regions** | Reserve $2^{32}$ bytes of address space plus a guard (several GiB), map only the live memory, let out-of-range accesses fault and turn the signal into a trap | Nearly zero per access; costs virtual address space, which limits how many instances fit in one process |
 | **Explicit checks** | Compare $ea + N$ against the current size before each access, branch to a trap | A compare and branch per access, partly removable by check elimination |
-| **Masking** | Clamp the index with `and` (used for Spectre hardening) | Cheap, but changes semantics unless combined with traps |
+| **Masking** | Clamp the index with `and` (used for Spectre hardening; see [[Spectre Mitigations in Compilers]]) | Cheap, but changes semantics unless combined with traps |
 | **Hardware tagging** | Use memory-tagging hardware (Arm MTE) to enforce bounds | Research; "Cage" proposes this for Wasm ([Cage, arXiv 2024; CGO 2025](https://arxiv.org/abs/2408.11456)) |
 
 The guard trick works because a 32-bit index plus a modest constant offset can never exceed the reservation:
@@ -503,3 +503,4 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Mechanized Language Specifications]] — SpecTec, the tool chain that produced the Wasm 3.0 standard, and the WasmCert mechanizations.
 - [[Capability-Safe Code for AI Agents]] — WASI's no-ambient-authority imports as one way to sandbox agent-written code.
 - [[Code Cache Management]] — V8's per-module Wasm code spaces, jump tables and code GC.
+- [[Spectre Mitigations in Compilers]] — Wasmtime's `select_spectre_guard`, Swivel, and the same-process threat model.

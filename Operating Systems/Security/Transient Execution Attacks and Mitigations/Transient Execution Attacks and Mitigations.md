@@ -401,3 +401,4 @@ On the command line these are switches after the global setting, for example `mi
 - [[Confidential Computing]] — Encrypted VMs, and the side channels encryption doesn't stop.
 - [[io_uring]] — Fewer syscalls, fewer mitigation tolls.
 - [[Unikernels and Library OSes]] — Avoiding the crossings altogether.
+- [[Spectre Mitigations in Compilers]] — The compiler side: lfence insertion, index masking, speculative load hardening and the retpoline and return-thunk flags the kernel builds with.

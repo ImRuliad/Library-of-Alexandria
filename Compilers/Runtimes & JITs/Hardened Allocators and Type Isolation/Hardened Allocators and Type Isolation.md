@@ -522,7 +522,7 @@ Open problems:
 - [[Data Layout Optimization]] — Placement for speed rather than security; pool allocation by data structure.
 - [[Software Fault Isolation]] — Isolation at the granularity of whole modules instead of types.
 - [[Bounds Check Elimination]] — Spatial safety checks, the other half of memory safety.
-- [[Spectre Mitigations in Compilers]] — Planned: speculative attacks, including on allocator tags.
+- [[Spectre Mitigations in Compilers]] — Speculative attacks, including on allocator tags.
 - [[Hardened C++ Standard Libraries]] — Planned: bounds-checked containers, the library side of hardening C++.
 - [[Transient Execution Attacks and Mitigations]] — Why Apple protects tag values from speculation.
 - [[LLVM]] — Where AllocToken and Scudo live.

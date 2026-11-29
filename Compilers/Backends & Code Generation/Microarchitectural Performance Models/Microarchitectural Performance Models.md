@@ -492,5 +492,5 @@ quadrantChart
 - [[PTX and SASS]] — Reverse-engineered GPU latencies, the GPU analogue of uops.info.
 - [[LLM-Written Kernels]] — Search loops that need a cheap cost signal before measuring.
 - [[Floating-Point Semantics]] — Why splitting a float accumulator needs reassociation permission.
-- [[Spectre Mitigations in Compilers]] — Planned: microarchitectural behavior that changes what code is safe, not just how fast it is.
+- [[Spectre Mitigations in Compilers]] — Microarchitectural behavior that changes what code is safe, not just how fast it is.
 - [[Branch Lowering and If-Conversion]] — Misprediction penalties and latencies feeding the branch-versus-cmov cost model.

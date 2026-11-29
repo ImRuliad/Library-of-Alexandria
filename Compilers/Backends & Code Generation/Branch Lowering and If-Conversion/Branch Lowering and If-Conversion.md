@@ -555,7 +555,7 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Instruction Scheduling]] — Straight-line code after if-conversion gives the scheduler more freedom.
 - [[Undefined Behavior and Compiler Semantics]] — Why speculated values need `freeze`, and which operations cannot be speculated.
 - [[Bounds Check Elimination]] — Removing the branch altogether, rather than choosing its form.
-- [[Spectre Mitigations in Compilers]] — Planned: index masking and the cost of indirect jumps under retpolines.
+- [[Spectre Mitigations in Compilers]] — Index masking and the cost of indirect jumps under retpolines.
 - [[Transient Execution Attacks and Mitigations]] — The hardware side of speculation attacks.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Interpreters are switch dispatch at their core.
 - [[Superoptimization]] — Searches find branch-free sequences that hand-written rules miss.

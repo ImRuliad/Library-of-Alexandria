@@ -52,7 +52,7 @@ sources:
   - https://www.cecs.uci.edu/~papers/micro03/pdf/hazelwood-GenerationalCache.pdf
   - https://commit.csail.mit.edu/papers/2005/RIO-cacheconscap.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -134,7 +134,7 @@ A direct call encodes its target as an offset from the current instruction. The 
 | AArch64 | `bl imm26` | ±128 MB | HotSpot uses `adrp`-based far calls (±4 GB) or trampolines in a stub section ([macroAssembler_aarch64.hpp](https://raw.githubusercontent.com/openjdk/jdk/master/src/hotspot/cpu/aarch64/macroAssembler_aarch64.hpp)); JavaScriptCore chains jump islands |
 | PPC64 | 26-bit branch | ±32 MB | V8 limits each Wasm code space to 32 MB ([globals.h](https://raw.githubusercontent.com/v8/v8/main/src/common/globals.h)) |
 
-Out-of-range calls are not just bigger. They go through the **indirect** branch predictor, which some Spectre v2 mitigations disable, and on Apple M1 "indirect calls to a call target further away than 4 GiB always seem to be mispredicted" ([V8 blog, 2021](https://v8.dev/blog/short-builtin-calls)). That is why runtimes care where even their *ahead-of-time* builtins sit relative to JIT code.
+Out-of-range calls are not just bigger. They go through the **indirect** branch predictor, which some Spectre v2 mitigations ([[Spectre Mitigations in Compilers|retpolines]]) disable, and on Apple M1 "indirect calls to a call target further away than 4 GiB always seem to be mispredicted" ([V8 blog, 2021](https://v8.dev/blog/short-builtin-calls)). That is why runtimes care where even their *ahead-of-time* builtins sit relative to JIT code.
 
 ### Why Freeing Code Is Harder Than Freeing Data
 
@@ -448,3 +448,4 @@ java -XX:+UnlockExperimentalVMOptions -XX:+HotCodeHeap -XX:+NMethodRelocation \
 - [[Stack Unwinding and Exception Tables]] — Unwind data for JIT code on Windows is reserved at the start of the code range.
 - [[Software Fault Isolation]] — Another way to bound what generated code can touch.
 - [[Read-Copy-Update (RCU)]] — The same "unpublish, wait for every reader, then free" pattern in the kernel.
+- [[Spectre Mitigations in Compilers]] — Retpolines and return thunks, which change what indirect calls into and out of the code cache cost.
