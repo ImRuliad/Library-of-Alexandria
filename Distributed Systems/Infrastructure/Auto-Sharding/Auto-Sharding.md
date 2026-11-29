@@ -22,7 +22,7 @@ sources:
   - https://www.uber.com/blog/introducing-shard-manager/
   - https://www.elastic.co/search-labs/blog/datastream-autosharding-serverless
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -147,7 +147,7 @@ timeline
 - **Shard Manager (about 2011).** Facebook's August 2020 post dates its start to "nine years ago", built because teams kept writing their own sharding ([Meta Engineering](https://engineering.fb.com/2020/08/24/production-engineering/scaling-services-with-shard-manager/)).
 - **Helix (October 2012).** LinkedIn's "generic cluster management system for managing partitioned and replicated resources", used by Espresso, Databus and Search-as-a-Service ([LinkedIn Engineering](https://engineering.linkedin.com/cluster-management/announcing-helix-open-source-cluster-management-system)).
 - **Slicer (OSDI 2016).** Google made auto-sharding a general service with load-aware splits, merges and moves, used by 22 services at publication ([Adya et al.](https://cs.ubc.ca/~andy/538w-2016/papers/osdi16-adya.pdf)).
-- **Akkio (OSDI 2018).** Facebook pushed the unit smaller: application-defined *µ-shards* averaging about 200 KB, placed in the datacenter that reads them most ([Annamalai et al.](https://www.usenix.org/system/files/osdi18-annamalai.pdf)).
+- **Akkio (OSDI 2018).** Facebook pushed the unit smaller: application-defined *µ-shards* averaging about 200 KB, placed in the datacenter that reads them most ([Annamalai et al.](https://www.usenix.org/system/files/osdi18-annamalai.pdf)); see [[Locality-Aware Data Placement]].
 - **Shard Manager paper (SOSP 2021).** Described the system at Meta scale, with geo-distributed placement and integration with the Twine container manager ([Lee et al.](https://research.facebook.com/file/245575980870853/Shard-Manager-A-Generic-Shard-Management-Framework-for-Geo-distributed-Applications.pdf)).
 - **2026, open source.** Databricks released Dicer, an auto-sharder in the Slicer line, and Uber released a Go sharding service for Cadence modeled on Shard Manager, Slicer, Service Fabric and Helix (see [[#Where It Is Now|Where It Is Now]]).
 
@@ -398,3 +398,4 @@ The same idea now hides inside managed systems. Elasticsearch Serverless (Decemb
 - [[Reconciliation and Control Loops]] — The desired-vs-actual loop Helix uses, and how such loops go wrong.
 - [[Cluster Metadata and Routing]] — how shard maps reach clients.
 - [[Tail Latency and Hedging]] — Handling slow owners at request time.
+- [[Locality-Aware Data Placement]] — Akkio's µ-shards and other ways of placing data in the region that reads it.

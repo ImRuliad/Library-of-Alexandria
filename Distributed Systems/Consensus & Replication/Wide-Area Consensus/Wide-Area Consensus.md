@@ -222,7 +222,7 @@ flowchart TD
 
 - **Spanner.** "Within each Paxos replica set, one replica is elected to act as the leader," and "client write requests are always processed at the leader replica first"; a write commits "when a majority of voting replicas" agree ([Spanner replication docs](https://docs.cloud.google.com/spanner/docs/replication)). Each multi-region configuration names a *default leader region*, which is where writes go first ([instance configurations](https://docs.cloud.google.com/spanner/docs/instance-configurations)).
 - **TiDB.** A placement policy's `PRIMARY_REGION` places "Raft Leaders on nodes with a `region` label" matching it, and `REGIONS` places followers. `SCHEDULE = MAJORITY_IN_PRIMARY` keeps more followers in the primary region, which lowers transaction latency but gives up automatic failover if that region fails. Leader constraints are a preference, not a fence: after a failure "a new Leader will still be elected from other regions" ([TiDB placement rules, dev docs](https://docs.pingcap.com/tidb/dev/placement-rules-in-sql/)).
-- **CockroachDB.** A table's locality "configures one or more home regions at the table or row level"; `REGIONAL BY ROW` gives each row its own home, which is per-object placement chosen by the application rather than by the protocol ([multi-region overview, v26.4](https://docs.cockroachlabs.com/docs/stable/multiregion-overview.md)).
+- **CockroachDB.** A table's locality "configures one or more home regions at the table or row level"; `REGIONAL BY ROW` gives each row its own home, which is per-object placement chosen by the application rather than by the protocol; policies for choosing and moving such homes are in [[Locality-Aware Data Placement]] ([multi-region overview, v26.4](https://docs.cockroachlabs.com/docs/stable/multiregion-overview.md)).
 
 **Moving the leader cheaply.** A planned move should not cost a full election. DPaxos's *leader handoff* has the current leader send one `relinquish()` message to the new one, skipping the election round; it works only while the old leader is alive, and a crash still needs a normal election ([Nawab et al.](https://par.nsf.gov/servlets/purl/10091231)). Raft's leadership transfer serves the same purpose ([[Raft]]).
 
@@ -372,7 +372,7 @@ Cloudflare's stated reason for building Meerkat on QuePaxa ([[Asynchronous Conse
 
 **Open problems.**
 
-- **Placement that adapts without thrashing.** WPaxos's migration policy, GeoLM and CD-Raft all move leaders from observed traffic. Choosing how fast to react, and how to avoid ping-pong for objects with no clear home, is unsettled; the same issue arises for data placement in [[Auto-Sharding]] and the planned [[Locality-Aware Data Placement]] note.
+- **Placement that adapts without thrashing.** WPaxos's migration policy, GeoLM and CD-Raft all move leaders from observed traffic. Choosing how fast to react, and how to avoid ping-pong for objects with no clear home, is unsettled; the same issue arises for data placement in [[Auto-Sharding]] and in [[Locality-Aware Data Placement]], where Akkio caps each µ-shard at one move per 6 hours.
 - **Trusting latency measurements.** Adaptive systems decide from measured latencies; Beware shows Byzantine nodes can poison them, and crash-tolerant systems can be misled by [[Gray and Fail-Slow Failures|gray failures]].
 - **Verification.** Expanding quorums, per-object ballots and two-level leaders all add state that classic proofs don't cover; CD-Raft ships a TLA+ spec, and [[Formal Methods in Practice]] covers why that matters.
 - **Heterogeneous trust and topology.** When sites differ in reliability or ownership, uniform quorums stop fitting; see [[Heterogeneous Quorum Systems]].
@@ -418,5 +418,6 @@ Cloudflare's stated reason for building Meerkat on QuePaxa ([[Asynchronous Conse
 - [[Distributed SQL]] — Spanner, CockroachDB and TiDB as complete systems.
 - [[Byzantine Fault Tolerance]] — wide-area BFT and DAG-based protocols.
 - [[Time and Clocks]] and [[Clock Synchronization]] — why GLOBAL tables' write latency tracks clock error.
-- [[Locality-Aware Data Placement]] (planned) and [[Heterogeneous Quorum Systems]] — when each site picks its own quorums.
+- [[Locality-Aware Data Placement]] — Moving the data itself (Akkio µ-shards, auto-rehoming) toward the region that uses it, and the ping-pong limits.
+- [[Heterogeneous Quorum Systems]] — when each site picks its own quorums.
 - [[Asynchronous Consensus]] — how QuePaxa, the protocol under Cloudflare's Meerkat, makes progress without leader timeouts.

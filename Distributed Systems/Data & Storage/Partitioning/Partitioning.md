@@ -53,7 +53,7 @@ sources:
   - https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder
   - https://arxiv.org/pdf/2512.23434
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -533,6 +533,7 @@ Open problems worth tracking:
 
 - [[Replication]] — Partitioning divides the data; replication copies each partition. Dynamo's preference list sits on the ring described here.
 - [[Distributed SQL]] — Range partitioning with a consensus group per range, as in Spanner, CockroachDB and TiDB.
+- [[Locality-Aware Data Placement]] — Choosing which region each partition, row or µ-shard lives in from where it is accessed.
 - [[Distributed Transactions]] — The cost of any operation that spans partitions.
 - [[Raft]] — Multi-Raft: thousands of small groups, one per range; moves are membership changes.
 - [[Paxos]] — Spanner's and DynamoDB's per-partition groups.

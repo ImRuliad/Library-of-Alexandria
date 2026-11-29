@@ -26,7 +26,7 @@ sources:
   - https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking
   - https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -378,6 +378,7 @@ Open problems worth tracking:
 - [[Time and Clocks]] — Last-writer-wins, version vectors and clock skew.
 - [[CRDTs]] — Merging concurrent writes in multi-leader and leaderless systems without loss.
 - [[Leases and Fencing]] — Keeping exactly one primary during failover.
+- [[Locality-Aware Data Placement]] — Placing each replica set, row or µ-shard in the region that uses it, instead of replicating everywhere.
 - [[Coordination Services]] — The outside arbiter primary-backup and chain replication rely on.
 - [[Gossip and Membership]] — How Dynamo-style rings learn membership, and why Cassandra is moving metadata to a log.
 - [[Partitioning]] — Consistent hashing and preference lists; each partition is replicated on its own.

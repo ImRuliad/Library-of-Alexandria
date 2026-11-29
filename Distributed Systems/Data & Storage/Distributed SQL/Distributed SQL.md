@@ -20,7 +20,7 @@ sources:
   - https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available
   - https://www.scylladb.com/2026/06/24/raft-strong-consistency/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -220,7 +220,7 @@ No locks means no client can stall others by holding one; Brooker argues this cu
 
 *With regions 50–100 ms apart, every design has to choose which operations pay the cross-region round trip.*
 
-- **Home rows near their users.** CockroachDB's `REGIONAL BY ROW` gives each row a home region; `REGIONAL BY TABLE` homes a whole table ([CockroachDB docs, v26.2](https://docs.cockroachlabs.com/docs/v26.2/multiregion-overview.md)).
+- **Home rows near their users.** CockroachDB's `REGIONAL BY ROW` gives each row a home region; `REGIONAL BY TABLE` homes a whole table ([CockroachDB docs, v26.2](https://docs.cockroachlabs.com/docs/v26.2/multiregion-overview.md)). Auto-rehoming and Spanner geo-partitioning are compared in [[Locality-Aware Data Placement]].
 - **Make reads local everywhere, writes slower.** CockroachDB `GLOBAL` tables give writes a *future* timestamp and make writers commit-wait until it's the present; meanwhile every replica can serve consistent reads locally. Good for read-mostly reference data ([Ajmani et al., VLDB 2022](https://vldb.org/pvldb/vol15/p3610-taft.pdf)). Lowering the max clock offset cuts that write penalty ([CockroachDB docs](https://docs.cockroachlabs.com/docs/v26.2/multiregion-overview.md)).
 - **Survival goals.** CockroachDB databases survive a zone failure by default, or a whole region with `REGION` survival, which needs replicas in more regions ([CockroachDB docs](https://docs.cockroachlabs.com/docs/v26.2/multiregion-overview.md)).
 - **Two active regions plus a witness.** Aurora DSQL multi-region clusters have two peered regions with endpoints, both taking strongly consistent reads and writes, plus a witness region that stores data but has no endpoint, designed for 99.999% availability ([AWS, May 2025](https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available)). See [[Witness Replicas]].
@@ -279,6 +279,7 @@ Open problems worth tracking:
 - [[Replication]] — Where per-range consensus sits among primary-backup, chain and leaderless replication.
 - [[Distributed Transactions]] — 2PC, Percolator and parallel commits across ranges.
 - [[Partitioning]] — How the key space is split into ranges and rebalanced.
+- [[Locality-Aware Data Placement]] — Row homes, auto-rehoming and geo-partitioning, and when moving data thrashes.
 - [[Time and Clocks]] — TrueTime, hybrid logical clocks and timestamp oracles.
 - [[Consistency Models]] — External consistency, serializability and snapshot isolation.
 - [[CAP and PACELC]] — Why these are PC/EC systems and what that costs.
