@@ -43,7 +43,7 @@ sources:
   - https://mrale.ph/blog/2012/09/23/grokking-v8-closures-for-fun.html
   - https://lean-lang.org/doc/reference/latest/releases/v4.23.0/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -529,3 +529,4 @@ Open problems:
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Lambda dropping was built for partial-evaluator output.
 - [[Control-Flow Analysis for Higher-Order Programs]] — 0CFA, k-CFA and m-CFA: the analyses that decide which λs reach each call site.
 - [[Monomorphization]] — MLton's first step, and why Rust and C++ closure calls become static after instantiation.
+- [[Tail Recursion Modulo Cons]] — Defunctionalized continuations are one instance of the context laws; constructor contexts are the in-place one.

@@ -58,7 +58,7 @@ sources:
   - https://bernsteinbear.com/blog/cps/
   - https://mlir.llvm.org/docs/Rationale/Rationale/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -529,3 +529,4 @@ Open problems:
 - [[Dependent and Refinement Types]] — Types that depend on values, and SMT-checked refinements.
 - [[Effect Handlers and Delimited Continuations]] — CPS is one of four ways to implement handlers; fibers, evidence passing and stack copying are the others.
 - [[Control-Flow Analysis for Higher-Order Programs]] — Shivers's CFA runs on CPS, where every control transfer is a call.
+- [[Tail Recursion Modulo Cons]] — CPS is the fallback instance of tail recursion modulo context; constructor contexts avoid its closures for list and tree building.

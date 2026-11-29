@@ -45,7 +45,7 @@ sources:
   - https://github.com/koka-lang/koka
   - https://tamnd.github.io/brain/research/memory-management/runtime/02_roc_rc_reuse/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -561,3 +561,4 @@ quadrantChart
 - [[Classic Optimizations]] — Count elision is a cousin of redundancy elimination and code motion.
 - [[Region-Based Memory Management]] — Gay and Aiken's per-region reference counts, and regions as the bulk-freeing alternative to per-object counts.
 - [[Arena and Bump Allocators]] — The opposite trade: never free one object, free everything at once.
+- [[Tail Recursion Modulo Cons]] — Koka fills constructor-context holes in place when the Perceus count says the context is unique, and copies otherwise.

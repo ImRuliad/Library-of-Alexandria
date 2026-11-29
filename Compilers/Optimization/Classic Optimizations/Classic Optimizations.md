@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2607.02684
   - https://users.cs.utah.edu/~regehr/generalization-oopsla24.pdf
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -389,7 +389,7 @@ $$
 
 **Interprocedural cousins.** Three passes get some of inlining's benefit, or make it possible:
 
-- **Tail call elimination.** LLVM's `tailcallelim` "transforms calls of the current function (self recursion) followed by a return instruction" into a branch back to the entry ([LLVM Passes](https://llvm.org/docs/Passes.html)). Recursion depth then costs no stack. Day 19 of Godbolt's 2025 series covers it ([AoCO archive](https://xania.org/AoCO2025-archive)).
+- **Tail call elimination.** LLVM's `tailcallelim` "transforms calls of the current function (self recursion) followed by a return instruction" into a branch back to the entry ([LLVM Passes](https://llvm.org/docs/Passes.html)). Recursion depth then costs no stack. Calls wrapped in a constructor, like `x :: map f xs`, need [[Tail Recursion Modulo Cons]] instead. Day 19 of Godbolt's 2025 series covers it ([AoCO archive](https://xania.org/AoCO2025-archive)).
 - **Interprocedural constant propagation.** LLVM's `ipsccp` and GCC's IPA-CP propagate constant arguments and return values into callees, so the callee body folds as if it had been inlined, without the code growth.
 - **Devirtualization.** A C++ virtual call or function-pointer call can't be inlined. If analysis proves the dynamic type (or, with [[Linking and LTO|LTO]], that the class hierarchy is closed), the call becomes direct. *Speculative* devirtualization guesses the likely target and guards it: `if (fp == likely) likely(x); else fp(x);`. As of GCC 16 (April 2026), speculative devirtualization "now handles general indirect function calls" and can speculate more than one target ([GCC 16 changes](https://gcc.gnu.org/gcc-16/changes.html)).
 
@@ -496,3 +496,4 @@ Open problems:
 - [[Pointer and Alias Analysis]] — Which pointers may refer to the same memory, and how optimizers use it.
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Bounds Check Elimination]] — Redundancy elimination and code motion specialized to array range checks.
+- [[Tail Recursion Modulo Cons]] — Extends tail call elimination to calls wrapped in a constructor, by passing a destination.

@@ -44,7 +44,7 @@ sources:
   - https://openjdk.org/jeps/491
   - https://homepages.inf.ed.ac.uk/slindley/papers/handlers-cps.pdf
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -494,3 +494,4 @@ The handler is just a block label, and the continuation is a typed reference. Bo
 - [[Green Threads and Virtual Threads]] — Handlers plus a scheduler: Go goroutines, JVM virtual threads and OCaml Eio, and how each grows or copies its stacks.
 - [[Stack Unwinding and Exception Tables]] — DWARF CFI, zero-cost exceptions, and how unwinders follow a fiber to its parent stack.
 - [[Capture Checking and Capabilities]] — How capture sets and boxes keep a handler's capability from escaping its scope, and how Effekt compiles second-class capabilities.
+- [[Tail Recursion Modulo Cons]] — Multi-shot resumption shares destinations, so OCaml's TMC assumes linear control and Koka copies shared contexts.

@@ -52,7 +52,7 @@ sources:
   - https://quuxplusone.github.io/blog/2025/11/18/kona-trip-report
   - https://github.com/apple/swift-evolution/blob/main/proposals/0429-partial-consumption.md
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -552,4 +552,4 @@ Two currents are visible. First, **linearity is coming back as an opt-in on top 
 - [[Pointer and Alias Analysis]] — The optimizer's inferred aliasing facts; uniqueness is a declared one.
 - [[Typestate and Session Types]] — Protocols in types built on linear resources: the Rust typestate pattern, session-typed channels, and why affine types cannot check protocol completion.
 - [[View Types and Place-Based Lifetimes]] — Rust's next step for partial borrows, compared with Hylo and Swift's value semantics.
-- [[Tail Recursion Modulo Cons]] — Planned: destination-passing style, which needs unique holes to write into.
+- [[Tail Recursion Modulo Cons]] — Destination-passing style, which needs unique holes to write into; Minamide's affine holes and Destination Calculus.
