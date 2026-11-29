@@ -389,6 +389,8 @@ Worked example from the Relaxed Paxos paper: proposer p1 gets one phase 1 reply,
 | Legible Consensus ([Mason](https://arxiv.org/pdf/2603.28788)) | arXiv, March 2026 | Crumbling-wall quorums mapped onto network tiers (Earth, LEO, Moon, Mars) | 3 of 4 tiers keep global consensus during a Mars blackout (simulation, design-level) |
 | Satrapy ([Li, Chan, Lesani](https://mohsenlesani.github.io/companion/dc26/DC26.pdf)) | Distributed Computing, May 2026 | Byzantine quorums where each node picks its own quorums; intersection plus availability is not enough, adds "quorum subsumption" | Practical protocol with finite state and messages |
 
+Cabinet and Orca are covered in depth, with the older weighted and dynamic voting schemes they build on, in [[Weighted and Dynamic Quorums]].
+
 Crossword's worked example: with $n = 5$ and a 3-shard Reed-Solomon code, $c = 1$ shard per server needs $q = 5$ replies, $c = 3$ (a full copy each) needs $q = 3$; the protocol picks per entry, using small shards for big payloads on slow links and small quorums for small payloads ([Hu et al., 2025](https://arxiv.org/html/2509.07157v1)). See [[Erasure Coding]] for the codes themselves.
 
 ## ***Trade-offs & Open Problems***
@@ -401,7 +403,7 @@ Crossword's worked example: with $n = 5$ and a 3-shard Reed-Solomon code, $c = 1
 | Larger commit quorum | More durable commits | Writes stall sooner |
 | Grid or zone quorums | Spread load; commits stay near the leader | Availability depends on *where* failures land |
 | Leader-region commit (FlexiRaft dynamic) | Region-local commits | A regional outage stops elections until the old region answers |
-| Weighted or dynamic quorums (Cabinet, Orca) | Track real node speed or health | Correctness rests on extra assumptions, such as at most $k$ failures inside a detection window for Orca |
+| [[Weighted and Dynamic Quorums|Weighted or dynamic quorums]] (Cabinet, Orca) | Track real node speed or health | Correctness rests on extra assumptions, such as at most $k$ failures inside a detection window for Orca |
 
 Open problems:
 
@@ -438,6 +440,7 @@ Open problems:
 - [[Leaderless Consensus]] — Fast and slow quorums in EPaxos, Atlas and successors.
 - [[Replication]] — Quorum replication and the broader design space.
 - [[Reconfiguration]] — Changing members or announced quorums safely.
+- [[Weighted and Dynamic Quorums]] — Votes per node and quorums that change at run time: Gifford, dynamic voting, Cabinet, Orca.
 - [[Failure Models]] — Crash, recovery and permanent loss, which the three tolerance numbers separate.
 - [[CAP and PACELC]] — Why the commit round trip sets latency across regions.
 - [[Zonal Isolation and Cell-Based Architecture]] — The failure domains good quorums are shaped around.

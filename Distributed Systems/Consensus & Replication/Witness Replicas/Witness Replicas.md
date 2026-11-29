@@ -377,3 +377,4 @@ Sources: [Spanner replication](https://docs.cloud.google.com/spanner/docs/replic
 - [[Erasure Coding]] — CRaft and RS-Paxos: storing coded fragments of each entry instead of full copies.
 - [[Flexible Quorums]] — The intersection rule that tells which witness layouts are safe.
 - [[Reconfiguration]] — Adding, removing and promoting voters, learners and witnesses safely.
+- [[Weighted and Dynamic Quorums]] — Zero-vote copies, Windows' dynamic witness and votes that move at run time.

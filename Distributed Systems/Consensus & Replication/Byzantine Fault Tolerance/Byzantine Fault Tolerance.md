@@ -263,3 +263,4 @@ Open problems:
 - [[Deterministic Simulation Testing]] — how teams find bugs in consensus implementations
 - [[Formal Methods in Practice]] — proving BFT protocols safe before coding them
 - [[Coordination Services]] — ZooKeeper and etcd use crash-fault consensus, not BFT
+- [[Weighted and Dynamic Quorums]] — Stake-weighted voting power and WHEAT/AWARE vote weights for geo-replicated BFT

@@ -97,7 +97,7 @@ The trouble is that copies drift. A message is lost, a replica is slow, a networ
 
 *If every write reaches $W$ replicas and every read asks $R$ of them, and $R + W > N$, then every read set contains at least one replica that saw the latest completed write. This is the core of quorum systems and of consensus.*
 
-Gifford's weighted voting gives each copy some votes and requires that a read quorum $r$ and a write quorum $w$ together exceed the total votes $V$, so "there is a non-null intersection between every read quorum and every write quorum"; version numbers then pick out the newest copy in the read set ([Gifford, 1979](https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/gifford79.pdf)). With one vote per copy:
+Gifford's weighted voting gives each copy some votes and requires that a read quorum $r$ and a write quorum $w$ together exceed the total votes $V$, so "there is a non-null intersection between every read quorum and every write quorum"; version numbers then pick out the newest copy in the read set ([Gifford, 1979](https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/gifford79.pdf)). How to choose the votes, and how to change them as nodes fail, is covered in [[Weighted and Dynamic Quorums]]. With one vote per copy:
 
 $$
 R + W > N
@@ -395,4 +395,5 @@ Open problems worth tracking:
 - [[Anti-Entropy and Repair]] — Hinted handoff, read repair and Merkle-tree repair in detail.
 - [[Cluster Metadata and Routing]] — How coordinators learn replica sets, and Cassandra's epoch-staged ownership changes.
 - [[Erasure Coding]] — Durability from coded fragments instead of full copies, and CRaft's coded Raft log.
+- [[Weighted and Dynamic Quorums]] — Gifford's votes in depth, dynamic voting and run-time reweighting.
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.
