@@ -365,7 +365,7 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 - [[Paxos]] and [[Raft]] — the ballot structure SCP's prepare and commit phases mirror.
 - [[Reconfiguration]] — membership change when everyone shares one configuration.
 - [[Wide-Area Consensus]] — consensus across independent sites and regions.
-- [[Leaderless Consensus]] and [[Asynchronous Consensus]] (planned) — DAG-based and randomized protocols that asymmetric trust is now being grafted onto.
+- [[Leaderless Consensus]] and [[Asynchronous Consensus]] — DAG-based and randomized protocols that asymmetric trust is now being grafted onto.
 - [[Failure Models]] — partial synchrony and Byzantine faults.
 - [[Formal Methods in Practice]] — verifying quorum properties and protocols.
 - [[Gossip and Membership]] — how nodes learn who else exists.

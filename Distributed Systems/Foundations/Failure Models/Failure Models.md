@@ -180,7 +180,7 @@ The proof idea, in plain English:
 
 *In plain English: because a crashed process and a slow one are indistinguishable, any protocol that waits for a process can be stalled forever, and any protocol that doesn't wait can be pushed into disagreement. A protocol must give up either guaranteed termination or the assumption of pure asynchrony.*
 
-What FLP does **not** rule out, as the paper itself notes: randomized protocols that terminate with probability 1, models with realistic timing assumptions, and consensus when processes are dead from the start rather than dying mid-run.
+What FLP does **not** rule out, as the paper itself notes: randomized protocols that terminate with probability 1 ([[Asynchronous Consensus]]), models with realistic timing assumptions, and consensus when processes are dead from the start rather than dying mid-run.
 
 #### **Partial Synchrony and How Real Protocols Escape FLP**
 Every practical consensus protocol uses the partial synchrony escape:
@@ -336,3 +336,4 @@ Open problems worth tracking:
 - [[Fault Injection and Chaos Engineering]] — Injecting the faults a model claims to tolerate, in tests and in production.
 - [[Partial Failure in Shared Memory]] — Partial failure when machines share memory: a crashed host leaves locks, half-done updates and lost cache lines behind in CXL and RDMA pools.
 - [[Fleet Health and Hardware Screening]] — Finding and removing the hardware that produces these faults before it fails a job.
+- [[Asynchronous Consensus]] — Randomized protocols (Ben-Or, QuePaxa) that escape FLP with coins instead of timeouts.

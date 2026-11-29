@@ -266,3 +266,4 @@ Open problems:
 - [[Weighted and Dynamic Quorums]] — Stake-weighted voting power and WHEAT/AWARE vote weights for geo-replicated BFT
 - [[Heterogeneous Quorum Systems]] — BFT where each node chooses whom it trusts: Stellar's federated Byzantine agreement and its successors
 - [[Proof-of-Stake Consensus]] — BFT with votes weighted by stake: CometBFT, Ethereum's Casper FFG, slashing and accountable safety
+- [[Asynchronous Consensus]] — Randomized asynchronous BFT: Bracha, HoneyBadgerBFT, Dumbo, DAG-Rider and Tusk

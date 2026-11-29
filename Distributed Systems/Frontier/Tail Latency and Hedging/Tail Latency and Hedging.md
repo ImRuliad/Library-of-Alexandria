@@ -498,3 +498,4 @@ Open problems:
 - [[Fair LLM Serving]] — Per-token latency bounds for tenants sharing a batched LLM server.
 - [[Fault Injection and Chaos Engineering]] — Injecting slowness to test tail tolerance; FIS gray-failure scenarios and Xinda.
 - [[Collective Communication]] — Lockstep group operations where hedging cannot help and one straggler stalls everyone.
+- [[Asynchronous Consensus]] — QuePaxa applies hedging to consensus: backup proposers start after a delay instead of waiting on a timeout.

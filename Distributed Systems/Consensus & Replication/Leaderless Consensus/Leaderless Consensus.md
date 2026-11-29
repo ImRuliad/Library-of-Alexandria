@@ -531,3 +531,4 @@ Open problems worth tracking:
 - [[AI-Assisted Protocol Design]] — KCensus synthesis, the agent-designed A-GREEMENT and the Lean proofs that found bugs in EPaxos Revisited.
 - [[Flexible Quorums]] — Fast Flexible Paxos and the minimal overlaps between phase 1 and fast quorums.
 - [[Scaling Replicated State Machines]] — Keeping one leader but moving everything except ordering off it; ISS's multi-leader log.
+- [[Asynchronous Consensus]] — Randomized leaderless protocols (Rabia, QuePaxa, DAG-Rider) that terminate without timeouts.

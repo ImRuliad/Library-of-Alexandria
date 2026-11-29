@@ -444,3 +444,4 @@ Open problems worth tracking:
 - [[Erasure Coding]] — CRaft, which stores coded fragments of each log entry and falls back to full copies.
 - [[Reconfiguration]] — Membership changes across Raft, Paxos variants and production systems.
 - [[Scaling Replicated State Machines]] — Batching, HovercRaft's multicast and reply offload, Multi-Raft overhead, and erasure-coded Raft.
+- [[Asynchronous Consensus]] — QuePaxa and RACS: hedged proposers or a randomized fallback instead of election timeouts.

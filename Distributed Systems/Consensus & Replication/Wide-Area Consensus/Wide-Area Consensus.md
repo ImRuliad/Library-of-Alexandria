@@ -322,7 +322,7 @@ GLOBAL tables are worth a closer look because they flip the usual trade. A write
 
 etcd's guidance: set the heartbeat "around round-trip time between members," and election timeouts "at least 10 times the round-trip time." It gives 130 ms as "a reasonable round-trip time for the continental United States" and 350 to 400 ms between the US and Japan, and caps the election timeout at 50 s for globally distributed clusters ([etcd tuning](https://etcd.io/docs/v3.6/tuning)). With a 400 ms round trip, a 4 s election timeout means at least 4 s without writes after a leader dies, and a too-tight timeout causes elections on ordinary latency spikes ([[Gray and Fail-Slow Failures]]).
 
-Cloudflare's stated reason for building Meerkat on QuePaxa rather than Raft is exactly this: with Raft, writes stall until a new leader is elected and timeouts are hard to tune when latency varies, whereas QuePaxa is leaderless in the sense that any replica can drive consensus, so "all replicas can perform writes at all times, and progress is never halted due to a timeout." Decisions usually take one to three round trips, and "proposal decision latency is proportional to the latency between some majority of replicas" ([Larisch, Halley, Leite, Cloudflare, Jul 2026](https://blog.cloudflare.com/meerkat-introduction)).
+Cloudflare's stated reason for building Meerkat on QuePaxa ([[Asynchronous Consensus]]) rather than Raft is exactly this: with Raft, writes stall until a new leader is elected and timeouts are hard to tune when latency varies, whereas QuePaxa is leaderless in the sense that any replica can drive consensus, so "all replicas can perform writes at all times, and progress is never halted due to a timeout." Decisions usually take one to three round trips, and "proposal decision latency is proportional to the latency between some majority of replicas" ([Larisch, Halley, Leite, Cloudflare, Jul 2026](https://blog.cloudflare.com/meerkat-introduction)).
 
 ## ***Where It Is Now***
 ---
@@ -419,3 +419,4 @@ Cloudflare's stated reason for building Meerkat on QuePaxa rather than Raft is e
 - [[Byzantine Fault Tolerance]] — wide-area BFT and DAG-based protocols.
 - [[Time and Clocks]] and [[Clock Synchronization]] — why GLOBAL tables' write latency tracks clock error.
 - [[Locality-Aware Data Placement]] (planned) and [[Heterogeneous Quorum Systems]] — when each site picks its own quorums.
+- [[Asynchronous Consensus]] — how QuePaxa, the protocol under Cloudflare's Meerkat, makes progress without leader timeouts.
