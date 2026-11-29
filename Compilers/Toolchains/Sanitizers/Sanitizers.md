@@ -665,3 +665,4 @@ xychart-beta
 - [[Stack Unwinding and Exception Tables]] — The unwinding every sanitizer report depends on.
 - [[Linear and Uniqueness Types]] — Static ownership that rules out use-after-free at compile time.
 - [[Hardened Allocators and Type Isolation]] — Production allocators that make heap bugs hard to exploit: typed pools, AllocToken, Scudo, GWP-ASan, MiraclePtr.
+- [[Hardened C++ Standard Libraries]] — Bounds checks cheap enough to leave on in production, the spatial counterpart to what ASan finds in testing.

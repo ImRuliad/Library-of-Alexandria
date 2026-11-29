@@ -536,7 +536,7 @@ void g() {
 
 The paper notes that `-ftrivial-auto-var-init=zero` already gives the run-time behavior; what is new is the standard's blessing plus the recommendation to diagnose. Herb Sutter summarizes the effect as: recompiling existing code as C++26 removes this vulnerability category ([Sutter, March 2026](https://herbsutter.com/2026/03/)).
 
-**Library hardening (P3471R4)** makes dozens of bounded operations on `vector`, `span`, `string`, `string_view` and friends check their preconditions in a hardened mode instead of having UB. Sutter's March 2026 report quotes Google's deployment: over 1,000 bugs fixed, 1,000 to 2,000 projected to be prevented per year, a 30% drop in the production segfault rate, about 0.3% average overhead, and only five services opting out; Apple and Google have deployed it across hundreds of millions of lines ([Sutter](https://herbsutter.com/2026/03/)).
+**Library hardening (P3471R4)**, covered in [[Hardened C++ Standard Libraries]], makes dozens of bounded operations on `vector`, `span`, `string`, `string_view` and friends check their preconditions in a hardened mode instead of having UB. Sutter's March 2026 report quotes Google's deployment: over 1,000 bugs fixed, 1,000 to 2,000 projected to be prevented per year, a 30% drop in the production segfault rate, about 0.3% average overhead, and only five services opting out; Apple and Google have deployed it across hundreds of millions of lines ([Sutter](https://herbsutter.com/2026/03/)).
 
 **Profiles** (opt-in sets of safety rules, such as Bjarne Stroustrup's P3984 type-safety profile) did not make C++26 and are C++29 work ([Sutter](https://herbsutter.com/2026/03/)).
 
@@ -645,3 +645,4 @@ Open problems:
 - [[Floating-Point Semantics]] — `nnan` and `ninf` make NaNs and infinities `poison`, floating point's version of UB.
 - [[Concurrency Memory Models]] — Data races as UB, atomics, happens-before and the out-of-thin-air problem.
 - [[Mechanized Language Specifications]] — Executable semantics that make UB explicit: MiniRust's per-step UB check, K's C11 undefinedness semantics, Cerberus.
+- [[Hardened C++ Standard Libraries]] — Turning the commonest library UB (out-of-bounds `operator[]`, empty `optional`) into a production check; C++26 hardened preconditions.

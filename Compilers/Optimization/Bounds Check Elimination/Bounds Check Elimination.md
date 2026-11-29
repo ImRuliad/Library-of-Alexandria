@@ -116,7 +116,7 @@ Semantically, each iteration does two checks: `0 <= i < a.length` and `0 <= i < 
 
 The lost optimizations dominate. In the HotSpot measurement below, the checks themselves are a handful of instructions, but leaving them inside the loop costs a 5.3x slowdown because the loop stops being vectorized.
 
-The other half of the problem is that unsafe languages are being asked to add checks. Google's hardened libc++ and C++26's standard library hardening both put bounds checks on `operator[]` and friends in C++, and they are only acceptable because the compiler can remove most of them ([Google](https://security.googleblog.com/2024/11/retrofitting-spatial-safety-to-hundreds.html)). BCE is now as much about making C++ safe as about making Java fast.
+The other half of the problem is that unsafe languages are being asked to add checks. Google's hardened libc++ and C++26's standard library hardening (see [[Hardened C++ Standard Libraries]]) both put bounds checks on `operator[]` and friends in C++, and they are only acceptable because the compiler can remove most of them ([Google](https://security.googleblog.com/2024/11/retrofitting-spatial-safety-to-hundreds.html)). BCE is now as much about making C++ safe as about making Java fast.
 
 ## ***Foundations***
 ---
@@ -520,4 +520,5 @@ Wasmtime's default 4 GiB reservation plus a 32 MiB guard "allows eliminating alm
 - [[Translation Validation]] — Checking that an optimizer's removal of a check was sound.
 - [[Monomorphization]] — Specialization that exposes constant lengths to the prover.
 - [[On-Stack Replacement]] — Entering an optimized, check-free loop mid-execution.
+- [[Hardened C++ Standard Libraries]] — The checks C++ now ships in production, and a measured case where one blocks vectorization.
 - [[Spectre Mitigations in Compilers]] — Why a kept check can still be speculated past, and the masking and load-hardening fixes compilers emit.
