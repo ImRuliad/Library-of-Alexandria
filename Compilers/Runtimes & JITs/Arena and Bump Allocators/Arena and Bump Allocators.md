@@ -413,3 +413,4 @@ Two trends stand out. Systems languages are making arenas *composable*: thread-s
 - [[Intermediate Representations]] — Where pointer-based and index-based IR designs differ.
 - [[Memory Allocators]] — The OS and `malloc` side: buddy, slab, glibc, jemalloc, tcmalloc, mimalloc.
 - [[Data Layout Optimization]] — Automatic pool allocation and allocator hints that place related objects together.
+- [[Hardened Allocators and Type Isolation]] — Allocators that group objects by type for security rather than by lifetime for speed.

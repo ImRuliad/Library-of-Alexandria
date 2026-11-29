@@ -83,7 +83,7 @@ The answer since the 1970s is to route every theorem through one small program w
 |---|---|---|
 | Elaborator or tactic bug | A tactic builds an ill-typed term | Kernel re-checks every term |
 | Kernel logic bug | Missing check on nested inductives (Lean, July 2026) | Small kernel, independent kernels, verified kernels |
-| Bug below the kernel | Miscompiled kernel, bignum library error, memory corruption | Verified compilation, hardened allocators, kernels in other languages |
+| Bug below the kernel | Miscompiled kernel, bignum library error, memory corruption | Verified compilation, [[Hardened Allocators and Type Isolation\|hardened allocators]], kernels in other languages |
 | Unsound "trust me" extensions | `native_decide`, `native_compute`, axioms | Axiom audits, separate checkers that refuse them |
 | Wrong statement | Theorem proved, but not the one intended | Human review, statement comparison (`comparator`) |
 

@@ -244,3 +244,4 @@ Open problems:
 - [[eBPF]]: a heavy user of `kmalloc_nolock()`.
 - [[Processes and Threads]]: per-thread caches in user-space allocators.
 - [[Hardware Memory Safety]]: allocators that set MTE tags and retag freed memory.
+- [[Hardened Allocators and Type Isolation]]: hardened and type-segregated allocators (Scudo, PartitionAlloc, xzone malloc, typed kmalloc partitions).

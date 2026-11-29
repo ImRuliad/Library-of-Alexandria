@@ -418,3 +418,4 @@ These shrink what a compromised or malicious process can reach in the first plac
 - [[Device Drivers and the Driver Model]] — Where most kernel bugs live.
 - [[Kernel Observability and Tracing]] — Finding and debugging the bugs.
 - [[LLVM]] — The compiler behind kCFI, `__counted_by` and allocation tokens.
+- [[Hardened Allocators and Type Isolation]] — Allocation tokens, typed allocators and their user-space counterparts in detail.

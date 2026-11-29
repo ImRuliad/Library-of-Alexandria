@@ -240,7 +240,7 @@ Intel's **Linear Address Masking** (Linux 6.4), Arm's Top Byte Ignore and RISC-V
 
 | Platform | What shipped | Source |
 |---|---|---|
-| Apple (Sep 2025) | **Memory Integrity Enforcement**: Enhanced MTE in always-on synchronous mode, plus typed allocators (`kalloc_type`, xzone malloc) and tag confidentiality against speculative tag leaks; covers the kernel and over 70 processes on iPhone 17 (A19), later M5 Macs | [Apple Security](https://security.apple.com/blog/memory-integrity-enforcement/) |
+| Apple (Sep 2025) | **Memory Integrity Enforcement**: Enhanced MTE in always-on synchronous mode, plus [[Hardened Allocators and Type Isolation\|typed allocators]] (`kalloc_type`, xzone malloc) and tag confidentiality against speculative tag leaks; covers the kernel and over 70 processes on iPhone 17 (A19), later M5 Macs | [Apple Security](https://security.apple.com/blog/memory-integrity-enforcement/) |
 | Android 13+ / Pixel 8–10 | Per-app opt-in (`memtagMode`), developer option for full MTE | [Project Zero](https://googleprojectzero.blogspot.com/2023/11/first-handset-with-mte-on-market.html) |
 | Android 16 (Jun 2025) | MTE part of Advanced Protection mode | [9to5Google](https://9to5google.com/2025/06/04/android-16-advanced-protection/) |
 | GrapheneOS | MTE enabled on supported Pixels since 2023 | GrapheneOS project |
