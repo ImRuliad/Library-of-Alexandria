@@ -293,3 +293,4 @@ Open problems worth tracking:
 - [[Cluster Metadata and Routing]] — Meta ranges, PD and the gateway caches that route each request to a leaseholder.
 - [[MVCC and Version Garbage Collection]] — GC windows, protected timestamps and service safe points in these systems.
 - [[Serverless Databases]] — CockroachDB's virtual clusters: stateless SQL nodes per tenant over shared KV.
+- [[Global ID Generation]] — Why these systems default to UUIDv4, unique_rowid(), bit-reversed sequences or AUTO_RANDOM instead of plain sequences.

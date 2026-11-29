@@ -357,3 +357,4 @@ Open problems worth tracking:
 - [[Gray and Fail-Slow Failures]] — A drifting oscillator or a congested sync path is a gray failure.
 - [[Deterministic Simulation Testing]] — Injecting clock skew and jumps on purpose.
 - [[Coordination Services]] — Session leases and timeouts rely on clock rates.
+- [[Global ID Generation]] — Snowflake-style generators that refuse to issue IDs when the clock steps backwards.

@@ -439,3 +439,4 @@ Open problems:
 - [[Deterministic Transactions]] — Cheaper multi-partition writes, and OLLP for index-dependent transactions.
 - [[Bloom and Range Filters]] — The lightweight alternative to indexes in LSMs and lakehouses.
 - [[Lakehouse Table Formats]] — File-level statistics instead of secondary indexes.
+- [[Global ID Generation]] — Primary-key choice (sequential, Snowflake, UUIDv4, UUIDv7) and how it shapes index locality and hotspots.

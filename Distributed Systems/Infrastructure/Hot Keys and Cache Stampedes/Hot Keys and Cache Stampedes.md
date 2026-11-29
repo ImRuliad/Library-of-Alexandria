@@ -382,3 +382,4 @@ Open problems:
 - [[Queueing Theory for Systems]] — Why load near capacity makes recovery so slow.
 - [[Change Data Capture]] — Binlog-driven cache invalidation like Uber's Flux.
 - [[Virtual Actors]] — One actor, one thread: the hot-actor version of a hot key, and Durable Objects' per-object throughput limit.
+- [[Global ID Generation]] — Sequential primary keys as a built-in hot range, and the key schemes that scatter them.

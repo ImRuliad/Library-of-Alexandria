@@ -124,7 +124,7 @@ What goes wrong:
 Bigtable "maintains data in lexicographic order by row key", and "each row range is called a tablet, which is the unit of distribution and load balancing" ([Chang et al.](https://static.usenix.org/event/osdi06/tech/chang/chang_html/index.html)). Applications design keys for locality: Webtable stored `maps.google.com/index.html` under `com.google.maps/index.html`, so all pages from one domain sit in contiguous rows.
 
 - **Good at:** range scans, prefix queries, ordered iteration, and keeping related rows together.
-- **Bad at:** monotonic keys. With a timestamp or auto-increment key, every insert goes to the last range. MongoDB's docs describe exactly this: the chunk whose upper bound is `MaxKey` "receives the majority incoming writes", which "restricts insert operations to the single shard containing this chunk" ([MongoDB docs](https://www.mongodb.com/docs/manual/core/hashed-sharding/)).
+- **Bad at:** monotonic keys. With a timestamp or auto-increment key, every insert goes to the last range. MongoDB's docs describe exactly this: the chunk whose upper bound is `MaxKey` "receives the majority incoming writes", which "restricts insert operations to the single shard containing this chunk" ([MongoDB docs](https://www.mongodb.com/docs/manual/core/hashed-sharding/)). Key schemes that avoid this are covered in [[Global ID Generation]].
 - **Boundaries must adapt:** a fixed set of boundaries goes stale as data grows unevenly, so range-partitioned systems split and merge ranges automatically (see [[#Range Splits and Merges|below]]).
 
 ### Hash Partitioning
@@ -560,3 +560,4 @@ Open problems worth tracking:
 - [[Secondary Indexes]] — Local vs global indexes, transactional and asynchronous maintenance, uniqueness and online index builds.
 - [[Cluster Metadata and Routing]] — How routers learn the current map, epochs that catch stale caches, and staged ownership changes.
 - [[Multi-Tenant Storage QoS]] — Token buckets and admission control for tenants sharing storage, DynamoDB alongside Ceph, CockroachDB and TiDB.
+- [[Global ID Generation]] — Picking keys that don't pile onto the last range: UUIDv4, bit-reversed sequences, AUTO_RANDOM and cached sequences.

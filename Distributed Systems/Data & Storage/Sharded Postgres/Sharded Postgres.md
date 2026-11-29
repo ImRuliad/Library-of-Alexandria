@@ -280,7 +280,7 @@ packet-beta
   54-63: "per-shard sequence mod 1024 (10 bits)"
 ```
 
-Reading an ID tells you its shard without a lookup, and IDs sort roughly by creation time. Each logical shard can mint 1,024 IDs per millisecond, and 41 bits of milliseconds since a custom epoch (Jan 1, 2011 in the post's example) last about 69.7 years ($2^{41}$ ms $\approx 2.2 \times 10^{12}$ ms); the post itself says 41 years, which undercounts. The cost: moving a row to another shard leaves its ID naming the old one, so the shard number in the ID must refer to a *logical* shard that moves as a unit.
+Reading an ID tells you its shard without a lookup, and IDs sort roughly by creation time. Each logical shard can mint 1,024 IDs per millisecond, and 41 bits of milliseconds since a custom epoch (Jan 1, 2011 in the post's example) last about 69.7 years ($2^{41}$ ms $\approx 2.2 \times 10^{12}$ ms); the post itself says 41 years, which undercounts. (The post's code also uses an epoch constant from 24 August 2011, not the January 1 date in its text.) The wider design space, including cached sequences, UUIDv7 and Snowflake worker IDs, is in [[Global ID Generation]]. The cost: moving a row to another shard leaves its ID naming the old one, so the shard number in the ID must refer to a *logical* shard that moves as a unit.
 
 ### Resharding Online
 Shards fill up or get hot, so every mature system can move data while serving traffic. They all follow the same copy, catch up, cut over pattern described in [[Partitioning]]:
@@ -398,3 +398,4 @@ Open problems:
 - [[Change Data Capture]] — The WAL-based catch-up stream used in resharding.
 - [[Hot Keys and Cache Stampedes]] — Hot tenants and keys too big for one shard: caching, coalescing and salting.
 - [[Deterministic Transactions]] — Ordering before execution, another route to cross-shard consistency.
+- [[Global ID Generation]] — Snowflake, cached sequences, UUIDv7 and the other ways to mint IDs across shards.
