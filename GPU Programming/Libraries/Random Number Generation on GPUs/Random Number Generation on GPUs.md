@@ -35,7 +35,7 @@ sources:
   - https://lists.llvm.org/pipermail/mlir-commits/2025-October/138807.html
   - https://arxiv.org/pdf/2610.27313
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -148,7 +148,7 @@ $$z_0 = \sqrt{-2 \ln u_1}\,\cos(2\pi u_2), \qquad z_1 = \sqrt{-2 \ln u_1}\,\sin(
 
 *In words: turn two flat random numbers into a random radius and a random angle; the x and y of that point are two independent bell-curve samples. Example: $u_1 = 0.5$, $u_2 = 0.25$ gives radius $\sqrt{-2\ln 0.5} \approx 1.177$, angle 90°, so $z_0 = 0$ and $z_1 \approx 1.177$.* This is why normals come in pairs, and why Philox's four outputs per call give four floats or two doubles.
 - **Log-normal, Poisson, discrete:** cuRAND's device API has all of these; discrete distributions use a histogram built on the host ([device API](https://docs.nvidia.com/cuda/curand/device-api-overview.html)).
-- **Quasirandom (Sobol'):** not random at all, but low-discrepancy points that fill space evenly; they cut Monte Carlo integration error faster than pseudorandom points. cuRAND offers 32- and 64-bit Sobol', plain and scrambled.
+- **Quasirandom (Sobol'):** not random at all, but low-discrepancy points that fill space evenly; they cut Monte Carlo integration error faster than pseudorandom points. cuRAND offers 32- and 64-bit Sobol', plain and scrambled (see [[Quasi-Monte Carlo on GPUs]]).
 
 ### What It Costs, Worked
 
@@ -359,7 +359,7 @@ Across machines, the guarantee is only as strong as the layout. cuRAND's `LEGACY
 - **Reproducibility is a contract, not a property.** Philox is deterministic given seed, subsequence and offset, but a framework that changes how it assigns counters (a different kernel, fused vs unfused, different unrolling) changes the numbers. Same seed does not mean same results across library versions unless the library promises it.
 - **Seeding mistakes are silent.** Per-thread seeds with subsequence 0, or reusing the same offset in two kernels, produce correlated streams that pass casual checks and bias results.
 - **Issue-slot pressure.** In compute-dense kernels the RNG competes with everything else on the ALU pipes; dropout in attention is the standing example.
-- **Quasirandom is underused.** Sobol' sequences can cut Monte Carlo error substantially but need care with dimensions and scrambling, and most ML code never touches them.
+- **Quasirandom is underused.** Sobol' sequences can cut Monte Carlo error substantially but need care with dimensions and scrambling, and most ML code never touches them ([[Quasi-Monte Carlo on GPUs]]).
 - **Portability.** Counter-based generators are portable by construction (JAX gets identical numbers on CPU, GPU and TPU), but cuRAND and cuRANDDx are NVIDIA-only; AMD's rocRAND/hipRAND mirror the API ([[ROCm and HIP]]). OpenRAND shows a small header-only Philox/Threefry library can run on CUDA, HIP and Kokkos ([OpenRAND](https://arxiv.org/pdf/2310.19925)).
 - **Open question:** whether stochastic rounding in low-precision training pushes GPUs toward a hardware random source, rather than every quantization kernel running its own Philox.
 
@@ -396,4 +396,5 @@ Across machines, the guarantee is only as strong as the layout. cuRAND's `LEGACY
 - [[Warp Specialization]] — Keeping RNG off the critical path in specialized kernels.
 - [[Streams, Events and Async Execution]] — Overlapping RNG with GEMMs on separate streams.
 - [[Deterministic and Batch-Invariant Kernels]] — Run-to-run and GPU-to-GPU determinism.
+- [[Quasi-Monte Carlo on GPUs]] — Sobol' and scrambled Sobol' in cuRAND and cuRANDDx, Gray-code kernels, Owen scrambling and when QMC beats Monte Carlo.
 - [[Stochastic Rounding on GPUs]] — The main consumer of in-kernel random bits in low-precision training: `cvt .rs`, bias vs variance, emulation.
