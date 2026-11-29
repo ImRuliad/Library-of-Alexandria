@@ -7,7 +7,7 @@ tags:
   - correctness
   - floating-point
   - llm-kernels
-status: draft
+status: complete
 sources:
   - https://arxiv.org/abs/2502.10517
   - https://scalingintelligence.stanford.edu/blogs/kernelbenchv01
@@ -167,7 +167,7 @@ timeline
 
 | When | What happened | Why it mattered |
 |---|---|---|
-| 1977 | Freivalds' randomized check: test $C = AB$ by comparing $A(Br)$ with $Cr$ for random $r$ ([Gaussian-variant paper, 2017](https://arxiv.org/abs/1705.10449)) | Verification can be far cheaper than recomputation |
+| 1977 | Freivalds' randomized check (IFIP Congress 77): test $C = AB$ by comparing $A(Br)$ with $Cr$ for random $r$ ([as cited by Ji, Mascagni & Li](https://arxiv.org/abs/1705.10449)) | Verification can be far cheaper than recomputation |
 | 1989 | Dongarra, Du Croz, Duff and Hammarling's Level 3 BLAS tests compare against a gauge-scaled error ([`dblat3.f`](https://github.com/Reference-LAPACK/lapack/blob/master/BLAS/TESTING/dblat3.f)) | The right tolerance rule, used by vendor BLAS testing ever since |
 | 2018 | Higham and Mary's probabilistic rounding-error analysis | Realistic, $\sqrt{n}$-scaled bounds suitable for low precision |
 | Feb 2025 | KernelBench grades LLM kernels on 5 random inputs per problem at fixed shapes ([Ouyang et al.](https://arxiv.org/abs/2502.10517)) | Made LLM kernel generation measurable, and made its checker a target |
@@ -331,7 +331,7 @@ Element-wise checks break down in two places:
 
 #### **Cheap Algebraic Checks: Freivalds**
 
-Recomputing a large GEMM in FP64 to check it can cost more than the kernel. Freivalds' method checks $C = AB$ with a random vector $r$: compute $A(Br)$ and $Cr$, two matrix-vector products, $O(n^2)$ work instead of $O(n^3)$. Over exact arithmetic a wrong $C$ survives one trial with probability at most $\tfrac12$; with floating point, the comparison needs a norm-based threshold ([Gaussian variant, 2017](https://arxiv.org/abs/1705.10449)). Kernel Contracts measured a Freivalds-style verifier at 0.48% overhead on an H100 for FP32, $n = 32{,}768$, but it only reliably caught a single corrupted element when the corruption was at least 1.5× its norm threshold ([Veit](https://arxiv.org/abs/2604.22032)). It is a good runtime guard against gross faults, not a substitute for element-wise checks in a benchmark.
+Recomputing a large GEMM in FP64 to check it can cost more than the kernel. Freivalds' method checks $C = AB$ with a random vector $r$: compute $A(Br)$ and $Cr$, two matrix-vector products, $O(n^2)$ work instead of $O(n^3)$. Over exact arithmetic a wrong $C$ survives $k$ independent trials with probability at most $2^{-k}$. With floating point the two vectors only agree up to round-off, so the comparison needs a tolerance; Ji, Mascagni and Li model it as an $\varepsilon$ on the order of machine epsilon and bound the resulting false-positive rate for Gaussian random vectors ([Ji, Mascagni & Li](https://arxiv.org/abs/1705.10449)). Kernel Contracts measured a Freivalds-style verifier at 0.48% overhead on an H100 for FP32, $n = 32{,}768$, but it only reliably caught a single corrupted element when the corruption was at least 1.5× its norm threshold ([Veit](https://arxiv.org/abs/2604.22032)). It is a good runtime guard against gross faults, not a substitute for element-wise checks in a benchmark.
 
 #### **Measuring the Checker: Mutation Analysis**
 
@@ -419,7 +419,7 @@ Open problems:
 - [A New Approach to Probabilistic Rounding Error Analysis (Higham & Mary, 2018)](https://eprints.maths.manchester.ac.uk/2673/1/paper.pdf)
 - [Reference BLAS Level 3 test program `dblat3.f` (Dongarra, Du Croz, Duff, Hammarling, 1989)](https://github.com/Reference-LAPACK/lapack/blob/master/BLAS/TESTING/dblat3.f)
 - [PyTorch `assert_close` default tolerances (source)](https://github.com/pytorch/pytorch/blob/main/torch/testing/_comparison.py)
-- [Gaussian Variant of Freivalds' Algorithm (2017)](https://arxiv.org/abs/1705.10449)
+- [Gaussian Variant of Freivalds' Algorithm (Ji, Mascagni & Li)](https://arxiv.org/abs/1705.10449)
 
 **Tools and incidents**
 - [Compute Sanitizer: memory initialization and synchronization checks (NVIDIA, 2023)](https://developer.nvidia.com/blog/efficient-cuda-debugging-memory-initialization-and-thread-synchronization-with-nvidia-compute-sanitizer)
