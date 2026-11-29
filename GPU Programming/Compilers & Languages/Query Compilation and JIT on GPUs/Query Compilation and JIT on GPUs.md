@@ -42,7 +42,7 @@ sources:
   - https://arxiv.org/pdf/2607.07632
   - https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/ADMS/ADMS26_2.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -96,7 +96,7 @@ Three things go wrong without specialization:
 
 - **Intermediates.** Each kernel boundary is a write and a read of a full column or a bitmap. Fewer kernels also means less memory: cuDF's JIT path processed about **30% more data** before hitting the GH200's memory limit because it materialized fewer intermediates ([NVIDIA](https://developer.nvidia.com/blog/efficient-transforms-in-cudf-using-jit-compilation/)).
 - **Worst-case registers.** A generic kernel that interprets any expression must reserve registers for the worst case; a kernel compiled for one expression allocates only what it needs, raising [[Occupancy and Latency Hiding|occupancy]] ([NVIDIA](https://developer.nvidia.com/blog/efficient-transforms-in-cudf-using-jit-compilation/)).
-- **Kernel explosion.** Precompiling every combination of types, operators and options grows binaries without bound. PyTorch moved rare elementwise ops to runtime compilation partly to shrink CUDA context by 37.5 MB ([Jiterator, 2022](https://dev-discuss.pytorch.org/t/keeping-pytorchs-ops-maintainable-the-jiterator/468)); cuFFT and cuVS link kernel fragments at runtime for the same reason ([nvJitLink](https://developer.nvidia.com/blog/cuda-12-0-compiler-support-for-runtime-lto-using-nvjitlink-library), [cuVS](https://docs.nvidia.com/cuvs/developer-guide/link-time-optimization)). See also [[Instruction Cache and Code Size on GPUs]].
+- **Kernel explosion.** Precompiling every combination of types, operators and options grows binaries without bound. PyTorch moved rare elementwise ops to runtime compilation partly to shrink the CUDA context: jiterating them alone cut PyTorch's initial context size by 3%, and together with other work since December 2021 the native kernels' context shrank by 7% (37.5 MB) ([Jiterator, Jan 2022](https://dev-discuss.pytorch.org/t/keeping-pytorchs-ops-maintainable-the-jiterator/468)); cuFFT and cuVS link kernel fragments at runtime for the same reason ([nvJitLink](https://developer.nvidia.com/blog/cuda-12-0-compiler-support-for-runtime-lto-using-nvjitlink-library), [cuVS](https://docs.nvidia.com/cuvs/developer-guide/link-time-optimization)). See also [[Instruction Cache and Code Size on GPUs]].
 
 The catch is the bill. In a 2023 study, HeavyDB's optimization plus compilation plus transfer on a cold run of TPC-H Q21 at SF16 exceeded the GPU execution itself, and its warm-run overheads were "not negligible" either ([Cao et al.](https://arxiv.org/pdf/2302.00734)).
 
