@@ -466,6 +466,7 @@ Open problems:
 - [[Failure Models]] — Independent vs correlated failures behind durability claims.
 - [[Gray and Fail-Slow Failures]] — Slow disks that turn reads into degraded reads.
 - [[Raft]] — The log that CRaft codes.
+- [[Scaling Replicated State Machines]] — Coded log entries as one way to cut leader bandwidth, including Rafture (2026).
 - [[Paxos]] — RS-Paxos and quorum intersection with coded fragments.
 - [[Witness Replicas]] — Another way to keep quorums without full copies everywhere.
 - [[Byzantine Fault Tolerance]] — The threat model for PeerDAS and Walrus.

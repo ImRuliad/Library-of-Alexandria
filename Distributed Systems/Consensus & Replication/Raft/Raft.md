@@ -391,7 +391,7 @@ Open problems worth tracking:
 - **Partial and gray failures.** Raft assumes a link either works or doesn't. Partial partitions and fail-slow nodes cause election storms and stuck leaders ([Cloudflare](https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world)); PreVote and CheckQuorum help but aren't a full answer. See [[Gray and Fail-Slow Failures]] and [[Failure Models]].
 - **Correct leases.** LeaseGuard and CockroachDB's leader leases are 2026 answers to a part of Raft that was underspecified for a decade ([Davis et al.](https://arxiv.org/html/2512.15659v2)).
 - **The implementation gap.** Snapshots, transfers, membership changes and async I/O paths keep breaking safety in real libraries ([Antithesis](https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/)). Simulation testing and TLA+ are becoming standard practice; see [[Formal Methods in Practice]].
-- **Wide-area latency and leader bottlenecks.** One leader and a majority round trip per write are costly across regions; witness replicas, flexible quorums and fast paths each attack part of it. See [[Witness Replicas]], [[Flexible Quorums]] and [[Leaderless Consensus]].
+- **Wide-area latency and leader bottlenecks.** One leader and a majority round trip per write are costly across regions; witness replicas, flexible quorums and fast paths each attack part of it. See [[Witness Replicas]], [[Flexible Quorums]], [[Leaderless Consensus]] and, for the throughput side, [[Scaling Replicated State Machines]].
 - **Crash faults only.** Raft trusts every message. Silent data corruption or a buggy node can break it; see [[Byzantine Fault Tolerance]] and [[Silent Data Corruption]].
 
 ## ***Resources***
@@ -442,3 +442,4 @@ Open problems worth tracking:
 - [[Write-Ahead Logging]] — The local log each replica fsyncs, and what happens when an entry is corrupted.
 - [[Erasure Coding]] — CRaft, which stores coded fragments of each log entry and falls back to full copies.
 - [[Reconfiguration]] — Membership changes across Raft, Paxos variants and production systems.
+- [[Scaling Replicated State Machines]] — Batching, HovercRaft's multicast and reply offload, Multi-Raft overhead, and erasure-coded Raft.

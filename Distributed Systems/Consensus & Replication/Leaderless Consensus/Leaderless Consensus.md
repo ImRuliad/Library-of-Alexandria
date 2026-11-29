@@ -97,7 +97,7 @@ Each fix has its own catch:
 
 | Approach | Where it breaks |
 |---|---|
-| Move the leader near the busiest clients | Helps one region and hurts the others; still one bottleneck |
+| Move the leader near the busiest clients | Helps one region and hurts the others; still one bottleneck (offloading it instead is [[Scaling Replicated State Machines]]) |
 | Shard into many groups with different leaders ([[Partitioning]]) | Helps load, but a transaction across shards now needs [[Distributed Transactions|two-phase commit]] on top |
 | Let every replica lead some slots (Mencius) | The log advances at the speed of the slowest replica |
 | Let any replica propose any command at any time | Two replicas propose different commands for the same slot at once; that collision is the problem leaderless protocols solve |
@@ -529,3 +529,4 @@ Open problems worth tracking:
 - [[Distributed SQL]] — The per-range leader designs that Accord's authors argue against.
 - [[AI-Assisted Protocol Design]] — KCensus synthesis, the agent-designed A-GREEMENT and the Lean proofs that found bugs in EPaxos Revisited.
 - [[Flexible Quorums]] — Fast Flexible Paxos and the minimal overlaps between phase 1 and fast quorums.
+- [[Scaling Replicated State Machines]] — Keeping one leader but moving everything except ordering off it; ISS's multi-leader log.

@@ -252,7 +252,7 @@ The FPaxos benchmark showed the latency side: with 8 replicas, a commit quorum o
 
 *Arrange acceptors in a grid, use rows for one phase and columns for the other. Every row meets every column, but two columns never meet, so different writes can go to different columns.*
 
-Compartmentalized Paxos uses an $r \times w$ grid with $r, w \ge f + 1$: "Every row forms a read quorum, and every column forms a write quorum" ([Whittaker et al.](https://ar5iv.arxiv.org/html/2012.15762)). For $f = 1$, a 2 × 3 grid of six acceptors:
+Compartmentalized Paxos ([[Scaling Replicated State Machines]]) uses an $r \times w$ grid with $r, w \ge f + 1$: "Every row forms a read quorum, and every column forms a write quorum" ([Whittaker et al.](https://ar5iv.arxiv.org/html/2012.15762)). For $f = 1$, a 2 × 3 grid of six acceptors:
 
 | | Column 1 | Column 2 | Column 3 |
 |---|---|---|---|
@@ -440,6 +440,7 @@ Open problems:
 - [[Leaderless Consensus]] — Fast and slow quorums in EPaxos, Atlas and successors.
 - [[Replication]] — Quorum replication and the broader design space.
 - [[Reconfiguration]] — Changing members or announced quorums safely.
+- [[Scaling Replicated State Machines]] — Grid acceptors as one step in compartmentalized Paxos, and quorum reads that skip the leader.
 - [[Weighted and Dynamic Quorums]] — Votes per node and quorums that change at run time: Gifford, dynamic voting, Cabinet, Orca.
 - [[Failure Models]] — Crash, recovery and permanent loss, which the three tolerance numbers separate.
 - [[CAP and PACELC]] — Why the commit round trip sets latency across regions.

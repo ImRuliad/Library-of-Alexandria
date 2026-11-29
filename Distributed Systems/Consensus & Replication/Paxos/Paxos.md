@@ -248,7 +248,7 @@ Why it's safe: a value chosen by any phase 2 quorum is seen by every future phas
 
 | Variant | Changes | Cost |
 |---|---|---|
-| Multi-Paxos | Stable leader; phase 1 once | Leader is a throughput bottleneck and a single point of slowness |
+| Multi-Paxos | Stable leader; phase 1 once | Leader is a throughput bottleneck and a single point of slowness (see [[Scaling Replicated State Machines]]) |
 | Fast Paxos (2006) | Clients send straight to acceptors; 1 round trip when there's no conflict | Needs a larger fast quorum, about three quarters of the nodes; conflicts fall back to a slower recovery |
 | EPaxos (2013) | No leader; any replica commits commands that don't conflict in 1 round trip | Complex dependency tracking and recovery; the original had bugs (see below) |
 | Flexible Paxos (2016) | Different quorum sizes for phase 1 and phase 2 | Harder leader change |
@@ -351,3 +351,4 @@ Open problems worth tracking:
 - [[Formal Methods in Practice]] — TLA+ and proofs for consensus protocols.
 - [[Witness Replicas]] — Cheap voters in Spanner and DynamoDB groups, and Cheap Paxos.
 - [[Reconfiguration]] — Stoppable Paxos, Vertical Paxos, matchmakers and other ways to change members.
+- [[Scaling Replicated State Machines]] — Proxy leaders, acceptor grids, relay trees and quorum reads that lift Multi-Paxos's leader bottleneck.

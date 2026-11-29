@@ -393,7 +393,7 @@ Open problems:
 - **More machines, more failures.** Compartmentalized deployments used 4.33× to 6.66× the machines, which shortens the expected time until $f$ of them fail; the authors rely on fast [[Reconfiguration]] to replace them ([Whittaker et al.](https://vldb.org/pvldb/vol14/p2203-whittaker.pdf)).
 - **Manual tuning.** Choosing what to decouple and how many of each role is done by hand through ablations.
 - **Latency-sensitive workloads.** The paper itself says to pick latency-optimized protocols such as CURP (see [[Leaderless Consensus]]) when latency matters most.
-- **Evaluation scope.** The headline results use $f = 1$ in one availability zone, and compare against an unreplicated server that tolerates no failures.
+- **Evaluation scope.** The headline results use $f = 1$ in one availability zone, and compare against an unreplicated server that tolerates no failures. For very read-heavy, low-skew workloads, the authors note CRAQ (see [[Replication]]) can do better with fewer machines.
 - **Other protocols.** In 2021 the authors described compartmentalizing Raft and EPaxos as work in progress; I found no published result for either.
 - **The single sequencer.** Every single-log design still has one node numbering commands. Going past it means multiple leaders, partitioning, or accepting a partial order, each with its own costs.
 

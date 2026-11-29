@@ -121,7 +121,7 @@ $$
 
 | Approach | Ordering | Typical consequence |
 |---|---|---|
-| **Single leader** (primary-backup, chain head, Raft leader) | The leader assigns each write a position in a log | Clean order; the leader is a bottleneck and needs safe failover |
+| **Single leader** (primary-backup, chain head, Raft leader) | The leader assigns each write a position in a log | Clean order; the leader is a bottleneck (see [[Scaling Replicated State Machines]]) and needs safe failover |
 | **Multi-leader** | Each leader orders its own writes; leaders exchange them | Conflicts between leaders must be detected and resolved |
 | **Leaderless** | No one; each replica applies writes as they arrive | Concurrent writes produce conflicting versions, resolved by timestamps, version vectors or [[CRDTs]] |
 
@@ -396,4 +396,5 @@ Open problems worth tracking:
 - [[Cluster Metadata and Routing]] — How coordinators learn replica sets, and Cassandra's epoch-staged ownership changes.
 - [[Erasure Coding]] — Durability from coded fragments instead of full copies, and CRaft's coded Raft log.
 - [[Weighted and Dynamic Quorums]] — Gifford's votes in depth, dynamic voting and run-time reweighting.
+- [[Scaling Replicated State Machines]] — Lifting the single-leader bottleneck without giving up one log.
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.
