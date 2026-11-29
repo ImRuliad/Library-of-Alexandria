@@ -443,3 +443,4 @@ Open problems:
 - [[Lexing and Parsing]] — The grammar chapter every spec starts with, adapted in Rust's case from the Reference.
 - [[Dependent and Refinement Types]] — Mechanized type theories such as McTT; the same proof techniques at smaller scale.
 - [[Formal Methods in Practice]] — The distributed-systems side: TLA+ specs and conformance checking against implementations, the same "spec as oracle" idea for protocols.
+- [[Binary Lifting and Decompilation]] — Lifters built from ISA specs such as Arm's ASL, and why instruction semantics are a lifter's trusted base.

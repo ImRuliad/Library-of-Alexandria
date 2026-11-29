@@ -403,7 +403,7 @@ The trade-off between the camps:
 
 *Below the IR, the source and target languages differ, so a validator needs a semantics for machine code too. The trick that works in LLVM is to lift the assembly back into IR and reuse Alive2.*
 
-**arm-tv** (Berger et al., OOPSLA 2025) validates LLVM's AArch64 backend in four steps: compile a function with the backend, lift the assembly back to LLVM IR, clean the lifted IR with the middle end, and check refinement with a modified Alive2 ([arm-tv](https://www-old.cs.utah.edu/~regehr/papers/arm-tv.pdf)).
+**arm-tv** (Berger et al., OOPSLA 2025) validates LLVM's AArch64 backend in four steps: compile a function with the backend, lift the assembly back to LLVM IR (see [[Binary Lifting and Decompilation]]), clean the lifted IR with the middle end, and check refinement with a modified Alive2 ([arm-tv](https://www-old.cs.utah.edu/~regehr/papers/arm-tv.pdf)).
 
 ```mermaid
 flowchart LR
@@ -574,3 +574,4 @@ Open problems:
 - [[Verified Lifting]] — Proving a lifted DSL program equal to the legacy loop it replaces, the same per-output check aimed up an abstraction level.
 - [[Mechanized Language Specifications]] — The formal semantics each validator compares source and target against, and how languages are getting them.
 - [[Calling Conventions and ABIs]] — The ABI obligations arm-tv checks at each call.
+- [[Binary Lifting and Decompilation]] — How lifters model machine state as IR, and how lifters themselves are validated.

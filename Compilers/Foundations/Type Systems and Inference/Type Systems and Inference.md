@@ -483,3 +483,4 @@ Open problems:
 - [[Flow-Sensitive Borrow Checking]] — Rust's region inference and borrow checking, from NLL to Polonius.
 - [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.
 - [[Linear and Uniqueness Types]] — Substructural types: dropping contraction and weakening to track ownership, moves and in-place update.
+- [[Binary Lifting and Decompilation]] — Type inference run backwards on machine code: Retypd's subtyping constraints and learned type recovery.

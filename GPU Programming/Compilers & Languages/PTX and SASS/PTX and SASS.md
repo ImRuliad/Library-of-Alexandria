@@ -422,3 +422,4 @@ Open problems:
 - [[Constant Memory and the Constant Caches]] — `c[bank][offset]` operands, `LDC` and the constant banks behind them.
 - [[CUDA Binary Compatibility and Fatbins]] — What a fatbin holds, how the driver picks an image, JIT caching and driver/toolkit compatibility.
 - [[GPU Microbenchmarking]] — Timing single PTX and SASS instructions, and why studies check the disassembly.
+- [[Binary Lifting and Decompilation]] — NVLift and CuLifter lift SASS back to LLVM IR, recovering types from the untyped register file.

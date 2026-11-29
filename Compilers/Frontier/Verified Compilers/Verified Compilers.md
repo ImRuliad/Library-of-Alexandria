@@ -352,7 +352,7 @@ Its limits are typical: it covers LLVM 11's sequential core (no `invoke`, `switc
 seL4's functional-correctness proof is about C. Sewell, Myreen and Klein closed the gap to the binary without a verified compiler ([PLDI 2013](https://www.cl.cam.ac.uk/~mom22/pldi13.pdf)):
 
 1. The C source goes into Isabelle/HOL through the same parser the kernel proof uses, then into a graph language.
-2. The ARM binary from **unmodified gcc 4.5.1** is decompiled into HOL4 by a proof-producing, stack-aware decompiler, into the same graph language.
+2. The ARM binary from **unmodified gcc 4.5.1** is decompiled into HOL4 by a proof-producing, stack-aware decompiler (compare the unverified ones in [[Binary Lifting and Decompilation]]), into the same graph language.
 3. A refinement proof is split per function and discharged by SMT solvers (Z3, SONOLAR) over arrays and bit-vectors.
 
 | | `gcc -O1` | `gcc -O2` |
@@ -531,3 +531,4 @@ Open problems as of late 2026:
 - [[Reproducible Builds]] — Trusting trust, diverse double-compiling and full-source bootstrapping: other ways to trust a compiler binary.
 - [[Mechanized Language Specifications]] — Mechanized source semantics a verified compiler is proved against: SpecTec-generated Wasm, WasmCert, MiniRust, K's C semantics, Sail ISA models.
 - [[Constant-Time Code Generation]] — Constant-time-preserving CompCert and Jasmin: compilers proven not to add timing leaks.
+- [[Binary Lifting and Decompilation]] — Lifting and decompiling machine code, the unverified relative of seL4's proof-producing decompiler.

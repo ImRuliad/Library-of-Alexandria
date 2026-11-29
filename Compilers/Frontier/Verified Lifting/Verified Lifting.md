@@ -171,7 +171,7 @@ timeline
 | Year | Work | What it added |
 |---|---|---|
 | 2013 | [QBS](https://homes.cs.washington.edu/~akcheung/papers/pldi13.html), Cheung, Solar-Lezama, Madden (PLDI) | Synthesize invariants and postconditions in a theory of ordered relations, then read SQL off the postcondition. 75 fragments from over 120k lines of open-source Java. |
-| 2015 | [Helium](https://projects.csail.mit.edu/helium), Mendis et al. (PLDI) | Lifting from *binaries* via dynamic traces to Halide. IrfanView kernels gained 4.97x. Its project page claims no equivalence proof, which is the gap STNG closed. |
+| 2015 | [Helium](https://projects.csail.mit.edu/helium), Mendis et al. (PLDI) | Lifting from *binaries* via dynamic traces to Halide (see [[Binary Lifting and Decompilation]]). IrfanView kernels gained 4.97x. Its project page claims no equivalence proof, which is the gap STNG closed. |
 | 2016 | [STNG](https://homes.cs.washington.edu/~akcheung/papers/pldi16.html), Kamil, Cheung, Itzhaky, Solar-Lezama (PLDI) | Coined the pattern: CEGIS finds a summary in a predicate language plus a proof; summaries compile to Halide. Median 4.1x, up to 24x. |
 | 2018 | [Casper](https://ar5iv.labs.arxiv.org/html/1801.09802), Ahmad and Cheung (SIGMOD) | A MapReduce summary IR, a data-transfer cost model to pick among equivalent summaries, and runtime switching between versions. 82 of 101 fragments across 55 benchmarks; up to 48.2x. |
 | 2019 | [Dexter](https://par.nsf.gov/servlets/purl/10184393), Ahmad, Ragan-Kelley, Cheung, Kamil (TOG) | Staged search (output region, then traversal, then computation) with Sketch, Hoare-style VCs checked by Z3. 264 of 353 Photoshop functions. |
@@ -445,3 +445,4 @@ Sources: as cited in [[#How We Got Here|How We Got Here]]; DL operators from [Zh
 - [[LLVM]] — MetaLift's front end reads LLVM IR.
 - [[AI Accelerators]] — Gemmini and Gaudi, two of Tenspiler's targets.
 - [[Formal Methods in Practice]] — The SMT solvers (Z3, cvc5) the proofs run on.
+- [[Binary Lifting and Decompilation]] — Lifting machine code back to IR or C; Helium's trace-based pipeline and the machine-level lifters.

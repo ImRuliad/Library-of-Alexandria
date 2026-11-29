@@ -480,3 +480,4 @@ quadrantChart
 - [[RL for Reasoning]] — RL with verifiable rewards, where these hacks are learned.
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch hacks, and why the monitor must stay out of the reward.
 - [[Verified Compilers]] — Moving trust into a small checked core.
+- [[Binary Lifting and Decompilation]] — Re-executability on shipped tests overstating LLM decompilers' correctness.

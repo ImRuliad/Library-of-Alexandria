@@ -554,3 +554,4 @@ Open problems as of late 2026:
 - [[Mechanized Language Specifications]] — Executable specs (KCC, Cerberus, MiniRust, SpecTec's interpreter) as differential-testing oracles.
 - [[Correctly Rounded Math Libraries]] — Correctly rounded functions give floating-point tests an exact oracle instead of a tolerance.
 - [[Floating-Point Error Analysis Tools]] — Sound error bounds as a stronger oracle than fixed tolerances.
+- [[Binary Lifting and Decompilation]] — Differential fuzzing of decompilers (BIN2WRONG) and formal validation of lifters.
