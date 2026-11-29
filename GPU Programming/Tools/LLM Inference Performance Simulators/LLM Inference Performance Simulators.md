@@ -14,7 +14,7 @@ aliases:
   - Vidur
   - AIConfigurator
   - Serving Configuration Search
-status: draft
+status: complete
 sources:
   - https://arxiv.org/html/2405.05465v1
   - https://www.microsoft.com/en-us/research/publication/vidur-a-large-scale-simulation-framework-for-llm-inference/
@@ -220,7 +220,7 @@ Vidur sorts operators into three groups ([Vidur](https://arxiv.org/html/2405.054
 - **Sequence-level operators** (attention) also depend on each request's context length. A batch of prefills is approximated by one prefill whose length is the square root of the sum of squared prompt lengths, because prefill attention cost grows with the square of length. Decode attention is modelled by total KV-cache bytes read, since it is memory-bound.
 - **Communication operators** (all-reduce, all-gather, send/receive) are profiled once per topology, independent of the model.
 
-Unprofiled shapes are filled in with random-forest regression. The authors rejected polynomial fits because they miss "non-linear CUDA kernel behavior" from tile and wave quantization, the same steps that [[Analytical GPU Performance Models]] model explicitly.
+Unprofiled shapes are filled in with random-forest regression. The authors rejected polynomial fits because "simple polynomial regression does not capture the non-linear runtime characteristics of CUDA kernels," which come from tile and wave quantization: the same steps that [[Analytical GPU Performance Models]] model explicitly.
 
 Vidur reports under 9% latency error across its range, P95 error up to 3.33% on static workloads, and under 5% on dynamic workloads at 85% of capacity. At 95% of capacity error reaches 12.65% for LLaMA2-7B, which the authors attribute to errors cascading near capacity; the 7B model is also hurt by CPU overhead, which Vidur does not model ([Vidur](https://arxiv.org/html/2405.05465v1)).
 
@@ -237,7 +237,7 @@ In plain words: a kernel takes its roofline time (compute adjusted for partial w
 - $\eta$ is learned per kernel family (GEMM, LM head, prefill attention, decode attention, elementwise) from dimensionless features such as arithmetic intensity, wave count and L2 residency.
 - **Tier A** uses only datasheet peaks and an $\eta$ trained on other GPUs. **Tier B** adds one microbenchmark sweep on the target.
 - Step time is not the sum of kernel times: host-side launch work runs in parallel with the GPU and shows only when it exceeds GPU time. The authors note that an additive model over-counts, "since for small models the host pipeline, not the GPU, bounds the step."
-- Per-kernel error, predicting a held-out GB200 from A100, H200-NVL and L40S: 12.1% (Tier A) and 3.8% (Tier B), against 22.0% and 27.7% for the matching baselines. End-to-end p50 errors: TTFT 15.4% and 14.3%, TPOT 12.8% and 6.2%, throughput 3.0% and 2.7%.
+- Per-kernel error, predicting a held-out GB200 from A100, H200-NVL and L40S: 12.1% (Tier A, against 22.0% for a roofline baseline) and 3.8% (Tier B, against 27.7% for what the authors call "a comparable baseline"). End-to-end p50 errors: TTFT 15.4% and 14.3%, TPOT 12.8% and 6.2%, throughput 3.0% and 2.7%.
 
 ### AIConfigurator - An Operator Database and a Fast Search
 
@@ -348,12 +348,12 @@ The specific blind spots, with the evidence for each:
 |---|---|---|
 | **Host (CPU) overhead** | Small models and short steps are bound by the scheduler and launch path, not the GPU | Vidur's higher 7B error; KernelSight-LM's overlap model ([Vidur](https://arxiv.org/html/2405.05465v1), [KernelSight-LM](https://arxiv.org/html/2606.28565v2)); Frontier calls its own CPU-overhead prediction not yet robust ([Frontier](https://arxiv.org/html/2605.21312v2)) |
 | **Scheduler drift** | A re-implemented scheduler forms different batches than the current engine | 2,800+ vLLM commits in H1 2025 ([Revati](https://arxiv.org/html/2601.00397v1)) |
-| **Operator proxies** | Pricing attention or MoE by token count ignores context lengths and expert routing | 32.6% error on FlashAttention and 21.0% on MoE grouped GEMM; Vidur's attention p95 error 376.1% in Frontier's tests vs 14.2% for Frontier ([Frontier](https://arxiv.org/html/2605.21312v2)) |
+| **Operator proxies** | Pricing attention or MoE by token count ignores context lengths and expert routing | Token-count proxies (Vidur's predictor) gave 32.6% error on FlashAttention and 21.0% on MoE grouped GEMM; Vidur's attention error was 55.4% p50 and 376.1% p95 in Frontier's tests, vs 3.5% and 14.2% for Frontier ([Frontier](https://arxiv.org/html/2605.21312v2)) |
 | **KV-cache budget** | "Total memory minus weights" ignores activations and runtime buffers, so batch sizes are too big | Overestimates KV budget by up to 27.2% and throughput by up to 32.4% ([Frontier](https://arxiv.org/html/2605.21312v2)) |
 | **CUDA Graph padding** | Graphs are captured for fixed batch sizes, so real batches are padded up; ignoring it models eager execution | Frontier matches graph decode speedup within 1.7% once modelled ([Frontier](https://arxiv.org/html/2605.21312v2)); see [[CUDA Graphs]] |
 | **Speculative decoding** | Acceptance rates vary per request and batch | An analytical multi-token-prediction model was off by 27.2 to 66.6% and got the trend wrong on 4 of 5 low-acceptance batches ([Frontier](https://arxiv.org/html/2605.21312v2)) |
 | **Prefix caching** | Cache hits remove prefill work, cutting TTFT | AIConfigurator's defaults assume no cached prefix ([Dynamo docs](https://docs.nvidia.com/dynamo/dev/additional-resources/ai-configurator-reference.md)) |
-| **Disaggregated KV transfer** | Transfer time and contention add to TTFT | AIConfigurator uses a fixed 1.8× TTFT correction; Frontier reports AIConfigurator end-to-end errors up to 200% on decode-heavy disaggregated cases ([AIConfigurator](https://arxiv.org/html/2601.06288v1), [Frontier](https://arxiv.org/html/2605.21312v2)) |
+| **Disaggregated KV transfer** | Transfer time and contention add to TTFT | AIConfigurator uses a fixed 1.8× TTFT correction; Frontier reports AIConfigurator reaching 200.0% end-to-end makespan error on decode-heavy workloads ([AIConfigurator](https://arxiv.org/html/2601.06288v1), [Frontier](https://arxiv.org/html/2605.21312v2)) |
 | **MoE load imbalance** | Hot experts make one GPU the straggler each layer | Emulated by a power-law distribution in AIConfigurator; real routing depends on the data ([[Expert Parallelism and MoE Serving]]) |
 
 Note that the large errors attributed to other tools in the table come from a competitor's paper, on that competitor's testbed and engine version.
