@@ -40,7 +40,7 @@ sources:
   - https://confluent.io/blog/tableflow-is-now-generally-available
   - https://opensource.googleblog.com/2025/08/whats-new-in-iceberg-v3.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -213,7 +213,7 @@ timeline
 ```
 
 - **Databus (LinkedIn).** Kreps describes it as "a log caching abstraction on top of our early Oracle tables", built so search indexes and the social graph could subscribe to database changes ([Kreps, 2013](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)). LinkedIn open-sourced it in February 2013 with the Oracle adapter, saying it captured changes from "multiple sources including Oracle and MySQL" ([LinkedIn, 2013](https://engineering.linkedin.com/data-replication/open-sourcing-databus-linkedins-low-latency-change-data-capture-system)). The same essay calls log extraction "the most log-friendly style of data extraction".
-- **"Turning the database inside out" (2014-15).** Kleppmann argued the replication stream, which is "not part of the public interface" of a database, should become "a first-class citizen in our data architecture", with caches and indexes rebuilt as materialized views: "A materialized view is just a cached subset of the log." He called splitting the database into a log plus derived views "unbundling" ([Kleppmann, 2015](https://martin.kleppmann.com/2015/03/04/turning-the-database-inside-out.html)). This is also the root of [[Stream Processing#Streams, Tables and Incremental Views|incremental view maintenance]].
+- **"Turning the database inside out" (2014-15).** Kleppmann argued the replication stream, which is "not part of the public interface" of a database, should become "a first-class citizen in our data architecture", with caches and indexes rebuilt as [[Materialized Views and Derived Data|materialized views]]: "A materialized view is just a cached subset of the log." He called splitting the database into a log plus derived views "unbundling" ([Kleppmann, 2015](https://martin.kleppmann.com/2015/03/04/turning-the-database-inside-out.html)). This is also the root of [[Stream Processing#Streams, Tables and Incremental Views|incremental view maintenance]].
 - **Debezium (2015 onward).** Red Hat sponsored the open-source project from its start in 2015 ([InfoQ, 2025](https://www.infoq.com/news/2025/02/debezium-joins-commonhaus)); it became the de facto set of Kafka Connect source connectors for MySQL, Postgres, MongoDB, SQL Server, Oracle and others.
 - **DBLog (Netflix).** In production since 2018 and published in 2020, it solved snapshots without locks and was used for Elasticsearch-backed search, database activity logging and Flink-based schema migrations ([DBLog](https://arxiv.org/pdf/2010.12597)). Debezium's later incremental snapshots use the same chunk-and-watermark approach ([Debezium docs](https://debezium.io/documentation/reference/2.2/connectors/postgresql.html); [Morling, 2024](https://www.morling.dev/blog/revisiting-the-outbox-pattern/)).
 - **Exactly-once into Kafka (2022).** KIP-618, shipped in Kafka 3.3 (October 2022), let Kafka Connect write source records and their offsets in one Kafka transaction ([Confluent, 2022](https://www.confluent.io/blog/apache-kafka-3-3-0-new-features-and-updates); [KIP-618](https://cwiki.apache.org/confluence/display/KAFKA/KIP-618:+Exactly-Once+Support+for+Source+Connectors)).
@@ -486,5 +486,5 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[MVCC and Version Garbage Collection]] — Why a stalled slot blocks vacuum, and how CockroachDB and TiCDC hold history with expiring protected timestamps and service safe points.
 - [[Message Queues]] — Queues versus logs as CDC transports; the inbox table on the consuming side.
 - [[Lakehouse Table Formats]] — Iceberg and Delta as CDC destinations; deletion vectors and merge-on-read.
-- [[Incremental View Maintenance]] — Planned: materialized views derived from change streams.
+- [[Materialized Views and Derived Data]] — Server-maintained views, incremental view maintenance, and why async views drift.
 - [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.

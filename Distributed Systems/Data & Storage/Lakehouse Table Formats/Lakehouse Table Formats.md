@@ -47,7 +47,7 @@ sources:
   - https://xtable.apache.org/blog/apache-xtable-0.4.0-release/
   - https://paimon.apache.org/docs/2.0/maintenance/dedicated-compaction
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -435,3 +435,4 @@ Open problems:
 - [[Time and Clocks]] — Monotonic commit timestamps for Hudi's TrueTime-style ordering.
 - [[Streams as Lakehouse Tables]] — Planned: Ursa, Lakestream and Iceberg-native topics in depth.
 - [[Database Branching and Zero-Copy Clones]] — lakeFS, Nessie and table branches pinning files.
+- [[Materialized Views and Derived Data]] — Incremental views built on row tracking and change feeds (Databricks Enzyme), and Iceberg-stored views (Redshift).

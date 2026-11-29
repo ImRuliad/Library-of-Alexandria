@@ -41,7 +41,7 @@ sources:
   - https://blog.cloudflare.com/cloudflare-acquires-arroyo-pipelines-streaming-ingestion-beta/
   - https://risingwave.com/blog/data-streaming-landscape-2026-risingwave/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -177,7 +177,7 @@ The 2017 Flink paper lists three differences from Chandy-Lamport: it targets wea
 
 ### Streams, Tables and Incremental Views
 
-*A stream of changes and a table of current values are two views of one object. Seen that way, a streaming query is a materialized view kept up to date, a problem databases have studied for decades.*
+*A stream of changes and a table of current values are two views of one object. Seen that way, a streaming query is a materialized view kept up to date, a problem databases have studied for decades ([[Materialized Views and Derived Data]]).*
 
 Kreps' log essay already said a table is the result of replaying a changelog ([[Logs and Streaming#The Log as an Abstraction|The Log as an Abstraction]]). The 2026 Dataflow retrospective puts it more strongly: streams and tables are "two representations of the same object with different access semantics", and the core problem was always materialized view maintenance ([Akidau et al., 2026](https://www.vldb.org/pvldb/vol19/p4953-fernandez-moctezuma.pdf)).
 
@@ -534,6 +534,6 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Diskless Streaming]] — Object-storage logs under stream processors.
 - [[Lakehouse Table Formats]] — Iceberg and Paimon as streaming sinks, and the commit-rate ceiling they impose.
 - [[Checkpointing]] — Checkpoint intervals and costs in training clusters, the same trade-off.
-- [[Incremental View Maintenance]] — Planned: DBSP, Differential Dataflow and streaming databases.
+- [[Materialized Views and Derived Data]] — Incremental view maintenance across databases, warehouses and streaming engines; internal consistency of views.
 - [[Incremental Datalog and Differential Dataflow]] — DBSP and differential dataflow applied to recursive program analyses.
 - [[Watermarks and Late Data]] — Planned: watermark generation, idleness and lateness policies in depth.

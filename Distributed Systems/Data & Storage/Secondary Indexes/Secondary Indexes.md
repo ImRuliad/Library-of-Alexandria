@@ -36,7 +36,7 @@ sources:
   - https://www.mongodb.com/docs/manual/tutorial/maintain-uniqueness-in-sharded-clusters/
   - https://docs.citusdata.com/en/v12.0/faq/faq.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -362,7 +362,7 @@ CockroachDB, TiDB and YugabyteDB use variants of this protocol for online `CREAT
 
 Notable recent moves (dates from each vendor's own docs or announcements):
 
-- **Cassandra 5.0 (GA Sep 2024)** made SAI the recommended index type, replacing the original 2i and SASI for most uses ([Cassandra blog](https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Features-Storage-Attached-Indexes.html)). Materialized views are still disabled by default. In 2025 the dev list debated an enhancement proposal for first-class materialized views with a real repair mechanism, and discussion centered on how to compare two copies partitioned by different keys; with [[Leaderless Consensus|Accord]] transactions arriving, transactionally maintained views are now plausible but not shipped.
+- **Cassandra 5.0 (GA Sep 2024)** made SAI the recommended index type, replacing the original 2i and SASI for most uses ([Cassandra blog](https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Features-Storage-Attached-Indexes.html)). Materialized views are still disabled by default. In 2025 the dev list debated an enhancement proposal (CEP-48) for first-class materialized views with a real repair mechanism, and discussion centered on how to compare two copies partitioned by different keys; the proposal passed its vote with repair split out into future work ([[Materialized Views and Derived Data#The Cassandra Repair Debate|The Cassandra Repair Debate]]); with [[Leaderless Consensus|Accord]] transactions arriving, transactionally maintained views are now plausible but not shipped.
 - **TiDB** added global indexes for partitioned tables as an experimental feature in v8.3.0 and made them generally available in v8.4.0 (both 2024). Before them, "primary keys and unique keys had to include all the partition keys"; a `GLOBAL` index lifts that rule ([TiDB docs](https://docs.pingcap.com/tidb/dev/global-indexes/)).
 - **DynamoDB (Nov 2025)** added multi-attribute GSI keys; the eventual-consistency and back-pressure model is unchanged.
 - **Aurora DSQL** builds indexes asynchronously with `CREATE INDEX ASYNC`, fitting its disaggregated, OCC-based design ([[Distributed SQL]]).
@@ -381,7 +381,7 @@ Notable recent moves (dates from each vendor's own docs or announcements):
 
 Open problems:
 
-- **Repairing asynchronous indexes.** Base and index are partitioned by different keys, so you cannot compare them range by range; a full comparison is a cluster-wide join. Cassandra's materialized views have stalled on this for years.
+- **Repairing asynchronous indexes.** Base and index are partitioned by different keys, so you cannot compare them range by range; a full comparison is a cluster-wide join. Cassandra's materialized views have stalled on this for years ([[Materialized Views and Derived Data]]).
 - **Write amplification with many indexes.** Every transactional index adds partitions to the commit. Wide tables with 10 indexes turn single-row updates into 10-plus-partition transactions; deterministic and batched designs ([[Deterministic Transactions]]) may lower the per-index cost.
 - **Low-cardinality and hot index values.** An index on `status` with three values puts every write for `status = 'active'` on one index partition: a [[Hot Keys and Cache Stampedes|hot key]] the base table never had. Global indexes need the same salting and splitting tricks as base data ([[Partitioning]]).
 - **Index lag you can see.** Asynchronous indexes rarely expose *how* stale they are; read-your-writes through a GSI is not available, and applications discover lag by surprise ([[Consistency Models]]).
@@ -437,6 +437,7 @@ Open problems:
 - [[Tail Latency and Hedging]] — The math behind scatter-gather slowness.
 - [[Hot Keys and Cache Stampedes]] — Low-cardinality index values as hot keys, and how to salt or cache them.
 - [[Change Data Capture]] — Deriving indexes and views from a change stream instead of the write path.
+- [[Materialized Views and Derived Data]] — Views beyond indexes: incremental maintenance, Cassandra's view repair debate, declared freshness.
 - [[Deterministic Transactions]] — Cheaper multi-partition writes, and OLLP for index-dependent transactions.
 - [[Bloom and Range Filters]] — The lightweight alternative to indexes in LSMs and lakehouses.
 - [[Lakehouse Table Formats]] — File-level statistics instead of secondary indexes.

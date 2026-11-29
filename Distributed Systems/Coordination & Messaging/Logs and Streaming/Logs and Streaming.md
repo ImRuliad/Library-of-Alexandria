@@ -47,7 +47,7 @@ sources:
   - https://jack-vanlightly.com/blog/2023/4/24/why-apache-kafka-doesnt-need-fsync-to-be-safe
   - https://jack-vanlightly.com/blog/2023/8/17/kafka-kip-966-fixing-the-last-replica-standing-issue
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -524,3 +524,4 @@ Open problems worth tracking:
 - [[Stream Processing]] — Flink, Kafka Streams and Spark on top of the log: watermarks, checkpoints and exactly-once processing.
 - [[Message Queues]] — Per-message-ack queues (SQS, RabbitMQ, share groups) versus offset-tracking logs.
 - [[Write-Ahead Logging]] — The single-node log that Kafka generalizes, and its fsync and group-commit trade-offs.
+- [[Materialized Views and Derived Data]] — Tables and views rebuilt from the log; the derived-data view of the world.

@@ -459,3 +459,4 @@ Open problems worth tracking:
 - [[Gray and Fail-Slow Failures]] — Slow nodes that make repair fall behind.
 - [[Deterministic Simulation Testing]] — Finding repair bugs that need rare timings.
 - [[Set Reconciliation]] — IBLTs, BCH sketches, Rateless IBLTs and range-based reconciliation as alternatives to Merkle trees.
+- [[Materialized Views and Derived Data]] — Why repairing an asynchronous view needs more than base-table repair: orphaned view rows.

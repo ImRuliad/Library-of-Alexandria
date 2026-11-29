@@ -440,3 +440,4 @@ Open problems:
 - [[Formal Methods in Practice]] — F1's model found two production bugs.
 - [[LSM Trees]] — Why ingesting pre-sorted SSTs is the fast path for index backfills.
 - [[Lakehouse Table Formats]] — Schema evolution in table formats downstream.
+- [[Materialized Views and Derived Data]] — Backfilling views, and why changing a view's query usually means a rebuild.
