@@ -235,7 +235,7 @@ Setup: AWS m5.xlarge machines (4 vCPUs) in one availability zone, $f = 1$, in-me
 |---|---|---|
 | MultiPaxos, 3 machines | ~25,000 | Leader |
 | Decouple: 2 proposers, 2 proxy leaders, 3 acceptors, 2 replicas | ~70,000 | Proxy leaders |
-| Scale proxy leaders from 2 to 7 | ~135,000 (plateau) | Replicas, then proxies again |
+| Scale proxy leaders from 2 to 7 | ~135,000 (plateau) | Throughput stops rising |
 | Add a third replica | no gain | Proxy leaders |
 | Scale to 10 proxy leaders (final: 2 proposers, 10 proxies, 2×2 grid, 4 replicas = 20 machines) | ~150,000 | Leader |
 | Unreplicated server, for reference | ~250,000 | — |
