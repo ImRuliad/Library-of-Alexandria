@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/pdf/2610.28917
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -193,7 +193,7 @@ flowchart TD
     Q3 -- no --> M["Blocked algorithm from<br/>batched BLAS kernels<br/>(panel, TRSM, GEMM per step)<br/>or cluster execution on SM90+"]
 ```
 
-The thresholds are rough. cuSolverDx recommends its `Thread` mode "only for dense problems with M x N <= 100" (about 10x10), or N up to 50 for tridiagonal and bidiagonal problems ([cuSolverDx execution operators](https://docs.nvidia.com/cuda/cusolverdx/api/execution_ops.html)). The 2018 MAGMA work covers 32 and under with register kernels ([Abdelfattah et al. 2018](https://icl.utk.edu/files/publications/2018/icl-utk-1057-2018.pdf)). Beyond that, the blocked approach of the 2014 paper takes over.
+The thresholds are rough. cuSolverDx recommends its `Thread` mode "only for dense problems with M x N <= 100" (about 10x10), or N up to 50 for [[Tridiagonal and Banded Solvers on GPUs|tridiagonal]] and bidiagonal problems ([cuSolverDx execution operators](https://docs.nvidia.com/cuda/cusolverdx/api/execution_ops.html)). The 2018 MAGMA work covers 32 and under with register kernels ([Abdelfattah et al. 2018](https://icl.utk.edu/files/publications/2018/icl-utk-1057-2018.pdf)). Beyond that, the blocked approach of the 2014 paper takes over.
 
 | Granularity | Matrix lives in | Parallelism inside one matrix | Best for |
 |---|---|---|---|
@@ -411,5 +411,6 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[CUDA Graphs]] — Cutting launch overhead in multi-kernel batched factorizations.
 - [[ROCm and HIP]] — rocSOLVER and hipSOLVER batched routines.
 - [[Dense LU and Cholesky Factorization on GPUs]] — Single large factorizations with cuSOLVER and MAGMA.
+- [[Tridiagonal and Banded Solvers on GPUs]] — Thomas, cyclic reduction and batched band LU; interleaved Thomas is the tridiagonal case of the interleaved layout.
 - [[Krylov Solvers on GPUs]] — Iterative solvers that use batched blocks as preconditioners, and batched Krylov for many small systems.
 - [[AMD MI300A and APU Programming]] — The MI300A APU behind the rocSOLVER and MAGMA comparisons.
