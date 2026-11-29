@@ -7,7 +7,7 @@ tags:
   - bracha
   - asynchrony
   - erasure-coding
-status: draft
+status: complete
 sources:
   - https://doi.org/10.1016/0890-5401(87)90054-x
   - https://decentralizedthoughts.github.io/2020-09-19-living-with-asynchrony-brachas-reliable-broadcast
@@ -116,7 +116,7 @@ flowchart LR
 Hadzilacos and Toueg's 1994 report fixed the vocabulary that later papers reuse ([as cited by Zhang and Chen, MSR-TR-2008-162](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/msr-tr-2008-162.pdf)):
 
 - **Validity:** if a correct process broadcasts $m$, it eventually delivers $m$.
-- **Integrity:** each message is delivered at most once, and only if it was broadcast.
+- **Integrity:** each message is delivered at most once, and only if it was broadcast. The uniform version applies this to faulty processes too.
 - **Agreement (regular):** if a *correct* process delivers $m$, all correct processes eventually deliver $m$.
 - **Uniform agreement:** if *any* process delivers $m$, even one that crashes right afterward, all correct processes eventually deliver $m$.
 
@@ -305,14 +305,14 @@ Below $4f$, the trick is to be **optimistic**: deliver in two steps when only a 
 | Variant | Faults | Totality | Steps (good case) | Messages | Signatures |
 |---|---|---|---|---|---|
 | Eager relay | Crash | ✓ (regular) | 1 | $O(n^2)$ | No |
-| Gossip | Crash | With high probability | $O(\log n)$ hops | $O(n \log n)$ | No |
+| Gossip | Crash | With high probability | Several hops | A fixed fan-out per node | No |
 | Authenticated echo | $n > 3f$ Byzantine | ✗ | 2 | $O(n^2)$ | No |
 | Signed echo | $n > 3f$ Byzantine | Only if certificate forwarded | 3 | $O(n)$ | Yes |
 | Bracha double-echo | $n > 3f$ Byzantine | ✓ | 3 | $O(n^2)$ | No |
 | Coded (Das et al., MiniCast) | $n > 3f$ Byzantine | ✓ | 3+ | $O(n^2)$, small | Hashes only |
-| Sampled (Guerraoui et al.) | Byzantine, probabilistic | With chosen small failure probability | More | Logarithmic per node | Yes |
+| Sampled (Guerraoui et al.) | Byzantine, probabilistic | With chosen small failure probability | More | Logarithmic per node | – |
 
-Gossip hop and message counts are the usual order-of-magnitude figures for random fan-out, not from one specific paper.
+Gossip follows Kleppmann's description: each node forwards to a fixed number of random peers, so delivery is very likely but not certain ([notes](https://www.cl.cam.ac.uk/teaching/2122/ConcDisSys/dist-sys-notes.pdf)).
 
 ## ***Where It Is Now***
 ---
