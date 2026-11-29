@@ -328,9 +328,9 @@ $$\text{bytes in flight} = \text{bandwidth} \times \text{latency}$$
 
 #### **Worked Example: Bytes in Flight on a B200**
 
-SemiAnalysis measured `cp.async` (LDGSTS) copies on a B200: throughput saturates near 6.6 TB/s at about 32 KiB in flight, baseline latency is about 600 ns, and latency roughly doubles beyond 8 KiB in flight ([Chen & Patel](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)). Their floorsweeping map gives 39 + 35 = 74 enabled TPCs, so 148 SMs.
+SemiAnalysis measured `cp.async` (LDGSTS) copies on a B200: plotting "throughput versus bytes-in-flight per SM", throughput saturates "at around 6.6 TB/s at 32 KiB in flight", with "a baseline latency of ~600 nanoseconds" that "nearly doubles after 8 KiB in flight" ([Chen & Patel](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)). Their tentative floorsweeping map (one GPC split is "still just a guess") gives 39 + 35 = 74 enabled TPCs, so 148 SMs.
 
-Reading 32 KiB as per SM (the sweep varies per-SM settings), Little's law gives the latency at the plateau:
+With 32 KiB in flight on each of 148 SMs, Little's law gives the latency at the plateau:
 
 $$L = \frac{148 \times 32{,}768\ \text{B}}{6.6 \times 10^{12}\ \text{B/s}} = \frac{4.85\ \text{MB}}{6.6\ \text{TB/s}} \approx 735\ \text{ns}$$
 
