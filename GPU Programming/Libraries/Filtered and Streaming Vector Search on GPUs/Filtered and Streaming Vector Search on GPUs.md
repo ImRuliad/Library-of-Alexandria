@@ -9,7 +9,7 @@ tags:
   - streaming
   - cuvs
   - cagra
-status: draft
+status: complete
 sources:
   - https://arxiv.org/html/2506.00812v1
   - https://arxiv.org/pdf/2608.16491
@@ -20,7 +20,10 @@ sources:
   - https://arxiv.org/html/2601.08528v1
   - https://arxiv.org/html/2403.04871v1
   - https://arxiv.org/abs/2105.09613
-  - https://dblp.uni-trier.de/rec/conf/www/GollapudiKSKBRL23.html
+  - https://dcreager.net/papers/Gollapudi2023/
+  - https://docs.rapids.ai/api/cuvs/stable/_sources/indexes/cagra.rst.txt
+  - https://docs.nvidia.com/cuvs/api-reference/python-api-neighbors-cagra
+  - https://api.crossref.org/works/10.1145%2F3654923
   - https://ar5iv.labs.arxiv.org/html/1603.06549
   - https://docs.rapids.ai/api/cuvs/legacy/filtering/
   - https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra
@@ -65,7 +68,7 @@ updated: 2026-11-29
 *Real vector search almost never asks "the nearest vectors, full stop". It asks for the nearest vectors that also pass a filter (this tenant, this label, this date range), over data that keeps changing. Both break the assumptions that make GPU indexes fast, and 2025 to 2026 is when GPU libraries and papers started handling them properly.*
 
 - **Filtering breaks graph search.** A graph index like CAGRA reaches good answers by walking from neighbor to neighbor. If only 1% of vectors pass the filter, most neighbors are forbidden; the walk either wastes work on them or gets stranded in a region with no valid answers. Post-filtering an unfiltered search loses recall, and brute force over the passing set gets slow as that set grows.
-- **The GPU toolbox, late 2026.** NVIDIA's cuVS passes a per-vector **bitset** (or a per-query **bitmap**) into search, and in 2026 added **Bloom** and **Roaring** filters for CAGRA plus user-written filter functions compiled with JIT-LTO ([cuVS releases](https://www.github.com/rapidsai/cuvs/releases)). CAGRA widens its internal search list as the filter gets stricter ([cuVS CAGRA guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra)).
+- **The GPU toolbox, late 2026.** NVIDIA's cuVS passes a per-vector **bitset** (or a per-query **bitmap**) into search, and in 2026 added **Bloom** and **Roaring** filters for CAGRA plus user-written filter functions compiled with JIT-LTO ([cuVS releases](https://www.github.com/rapidsai/cuvs/releases)). CAGRA widens its internal search list as the filter gets stricter ([cuVS CAGRA guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra)) and by default hands the query to pre-filtered brute force once more than 90% of vectors are filtered out ([cuVS CAGRA page](https://docs.rapids.ai/api/cuvs/stable/_sources/indexes/cagra.rst.txt)).
 - **Purpose-built filtered indexes.** **VecFlow** (SIGMOD '26) builds a CAGRA graph per common label over one shared copy of the data and brute-forces rare labels; on an A100 it reached 5M QPS at 90% recall on SIFT-1M and was up to 135x faster than CPU Filtered-DiskANN ([VecFlow](https://arxiv.org/html/2506.00812v1)). For numeric **range** filters, **Garfield**, **FROG**, **GRAB-ANNS** and **BOA** (all 2026) beat CPU range-filter indexes by one to two orders of magnitude.
 - **Streaming updates.** CAGRA was designed for a static dataset; cuVS has `extend`, `merge` and `update_dataset` but no true delete. **GrAND** (PVLDB vol. 20) does batched inserts and in-place deletes entirely on the GPU, with 2.2 to 8.7x the overall throughput of the CPU-GPU hybrid **SVFusion** ([GrAND](https://arxiv.org/pdf/2608.21163)).
 - **The one-line rule.** Very selective filter: brute-force the passing set. Moderate filter: filtered graph search with a wider beam. Many repeated labels: a label-centric index. Numeric ranges: an attribute-aware graph. High churn: tombstone bitset now, repair or merge in batches.
@@ -92,7 +95,7 @@ Why both are hard on a GPU in particular:
 
 | Obstacle | Why it hurts |
 |---|---|
-| Fixed-degree graphs | CAGRA gives every node the same out-degree (default 64) so a warp does fixed work per step ([[Approximate Nearest Neighbor Search on GPUs]]). With a 1% filter, on average 0.64 of those 64 neighbors pass, and the filtered graph falls apart. |
+| Fixed-degree graphs | CAGRA gives every node the same out-degree (`graph_degree`, 64 by default in cuVS's Python API) so a warp does fixed work per step ([[Approximate Nearest Neighbor Search on GPUs]]). With a 1% filter, on average 0.64 of those 64 neighbors pass, and the filtered graph falls apart. |
 | Batch-wide parameters | GPU search runs thousands of queries in lockstep with one beam width. A filter that is easy for one query and hard for the next forces the whole batch to the worst case ([BOA](https://arxiv.org/pdf/2609.16175)). |
 | Per-query filter data | A different allowed-set per query means a different bit array per query. For 100M vectors that is 12.5 MB each (worked out below), which a batch of thousands cannot afford. |
 | Static memory layout | CAGRA stores the graph as a plain $n \times d$ array of neighbor IDs. Adding a node means finding its neighbors and editing other nodes' lists; deleting one leaves dangling edges that must be repaired. |
@@ -123,7 +126,7 @@ $$E[\text{allowed neighbors}] = R \cdot s$$
 
 *In plain English: each node keeps only the edges that land on allowed nodes, so its useful degree shrinks in proportion to the filter.*
 
-Worked example: CAGRA's default degree is $R = 64$.
+Worked example: $R = 64$, the `graph_degree` default in cuVS's Python API ([cuVS Python API](https://docs.nvidia.com/cuvs/api-reference/python-api-neighbors-cagra); the cuVS CAGRA index page lists 32, which halves every number below).
 
 | Selectivity $s$ | Allowed neighbors per node | What happens |
 |---|---|---|
@@ -144,7 +147,7 @@ This is the whole idea behind ACORN (CPU, SIGMOD 2024): build the graph with $M 
 | **Multi-attribute range** | Grid of cells, a graph per cell, cross-cell edges | Garfield, GRAB-ANNS |
 | **Arbitrary predicate** | A bitset or a function evaluated per candidate | cuVS bitset, bitmap, Bloom, Roaring, filter UDF |
 
-Filtered-DiskANN (Gollapudi et al., WWW 2023) is the CPU reference for label filters: a Vamana graph built so that every label's subgraph stays navigable ([dblp](https://dblp.uni-trier.de/rec/conf/www/GollapudiKSKBRL23.html)). Most GPU papers compare against it or against StitchedVamana, its per-label variant.
+Filtered-DiskANN (Gollapudi et al., WWW 2023) is the CPU reference for label filters: two graph algorithms that connect points by both vector geometry and their label sets, one built incrementally (FilteredVamana, which also supports streaming) and one built in batch (StitchedVamana) ([paper record](https://dcreager.net/papers/Gollapudi2023/)). Most GPU papers compare against one of the two.
 
 ### Kinds of Update
 
@@ -244,11 +247,11 @@ Dataset: $n = 10^8$ vectors. Filter: one tenant owning $n_a = 10^6$ of them ($s 
 
 ### Filtered CAGRA in cuVS
 
-cuVS uses in-search filtering for CAGRA: forbidden nodes can still be expanded so the walk passes through them, but they never enter the result list. What changes with the filter:
+cuVS's own docs are candid about where filtered CAGRA fits: it "can work well for moderately small filters", while for filters that remove 80% to 99% of vectors "it is preferred to use brute-force with pre-filtering instead" ([cuVS CAGRA index page](https://docs.rapids.ai/api/cuvs/stable/_sources/indexes/cagra.rst.txt)). What changes with the filter:
 
 - **The beam widens.** "A filter hides some vectors from the search result, so CAGRA may need to explore more of the graph", and "CAGRA can adjust `itopk_size` internally based on the filtering rate"; setting `filtering_rate` to 0.0 turns this off ([cuVS CAGRA guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra)). `itopk_size` is the length of CAGRA's internal candidate list, so this is post-filtering's "fetch about $k/s$" idea applied to the beam.
 - **Results are approximate.** "filtered results are not guaranteed to match exact brute-force filtered search" (same guide).
-- **Very selective filters go exact.** cuVS 26.10's Lucene integration added an "exact search fallback for very selective filters", and brute force got a scatter-gather path and fixed "filtered-search dispatch thresholds" ([releases](https://www.github.com/rapidsai/cuvs/releases)).
+- **Very selective filters go exact.** The same page says that by default CAGRA hands the filter to pre-filtered brute force once more than 90% of the index is filtered out ([cuVS CAGRA index page](https://docs.rapids.ai/api/cuvs/stable/_sources/indexes/cagra.rst.txt)). cuVS 26.10's Lucene integration added an "exact search fallback for very selective filters", and brute force got a scatter-gather path and fixed "filtered-search dispatch thresholds" ([releases](https://www.github.com/rapidsai/cuvs/releases)).
 
 Using a bitset filter in C++, condensed from the cuVS docs ([cuVS filtering docs](https://docs.rapids.ai/api/cuvs/legacy/filtering/)):
 
@@ -429,6 +432,7 @@ Open problems:
 **Library documentation**
 
 - [cuVS filtering guide](https://docs.rapids.ai/api/cuvs/legacy/filtering/): bitset and bitmap filters, prefiltering, C++ examples.
+- [cuVS CAGRA index page](https://docs.rapids.ai/api/cuvs/stable/_sources/indexes/cagra.rst.txt): when to use filtered CAGRA vs pre-filtered brute force, and the default 90% hand-off.
 - [cuVS CAGRA indexing guide](https://docs.nvidia.com/cuvs/user-guide/api-guides/indexing-guide/cagra): filtering rate and `itopk_size`, filter UDF limits, `extend`, `update_dataset`, `merge` and Fastener.
 - [cuVS release notes](https://www.github.com/rapidsai/cuvs/releases): dated record of filters, merge and update features.
 - [cuVS PR 2236, CAGRA Bloom filter](https://github.com/rapidsai/cuvs/pull/2236).
@@ -449,8 +453,8 @@ Open problems:
 
 **CPU foundations**
 
-- [Patel et al., ACORN (SIGMOD 2024)](https://arxiv.org/html/2403.04871v1): pre- and post-filter costs, predicate subgraph traversal.
-- [Gollapudi et al., Filtered-DiskANN (WWW 2023)](https://dblp.uni-trier.de/rec/conf/www/GollapudiKSKBRL23.html)
+- [Patel et al., ACORN (SIGMOD 2024, PACMMOD vol. 2 no. 3)](https://arxiv.org/html/2403.04871v1): pre- and post-filter costs, predicate subgraph traversal.
+- [Gollapudi et al., Filtered-DiskANN: Graph Algorithms for Approximate Nearest Neighbor Search with Filters (WWW 2023)](https://dcreager.net/papers/Gollapudi2023/)
 - [Singh et al., FreshDiskANN (2021)](https://arxiv.org/abs/2105.09613)
 - [Lemire, Ssi-Yan-Kai and Kaser, Consistently faster and smaller compressed bitmaps with Roaring](https://ar5iv.labs.arxiv.org/html/1603.06549)
 
