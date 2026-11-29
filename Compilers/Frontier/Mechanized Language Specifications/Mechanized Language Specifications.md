@@ -42,6 +42,7 @@ sources:
   - https://github.com/es-meta/esmeta
   - https://www.github.com/tc39/ecma262/actions/workflows/esmeta-typecheck.yml
   - https://github.com/riscv/sail-riscv
+  - https://www.w3.org/TR/wasm-core-2/
   - https://users.cs.northwestern.edu/~robby/lightweight-metatheory
   - https://www.cl.cam.ac.uk/~pes20/papers/topic.ott_abstracts.html
   - https://researchr.org/publication/LeeCH07%3A0
@@ -132,7 +133,7 @@ $$
 \frac{}{C \vdash \texttt{select} : [t\ t\ \texttt{i32}] \to [t]}
 $$
 
-*In plain English: under any context, `select` pops a condition and two same-typed values and pushes one value of that type.* The reduction rule picks the first value when the condition is nonzero. In SpecTec's plain-ASCII source, from the PLDI 2024 paper's Figure 2 ([Youn et al.](https://people.mpi-sws.org/~rossberg/papers/Youn,%20Shin,%20Lee,%20Ryu,%20Breitner,%20Gardner,%20Lindley,%20Pretnar,%20Xiaojia,%20Watt,%20Rossberg%20-%20Bringing%20the%20WebAssembly%20Standard%20up%20to%20Speed%20with%20SpecTec.pdf)):
+*In plain English: under any context, `select` pops a condition and two same-typed values and pushes one value of that type* (see the [W3C Core Specification](https://www.w3.org/TR/wasm-core-2/)). The reduction rule picks the first value when the condition is nonzero. In SpecTec's plain-ASCII source, from the PLDI 2024 paper's Figure 2 ([Youn et al.](https://people.mpi-sws.org/~rossberg/papers/Youn,%20Shin,%20Lee,%20Ryu,%20Breitner,%20Gardner,%20Lindley,%20Pretnar,%20Xiaojia,%20Watt,%20Rossberg%20-%20Bringing%20the%20WebAssembly%20Standard%20up%20to%20Speed%20with%20SpecTec.pdf)):
 
 ```
 rule Step_pure/select-true:
@@ -243,7 +244,7 @@ How each stage works, from the PLDI 2024 paper ([Youn et al.](https://people.mpi
 
 - **Frontend.** The source parses into the *External Language* (EL), which mirrors the surface syntax. Type and dimension checking then elaborates EL into the *Internal Language* (IL), where binders, types and subsumption are explicit.
 - **Middle end.** IL-to-IL passes infer implicit side conditions and turn partial functions into options.
-- **Backends.** LaTeX comes straight from EL. Prose and the interpreter go through the *Algorithmic Language* (AL), a pseudocode-like IR: the prose backend writes the English "1. Pop the value… 2. If c is nonzero…" steps, and a meta-level AL interpreter runs Wasm programs.
+- **Backends.** LaTeX comes straight from EL. Prose and the interpreter go through the *Algorithmic Language* (AL), a pseudocode-like IR: the prose backend writes the numbered English steps the spec has always had for each instruction, and a meta-level AL interpreter runs Wasm programs.
 
 What it bought them:
 
@@ -273,7 +274,7 @@ Watt's 2018 Isabelle mechanization covered the core execution semantics and type
 
 The same work produced *verified executable artifacts*: an interpreter proven sound against the reduction relation and extracted to OCaml, and a type checker proven equivalent to the typing relation, both passing the core conformance tests.
 
-The line continued. *Two Mechanisations of WebAssembly 1.0* (FM 2021) paired Isabelle and Coq versions; Rao's 2025 thesis brought **WasmCert-Coq** (now WasmCert-Rocq) to Wasm 2.0 with "a fully conformant interpreter as its extracted artifact", using *progressful interpreters* (POPL 2025) to cut the number of proofs that break when the spec changes ([Rao, 2025](https://www.doc.ic.ac.uk/~pg/publications/Rao2025Designing.pdf)). Its extracted runtime "now passes the Wasm 2.0 core test suite fully" ([Dagstuhl 25241](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue06/25241/DagRep.15.6.51/DagRep.15.6.51.pdf)). This is the same kernel-and-extraction pattern described in [[Proof Assistant Kernels]].
+The line continued. *Two Mechanisations of WebAssembly 1.0* (Watt, Rao, Bodin, Pichon-Pharabod and Gardner, FM 2021) followed; Rao's 2025 thesis brought **WasmCert-Coq** (now WasmCert-Rocq) to Wasm 2.0 with "a fully conformant interpreter as its extracted artifact", using *progressful interpreters* (POPL 2025) to cut the number of proofs that break when the spec changes ([Rao, 2025](https://www.doc.ic.ac.uk/~pg/publications/Rao2025Designing.pdf)). Its extracted runtime "now passes the Wasm 2.0 core test suite fully" ([Dagstuhl 25241](https://drops.dagstuhl.de/storage/04dagstuhl-reports/volume15/issue06/25241/DagRep.15.6.51/DagRep.15.6.51.pdf)). This is the same kernel-and-extraction pattern described in [[Proof Assistant Kernels]].
 
 ### Rust - Prose Spec, Runtime Model, Static Model
 
