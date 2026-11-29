@@ -277,7 +277,7 @@ __global__ void rans_decode_chunk(const uint16_t* in, uint8_t* out, int n,
 - **`__ballot_sync`, `__popc`:** lanes whose state got too small need 16 more bits. The ballot tells every lane who needs input; the popcount of lower-numbered requesters gives each lane its slot in the stream, so the 32 reads are packed and coalesced ([[Warp Divergence and Warp-Level Primitives]]).
 - **`pos += __popc(mask)`:** every lane advances the shared read cursor by the number of words consumed, so the warp stays in lockstep.
 
-This is why ANS runs at hundreds of GB/s: the per-symbol work is a few integer ops, the tables are tiny, and the warp shares one coalesced input stream. Recoil reports over 90 GB/s for 32-way rANS on an RTX 2080 Ti ([Recoil](https://arxiv.org/pdf/2306.12141)); NVIDIA reports about 530 GB/s compression and about 265 GB/s SM decompression for its gANS on BF16 tensors on newer GPUs ([checkpoint blog](https://developer.nvidia.com/blog/cut-checkpoint-costs-with-about-30-lines-of-python-and-nvidia-nvcomp/)).
+This is why ANS runs at hundreds of GB/s: the per-symbol work is a few integer ops, the tables are tiny, and the warp shares one coalesced input stream. Recoil reports over 90 GB/s for 32-way rANS on an RTX 2080 Ti ([Recoil](https://arxiv.org/pdf/2306.12141)); NVIDIA reports about 530 GB/s compression and about 265 GB/s SM decompression for its gANS on BF16 tensors on newer GPUs ([checkpoint blog](https://developer.nvidia.com/blog/cut-checkpoint-costs-with-about-30-lines-of-python-and-nvidia-nvcomp/)). For the other ways to parallelize entropy decoding (self-synchronizing Huffman, gap arrays, Recoil's split metadata), see [[GPU Entropy Coding - Huffman and ANS Decoders]].
 
 ### Floats Are Different - Coding the Exponent
 
@@ -467,6 +467,7 @@ Part of [[Device-Side Math Libraries (MathDx)]]: block- and warp-level LZ4 and A
 
 *Compression sits between the I/O path, the memory hierarchy and the kernels that consume the data; these notes cover each side.*
 
+- [[GPU Entropy Coding - Huffman and ANS Decoders]] — How Huffman and ANS decoders find codeword boundaries: interleaving, self-synchronization, gap arrays, Recoil.
 - [[Device-Side Math Libraries (MathDx)]] — nvCOMPDx alongside cuBLASDx, cuFFTDx, cuSolverDx and cuRANDDx.
 - [[GPUDirect RDMA and Storage]] — The storage and network paths compressed data travels on.
 - [[GPU Databases and Dataframes]] — Compressed Parquet/ORC columns decoded by libcudf through nvCOMP.

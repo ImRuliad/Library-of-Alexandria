@@ -146,7 +146,7 @@ Take $w \sim \mathcal{N}(0, 1)$ (the scale does not matter; it only shifts which
 | GPU decode | Needs interleaved streams, gap arrays or per-tile substreams | Bitwise ops, no tables, warp-uniform |
 | Used by | DFloat11 (Huffman), NeuZip, Tan et al., MINE (ANS), LCT (bounded Huffman) | ZipServ, ZipCCL (3-bit), SplitZip (4-bit), GAAC (3/4-bit modes) |
 
-The ~0.6-bit gap (11.2 vs 10.6) is the price of random access. Most 2026 inference kernels pay it, because the decoder has to keep up with tensor cores. How Huffman and ANS decoders are parallelized is the subject of the planned [[GPU Entropy Coding - Huffman and ANS Decoders]].
+The ~0.6-bit gap (11.2 vs 10.6) is the price of random access. Most 2026 inference kernels pay it, because the decoder has to keep up with tensor cores. How Huffman and ANS decoders are parallelized is the subject of [[GPU Entropy Coding - Huffman and ANS Decoders]].
 
 ## ***How We Got Here***
 
@@ -416,7 +416,7 @@ Sources: [DFloat11](https://arxiv.org/html/2504.11651v3), [NVIDIA checkpoint blo
 *Lossless tensor compression sits between the number formats, the GEMM kernels that consume weights and the links that move tensors.*
 
 - [[GPU Data Compression]] — Parent note: nvCOMP, nvCOMPDx, the Blackwell Decompression Engine, and the codec-vs-link formula.
-- [[GPU Entropy Coding - Huffman and ANS Decoders]] — Planned: how interleaved rANS and Huffman decoders run per warp.
+- [[GPU Entropy Coding - Huffman and ANS Decoders]] — How interleaved rANS, self-synchronizing Huffman and gap-array decoders run on GPUs.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — The bit layouts that set how much exponent redundancy exists.
 - [[Quantization]] — The lossy alternative, and the step lossless coding increasingly sits on top of.
 - [[Tiled Matrix Multiplication (GEMM)]] — The kernel fused decoders live inside.
