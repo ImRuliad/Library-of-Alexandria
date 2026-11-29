@@ -10,7 +10,7 @@ tags:
   - tensor-parallelism
   - batch-invariance
   - floating-point
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/2511.17826
   - https://arxiv.org/html/2511.17826v1
@@ -36,6 +36,7 @@ sources:
   - https://publikationen.bibliothek.kit.edu/1000170326/152753632
   - https://sciety.org/articles/activity/10.1101/2025.06.02.656320
   - https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
+  - https://proceedings.mlr.press/v306/zhang26ag.html
 created: 2026-11-29
 updated: 2026-11-29
 ---
@@ -127,7 +128,7 @@ NCCL picks an algorithm and a protocol per call from "GPU, topology, network, an
 |---|---|---|---|
 | **Ring** | Reduce-scatter: at each of $p-1$ hops the receiver does `recvReduceSend`, adding its segment to the incoming partial; then an all-gather copies the finished segments ([Demystifying NCCL](https://arxiv.org/pdf/2507.04786)) | Ring order (physical topology), which rank starts each segment (offset), channel count | Required default: "bit-exact across runs" within an allocation |
 | **Tree** | Double binary tree across nodes; "Inside each node, NCCL links the local GPUs in a simple chain"; reduce up, broadcast down | Chain order inside the node, tree shape across nodes | Rejected: "its reduction order is not user-controllable" |
-| **NVLS / NVLSTree** | In-switch reduction through NVLink SHARP, configured by mapping multicast buffer addresses; switch internals are "opaque to the NCCL and CUDA SW stack" ([NCCL #1286](https://github.com/NVIDIA/nccl/issues/1286)) | Not documented | Not validated; users may ban it with `^NVLS` |
+| **NVLS / NVLSTree** | In-switch reduction through NVLink SHARP, configured by mapping multicast buffer addresses; switch internals are "opaque to the NCCL and CUDA SW stack" ([NCCL #1286](https://github.com/NVIDIA/nccl/issues/1286)) | Not in NCCL's docs; Thinking Machines state in passing that "NVLink-Sharp in-switch reductions are deterministic on Blackwell" ([Thinking Machines](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)) | Not validated; users may ban it with `^NVLS` |
 | **CollNet Direct / Chain** | SHARP-capable network switches reduce across nodes | Switch hardware | Listed as accepted values |
 
 Two details make ring order shift even with the algorithm pinned. First, each segment of the buffer starts its trip around the ring at a different rank, so the order for element $i$ depends on which segment $i$ falls in; CoRun names ring all-reduce as one of the operators that "remain position-dependent" ([CoRun](https://arxiv.org/pdf/2608.14376)). Second, "each channel goes through a different path, and therefore performs operations in a different order", and "Changing the number of channels will change which offset uses which path" ([NCCL #1055](https://github.com/NVIDIA/nccl/issues/1055)). NCCL sizes its channel count by message size, using fewer for small messages ([Demystifying NCCL](https://arxiv.org/pdf/2507.04786)).
@@ -157,7 +158,7 @@ timeline
 | HPC MPI | Intel MPI's `I_MPI_CBWR` returns "the same floating-point results from run to run in case of the same number of MPI ranks"; mode 1 disables topology-aware collectives, mode 2 also ignores CPU and interconnect "during algorithm selection" so results match "on different clusters" | [Intel MPI reference](https://intel.com/content/www/us/en/docs/mpi-library/developer-reference-linux/2021-15/i-mpi-adjust-family-environment-variables.html) |
 | HPC MPI | ReproBLAS's `binnedMPI.h` gives reduction operators that are reproducible "regardless of the reduction tree shape used by MPI", with under 1.2x slowdown for a million doubles on 512+ cores | [ReproBLAS](https://bebop.cs.berkeley.edu/reproblas) |
 | 2022 to 2025 | Stelz, Hübner and Stamatakis fix a global binary tree over the data and give each process a subtree, so the order "is fixed and independent of the core-count"; the 2025 ReproRed all-reduces 4.1 million operands on 48 to 768 cores in 19.7 to 48.6 µs, 13 to 93% slower than a non-reproducible all-reduce | [KIT thesis](https://publikationen.bibliothek.kit.edu/1000170326/152753632); [bioRxiv 2025](https://sciety.org/articles/activity/10.1101/2025.06.02.656320) |
-| Sep 2025 | Thinking Machines show batch-size-dependent kernels, not concurrency, cause most LLM nondeterminism; serving engines add batch-invariant modes and fixed-order all-reduces | [Thinking Machines](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/); [vLLM docs](https://docs.vllm.ai/en/stable/features/batch_invariance/) |
+| Sep 2025 | Thinking Machines show that varying batch size, not concurrency, causes most LLM inference nondeterminism (they put "Reductions related to parallelism" out of scope); serving engines add batch-invariant modes and fixed-order all-reduces | [Thinking Machines](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/); [vLLM docs](https://docs.vllm.ai/en/stable/features/batch_invariance/) |
 | Nov 2025 to May 2026 | TBIK applies the global-tree idea from HPC to GPU matmul plus all-reduce, making outputs identical across TP=1/2/4/8 | [TBIK](https://arxiv.org/pdf/2511.17826) |
 | 2026 | Megatron ships a deterministic mode that pins NCCL's algorithm and fails closed on unvalidated choices; DETENT and CoRun cut the cost of serving determinism | [Megatron Core](https://docs.nvidia.com/megatron-core/developer-guide/latest/user-guide/deterministic-training.html); [DETENT](https://arxiv.org/pdf/2611.10611) |
 
@@ -283,7 +284,7 @@ How to read it:
 
 - **Fixed rank order is nearly free.** Two-shot with absolute rank order moves the same bytes as ring, which is why DETENT and vLLM lose little. The one-shot/two-shot crossover in this model is where $\alpha = 5.25\,S/B$, about 86 KB here; vLLM's measured threshold of 256 KiB at 8 GPUs is the same order of magnitude.
 - **TP invariance via gather is expensive at prefill.** Moving every partial to every GPU is 4x ring's bytes at $p = 8$ (and 8x if the partials are FP32), which matches TBIK v1's large prefill overhead without NVLink. A tree that reduces as it goes (a reduce-scatter whose per-element order follows the tree, then an all-gather) would cut that to ring's bytes; no public kernel doing that was found for this note.
-- **The fastest option gives up control.** NVLS wins on bytes, but its order is decided in switch hardware that NCCL calls opaque, and Megatron does not validate it.
+- **The fastest option gives up control.** NVLS wins on bytes, but its order is decided in switch hardware that NCCL calls opaque. Even where it is run-to-run deterministic (Thinking Machines say so for Blackwell), nobody outside NVIDIA can make its order match a software tree, so it cannot give TP invariance, and Megatron does not validate it.
 
 ## ***Where It Is Now***
 ---
@@ -308,7 +309,7 @@ How to read it:
 
 Open problems:
 
-- **In-switch reduction.** NVLS and SHARP are the fastest all-reduce paths on NVSwitch systems, and their reduction order is hidden in hardware. Nothing read for this note documents whether it is fixed. Until vendors specify it, invariant modes must give these paths up.
+- **In-switch reduction.** NVLS and SHARP are the fastest all-reduce paths on NVSwitch systems, and their reduction order is hidden in hardware. The only statement found that it is fixed is a one-line remark that "NVLink-Sharp in-switch reductions are deterministic on Blackwell" ([Thinking Machines](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/)); no NVIDIA document read for this note specifies the order. Run-to-run determinism would not be enough for TP invariance anyway, so invariant modes give these paths up.
 - **Overlap.** Splitting an all-reduce into tiles to overlap it with the GEMM ([[Compute-Communication Overlap for Tensor Parallelism]]) changes when and in what grouping partials meet; Megatron simply rejects it in deterministic mode. A tile-overlapped collective with a fixed per-element order is an open engineering problem.
 - **A bandwidth-optimal TP-invariant all-reduce.** TBIK's gather moves $(p-1)S$ bytes. A reduce-scatter whose per-element order follows the global tree would move ring's $\approx 2S$; it needs either all-to-all reads (fine inside an NVSwitch node) or a tree-shaped pipeline across nodes.
 - **Multi-node.** Every fixed-order kernel above is single-node. Across nodes, Megatron's open gap stands: the physical ring an allocation gets decides the bits. Intel MPI's strict mode shows the fix (ignore topology during algorithm selection), at a performance cost.
@@ -320,7 +321,7 @@ Open problems:
 *Primary sources first: the TBIK paper and vLLM's kernel source carry most of the mechanics; Megatron's catalog is the clearest statement of what NCCL can and cannot guarantee.*
 
 **Papers**
-- [Deterministic Inference across Tensor Parallel Sizes That Eliminates Training-Inference Mismatch](https://arxiv.org/pdf/2511.17826): Zhang et al., ICML 2026. TBIK; [v1](https://arxiv.org/html/2511.17826v1) (L40S, PCIe) and [v2](https://arxiv.org/html/2511.17826v2) (H20, NVLink, 29 May 2026).
+- [Deterministic Inference across Tensor Parallel Sizes That Eliminates Training-Inference Mismatch](https://arxiv.org/pdf/2511.17826): Zhang et al., ICML 2026 ([PMLR v306](https://proceedings.mlr.press/v306/zhang26ag.html)). TBIK; [v1](https://arxiv.org/html/2511.17826v1) (L40S, PCIe) and [v2](https://arxiv.org/html/2511.17826v2) (H20, NVLink, 29 May 2026).
 - [DETENT: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed](https://arxiv.org/pdf/2611.10611): Xin et al., Nov 2026. Fixed rank-order all-reduce costs.
 - [CoRun: Padding is Simple and Efficient for Deterministic LLM Inference](https://arxiv.org/pdf/2608.14376): Zhao et al., Aug 2026. Ring all-reduce as position-dependent.
 - [Demystifying NCCL: An In-depth Analysis of GPU Communication Protocols and Algorithms](https://arxiv.org/pdf/2507.04786): ring and tree steps, protocols, channels.
