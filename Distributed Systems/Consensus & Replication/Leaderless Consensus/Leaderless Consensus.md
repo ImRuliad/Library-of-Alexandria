@@ -528,3 +528,4 @@ Open problems worth tracking:
 - [[Byzantine Fault Tolerance]] — DAG-based BFT protocols share the goal of not funneling through one leader.
 - [[Distributed SQL]] — The per-range leader designs that Accord's authors argue against.
 - [[AI-Assisted Protocol Design]] — KCensus synthesis, the agent-designed A-GREEMENT and the Lean proofs that found bugs in EPaxos Revisited.
+- [[Flexible Quorums]] — Fast Flexible Paxos and the minimal overlaps between phase 1 and fast quorums.

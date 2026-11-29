@@ -52,7 +52,7 @@ updated: 2026-11-26
 - **What it guarantees:** only one value is ever chosen, and only a value someone proposed. It never breaks this, however slow or lossy the network. It makes progress only when a single leader can reach a majority for long enough ([Lamport, 2001](https://pdos.csail.mit.edu/archive/6.824-2012/papers/paxos-simple.pdf)).
 - **How:** two phases. *Prepare* claims a ballot number and learns what may already be chosen; *accept* gets a majority to store the value. Any two majorities share a member, and that shared member carries the earlier choice forward.
 - **Multi-Paxos:** a stable leader runs prepare once for all future slots, then pays one round trip to a majority per command. This is what real systems run.
-- **Flexible Paxos:** only the prepare quorum and the accept quorum need to overlap, not two quorums of the same phase, so you can trade a smaller accept quorum for a bigger prepare quorum ([Howard, Malkhi, Spiegelman, 2016](https://arxiv.org/abs/1608.06696v1)).
+- **[[Flexible Quorums|Flexible Paxos]]:** only the prepare quorum and the accept quorum need to overlap, not two quorums of the same phase, so you can trade a smaller accept quorum for a bigger prepare quorum ([Howard, Malkhi, Spiegelman, 2016](https://arxiv.org/abs/1608.06696v1)).
 - **Now (Nov 2026):** Paxos runs inside Spanner, Chubby and Cassandra's cluster metadata service; [[Raft]] is the same idea with a different leader election. Current research is about one-round-trip fast paths and leaderless variants, and about fixing the bugs those keep turning up.
 
 ## ***The Problem***
@@ -228,7 +228,7 @@ Reads need care. A leader that answers reads from its own state might have been 
 
 *Majorities are sufficient but not necessary. Only phase 1 and phase 2 quorums must overlap, so you can shrink the quorum you use on every command and pay for it with a bigger quorum during rare leader changes.*
 
-Howard, Malkhi and Spiegelman showed that "intersection is required only across phases": every phase 1 quorum must overlap every phase 2 quorum, but two phase 2 quorums need not overlap ([Flexible Paxos, 2016](https://arxiv.org/abs/1608.06696v1)). For simple counting quorums over $N$ acceptors:
+Howard, Malkhi and Spiegelman showed that "intersection is required only across phases": every phase 1 quorum must overlap every phase 2 quorum, but two phase 2 quorums need not overlap ([Flexible Paxos, 2016](https://arxiv.org/abs/1608.06696v1)). [[Flexible Quorums]] covers grids, zones, Raft and later work in depth. For simple counting quorums over $N$ acceptors:
 
 $$
 |Q_1| + |Q_2| > N
@@ -311,7 +311,7 @@ Howard and Mortier rewrote Paxos in Raft's terms and compared them ([Paxos vs Ra
 Open problems worth tracking:
 - **Correct fast paths.** EPaxos and CURP both shipped with recovery bugs that took years to find ([Ryabinin et al.](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2025.22), [Demirbas](https://muratbuffalo.blogspot.com/2026/09/jetpack-consensus-made-generally-fast.html)). Model checking and proofs are becoming the price of entry; see [[Formal Methods in Practice]].
 - **The engineering gap.** Membership changes, snapshots, disk corruption and [[Gray and Fail-Slow Failures|gray failures]] are still where real implementations break ([Paxos Made Live](https://www.andrew.cmu.edu/course/15-440/assets/READINGS/paxos-made-live.pdf); see [[Failure Models]]).
-- **Wide-area latency.** A majority across regions means a cross-region round trip per write. [[Witness Replicas]], flexible quorums and fast paths each shave some of it; see [[CAP and PACELC]].
+- **Wide-area latency.** A majority across regions means a cross-region round trip per write. [[Witness Replicas]], [[Flexible Quorums|flexible quorums]] and fast paths each shave some of it; see [[CAP and PACELC]].
 - **Byzantine faults.** Paxos assumes nodes fail by stopping. Silent data corruption on modern hardware blurs that line; see [[Byzantine Fault Tolerance]] and [[Silent Data Corruption]].
 
 ## ***Resources***
@@ -340,6 +340,7 @@ Open problems worth tracking:
 - [[CAP and PACELC]] — Why the minority side of a Paxos group can't serve writes, and the latency cost of quorums.
 - [[Leaderless Consensus]] — Fast Paxos, Generalized Paxos, EPaxos and Accord: Paxos without a single leader.
 - [[Raft]] — The same idea with a different leader election.
+- [[Flexible Quorums]] — Separate phase 1 and phase 2 quorums, and what they cost.
 - [[Replication]] — Where consensus fits among primary-backup, chain and leaderless replication.
 - [[Byzantine Fault Tolerance]] — Consensus when nodes can lie, not just stop.
 - [[Leases and Fencing]] — How leaders serve local reads safely.

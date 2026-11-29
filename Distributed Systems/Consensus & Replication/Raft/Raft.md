@@ -372,7 +372,7 @@ Howard and Mortier restated Paxos in Raft's terms ([Paxos vs Raft, 2020](https:/
 | Steady state | One round trip to a majority | One round trip to a majority |
 | Understandability | "Not significantly different"; much of Raft's advantage is the paper's presentation | |
 
-Ideas move both ways: Flexible Paxos's quorum sizing applies to Raft too, and the fast paths and lease designs above target both.
+Ideas move both ways: Flexible Paxos's quorum sizing applies to Raft too, with one extra rule that election quorums must also overlap each other ([[Flexible Quorums]]), and the fast paths and lease designs above target both.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -391,7 +391,7 @@ Open problems worth tracking:
 - **Partial and gray failures.** Raft assumes a link either works or doesn't. Partial partitions and fail-slow nodes cause election storms and stuck leaders ([Cloudflare](https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world)); PreVote and CheckQuorum help but aren't a full answer. See [[Gray and Fail-Slow Failures]] and [[Failure Models]].
 - **Correct leases.** LeaseGuard and CockroachDB's leader leases are 2026 answers to a part of Raft that was underspecified for a decade ([Davis et al.](https://arxiv.org/html/2512.15659v2)).
 - **The implementation gap.** Snapshots, transfers, membership changes and async I/O paths keep breaking safety in real libraries ([Antithesis](https://antithesis.com/blog/2026/finding-bugs-in-raft-implementations/)). Simulation testing and TLA+ are becoming standard practice; see [[Formal Methods in Practice]].
-- **Wide-area latency and leader bottlenecks.** One leader and a majority round trip per write are costly across regions; witness replicas, flexible quorums and fast paths each attack part of it. See [[Witness Replicas]] and [[Leaderless Consensus]].
+- **Wide-area latency and leader bottlenecks.** One leader and a majority round trip per write are costly across regions; witness replicas, flexible quorums and fast paths each attack part of it. See [[Witness Replicas]], [[Flexible Quorums]] and [[Leaderless Consensus]].
 - **Crash faults only.** Raft trusts every message. Silent data corruption or a buggy node can break it; see [[Byzantine Fault Tolerance]] and [[Silent Data Corruption]].
 
 ## ***Resources***
@@ -420,6 +420,7 @@ Open problems worth tracking:
 ## Related Notes
 
 - [[Paxos]] — The same quorum idea with a different leader election; Raft's ancestor in all but name.
+- [[Flexible Quorums]] — Different commit and election quorum sizes, and the extra overlap Raft needs.
 - [[Failure Models]] — Crash faults, FLP, and why randomized timeouts are the escape hatch.
 - [[Time and Clocks]] — Terms as a logical clock; lease reads depend on bounded clock drift.
 - [[Consistency Models]] — A Raft log gives linearizable writes; reads need ReadIndex or leases.

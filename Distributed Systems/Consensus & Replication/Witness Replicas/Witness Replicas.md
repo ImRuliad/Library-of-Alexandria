@@ -328,7 +328,7 @@ Sources: [Spanner replication](https://docs.cloud.google.com/spanner/docs/replic
 - **Unnoticed witness failures.** Members that aren't on the normal path fail silently, as Pâris noted in the 1980s. Health checks have to probe them on purpose ([[Gray and Fail-Slow Failures]]).
 - **Monotonic reads with partial data.** Cassandra's experience is that witnesses which hold only some data break read monotonicity unless the system knows which writes reached a quorum; mutation tracking is the fix under way ([CEP-45](https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking)).
 - **Protocol subtlety.** Adding a member that votes but can't lead changes election and reconfiguration rules, the places consensus bugs tend to live. Witness designs are good targets for TLA+ models and simulation ([[Formal Methods in Practice]], [[Deterministic Simulation Testing]]).
-- **Beyond majorities.** Flexible quorums (commit and election quorums that only need to intersect each other) and leaderless fast paths attack the same wide-area cost from another angle ([[Paxos]], [[Leaderless Consensus]]).
+- **Beyond majorities.** [[Flexible Quorums]] (commit and election quorums that only need to intersect each other) and leaderless fast paths attack the same wide-area cost from another angle ([[Paxos]], [[Leaderless Consensus]]).
 
 ## ***Resources***
 ---
@@ -375,3 +375,4 @@ Sources: [Spanner replication](https://docs.cloud.google.com/spanner/docs/replic
 - [[Deterministic Simulation Testing]] — Exercising failover paths a witness only sees during failures.
 - [[Write-Ahead Logging]] — What a log replica stores, and why a log is enough to rebuild state.
 - [[Erasure Coding]] — CRaft and RS-Paxos: storing coded fragments of each entry instead of full copies.
+- [[Flexible Quorums]] — The intersection rule that tells which witness layouts are safe.
