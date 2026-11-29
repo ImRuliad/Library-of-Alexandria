@@ -10,7 +10,7 @@ tags:
   - nccl
   - nvshmem
   - symmetric-memory
-status: draft
+status: complete
 sources:
   - https://arxiv.org/abs/1909.08053
   - https://arxiv.org/abs/2205.05198
@@ -43,6 +43,10 @@ sources:
   - https://arxiv.org/html/2611.32057
   - https://docs.vllm.ai/en/stable/design/fusions/
   - https://arxiv.org/abs/2407.21783
+  - https://jax-ml.github.io/scaling-book/sharding
+  - https://docs.nvidia.com/nemo-framework/user-guide/24.07/nemotoolkit/features/optimizations/communication_overlap.html
+  - https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/common/comm_gemm_overlap/comm_gemm_overlap.cpp
+  - https://docs.nvidia.com/nemo/megatron-bridge/0.5.0/apidocs/bridge/bridge.training.comm_overlap.html
 created: 2026-11-29
 updated: 2026-11-29
 ---
@@ -168,7 +172,7 @@ $$I_\text{RS} = \frac{t}{t-1}\,K_\text{local}\ \text{FLOP/byte}$$
 
 Overlap can hide all the communication only when $I \ge P/B$. In plain words: each byte that crosses NVLink must buy at least $P/B$ FLOPs of the GEMM it feeds. Notice that $M$ cancels. The token count does not decide whether overlap is possible, only the **local slice of the weight matrix** does. $M$ decides whether there are enough tiles to pipeline at all, which is why small decode batches behave differently (see [[#Inference - Small Batches and Token Splitting|Inference]]).
 
-**Worked example, Llama-3-70B at TP=8.** Shapes from the Llama 3 paper: hidden 8,192, FFN 28,672, 64 query heads and 8 KV heads of 128 ([Llama 3](https://arxiv.org/abs/2407.21783)). Thresholds: H100 SXM $P/B \approx 989\,\text{TFLOP/s} / 450\,\text{GB/s} \approx 2{,}200$; B200 $\approx 2.25\,\text{PFLOP/s} / 900\,\text{GB/s} = 2{,}500$ (dense BF16 peaks, NVLink per direction; [[Blackwell Architecture]]).
+**Worked example, Llama-3-70B at TP=8.** Shapes from Table 3 of the Llama 3 paper: hidden 8,192, FFN 28,672, 64 query heads and 8 KV heads, so heads of $8{,}192/64 = 128$ ([Llama 3](https://arxiv.org/abs/2407.21783)). Thresholds: H100 SXM $P/B \approx 989\,\text{TFLOP/s} / 450\,\text{GB/s} \approx 2{,}200$; B200 $\approx 2.25\,\text{PFLOP/s} / 900\,\text{GB/s} = 2{,}500$ (dense BF16 peaks, NVLink per direction; [[Blackwell Architecture]]).
 
 | GEMM | Collective | Local dim | $I = \frac{8}{7}\times$ dim | H100 (2,200) | B200 (2,500) |
 |---|---|---|---|---|---|
@@ -212,8 +216,8 @@ timeline
 |---|---|---|
 | 2019 | Megatron-LM: column- then row-parallel GEMMs, one all-reduce per block in each pass ([Shoeybi et al.](https://arxiv.org/abs/1909.08053)) | Defined the communication pattern everyone since has tried to hide. |
 | 2022 | Sequence parallelism ([Korthikanti et al.](https://arxiv.org/abs/2205.05198), MLSys 2023) | Turned the all-reduce into AG + RS pairs, each adjacent to a GEMM, which is the shape overlap kernels exploit. |
-| 2023 | Wang et al., ASPLOS 2023: decomposition plus a cost model in XLA on TPUs ([ACM](https://dl.acm.org/doi/10.1145/3567955.3567959)) | First general compiler treatment of *dependent* communication; the root of JAX's "collective matmul". |
-| By mid-2024 | Transformer Engine Userbuffers: bulk, pipelined and ring-exchange overlap, documented in NeMo ([NeMo docs](https://docs.nvidia.com/nemo-framework/user-guide/26.02/nemotoolkit/features/optimizations/communication_overlap.html)) | Brought decomposition-based overlap to Megatron training on NVIDIA GPUs. |
+| 2023 | Wang et al., ASPLOS 2023: decomposition plus a cost model in XLA on TPUs ([ACM](https://dl.acm.org/doi/10.1145/3567955.3567959)) | First general compiler treatment of *dependent* communication; the JAX scaling book calls the algorithm a "collective matmul, first described in Wang et al." ([How To Scale Your Model](https://jax-ml.github.io/scaling-book/sharding)). |
+| By mid-2024 | Transformer Engine Userbuffers: bulk, pipelined and ring-exchange overlap, documented in NeMo 24.07 ([NeMo 24.07 docs](https://docs.nvidia.com/nemo-framework/user-guide/24.07/nemotoolkit/features/optimizations/communication_overlap.html)) | Brought decomposition-based overlap to Megatron training on NVIDIA GPUs. |
 | Jan 2024 | T3, AMD and UW-Madison, ASPLOS 2024 ([arXiv](https://arxiv.org/html/2401.16677v1)) | Proposed hardware: a memory-controller tracker triggers DMA when a GEMM region is written, with near-memory reduction. Simulated: 30% geomean on communication-heavy sublayers. |
 | Jun 2024 | FLUX, ByteDance ([arXiv](https://arxiv.org/abs/2406.06858)) | Showed that fusing communication into GEMM *tiles* beats chunked decomposition on GPUs, by a lot on PCIe. |
 | Sep 2024 | PyTorch async TP in torchtitan ([post](https://discuss.pytorch.org/t/distributed-w-torchtitan-introducing-async-tensor-parallelism-in-pytorch/209487)) | Decomposition done automatically by `torch.compile`, with copy-engine transfers to avoid SM contention. |
@@ -267,7 +271,7 @@ Transformer Engine (TE), the layer library under Megatron-Core and NeMo, impleme
 | `bulk` | Independent collective on spare SMs beside an unrelated GEMM | `qkv_dgrad`, `qkv_wgrad`, `fc1_dgrad`, `fc1_wgrad` | 16 / 4 |
 | `external` | Overlap driven by a paired GEMM's ring exchange | `proj_wgrad`, `fc2_wgrad` | 16 / 4 |
 
-Other knobs: `cga_size`, `set_sm_margin` (shrink the GEMM's SM count to leave room), `atomic_gemm` (one GEMM that signals chunk completion through counters), `use_ce` (copy engines, on by default) and `fp8_buf`. With `with_cublasmp=True`, TE hands AllGather and ReduceScatter overlap to cuBLASMp, which supports neither `bulk` nor `external`. NeMo's guidance: TP overlap needs `sequence_parallel=True`, and "TP overlap silently disables itself if `sequence_parallel=False` or Transformer Engine is unavailable" ([Megatron Bridge skill doc](https://docs.nvidia.com/nemo/megatron-bridge/latest/skills/nemo-mbridge-perf-tp-dp-comm-overlap/SKILL.html)).
+Other knobs: `cga_size`, `set_sm_margin` (shrink the GEMM's SM count to leave room), `atomic_gemm` (one GEMM that signals chunk completion through atomic counters the communication side waits on, [TE comm_gemm_overlap.cpp](https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/common/comm_gemm_overlap/comm_gemm_overlap.cpp)), `use_ce` (copy engines, on by default) and `fp8_buf`. With `with_cublasmp=True`, TE hands AllGather and ReduceScatter overlap to cuBLASMp, which supports neither `bulk` nor `external`. NeMo's guidance: TP overlap needs `sequence_parallel=True`, and "TP overlap silently disables itself if `sequence_parallel=False` or Transformer Engine is unavailable" ([Megatron Bridge skill doc](https://docs.nvidia.com/nemo/megatron-bridge/latest/skills/nemo-mbridge-perf-tp-dp-comm-overlap/SKILL.html)).
 
 ### Async TP in PyTorch
 
@@ -382,7 +386,7 @@ flowchart TD
 ---
 *As of late November 2026, overlap is a default part of large-model training stacks and a research frontier everywhere else: the open questions are SM budgets, multi-node fusion, and whether to keep TP activation traffic at all.*
 
-- **Training stacks.** Transformer Engine ships Userbuffers overlap with per-GEMM defaults (ring exchange for AllGather-side GEMMs, pipelined for the two forward reduce-scatters, bulk for backward independents) and an option to delegate to cuBLASMp ([TE source, read Nov 2026](https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/pytorch/module/base.py)). Megatron Bridge exposes it as `CommOverlapConfig(tp_comm_overlap=True)` with per-model presets such as `userbuffers_bf16_b200_h12288_tp4_mbs1_seqlen2048` ([Megatron Bridge](https://docs.nvidia.com/nemo/megatron-bridge/latest/skills/nemo-mbridge-perf-tp-dp-comm-overlap/SKILL.html)). PyTorch async TP is in torchtitan behind `--experimental.enable_async_tensor_parallel` ([post](https://discuss.pytorch.org/t/distributed-w-torchtitan-introducing-async-tensor-parallelism-in-pytorch/209487)).
+- **Training stacks.** Transformer Engine ships Userbuffers overlap with per-GEMM defaults (ring exchange for AllGather-side GEMMs, pipelined for the two forward reduce-scatters, bulk for backward independents) and an option to delegate to cuBLASMp ([TE source, read Nov 2026](https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/pytorch/module/base.py)). Megatron Bridge exposes it as `CommOverlapConfig(tp_comm_overlap=True)` ([Megatron Bridge](https://docs.nvidia.com/nemo/megatron-bridge/latest/skills/nemo-mbridge-perf-tp-dp-comm-overlap/SKILL.html)), with per-shape presets for H100 and B200 such as `userbuffers_bf16_b200_h12288_tp4_mbs1_seqlen2048` ([Bridge 0.5.0 API docs](https://docs.nvidia.com/nemo/megatron-bridge/0.5.0/apidocs/bridge/bridge.training.comm_overlap.html)). PyTorch async TP is in torchtitan behind `--experimental.enable_async_tensor_parallel` ([post](https://discuss.pytorch.org/t/distributed-w-torchtitan-introducing-async-tensor-parallelism-in-pytorch/209487)).
 - **Libraries.** cuBLASMp 0.10.0 (Jul 13 2026) is the current release, now built on NCCL symmetric memory with NVFP4 and Blackwell support ([release notes](https://docs.nvidia.com/cuda/cublasmp/release_notes/index.html)). NCCL's docs (2.32.3) carry the device API with LSA, Multimem and GIN ([NCCL](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/deviceapi.html)). PyTorch's symmetric memory module is still marked "alpha", now with CUDA, NVSHMEM and NCCL backends, and standard `all_gather_into_tensor` uses copy engines when handed symmetric tensors ([PyTorch docs](https://docs.pytorch.org/docs/main/symmetric_memory.html)).
 - **Inference.** The default in vLLM (v0.34 docs, Oct 2026) is all-reduce + RMSNorm fusion rather than GEMM-collective overlap ([vLLM](https://docs.vllm.ai/en/stable/design/fusions/)); token-splitting overlap (TokenWeave) was published at MLSys 2026 ([TokenWeave](https://arxiv.org/pdf/2505.11329)).
 - **Research in 2026.** mKernel (Sep) brings tile-level fusion across nodes on H200 + 400 Gb/s networks ([mKernel](https://arxiv.org/pdf/2609.13585)); Entwine (Sep) edges out FLUX and async TP on GEMM + RS ([Entwine](https://arxiv.org/pdf/2609.11562)); T-CCL (Oct) frees SMs by building collectives on TMA and lifts FlashOverlap's average speedup over cuBLAS + NCCL from 1.12x to 1.25x at TP=2 ([T-CCL](https://arxiv.org/html/2610.07098)); a Chalmers study shows stream priorities and GEMM tile sizes ("occupancy shaping") can cut overlapped execution time by up to 25.5% without touching NCCL ([Cui and Pericàs](https://arxiv.org/pdf/2606.09200)).
@@ -425,6 +429,9 @@ Bars: GEMM intensity from the worked example. Line: H100 dense BF16 peak divided
 - [PyTorch async TP](https://discuss.pytorch.org/t/distributed-w-torchtitan-introducing-async-tensor-parallelism-in-pytorch/209487), Sep 2024; [SymmetricMemory](https://dev-discuss.pytorch.org/t/pytorch-symmetricmemory-harnessing-nvlink-programmability-with-ease/2798), Feb 2025; [symmetric memory docs](https://docs.pytorch.org/docs/main/symmetric_memory.html).
 - [FLUX code](https://github.com/bytedance/flux).
 - [vLLM fusion passes](https://docs.vllm.ai/en/stable/design/fusions/).
+
+**Explainers**
+- [How To Scale Your Model: sharded matrices](https://jax-ml.github.io/scaling-book/sharding): the JAX scaling book's walkthrough of collective matmul.
 
 **Papers**
 - [Megatron-LM](https://arxiv.org/abs/1909.08053): Shoeybi et al., 2019.
