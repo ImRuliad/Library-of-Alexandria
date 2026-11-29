@@ -21,7 +21,7 @@ sources:
   - https://www.arxiv.org/pdf/2510.01216
   - https://brooker.co.za/blog/2020/10/05/consensus/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -269,3 +269,4 @@ Open problems:
 - [[Proof-of-Stake Consensus]] — BFT with votes weighted by stake: CometBFT, Ethereum's Casper FFG, slashing and accountable safety
 - [[Asynchronous Consensus]] — Randomized asynchronous BFT: Bracha, HoneyBadgerBFT, Dumbo, DAG-Rider and Tusk
 - [[One-Round BFT Finality]] — Finalizing after one voting round with $n \ge 5f+1$: FaB, Minimmit, Solana's Votor and Ethereum's plans
+- [[Accountability and BFT Forensics]] — What a BFT protocol still guarantees after its fault bound is exceeded: proving who broke safety, which variants support it, accountable liveness

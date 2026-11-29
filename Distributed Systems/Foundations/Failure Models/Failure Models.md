@@ -21,7 +21,7 @@ sources:
   - https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/
   - https://www.usenix.org/conference/osdi26/presentation/lei
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -337,3 +337,4 @@ Open problems worth tracking:
 - [[Partial Failure in Shared Memory]] — Partial failure when machines share memory: a crashed host leaves locks, half-done updates and lost cache lines behind in CXL and RDMA pools.
 - [[Fleet Health and Hardware Screening]] — Finding and removing the hardware that produces these faults before it fails a job.
 - [[Asynchronous Consensus]] — Randomized protocols (Ben-Or, QuePaxa) that escape FLP with coins instead of timeouts.
+- [[Accountability and BFT Forensics]] — Commission faults leave signed evidence and omissions do not, which decides what can be proven after a Byzantine safety violation.

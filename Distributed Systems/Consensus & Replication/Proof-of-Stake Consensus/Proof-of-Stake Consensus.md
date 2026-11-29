@@ -148,7 +148,7 @@ Casper FFG calls this **accountable safety**: "if conflicting checkpoints are ev
 
 In the example above, suppose an attacker gets checkpoint X finalized by {A, B, D} and a conflicting Y by {A, C, D}. Validators A and D signed both. Their two signatures over conflicting targets are the evidence; together they hold 55 of 100, which is at least a third, as the theorem promises.
 
-Not every BFT protocol supports this. **BFT protocol forensics** studies which protocols let you identify culprits after safety breaks; minor variants of the same protocol differ widely, LibraBFT (Diem) has strong support, and no BFT protocol using $2t + 1$ replicas in a synchronous network can provide it ([Sheng et al., CCS 2021](https://arxiv.org/abs/2010.06785)).
+Not every BFT protocol supports this. **BFT protocol forensics** studies which protocols let you identify culprits after safety breaks; minor variants of the same protocol differ widely, LibraBFT (Diem) has strong support, and no BFT protocol using $2t + 1$ replicas in a synchronous network can provide it ([Sheng et al., CCS 2021](https://arxiv.org/abs/2010.06785)). See [[Accountability and BFT Forensics]] for how culprits are found and which protocols support it.
 
 ### Nothing at Stake, Long-Range Attacks and Weak Subjectivity
 
@@ -438,6 +438,7 @@ Open problems:
 - [[Leaderless Consensus]] — DAG protocols used by newer PoS chains.
 - [[Parallel State Machine Replication]] — executing the decided blocks in parallel (Block-STM).
 - [[Gossip and Membership]] — how votes and blocks spread through the validator network.
+- [[Accountability and BFT Forensics]] — how culprits are proven after a safety violation, which protocols support it, and accountable liveness.
 - [[Erasure Coding]] — weight qualification for erasure-coded dissemination.
 - [[Wide-Area Consensus]] — validators are spread across the planet, so every round trip is a WAN round trip.
 - [[Asynchronous Consensus]] and [[Reliable Broadcast]] — the randomized and broadcast building blocks under DAG-based PoS protocols.

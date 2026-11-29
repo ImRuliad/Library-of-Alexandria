@@ -320,7 +320,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 
 - **Which threshold matters?** Raising finalization to 80% or more strengthens finality against a colluding minority but lets 20% halt finality; the EF note treats safety during such stalls as open ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). Buterin's argument is that, under attack or client bugs, the network is more likely to see competing chains than wrongly finalized ones, which communities can recover from more easily ([crypto.news](https://crypto.news/ethereum-eyes-faster-tougher-finality-with-minimmit/)).
 - **Stake, not nodes.** The theory counts processors; Votor and Ethereum count stake. Mapping $n \ge 5f + 1$ onto weighted votes is the same problem as [[Weighted and Dynamic Quorums]], and Ethereum's validator count makes aggregation, not the protocol, the main bottleneck.
-- **Accountability.** Casper FFG guarantees that at least one third of stake can be identified and slashed after a safety violation ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). How much is provably slashable under one-round rules is part of the open economic-security question; see the planned [[Accountability and BFT Forensics]].
+- **Accountability.** Casper FFG guarantees that at least one third of stake can be identified and slashed after a safety violation ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). How much is provably slashable under one-round rules is part of the open economic-security question; see [[Accountability and BFT Forensics]].
 - **Crash versus Byzantine.** Pure counts treat every silent node as malicious. Hybrid models (Orcaella, Hydrangea) recover resilience when crashes dominate, but disagree on how to price alive-but-corrupt replicas ([Orcaella](https://arxiv.org/pdf/2607.04789)).
 - **Asynchrony.** Every protocol here is partially synchronous; none keeps one-round finality through asynchronous periods. See [[Asynchronous Consensus]] and the planned [[Asynchronous Fallback Protocols]].
 - **Evidence gap.** The Minimmit, Odontoceti and Orcaella numbers are from the authors' own simulators or testbeds, and Minimmit's headline gains changed between arXiv versions as the baseline changed. Solana is the only large deployment, and its post-launch finality has not been published by Anza.
@@ -359,4 +359,5 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Erasure Coding]] — the codes behind Rotor, Kudzu and E-Minimmit dissemination.
 - [[Failure Models]] — partial synchrony, crash versus Byzantine faults.
 - [[Heterogeneous Quorum Systems]] — another way of changing who must agree.
-- Planned: [[Accountability and BFT Forensics]], [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].
+- [[Accountability and BFT Forensics]] — accountable safety, forensic support by protocol, accountable liveness
+- Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].
