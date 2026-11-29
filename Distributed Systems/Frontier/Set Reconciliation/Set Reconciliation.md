@@ -31,6 +31,7 @@ sources:
   - https://ipsit.bu.edu/documents/icbc26.pdf
   - https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/4
   - https://martin.kleppmann.com/2020/12/02/bloom-filter-hash-graph-sync.html
+  - https://mohakchugh.is-a.dev/blog/rateless-iblt-set-reconciliation-without-knowing-difference-size
 created: 2026-11-29
 updated: 2026-11-29
 ---
@@ -147,7 +148,7 @@ timeline
     2007 : Dynamo uses Merkle trees for anti-entropy
     2011 : Difference digests, IBLT plus strata estimator
     2018 : Graphene ships in Bitcoin Unlimited
-    2019 : Erlay paper and BIP 330, minisketch
+    2019 : Erlay paper and BIP 330, built on minisketch
          : Merkle search trees
          : Graphene at SIGCOMM
     2022 : Range-based set reconciliation paper
@@ -164,9 +165,9 @@ timeline
 
 **Difference digests (2011).** Eppstein, Goodrich, Uyeda and Varghese combined the invertible Bloom filter (from the authors' earlier straggler-detection work) with a *strata estimator* that guesses $d$ first. With precomputation, decoding a 1-million-key comparison with 100 differences took 0.022 ms versus 34 seconds for CPISync ([SIGCOMM 2011, Table 1](https://ics.uci.edu/~eppstein/pubs/EppGooUye-SIGCOMM-11.pdf)).
 
-**Blockchains (2018 to 2019).** Graphene sent a block as a deliberately leaky [[Bloom and Range Filters|Bloom filter]] plus an IBLT to fix the leaks; it became the default in Bitcoin Unlimited's Bitcoin Cash client in November 2018 ([Graphene, SIGCOMM 2019](https://people.cs.umass.edu/~gbiss/graphene.pdf)). Erlay proposed reconciliation for Bitcoin transaction relay using BCH sketches, claiming 40% bandwidth savings ([Naumenko et al., 2019](https://arxiv.org/abs/1905.10518v1)), and its sketch library minisketch was released with it ([minisketch](https://github.com/sipa/minisketch)). Auvolat and Taïani's Merkle search trees made hash trees history-independent ([cited in Meyer](https://arxiv.org/abs/2212.13567)), the idea Bluesky's AT Protocol later built on.
+**Blockchains (2018 to 2019).** Graphene sent a block as a deliberately leaky [[Bloom and Range Filters|Bloom filter]] plus an IBLT to fix the leaks; it became the default in Bitcoin Unlimited's Bitcoin Cash client in November 2018 ([Graphene, SIGCOMM 2019](https://people.cs.umass.edu/~gbiss/graphene.pdf)). Erlay proposed reconciliation for Bitcoin transaction relay using BCH sketches, claiming 40% bandwidth savings ([Naumenko et al., 2019](https://arxiv.org/abs/1905.10518v1)); its reconciliation is built on the libminisketch library ([Optech](https://bitcoinops.org/en/topics/erlay/), [minisketch](https://github.com/sipa/minisketch)). Auvolat and Taïani's Merkle search trees made hash trees history-independent ([cited in Meyer](https://arxiv.org/abs/2212.13567)), the idea Bluesky's AT Protocol later built on.
 
-**Ranges (2022).** Aljoscha Meyer gave range-based reconciliation a general treatment, separating the protocol from the fingerprint and surveying secure fingerprint choices ([arXiv 2212.13567](https://arxiv.org/abs/2212.13567)). Doug Hoyte's negentropy turned it into a wire protocol, later standardized for Nostr as NIP-77.
+**Ranges (2022).** Aljoscha Meyer gave range-based reconciliation a general treatment, separating the protocol from the fingerprint and surveying secure fingerprint choices ([arXiv 2212.13567](https://arxiv.org/abs/2212.13567)). Doug Hoyte's negentropy turned it into a wire protocol, later specified for Nostr as the draft, optional NIP-77.
 
 **No more guessing (2024 to 2026).** Rateless IBLTs removed the need to size the sketch ([SIGCOMM 2024](https://arxiv.org/abs/2402.02668)). In 2026 a self-sizing IBLT went into production for database consistency checks ([Wu et al.](https://arxiv.org/pdf/2608.26537)), and theory closed in on the optimal space ([XYZ-Sketch](https://arxiv.org/pdf/2609.14442)).
 
@@ -261,7 +262,7 @@ That quadratic decode is why Erlay only reconciles the *small* leftover after a 
 
 *Instead of a fixed table, the sender produces an endless stream of coded symbols. The receiver keeps reading until it can decode, so nobody has to know $d$ in advance.*
 
-Each coded symbol has the same three fields as an IBLT cell (XOR sum, XOR of check hashes, count). Every item is mapped into the first few symbols and into a thinning fraction of later ones, so any prefix of the stream behaves like a well-sized IBLT for some range of $d$. The receiver peels as symbols arrive and tells the sender to stop once everything decodes ([Yang, Gilad and Alizadeh, SIGCOMM 2024](https://arxiv.org/html/2402.02668v3)).
+Each coded symbol has the same three fields as an IBLT cell (XOR sum, XOR of check hashes, count). An item maps to coded symbol $i$ with probability $\rho(i) = 1/(1+\alpha i)$, so every item is in symbol 0 and density falls off roughly as $1/i$; any prefix of the stream then behaves like a well-sized IBLT for some range of $d$. Implementations jump straight to the next index with a seeded random gap instead of flipping a coin per symbol ($\alpha = 0.5$ in one write-up, which reports the paper's optimum as about 0.64; [Chugh](https://mohakchugh.is-a.dev/blog/rateless-iblt-set-reconciliation-without-knowing-difference-size)). The receiver peels as symbols arrive and tells the sender to stop once everything decodes ([Yang, Gilad and Alizadeh, SIGCOMM 2024](https://arxiv.org/html/2402.02668v3)).
 
 $$\text{symbols needed} \approx 1.35\,d \quad (d \gtrsim 100), \qquad \le 1.72\,d \text{ at worst (peak at } d = 4)$$
 
@@ -365,7 +366,7 @@ Meyer's requirement is that the fingerprint of a set is $f(x_1) \oplus f(x_2) \o
 
 **Bitcoin and Lightning.**
 - **Erlay is still not merged.** BIP 330 dates from 2019 ([Optech](https://bitcoinops.org/en/topics/erlay/)). In February 2026 Bitcoin Core opened an RFC asking whether to continue. Simulations of 110K nodes showed unoptimized full reconciliation took 25.07 s to reach 90% of nodes versus 8.68 s for flooding; optimizations got to roughly 25% bandwidth savings for about 67% more latency. Pieter Wuille restated the goal as "increasing partition-resistance of the network." A new design (reconciliation-only extra connections) was opened as PR #35591 on June 23, 2026; July Warnet tests found 4 extra reconciliation connections cost about 2% more bandwidth versus about 43% more INV traffic for 4 extra flooding connections, and an isolated node got all 20 test transactions in 18.7 s versus 2.4 s for flooding links. As of the August 20 update, no decision ([RFC #34542](https://mirror.b10c.me/bitcoin-bitcoin/34542/)). Rust Bitcoin added `sendtxrcncl` encoding in May 2026 ([Optech](https://bitcoinops.org/en/topics/erlay/)).
-- **Lightning gossip:** an ICBC 2026 paper measured that about 70% of gossip traffic was overhead, integrated several reconciliation protocols into Core Lightning, and proposed AdaptiveIBLT, which resizes from decoding feedback. CPI-based protocols sent the least data but were the slowest, CPISync taking about 40 minutes on real snapshots versus under 19 for the IBLT family ([Chen et al., 2026](https://ipsit.bu.edu/documents/icbc26.pdf)).
+- **Lightning gossip:** an ICBC 2026 paper measured that about 70% of gossip traffic was overhead, integrated several reconciliation protocols into Core Lightning, and proposed AdaptiveIBLT, which resizes from decoding feedback. CPI-based protocols sent the least data; plain CPISync was the slowest at about 40 minutes on real snapshots, while the IBLT variants and interactive CPI finished in under 19 ([Chen et al., 2026](https://ipsit.bu.edu/documents/icbc26.pdf)).
 
 **Databases.**
 - **IBLTs in production verification.** NineData's reconciliation service compares replicas across systems (Oracle to MySQL, PolarDB, Redis/Pika) with a self-sizing IBLT. Over 90 days and 41,603 table-level runs, $d$ was zero in 56.4% of runs, 91.7% finished in one round trip with a single 16 KB sketch, and every completed run on the production Oracle–MySQL link finished within two rounds; communication was 1.29 to 1.47x the oracle minimum. They report that a Rateless IBLT endpoint on a 609-million-row snapshot ran about 48x slower and peaked at about 93 GiB of memory ([Wu et al., Oct 2026](https://arxiv.org/pdf/2608.26537)).
@@ -412,6 +413,7 @@ Meyer's requirement is that the fingerprint of a set is $f(x_1) \oplus f(x_2) \o
 - [iroh documents](https://docs.iroh.computer/protocols/documents): range-based reconciliation in a shipping sync library.
 - [AT Protocol repository draft-03](https://www.ietf.org/archive/id/draft-holmgren-at-repository-03.html): Merkle search trees and commit diffs.
 - [Using Bloom filters to efficiently synchronise hash graphs](https://martin.kleppmann.com/2020/12/02/bloom-filter-hash-graph-sync.html): Martin Kleppmann, Dec 2020.
+- [Rateless IBLT: set reconciliation without knowing the difference size](https://mohakchugh.is-a.dev/blog/rateless-iblt-set-reconciliation-without-knowing-difference-size): Mohak Chugh, implementation walk-through with the mapping formula.
 - [Gossip Observer thread](https://delvingbitcoin.org/t/gossip-observer-new-project-to-monitor-the-lightning-p2p-network/2105/4): minisketch vs Rateless IBLT for Lightning gossip, Nov 2025.
 
 ## ***Related Notes***
