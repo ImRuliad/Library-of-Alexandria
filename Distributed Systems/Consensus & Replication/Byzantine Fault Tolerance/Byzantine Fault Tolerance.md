@@ -270,3 +270,4 @@ Open problems:
 - [[Asynchronous Consensus]] — Randomized asynchronous BFT: Bracha, HoneyBadgerBFT, Dumbo, DAG-Rider and Tusk
 - [[One-Round BFT Finality]] — Finalizing after one voting round with $n \ge 5f+1$: FaB, Minimmit, Solana's Votor and Ethereum's plans
 - [[Accountability and BFT Forensics]] — What a BFT protocol still guarantees after its fault bound is exceeded: proving who broke safety, which variants support it, accountable liveness
+- [[Hybrid Fault Models]] — Pricing crashes at 2 replicas and lies at 3: $3f + 2c + 1$, UpRight, XFT, alive-but-corrupt faults

@@ -425,4 +425,5 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 - [[Asynchronous Consensus]] — asynchronous BFT; Sheng et al. report strong forensic support for VABA
 - [[Heterogeneous Quorum Systems]] and [[Weighted and Dynamic Quorums]] — quorum shapes that change what intersection proves
 - [[Deterministic Simulation Testing]] — Twins-style Byzantine testing used to exercise forensic modules
-- Planned: [[Hybrid Fault Models]], [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]
+- [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
+- Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

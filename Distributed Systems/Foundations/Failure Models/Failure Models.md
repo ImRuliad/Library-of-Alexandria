@@ -59,7 +59,7 @@ updated: 2026-11-29
 - **Three axes:** how processes fail (crash-stop, crash-recovery, omission, Byzantine), how links fail (loss, duplication, partition), and how much timing you can assume (synchronous, asynchronous, partially synchronous).
 - **The central impossibility:** in a fully asynchronous system, no deterministic consensus protocol can guarantee it finishes if even one process might crash ([FLP, 1985](https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf)), because a crashed node and a slow node look the same.
 - **The escape hatch:** assume timing bounds hold "eventually" (partial synchrony, [Dwork, Lynch, Stockmeyer, 1988](https://groups.csail.mit.edu/tds/papers/Lynch/jacm88.pdf)). Protocols like [[Paxos]] and [[Raft]] stay safe always and make progress once the network behaves.
-- **The price in nodes:** tolerating $f$ crash failures needs $2f+1$ nodes; tolerating $f$ Byzantine failures needs $3f+1$ ([Lamport, Shostak, Pease, 1982](https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/lamport1982.pdf)).
+- **The price in nodes:** tolerating $f$ crash failures needs $2f+1$ nodes; tolerating $f$ Byzantine failures needs $3f+1$ ([Lamport, Shostak, Pease, 1982](https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/lamport1982.pdf)). Counting the two separately, as [[Hybrid Fault Models]] do, needs $3f + 2c + 1$ nodes for $f$ Byzantine plus $c$ crash faults under partial synchrony.
 - **Where it is now (Nov 2026):** the hard failures in production are the ones between the textbook categories: gray failures, fail-slow hardware, metastable overload, and [[Silent Data Corruption|silent data corruption]], which Meta now sees in about one in a thousand AI accelerators ([Meta, Jul 2025](https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/)).
 
 ## ***The Problem***
@@ -338,3 +338,4 @@ Open problems worth tracking:
 - [[Fleet Health and Hardware Screening]] — Finding and removing the hardware that produces these faults before it fails a job.
 - [[Asynchronous Consensus]] — Randomized protocols (Ben-Or, QuePaxa) that escape FLP with coins instead of timeouts.
 - [[Accountability and BFT Forensics]] — Commission faults leave signed evidence and omissions do not, which decides what can be proven after a Byzantine safety violation.
+- [[Hybrid Fault Models]] — Counting crash, Byzantine and alive-but-corrupt faults separately: $3f + 2c + 1$, UpRight, XFT and the 2026 fast-finality bounds.

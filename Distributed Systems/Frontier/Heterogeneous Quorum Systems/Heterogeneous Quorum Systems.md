@@ -370,3 +370,4 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 - [[Failure Models]] — partial synchrony and Byzantine faults.
 - [[Formal Methods in Practice]] — verifying quorum properties and protocols.
 - [[Gossip and Membership]] — how nodes learn who else exists.
+- [[Hybrid Fault Models]] — Another relaxation of the single threshold: separate budgets per fault kind instead of per-node trust choices

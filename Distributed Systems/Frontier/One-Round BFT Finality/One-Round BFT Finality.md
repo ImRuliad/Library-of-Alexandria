@@ -251,10 +251,10 @@ Instead of lowering $f$ for everyone, these protocols keep a fast path for the c
 | Protocol | Committee | One-voting-round finality when | Otherwise |
 |---|---|---|---|
 | Kudzu (DISC 2025) | $n = 3f + 2p + 1$ | At most $p$ replicas misbehave | Classic latency with $f$ Byzantine; erasure-coded dissemination ([DISC](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2025.42)) |
-| Hydrangea (USENIX Security 2026) | $n = 3f + 2c + k + 1$ | Total faults below a bound set by $c$ and $k$ | Three rounds with $f$ Byzantine and $c$ crash faults; authors prove the fast-path bound tight ([USENIX](https://www.usenix.org/conference/usenixsecurity26/presentation/shrestha)) |
+| Hydrangea (USENIX Security 2026) | $n = 3f + 2c + k + 1$ | Total faults (Byzantine or crash) at most $p = \lfloor (c + k)/2 \rfloor$ | Three rounds with $f$ Byzantine and $c$ crash faults; authors prove the fast-path bound tight ([USENIX](https://www.usenix.org/conference/usenixsecurity26/presentation/shrestha)) |
 | Orcaella (Mysten Labs, 2026) | $n \ge 5f + 3c + 1$, quorum $n - f - c$ | Always (no fallback needed) | Clients may wait 4 message delays for a "resilient path" safe against extra alive-but-corrupt replicas ([arXiv](https://arxiv.org/pdf/2607.04789)) |
 
-Orcaella's point is that a pure count such as Minimmit's treats every silent replica as a possible equivocator. Separating crashes ($c$) from Byzantine faults ($f$) lets the committee shrink when crashes are the likely failure. Example from the paper: $n = 99$, $f = 16$, $c = 6$, quorum 77; about 22% can fail before liveness is lost and 16% can equivocate while one-round finality stays safe. Its DAG version measured 257 ms ordering latency against 339 ms for a $3f + 1$ Mysticeti baseline at low load ([Orcaella](https://arxiv.org/pdf/2607.04789)). See [[Failure Models]] for the hybrid fault model.
+Orcaella's point is that a pure count such as Minimmit's treats every silent replica as a possible equivocator. Separating crashes ($c$) from Byzantine faults ($f$) lets the committee shrink when crashes are the likely failure. Example from the paper: $n = 99$, $f = 16$, $c = 6$, quorum 77; about 22% can fail before liveness is lost and 16% can equivocate while one-round finality stays safe. Its DAG version measured 257 ms ordering latency against 339 ms for a $3f + 1$ Mysticeti baseline at low load ([Orcaella](https://arxiv.org/pdf/2607.04789)). See [[Hybrid Fault Models]] for the crash/Byzantine split and where it comes from.
 
 ### DAGs and Information-Theoretic Versions: Odontoceti and Quintus
 
@@ -360,4 +360,5 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Failure Models]] — partial synchrony, crash versus Byzantine faults.
 - [[Heterogeneous Quorum Systems]] — another way of changing who must agree.
 - [[Accountability and BFT Forensics]] — accountable safety, forensic support by protocol, accountable liveness
+- [[Hybrid Fault Models]] — the $f$ Byzantine plus $c$ crash budgets behind SBFT, Hydrangea and Orcaella.
 - Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].
