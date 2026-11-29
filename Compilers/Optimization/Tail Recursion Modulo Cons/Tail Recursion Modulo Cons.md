@@ -347,4 +347,4 @@ Lazy languages mostly sidestep the problem. Haskell's *guarded recursion*, "wher
 - [[Verified Compilers]] — The Coq, Iris and Simuliris proof of OCaml's TMC pass.
 - [[Intermediate Representations]] — OCaml's Lambda IR, where partially initialized blocks are legal.
 - [[WebAssembly]] — Wasm 3.0 `return_call`, guaranteed tail calls as a compilation target.
-- [[Calling Conventions and ABIs]] — Planned: why guaranteed tail calls need matching signatures or a special ABI like LLVM `tailcc`.
+- [[Calling Conventions and ABIs]] — Why guaranteed tail calls need matching signatures or a special ABI like LLVM `tailcc`.

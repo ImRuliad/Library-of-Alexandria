@@ -401,7 +401,7 @@ Open problems:
 - [[Vectorization]] — Needs known element types and strides.
 - [[Bounds Check Elimination]] — Specialization exposes constant lengths to the prover.
 - [[Value Types and Flattening]] — Why .NET specializes generics for value types and shares them for references.
-- [[Calling Conventions and ABIs]] — Planned: why an `i32` and an `f64` cannot share one compiled body.
+- [[Calling Conventions and ABIs]] — Why an `i32` and an `f64` cannot share one compiled body.
 - [[Linking and LTO]] — COMDAT deduplication, identical code folding and link-time cleanup of duplicate instances.
 - [[Incremental Computation]] — Why a generic edit spreads across every crate that instantiates it.
 - [[Build Systems]] — Monomorphization as a major driver of Rust and C++ build times.

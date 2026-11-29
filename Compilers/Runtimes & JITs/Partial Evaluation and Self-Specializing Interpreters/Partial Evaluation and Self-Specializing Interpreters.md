@@ -542,3 +542,4 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 - [[Closure Conversion and Defunctionalization]] — Lambda dropping and related transformations from the PE literature.
 - [[Compiler Pipeline]] — Where a generated compiler would sit if you used the second projection.
 - [[Normalization by Evaluation]] — Danvy's type-directed partial evaluation is the same algorithm as Berger and Schwichtenberg's normalizer.
+- [[Calling Conventions and ABIs]] — `preserve_none` and tail-call dispatch in CPython's newer interpreter.

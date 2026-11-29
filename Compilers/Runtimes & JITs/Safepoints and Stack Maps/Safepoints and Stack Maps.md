@@ -462,7 +462,7 @@ quadrantChart
 - [[Effect Handlers and Delimited Continuations]] — Captured stacks still need scanning.
 - [[Green Threads and Virtual Threads]] — Many suspended stacks: Go copies them using these maps, and Loom's frozen frames are walked inside heap stack chunks.
 - [[Stack Unwinding and Exception Tables]] — The other per-pc table compilers emit: how to leave a frame rather than what it holds.
-- [[Calling Conventions and ABIs]] — Planned: callee-saved registers decide which references survive a call in registers.
+- [[Calling Conventions and ABIs]] — Callee-saved registers decide which references survive a call in registers.
 - [[Code Cache Management]] — Planned: maps and scopes are part of every compiled method's footprint.
 - [[Compiler Testing and Fuzzing]] — GC stress modes that catch GC holes.
 - [[Translation Validation]] — Checking that maps match the code they describe.

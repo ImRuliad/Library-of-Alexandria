@@ -563,3 +563,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[The Boot Process]] — Linker scripts place kernels and bootloaders at fixed addresses.
 - [[Stack Unwinding and Exception Tables]] — The `.eh_frame` sections the linker merges and indexes into `.eh_frame_hdr`.
 - [[Reproducible Builds]] — Deterministic link output: content-hash build IDs, archive ordering and LTO partitions.
+- [[Calling Conventions and ABIs]] — The contract separately compiled objects must share at every external call.

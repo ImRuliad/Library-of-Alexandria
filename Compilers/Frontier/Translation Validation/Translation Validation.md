@@ -415,7 +415,7 @@ flowchart LR
 
 - **Machine state as IR.** The lifter allocates 29 general registers, SP, FP, LR, the zero register, four flags, 32 vector registers and a 4 KB stack, and fills unused state with `freeze poison` so the solver can choose adversarial values.
 - **Two ISA semantics.** A hand-written lifter (about 8.1K lines, about 1,400 instructions) and one built by partially evaluating Arm's machine-readable ASL specification with ASLp. On the unit tests, the hand-written lifter lacked 641 instructions and the ASL-based one 11.
-- **ABI checks.** 16-byte stack alignment, callee-saved registers restored, caller-saved registers nondeterministic after calls, and `signext`/`zeroext` obligations honored.
+- **ABI checks** (see [[Calling Conventions and ABIs]]). 16-byte stack alignment, callee-saved registers restored, caller-saved registers nondeterministic after calls, and `signext`/`zeroext` obligations honored.
 - **Results.** Inputs were 232,981 unit-test functions and 87,738 SPEC CPU 2017 functions plus fuzzers (YARPGen, alive-mutate, IRFuzzer). Between April 2022 and July 2025 it reported **45 miscompilations, 39 fixed**, most in code shared across backends. Timeouts were 3.1% on unit tests but 40% on SPEC functions.
 
 One of its bugs (#74248): inserting into a vector at a variable index emitted a single byte store with an unbounded index, writing outside the vector for indices of 16 or more; the fix masks the index with `and x8, x2, #0xf`. Another (#57181) was an `i1 signext` parameter that conflicted with the ABI's zero-extension rule ([arm-tv](https://www-old.cs.utah.edu/~regehr/papers/arm-tv.pdf)).
@@ -573,3 +573,4 @@ Open problems:
 - [[Floating-Point Semantics]] — What IEEE rules and fast-math flags let an FP rewrite do, and how Alive-FP checked them.
 - [[Verified Lifting]] — Proving a lifted DSL program equal to the legacy loop it replaces, the same per-output check aimed up an abstraction level.
 - [[Mechanized Language Specifications]] — The formal semantics each validator compares source and target against, and how languages are getting them.
+- [[Calling Conventions and ABIs]] — The ABI obligations arm-tv checks at each call.

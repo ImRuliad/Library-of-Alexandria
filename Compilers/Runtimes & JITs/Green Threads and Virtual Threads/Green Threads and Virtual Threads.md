@@ -436,4 +436,4 @@ quadrantChart
 - [[Reference Counting and Reuse]] — The other runtime-memory design space covered in this area.
 - [[Sanitizers]] — ThreadSanitizer's runtime tracks goroutines as threads.
 - [[Stack Unwinding and Exception Tables]] — Unwinding across fibers and stack switches, and what native profilers see of green threads.
-- [[Calling Conventions and ABIs]] — Planned: the C ABI boundary that forces stack switches and pinning.
+- [[Calling Conventions and ABIs]] — The C ABI boundary that forces stack switches and pinning.

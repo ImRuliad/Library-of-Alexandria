@@ -526,6 +526,6 @@ Open problems:
 - [[WebAssembly]] — Native exception handling in Wasm 3.0, and stack switching to come.
 - [[Sanitizers]] — Every sanitizer report starts with an unwind.
 - [[Undefined Behavior and Compiler Semantics]] — `noexcept`, unwinding through code that forbids it, and what optimizers may assume.
-- [[Calling Conventions and ABIs]] — Planned: callee-saved registers and the ABI contract unwinding relies on.
+- [[Calling Conventions and ABIs]] — Callee-saved registers and the ABI contract unwinding relies on.
 - [[Debug Information and DWARF]] — Planned: the rest of DWARF, of which CFI is one part.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: hardware return-address stacks as a future source of stack traces.

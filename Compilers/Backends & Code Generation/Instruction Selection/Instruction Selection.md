@@ -474,3 +474,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[ML Compilers]] — Lowering tensor programs to accelerator instructions.
 - [[GPU Kernel Compilers]] — GlobalISel-only GPU backends and SPIR-V.
 - [[Compiler, Assembler, Linker, and Loader]] — What happens to the selected instructions afterward.
+- [[Calling Conventions and ABIs]] — How calls and returns are lowered to the target's argument registers and stack.

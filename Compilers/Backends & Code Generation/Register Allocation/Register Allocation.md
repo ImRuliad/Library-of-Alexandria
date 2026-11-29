@@ -119,7 +119,7 @@ A spill costs at least a store plus a load per use. In a hot loop, one bad spill
 
 | Constraint | What it means | Typical handling |
 |---|---|---|
-| **Calling conventions** | Arguments and return values live in fixed registers (x86-64 SysV: `rdi`, `rsi`, ...; return in `rax`) | *Pre-colored* nodes: virtual registers fixed to a physical one before allocation |
+| **[[Calling Conventions and ABIs\|Calling conventions]]** | Arguments and return values live in fixed registers (x86-64 SysV: `rdi`, `rsi`, ...; return in `rax`) | *Pre-colored* nodes: virtual registers fixed to a physical one before allocation |
 | **Caller-saved vs callee-saved** | A call clobbers caller-saved registers; callee-saved ones must be restored by any function that uses them | Values live across a call either go to callee-saved registers (one save/restore in prologue/epilogue) or are spilled around the call |
 | **Register classes** | Integer vs float/vector registers; subregisters (`eax` inside `rax`); register pairs | Separate allocation per class, or an allocator that knows aliasing (LLVM's register units) |
 | **Two-address instructions** | x86 `add rax, rbx` overwrites its first operand | Constraint "output reuses input 0's register"; may force a copy if the input is still live |
@@ -487,3 +487,4 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - [[Instruction Scheduling]] — Planned: the phase-ordering partner of register allocation.
 - [[Translation Validation]] — Checking each compiler run instead of proving the compiler.
 - [[Safepoints and Stack Maps]] — Where live GC references sit at each safepoint, recorded after allocation.
+- [[Calling Conventions and ABIs]] — Where pre-colored argument registers and the caller/callee-saved split come from.

@@ -530,4 +530,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Stack Unwinding and Exception Tables]] — The unwind metadata every split fragment needs.
 - [[Reproducible Builds]] — Planned: why profile-dependent layout complicates bit-identical builds.
 - [[Reward Hacking in Code Benchmarks]] — The risks of scoring evolved heuristics by benchmarks.
-- [[Calling Conventions and ABIs]] — Planned: cross-fragment and cross-function jumps must still respect the ABI.
+- [[Calling Conventions and ABIs]] — Cross-fragment and cross-function jumps must still respect the ABI.

@@ -251,7 +251,7 @@ long norm1(long x1, long y1, long x2, long y2) {
 }
 ```
 
-Clang 18 output before any LLVM pass (`-O1 -Xclang -disable-llvm-passes`), trimmed: three `alloca %struct.Point`, stores of each field, and a call that already passes and returns the struct as scalars, because the x86-64 calling convention puts a 16-byte struct of two integers in two registers.
+Clang 18 output before any LLVM pass (`-O1 -Xclang -disable-llvm-passes`), trimmed: three `alloca %struct.Point`, stores of each field, and a call that already passes and returns the struct as scalars, because the x86-64 calling convention puts a 16-byte struct of two integers in two registers (see [[Calling Conventions and ABIs]]).
 
 ```llvm
   %9  = alloca %struct.Point, align 8
@@ -462,3 +462,4 @@ sequenceDiagram
 - [[Monomorphization]] — Specializing generic code per type, the .NET and Rust answer to boxing in generics.
 - [[Linear and Uniqueness Types]] — Swift noncopyable types and ownership, which pair with inline storage.
 - [[Concurrency Memory Models]] — Data races, atomicity and why flattened values may tear.
+- [[Calling Conventions and ABIs]] — Platform rules for passing structs in registers or by hidden reference.

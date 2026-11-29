@@ -528,4 +528,4 @@ Two results show the range of fixes:
 - [[JIT Compilation]] — The JVM went back to always-strict floating point in JDK 17.
 - [[Abstract Interpretation]] — GCC's `frange` extends range analysis to floating-point values.
 - [[Reproducible Builds]] — Deterministic compiler output, a neighbour of deterministic program output.
-- [[Calling Conventions and ABIs]] — Planned: x87 return values are one of LLVM's documented NaN-semantics violations.
+- [[Calling Conventions and ABIs]] — X87 return values are one of LLVM's documented NaN-semantics violations.
