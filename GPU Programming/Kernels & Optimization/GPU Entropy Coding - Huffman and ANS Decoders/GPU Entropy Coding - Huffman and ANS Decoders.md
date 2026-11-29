@@ -17,10 +17,11 @@ aliases:
   - Interleaved rANS
   - Self-Synchronizing Huffman
   - Gap Arrays
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/1311.2540
   - https://arxiv.org/pdf/1402.3392
+  - https://ar5iv.labs.arxiv.org/html/1606.00519
   - https://dl.acm.org/doi/10.1145/3225058.3225076
   - https://researchr.org/publication/WeissenbergerS19/bibtex
   - https://github.imc.re/weissenberger/multians
@@ -162,7 +163,7 @@ timeline
     title Parallel entropy decoding on GPUs
     2013 : Duda's ANS paper (arXiv 1311.2540)
     2014 : Giesen - interleaved entropy coders
-    2016 : Gompresso - chunked Huffman and LZ decompression on GPUs
+    2016 : Gompresso - sub-block offsets and length-limited Huffman on GPUs
     2018 : Weissenberger and Schmidt - self-synchronizing Huffman (CUHD)
     2019 : multians - self-synchronizing tANS
     2020 : Yamamoto et al. - gap arrays : cuSZ-era GPU Huffman encoder
@@ -174,7 +175,7 @@ timeline
 ```
 
 - **ANS (2013 to 2014).** Duda's ANS gave "the speed of Huffman coding with compression rate of arithmetic coding" ([arXiv 1311.2540](https://arxiv.org/pdf/1311.2540)). Giesen showed many ANS coders could share one bitstream "without any additional metadata", which "enables use of SIMD instructions or even performing entropy coding on a GPU"; his paper sketches a GPU decoder using ballot plus prefix sum but benchmarks only CPU SIMD (2.15 to 2.79× over serial with 8-way SSE 4.1) ([Giesen, Feb 2014](https://arxiv.org/pdf/1402.3392)).
-- **Chunking (2016).** Gompresso decoded Huffman and LZ blocks independently on a GPU, the "make it not matter" approach ([Gompresso](https://ar5iv.labs.arxiv.org/html/1606.00519)).
+- **Chunking and offsets (2016).** Gompresso (Sitaridi et al., ICPP 2016) compressed blocks independently, then split each block's Huffman-coded token stream into sub-blocks of 16 sequences whose sizes are stored in the file header, so each thread computes its own start offset. It also limited Huffman codes to 10 bits so per-block decode tables fit on chip, at about 9% ratio cost on its matrix dataset. Both ideas, recorded offsets and length-limited tables, recur in every later decoder ([Gompresso](https://ar5iv.labs.arxiv.org/html/1606.00519)).
 - **Self-synchronization (2018 to 2021).** Klein and Wiseman had observed that Huffman decoders started at the wrong bit realign, on average within fewer than 72 bits on practical data. Weißenberger and Schmidt turned this into a massively parallel decoder at ICPP 2018, then into tANS (multians, ICPP 2019) and full JPEG decoding, beating nvJPEG by up to 8.0× on A100 ([Rivera et al. summary](https://arxiv.org/pdf/2201.09118), [multians](https://researchr.org/publication/WeissenbergerS19/bibtex), [JPEG](https://ar5iv.labs.arxiv.org/html/2111.09219)).
 - **Gap arrays (2020).** Yamamoto et al. (ICPP 2020) let the encoder record where codewords start, trading under 1.5% size for speedups of 2.45 to 5.96× over self-sync ([slides](https://jnamaral.github.io/icpp20/slides/Yamamoto_Huffman.pdf)).
 - **Engineering (2021 to 2023).** cuSZ's team rebuilt the GPU Huffman encoder (2021) and decoder (Rivera et al., 2022, gap arrays at 84.7 to 123.9 GB/s on V100). Recoil (ICPP 2023) generalized gap arrays to rANS with decoder-chosen parallelism. FZ-GPU (HPDC 2023) concluded Huffman was not worth it for its pipeline.
@@ -192,7 +193,7 @@ timeline
 
 | Technique | Who knows the boundaries | Extra bits | Decode passes | Weakness | Examples |
 |---|---|---|---|---|---|
-| **Independent chunks** | Chunk headers | Per-chunk flush and header | 1 | Ratio loss grows with chunk count; parallelism fixed at encode | cuSZ (original), nvCOMP chunked batches, Gompresso |
+| **Independent chunks** | Chunk headers or stored sub-block sizes | Per-chunk flush and header | 1 | Ratio loss grows with chunk count; parallelism fixed at encode | cuSZ (original), nvCOMP chunked batches, Gompresso |
 | **Interleaved states** | The fixed round-robin order | Final state per lane (32 × 4 B per chunk) | 1 | Needs one stream per warp-sized group; parallelism fixed at encode | nvCOMP ANS, DietGPU |
 | **Split metadata** | Encoder, at chosen renormalization points | ~16-bit state + index per split | 1 + short sync | Slower encode | Recoil |
 | **Self-synchronization** | Nobody; found at decode time | None | 2 or more (sync, then decode) | Worst case can be catastrophic on adversarial data | CUHD, multians, GPU JPEG |
@@ -283,7 +284,7 @@ Line by line, in plain words:
 - **`pos += e >> 8`:** advance by the code's real length, which is the serial dependency; the next lookup cannot start until this one finishes, so latency is hidden by having many independent threads ([[Occupancy and Latency Hiding]]).
 - **`write` flag:** the same function serves both passes of the count-scan-write scheme below.
 
-**Longer codes.** For $K > 12$ or so, the table outgrows shared memory. Options: length-limit the code at encode time (Zstd's 11 bits, a small ratio cost), or use hierarchical tables where some entries point to a second table, as DFloat11 does with height-8 subtrees and unused exponent values 240 to 255 as pointers ([DFloat11](https://arxiv.org/html/2504.11651v3)).
+**Longer codes.** The table doubles with every extra bit of $K$: 2,048 two-byte entries is 4 KB, but $2^{16}$ is 128 KB, a large share of an SM's shared memory, and $2^{32}$ is impossible (arithmetic). Options: length-limit the code at encode time (Zstd's 11 bits; Gompresso's 10 bits cost about 9% ratio on one dataset, per [Gompresso](https://ar5iv.labs.arxiv.org/html/1606.00519)), or use hierarchical tables where some entries point to a second table, as DFloat11 does with height-8 subtrees and unused exponent values 240 to 255 as pointers ([DFloat11](https://arxiv.org/html/2504.11651v3)).
 
 ### Writing the Output - Count, Scan, Write
 
@@ -297,7 +298,7 @@ Decoding twice sounds wasteful, but it is compute on data already in cache; stor
 
 ### tANS on GPUs - multians and dtANS
 
-- **multians (ICPP 2019).** tANS decoders, like Huffman, tend to self-synchronize from a wrong state, so Weißenberger and Schmidt decoded unpartitioned tANS streams on GPUs with no metadata (single table, up to 256 symbols) ([repo](https://github.imc.re/weissenberger/multians)). Recoil found its sync overhead grew badly with larger state ranges: at its $n = 16$ setting multians "fails to output symbols at a usable throughput", and its 1,024-state range caps probability precision ([Recoil](https://arxiv.org/pdf/2306.12141)).
+- **multians (ICPP 2019).** tANS decoders, like Huffman, tend to self-synchronize from a wrong state, so Weißenberger and Schmidt decoded unpartitioned tANS streams on GPUs with no metadata (single table, up to 256 symbols) ([repo](https://github.imc.re/weissenberger/multians)). Recoil found its sync overhead grew badly at high probability precision: at $n = 16$ (16-bit quantization) multians "fails to output symbols at a usable throughput", and its 1,024-state range caps probability precision ([Recoil](https://arxiv.org/pdf/2306.12141)).
 - **dtANS (ETH Zurich, 2026).** "Decoupled tANS" entropy-codes delta-encoded CSR column indices and decodes them inside sparse matrix-vector multiply, one row per thread with streams interleaved for coalesced reads and a 4,096-slot table in shared memory. On an RTX 5090 it shrank matrices up to 11.77× (64-bit) and sped SpMV up to 3.48× over the best cuSPARSE format; the authors argue Huffman and arithmetic coding are unsuited to on-the-fly GPU decode ([Schätzle, Pegolotti, Püschel](https://arxiv.org/html/2603.01915)). See [[Sparse Linear Algebra on GPUs]].
 
 ### Worked Example - How Fast Must the Decoder Be
@@ -320,8 +321,8 @@ where $r$ is the compression ratio. Take BF16 weights at $r = 1.45$ (exponent-on
 
 *As of late November 2026: interleaved rANS is the default for throughput in NVIDIA's library, Huffman with gap arrays is what ships for LLM weights, fixed-length codes are winning inside GEMMs, and fixed-function hardware decodes Huffman only as part of Deflate.*
 
-- **nvCOMP.** 5.3.0 improved ANS throughput "on average by up to 2X" and added a float8 (e4m3) mode; 6.0.0 improved ANS "compression throughput by up to 50%, and decompression throughput by up to 30%", added a float32 mode and `states_per_lane` (lanes can now hold more than one interleaved state), and broke the ANS chunk format so 6.0 streams cannot be read by earlier releases ([nvCOMP release notes](https://docs.nvidia.com/cuda/nvcomp/release_notes.html)). 6.0.0 also sped up entropy-only GDeflate compression by up to 80%. nvCOMP's ANS kernels are closed source; details beyond the notes are not public.
-- **Hardware.** Blackwell's Decompression Engine handles LZ4, Snappy and Deflate/Gzip, so it decodes Huffman inside Deflate in fixed function; there is no hardware ANS ([DE FAQ](https://docs.nvidia.com/cuda/nvcomp/decompression_engine_faq.html); see [[Blackwell Architecture]]).
+- **nvCOMP.** 5.3.0 improved ANS throughput "on average by up to 2X" and added a float8 (e4m3) mode; 6.0.0 improved ANS "compression throughput by up to 50%, and decompression throughput by up to 30%", added a float32 mode and a `states_per_lane` compression option, and broke the ANS chunk format so 6.0 streams cannot be read by earlier releases ([nvCOMP release notes](https://docs.nvidia.com/cuda/nvcomp/release_notes.html)). 6.0.0 also sped up entropy-only GDeflate compression by up to 80%. nvCOMP's ANS kernels are closed source; details beyond the notes are not public.
+- **Hardware.** Blackwell's Decompression Engine handles LZ4, Snappy and Deflate/Gzip, so it decodes Huffman inside Deflate in fixed function, on B200, B300, GB200 and GB300; the FAQ lists no ANS or Zstd support ([DE FAQ](https://docs.nvidia.com/cuda/nvcomp/decompression_engine_faq.html); see [[Blackwell Architecture]]).
 - **LLM weights.** DFloat11 (NeurIPS 2025) is the packaged Huffman decoder (hierarchical LUTs, 5-bit gap arrays, count-scan-write), reporting up to 20.97× faster decompression than nvCOMP's ANS in its own tests; Tan et al. (Jun 2026) fuse ANS decode into GEMM tiles on A100 and H200 ([arXiv 2606.15789](https://arxiv.org/pdf/2606.15789)); ZipServ and others use fixed 3- or 4-bit codes instead. Details in [[Lossless Compression of LLM Weights and Activations]].
 - **Scientific data.** The cuSZ line kept Huffman with faster decoders, while FZ-GPU (2023) removed it for speed; the field is split on whether entropy coding is worth its latency.
 - **Sparse kernels.** dtANS (2026) shows tANS decoding inside SpMV on an RTX 5090, a sign entropy coding is moving from "decompress, then compute" into compute kernels.
@@ -342,7 +343,7 @@ where $r$ is the compression ratio. Take BF16 weights at $r = 1.45$ (exponent-on
 | More parallel splits | More threads busy | Ratio loss (Recoil measured up to 23.54% for 2,176 partitions) |
 | Self-sync | No encoder changes, decodes standard streams | Unbounded worst case (11,400× slower on a crafted file) |
 | Gap arrays / split metadata | Fast, predictable decode | 0.4 to 8% metadata, a custom encoder |
-| Length-limited codes | Single-level table fits in shared memory | Slight ratio loss |
+| Length-limited codes | Single-level table fits in shared memory | Ratio loss (about 9% for Gompresso's 10-bit limit on one dataset) |
 | Fixed-length codes instead | Random access, no tables, tensor-core friendly | ~0.6 bits per BF16 value above Huffman |
 
 **Open problems.**
@@ -366,6 +367,7 @@ where $r$ is the compression ratio. Take BF16 weights at $r = 1.45$ (exponent-on
 - [RFC 8878, Zstandard](https://www.rfc-editor.org/rfc/rfc8878): FSE (tANS) and length-limited Huffman literals.
 
 **GPU Huffman**
+- Sitaridi et al., [Massively-Parallel Lossless Data Decompression (Gompresso)](https://ar5iv.labs.arxiv.org/html/1606.00519) (ICPP 2016): sub-block offsets and length-limited Huffman tables.
 - Weißenberger & Schmidt, [Massively Parallel Huffman Decoding on GPUs](https://dl.acm.org/doi/10.1145/3225058.3225076) (ICPP 2018): self-synchronization.
 - Yamamoto et al., [Huffman Coding with Gap Arrays for GPU Acceleration](https://jnamaral.github.io/icpp20/slides/Yamamoto_Huffman.pdf) (ICPP 2020 slides).
 - Tian et al., [Revisiting Huffman Coding: Toward Extreme Performance on Modern GPU Architectures](https://arxiv.org/pdf/2010.10039): the parallel encoder and canonical codebook.
