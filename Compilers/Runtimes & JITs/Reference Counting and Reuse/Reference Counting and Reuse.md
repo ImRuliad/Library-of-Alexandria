@@ -562,3 +562,4 @@ quadrantChart
 - [[Region-Based Memory Management]] — Gay and Aiken's per-region reference counts, and regions as the bulk-freeing alternative to per-object counts.
 - [[Arena and Bump Allocators]] — The opposite trade: never free one object, free everything at once.
 - [[Tail Recursion Modulo Cons]] — Koka fills constructor-context holes in place when the Perceus count says the context is unique, and copies otherwise.
+- [[Free-Threaded CPython]] — Biased, deferred and immortal RC working together in CPython's no-GIL build, plus QSBR for lock-free reads.

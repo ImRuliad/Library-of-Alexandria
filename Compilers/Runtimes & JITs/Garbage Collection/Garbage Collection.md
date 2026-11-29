@@ -478,3 +478,4 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [[Green Threads and Virtual Threads]] — Millions of small stacks: precise maps for copying them, stack chunks as heap objects, and Go's GC-based goroutine leak profile.
 - [[Region-Based Memory Management]] — Freeing whole regions at once instead of tracing; the ML Kit's regions with GC as a fallback (not G1-style heap regions).
 - [[Arena and Bump Allocators]] — TLABs and the bump-pointer fast path, and arenas as the no-tracing alternative.
+- [[Free-Threaded CPython]] — A stop-the-world, single-generation cyclic collector that also reconciles deferred reference counts.

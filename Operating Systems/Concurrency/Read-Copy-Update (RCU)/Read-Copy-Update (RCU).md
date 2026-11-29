@@ -261,3 +261,4 @@ Open problems:
 - [[eBPF]]: BPF programs run under RCU protection.
 - [[Kernel Bypass Networking]]: networking holds about half of the kernel's RCU uses.
 - [[Lock-Free Data Structures and Memory Ordering]]: hazard pointers and epochs compared with RCU, and the memory models RCU depends on.
+- [[Free-Threaded CPython]]: CPython's QSBR, a grace-period scheme for freeing list and dict storage read without locks.

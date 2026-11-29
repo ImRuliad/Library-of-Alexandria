@@ -468,3 +468,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Code Layout]] — Instruction-cache pressure, which self-modifying code makes worse.
 - [[Garbage Collection]] — Cached classes and targets must be cleaned when code or classes unload.
 - [[Monomorphization]] — The ahead-of-time cousin of a monomorphic site: one compiled copy per concrete type, decided at compile time.
+- [[Free-Threaded CPython]] — Thread-local bytecode: each thread specializes its own copy so no thread runs a half-written cache.

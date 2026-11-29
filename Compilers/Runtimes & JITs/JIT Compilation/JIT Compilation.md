@@ -479,3 +479,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Tiering Policies and Warm-up]] — How each engine sets its tier-up thresholds, and how warm-up is measured and skipped.
 - [[Inline Caches and Code Patching]] — IC state machines in HotSpot, JSC, SpiderMonkey, V8 and CPython; patchpoints, i-cache maintenance and W^X.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Futamura projections, Truffle partial evaluation and PyPy meta-tracing: getting a JIT from an interpreter.
+- [[Free-Threaded CPython]] — The no-GIL build that CPython's JIT never supported; PEP 836's free-threading targets and its October 2026 withdrawal.

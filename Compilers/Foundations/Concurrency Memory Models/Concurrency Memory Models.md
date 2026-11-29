@@ -468,3 +468,4 @@ The P3692 recipe is worth reading closely because it is how compilers are now to
 - [[Rust in the Linux Kernel]]: Rust atomics mapped onto the kernel memory model.
 - [[CUDA Memory Model and Atomics]] and [[GPU Memory Model Testing and Verification]]: scoped GPU models.
 - [[Consistency Models]]: the same vocabulary (sequential consistency, linearizability) for distributed systems.
+- [[Free-Threaded CPython]]: relaxed counters, atomic shared refcounts and optimistic lock-free reads in CPython without a GIL.
