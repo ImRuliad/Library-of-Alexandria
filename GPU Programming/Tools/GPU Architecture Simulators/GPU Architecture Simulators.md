@@ -403,7 +403,7 @@ The strength of full-system simulation is the CPU, driver and memory-management 
 
 - [[Analytical GPU Performance Models]] — The fast alternative; GCoM and others are validated against Accel-Sim.
 - [[GPU Microbenchmarking]] — Where a simulator's machine description comes from.
-- [[LLM Inference Performance Simulators]] — Higher-level simulators of whole serving systems (planned).
+- [[LLM Inference Performance Simulators]] — Higher-level simulators of whole serving systems.
 - [[Microarchitectural Performance Models]] — The CPU counterparts: llvm-mca, uiCA and learned models.
 - [[PTX and SASS]] — Why simulating PTX misses what the GPU runs.
 - [[Profiling with Nsight Compute and Nsight Systems]] — The hardware counters simulators are correlated against.

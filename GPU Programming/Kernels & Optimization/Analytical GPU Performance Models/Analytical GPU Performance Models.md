@@ -297,7 +297,7 @@ The common lesson: pure ML predictors extrapolate badly (NeuSight's study saw ML
 | Vidur (MLSys 2024) | Profile some sizes, random forest for the rest | Discrete-event serving simulator | Under 9% across the range ([arXiv 2405.05465](https://arxiv.org/html/2405.05465v1)) |
 | Primus Projection (AMD, Apr 2026) | Benchmark a few layers, or Origami for GEMMs plus an FA3 tile simulator | Communication models plus pipeline-schedule simulation | Within 10% on four 8-node projections ([AMD](https://rocm.blogs.amd.com/software-tools-optimization/primus-projection/README.html)) |
 
-Vidur's authors rejected simple polynomial fits because they miss "non-linear GPU kernel effects such as tile and wave quantization" ([Vidur](https://arxiv.org/html/2405.05465v1)): the same waves this note's GEMM example turns on. See [[LLM Serving]] for what these simulators are used to decide.
+Vidur's authors rejected simple polynomial fits because they miss "non-linear GPU kernel effects such as tile and wave quantization" ([Vidur](https://arxiv.org/html/2405.05465v1)): the same waves this note's GEMM example turns on. See [[LLM Serving]] for what these simulators are used to decide, and [[LLM Inference Performance Simulators]] for how the serving simulators work and where their predictions go wrong.
 
 ```mermaid
 flowchart LR
@@ -402,6 +402,7 @@ Two things follow. First, a model's error on its home GPU says little about its 
 - [[CUDA Graphs]] — Removing the launch overhead models struggle to predict.
 - [[Megakernels]] — Fused workloads that break per-kernel models.
 - [[LLM Serving]] — What end-to-end simulators like Vidur are used for.
+- [[LLM Inference Performance Simulators]] — Vidur, AIConfigurator, KernelSight-LM and other serving simulators built on kernel models.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart (llvm-mca, uiCA) for basic-block throughput.
 - [[GPU Microbenchmarking]] — Measuring the latencies and bandwidths models need.
 - [[GPU Architecture Simulators]] — The cycle-level alternative these models are validated against.
