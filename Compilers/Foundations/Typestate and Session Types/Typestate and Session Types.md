@@ -593,5 +593,5 @@ The pattern across the table: theory is ahead of deployment. No mainstream compi
 - [[CPS and ANF]] — The type-directed ANF pass that returns capabilities in the Scala design.
 - [[Sanitizers]] — Run-time detection of the use-after-close and lock misuse that typestate rules out statically.
 - [[Mechanized Language Specifications]] — POPL 2026 MPST is mechanised in Agda.
-- [[Capability-Safe Code for AI Agents]] — Planned: capabilities as a sandbox for agent-written code.
+- [[Capability-Safe Code for AI Agents]] — Capabilities, safe mode and information-flow labels as a sandbox for agent-written code.
 - [[Formal Methods in Practice]] — Model checking a protocol's design, versus typing the code that implements it.

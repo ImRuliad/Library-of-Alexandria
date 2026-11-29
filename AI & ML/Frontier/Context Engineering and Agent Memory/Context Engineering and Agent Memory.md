@@ -399,3 +399,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Attention]] — The $n^2$ pairwise relationships behind the "attention budget".
 - [[Tokenization and Embeddings]] — Embeddings power the similarity search under most memory retrieval.
 - [[Transformer]] — Stateless per call: the reason agents need external memory at all.
+- [[Capability-Safe Code for AI Agents]] — How code-execution agents are sandboxed: capability boundaries, capture checking and information-flow labels.

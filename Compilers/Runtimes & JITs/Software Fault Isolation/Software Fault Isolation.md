@@ -565,3 +565,4 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Sanitizers]] — ASan, HWASan and MTE: memory-error detection by shadow memory and tags, from testing to production.
 - [[Bounds Check Elimination]] — Proving checks redundant or hoisting them, the compiler side of cheap bounds enforcement.
 - [[Capture Checking and Capabilities]] — Least authority by types instead of by sandbox: object capabilities and Scala's safe mode for agent-written code.
+- [[Capability-Safe Code for AI Agents]] — The same least-authority idea at the API level: isolates and bindings for agent-written code.
