@@ -7,7 +7,7 @@ tags:
   - parallelism
   - multi-core
   - determinism
-status: draft
+status: complete
 sources:
   - https://www.cs.utexas.edu/users/dahlin/papers/2004-DSN-HTBFT.pdf
   - https://web.eecs.umich.edu/~manosk/assets/papers/Kapritsos12All.pdf
@@ -25,6 +25,10 @@ sources:
   - https://arxiv.org/pdf/2203.06871
   - https://ppopp23.sigplan.org/details/PPoPP-2023-papers/18/Block-STM-Scaling-Blockchain-Execution-by-Turning-Ordering-Curse-to-a-Performance-Bl
   - https://www.vldb.org/pvldb/vol16/p1-helt.pdf
+  - https://arxiv.org/pdf/2207.02746
+  - https://www.usenix.org/biblio/all-about-eve-execute-verify-replication-multi-core-servers
+  - https://www.inf.usi.ch/pedone/Paper/2014/2014ICDCS.pdf
+  - https://www.inf.usi.ch/pedone/Paper/2014/2014TRb.pdf
   - https://scofield626.github.io/doradd.pdf
   - https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-mta.html
   - https://dev.mysql.com/doc/refman/8.4/en/replication-features-transaction-inconsistencies.html
@@ -456,7 +460,7 @@ It reported up to 2.5× Caracal's throughput with far lower tail latency. Replic
 
 DDL, binary log rotation, foreign-key writes and writeset history limits force extra dependencies ([MySQL 8.4 manual](https://dev.mysql.com/doc/refman/8.4/en/mysql-cluster-replication-mta.html)).
 
-**C5** (Helt, Burke, Levy, Lloyd and others; PVLDB 16) proves that replaying at transaction granularity cannot keep up with a two-phase-locking primary that has enough cores, and that page granularity has the same problem ([C5](https://www.vldb.org/pvldb/vol16/p1-helt.pdf)). Its fix:
+**C5** (Helt, Sharma, Abadi, Lloyd, Faleiro; PVLDB 16) proves that replaying at transaction granularity cannot keep up with a two-phase-locking primary that has enough cores, and that page granularity has the same problem ([C5](https://www.vldb.org/pvldb/vol16/p1-helt.pdf)). Its fix:
 
 - **Row granularity:** a scheduler keeps a FIFO queue per row in log order. A write runs once it reaches the head of its row's queue; writes to different rows run in parallel. This "never imposes more ordering constraints" than the primary did.
 - **Snapshots for readers:** per-row order alone could expose half-applied transactions, so read-only queries read a snapshot that is always a complete prefix of the log (monotonic prefix consistency; see [[Consistency Models]]).
@@ -542,7 +546,7 @@ Open problems:
 - [Hyperledger Fabric: A Distributed Operating System for Permissioned Blockchains](https://arxiv.org/pdf/1801.10228): Androulaki et al., EuroSys 2018.
 - [Rolis: A Software Approach to Efficiently Replicating Multi-Core Transactions](https://par.nsf.gov/servlets/purl/10326876): Shen, Khanna, Angel, Sen, Mu; EuroSys 2022.
 - [Block-STM](https://arxiv.org/pdf/2203.06871): Gelashvili et al., PPoPP 2023.
-- [C5: Cloned Concurrency Control That Always Keeps Up](https://www.vldb.org/pvldb/vol16/p1-helt.pdf): Helt et al., PVLDB 16.
+- [C5: Cloned Concurrency Control That Always Keeps Up](https://www.vldb.org/pvldb/vol16/p1-helt.pdf): Helt, Sharma, Abadi, Lloyd, Faleiro; PVLDB 16 ([arXiv](https://arxiv.org/pdf/2207.02746)).
 - [DORADD: Deterministic Parallel Execution in the Era of Microsecond-Scale Computing](https://scofield626.github.io/doradd.pdf): Liu, Unal, Parkinson, Kogias; PPoPP 2025.
 - [Optimizing Geo-replicated Deterministic Databases](https://arxiv.org/html/2611.05882): Mao, Zhang, Zhang, Jacobsen; arXiv 2026.
 
