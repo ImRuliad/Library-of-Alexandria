@@ -5,7 +5,7 @@ tags:
   - replication
   - reconfiguration
   - membership
-status: draft
+status: complete
 sources:
   - https://www.cs.bu.edu/~jappavoo/jappavoo.github.com/451/papers/raft-extended.pdf
   - https://groups.google.com/g/raft-dev/c/t4xj6dJTP6E
@@ -405,7 +405,7 @@ Open problems:
 - [Matchmaker Paxos](https://journalpub.escholarship.org/jsys/article/57187/galley/43384/download): Whittaker et al., JSys 2021.
 - [Dynamic Reconfiguration of Primary/Backup Clusters](https://malkhi.com/files/ZooKeeperReconfig-ATC2012.pdf): Shraer, Reed, Malkhi, Junqueira, USENIX ATC 2012; and the [ZooKeeper reconfig docs](https://zookeeper.apache.org/doc/r3.6.4/zookeeperReconfig.html).
 - [Design and Analysis of a Logless Dynamic Reconfiguration Protocol](https://arxiv.org/abs/2102.11960): Schultz, Zhou, Dardik, Tripakis, OPODIS 2021.
-- [Availability and Region Failure: Joint Consensus in CockroachDB](https://www.cockroachlabs.com/blog/joint-consensus-raft/): Tobias Grieger, Nov 2019.
+- [Availability and region failure: Joint consensus in CockroachDB](https://www.cockroachlabs.com/blog/joint-consensus-raft/): Tobias Grieger, Nov 2019.
 - [etcd learner design](https://etcd.io/docs/v3.3/learning/learner/) and [etcd/raft package docs](https://pkg.go.dev/go.etcd.io/raft/v3).
 - [Kafka KRaft operations (4.4)](https://kafka.apache.org/44/operations/kraft/) and [Dynamic Kafka controller quorum](https://developers.redhat.com/articles/2024/11/27/dynamic-kafka-controller-quorum): Valeri and Chen, Red Hat, Nov 2024.
 - [Cassandra 6.0 TCM overview (draft docs)](https://pmcfadin.github.io/cassandra6-docs-workzone/operators/draft/tcm-overview.html).
