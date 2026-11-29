@@ -375,7 +375,7 @@ Cloudflare's stated reason for building Meerkat on QuePaxa rather than Raft is e
 - **Placement that adapts without thrashing.** WPaxos's migration policy, GeoLM and CD-Raft all move leaders from observed traffic. Choosing how fast to react, and how to avoid ping-pong for objects with no clear home, is unsettled; the same issue arises for data placement in [[Auto-Sharding]] and the planned [[Locality-Aware Data Placement]] note.
 - **Trusting latency measurements.** Adaptive systems decide from measured latencies; Beware shows Byzantine nodes can poison them, and crash-tolerant systems can be misled by [[Gray and Fail-Slow Failures|gray failures]].
 - **Verification.** Expanding quorums, per-object ballots and two-level leaders all add state that classic proofs don't cover; CD-Raft ships a TLA+ spec, and [[Formal Methods in Practice]] covers why that matters.
-- **Heterogeneous trust and topology.** When sites differ in reliability or ownership, uniform quorums stop fitting; see the planned [[Heterogeneous Quorum Systems]] note.
+- **Heterogeneous trust and topology.** When sites differ in reliability or ownership, uniform quorums stop fitting; see [[Heterogeneous Quorum Systems]].
 - **Published numbers.** Many results come from each paper's own testbed (DPaxos's artificial 10 ms zone delay, CD-Raft's four domains, simulated WANs for Beware and the LADC study), and Meerkat has published none yet.
 
 ## ***Resources***
@@ -418,4 +418,4 @@ Cloudflare's stated reason for building Meerkat on QuePaxa rather than Raft is e
 - [[Distributed SQL]] — Spanner, CockroachDB and TiDB as complete systems.
 - [[Byzantine Fault Tolerance]] — wide-area BFT and DAG-based protocols.
 - [[Time and Clocks]] and [[Clock Synchronization]] — why GLOBAL tables' write latency tracks clock error.
-- [[Locality-Aware Data Placement]] (planned) and [[Heterogeneous Quorum Systems]] (planned).
+- [[Locality-Aware Data Placement]] (planned) and [[Heterogeneous Quorum Systems]] — when each site picks its own quorums.

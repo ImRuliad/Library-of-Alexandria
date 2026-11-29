@@ -354,3 +354,4 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — The correlated failures that break "one at a time".
 - [[Formal Methods in Practice]] — Specs for quorum rules.
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions, including Beware.
+- [[Heterogeneous Quorum Systems]] — Instead of unequal votes in one system, each node declares its own quorums (Stellar, XRP Ledger UNLs).
