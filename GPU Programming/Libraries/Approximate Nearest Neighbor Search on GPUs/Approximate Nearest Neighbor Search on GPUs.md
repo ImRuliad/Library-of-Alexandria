@@ -141,7 +141,7 @@ Compression lets more vectors live in HBM and cuts bytes read per distance, at s
 | Scalar (int8 / fp16) | 96 / 192 | Dequantize or compute directly in low precision ([[Low-Precision Formats - FP8, FP4 and MX]]) |
 | Binary (1 bit per dim) | 12 | Hamming distance with popcount: XOR then count bits |
 | Product quantization (PQ) | `pq_dim` bytes at 8 bits per sub-code | Lookup-table sums (below) |
-| RaBitQ | about 1 bit per dim plus small corrections | Bitwise estimator with a known error bound |
+| RaBitQ | about 1 bit per dim plus small corrections (extended RaBitQ: several bits per dim) | Bitwise estimator with a known error bound |
 
 **Product quantization** splits a vector into `pq_dim` subvectors and replaces each with the index of its nearest centroid in a small codebook of $2^{\text{pq\_bits}}$ entries. For a query $q$, the distance to a coded vector is approximated by **asymmetric distance computation** (ADC):
 
@@ -149,7 +149,7 @@ $$\|q - \hat{x}\|^2 \approx \sum_{s=1}^{\text{pq\_dim}} \text{LUT}[s][c_s], \qqu
 
 *In plain English: before scanning, precompute the distance from each piece of the query to every centroid of that piece; then a vector's distance is just `pq_dim` table lookups added together.* The query stays exact (asymmetric), only the database side is compressed ([Faiss paper](https://ar5iv.labs.arxiv.org/html/1702.08734), [cuVS IVF-PQ](https://developer.nvidia.com/blog/accelerating-vector-search-nvidia-cuvs-ivf-pq-deep-dive-part-1/)).
 
-**RaBitQ** quantizes a normalized vector to roughly one bit per dimension and gives an unbiased distance estimate with an error bound, which lets a search decide which candidates need re-checking. Its GPU version (IVF-RaBitQ) is the newest index in cuVS ([Shi et al., 2026](https://arxiv.org/abs/2602.23999)).
+**RaBitQ** quantizes a normalized vector to roughly one bit per dimension and gives an unbiased distance estimate with an error bound, which lets a search decide which candidates need re-checking. Its extended form stores more bits per dimension, with the 1-bit code as the most significant bit. Its GPU version (IVF-RaBitQ) is the newest index in cuVS and by default stores 8 bits per dimension: it estimates from the 1-bit part and refines survivors from the other 7 bits instead of from raw vectors ([Shi et al., 2026](https://arxiv.org/html/2602.23999)). The scan kernels for PQ, binary and RaBitQ codes are covered in [[Vector Quantization Kernels for Search]].
 
 ## ***How We Got Here***
 ---
@@ -471,4 +471,5 @@ Open problems:
 - [[ROCm and HIP]] — hipVS on AMD Instinct.
 - [[Benchmarking GPU Kernels Correctly]] — Compare at fixed recall, with build time and memory.
 - [[Dynamic and Streaming Graphs on GPUs]] — The general GPU dynamic-graph structures behind streaming index updates like GrAND.
+- [[Vector Quantization Kernels for Search]] — PQ lookup-table scans, binary popcount, RaBitQ estimators and the fused IVF-RaBitQ kernel.
 - [[Filtered and Streaming Vector Search on GPUs]] — Bitset, Bloom and Roaring filters, label and range-filtered indexes, and streaming inserts, deletes and merges.
