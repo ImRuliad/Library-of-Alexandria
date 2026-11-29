@@ -39,7 +39,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -149,7 +149,7 @@ Three things to read off the table:
 |---|---|---|---|
 | **SpMV** | $y = \alpha A x + \beta y$, $A$ sparse | [[Krylov Solvers on GPUs\|Krylov solvers]] (CG, GMRES), PageRank, power iteration | Bandwidth |
 | **SpMM** | $C = \alpha A B + \beta C$, $A$ sparse, $B$ dense (many columns) | GNN aggregation, block Krylov, pruned-weight layers | Bandwidth, rising toward compute as $B$ widens (each nonzero reused $n$ times) |
-| **SpGEMM** | $C = A B$, both sparse, output sparse | Algebraic multigrid setup, graph algorithms (triangle counting, BFS frontiers; see [[Graph Analytics on GPUs]]) | Memory and output-size management |
+| **SpGEMM** | $C = A B$, both sparse, output sparse | [[Algebraic Multigrid on GPUs\|Algebraic multigrid]] setup, graph algorithms (triangle counting, BFS frontiers; see [[Graph Analytics on GPUs]]) | Memory and output-size management |
 | **SDDMM** | $C = (A B^\top) \odot S$: compute dense dot products only where $S$ is nonzero | GNN edge scores, attention with a sparse mask | Like SpMM |
 | **SpTRSV / SpSM** | Solve $L x = b$ with $L$ sparse triangular | Preconditioners (ILU, IC), direct-solver solve phase | Dependencies (latency) |
 
@@ -332,7 +332,7 @@ On A100, NVIDIA's own FP16 BERT-Large layer GEMMs sped up 1.3–1.6x (e.g. FC2: 
 ### Sparse Solvers, cuDSS and AMGX
 
 - **cuDSS** is NVIDIA's direct sparse solver: it handles real and complex general, symmetric and positive-definite matrices in three phases (analysis with reordering and symbolic factorization, numerical factorization, solve, plus optional refactorization) so the analysis can be reused when only values change ([cuDSS docs](https://docs.nvidia.com/cuda/cudss/latest/index.html)). Its release notes trace the growth: v0.1.0 single GPU; v0.3.0 multi-GPU multi-node (MGMN) and hybrid host/device memory; v0.5.0 hybrid execution and Blackwell; v0.7.0 single-node multi-GPU, int64 indexing, Schur complements, deterministic mode and CUDA 13; v0.8.0 a double-double type; **v1.0.0** Bunch-Kaufman pivoting for indefinite matrices, opt-in FP64 emulation for factorization, FP64 factors stored in FP32, NVRTC runtime kernel compilation and Rubin support ([cuDSS release notes](https://docs.nvidia.com/cuda/cudss/latest/release_notes.html)).
-- **AMGX** is NVIDIA's open-source library of algebraic multigrid (classical Ruge-Stuben and unsmoothed aggregation), Krylov solvers (CG, BiCGSTAB, GMRES) and smoothers (Jacobi, Gauss-Seidel, ILU, Chebyshev), described in a 2015 paper ([NVIDIA Research](https://research.nvidia.com/publication/2015-10_amgx-library-gpu-accelerated-algebraic-multigrid-and-preconditioned-iterative), [GitHub](https://github.com/NVIDIA/AMGX)). Its inner loops are exactly SpMV and SpGEMM (to build coarse levels).
+- **AMGX** is NVIDIA's open-source library of algebraic multigrid (classical Ruge-Stuben and unsmoothed aggregation), Krylov solvers (CG, BiCGSTAB, GMRES) and smoothers (Jacobi, Gauss-Seidel, ILU, Chebyshev), described in a 2015 paper ([NVIDIA Research](https://research.nvidia.com/publication/2015-10_amgx-library-gpu-accelerated-algebraic-multigrid-and-preconditioned-iterative), [GitHub](https://github.com/NVIDIA/AMGX)). Its inner loops are exactly SpMV and SpGEMM (to build coarse levels); see [[Algebraic Multigrid on GPUs]].
 
 Iterative solvers call SpMV hundreds of times per solve, so a 10% SpMV win is a 10% solver win; direct solvers spend their time in dense supernodal blocks, which is why cuDSS has had a runtime dependency on cuBLAS since v0.4.0 ([[cuBLAS and cuDNN]]).
 
@@ -445,6 +445,7 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Parallel Reduction and Scan]] — Segmented reduction and merge path behind merge-based SpMV.
 - [[Tiled Matrix Multiplication (GEMM)]] — The dense kernel that 2:4 and block formats fall back to.
 - [[Tensor Cores]] — 2:4 sparsity, sparse peak figures and why they under-deliver.
+- [[Algebraic Multigrid on GPUs]] — The biggest SpGEMM consumer: Galerkin products in AMG setup.
 - [[cuBLAS and cuDNN]] — The dense sibling libraries; cuDSS depends on cuBLAS, cuDNN has sparse attention.
 - [[CUTLASS and CuTe]] — Sparse GEMM kernels used in vLLM; grouped GEMM for MoE.
 - [[Persistent Kernels and Stream-K]] — The same work-centric balancing idea in dense GEMM.

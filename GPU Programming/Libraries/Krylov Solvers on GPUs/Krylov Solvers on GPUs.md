@@ -46,7 +46,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -346,7 +346,7 @@ The preconditioner usually decides both the iteration count and the time per ite
 | Polynomial (Chebyshev, GMRES polynomial) | A few extra SpMVs | Very good | Trades reductions for SpMVs; needs eigenvalue estimates or a setup run |
 | ILU / IC with exact triangular solves | Two sparse triangular solves | Poor | Level-set parallelism only; see [[Sparse Linear Algebra on GPUs#Sparse Triangular Solve\|SpTRSV]] |
 | ILU with iterative triangular solves (Jacobi sweeps, ISAI) | A few SpMVs | Good | Approximate the triangular solve; can fail on hard matrices |
-| Algebraic multigrid (AMG) | SpMVs plus smoothers per level | Good on fine levels, latency-bound on coarse | AMGX, hypre BoomerAMG; best for elliptic PDEs |
+| [[Algebraic Multigrid on GPUs\|Algebraic multigrid (AMG)]] | SpMVs plus smoothers per level | Good on fine levels, latency-bound on coarse | AMGX, hypre BoomerAMG; best for elliptic PDEs |
 | Geometric multigrid with Gauss-Seidel | Triangular-like sweeps per level | Needs coloring | What HPCG uses |
 
 The triangular-solve problem is concrete: a Nov 2026 comparison of iterative replacements for ILU triangular solves on a GPU found ISAI gave "the largest median speedups over a hipSPARSE exact triangular solve", 4.5x for ILU(0) and 6.8x for ILU(1), mostly from small problems where launch latency dominates the exact solve's hundreds of dependent level sets (median 529 for ILU(0)). On large problems all four methods gave about 2.1 to 2.6x, Jacobi sweeps failed on 21 of 91 matrices, and only a multigrid-style AIRG kept iteration counts flat under refinement ([Dargaville and Pain](https://arxiv.org/pdf/2611.00552)). NVIDIA attacked the same problem from the exact side: CUDA 13.5's new cuSPARSE SpSV algorithm is 2.7x faster than the old one by geomean ([[Sparse Linear Algebra on GPUs]]).
@@ -428,7 +428,7 @@ Open problems:
 - **Choosing precision automatically.** Adaptive block-Jacobi and EvoCG both decide per block or tile; neither has guarantees for arbitrary matrices, and a wrong choice shows up only as extra iterations or stagnation.
 - **Stability of synchronization-reducing methods.** Pipelined and s-step methods lose attainable accuracy as depth grows; residual replacement and better bases (Newton, Chebyshev) help but add tuning knobs.
 - **Preconditioners without sequential steps.** The strongest preconditioners (ILU, Gauss-Seidel, coarse multigrid levels) are the least parallel. Iterative triangular solves, polynomials and multicoloring each trade convergence for parallelism.
-- **Coarse-grid latency.** In AMG and geometric multigrid, coarse levels have too little work to fill a GPU; agglomerating them onto fewer GPUs or the CPU is still hand-tuned.
+- **Coarse-grid latency.** In AMG ([[Algebraic Multigrid on GPUs]]) and geometric multigrid, coarse levels have too little work to fill a GPU; agglomerating them onto fewer GPUs or the CPU is still hand-tuned.
 - **FP64-poor GPUs.** If native FP64 keeps shrinking on some parts, the bandwidth-bound assumption behind Krylov tuning may stop holding (see the GB300 inference above), pushing solvers further toward mixed storage or [[Floating-Point Emulation on Tensor Cores|emulation]].
 - **Reproducibility.** Atomic reductions make iteration counts and answers vary run to run; deterministic reductions cost a second pass.
 
@@ -473,6 +473,7 @@ Open problems:
 *Krylov solvers sit on top of sparse kernels and reductions, and next to the dense and mixed-precision solvers they complement.*
 
 - [[Sparse Linear Algebra on GPUs]] — SpMV, SpTRSV, cuSPARSE, cuDSS and AMGX: the kernels every iteration calls.
+- [[Algebraic Multigrid on GPUs]] — The preconditioner that keeps iteration counts flat on elliptic problems: setup, smoothers and coarse levels.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — GMRES-IR as the refinement engine for low-precision dense factorizations.
 - [[Dense LU and Cholesky Factorization on GPUs]] — The direct alternative, and the dense kernels inside s-step orthogonalization.
 - [[Batched Small-Matrix Linear Algebra]] — Inverting block-Jacobi blocks, and batched Krylov for many small systems.
