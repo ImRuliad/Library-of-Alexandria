@@ -362,7 +362,7 @@ An automatic mover must check residency before every migration: following a user
 - [[Distributed SQL]] — Databases that expose row homes as schema.
 - [[Secondary Indexes]] — Why per-row homes complicate unique constraints.
 - [[Leases and Fencing]] — Keeping a moved unit from being written in two places.
-- [[Virtual Actors]] (planned) — Durable Objects, Orleans and Dapr: placement plus single activation.
+- [[Virtual Actors]] — Durable Objects, Orleans and Dapr: placement plus single activation.
 - [[Heterogeneous Quorum Systems]] — When each site chooses its own quorums.
 - [[Zonal Isolation and Cell-Based Architecture]] — Failover and traffic shifts that placement must cooperate with.
 - [[Reconciliation and Control Loops]] — Damping and hysteresis in control loops.

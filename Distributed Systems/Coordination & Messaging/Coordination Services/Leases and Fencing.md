@@ -19,7 +19,7 @@ sources:
   - https://www.simonwillison.net/2024/Aug/30/leader-election-with-s3-conditional-writes
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -265,3 +265,4 @@ Open problems:
 - [[Partial Failure in Shared Memory]] — leases and fencing when the resource is DRAM: lease locks with holder IDs, owner generations, and fencing by power-cycling or revoking access
 - [[RDMA and Datacenter Transports]] — leases when the server never sees the read: FaRM's precise membership, and Mu fencing an old leader by revoking RDMA write permission
 - [[Time in Virtual Machines]] — VM pauses and live migration break leases like GC pauses do, and can also step the clock under the holder
+- [[Virtual Actors]] — single activation as a lease: Orleans' duplicate activations fenced by storage ETags, and Durable Objects' 3-of-5 follower quorum that fences the old instance

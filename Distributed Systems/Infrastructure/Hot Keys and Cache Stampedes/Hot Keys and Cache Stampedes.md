@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2611.13412
   - https://cse.hkust.edu.hk/~raywong/comp5331/References/EfficientComputationOfFrequentAndTop-kElementsInDataStreams.pdf
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -381,3 +381,4 @@ Open problems:
 - [[Tail Latency and Hedging]] — Hedged requests and the tail cost of waiting on one fetch.
 - [[Queueing Theory for Systems]] — Why load near capacity makes recovery so slow.
 - [[Change Data Capture]] — Binlog-driven cache invalidation like Uber's Flux.
+- [[Virtual Actors]] — One actor, one thread: the hot-actor version of a hot key, and Durable Objects' per-object throughput limit.

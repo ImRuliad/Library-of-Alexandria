@@ -33,7 +33,7 @@ sources:
   - https://aws.amazon.com/message/101925
   - https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -465,3 +465,4 @@ The lesson both write-ups point toward: the fast, global propagation that makes 
 - [[Queueing Theory for Systems]] — The math for sizing metadata tiers for cold starts.
 - [[Diskless Streaming]] — Offset-assigning coordinators over object storage.
 - [[Reconfiguration]] — Changing a consensus group's voters, the step underneath replica moves.
+- [[Virtual Actors]] — Per-object routing maps: Orleans' directory cache and Dapr's sidecar hash tables.

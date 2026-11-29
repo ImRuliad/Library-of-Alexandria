@@ -268,3 +268,4 @@ Open problems:
 - [[Set Reconciliation]] — making each anti-entropy exchange cost the difference, not the data: IBLTs, minisketch (Bitcoin's Erlay) and negentropy
 - [[Cluster Metadata and Routing]] — what replaces gossip as the source of truth for ownership (Cassandra's metadata log), and Redis Cluster's gossip plus redirects
 - [[Reconfiguration]] — authoritative membership changes in consensus groups, as opposed to gossip's failure detection
+- [[Virtual Actors]] — how membership detection speed sets the window for duplicate actor activations (Orleans)

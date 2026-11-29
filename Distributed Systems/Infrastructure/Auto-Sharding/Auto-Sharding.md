@@ -399,3 +399,4 @@ The same idea now hides inside managed systems. Elasticsearch Serverless (Decemb
 - [[Cluster Metadata and Routing]] — how shard maps reach clients.
 - [[Tail Latency and Hedging]] — Handling slow owners at request time.
 - [[Locality-Aware Data Placement]] — Akkio's µ-shards and other ways of placing data in the region that reads it.
+- [[Virtual Actors]] — Auto-sharding at one-object granularity: Orleans' per-grain directory, Dapr's hash ring and Durable Objects' single named instance.

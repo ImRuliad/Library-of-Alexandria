@@ -14,7 +14,7 @@ sources:
   - https://aws.amazon.com/blogs/containers/under-the-hood-amazon-eks-ultra-scale-clusters
   - https://muratbuffalo.blogspot.com/2020/05/stable-and-consistent-membership-at.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -243,3 +243,4 @@ Open problems and lessons:
 - [[Cluster Metadata and Routing]] — Chubby, ZooKeeper and etcd as the root of routing hierarchies, and the systems replacing them with their own metadata logs
 - [[Reconciliation and Control Loops]] — Kubernetes controllers built on etcd watches, and what goes wrong when their caches lag
 - [[Reconfiguration]] — ZooKeeper's dynamic reconfiguration and etcd's learners in the context of consensus membership changes
+- [[Virtual Actors]] — Dapr's Raft-backed placement service and Orleans' in-cluster directory as purpose-built homes for actor ownership
