@@ -266,7 +266,7 @@ Safety does not depend on $k$: moving to a new configuration takes a commit quor
 
 ### Stake-Weighted BFT
 
-*In proof-of-stake chains the weights are money, not speed. The overlap rule is the same, with a two-thirds threshold.*
+*In [[Proof-of-Stake Consensus|proof-of-stake]] chains the weights are money, not speed. The overlap rule is the same, with a two-thirds threshold.*
 
 CometBFT, the consensus engine behind Cosmos chains, counts votes by validator voting power. A block commits with precommits from "more than 2/3" of the voting power, proposers are picked "in proportion to their voting power", and safety assumes less than a third of voting power is Byzantine ([CometBFT spec](https://docs.cosmos.network/cometbft/next/spec/consensus/Byzantine-Consensus-Algorithm)). Two sets each holding more than $2/3$ of the power share more than $1/3$, which must include honest power. Weights change as stake moves, through the chain's own committed transactions, so each change is ordered by the same consensus it affects.
 
@@ -355,3 +355,4 @@ Open problems:
 - [[Formal Methods in Practice]] — Specs for quorum rules.
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions, including Beware.
 - [[Heterogeneous Quorum Systems]] — Instead of unequal votes in one system, each node declares its own quorums (Stellar, XRP Ledger UNLs).
+- [[Proof-of-Stake Consensus]] — Stake weights in depth: CometBFT voting power, Ethereum's Casper FFG, slashing and validator-set churn.

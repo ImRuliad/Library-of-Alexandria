@@ -361,7 +361,7 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 - [[Byzantine Fault Tolerance]] — the $3f + 1$ threshold model this generalizes; Bracha broadcast and PBFT.
 - [[Flexible Quorums]] — which quorums must intersect, in the crash-fault setting.
 - [[Weighted and Dynamic Quorums]] — unequal votes inside one shared system, including stake weights.
-- [[Proof-of-Stake Consensus]] (planned) — the other answer to open membership: weight votes by stake.
+- [[Proof-of-Stake Consensus]] — the other answer to open membership: weight votes by stake.
 - [[Paxos]] and [[Raft]] — the ballot structure SCP's prepare and commit phases mirror.
 - [[Reconfiguration]] — membership change when everyone shares one configuration.
 - [[Wide-Area Consensus]] — consensus across independent sites and regions.

@@ -200,7 +200,7 @@ Authenticator complexity after the network stabilizes, from the HotStuff paper (
 | Protocol | Correct leader | One leader failure | Responsive |
 |---|---|---|---|
 | PBFT | $O(n^2)$ | $O(n^3)$ | No |
-| Tendermint / Casper | $O(n^2)$ | $O(n^2)$ | No |
+| Tendermint / Casper (see [[Proof-of-Stake Consensus]]) | $O(n^2)$ | $O(n^2)$ | No |
 | HotStuff | $O(n)$ | $O(n)$ | Yes |
 
 ## ***Where It Is Now***
@@ -265,3 +265,4 @@ Open problems:
 - [[Coordination Services]] — ZooKeeper and etcd use crash-fault consensus, not BFT
 - [[Weighted and Dynamic Quorums]] — Stake-weighted voting power and WHEAT/AWARE vote weights for geo-replicated BFT
 - [[Heterogeneous Quorum Systems]] — BFT where each node chooses whom it trusts: Stellar's federated Byzantine agreement and its successors
+- [[Proof-of-Stake Consensus]] — BFT with votes weighted by stake: CometBFT, Ethereum's Casper FFG, slashing and accountable safety
