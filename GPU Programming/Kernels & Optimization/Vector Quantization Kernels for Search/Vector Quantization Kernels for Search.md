@@ -9,7 +9,7 @@ tags:
   - binary-quantization
   - rabitq
   - cuvs
-status: draft
+status: complete
 sources:
   - https://arxiv.org/abs/2602.23999
   - https://arxiv.org/html/2602.23999
@@ -156,7 +156,7 @@ timeline
 | 2016: fast scan on CPUs | André's PQ Fast Scan and Quick ADC shrink PQ tables to 16 entries of 8 bits so they fit in SIMD registers and use `pshufb` shuffles instead of cache lookups: 4 to 6x faster than conventional ADC. Quick ADC uses 4-bit sub-quantizers and works with any inverted index | [André thesis](https://arxiv.org/pdf/1712.02912) |
 | 2017: Faiss GPU | IVFADC (IVF plus PQ on residuals) on GPUs; codes of 1 to 96 bytes; tables in shared memory, which limited long codes to fp16 tables; k-selection fused in registers | [Faiss paper](https://ar5iv.labs.arxiv.org/html/1702.08734), [Faiss GPU wiki](https://github.com/facebookresearch/faiss/wiki/Faiss-on-the-GPU/bfe4a39c4b9d4c30e3879769af9c8d25e124f6dd) |
 | 2023 to 2024: RAFT, then cuVS IVF-PQ | `lut_dtype` (fp32, fp16, a custom 8-bit float), `pq_bits` from 4 to 8, 16-byte record layout, top-k fused into the scan for $k \le 128$ | [cuVS IVF-PQ part 1](https://developer.nvidia.com/blog/accelerating-vector-search-nvidia-cuvs-ivf-pq-deep-dive-part-1/) |
-| 2024: RaBitQ | Gao and Long: random rotation plus a $\pm 1/\sqrt{D}$ codebook, an unbiased estimator with a sharp error bound; about 3x faster than table-based PQ at equal accuracy in their single-vector tests | [RaBitQ](https://arxiv.org/html/2405.12497v1) |
+| 2024: RaBitQ | Gao and Long (SIGMOD 2024): random rotation plus a $\pm 1/\sqrt{D}$ codebook, an unbiased estimator with a sharp error bound; about 3x faster than table-based PQ at equal accuracy in their single-vector tests | [RaBitQ](https://arxiv.org/html/2405.12497v1) |
 | 2024 to 2025: Extended RaBitQ | $B$ bits per dimension; the most significant bits form the 1-bit RaBitQ code, so a scan can estimate first and refine incrementally; SIGMOD 2025 | [Extended RaBitQ](https://arxiv.org/html/2409.09913v1), [SIGMOD 2025 version](https://dr.ntu.edu.sg/server/api/core/bitstreams/ddb26b06-7437-4d9d-aca0-f1fd3fdef52d/content) |
 | Nov 2024: BBQ | Elastic's Better Binary Quantization in Elasticsearch 8.16 and Lucene: RaBitQ ideas with one centroid and no random rotation, int4 queries, bitwise scoring | [Elastic](https://www.elastic.co/search-labs/blog/better-binary-quantization-lucene-elasticsearch) |
 | 2026: GPU-native RaBitQ | IVF-RaBitQ (GPU): GPU quantization at build time, two inner-product schemes, a fused search kernel; merged into cuVS 26.08; BBQ data added to CAGRA and NN-Descent in cuVS 26.10 | [IVF-RaBitQ](https://arxiv.org/abs/2602.23999), [cuVS releases](https://www.github.com/rapidsai/cuvs/releases) |
@@ -173,7 +173,7 @@ PQ splits a vector into `pq_dim` subvectors and stores each as the index of its 
 
 $$\|q - c - r\|^2 = \underbrace{\|q - c\|^2}_{\text{per probe}} + \underbrace{\|r\|^2 + 2\langle c, r\rangle}_{\text{query-independent}} - \underbrace{2\langle q, r\rangle}_{\text{per query}}$$
 
-*In plain English: one term depends on which list you probe, one depends only on the database and can be precomputed per list and codebook entry, and one depends only on the query.* Faiss's "precomputed tables" option stores the middle term ahead of time and trades memory for less per-probe table building; the Faiss GPU docs warn it "can greatly increase memory use" ([Faiss config](https://faiss.ai/cpp_api/struct/structfaiss_1_1gpu_1_1GpuIndexIVFPQConfig.html)). cuVS builds the table per query and probed list; depending on list sizes and parameters, table building takes 10% to 50% of fine-search time ([cuVS IVF-PQ part 1](https://developer.nvidia.com/blog/accelerating-vector-search-nvidia-cuvs-ivf-pq-deep-dive-part-1/)).
+*In plain English: one term depends on which list you probe, one depends only on the database and can be precomputed per list and codebook entry, and one depends only on the query.* Faiss's "precomputed tables" option stores the middle term ahead of time and trades memory for less per-probe table building; the Faiss GPU docs warn it "can substantially increase the memory requirement" ([Faiss config](https://faiss.ai/cpp_api/struct/structfaiss_1_1gpu_1_1GpuIndexIVFPQConfig.html)). cuVS builds the table per query and probed list; depending on list sizes and parameters, table building takes 10% to 50% of fine-search time ([cuVS IVF-PQ part 1](https://developer.nvidia.com/blog/accelerating-vector-search-nvidia-cuvs-ivf-pq-deep-dive-part-1/)).
 
 **2. The table must fit in shared memory.** Its size is `sizeof(lut_dtype) x pq_dim x 2^pq_bits`. In Faiss, fp16 tables are required once `subQuantizers x 2^bitsPerCode` exceeds 16,384 entries ([Faiss config](https://faiss.ai/cpp_api/struct/structfaiss_1_1gpu_1_1GpuIndexIVFPQConfig.html)). In cuVS, a table that spills to global memory takes a slower code path; keeping it in shared memory makes search "2-5x faster", and on DEEP-1B raising `pq_dim` to 512 or more pushed it out for "another 4x slowdown" ([cuVS IVF-PQ part 2](https://developer.nvidia.com/blog/accelerating-vector-search-rapids-cuvs-ivf-pq-performance-tuning-part-2)). The ANN note works through the fp32, fp16 and 8-bit table sizes for DEEP.
 
@@ -199,7 +199,7 @@ $$d_H(a, b) = \sum_{w} \operatorname{popc}(a_w \oplus b_w)$$
 
 *In plain English: XOR the two codes word by word, so each differing bit becomes a 1, and count the 1s.* For $D = 1024$ that is 32 XORs and 32 popcounts per pair, all in registers. cuVS has an IVF index over such codes whose search returns "the number of differing bits"; its cluster centers can be updated by majority vote per bit as vectors are added ([cuVS IVF binary](https://docs.nvidia.com/cuvs/api-reference/cpp-api-neighbors-ivf-binary)).
 
-The catch is accuracy. A 1-bit symmetric code throws away every magnitude, and cuVS's own guide says to avoid it "when magnitude or fine-grained distance matters" ([cuVS binary quantizer](https://docs.nvidia.com/cuvs/user-guide/api-guides/preprocessing-guide/binary-quantizer.md)). Two fixes, both used in production by late 2026:
+The catch is accuracy. A 1-bit symmetric code throws away every magnitude, and cuVS's own guide says: "Avoid binary quantization when vector magnitude or fine-grained distance information is important" ([cuVS binary quantizer](https://docs.nvidia.com/cuvs/user-guide/api-guides/preprocessing-guide/binary-quantizer.md)). Two fixes, both used in production by late 2026:
 
 - **Asymmetric queries.** Keep the query at 4 bits and the data at 1 bit. The inner product becomes "the summation of the query components where the stored vector bits are 1", computed by AND-ing each of the query's bit planes with the data bits and summing shifted popcounts ([Elastic BBQ](https://www.elastic.co/search-labs/blog/better-binary-quantization-lucene-elasticsearch)).
 - **Per-vector corrections plus over-sampling.** Store a few floats per vector to correct the estimate, fetch extra candidates and rescore. Elastic reported above 90% recall on CohereV3 (1M x 1024) with 1-bit codes and 3x over-sampling, with memory falling from 4,162 MB to 208 MB ([Elastic](https://www.elastic.co/search-labs/blog/better-binary-quantization-lucene-elasticsearch)).
@@ -389,8 +389,8 @@ Open problems:
 
 **Papers**
 - [GPU-Native Approximate Nearest Neighbor Search with IVF-RaBitQ](https://arxiv.org/abs/2602.23999): Shi, Gao, Xia, Fehér and Long, 2026 ([HTML](https://arxiv.org/html/2602.23999)). The fused kernel, both inner-product schemes, and the benchmarks.
-- [RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound](https://arxiv.org/html/2405.12497v1): Gao and Long, 2024.
-- [Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors (Extended RaBitQ)](https://arxiv.org/html/2409.09913v1): Gao et al., arXiv 2024; [SIGMOD 2025 version](https://dr.ntu.edu.sg/server/api/core/bitstreams/ddb26b06-7437-4d9d-aca0-f1fd3fdef52d/content).
+- [RaBitQ: Quantizing High-Dimensional Vectors with a Theoretical Error Bound for Approximate Nearest Neighbor Search](https://arxiv.org/html/2405.12497v1): Jianyang Gao and Cheng Long, SIGMOD 2024.
+- [Practical and Asymptotically Optimal Quantization of High-Dimensional Vectors in Euclidean Space for Approximate Nearest Neighbor Search (Extended RaBitQ)](https://arxiv.org/html/2409.09913v1): Gao, Yang, Gou, Long, Xu and Wong, arXiv Sep 2024; [SIGMOD 2025 version](https://dr.ntu.edu.sg/server/api/core/bitstreams/ddb26b06-7437-4d9d-aca0-f1fd3fdef52d/content).
 - [Billion-Scale Similarity Search with GPUs](https://ar5iv.labs.arxiv.org/html/1702.08734): Johnson, Douze and Jégou, 2017. Faiss GPU and IVFADC.
 - [Exploiting Modern Hardware for High-Dimensional Nearest Neighbor Search](https://arxiv.org/pdf/1712.02912): André, PhD thesis, 2016. PQ Fast Scan and Quick ADC.
 - [FusionANNS](https://arxiv.org/pdf/2409.16576): CPU/GPU cooperative billion-scale search with heuristic re-ranking, 2024.
