@@ -81,7 +81,7 @@ updated: 2026-11-29
 - **Details decide everything.** *BFT protocol forensics* measures support as a triple $(m, k, d)$. PBFT with signatures and HotStuff-view reach the best possible $(2t, 1, t+1)$; PBFT with MACs has none; a HotStuff variant that drops one field can name only one culprit. No synchronous protocol with $n = 2t+1$ can name more than one ([Sheng et al.](https://arxiv.org/abs/2010.06785)).
 - **Generic and crash-fault versions exist.** ABC wraps any Byzantine consensus protocol to make it accountable at $O(n^2)$ extra common-case cost, with an optimal $O(n^3)$ worst case ([Civit et al., IPDPS 2022](https://gramoli.github.io/pubs/ABC-IPDPS2022.pdf)). CFT-Forensics adds hash chains and signed certificates to [[Raft]] so that one Byzantine replica that breaks a crash-fault protocol can still be caught, at about 12% peak throughput cost in a 4-node test ([Tang et al.](https://arxiv.org/pdf/2305.09123)).
 - **Liveness is the new frontier.** Proving who *stalled* a protocol is much harder, because a withheld message looks like a slow network. It is possible only if the network is synchronous more than half the time and $f < n/2$ ([Lewis-Pye, Neu, Roughgarden, Zanolini, CCS 2025](https://eprint.iacr.org/2025/693)).
-- **Where it is now (Nov 2026).** Ethereum slashes on accountable-safety evidence (39 validators in one September 2025 operator error; fewer than 500 of 1.2 million ever), CometBFT punishes double votes but not *amnesia*, Solana's slashing is still at the "record violations" stage, and two September 2026 preprints push on liveness accountability and argue that a coordinated majority can still dodge slashing by censoring the evidence.
+- **Where it is now (Nov 2026).** Ethereum slashes on accountable-safety evidence (39 validators in one September 2025 operator error; fewer than 500 of 1.2 million slashed by then), CometBFT punishes double votes but not *amnesia*, Solana's slashing is still at the "record violations" stage, and two September 2026 preprints push on liveness accountability and argue that a coordinated majority can still dodge slashing by censoring the evidence.
 
 ## ***The Problem***
 ---
@@ -341,7 +341,7 @@ $$
 
 Some protocols cannot be accountable at all. Neu, Tas and Tse proved that a *dynamically available* protocol (one that stays live when an unknown fraction of nodes go offline, like Bitcoin's longest chain or Ethereum's LMD-GHOST fork choice) cannot also have positive accountable safety resilience ([arXiv 2105.06075, Theorem 1](https://arxiv.org/pdf/2105.06075)). If half the nodes build a conflicting chain in private, a judge sees the same evidence in two worlds with different culprits and cannot convict without risking an honest node.
 
-Their resolution is an **accountability gadget**: run a dynamically available chain for the live ledger, and periodically checkpoint it with a black-box accountable BFT protocol such as HotStuff. The checkpointed prefix has $n/3$ accountable safety; the full ledger stays live with an honest majority of online nodes. This two-ledger shape is exactly how Ethereum's Gasper pairs LMD-GHOST with Casper FFG. A related result: accountable safety *implies* finality, so any protocol that can name culprits after a fork must also be safe under partial synchrony below its threshold ([Neu, Tas, Tse, 2023](https://arxiv.org/abs/2308.16902)).
+Their resolution is an **accountability gadget**: run a dynamically available chain for the live ledger, and periodically checkpoint it with a black-box accountable BFT protocol such as HotStuff. The checkpointed prefix has $n/3$ accountable safety; the full ledger stays live with an honest majority of online nodes. Ethereum's Gasper has the same two-layer shape, an available fork choice (LMD-GHOST) under a finality gadget (Casper FFG), though the paper argues Gasper itself has been shown vulnerable to several attacks. A related result: accountable safety *implies* finality, so any protocol that can name culprits after a fork must also be safe under partial synchrony below its threshold ([Neu, Tas, Tse, 2023](https://arxiv.org/abs/2308.16902)).
 
 ## ***Where It Is Now***
 ---
@@ -355,7 +355,7 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 | Babylon | Double signing of finality votes extracts the signer's key and burns BTC stake | Described in the May 2026 revision of its paper ([arXiv 2408.01896](https://arxiv.org/pdf/2408.01896)) |
 | Starknet (planned) | Double votes, and amnesia via an extra round field | Forum proposal Nov 2024; no agreed scheme in that thread ([Starknet forum](https://community.starknet.io/t/accountability-and-incentives-for-consensus/115031)) |
 
-**Two observations from production.** First, every real slashing event so far has been *operational*, not adversarial: duplicate validator clients, migrations, failovers. Accountability works as designed, and the people it catches are careless operators rather than attackers. Second, production only covers what signatures prove without history; the cross-round forensics that research solved in 2021 (status certificates, view numbers in Prepare) are not yet standard in deployed Tendermint.
+**Two observations from production.** First, the best-known slashing events have been *operational*, not adversarial: the September 2025 Ethereum case came from duplicate validator setups during maintenance and a migration, and the report stresses it was not malicious. Accountability works as designed, and so far it mostly catches careless operators. Second, production covers what signatures prove without history; the cross-round forensics that research worked out in 2021 (status certificates, view numbers in Prepare) are not in standard Tendermint, which does not punish amnesia.
 
 **Research in late 2026.**
 
@@ -378,11 +378,11 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 
 **Open problems.**
 
-- **Cross-round evidence in production.** Making amnesia-style faults provable needs protocol changes (an extra field), and none of the major Tendermint deployments has shipped one.
-- **Accountable liveness at scale.** The CCS 2025 protocol and Vigil are research systems; no production chain identifies who caused a stall, only who was absent.
+- **Cross-round evidence in production.** Making amnesia-style faults provable needs a protocol change (an extra field in votes); standard Tendermint has not made it, and Starknet's proposal was still under discussion in its forum thread.
+- **Accountable liveness at scale.** The CCS 2025 protocol and Vigil are research systems; production chains penalize absence statistically (Ethereum's inactivity leak) rather than prove who caused a stall.
 - **Enforcement under capture.** If the culprits control enough stake to censor evidence, accountability reduces to off-chain social consensus. How to make evidence inclusion censorship-resistant is unresolved.
-- **Forensics for new protocol shapes.** DAG-based consensus, one-round finality and [[Heterogeneous Quorum Systems|heterogeneous quorums]] all change what a "conflicting quorum" looks like; forensic support has been characterized for few of them.
-- **Accountability for crash-fault systems in practice.** CFT-Forensics shows a roughly 10% peak-throughput cost is enough to catch a Byzantine Raft replica, but no mainstream Raft implementation (etcd, Consul, CockroachDB) offers it.
+- **Forensics for new protocol shapes.** DAG-based consensus, one-round finality and [[Heterogeneous Quorum Systems|heterogeneous quorums]] all change what a "conflicting quorum" looks like, and their forensic support has not been worked out the way Sheng et al. did for PBFT and HotStuff.
+- **Accountability for crash-fault systems in practice.** CFT-Forensics shows a roughly 10% peak-throughput cost is enough to catch a Byzantine Raft replica, but it is a research extension of NuRaft; whether widely used Raft libraries will adopt signed certificates is open.
 
 ## ***Resources***
 ---
