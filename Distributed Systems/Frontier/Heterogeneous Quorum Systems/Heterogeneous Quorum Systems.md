@@ -7,10 +7,12 @@ tags:
   - heterogeneous-trust
   - stellar
   - frontier
-status: draft
+status: complete
 sources:
   - https://www.scs.stanford.edu/~dm/blog/simplified-scp.html
   - https://datatracker.ietf.org/doc/html/draft-mazieres-dinrg-scp-05
+  - https://ilyasergey.net/CS6213/_static/papers/stellar.pdf
+  - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.OPODIS.2020.5
   - https://core.ac.uk/download/231819233.pdf
   - https://arxiv.org/pdf/1811.03642
   - https://arxiv.org/pdf/1902.06493
@@ -130,7 +132,7 @@ Because guarantees are per node, each line of research names the "good" nodes di
 
 | Model | Nodes with guarantees | Condition |
 |---|---|---|
-| Stellar whitepaper (2015) | **Intact** set | Correct nodes that form a quorum and stay intertwined even after faulty nodes are deleted from all slices ([Mazières et al.](https://www.scs.stanford.edu/~dm/blog/simplified-scp.html)) |
+| Stellar SCP (2015) | **Intact** set | Correct nodes that form a quorum and stay intertwined even after faulty nodes are deleted from all slices ([Mazières et al.](https://www.scs.stanford.edu/~dm/blog/simplified-scp.html)) |
 | PBQS (Losa, Gafni, Mazières, 2019) | **Consensus cluster** | Intertwined correct set where each member has a quorum inside the set; every intact set is a cluster but not vice versa ([DISC 2019](https://core.ac.uk/download/231819233.pdf)) |
 | Asymmetric quorums (Cachin et al.) | **Wise** processes in a **guild** | Wise: the real faulty set is one the process anticipated. Guild: wise set where each member has a quorum inside it ([Alpos et al.](https://arxiv.org/pdf/1906.09314v2)) |
 | Satrapy (Li, Chan, Lesani) | Processes with a **complete quorum** | A quorum of only well-behaved processes, each of whom has a quorum inside it ([DC 2026](https://mohsenlesani.github.io/companion/dc26/DC26.pdf)) |
@@ -139,12 +141,12 @@ Two useful results about clusters: if two consensus clusters overlap, their unio
 
 ## ***How We Got Here***
 ---
-*The ideas came in three waves: payment networks that needed open membership (2012 to 2015), theory that pinned down what those networks actually guarantee (2018 to 2022), and work on reconfiguration, asynchrony and weaker assumptions (2023 onward).*
+*The ideas came in three waves: payment networks that needed open membership (up to 2015), theory that pinned down what those networks actually guarantee (2018 to 2022), and work on reconfiguration, asynchrony and weaker assumptions (2023 onward).*
 
 ```mermaid
 timeline
     title Heterogeneous quorum systems
-    2015 : Stellar Consensus Protocol whitepaper (Mazieres) introduces quorum slices and federated Byzantine agreement
+    2015 : stellar-core ships with SCP (April) and enters production (September)
     2018 : Chase and MacBrough show XRP Ledger needs over 90 percent UNL overlap
          : Garcia-Perez and Gotsman relate FBAS to Byzantine quorum systems
          : SCP IETF draft
@@ -152,6 +154,7 @@ timeline
          : Losa, Gafni, Mazieres define personal Byzantine quorum systems and consensus clusters
          : Cachin and Tackmann propose asymmetric trust
          : Stellar network halts 67 minutes on May 15
+         : Stellar SOSP paper reports production experience
     2020 : Heterogeneous Paxos lets learners differ
     2022 : Florian et al. analyze Stellar's real top tier
     2023 : Li, Chan, Lesani introduce quorum subsumption (DISC 2023)
@@ -163,7 +166,7 @@ timeline
          : MoneyGram, Figure Markets and Range join Stellar Tier 1
 ```
 
-- **Up to 2015, payment networks.** The XRP Ledger let each server choose a *Unique Node List* (UNL) of validators to listen to ([Chase and MacBrough](https://arxiv.org/pdf/1802.07242)). Stellar's SCP, from Mazières's 2015 whitepaper, went further with quorum slices and intact sets; federated Byzantine agreement was first proposed for the Stellar network ([Florian et al.](https://arxiv.org/pdf/2002.08101v4)).
+- **Up to 2015, payment networks.** The XRP Ledger let each server choose a *Unique Node List* (UNL) of validators to listen to ([Chase and MacBrough](https://arxiv.org/pdf/1802.07242)). Stellar went further: stellar-core shipped in April 2015 with a description and proof of SCP, built on quorum slices and intact sets, and the network has run it in production since September 2015 ([Lokhava et al., SOSP 2019](https://ilyasergey.net/CS6213/_static/papers/stellar.pdf)).
 - **2018 to 2019, what is actually guaranteed.** Chase and MacBrough showed the XRP Ledger needs roughly 90% UNL overlap for fork safety, far above earlier estimates ([2018](https://arxiv.org/pdf/1802.07242)). García-Pérez and Gotsman showed an FBAS with quorum intersection induces a classical dissemination quorum system, so Stellar's federated voting is close to Bracha broadcast ([2018](https://arxiv.org/pdf/1811.03642)). Losa, Gafni and Mazières abstracted SCP into personal Byzantine quorum systems and showed consensus clusters are the right unit ([DISC 2019](https://core.ac.uk/download/231819233.pdf)).
 - **2019 to 2022, operations meet theory.** Stellar halted for 67 minutes when one validator went down for maintenance while others were already misconfigured or down ([SDF](https://stellar.org/blog/developers/may-15th-network-halt)). Florian et al. measured the real network's safety and liveness buffers and argued that changing its top tier requires the cooperation of current top-tier nodes, which undercuts "open membership" ([Distributed Computing 2022](https://link.springer.com/article/10.1007/s00446-022-00430-0)).
 - **2023 onward, sufficient conditions and change.** Li, Chan and Lesani proved intersection and availability insufficient and added quorum subsumption (DISC 2023, then Satrapy in 2026), then tackled safe join, leave and quorum changes (DISC 2024). Cachin's group extended asymmetric trust to DAG-based protocols and questioned whether guild assumptions are any weaker than symmetric ones (2025).
@@ -214,7 +217,7 @@ SCP runs one instance per ledger ("slot") in phases, each a sequence of federate
 
 Ballot timeouts grow with each ballot, as in other partially synchronous protocols ([[Failure Models]]). Under eventual synchrony SCP guarantees liveness for intact sets even when their members do not know who else is in the set.
 
-**Stellar's own quorum geometry.** In practice validators rarely write raw slices. Stellar Core's automatic configuration groups validators by organization (`HOME_DOMAIN`), uses a majority within an organization, and a Byzantine threshold across organizations; orgs rated HIGH form the top level, MEDIUM orgs together count as one HIGH vote, and LOW orgs together as one MEDIUM vote ([Stellar docs](https://developers.stellar.org/docs/validators/admin-guide/configuring); [SDF](https://stellar.org/blog/developers/why-quorums-matter-and-how-stellar-approaches-them)). HIGH orgs must run at least three validators with history archives, and the docs warn that a quorum of fewer than four entities tolerates no failures.
+**Stellar's own quorum geometry.** In practice validators rarely write raw slices. Early nested quorum sets gave operators "too much flexibility and too little guidance", so Stellar moved to trust levels per organization: each organization becomes a 51% threshold set, and organizations are grouped at 67% or 100% thresholds by quality ([Lokhava et al., SOSP 2019](https://ilyasergey.net/CS6213/_static/papers/stellar.pdf)). Stellar Core's automatic configuration groups validators by organization (`HOME_DOMAIN`), uses a majority within an organization, and a Byzantine threshold across organizations; orgs rated HIGH form the top level, MEDIUM orgs together count as one HIGH vote, and LOW orgs together as one MEDIUM vote ([Stellar docs](https://developers.stellar.org/docs/validators/admin-guide/configuring); [SDF](https://stellar.org/blog/developers/why-quorums-matter-and-how-stellar-approaches-them)). HIGH orgs must run at least three validators with history archives, and the docs warn that a quorum of fewer than four entities tolerates no failures.
 
 **Worked example (SDF's set in 2025).** SDF's quorum set listed 7 organizations with threshold 5, each organization counted as satisfied by any 2 of its 3 validators ([SDF, 2025](https://stellar.org/blog/developers/decentralization-double-time)). So SDF's validators halt if 3 organizations are down or disagree; they tolerate 2. Because Tier 1 orgs listed only each other, the whole network had that same 2-organization tolerance.
 
@@ -222,7 +225,7 @@ Ballot timeouts grow with each ballot, as in other partially synchronous protoco
 
 Whether a configuration is safe depends on all the slices together, which nobody controls. Lachowski proved that deciding whether an FBAS has two disjoint quorums is NP-complete, by reduction from set splitting; checking that all quorums intersect is therefore coNP-complete ([2019](https://arxiv.org/pdf/1902.06493)).
 
-Stellar Core 11.2 added a background checker implementing Lachowski's algorithm: it runs when a node's transitive quorum changes, prunes the $2^N$ search space by exploring sets in order and skipping ones that cannot matter, and reports any split it finds ([SDF](https://stellar.org/blog/developers/why-quorums-matter-and-how-stellar-approaches-them)). Florian et al.'s open-source `fbas_analyzer` goes further, enumerating minimal *blocking sets* (failures that break liveness) and minimal *splitting sets* (failures that break safety); these problems are also NP-hard, so the algorithms are exponential in the worst case but practical at Stellar's size ([2022](https://link.springer.com/article/10.1007/s00446-022-00430-0)).
+Stellar Core 11.2 added a background checker implementing Lachowski's algorithm: it runs when a node's transitive quorum changes, prunes the $2^N$ search space by exploring sets in order and skipping ones that cannot matter, and reports any split it finds ([SDF](https://stellar.org/blog/developers/why-quorums-matter-and-how-stellar-approaches-them)). In 2019 transitive closures of about 20 to 30 nodes usually checked in seconds on one CPU, and a *criticality* check simulated a worst-case misconfiguration of each organization in turn, warning operators when the network was one mistake away from disjoint quorums ([Lokhava et al., SOSP 2019](https://ilyasergey.net/CS6213/_static/papers/stellar.pdf)). Florian et al.'s open-source `fbas_analyzer` goes further, enumerating minimal *blocking sets* (failures that break liveness) and minimal *splitting sets* (failures that break safety); these problems are also NP-hard, so the algorithms are exponential in the worst case but practical at Stellar's size ([2022](https://link.springer.com/article/10.1007/s00446-022-00430-0)).
 
 ### Asymmetric Quorum Systems: Wise, Naive and Guilds
 
@@ -301,7 +304,8 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 - The production network is organized around *Tier 1* organizations, which most other nodes include in their quorum sets. Requirements include three geographically dispersed full validators with history archives, 99.9% uptime, SEP-1 and SEP-20 self-verification, and existing Tier 1 orgs choosing to add the newcomer; SDF does not decide alone ([Stellar docs, reviewed May 2026](https://developers.stellar.org/docs/validators/tier-1-orgs)).
 - In 2025 SDF set a goal of doubling Tier 1 resilience by growing from 7 to 13 organizations, which roughly doubles fault tolerance from 2 organizations, after Stellar Core 22.1 overlay changes and 22.3 performance work ([SDF](https://stellar.org/blog/developers/decentralization-double-time)).
 - In July 2026 MoneyGram, Figure Markets and Range announced they were joining Tier 1, with Range's nodes expected in the Tier 1 quorum configuration by mid-August 2026 ([Range, July 17, 2026](https://range.org/blog/range-is-now-a-tier-1-validator-on-stellar); [SDF press](https://stellar.org/press/moneygram-figure-markets-and-range-to-help-secure-the-stellar-network-by-joining-as-tier-1-validators)). Neither source states the resulting total.
-- Safety over liveness remains the explicit design choice: Mazières argues a double-spend is far worse than a halt, so operators should pick large slices ([2019](https://www.scs.stanford.edu/~dm/blog/safety-vs-liveness.html)). The 2019 halt played out exactly that way: no fork, 67 minutes of no ledgers ([SDF](https://stellar.org/blog/developers/may-15th-network-halt)).
+- Safety over liveness remains the explicit design choice: Mazières argues a double-spend is far worse than a halt, so operators should pick large slices ([2019](https://www.scs.stanford.edu/~dm/blog/safety-vs-liveness.html)). The 2019 halt played out exactly that way: no fork, 67 minutes of no ledgers ([SDF](https://stellar.org/blog/developers/may-15th-network-halt)). A misconfiguration soon after let some nodes diverge; it was contained with no conflicting transactions ([Lokhava et al.](https://ilyasergey.net/CS6213/_static/papers/stellar.pdf)).
+- For scale, the 2019 SOSP paper reported 126 active full nodes (66 signing votes), about 17 de facto tier-one validators, a 5-second ledger target and a mean consensus time of 1,061 ms; those are 2019 figures, not current ones.
 
 **XRP Ledger.**
 - Each server still picks a UNL, but the XRPL Foundation and Ripple each publish a recommended list, usually near-identical, which together form the *default UNL*; the docs now cite the 90% worst-case overlap requirement ([xrpl.org](https://xrpl.org/docs/concepts/consensus-protocol/unl)).
@@ -335,6 +339,7 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 *Start with Mazières's simplified SCP post for intuition, then Losa et al. for the clean model, then Satrapy for the sufficient conditions.*
 
 - [Simplified SCP](https://www.scs.stanford.edu/~dm/blog/simplified-scp.html) (Mazières, Losa, Gafni, 2019): readable SCP walkthrough with slices, intact sets and federated voting.
+- [Fast and Secure Global Payments with Stellar](https://ilyasergey.net/CS6213/_static/papers/stellar.pdf) (Lokhava et al., SOSP 2019): SCP in production, quorum configuration by organization, the intersection checker.
 - [The Stellar Consensus Protocol, IETF draft 05](https://datatracker.ietf.org/doc/html/draft-mazieres-dinrg-scp-05) (Barry, Losa, Mazières, McCaleb, Polu, 2018): wire format, quorum set structure, phases.
 - [Stellar Consensus by Instantiation](https://core.ac.uk/download/231819233.pdf) (Losa, Gafni, Mazières, DISC 2019): personal Byzantine quorum systems and consensus clusters.
 - [Federated Byzantine Quorum Systems](https://arxiv.org/pdf/1811.03642) (García-Pérez, Gotsman, 2018): FBAS as dissemination quorum systems; Stellar broadcast versus Bracha.
