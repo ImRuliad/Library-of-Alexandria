@@ -351,7 +351,7 @@ Sources: [NVIDIA HGX specs](https://www.nvidia.com/en-us/data-center/hgx/) (8-GP
 Open problems:
 - **Amdahl's law at the SM level.** Tensor throughput doubles each generation; exponentials, reductions and shared-memory bandwidth do not. FlashAttention-4 had to compute exponentials in software because the special-function units became the bottleneck. Which non-matmul unit limits Rubin kernels is still being found out.
 - **Portability.** WMMA is portable but slow; `wgmma` is Hopper-only; `tcgen05` is SM100-only and absent from consumer Blackwell. Libraries absorb this, but every new format or fused operation pays a per-generation rewrite. DSLs ([[Triton]], CuTe DSL) reduce the cost without removing it.
-- **How low can training go?** FP8 training is mainstream, and NVFP4 training is arriving, but the recipes (scaling granularity, which layers stay in BF16, stochastic rounding) are still empirical.
+- **How low can training go?** FP8 training is mainstream, and NVFP4 training is arriving, but the recipes (scaling granularity, which layers stay in BF16, [[Stochastic Rounding on GPUs|stochastic rounding]]) are still empirical.
 - **Small-batch inference.** Decode GEMMs are skinny (one or a few tokens), far below the tile sizes Tensor Cores want, so they are memory-bound regardless of Tensor Core speed.
 
 ## ***Resources***
@@ -398,3 +398,4 @@ Open problems:
 - [[CUDA Tile and cuTile]] — Tile programming that targets tensor cores portably.
 - [[Floating-Point Emulation on Tensor Cores]] — Getting FP64 and FP32 matrix products out of INT8, FP8 and BF16 Tensor Cores.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP64-accurate linear solves from a low-precision Tensor Core LU plus FP64 refinement, and HPL-MxP.
+- [[Stochastic Rounding on GPUs]] — How gradients are rounded into the FP4 and FP8 operands Tensor Cores consume.

@@ -381,3 +381,4 @@ The fusion paper makes the overhead problem concrete: "scale computation, operan
 - [[Blackwell Architecture]] — The GPU generation with native MXFP8 and NVFP4 tensor cores.
 - [[Multi-GPU Communication - NVLink and NCCL]] — The collectives that low-bit dispatch and combine shrink.
 - [[Random Number Generation on GPUs]] — Where the random bits for stochastic rounding and Hadamard signs come from.
+- [[Stochastic Rounding on GPUs]] — The GPU side of SR: Blackwell's `.rs` converts, random-bit counts and software emulation.

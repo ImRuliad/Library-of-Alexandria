@@ -326,3 +326,4 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[Coherent CPU-GPU Superchips]] — Grace, NVLink-C2C and coherence in GB200, GB300 and Vera Rubin.
 - [[GPU Data Compression]] — The Decompression Engine (LZ4, Snappy, Deflate) and how nvCOMP uses it.
 - [[Green Contexts and SM Partitioning]] — Locality domains: pinning SMs and memory to one of the two dies.
+- [[Stochastic Rounding on GPUs]] — The `cvt .rs` stochastic-rounding converts added on sm_100a and sm_103a.
