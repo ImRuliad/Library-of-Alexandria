@@ -532,3 +532,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Reward Hacking in Code Benchmarks]] — The risks of scoring evolved heuristics by benchmarks.
 - [[Calling Conventions and ABIs]] — Cross-fragment and cross-function jumps must still respect the ABI.
 - [[Code Cache Management]] — Segmented code heaps and HotSpot's hot-code relocation, the JIT side of function ordering.
+- [[Branch Lowering and If-Conversion]] — The same branch probabilities decide whether a branch stays a branch, becomes a cmov, or a switch becomes a jump table.

@@ -181,7 +181,7 @@ Both vectorizers run late in the middle end, after loops are canonicalized; in L
     jbe  .LBB0_6
 ```
 
-Control flow inside the body is removed by **if-conversion**: both sides are computed and a mask selects which lanes store. Loops with one early exit (`break`) are now also accepted ([LLVM docs](https://www.llvm.org/docs/Vectorizers.html)). Calls block vectorization unless they have a vector version, such as math intrinsics or a vector library selected with `-fveclib`.
+Control flow inside the body is removed by **[[Branch Lowering and If-Conversion|if-conversion]]**: both sides are computed and a mask selects which lanes store. Loops with one early exit (`break`) are now also accepted ([LLVM docs](https://www.llvm.org/docs/Vectorizers.html)). Calls block vectorization unless they have a vector version, such as math intrinsics or a vector library selected with `-fveclib`.
 
 ### Reductions and Induction Variables
 
@@ -513,3 +513,4 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[Bounds Check Elimination]] — In-loop range checks block vectorization; removing them is often what lets a loop vectorize.
 - [[Floating-Point Semantics]] — Why float reductions need reassociation permission, and what fast-math and FMA contraction change.
 - [[SIMD Text Search]] — Hand-written SIMD search loops (memchr, Teddy, FDR) that early-exit vectorization still cannot produce.
+- [[Branch Lowering and If-Conversion]] — Scalar if-conversion to cmov and select, and the tree-level if-conversion that exists to help the vectorizer.

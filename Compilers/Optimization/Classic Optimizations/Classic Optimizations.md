@@ -334,7 +334,7 @@ $$
 
 *Many optimizations leave behind empty blocks, constant branches and diamonds that compute a select. CFG cleanup removes them; jump threading duplicates code so a branch outcome known on one incoming edge skips the test entirely.*
 
-- **SimplifyCFG** "performs dead code elimination and basic block merging", removes unreachable blocks and folds trivial φs and branch-only blocks ([LLVM Passes](https://llvm.org/docs/Passes.html)). It also turns small if/else diamonds into `select`, which is what made `clamp` branch-free in the inlining example below.
+- **SimplifyCFG** "performs dead code elimination and basic block merging", removes unreachable blocks and folds trivial φs and branch-only blocks ([LLVM Passes](https://llvm.org/docs/Passes.html)). It also turns small if/else diamonds into `select` (see [[Branch Lowering and If-Conversion]]), which is what made `clamp` branch-free in the inlining example below.
 - **Jump threading** looks for "distinct threads of control flow running through a basic block": if a predecessor always reaches a known successor, it redirects that edge, duplicating the intermediate block ([LLVM Passes](https://llvm.org/docs/Passes.html)). Example: after `if (x > 0) flag = 1; else flag = 0; ... if (flag) ...`, each predecessor already knows `flag`, so the second test disappears.
 - **DFA jump threading** does the same for state-machine loops (`switch (state)` in a loop), threading each case straight to the next state's case; see [[#Where It Is Now|Where It Is Now]] for its 2025 default-on attempts.
 
@@ -497,3 +497,4 @@ Open problems:
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Bounds Check Elimination]] — Redundancy elimination and code motion specialized to array range checks.
 - [[Tail Recursion Modulo Cons]] — Extends tail call elimination to calls wrapped in a constructor, by passing a destination.
+- [[Branch Lowering and If-Conversion]] — What happens to the selects SimplifyCFG forms, and when the backend turns them back into branches.

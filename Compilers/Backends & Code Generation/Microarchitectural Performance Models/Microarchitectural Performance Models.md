@@ -94,7 +94,7 @@ updated: 2026-11-27
 | Consumer | Question it asks | What it uses |
 |---|---|---|
 | Loop and SLP vectorizer ([[Vectorization]]) | Is the vector loop at width 8 cheaper per scalar iteration than width 4 or scalar? | TTI per-instruction cost tables |
-| Unroller, inliner, if-conversion | Will this transformation pay for its code growth? | TTI costs, thresholds tied to scheduling-model buffer sizes |
+| Unroller, inliner, [[Branch Lowering and If-Conversion\|if-conversion]] | Will this transformation pay for its code growth? | TTI costs, thresholds tied to scheduling-model buffer sizes |
 | Scheduler, MachineCombiner, MachinePipeliner ([[Instruction Scheduling]]) | Which order or which instruction mix shortens the critical path? | TableGen scheduling model |
 | Superoptimizers ([[Superoptimization]]) | Is this verified-equivalent sequence actually faster? | llvm-mca (Minotaur uses it as its cost) |
 | ML search and autotuners ([[ML-Guided Optimization]]) | Which candidate should I measure next? | Learned cost models |
@@ -493,3 +493,4 @@ quadrantChart
 - [[LLM-Written Kernels]] — Search loops that need a cheap cost signal before measuring.
 - [[Floating-Point Semantics]] — Why splitting a float accumulator needs reassociation permission.
 - [[Spectre Mitigations in Compilers]] — Planned: microarchitectural behavior that changes what code is safe, not just how fast it is.
+- [[Branch Lowering and If-Conversion]] — Misprediction penalties and latencies feeding the branch-versus-cmov cost model.
