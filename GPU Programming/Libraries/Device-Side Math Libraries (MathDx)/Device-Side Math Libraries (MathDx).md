@@ -74,7 +74,7 @@ updated: 2026-11-29
 ---
 *MathDx is NVIDIA's set of "device extension" libraries: cuBLAS-, cuFFT-, cuSOLVER-, cuRAND- and nvCOMP-style routines that you call **inside your own CUDA kernel** instead of launching a library kernel from the host. They exist so you can fuse math with the rest of your work and stop round-tripping through global memory.*
 
-- **What it is.** "A comprehensive collection of NVIDIA device extension libraries": **cuBLASDx** (GEMM and TRSM), **cuFFTDx** (FFTs), **cuSolverDx** (Cholesky, LU, QR, eigen and SVD solvers), **cuRANDDx** (random numbers) and **nvCOMPDx** (LZ4 and ANS compression), "shipped in a single package" ([MathDx](https://docs.nvidia.com/cuda/mathdx/index.html)).
+- **What it is.** "A comprehensive collection of NVIDIA device extension libraries": **cuBLASDx** (GEMM and TRSM), **cuFFTDx** (FFTs), **cuSolverDx** (Cholesky, LU, QR, [[Batched Eigenvalue and SVD Solvers on GPUs|eigen and SVD solvers]]), **cuRANDDx** (random numbers) and **nvCOMPDx** (LZ4 and ANS compression), "shipped in a single package" ([MathDx](https://docs.nvidia.com/cuda/mathdx/index.html)).
 - **The idea.** A host library like [[cuBLAS and cuDNN|cuBLAS]] owns the whole kernel, so each call reads its inputs from HBM and writes its outputs back. A device library is a C++ function that one thread block (or one thread) runs on data already in [[Shared Memory and Bank Conflicts|shared memory]] or registers, so you can chain FFT, GEMM, solve and your own code in **one kernel** ([[Kernel Fusion]]).
 - **The catch.** Each call works on one block-sized problem. For a non-pipelined cuBLASDx GEMM, A and B "must fit into shared memory": at most 196×196×196 in FP16 on Hopper and data-center Blackwell with C in shared memory ([cuBLASDx requirements](https://docs.nvidia.com/cuda/cublasdx/requirements_func.html)). These are building blocks for batched small problems and fused pipelines, not a replacement for cuBLAS on big matrices.
 - **Where it is now (Nov 2026).** MathDx 26.10.0 ships cuFFTDx 1.8.0, cuBLASDx 0.8.0, cuSolverDx 0.6.0, cuRANDDx 0.2.5 and nvCOMPDx 0.2.0, adds Rubin (SM107) to all five, and lets pipelined GEMMs use [[Thread Block Clusters and Distributed Shared Memory|clusters]] ([MathDx notes](https://docs.nvidia.com/cuda/mathdx/release_notes.html)). cuBLASDx can now emulate FP64 on [[Tensor Cores]] by adding one operator. CUDA 13.5 (Nov 4, 2026) previews calling MathDx from [[CUDA Tile and cuTile|cuTile]] kernels ([CUDA 13.5 post](https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/)).
@@ -355,6 +355,7 @@ MathDx started header-only and is moving to **link-time optimization (LTO)** lib
 
 - [[cuBLAS and cuDNN]] — The host library cuBLASDx mirrors; cuBLASXt and cuBLASMp are the other non-default variants.
 - [[FFT on GPUs]] — cuFFT, callbacks and the cuFFTDx walkthrough.
+- [[Batched Eigenvalue and SVD Solvers on GPUs]] — cuSolverDx `heev` and `gesvd` next to cuSOLVER and MAGMA batched solvers.
 - [[Kernel Fusion]] — Why removing HBM passes matters, and the other ways to do it.
 - [[CUTLASS and CuTe]] — The tensor and layout layer cuBLASDx builds on.
 - [[Tiled Matrix Multiplication (GEMM)]] — The tiling a cuBLASDx block computes.

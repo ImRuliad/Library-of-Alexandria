@@ -462,6 +462,7 @@ Open problems:
 - [[Sparse Linear Algebra on GPUs]] — cuSPARSE, the library the `gtsv` family ships in.
 - [[Krylov Solvers on GPUs]] — Where line and tridiagonal preconditioners are used.
 - [[Device-Side Math Libraries (MathDx)]] — cuSolverDx `GTSV_NO_PIVOT` inside your own kernel.
+- [[Batched Eigenvalue and SVD Solvers on GPUs]] — Batched eigensolvers, whose reduction route ends in a tridiagonal eigenproblem.
 - [[FFT on GPUs]] — Spectral Poisson solvers that end in a batch of tridiagonal solves.
 - [[Parallel Reduction and Scan]] — Recursive doubling as a scan; the steps-vs-work trade.
 - [[Memory Coalescing]] — Why interleaved layouts matter.
