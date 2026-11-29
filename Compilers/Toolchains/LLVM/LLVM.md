@@ -77,7 +77,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20240122/1284932.html
   - https://lists.llvm.org/pipermail/llvm-branch-commits/2026-June/095984.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -501,6 +501,7 @@ The second round of area-team elections (members serve one-year terms) closed on
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Sanitizers]] — The compiler-rt runtimes and IR passes behind `-fsanitize=`.
 - [[Microarchitectural Performance Models]] — llvm-mca, llvm-exegesis and TargetTransformInfo cost tables.
+- [[CPU Microbenchmarking and Instruction Tables]] — llvm-exegesis, uops.info and how per-CPU latencies and tuning flags are measured.
 - [[Safepoints and Stack Maps]] — `stackmap`, `patchpoint`, `gc.statepoint` and the `.llvm_stackmaps` section.
 - [[Inline Caches and Code Patching]] — How JITs use `llvm.experimental.patchpoint` and `anyregcc` to host inline caches.
 - [[Stack Unwinding and Exception Tables]] — `invoke`, `landingpad`, funclet pads, and the libunwind runtime.

@@ -72,7 +72,7 @@ sources:
   - https://ar5iv.labs.arxiv.org/html/2210.03894
   - https://github.com/google/gematria
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -552,7 +552,7 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 | ILP / constraint programming | Block or loop | Exponential worst case | Research, measuring heuristics ([Ruttenberg et al.](https://cs.utexas.edu/~less/reading/spring00/ruttenberg.pdf)) |
 | RL / learned search | Kernel or block | Training plus measurement | Research (CuAsmRL) |
 
-- **Models are approximations.** A wrong latency or missing fusion rule misleads every pass that reads the model, and validating models is manual work (llvm-mca timelines, microbenchmarks). The gap between llvm-mca and uiCA on the same blocks is a measure of how much is missing.
+- **Models are approximations.** A wrong latency or missing fusion rule misleads every pass that reads the model, and validating models is manual work (llvm-mca timelines, microbenchmarks; see [[CPU Microbenchmarking and Instruction Tables]]). The gap between llvm-mca and uiCA on the same blocks is a measure of how much is missing.
 - **Phase ordering with allocation.** Pre-RA scheduling guesses at pressure; post-RA scheduling inherits false dependences. Combinatorial approaches solve both together but are too slow for production; see [[Register Allocation]] and [[Superoptimization]].
 - **Pipelining's mixed record.** Even on SGI's production compiler, the heuristic and the ILP-optimal pipeliner differed in II on only one loop, and short trip counts and large loops under register pressure were left open ([Ruttenberg et al.](https://cs.utexas.edu/~less/reading/spring00/ruttenberg.pdf)). On out-of-order AArch64, the same pass gives double-digit wins on some loops and regressions on others, so it stays opt-in.
 - **"Generic" is a policy choice.** A single binary may run on in-order and out-of-order cores; which model `-mtune=generic` uses decides who pays. RISC-V's move to the X60 model is a bet on in-order cores ([PR #167008](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251103/1774413.html)).
@@ -600,6 +600,7 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 
 ## Related Notes
 
+- [[CPU Microbenchmarking and Instruction Tables]] — How the latencies, µop counts and port sets in scheduling models are measured.
 - [[Register Allocation]] — The phase-ordering partner: pressure versus latency, false dependences after allocation.
 - [[Instruction Selection]] — Produces the DAG and machine instructions the scheduler orders; why LLVM defers `madd` fusion to a latency-aware pass.
 - [[Compiler Pipeline]] — Where pre-RA and post-RA scheduling sit in the backend.

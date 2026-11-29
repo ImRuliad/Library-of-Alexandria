@@ -44,7 +44,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251215/1800518.html
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250224/1576275.html
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -117,7 +117,7 @@ Most tools therefore narrow the question: one basic block or loop body, run many
 
 ## ***Foundations***
 ---
-*Throughput prediction rests on a precise definition of throughput, a handful of lower bounds that any execution must respect, and per-instruction tables (latency, µops, ports) measured on real hardware.*
+*Throughput prediction rests on a precise definition of throughput, a handful of lower bounds that any execution must respect, and per-instruction tables (latency, µops, ports) measured on real hardware (see [[CPU Microbenchmarking and Instruction Tables]]).*
 
 ### What Throughput Means
 
@@ -479,6 +479,7 @@ quadrantChart
 
 ## Related Notes
 
+- [[CPU Microbenchmarking and Instruction Tables]] — How the per-instruction latency, µop and port tables these models read are measured.
 - [[Instruction Scheduling]] — The TableGen scheduling models llvm-mca simulates, and the scheduler that consumes them.
 - [[Vectorization]] — The biggest consumer of TTI throughput costs when choosing vector width and interleave.
 - [[Code Layout]] — Alignment and µop-cache effects that only front-end-aware models like uiCA capture.
