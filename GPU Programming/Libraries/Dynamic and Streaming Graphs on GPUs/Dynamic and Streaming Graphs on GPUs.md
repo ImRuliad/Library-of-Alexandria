@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2509.16407
   - https://docs.nvidia.com/cugraph/26.10/api_docs/cugraph_cpp/graph_functions_cpp/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -337,7 +337,7 @@ The trade is approximation: DF-P stops propagating changes below a tolerance, so
 | Algorithm frameworks | Meerkat published in IJPP 52(5-6), Dec 2024; DF-P PageRank on GPU (Apr 2024) | [Meerkat record](https://vufind.katalog.k.utb.cz/SummonRecord/FETCH-LOGICAL-c319t-e2a98eeef37ca00b7ef3afd954026cbea5ea94bb497b977719bdf3db380bec573/Details), [DF-P](https://arxiv.org/html/2404.08299v2) |
 | Dynamic max flow | PVLDB 19(1), 2026: residual reuse on GPU; up to 21.3× at 1% updates; static wins as batches grow | [arXiv 2511.05895](https://arxiv.org/html/2511.05895) |
 | Streaming temporal GNNs | StreamTGN (arXiv, Mar 2026) keeps node memory on the GPU and recomputes only nodes within $L$ hops of new edges; 4.5–739× for global embedding refresh over TGL on TGN with identical accuracy, 2.3–3.7× per-batch latency, one RTX 4090 | [StreamTGN](https://arxiv.org/html/2603.21090) |
-| Dynamic ANN graphs | GrAND (PVLDB vol. 20) does GPU-native inserts and deletes on CAGRA and Vamana graph indexes with lock-free adjacency updates | [GrAND](https://arxiv.org/pdf/2608.21163); see [[Approximate Nearest Neighbor Search on GPUs]] |
+| Dynamic ANN graphs | GrAND (PVLDB vol. 20) does GPU-native inserts and deletes on CAGRA and Vamana graph indexes with lock-free adjacency updates | [GrAND](https://arxiv.org/pdf/2608.21163); see [[Approximate Nearest Neighbor Search on GPUs]] and [[Filtered and Streaming Vector Search on GPUs]] |
 | Hash-table correctness | WarpSpeed (Sep 2025) observed duplicate keys in SlabHash under concurrent inserts and deletes, a warning for any slab-based adjacency that relaxes phase separation | [arXiv 2509.16407](https://arxiv.org/pdf/2509.16407); see [[Sorting and Hashing on GPUs]] |
 
 Trends worth naming:
@@ -409,5 +409,6 @@ Open problems:
 - [[Shared Memory and Bank Conflicts]] — Block-level segment rebalancing in GPMA+.
 - [[Memory Coalescing]] — Why sorted, contiguous adjacency scans faster than hash slabs and pages.
 - [[Approximate Nearest Neighbor Search on GPUs]] — GrAND's streaming inserts and deletes on graph indexes.
+- [[Filtered and Streaming Vector Search on GPUs]] — GrAND and SVFusion in detail, next to cuVS extend, merge and tombstone filters.
 - [[GPU Databases and Dataframes]] — Where edge lists usually live, and the rebuild path through cuDF.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Cross-partition edges in multi-GPU dynamic graphs.

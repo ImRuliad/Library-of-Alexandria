@@ -36,7 +36,7 @@ sources:
   - https://rocm.docs.amd.com/projects/hipVS/en/latest
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -365,9 +365,9 @@ Compression changes the numbers sharply. Binary codes are 32x smaller than fp32 
 
 ### Filters and Updates
 
-**Filtered search** ("nearest among vectors with label X") breaks graph search: if only 1% of nodes are allowed, the walk wastes time on forbidden nodes or gets stranded. Approaches on GPUs:
+**Filtered search** ("nearest among vectors with label X") breaks graph search (full treatment in [[Filtered and Streaming Vector Search on GPUs]]): if only 1% of nodes are allowed, the walk wastes time on forbidden nodes or gets stranded. Approaches on GPUs:
 
-- **Bitset filters during search** (cuVS `filter=` on CAGRA and IVF; Roaring Bitmap and Bloom filters added in 2026), with better prefiltering in CAGRA to keep recall when about 99% of vectors are excluded, and an exact brute-force fallback for very selective filters ([NVIDIA](https://developer.nvidia.com/blog/optimizing-vector-search-for-indexing-and-real-time-retrieval-with-nvidia-cuvs/), [cuVS releases](https://www.github.com/rapidsai/cuvs/releases)).
+- **Bitset filters during search** (cuVS `filter=` on CAGRA and IVF; Roaring Bitmap and Bloom filters added in 2026), with better prefiltering in CAGRA to keep recall when about 99% of vectors are excluded, and (in cuVS 26.10's Lucene integration) an exact-search fallback for very selective filters ([NVIDIA](https://developer.nvidia.com/blog/optimizing-vector-search-for-indexing-and-real-time-retrieval-with-nvidia-cuvs/), [cuVS releases](https://www.github.com/rapidsai/cuvs/releases)).
 - **Label-centric indexes.** VecFlow (SIGMOD '26) groups vectors by label: frequent labels get a CAGRA graph each over one shared copy of the vectors, rare labels are brute-forced with a fused top-k scan. On an A100 it reached about 2.6M QPS at 90% recall on YFCC-10M (200K labels), where post-filtered and inline-filtered CAGRA stayed below 80% recall ([VecFlow](https://arxiv.org/html/2506.00812v1)).
 - **Range filters** (numeric attributes) are a separate 2026 line of work, e.g. FROG ([arXiv 2608.16491](https://arxiv.org/pdf/2608.16491)) and BOA ([arXiv 2609.16175](https://arxiv.org/pdf/2609.16175)).
 
@@ -400,7 +400,7 @@ Compression changes the numbers sharply. Binary codes are 32x smaller than fp32 
 - **IVF-RaBitQ (GPU)** (Shi, Gao, Xia, Fehér & Long; v2 Aug 2026): at about 0.95 recall, 3.0x the QPS of CAGRA with 14.7x faster builds on average, and over 4.5x the throughput of IVF-PQ without re-ranking from raw vectors ([arXiv 2602.23999](https://arxiv.org/abs/2602.23999)). It challenges the common view that graph indexes win at high recall on GPUs.
 - **ScaleGANN**: partition-and-merge builds on spot cloud GPUs with CAGRA per shard; up to 5.5x faster than DiskANN overall at about a sixth of the estimated cost ([arXiv 2605.10135](https://arxiv.org/pdf/2605.10135)).
 - **GrAND** (PVLDB vol. 20): GPU-native streaming updates for CAGRA and Vamana ([arXiv 2608.21163](https://arxiv.org/pdf/2608.21163)).
-- **Filtered search**: VecFlow (SIGMOD '26), and range-filter work such as FROG and BOA (Aug to Sep 2026 preprints).
+- **Filtered search**: VecFlow (SIGMOD '26), and range-filter work such as FROG and BOA (Aug to Sep 2026 preprints); see [[Filtered and Streaming Vector Search on GPUs]].
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -471,3 +471,4 @@ Open problems:
 - [[ROCm and HIP]] — hipVS on AMD Instinct.
 - [[Benchmarking GPU Kernels Correctly]] — Compare at fixed recall, with build time and memory.
 - [[Dynamic and Streaming Graphs on GPUs]] — The general GPU dynamic-graph structures behind streaming index updates like GrAND.
+- [[Filtered and Streaming Vector Search on GPUs]] — Bitset, Bloom and Roaring filters, label and range-filtered indexes, and streaming inserts, deletes and merges.
