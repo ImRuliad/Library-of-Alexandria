@@ -417,7 +417,7 @@ Coverage from [Thibault, NumPEx](https://dept-info.labri.fr/~thibault/NumPEx-GPU
 
 Open problems:
 
-- **Overhead versus GPU speed.** Each GPU generation shortens a tile `GEMM` while runtime overheads stay at µs. Ideas: bigger or hierarchical tasks, batching ready tasks into one kernel, launching subgraphs as [[CUDA Graphs]], or moving the scheduler onto the GPU itself ([[Persistent Kernels and Stream-K]], [[Megakernels]]).
+- **Overhead versus GPU speed.** Each GPU generation shortens a tile `GEMM` while runtime overheads stay at µs. Ideas: bigger or hierarchical tasks, batching ready tasks into one kernel, launching subgraphs as [[CUDA Graphs]], or moving the scheduler onto the GPU itself ([[GPU-Resident Task Schedulers]], [[Persistent Kernels and Stream-K]], [[Megakernels]]).
 - **Are CPUs worth scheduling?** The 2009 result that CPU+GPU exceeded the sum of parts came from a 3-core, one-GPU machine. On an H100 node the CPUs offer a few percent of the FP64 rate, so most GPU runs keep CPUs for panels, MPI and runtime work only. Superchips with coherent NVLink-C2C may bring them back for panels ([[Coherent CPU-GPU Superchips]]).
 - **Static plans for fixed graphs.** If the DAG is known ahead (one factorization, fixed size), an offline plan can beat online heuristics, as HeteroTask suggests; but it loses the adaptivity that mixed-precision and low-rank tiles need.
 - **Performance models that age.** `dmda` relies on calibrated kernel timings; clock throttling, MIG partitions or another job on the node make them wrong ([[GPU Power, Thermals and Power Smoothing]], [[MIG and MPS - Sharing a GPU]]).
@@ -482,3 +482,4 @@ Open problems:
 - [[Algorithm-Based Fault Tolerance]] — Checksum-based recovery for long factorizations.
 - [[Reproducible Floating-Point Summation]] — Why dynamic order can change results.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Seeing what a runtime actually did on the GPU.
+- [[GPU-Resident Task Schedulers]] — Moving the DAG scheduler itself onto the GPU.

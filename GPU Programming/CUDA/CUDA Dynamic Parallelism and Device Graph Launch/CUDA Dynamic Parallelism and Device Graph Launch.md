@@ -27,7 +27,7 @@ sources:
   - https://docs.nvidia.com/cuda/archive/11.6.0/cuda-samples/index.html
   - https://rocm.docs.amd.com/projects/HIP/en/docs-6.0.0/reference/kernel_language.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -405,3 +405,4 @@ Open problems:
 - [[ROCm and HIP]] — No dynamic parallelism in HIP.
 - [[Thread Block Clusters and Distributed Shared Memory]] — Cluster Launch Control on Blackwell.
 - [[LLM Serving]] — Where GPU-resident decode loops use device graph launch.
+- [[GPU-Resident Task Schedulers]] — In-kernel task queues and dependency counters, the usual alternative to device-side launch for small tasks.

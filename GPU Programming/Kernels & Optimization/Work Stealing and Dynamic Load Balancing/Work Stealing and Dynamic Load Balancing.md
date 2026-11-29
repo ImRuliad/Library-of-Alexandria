@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -456,3 +456,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Mixture of Experts]] — Data-dependent expert loads.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Child grids for work discovered at runtime, and the thresholding and aggregation that make them pay.
 - [[Task-Based Runtimes for Dense Linear Algebra]] — Host-side work stealing and HEFT scheduling of tile tasks across CPUs and GPUs.
+- [[GPU-Resident Task Schedulers]] — Dependency-driven task DAGs on the device: trigger-ready queues, joins and event tensors.

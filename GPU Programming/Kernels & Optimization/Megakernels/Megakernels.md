@@ -31,7 +31,7 @@ sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/programmatic-dependent-launch.html
   - https://docs.nvidia.com/cuda/archive/13.4.1/cuda-programming-guide/04-special-topics/cooperative-groups.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -462,3 +462,4 @@ Open problems:
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM signals that multi-GPU megakernels use for transfer tasks.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Whole-layer MoE megakernels: Mega MoE, Mixture-of-Kittens, FlashMoE, MonoMoE.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Launching work from the device with CDP2 or device graphs, and why queue-based schedulers beat it for fine-grained tasks.
+- [[GPU-Resident Task Schedulers]] — The scheduler half of a megakernel in general: count-down DAGs, ready queues, fork-join, Work Graphs, and when it beats CUDA Graphs.

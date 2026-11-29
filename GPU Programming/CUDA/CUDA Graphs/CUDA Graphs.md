@@ -19,7 +19,7 @@ sources:
   - https://developer.nvidia.com/docs/drive/drive-os/7.2.5/public/drive-os-migration-guide/cudart_changes.html
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -330,3 +330,4 @@ Open problems:
 - [[Krylov Solvers on GPUs]] — A device-resident CG loop captured as a graph, as in the conjugateGradientCudaGraphs sample.
 - [[GPU Tokenization for LLMs]] — GraphTok captures a whole tokenizer as a ladder of graphs, one per input size class.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Device graph launch modes, limits and GPU-resident scheduler loops, plus kernels launching kernels.
+- [[GPU-Resident Task Schedulers]] — Device-side DAG execution, and when it beats a captured graph.
