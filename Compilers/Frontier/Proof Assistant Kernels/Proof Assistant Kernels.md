@@ -34,7 +34,7 @@ sources:
   - https://openwall.com/lists/oss-security/2026/10/26/8
   - https://www.mankier.com/1/rocqchk
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -214,7 +214,7 @@ Inductive-type admission is the riskiest part. When a user declares an inductive
 *Proof by computation needs fast evaluation, and the fastest evaluator is a compiler; each option trades trusted code for speed.*
 
 - **Rocq `vm_compute` (2002).** Terms are compiled "to the bytecode of an abstract machine performing weak reductions on non-closed terms", a machine "derived with minimal modifications from the ZAM" of OCaml's bytecode interpreter, then read back into normal form ([Grégoire & Leroy](https://xavierleroy.org/bibrefs/Gregoire-Leroy-02.html)). The bytecode compiler and VM are now trusted kernel code.
-- **Rocq `native_compute` (2011).** Terms are translated to OCaml programs and compiled by an unmodified native OCaml compiler, an instance of untyped normalization by evaluation, typically "a fivefold speedup" over bytecode. The paper is candid: "the correctness of our approach is in part contingent upon the correctness of the compiler, whose entire code enters the trusted base", and it suggests "a certified compiler for the target language" ([Boespflug, Dénès & Grégoire](https://core.ac.uk/download/49937575.pdf)).
+- **Rocq `native_compute` (2011).** Terms are translated to OCaml programs and compiled by an unmodified native OCaml compiler, an instance of untyped [[Normalization by Evaluation|normalization by evaluation]], typically "a fivefold speedup" over bytecode. The paper is candid: "the correctness of our approach is in part contingent upon the correctness of the compiler, whose entire code enters the trusted base", and it suggests "a certified compiler for the target language" ([Boespflug, Dénès & Grégoire](https://core.ac.uk/download/49937575.pdf)).
 - **Lean `native_decide`.** Lean goes further: it proves a decidable proposition by compiling and running the decision procedure. Since Lean 4.35 the result is asserted as an explicit axiom rather than through kernel support for running the compiler, so axiom audits show exactly what was trusted (details in [[Dependent and Refinement Types]]).
 
 The same tension runs through [[Verified Compilers]]: CakeML removed the unverified compiler from its own trusted base by evaluating itself inside the logic, while `native_compute` deliberately puts a production compiler into it.
@@ -325,3 +325,4 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[Microkernels and seL4]] — The same small-trusted-core idea in operating systems.
 - [[RL for Reasoning]] — The AI provers that now produce most proofs the kernels check.
 - [[Mechanized Language Specifications]] — Language specs mechanized in Rocq, Isabelle and Lean (WasmCert, SpecTec's prover backends, Sail), which rely on these kernels.
+- [[Normalization by Evaluation]] — The evaluate-then-read-back algorithm behind `vm_compute`, `native_compute` and NbE-based checkers like McTT.

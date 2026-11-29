@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/html/2411.11469v2
   - https://2026.splashcon.org/details/oopsla-2026/46/Deegen-A-JIT-Capable-VM-Generator-for-Dynamic-Languages
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -541,3 +541,4 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 - [[Regular Expression Engines]] — A compiled regex is a regex interpreter specialized to one pattern.
 - [[Closure Conversion and Defunctionalization]] — Lambda dropping and related transformations from the PE literature.
 - [[Compiler Pipeline]] — Where a generated compiler would sit if you used the second projection.
+- [[Normalization by Evaluation]] — Danvy's type-directed partial evaluation is the same algorithm as Berger and Schwichtenberg's normalizer.

@@ -75,7 +75,7 @@ sources:
   - https://arxiv.org/pdf/2507.23726v1
   - https://arxiv.org/abs/2510.01346
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -343,7 +343,7 @@ $$
 Lean has "a relatively small trusted kernel", with an export API so others can write independent checkers ([de Moura & Ullrich](https://lean-lang.org/papers/lean4.pdf)). By 2026 there are several: the reference C++ kernel, nanoda (Rust), lean4lean (Lean), nanobruijn (Rust) and others, with the argument that disagreement between kernels exposes bugs that neither would catch alone ([Ullrich, DFMD 2026](https://lean-lang.org/presentations/20260604_DFMD/)). Kernel design in general is covered in [[Proof Assistant Kernels]]. Two places where the *compiler* leaks into the trusted base:
 
 - **`native_decide`.** Proving a decidable proposition by compiling and running the decision procedure trusts the compiler. Lean 4.35 (October 2026) removed `Lean.reduceBool`, `Lean.reduceNat` and the `Lean.trustCompiler` axiom "along with the kernel's support for reducing applications of the first two by running the compiler"; `native_decide` and `bv_decide` instead assert native results as axioms through `Lean.Meta.nativeEqTrue`, so axiom audits show exactly what was trusted ([4.35 notes](https://lean-lang.org/doc/reference/4.36.0-rc2/releases/v4.35.0/)).
-- **Verified kernels.** McTT (ICFP 2025) mechanizes a Martin-Löf type theory with Pi, naturals and a cumulative universe hierarchy in Rocq, proves an NbE-based checker correct, and extracts it to OCaml; "the extracted code does not contain any proof witnesses" and every step is verified "except for the lexer and pretty-printer" ([Jang et al.](https://hustmphrrr.github.io/asset/papers/icfp25-mctt.pdf)). See [[Verified Compilers]].
+- **Verified kernels.** McTT (ICFP 2025) mechanizes a Martin-Löf type theory with Pi, naturals and a cumulative universe hierarchy in Rocq, proves an [[Normalization by Evaluation|NbE]]-based checker correct, and extracts it to OCaml; "the extracted code does not contain any proof witnesses" and every step is verified "except for the lexer and pretty-printer" ([Jang et al.](https://hustmphrrr.github.io/asset/papers/icfp25-mctt.pdf)). See [[Verified Compilers]].
 
 ### Lean 4's Compiler, from Kernel Terms to C
 
@@ -587,3 +587,4 @@ Open problems:
 - [[Proof Assistant Kernels]] — LCF and de Bruijn kernels, independent and verified checkers, and the 2026 Lean kernel bugs in depth.
 - [[Bounds Check Elimination]] — The compiler-analysis route to the same goal DML's types reach statically.
 - [[Effect Types]] — The other big extension of types with facts the compiler can use: what a computation does, not what its value satisfies.
+- [[Normalization by Evaluation]] — How checkers decide definitional equality by evaluating terms into values and reading them back.

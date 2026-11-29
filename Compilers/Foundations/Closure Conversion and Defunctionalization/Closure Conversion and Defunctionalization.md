@@ -530,3 +530,4 @@ Open problems:
 - [[Control-Flow Analysis for Higher-Order Programs]] — 0CFA, k-CFA and m-CFA: the analyses that decide which λs reach each call site.
 - [[Monomorphization]] — MLton's first step, and why Rust and C++ closure calls become static after instantiation.
 - [[Tail Recursion Modulo Cons]] — Defunctionalized continuations are one instance of the context laws; constructor contexts are the in-place one.
+- [[Normalization by Evaluation]] — NbE evaluators represent functions as closures (environment plus code), defunctionalized in verified checkers like McTT.
