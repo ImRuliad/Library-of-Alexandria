@@ -397,4 +397,5 @@ Open problems worth tracking:
 - [[Erasure Coding]] — Durability from coded fragments instead of full copies, and CRaft's coded Raft log.
 - [[Weighted and Dynamic Quorums]] — Gifford's votes in depth, dynamic voting and run-time reweighting.
 - [[Scaling Replicated State Machines]] — Lifting the single-leader bottleneck without giving up one log.
+- [[Parallel State Machine Replication]] — Executing the replicated log on many cores without replicas diverging.
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.

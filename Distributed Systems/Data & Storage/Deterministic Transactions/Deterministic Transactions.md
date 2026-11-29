@@ -428,3 +428,4 @@ Open problems worth tracking:
 - [[Formal Methods in Practice]] — TLA+ and Lean work on Accord.
 - [[AI-Assisted Protocol Design]] — AI-formalized proof of Accord's safety.
 - [[Deterministic Simulation Testing]] — A different use of determinism: replaying whole systems under test.
+- [[Parallel State Machine Replication]] — The same idea inside one replica: running an agreed log on many cores.

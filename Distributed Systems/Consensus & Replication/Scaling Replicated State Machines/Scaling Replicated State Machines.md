@@ -354,7 +354,7 @@ The catch is per-group overhead. TiKV's Raftstore processes each Region's ticks,
 
 *Once ordering is fast, single-threaded execution on each replica can become the limit. Executing in parallel is hard because replicas must stay identical.*
 
-Every replica runs every command, in order, so faster ordering eventually hits one core per replica. Eve flips the usual order: replicas execute a batch in parallel first, then verify they reached the same state and outputs. A deterministic "mixer" groups requests unlikely to conflict; if replicas diverge, they roll back and re-run the batch sequentially. On TPC-W with 16 threads it got 6.5× over sequential execution, near an unreplicated server's 7.5× ([Kapritsos et al.](https://web.eecs.umich.edu/~manosk/assets/papers/Kapritsos12All.pdf)). The related approach of fixing a conflict-free order before execution is in [[Deterministic Transactions]].
+Every replica runs every command, in order, so faster ordering eventually hits one core per replica. Eve flips the usual order: replicas execute a batch in parallel first, then verify they reached the same state and outputs. A deterministic "mixer" groups requests unlikely to conflict; if replicas diverge, they roll back and re-run the batch sequentially. On TPC-W with 16 threads it got 6.5× over sequential execution, near an unreplicated server's 7.5× ([Kapritsos et al.](https://web.eecs.umich.edu/~manosk/assets/papers/Kapritsos12All.pdf)). The related approach of fixing a conflict-free order before execution is in [[Deterministic Transactions]], and the full set of techniques for parallel execution inside each replica is in [[Parallel State Machine Replication]].
 
 ## ***Where It Is Now***
 ---
@@ -437,5 +437,6 @@ Open problems:
 - [[Logs and Streaming]] — Logs as the core abstraction.
 - [[Leases and Fencing]] — Lease reads and leader leases.
 - [[Deterministic Transactions]] — Ordering first so execution can be parallel.
+- [[Parallel State Machine Replication]] — Eve, P-SMR, Rolis and Block-STM: using every core once ordering is fast.
 - [[Queueing Theory for Systems]] — Why the busiest component sets throughput and latency rises near saturation.
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions.
