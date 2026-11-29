@@ -365,7 +365,7 @@ Evaluation: k-update points-to (k = 5), flow-sensitive interprocedural constant 
 - **Feldera** builds on DBSP and evaluates "arbitrary SQL programs incrementally", listing recursive queries among its features under an MIT license; its GitHub releases list v0.365.0 on 13 October (seen November 2026) ([repo](https://github.com/feldera/feldera)). The extended DBSP paper describes its SQL compiler, whose "parser, validator, and the plan generator, are based on the Apache Calcite" project ([DBSP extended](https://mihaibudiu.github.io/work/budiu-vldb25.pdf)). Feldera's own site says Auth0 "keeps 7B+ permission checks fresh" with it, using "complex recursive SQL" over "a massive, constantly changing object graph" ([Feldera](https://www.feldera.com/overview)), an authorization problem shaped like reachability.
 - **Materialize**, built on differential dataflow, added `WITH MUTUALLY RECURSIVE`, whose bindings start empty and repeat "until no changes remain" ([McSherry, Jan 2023](https://materialize.com/blog/recursion-in-materialize/)); recursive CTEs became stable on 23 December 2024 ([changelog](https://materialize.com/changelog/2024-12-23-recursive-ctes/)).
 
-The [[Stream Processing]] note covers these systems from the streaming side; the planned [[Incremental View Maintenance]] note will cover their database side.
+The [[Stream Processing]] note covers these systems from the streaming side; the planned [[Materialized Views and Derived Data|Incremental View Maintenance]] note will cover their database side.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -431,5 +431,5 @@ Open problems:
 - [[Persistent Compiler Caches]] — Keeping incremental state across process restarts, the step after in-memory incremental analysis.
 - [[E-Graphs and Equality Saturation]] — egglog, which recasts e-graphs as a Datalog database.
 - [[Stream Processing]] — Streams, tables and DBSP from the streaming-systems side.
-- [[Incremental View Maintenance]] — Planned in Distributed Systems: DBSP, differential dataflow and streaming databases.
+- [[Materialized Views and Derived Data|Incremental View Maintenance]] — Planned in Distributed Systems: DBSP, differential dataflow and streaming databases.
 - [[Compiler Testing and Fuzzing]] — Differential testing, the natural check for incremental-versus-batch consistency.
