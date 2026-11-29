@@ -9,7 +9,7 @@ tags:
   - lto
   - kernel-cache
   - runtime-compilation
-status: draft
+status: complete
 sources:
   - https://docs.nvidia.com/cuda/nvrtc/index.html
   - https://docs.nvidia.com/cuda/archive/13.4.3/nvrtc/index.html
@@ -233,7 +233,7 @@ Line by line, in plain words:
 - **`nvrtcAddNameExpression`**: tells NVRTC which template instance you want. It must be called before compiling, and it forces that instance to be generated.
 - **`--gpu-architecture=sm_90`**: a real architecture, so NVRTC can emit a cubin and the driver will not JIT anything. `compute_90` would give PTX only.
 - **`nvrtcCompileProgram`**: the expensive call. Only the output of the last compile on a program can be retrieved, and "NVRTC does not generate valid PTX when the compilation fails", so check the result and read `nvrtcGetProgramLog` on failure.
-- **`nvrtcGetLoweredName`**: returns the mangled symbol (something like `_Z5scaleILi4EfEvPfi`) for the name you registered. You need it to find the kernel in the module. The string belongs to the program, so use it before `nvrtcDestroyProgram`.
+- **`nvrtcGetLoweredName`**: returns the mangled symbol (something like `_Z5scaleILi4EfEvPT0_i`) for the name you registered. You need it to find the kernel in the module. The string belongs to the program, so use it before `nvrtcDestroyProgram`.
 - **`nvrtcGetCUBIN`**: copies out the SASS image. This is the thing to store in a disk cache.
 - **`cuModuleLoadData` / `cuModuleGetFunction`**: driver API calls that load the image and look up the kernel; launch it with `cuLaunchKernel`.
 
@@ -271,7 +271,7 @@ A 200× difference for 6.5 MB of disk is why nobody ships runtime compilation wi
 | `--split-compile=<n>` | Optimizer | Runs optimization on `n` threads (0 = all cores, 1 = off) | Little run-time effect, more CPU |
 | `-gen-opt-lto` | Link step | Optimizes before emitting LTO-IR | The optimizer runs twice and "may change the generated machine code" |
 | `--no-cache` | n/a | "Disable the use of cache for both ptx and cubin code generation" | The option implies NVRTC keeps a cache of its own; the guide lists a Caching section, but its text could not be read for this note ([NVRTC 13.5](https://docs.nvidia.com/cuda/nvrtc/index.html)) |
-| One call for many kernels | Fixed cost | Put all needed kernels in one program | Bamberg: one fused call took 91 to 98 ms vs ~420 ms for one call per kernel ([VLDB 2026](https://www.vldb.org/pvldb/vol19/p4658-schule.pdf)) |
+| One call for many kernels | Fixed cost | Put all needed kernels in one program | Bamberg, TPC-H Q8 (seven kernels): one fused call took 91 to 98 ms vs ~420 ms for one call per kernel, and nvcc took about 0.5 to 3.8 s ([VLDB 2026](https://www.vldb.org/pvldb/vol19/p4658-schule.pdf)) |
 
 The PCH heap is a practical gotcha: if creating a PCH fails with `NVRTC_ERROR_PCH_CREATE_HEAP_EXHAUSTED`, ask `nvrtcGetPCHHeapSizeRequired` and grow it with `nvrtcSetPCHHeapSize` ([NVRTC docs](https://docs.nvidia.com/cuda/archive/13.4.3/nvrtc/index.html)). CuPy exposes PCH as `CUPY_NVRTC_USE_PCH=1` and recommends it exactly when many kernels compile at once, for example with an empty cache ([CuPy env vars](https://github.com/cupy/cupy/blob/main/docs/source/reference/environment.rst)).
 
