@@ -13,6 +13,7 @@ sources:
   - https://www.cs.princeton.edu/research/techreps/538
   - https://cse.iitkgp.ac.in/~agupta/distsys/Voting-Jajodia-Mutchler.pdf
   - https://learn.microsoft.com/azure-stack/hci/concepts/quorum
+  - https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj612870(v=ws.11)
   - https://learn.microsoft.com/en-us/archive/blogs/microsoft_press/from-the-mvps-understanding-the-windows-server-failover-cluster-quorum-in-windows-server-2012-r2
   - https://zenodo.org/records/57942
   - https://arxiv.org/pdf/2011.01671
@@ -58,7 +59,7 @@ updated: 2026-11-29
 *Weighted quorums give some nodes more say than others; dynamic quorums change who counts as nodes fail and return. Both can cut latency or keep a cluster up through more failures, but every gain rests on an extra assumption, and changing the weights safely is as hard as consensus itself.*
 
 - **Weighted.** Each node holds $v_i$ votes and a quorum is any set holding more than half the total. Gifford introduced this for replicated files in 1979, with read and write quorums sized in votes rather than nodes ([Gifford, SOSP 1979](https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/gifford79.pdf)).
-- **Dynamic.** The quorum is recomputed from the nodes still alive. Jajodia and Mutchler's dynamic voting needs a majority of the nodes that took part in the *last* update, not of all nodes ([TODS 1990](https://cse.iitkgp.ac.in/~agupta/distsys/Voting-Jajodia-Mutchler.pdf)); Windows Server failover clusters have done this by default since 2012 ([Microsoft](https://learn.microsoft.com/azure-stack/hci/concepts/quorum)).
+- **Dynamic.** The quorum is recomputed from the nodes still alive. Jajodia and Mutchler's dynamic voting needs a majority of the nodes that took part in the *last* update, not of all nodes ([TODS 1990](https://cse.iitkgp.ac.in/~agupta/distsys/Voting-Jajodia-Mutchler.pdf)); Windows Server failover clusters have done this by default since 2012 ([Microsoft, 2012 docs](<https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj612870(v=ws.11)>); [current docs](https://learn.microsoft.com/azure-stack/hci/concepts/quorum)).
 - **The shared catch.** Shrinking the quorum after each failure only helps if failures arrive one at a time with enough gap to notice each. Simultaneous failures still stop the cluster. The good designs keep this an availability assumption, not a safety one.
 - **Recent consensus work.** WHEAT and AWARE give faster replicas more votes in geo-replicated BFT and pick the best layout from live latency measurements ([Berger et al., TDSC 2020](https://arxiv.org/pdf/2011.01671)). Cabinet reweights a [[Raft]] cluster every round (PVLDB 2025). Orca shrinks the election quorum as failures are detected (PVLDB 2026).
 - **The critique.** Once you write down the election quorum Cabinet needs, it behaves like [[Flexible Quorums]] that take the fastest $t+1$ replies; the weights add bookkeeping, not safety ([Demirbas, Aug 2025](https://muratbuffalo.blogspot.com/2025/08/cabinet-dynamically-weighted-consensus.html)).
@@ -189,7 +190,7 @@ Two assumptions do the work. Updates must be frequent, because $SC$ only shrinks
 
 *The longest-running mainstream use of dynamic voting is in Windows Server failover clusters, where it is on by default.*
 
-Microsoft's description: "Whenever surviving nodes successfully verify they're the majority, the definition of majority is updated to be among just the survivors" ([Microsoft Learn, updated Feb 2025](https://learn.microsoft.com/azure-stack/hci/concepts/quorum)). Two mechanisms keep the vote total odd:
+Microsoft's description: "Whenever surviving nodes successfully verify they're the majority, the definition of majority is updated to be among just the survivors" ([Microsoft Learn, updated Feb 2025](https://learn.microsoft.com/azure-stack/hci/concepts/quorum)). Votes are removed from nodes that leave and given back when they rejoin, and "by default, dynamic quorum management is enabled" ([Windows Server 2012 docs](<https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-R2-and-2012/jj612870(v=ws.11)>)). Two mechanisms keep the vote total odd:
 
 - **Dynamic quorum** zeroes one node's vote when the count of voters is even and no witness exists. An administrator can mark which node loses its vote first with `LowerQuorumPriorityNodeID`, for example a disaster-recovery node, so the primary site survives a link cut ([Microsoft Press MVP blog](https://learn.microsoft.com/en-us/archive/blogs/microsoft_press/from-the-mvps-understanding-the-windows-server-failover-cluster-quorum-in-windows-server-2012-r2)).
 - **Dynamic witness** gives the witness (a disk, file share or cloud blob) a vote only when the node count is even.
