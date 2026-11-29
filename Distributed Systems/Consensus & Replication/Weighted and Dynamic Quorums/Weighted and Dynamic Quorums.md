@@ -353,4 +353,4 @@ Open problems:
 - [[Gossip and Membership]] — Failure detection, which dynamic quorums depend on.
 - [[Zonal Isolation and Cell-Based Architecture]] — The correlated failures that break "one at a time".
 - [[Formal Methods in Practice]] — Specs for quorum rules.
-- [[Wide-Area Consensus]] — Weights and leader placement across regions (planned).
+- [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions, including Beware.

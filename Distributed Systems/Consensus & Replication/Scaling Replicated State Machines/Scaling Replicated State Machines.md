@@ -438,4 +438,4 @@ Open problems:
 - [[Leases and Fencing]] — Lease reads and leader leases.
 - [[Deterministic Transactions]] — Ordering first so execution can be parallel.
 - [[Queueing Theory for Systems]] — Why the busiest component sets throughput and latency rises near saturation.
-- [[Wide-Area Consensus]] — Relay groups by region and leader placement (planned).
+- [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions.

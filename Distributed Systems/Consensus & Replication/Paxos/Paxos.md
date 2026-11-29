@@ -341,6 +341,7 @@ Open problems worth tracking:
 - [[Leaderless Consensus]] — Fast Paxos, Generalized Paxos, EPaxos and Accord: Paxos without a single leader.
 - [[Raft]] — The same idea with a different leader election.
 - [[Flexible Quorums]] — Separate phase 1 and phase 2 quorums, and what they cost.
+- [[Wide-Area Consensus]] — Megastore, WPaxos and DPaxos: Paxos across regions.
 - [[Replication]] — Where consensus fits among primary-backup, chain and leaderless replication.
 - [[Byzantine Fault Tolerance]] — Consensus when nodes can lie, not just stop.
 - [[Leases and Fencing]] — How leaders serve local reads safely.

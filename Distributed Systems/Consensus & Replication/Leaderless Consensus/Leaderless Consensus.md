@@ -514,6 +514,7 @@ Open problems worth tracking:
 - [[Deterministic Transactions]] — Calvin-style ordering before execution, the database lineage Janus and Accord belong to.
 - [[Time and Clocks]] — Hybrid logical clocks order Accord transactions; Tempo uses logical timestamps.
 - [[Clock Synchronization]] — How tight clocks must be for Accord's reorder buffer, Nezha and EPaxos Revisited to pay off.
+- [[Wide-Area Consensus]] — The other wide-area answers: leader placement, per-object leaders, zone quorums and local reads.
 - [[Clock-Assisted Consensus]] — Deadline-ordered multicast, Tiga, Domino and Clock-RSM: clocks for speed, not safety.
 - [[Failure Models]] — Crash faults, FLP, and why fast paths tolerate fewer failures than slow paths.
 - [[CAP and PACELC]] — The latency side of PACELC is what leaderless protocols try to shrink.

@@ -270,7 +270,7 @@ The Flexible Paxos paper notes the extremes: a $1 \times N$ grid makes a single 
 
 *Make the grid's columns failure zones. Commits then need only the local zone plus a few neighbours, while leader changes reach across most zones.*
 
-WPaxos is a multi-leader Paxos for the WAN: the key space is split among leaders, each object has its own log, and a leader "steals" an object by running phase 1 for it with a higher ballot ([Ailijiang et al.](https://ar5iv.labs.arxiv.org/html/1703.08905)). Its quorums, for $Z$ zones of $l$ nodes, tolerating $f_z$ zone failures and $f_n$ node failures per zone:
+WPaxos is a multi-leader Paxos for the WAN ([[Wide-Area Consensus#Many Leaders: Per-Object Stealing (WPaxos)|more in Wide-Area Consensus]]): the key space is split among leaders, each object has its own log, and a leader "steals" an object by running phase 1 for it with a higher ballot ([Ailijiang et al.](https://ar5iv.labs.arxiv.org/html/1703.08905)). Its quorums, for $Z$ zones of $l$ nodes, tolerating $f_z$ zone failures and $f_n$ node failures per zone:
 
 $$
 |Q_1| = (f_n + 1)(Z - f_z) \qquad |Q_2| = (l - f_n)(f_z + 1)
@@ -438,6 +438,7 @@ Open problems:
 - [[Raft]] — Needs the extra election-election overlap.
 - [[Witness Replicas]] — Voters without full data; many layouts are flexible quorums in disguise.
 - [[Leaderless Consensus]] — Fast and slow quorums in EPaxos, Atlas and successors.
+- [[Wide-Area Consensus]] — WPaxos object stealing, DPaxos expanding quorums and leader placement across regions.
 - [[Replication]] — Quorum replication and the broader design space.
 - [[Reconfiguration]] — Changing members or announced quorums safely.
 - [[Scaling Replicated State Machines]] — Grid acceptors as one step in compartmentalized Paxos, and quorum reads that skip the leader.

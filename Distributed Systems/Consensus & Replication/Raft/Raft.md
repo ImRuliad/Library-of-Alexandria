@@ -428,6 +428,7 @@ Open problems worth tracking:
 - [[Replication]] — Where consensus fits among primary-backup, chain and leaderless replication.
 - [[Leaderless Consensus]] — EPaxos, Accord and fast paths that remove the single leader or a round trip.
 - [[Witness Replicas]] — Cheaper majorities across regions.
+- [[Wide-Area Consensus]] — Placing Raft leaders across regions, CD-Raft and timeouts in the WAN.
 - [[Leases and Fencing]] — Leader leases, fencing tokens and why terms work like one.
 - [[Coordination Services]] — etcd, ZooKeeper and Chubby, consensus as a service.
 - [[Logs and Streaming]] — Kafka and its KRaft controller quorum.
