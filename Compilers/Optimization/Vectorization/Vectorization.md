@@ -42,7 +42,7 @@ sources:
   - https://llvm.org/pubs/2012-05-13-InPar-ispc.html
   - https://www-inf.telecom-sudparis.eu/COURS/CSC5001/Supports/Cours/OpenMP/OpenMP-4.0-C.pdf
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -118,7 +118,7 @@ Decades of work have not made this reliable. Maleki et al. found that compilers 
 
 With SSE or AVX2, a loop compiled for 8 floats per iteration uses 8 floats forever; using AVX-512 means recompiling. SVE code instead asks the hardware how many lanes it has (`cntw` counts 32-bit lanes) and advances by that amount. The same instructions run on 256-bit SVE in AWS Graviton3 ([NVIDIA](https://developer.nvidia.com/blog/accelerating-nvidia-hpc-software-with-sve-on-aws-graviton3/)) and on 128-bit SVE2 in NVIDIA Grace ([NVIDIA Grace guide](https://nvidia.github.io/grace-cpu-benchmarking-guide/developer/vectorization.html)). RVV goes further: `vsetvli` returns how many elements this strip will process, so a loop never needs to know the width at all. The price is that the compiler cannot treat the width as a constant, which needs new IR types ([[#Scalable Vectors in LLVM IR|below]]).
 
-**Masks** (per-lane on/off bits) serve three jobs. **If-conversion**: `if (b[i] > 0) a[i] = 2*b[i]` becomes a compare that writes a mask plus a masked store. **Tails**: the last partial vector runs with only the first `n mod VF` lanes on. **Speculation**: SVE's first-faulting loads let a loop with an early exit load past the end safely. AVX-512 and SVE mask almost every instruction; SSE, AVX2 and NEON don't, so the compiler must emulate with blends or fall back to scalar code.
+**Masks** (per-lane on/off bits) serve three jobs. **If-conversion**: `if (b[i] > 0) a[i] = 2*b[i]` becomes a compare that writes a mask plus a masked store. **Tails**: the last partial vector runs with only the first `n mod VF` lanes on. **Speculation**: SVE's first-faulting loads let a loop with an early exit load past the end safely (see [[Predication and Conditional Faulting]]). AVX-512 and SVE mask almost every instruction; SSE, AVX2 and NEON don't, so the compiler must emulate with blends or fall back to scalar code.
 
 ### Dependences Set the Safe Width
 
@@ -500,6 +500,7 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[Microarchitectural Performance Models]] — TTI cost tables and the tools (llvm-mca, uiCA) used to check them.
 - [[Dataflow Analysis]] — The analyses behind alias and dependence reasoning.
 - [[SSA Form]] — Vectorizers work on SSA IR; VPlan has its own def-use chains.
+- [[Predication and Conditional Faulting]] — Masked loads and stores, first-faulting loads and the state of early-exit vectorization.
 - [[Classic Optimizations]] — LICM and induction-variable simplification that canonicalize loops first.
 - [[LLVM]] — LoopVectorize, SLPVectorizer, VPlan and scalable vector types.
 - [[Instruction Selection]] — Lowering vector IR and masks to SSE, AVX-512, SVE and RVV.

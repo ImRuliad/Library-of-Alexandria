@@ -47,7 +47,7 @@ sources:
   - https://simple-repository.app.cern.ch/project/stringzilla
   - https://packages.fedoraproject.org/pkgs/rust-memchr/rust-memchr-devel/fedora-rawhide.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -103,7 +103,7 @@ A loop like `for (i = 0; i < n; i++) if (s[i] == c) return i;` does one load, on
 Three things make this hard for a compiler to deliver automatically, and they shape every algorithm in this note:
 
 - **Early exit.** Search stops at the first match. [[Vectorization|Vectorizers]] historically rejected loops with a `break`; GCC and LLVM only recently learned to vectorize single early-exit loops.
-- **Reading past the end.** A vector load starting near the end of the buffer reads bytes that are not part of it. That is fine in assembly as long as the load stays inside a mapped page, but it is out-of-bounds in C and C++ semantics (see [[Undefined Behavior and Compiler Semantics]]). Hand-written routines either avoid page-crossing loads ([glibc memmem-avx2 patch](https://sourceware.org/pipermail/libc-alpha/2024-February/154901.html)) or redo the last full vector with an overlapping load ([memchr packed pair](https://docs.rs/crate/memchr/2.8.2/source/src/arch/generic/packedpair.rs)).
+- **Reading past the end.** A vector load starting near the end of the buffer reads bytes that are not part of it. That is fine in assembly as long as the load stays inside a mapped page, but it is out-of-bounds in C and C++ semantics (see [[Undefined Behavior and Compiler Semantics]]). Hand-written routines either avoid page-crossing loads ([glibc memmem-avx2 patch](https://sourceware.org/pipermail/libc-alpha/2024-February/154901.html)) or redo the last full vector with an overlapping load ([memchr packed pair](https://docs.rs/crate/memchr/2.8.2/source/src/arch/generic/packedpair.rs)). SVE and RVV offer a hardware answer, first-faulting loads that stop at the first unreadable byte; see [[Predication and Conditional Faulting]].
 - **The good algorithm is a heuristic.** Which bytes of a needle to search for, whether a prefilter is paying for itself, and which multi-pattern matcher to build depend on the data. No dependence analysis will invent a byte-frequency table.
 
 So text search is one of the places where library authors still beat compilers, and where the "compiler" that matters is the one inside a regex engine choosing which routine to call (see [[Regular Expression Engines]]).
@@ -510,6 +510,7 @@ Open questions:
 *Where the scanners plug in and where the ideas come from.*
 
 - [[Regular Expression Engines]] — The meta engine that calls these routines as prefilters; Hyperscan's decomposition.
+- [[Predication and Conditional Faulting]] — First-faulting loads (SVE `ldff1`, RVV `vle*ff`) for reading past the end safely, and a compiled SVE `strlen`.
 - [[Vectorization]] — Early-exit vectorization and masks; why compilers only recently handle `std::find`.
 - [[Instruction Selection]] — Lowering compare, movemask and shuffle patterns per ISA.
 - [[Microarchitectural Performance Models]] — Port pressure and latency of `pshufb`, `pmovmskb` and friends.

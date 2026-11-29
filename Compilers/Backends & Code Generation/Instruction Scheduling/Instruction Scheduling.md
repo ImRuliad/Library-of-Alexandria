@@ -355,6 +355,8 @@ That pass order is read from LLVM's `TargetPassConfig`: the pipeliner runs befor
 - **Superblocks.** Hwu et al. remove side entrances first by *tail duplication*: copy the trace's tail from the first side entrance onward and redirect the side entrances to the copy. The result is single-entry, multiple-exit, so code only moves past exits, never joins, which simplifies the scheduler. Combined with unrolling, renaming and accumulator expansion, they report 53% to 293% gains at 4-issue over base compilation in simulation, and note that without such techniques superscalar processors gain little over a scalar one ([Hwu et al., 1993](https://web.eecs.umich.edu/~mahlke/courses/583f21/reading/hwu_jsuper93.pdf)).
 - **VLIW.** The compiler emits explicit bundles; the hardware checks nothing. Multiflow's TRACE machines issued 7, 14 or 28 operations per instruction ([Wikipedia](https://en.wikipedia.org/wiki/Multiflow)). The Hexagon DSP is today's mainstream LLVM example: the `{ ... }` groups in the Hexagon output below are packets the backend formed.
 
+On predicated machines the same idea becomes the *hyperblock*, a region if-converted under predicates rather than tail-duplicated (see [[Predication and Conditional Faulting]]).
+
 GCC still carries an experimental `-fsched2-use-superblocks` for its post-RA pass and an alternative "selective scheduling" pass that can replace the first scheduler ([GCC options](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html)).
 
 ### Software Pipelining and Modulo Scheduling
@@ -603,6 +605,7 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [[CPU Microbenchmarking and Instruction Tables]] — How the latencies, µop counts and port sets in scheduling models are measured.
 - [[Register Allocation]] — The phase-ordering partner: pressure versus latency, false dependences after allocation.
 - [[Instruction Selection]] — Produces the DAG and machine instructions the scheduler orders; why LLVM defers `madd` fusion to a latency-aware pass.
+- [[Predication and Conditional Faulting]] — Hyperblocks and predicated code, the scheduling region for EPIC and VLIW machines.
 - [[Compiler Pipeline]] — Where pre-RA and post-RA scheduling sit in the backend.
 - [[Loop Optimizations]] — Unrolling feeds the scheduler; modulo scheduling and the polyhedral notion of a schedule.
 - [[LLVM]] — MachineScheduler, MachinePipeliner, TableGen models and llvm-mca.

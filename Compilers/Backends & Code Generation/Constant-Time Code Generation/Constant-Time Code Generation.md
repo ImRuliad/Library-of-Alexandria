@@ -447,6 +447,7 @@ flowchart LR
 *The passes that break constant-time code, the speculative extension of the property, and the verification machinery that can prove it is preserved.*
 
 - [[Branch Lowering and If-Conversion]] — Where `select` becomes `cmov` or a branch; the cost models constant-time code must defeat.
+- [[Predication and Conditional Faulting]] — Masked and conditionally faulting loads, which remove branches around memory but can leak through fault-suppression timing.
 - [[Spectre Mitigations in Compilers]] — Speculative constant time, selective SLH and Jasmin's speculative type system.
 - [[Transient Execution Attacks and Mitigations]] — Speculation leaks that constant-time code alone does not stop.
 - [[Instruction Selection]] — Where per-target `ct.select` lowering and DIT/Zkt instruction subsets apply.
