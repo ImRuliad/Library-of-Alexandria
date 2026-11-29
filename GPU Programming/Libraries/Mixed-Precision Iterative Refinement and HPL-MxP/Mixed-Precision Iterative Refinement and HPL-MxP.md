@@ -40,7 +40,7 @@ sources:
   - https://indico.cern.ch/event/1538409/contributions/6521976/attachments/3096181/5485165/cern-talk.pdf
   - https://arxiv.org/html/2601.08082v3
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -473,6 +473,7 @@ The two compose: the FP64 residuals and the GMRES steps in refinement are themse
 *Refinement sits between the low-precision hardware that makes it fast, the libraries that ship it, and emulation, the other way to get FP64 answers from AI chips.*
 
 - [[Floating-Point Emulation on Tensor Cores]] — The other route to FP64 on AI hardware: exact FP64 GEMMs from INT8 or FP8 products.
+- [[Tile Low-Rank and Mixed-Precision Tile Cholesky]] — A third route: keep the factor itself in mixed precision, tile by tile, when the application tolerates it.
 - [[Tensor Cores]] — The units the low-precision LU runs on.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — FP16, BF16, TF32 and FP8 layouts, and why range and precision trade off.
 - [[cuBLAS and cuDNN]] — The GEMMs inside the factorization, and cuBLAS's emulation modes.
