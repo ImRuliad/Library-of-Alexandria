@@ -29,7 +29,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/boosting-matrix-multiplication-speed-and-flexibility-with-nvidia-cublas-12-9
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -298,3 +298,4 @@ The OCP published **MX spec v1.1** on Oct 9, 2026 ([OCP v1.1](https://www.openco
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Using FP16, BF16 and TF32 factorizations for FP64-accurate solves, and why HPL-MxP stops at 16 bits.
 - [[Random Number Generation on GPUs]] — The random bits behind stochastic rounding and Blackwell's `.rs` convert instructions.
 - [[Stochastic Rounding on GPUs]] — Blackwell's `.rs` converts to FP8/FP6/FP4, which tensors get SR, and emulation on older GPUs.
+- [[Lossless Compression of LLM Weights and Activations]] — Why BF16 compresses losslessly to about 70% of its size while FP8 gains little and FP4 nothing.

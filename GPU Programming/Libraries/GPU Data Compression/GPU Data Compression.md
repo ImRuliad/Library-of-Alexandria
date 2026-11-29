@@ -43,7 +43,7 @@ sources:
   - https://arxiv.org/pdf/2602.17335
   - https://www.nvidia.com/en-eu/data-center/technologies/rubin/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -384,7 +384,7 @@ Part of [[Device-Side Math Libraries (MathDx)]]: block- and warp-level LZ4 and A
 
 **Columns in cuDF.** libcudf uses nvCOMP for Snappy, ZSTD and LZ4 in Parquet and ORC (read and write "Stable"), DEFLATE in ORC, and GZIP Parquet writes (reads "Experimental"). `LIBCUDF_NVCOMP_POLICY` = `STABLE` (default), `ALWAYS` or `OFF` controls how far it trusts nvCOMP ([cuDF I/O docs](https://docs.nvidia.com/cudf/26.10/cudf/io/io/)). See [[GPU Databases and Dataframes]].
 
-**Weights as a decoder, not a store.** DFloat11 decodes with hierarchical 256-entry lookup tables in shared memory and a two-phase kernel (count, [[Parallel Reduction and Scan|prefix sum]], decode-and-write). It reports decompression up to 20.97× faster than nvCOMP's ANS on its test matrices, and up to 46.24× lower latency than BF16 with CPU offloading when the model would not otherwise fit ([DFloat11](https://arxiv.org/html/2504.11651v3)). Tan et al. go further, decoding each GEMM tile straight into shared memory overlapped with the MMA, at about 1.0 to 1.2× the speed of a plain CUTLASS GEMM, so the bigger batch that freed memory allows is nearly free ([arXiv 2606.15789](https://arxiv.org/pdf/2606.15789); see [[CUTLASS and CuTe]]).
+**Weights as a decoder, not a store.** DFloat11 decodes with hierarchical 256-entry lookup tables in shared memory and a two-phase kernel (count, [[Parallel Reduction and Scan|prefix sum]], decode-and-write). It reports decompression up to 20.97× faster than nvCOMP's ANS on its test matrices, and up to 46.24× lower latency than BF16 with CPU offloading when the model would not otherwise fit ([DFloat11](https://arxiv.org/html/2504.11651v3)). Tan et al. go further, decoding each GEMM tile straight into shared memory overlapped with the MMA, at about 1.0 to 1.2× the speed of a plain CUTLASS GEMM, so the bigger batch that freed memory allows is nearly free ([arXiv 2606.15789](https://arxiv.org/pdf/2606.15789); see [[CUTLASS and CuTe]]). The kernel designs (decoupled, fused ANS, fused fixed 3-bit codes) and training-side use are covered in [[Lossless Compression of LLM Weights and Activations]].
 
 **Communication.** ZipCCL codes the 7 most frequent BF16 exponents in 3 bits, picked analytically from the weight standard deviation so no histogram is needed, for up to 1.35× faster collectives on 64 RTX A6000s ([arXiv 2604.27844](https://arxiv.org/pdf/2604.27844)). UCCL-Zip extends DietGPU's ANS with fp8 and AMD support and fuses compression into NCCL so output lands directly in NCCL's FIFO buffer ("three to one" global memory passes). It gains up to 52.9% on 1 GB P2P transfers over EFA, but loses on NVLink, which is too fast to beat ([UCCL-Zip](https://arxiv.org/pdf/2604.17172)). See [[Multi-GPU Communication - NVLink and NCCL]].
 
@@ -482,6 +482,7 @@ Part of [[Device-Side Math Libraries (MathDx)]]: block- and warp-level LZ4 and A
 - [[Memory Coalescing]] — Why LZ copies and packed ANS reads must be warp-wide.
 - [[Roofline Model and Arithmetic Intensity]] — Compression as a way to raise useful bytes per transferred byte.
 - [[Streams, Events and Async Execution]] — Overlapping compression, transfer and compute.
+- [[Lossless Compression of LLM Weights and Activations]] — BF16 exponent coding for weights, activations and collectives, and the kernels that decode it.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — Why FP8 and FP4 leave little for lossless codecs.
 - [[CUTLASS and CuTe]] — The GEMM framework fused ANS weight decoding builds on.
 - [[GPU Fault Tolerance in Production]] — Checkpoint cadence, the reason checkpoint size matters.

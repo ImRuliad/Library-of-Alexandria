@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/abs/2510.20171v4
   - https://arxiv.org/html/2504.09014v3
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -342,6 +342,7 @@ ncclCommDestroy(comm);
 - [[GPU Fault Tolerance in Production]] — NVLink Xids, NCCL timeouts and recovering jobs when a GPU fails.
 - [[Coherent CPU-GPU Superchips]] — The CPU-GPU NVLink-C2C link inside each GH200 and GB200 node.
 - [[GPU Data Compression]] — Lossless compression of collective traffic (DietGPU, ZipCCL, UCCL-Zip) and when it loses to NVLink.
+- [[Lossless Compression of LLM Weights and Activations]] — How ZipCCL and UCCL-Zip code BF16 exponents and fuse the codec into collectives.
 - [[Distributed GPU Shuffles]] — Variable-size all-to-all for database joins and group-bys, over NCCL send/recv groups or UCX.
 - [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.
 - [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).
