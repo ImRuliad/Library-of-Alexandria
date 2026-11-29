@@ -14,7 +14,7 @@ aliases:
   - Scrambled Sobol
   - Randomized Quasi-Monte Carlo
   - RQMC
-status: draft
+status: complete
 sources:
   - https://docs.nvidia.com/cuda/curand/host-api-overview.html
   - https://docs.nvidia.com/cuda/curand/device-api-overview.html
@@ -33,6 +33,7 @@ sources:
   - https://botorch.readthedocs.io/en/latest/_modules/botorch/sampling/normal.html
   - https://arxiv.org/pdf/2502.14256
   - https://developer.blender.org/rBa06c9b5ca83
+  - https://developer.blender.org/rBb0cc8e8ddec3f1771b69234860b40511be975039
   - https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html
   - https://forums.developer.nvidia.com/t/early-cuda-port-of-our-sota-sobol-generator-already-beats-curanddx-2-3x-on-a-tesla-t4/384620
 created: 2026-11-29
@@ -74,7 +75,7 @@ updated: 2026-11-29
 - **cuRAND** ships four Sobol' generators (32/64-bit, plain/scrambled) for up to 20,000 dimensions with Joe–Kuo direction numbers; there is no seed, only direction vectors, scramble constants and an offset ([host API](https://docs.nvidia.com/cuda/curand/host-api-overview.html), [device API](https://docs.nvidia.com/cuda/curand/device-api-overview.html)). **cuRANDDx** brings the same generators into your kernel ([cuRANDDx](https://docs.nvidia.com/cuda/curanddx/)).
 - **When it wins.** Integrals in finance, rendering and Bayesian optimization where a few input variables carry most of the variance. On a GPU, Xu and Ökten measured scrambled Sobol' converging at about $N^{-0.95}$ against $N^{-0.52}$ for Philox when pricing LIBOR caplets ([Xu & Ökten](https://arxiv.org/pdf/1408.5526)).
 - **When it doesn't.** Discontinuous integrands, genuinely high-dimensional interactions, sample counts that are not powers of two, and anything that needs *independent* random draws (dropout, sampling tokens). Those stay with [[Random Number Generation on GPUs|pseudorandom generators]].
-- **Where it is now (Nov 2026).** cuRAND v13.4 docs (Oct 12, 2026) still list the same four Sobol' variants; cuRANDDx reuses cuRAND's host tables. Owen's August 2026 review recommends scrambled Sobol' with $n = 2^m$ and 10 replicates as the default ([Owen 2026](https://arxiv.org/pdf/2608.17143)). New work is on cheaper Owen scrambling for parallel, random-access use (ART-Owen, coarse scrambling).
+- **Where it is now (Nov 2026).** cuRAND v13.4 docs (Oct 12, 2026) still list the same four Sobol' variants; cuRANDDx reuses cuRAND's host tables. Owen's August 2026 review calls Sobol' with Matoušek's linear scramble, $n = 2^m$ and 10 replicates "a reasonable default" ([Owen 2026](https://arxiv.org/pdf/2608.17143)). New work is on cheaper Owen scrambling for parallel, random-access use (ART-Owen, coarse scrambling).
 
 ## ***The Problem***
 ---
@@ -160,7 +161,7 @@ $$x_{i} = i_1 V_1 \oplus i_2 V_2 \oplus \cdots \oplus i_{32} V_{32}$$
 
 The **Antonov–Saleev Gray-code trick** reorders the points so that consecutive points differ in one bit of the (Gray-coded) index: $x_{n+1} = x_n \oplus V_c$, where $c$ is the position of the lowest zero bit of $n$. Any aligned block of $2^m$ points is the same *set* in either order, so the net property survives ([Joe & Kuo 2008](https://core.ac.uk/download/29195013.pdf); [NVIDIA sample](https://turing.une.edu.au/~cosc330/lectures/cuda-samples/Samples/5_Domain_Specific/SobolQRNG/sobol_gpu.cu)).
 
-**Where the direction numbers come from.** The quality of dimension $j$ against dimension $j'$ depends entirely on the initial $m_k$. Joe and Kuo searched them to optimize the $t$-values of **two-dimensional projections**, keeping "Property A" up to 1,111 dimensions; using all primitive polynomials up to degree 18 gave **21,201 dimensions** ([Joe & Kuo 2008](https://core.ac.uk/download/29195013.pdf)). Their "new-joe-kuo-6.21201" table is what cuRAND (capped at 20,000), PyTorch and SciPy load.
+**Where the direction numbers come from.** The quality of dimension $j$ against dimension $j'$ depends entirely on the initial $m_k$. Joe and Kuo searched them to optimize the $t$-values of **two-dimensional projections**, keeping "Property A" up to 1,111 dimensions; using all primitive polynomials up to degree 18 gave **21,201 dimensions** ([Joe & Kuo 2008](https://core.ac.uk/download/29195013.pdf)). Their "new-joe-kuo-6.21201" table is what cuRAND (capped at 20,000) and PyTorch load.
 
 ### Worked Example - The First Eight 2D Sobol' Points
 
@@ -191,7 +192,7 @@ Deterministic points have no variance, so there is nothing to estimate an error 
 
 $$\hat{I} = \frac{1}{R}\sum_{r=1}^{R} \hat{I}^{(r)}, \qquad \widehat{\mathrm{Var}}(\hat{I}) = \frac{1}{R(R-1)} \sum_{r=1}^{R} \left(\hat{I}^{(r)} - \hat{I}\right)^2$$
 
-*In words: run the whole QMC estimate $R$ times with independent scrambles, average the answers, and use how much they disagree as the uncertainty.* Owen recommends scrambled Sobol' with $n = 2^m$ and $R = 10$ as a default.
+*In words: run the whole QMC estimate $R$ times with independent scrambles, average the answers, and use how much they disagree as the uncertainty.* Owen's "reasonable default" is Sobol' points with Matoušek's (1998) scramble, i.e. LMS plus a digital shift, at $n = 2^m$ and $R = 10$ replicates ([Owen 2026](https://arxiv.org/pdf/2608.17143)).
 
 | Randomization | What it does | Cost | Rate (smooth $f$) |
 |---|---|---|---|
@@ -221,14 +222,14 @@ timeline
     2003-2008 : Joe-Kuo direction numbers, 1,111 dims (2003) then 21,201 dims with good 2D projections (2008)
     2010s : cuRAND ships Sobol' 32/64, plain and scrambled : NVIDIA SobolQRNG CUDA sample : GPU RQMC for finance (Xu-Okten)
     2020 : Burley's hash-based Owen scrambling for rendering
-    2022-2023 : Blender Cycles adds Sobol-Burley : ART-Owen random-access scrambling (KAUST, NVIDIA)
+    2023 : ART-Owen random-access scrambling (KAUST, NVIDIA)
     2025-2026 : cuRANDDx Sobol' in MathDx : coarse scrambling : Owen RQMC review : generalized ART-Owen
 ```
 
 - **The math (1967–1998).** Sobol' gave the construction; Antonov and Saleev the one-XOR update; Bratley and Fox a widely used implementation, which NVIDIA's own CUDA sample still cites as its derivation ([sample](https://turing.une.edu.au/~cosc330/lectures/cuda-samples/Samples/5_Domain_Specific/SobolQRNG/sobol_gpu.cu)). Owen's scrambling and its variance analysis (1997–1998) turned QMC into an unbiased method with error bars and a better rate; PyTorch's `SobolEngine` cites Owen's 1998 "Scrambling Sobol and Niederreiter-Xing points" ([source](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/quasirandom.py)).
 - **Direction numbers (1988–2008).** Bratley and Fox's implementation handled dimensions "up to 40"; Joe and Kuo extended it to 1,111 dimensions in 2003. Their 2008 search over primitive polynomials up to degree 18 gave 21,201 dimensions tuned for two-dimensional projections ([Joe & Kuo](https://core.ac.uk/download/29195013.pdf)); it became the default table everywhere.
 - **GPU libraries (2010s).** cuRAND added Sobol' alongside its pseudorandom generators, with the `QUASI_DEFAULT` dimension-major layout and the JOEKUO6 tables ([host API reference](https://docs.nvidia.com/cuda/developer-preview/13.4/curand/curand/group__HOST.html)). AMD's rocRAND mirrors the same four Sobol' variants and ordering ([rocRAND guide](https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html)). Finance groups moved RQMC pricing to GPUs; Xu and Ökten's GTX 670 study is a representative example ([arXiv 1408.5526](https://arxiv.org/pdf/1408.5526)).
-- **Rendering (2020–2023).** Path tracers need random access to samples (any pixel, any sample index, in any order). Burley's hash-based Owen scrambling made that cheap ([JCGT 2020](https://jcgt.org/published/0009/04/01/paper.pdf)); Blender Cycles adopted it as "Sobol-Burley" ([commit](https://developer.blender.org/rBa06c9b5ca83)); ART-Owen (Ahmed, Pharr, Wonka) gave full control of the scrambling tree with random access ([arXiv 2311.11664](https://arxiv.org/pdf/2311.11664)).
+- **Rendering (2020–2023).** Path tracers need random access to samples (any pixel, any sample index, in any order). Burley's hash-based Owen scrambling made that cheap ([JCGT 2020](https://jcgt.org/published/0009/04/01/paper.pdf)). Blender Cycles added it as a "Sobol-Burley" pattern, which reduced noise in some scenes but was slower, "particularly on the CPU" ([commit](https://developer.blender.org/rBa06c9b5ca83)); Cycles later replaced its default pretabulated 2D PMJ02 pattern with pretabulated 4D Sobol' because "Sobol allows us to naturally extend to more dimensions" ([commit](https://developer.blender.org/rBb0cc8e8ddec3f1771b69234860b40511be975039)); ART-Owen (Ahmed, Pharr, Wonka) gave full control of the scrambling tree with random access ([arXiv 2311.11664](https://arxiv.org/pdf/2311.11664)).
 
 ## ***How It Works***
 ---
@@ -394,7 +395,7 @@ PyTorch's draws are sequential ("the samples are dependent on the previous sampl
 - **cuRANDDx.** 32/64-bit Sobol' and scrambled Sobol' in-kernel; the example still pulls tables from cuRAND's host API ([cuRANDDx](https://docs.nvidia.com/cuda/curanddx/), [example](https://docs.nvidia.com/cuda/curanddx/examples/sobol.html)). MathDx 26.10.0 ships cuRANDDx 0.2.5 (see [[Random Number Generation on GPUs]]).
 - **AMD.** rocRAND (docs for ROCm Core SDK 10.2.0) has the same four Sobol' variants and a single `QUASI_DEFAULT` ordering ([rocRAND guide](https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html)).
 - **Third-party speed claims.** A September 28, 2026 forum post reports an early CUDA port of a Sobol32 generator ("SofL") at 8.75 µs vs 20.40 µs for cuRANDDx for 65,536 points × 32 dimensions on a Tesla T4 (2.33×), with bitwise-equal output. It is a self-reported, unreviewed per-call latency, not an independent benchmark ([forum](https://forums.developer.nvidia.com/t/early-cuda-port-of-our-sota-sobol-generator-already-beats-curanddx-2-3x-on-a-tesla-t4/384620)).
-- **Practice guidance.** Owen's RQMC review (arXiv 2608.17143, Aug 17, 2026) recommends scrambled Sobol' with $n = 2^m$ and $R = 10$; warns that $n = 1000$ can be much worse than $1024$ and even $512$; and calls skipping the first Sobol' point "a poor practice" ([Owen 2026](https://arxiv.org/pdf/2608.17143)).
+- **Practice guidance.** Owen's RQMC review (arXiv 2608.17143, Aug 17, 2026) gives as "a reasonable default" Sobol' points with Matoušek's scramble, $n = 2^m$ and $R = 10$ replicates; warns that $n = 1000$ can be much worse than $1024$ and even $512$; and calls skipping the first Sobol' point "a poor practice" ([Owen 2026](https://arxiv.org/pdf/2608.17143)).
 - **Scrambling research.** ART-Owen (Ahmed, Pharr, Wonka) gives random-access Owen scrambling at about 1.64× the generation time of unscrambled Sobol' on an RTX 4090, under 2% of total render time in their chair scene ([arXiv 2311.11664](https://arxiv.org/pdf/2311.11664)). Generalized ART-Owen (CGVC 2026) extends it to bases 8 and 16 and calls base 16 "slightly less GPU-friendly due to the use of 64-bit words" ([paper](https://ueaeprints.uea.ac.uk/103216/1/cgvc20261017.pdf)). Coarse scrambling (Suzuki; v2 June 2026) keeps the stronger $(0, e, d)$-sequence property with gain coefficients growing as $O(\log d)$, but is worse for one-dimensional projections ([arXiv 2510.02111](https://arxiv.org/pdf/2510.02111)).
 - **Measured GPU benefit.** The cleanest public GPU comparison remains Xu & Ökten: on a GTX 670, scrambled Sobol' standard deviation fell as about $N^{-0.95}$ for LIBOR caplets and $N^{-0.86}$ for mortgage-backed securities, against about $N^{-0.5}$ for Philox and XORWOW ([arXiv 1408.5526](https://arxiv.org/pdf/1408.5526)).
 
@@ -409,11 +410,11 @@ PyTorch's draws are sequential ("the samples are dependent on the previous sampl
 | Issue | What goes wrong | What people do |
 |---|---|---|
 | **Discontinuities and kinks** | Barrier, digital and acceptance-rejection payoffs break the smoothness QMC needs; "the acceptance-rejection decision introduces a discontinuity that diminishes the effectiveness of (R)QMC" ([Owen 2026](https://arxiv.org/pdf/2608.17143)) | Smoothing (conditional expectation, preintegration); fall back to MC for those parts |
-| **High effective dimension** | Digital nets are "not expected to be much better than MC" on high-dimensional interactions ([Owen 2026](https://arxiv.org/pdf/2608.17143)) | Brownian bridge or PCA ordering; QMC for the first few dimensions, pseudorandom for the rest |
+| **High effective dimension** | "we do not expect digital nets, scrambled or otherwise, to be much better than MC on high dimensional interactions" ([Owen 2026](https://arxiv.org/pdf/2608.17143)) | Brownian bridge or PCA ordering; QMC for the first few dimensions, pseudorandom for the rest |
 | **Sample counts** | The rates hold at complete nets, $n = 2^m$; "adding even one more sample may add error proportional to 1/N" ([Burley 2020](https://jcgt.org/published/0009/04/01/paper.pdf)) | Size grids so total points are $2^m$; never "skip the first point" |
 | **No seed in cuRAND** | Scrambled cuRAND points are fixed, so there is no built-in way to get independent replicates | Per-replicate random digital shift or hash-based Owen scramble on top |
 | **Dimension caps** | cuRAND stops at 20,000 dimensions, PyTorch at 21,201; Joe–Kuo keep Property A only to 1,111 | Padding (reuse a few good dimensions with shuffling) as renderers do |
-| **Quality of high dimensions** | Some 2D projections of high Sobol' dimensions are poorly stratified; renderers see "sampling holes" ([Blender](https://developer.blender.org/rBa06c9b5ca83)) | Owen scrambling, padding, better direction-number searches |
+| **Quality of high dimensions** | Some 2D projections of high Sobol' dimensions are poorly stratified; renderers report sampling holes that take very many samples to fill ([Blender](https://developer.blender.org/rBa06c9b5ca83)) | Owen scrambling, padding, better direction-number searches |
 | **Normals cost** | Inverse CDF per coordinate is more expensive than Box–Muller and needs care at $u = 0$ | Fast rational approximations; clamp the zero point |
 | **Gain coefficients** | Owen-scrambled Sobol' can have gain coefficients that grow exponentially with dimension ([Owen 2026](https://arxiv.org/pdf/2608.17143)) | Coarse scrambling, base-16 ART-Owen (open research) |
 | **Not a general RNG** | QMC points are correlated by design; using them for dropout, token sampling or SGD shuffling is wrong | Keep [[Random Number Generation on GPUs|Philox and friends]] for anything that needs independence |
@@ -447,7 +448,7 @@ Open problems:
 - Burley, [Practical Hash-based Owen Scrambling](https://jcgt.org/published/0009/04/01/paper.pdf) (JCGT 2020).
 - Ahmed, Pharr, Wonka, [ART-Owen Scrambling](https://arxiv.org/pdf/2311.11664) (2023).
 - Ahmed & Wang, [Generalized ART-Owen Scrambling](https://ueaeprints.uea.ac.uk/103216/1/cgvc20261017.pdf) (CGVC 2026).
-- Blender, [Cycles: add Sobol-Burley sampling pattern](https://developer.blender.org/rBa06c9b5ca83).
+- Blender, [Cycles: add Sobol-Burley sampling pattern](https://developer.blender.org/rBa06c9b5ca83) and [switch from pretabulated 2D PMJ02 to pretabulated 4D Sobol](https://developer.blender.org/rBb0cc8e8ddec3f1771b69234860b40511be975039).
 
 **Software and measurements**
 - PyTorch [`torch/quasirandom.py`](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/quasirandom.py) and BoTorch [`sampling/normal.py`](https://botorch.readthedocs.io/en/latest/_modules/botorch/sampling/normal.html).
