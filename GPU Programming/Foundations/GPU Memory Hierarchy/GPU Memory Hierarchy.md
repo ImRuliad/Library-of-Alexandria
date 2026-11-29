@@ -273,3 +273,4 @@ Open problems:
 - [[Register Pressure and Spilling]] — What spills to local memory and what it costs.
 - [[Coherent CPU-GPU Superchips]] — Host memory reached over NVLink-C2C instead of PCIe.
 - [[Constant Memory and the Constant Caches]] — The constant caches in detail, the broadcast rule and kernel parameters.
+- [[GPU Microbenchmarking]] — How the latencies, cache sizes and TLB reach in this note are measured.

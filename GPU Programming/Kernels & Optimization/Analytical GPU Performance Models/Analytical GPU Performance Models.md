@@ -42,7 +42,7 @@ sources:
   - https://pytorch.org/blog/pytorch-2-15-release-blog/
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -403,5 +403,5 @@ Two things follow. First, a model's error on its home GPU says little about its 
 - [[Megakernels]] — Fused workloads that break per-kernel models.
 - [[LLM Serving]] — What end-to-end simulators like Vidur are used for.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart (llvm-mca, uiCA) for basic-block throughput.
-- [[GPU Microbenchmarking]] — Measuring the latencies and bandwidths models need (planned).
+- [[GPU Microbenchmarking]] — Measuring the latencies and bandwidths models need.
 - [[GPU Power, Thermals and Power Smoothing]] — Why sustained clocks differ from peaks (planned).

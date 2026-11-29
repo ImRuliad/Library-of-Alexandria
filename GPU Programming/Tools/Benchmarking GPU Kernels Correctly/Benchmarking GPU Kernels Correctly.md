@@ -439,3 +439,4 @@ None of these is exotic, and single rows already move results by double digits: 
 - [[Deterministic and Batch-Invariant Kernels]] — What "correct" means when results may vary run to run.
 - [[Green Contexts and SM Partitioning]] — Benchmarking with only part of the GPU (planned).
 - [[LLM-Written Kernels]] — Kernel-generating agents, whose results depend on hardened harnesses.
+- [[GPU Microbenchmarking]] — Measuring the hardware itself (latencies, cache geometry, instruction rates) rather than a kernel.

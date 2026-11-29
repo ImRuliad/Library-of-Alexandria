@@ -420,3 +420,4 @@ Open problems:
 - [[Query Compilation and JIT on GPUs]] — NVRTC, LLVM NVPTX and nvJitLink producing PTX, CUBIN and LTO-IR at runtime for database queries.
 - [[Constant Memory and the Constant Caches]] — `c[bank][offset]` operands, `LDC` and the constant banks behind them.
 - [[CUDA Binary Compatibility and Fatbins]] — What a fatbin holds, how the driver picks an image, JIT caching and driver/toolkit compatibility.
+- [[GPU Microbenchmarking]] — Timing single PTX and SASS instructions, and why studies check the disassembly.
