@@ -279,7 +279,7 @@ On Goodreads traffic with 10-second regenerations (about 140 requests per regene
 - **Small front cache.** The O(n log n) result above: cache the head of the distribution in a faster layer (an app-local cache, a proxy, or a switch). NetCache serves hot items from switch ASICs; "a single switch can process 2+ billion queries per second for 64K items", improving throughput 3.6× to 10× as Zipf skew goes from 0.9 to 0.99 ([Jin et al., SOSP 2017](https://www.cs.yale.edu/homes/soule/pubs/sosp2017.pdf)).
 - **Hot slices in auto-sharders.** Dicer detects hot keys, puts each in its own slice and assigns that slice to several pods ([Databricks, Jan 2026](https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder)). This only works for reads or state that tolerates several owners ([[Auto-Sharding]]).
 
-Every copy is another place a stale value can live, so invalidation has to reach all of them.
+Every copy is another place a stale value can live, so invalidation has to reach all of them ([[Caching and Invalidation]]).
 
 ### Dividing Hot Writes
 
@@ -383,3 +383,4 @@ Open problems:
 - [[Change Data Capture]] — Binlog-driven cache invalidation like Uber's Flux.
 - [[Virtual Actors]] — One actor, one thread: the hot-actor version of a hot key, and Durable Objects' per-object throughput limit.
 - [[Global ID Generation]] — Sequential primary keys as a built-in hot range, and the key schemes that scatter them.
+- [[Caching and Invalidation]] — The freshness side: look-aside vs write-through, stale sets, invalidation markers, TAO and read-your-writes.

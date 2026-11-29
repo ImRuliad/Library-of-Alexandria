@@ -525,3 +525,4 @@ Open problems worth tracking:
 - [[Message Queues]] — Per-message-ack queues (SQS, RabbitMQ, share groups) versus offset-tracking logs.
 - [[Write-Ahead Logging]] — The single-node log that Kafka generalizes, and its fsync and group-commit trade-offs.
 - [[Materialized Views and Derived Data]] — Tables and views rebuilt from the log; the derived-data view of the world.
+- [[Caching and Invalidation]] — Caches kept fresh by tailing the database's log instead of dual writes.

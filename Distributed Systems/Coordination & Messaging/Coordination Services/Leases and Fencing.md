@@ -267,3 +267,4 @@ Open problems:
 - [[Time in Virtual Machines]] — VM pauses and live migration break leases like GC pauses do, and can also step the clock under the holder
 - [[Virtual Actors]] — single activation as a lease: Orleans' duplicate activations fenced by storage ETags, and Durable Objects' 3-of-5 follower quorum that fences the old instance
 - [[Online Schema Change]] — F1's schema leases and write fencing, which bound how far behind any server's schema can be.
+- [[Caching and Invalidation]] — Chubby's cache leases and WriteGuards' fencing tokens for sharded write-through caches.

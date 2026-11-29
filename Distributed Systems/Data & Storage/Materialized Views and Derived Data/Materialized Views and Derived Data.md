@@ -377,6 +377,6 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 - [[Isolation Testing]] — Checking consistency claims like those above.
 - [[Distributed Transactions]] — What in-transaction view maintenance costs across shards.
 - [[Set Reconciliation]] — Efficient set comparison, a possible route to view repair.
-- [[Caching and Invalidation]] — Planned: caches as unmanaged materialized views.
+- [[Caching and Invalidation]] — Caches as unmanaged materialized views: look-aside races, CDC invalidation, markers and read-your-writes.
 - [[Incremental Computation]] — The general theory, including DBSP.
 - [[Incremental Datalog and Differential Dataflow]] — Recursive views: DRed, differential dataflow, DBSP.

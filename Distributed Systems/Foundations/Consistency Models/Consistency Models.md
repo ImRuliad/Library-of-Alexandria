@@ -20,7 +20,7 @@ sources:
   - https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/spanner.pdf
   - https://cockroachlabs.com/blog/living-without-atomic-clocks/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -336,3 +336,4 @@ Open problems worth tracking:
 - [[MVCC and Version Garbage Collection]] — The versions behind snapshot isolation and how long they are kept.
 - [[Reconciliation and Control Loops]] — Read-your-writes in practice: Kubernetes controllers waiting for their own writes to reach their cache.
 - [[Verified Database Isolation]] — Machine-checked proofs that a protocol or its code delivers these levels.
+- [[Caching and Invalidation]] — What caches can promise: eventual, read-your-writes via tickets and markers, linearizable via invalidate-before-commit.

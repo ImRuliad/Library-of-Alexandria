@@ -128,7 +128,7 @@ Details from the [Chubby paper](https://static.usenix.org/event/osdi06/tech/full
 
 - **Cell:** usually five replicas that elect a master with Paxos and master leases. Writes go to a majority; reads are served by the master alone.
 - **Interface:** a simple file system with whole-file reads and writes, advisory reader and writer locks, ephemeral files and access control lists.
-- **Caching:** clients keep write-through caches; the master invalidates every cached copy *before* applying a change, so clients never read stale data.
+- **Caching:** clients keep write-through caches; the master invalidates every cached copy *before* applying a change, so clients never read stale data ([[Caching and Invalidation#How Strong a Cache Can Be|Caching and Invalidation]]).
 - **Sequencers:** a lock holder can get a sequencer carrying the lock's generation number and pass it to servers, which reject requests with an old one. For servers that cannot check sequencers, a **lock-delay** of up to a minute stops anyone else taking a lock right after its holder vanished.
 - **Scale:** one master has served about 90,000 clients directly.
 
@@ -244,3 +244,4 @@ Open problems and lessons:
 - [[Reconciliation and Control Loops]] — Kubernetes controllers built on etcd watches, and what goes wrong when their caches lag
 - [[Reconfiguration]] — ZooKeeper's dynamic reconfiguration and etcd's learners in the context of consensus membership changes
 - [[Virtual Actors]] — Dapr's Raft-backed placement service and Orleans' in-cluster directory as purpose-built homes for actor ownership
+- [[Caching and Invalidation]] — Chubby's consistent client caches next to look-aside and write-through caches at web scale

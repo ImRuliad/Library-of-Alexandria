@@ -488,3 +488,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Lakehouse Table Formats]] — Iceberg and Delta as CDC destinations; deletion vectors and merge-on-read.
 - [[Materialized Views and Derived Data]] — Server-maintained views, incremental view maintenance, and why async views drift.
 - [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.
+- [[Caching and Invalidation]] — CDC as the invalidation source for caches: mcsqueal, TAO's replication stream, Uber's Flux and markers.

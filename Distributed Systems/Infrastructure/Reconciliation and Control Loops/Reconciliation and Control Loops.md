@@ -39,7 +39,7 @@ sources:
   - https://en.wikipedia.org/wiki/Autonomic_computing
   - https://www.control.lth.se/fileadmin/control/Education/DoctorateProgram/HistoryOfControl/2016/Bissell_history_of_automatic_control.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -466,3 +466,4 @@ Anvil's verified controllers cost something at runtime but not much: FluentBit's
 - [[Queueing Theory for Systems]] — Why loops that run near full utilization respond badly.
 - [[Fault Injection and Chaos Engineering]] — Production perturbation, the field cousin of Sieve; OAT's 86 operator bugs found by injecting faults during reconciliation.
 - [[Zonal Isolation and Cell-Based Architecture]] — Static stability and keeping control planes out of the data path.
+- [[Caching and Invalidation]] — The general problem behind stale informers: read-your-writes on top of a cache.

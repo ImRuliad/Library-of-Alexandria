@@ -400,3 +400,4 @@ Open problems worth tracking:
 - [[Scaling Replicated State Machines]] — Lifting the single-leader bottleneck without giving up one log.
 - [[Parallel State Machine Replication]] — Executing the replicated log on many cores without replicas diverging.
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.
+- [[Caching and Invalidation]] — Caches refilled from lagging followers, and invalidation-based replication borrowed from cache coherence.
