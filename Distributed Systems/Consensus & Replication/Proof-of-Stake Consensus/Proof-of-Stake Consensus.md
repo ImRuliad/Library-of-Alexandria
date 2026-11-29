@@ -371,8 +371,8 @@ Because real stake is skewed, the ticket counts are small. For Aptos (104 valida
 
 Two newer protocol shapes, both expressed in stake:
 
-- **Solana's Votor** finalizes in one round with at least 80% of stake, or in two rounds with at least 60%, running both paths at once; 60% of stake can also skip a slot. Its "20+20" model claims safety with up to 20% adversarial stake and liveness with up to another 20% offline ([Helius](https://helius.dev/blog/alpenglow)). It trades the classic one-third threshold for a faster path.
-- **Minimmit** (Chou, O'Grady, Lewis-Pye) assumes $n \ge 5f + 1$: $2f + 1$ votes (an M-notarisation) are enough to move to the next view, and $n - f$ votes (an L-notarisation) finalize, in one round of voting. In a 50-node, 10-region simulation it cut transaction latency 25.8% versus Simplex and 16.9% versus Alpenglow's Votor ([arXiv](https://arxiv.org/html/2508.10862v6)). The paper counts processors, not stake; mapping it to Ethereum's stake is the open part.
+- **Solana's Votor** finalizes in one round with at least 80% of stake, or in two rounds with at least 60%, running both paths at once; 60% of stake can also skip a slot. Its "20+20" model claims safety with up to 20% adversarial stake and liveness with up to another 20% offline ([Helius](https://helius.dev/blog/alpenglow)). It trades the classic one-third threshold for a faster path; [[One-Round BFT Finality]] explains why one round needs the lower threshold.
+- **Minimmit** (Chou, O'Grady, Lewis-Pye) assumes $n \ge 5f + 1$: $2f + 1$ votes (an M-notarisation) are enough to move to the next view, and $n - f$ votes (an L-notarisation) finalize, in one round of voting. In the authors' 50-node, 10-region simulation it cut transaction latency 25.8% versus Simplex and 16.9% versus a Votor-only Alpenglow ([arXiv v6](https://arxiv.org/html/2508.10862v6)); the January 2026 version compares against Kudzu instead and reports 23.1% lower view latency and 10.7% lower transaction latency ([arXiv v7](https://arxiv.org/abs/2508.10862v7)). The paper counts processors, not stake; mapping it to Ethereum's stake is the open part.
 
 The trend in both: give up some fault tolerance (20% instead of 33%) to finalize in one round trip, which is the same trade [[Flexible Quorums]] and fast Paxos make in crash-fault systems.
 
@@ -384,7 +384,7 @@ The trend in both: give up some fault tolerance (20% instead of 33%) to finalize
 |---|---|---|
 | Finalize every block (CometBFT) | Instant finality, simple light clients | Halts when more than a third of stake is down; validator set must stay small |
 | Fork choice + finality gadget (Ethereum) | Keeps producing blocks under mass outage; huge validator sets | ~15 min finality; complex interaction between the two layers, balancing attacks, many patches ([ethereum.org](https://ethereum.org/roadmap/single-slot-finality/)) |
-| Faster thresholds (Votor, Minimmit) | One-round finality | Tolerates 20% Byzantine instead of 33% |
+| Faster thresholds (Votor, Minimmit) | [[One-Round BFT Finality]] | Tolerates 20% Byzantine instead of 33% |
 | Raise max balance (Pectra) | Fewer keys, fewer messages per slot | Stake concentrates into fewer, larger validators |
 | Correlation penalties | Mistakes are cheap, attacks expensive | Correlated *bugs* (same client, same cloud) are punished like attacks |
 | Weak subjectivity | Stops long-range attacks | New nodes must trust a recent checkpoint from outside the protocol |
@@ -441,3 +441,4 @@ Open problems:
 - [[Erasure Coding]] — weight qualification for erasure-coded dissemination.
 - [[Wide-Area Consensus]] — validators are spread across the planet, so every round trip is a WAN round trip.
 - [[Asynchronous Consensus]] and [[Reliable Broadcast]] — the randomized and broadcast building blocks under DAG-based PoS protocols.
+- [[One-Round BFT Finality]] — Minimmit, Votor and the $5f + 1$ arithmetic behind finalizing in one voting round.

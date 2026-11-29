@@ -389,3 +389,4 @@ Open problems:
 - [[CRDTs]] — op-based CRDTs need reliable causal broadcast underneath.
 - [[Collective Communication]] — the GPU meaning of "broadcast", with no faulty participants.
 - [[Formal Methods in Practice]] — model checking threshold protocols.
+- [[One-Round BFT Finality]] — the consensus counterpart of good-case latency: two message delays need $n \ge 5f - 1$ with signatures.

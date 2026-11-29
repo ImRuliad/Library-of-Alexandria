@@ -412,7 +412,7 @@ Open problems:
 - **Reads.** A linearizable read served by a quorum of followers rather than the leader has to meet every commit quorum, so a small $Q_2$ forces large read quorums. (This follows from the same rule; the vault's planned note on local reads covers the protocols.)
 - **Changing quorums safely.** Moving between configurations, or announcing a new fixed $Q_2$, is a [[Reconfiguration]] problem, and the per-round results suggest more freedom than current systems use.
 - **Raft libraries.** Vanlightly called flexible Raft "fraught with consequences for safety, availability and latency" ([2022](https://jack-vanlightly.com/blog/2022/6/9/applying-flexible-paxos-to-raft)); the election-overlap rule and the up-to-date check have to be changed together, and getting either wrong is silent until a failover.
-- **Byzantine and open membership.** Flexible ideas carry over to [[Byzantine Fault Tolerance]] only with larger overlaps, and [[Heterogeneous Quorum Systems|heterogeneous quorum systems]] (Satrapy) show that intersection alone stops being enough when nodes choose their own quorums.
+- **Byzantine and open membership.** Flexible ideas carry over to [[Byzantine Fault Tolerance]] only with larger overlaps (finalizing in one Byzantine voting round needs quorums of $n - f$ out of $n \ge 5f + 1$; see [[One-Round BFT Finality]]), and [[Heterogeneous Quorum Systems|heterogeneous quorum systems]] (Satrapy) show that intersection alone stops being enough when nodes choose their own quorums.
 
 ## ***Resources***
 ---
@@ -450,3 +450,4 @@ Open problems:
 - [[Formal Methods in Practice]] — TLA+ specs that check quorum rules.
 - [[AI-Assisted Protocol Design]] — Design searches that must respect these intersection rules.
 - [[Heterogeneous Quorum Systems]] — Byzantine quorums each node picks for itself; Stellar, Satrapy and quorum subsumption.
+- [[One-Round BFT Finality]] — Byzantine protocols that buy a round with bigger quorums and a lower fault threshold.

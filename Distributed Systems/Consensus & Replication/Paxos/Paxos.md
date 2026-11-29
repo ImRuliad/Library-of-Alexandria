@@ -354,3 +354,4 @@ Open problems worth tracking:
 - [[Reconfiguration]] — Stoppable Paxos, Vertical Paxos, matchmakers and other ways to change members.
 - [[Scaling Replicated State Machines]] — Proxy leaders, acceptor grids, relay trees and quorum reads that lift Multi-Paxos's leader bottleneck.
 - [[Asynchronous Consensus]] — Ben-Or's randomized consensus and QuePaxa, which keeps a Paxos-like fast path but never waits on a leader timeout.
+- [[One-Round BFT Finality]] — FaB Paxos and Minimmit: the Byzantine version of Fast Paxos's bigger-quorum trade.
