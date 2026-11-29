@@ -464,3 +464,4 @@ The lesson both write-ups point toward: the fast, global propagation that makes 
 - [[Zonal Isolation and Cell-Based Architecture]] — The cell router as a cached map; staging metadata and config changes by cell.
 - [[Queueing Theory for Systems]] — The math for sizing metadata tiers for cold starts.
 - [[Diskless Streaming]] — Offset-assigning coordinators over object storage.
+- [[Reconfiguration]] — Changing a consensus group's voters, the step underneath replica moves.

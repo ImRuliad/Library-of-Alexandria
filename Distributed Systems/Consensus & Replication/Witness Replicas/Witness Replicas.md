@@ -104,7 +104,7 @@ Gifford's weighted voting already separated the two: votes decide who may procee
 | Commits and elections | Spanner witness replicas ([Spanner docs](https://docs.cloud.google.com/spanner/docs/replication)) | One full replica plus the witness can commit; the witness must be able to vouch for (or supply) what it acknowledged |
 | Elections only | MongoDB arbiters ([MongoDB docs](https://www.mongodb.com/docs/manual/core/replica-set-arbiter/)) | Leader election survives a lost data node, but a majority write needs two data-bearing members |
 | Write quorum while healing | DynamoDB log replicas ([Elhemali et al., 2022](https://usenix.org/system/files/atc22-elhemali.pdf)) | Added only when a replica is unhealthy, so the write quorum stays reachable |
-| Reconfiguration only | Cheap Paxos auxiliaries ([Lamport and Massa, 2004](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/web-dsn-submission.pdf)) | Idle in normal operation; join only to remove a failed main processor |
+| Reconfiguration only | Cheap Paxos auxiliaries ([Lamport and Massa, 2004](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/web-dsn-submission.pdf)) | Idle in normal operation; join only to remove a failed main processor; see [[Reconfiguration]] |
 
 The opposite role, a full copy with *no* vote, is a learner or read-only replica. Spanner's read-only replicas keep a full copy and serve reads but don't vote, so their location never adds to write latency ([Spanner docs](https://docs.cloud.google.com/spanner/docs/replication)). Witnesses add votes without data; read-only replicas add data without votes.
 
@@ -376,3 +376,4 @@ Sources: [Spanner replication](https://docs.cloud.google.com/spanner/docs/replic
 - [[Write-Ahead Logging]] — What a log replica stores, and why a log is enough to rebuild state.
 - [[Erasure Coding]] — CRaft and RS-Paxos: storing coded fragments of each entry instead of full copies.
 - [[Flexible Quorums]] — The intersection rule that tells which witness layouts are safe.
+- [[Reconfiguration]] — Adding, removing and promoting voters, learners and witnesses safely.

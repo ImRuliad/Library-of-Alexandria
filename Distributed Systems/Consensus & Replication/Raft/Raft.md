@@ -270,7 +270,7 @@ This is why a new leader in practice commits a blank **no-op** entry at the star
 
 ### Membership Changes
 
-*Switching straight from one set of servers to another can create two disjoint majorities and two leaders in one term. Raft's answer is to pass through a configuration that needs both majorities, or to change one server at a time.*
+*Switching straight from one set of servers to another can create two disjoint majorities and two leaders in one term. Raft's answer is to pass through a configuration that needs both majorities, or to change one server at a time. [[Reconfiguration]] covers the wider design space and the bugs.*
 
 Going straight from 3 servers to 5, some servers learn the new configuration before others. For a moment, two servers on the old configuration and three on the new one could each form their own majority and elect separate leaders in the same term.
 
@@ -336,7 +336,7 @@ Why this matters in practice: in November 2020 a switch at Cloudflare failed par
 | System | How it uses Raft |
 |---|---|
 | **etcd** (and so Kubernetes) | One Raft group for the whole store; its Go library is also used by CockroachDB, TiKV, Dgraph and Swarmkit ([etcd/raft](https://pkg.go.dev/go.etcd.io/raft/v3)). See [[Coordination Services]] |
-| **Apache Kafka (KRaft)** | A Raft-based controller quorum stores cluster metadata. Kafka 3.9 (Nov 2024) made the quorum's membership dynamic (KIP-853) and was the last release with ZooKeeper mode; Kafka 4.0 (Mar 2025) runs only on KRaft and adds Pre-Vote (KIP-996) ([3.9](https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/), [4.0](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)). See [[Logs and Streaming]] |
+| **Apache Kafka (KRaft)** | A Raft-based controller quorum stores cluster metadata. Kafka 3.9 (Nov 2024) made the quorum's membership dynamic for new clusters (KIP-853; upgrading a static quorum came in 4.1, [docs](https://kafka.apache.org/44/operations/kraft/)) and was the last release with ZooKeeper mode; Kafka 4.0 (Mar 2025) runs only on KRaft and adds Pre-Vote (KIP-996) ([3.9](https://kafka.apache.org/blog/2024/11/06/apache-kafka-3.9.0-release-announcement/), [4.0](https://kafka.apache.org/blog/2025/03/18/apache-kafka-4.0.0-release-announcement/)). See [[Logs and Streaming]] |
 | **TiKV / TiDB** | Multi-Raft: every Region (key range) is its own Raft group, split and merged as it grows ([TiKV](https://tikv.org/deep-dive/scalability/multi-raft/)) |
 | **CockroachDB** | A Raft group per range, potentially millions per cluster; leader leases (below) ([Cockroach Labs, May 2026](https://cockroachlabs.com/blog/distributed-database-leader-leases)). See [[Distributed SQL]] |
 | **ScyllaDB** | Raft group 0 for topology and schema; ScyllaDB 2026.2 adds experimental strongly consistent tables with one Raft group per tablet, reads via a leader read barrier for now, leases planned ([ScyllaDB, Jun 2026](https://www.scylladb.com/2026/06/24/raft-strong-consistency/)) |
@@ -441,3 +441,4 @@ Open problems worth tracking:
 - [[Silent Data Corruption]] — Faults that break Raft's crash-only assumption.
 - [[Write-Ahead Logging]] — The local log each replica fsyncs, and what happens when an entry is corrupted.
 - [[Erasure Coding]] — CRaft, which stores coded fragments of each log entry and falls back to full copies.
+- [[Reconfiguration]] — Membership changes across Raft, Paxos variants and production systems.

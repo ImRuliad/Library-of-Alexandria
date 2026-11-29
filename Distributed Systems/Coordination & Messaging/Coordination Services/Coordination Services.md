@@ -242,3 +242,4 @@ Open problems and lessons:
 - [[Hot Keys and Cache Stampedes]] — the same herd problem in caches, solved with leases and request coalescing
 - [[Cluster Metadata and Routing]] — Chubby, ZooKeeper and etcd as the root of routing hierarchies, and the systems replacing them with their own metadata logs
 - [[Reconciliation and Control Loops]] — Kubernetes controllers built on etcd watches, and what goes wrong when their caches lag
+- [[Reconfiguration]] — ZooKeeper's dynamic reconfiguration and etcd's learners in the context of consensus membership changes

@@ -263,7 +263,7 @@ From [Paxos Made Live](https://www.andrew.cmu.edu/course/15-440/assets/READINGS/
 - **Size.** About a page of pseudocode became several thousand lines of C++. "There are significant gaps between the description of the Paxos algorithm and the needs of a real-world system."
 - **Leases.** The master serves reads locally under a lease, with a shorter timeout than the replicas to allow for clock drift.
 - **Disk corruption.** A replica whose disk was corrupted or wiped could break promises it no longer remembers. Theirs rejoins as a non-voter and waits for one full Paxos instance started after its recovery before voting again.
-- **Snapshots and membership.** Neither was specified in the literature; both had to be designed, and the snapshot records Paxos state so log truncation stays consistent.
+- **Snapshots and membership.** Neither was specified in the literature (membership approaches since then are in [[Reconfiguration]]); both had to be designed, and the snapshot records Paxos state so log truncation stays consistent.
 - **Testing.** Seeded, single-threaded randomized tests inject crashes, partitions, delays and file corruption so failures replay exactly. A master-failover test found five Chubby bugs in its first two weeks. This is the ancestor of [[Deterministic Simulation Testing]].
 - **Production surprises.** Restoring an old snapshot lost 15 hours of data, and too many worker threads caused cascading master failovers.
 
@@ -350,3 +350,4 @@ Open problems worth tracking:
 - [[Deterministic Simulation Testing]] — Paxos Made Live's randomized testing, grown up.
 - [[Formal Methods in Practice]] — TLA+ and proofs for consensus protocols.
 - [[Witness Replicas]] — Cheap voters in Spanner and DynamoDB groups, and Cheap Paxos.
+- [[Reconfiguration]] — Stoppable Paxos, Vertical Paxos, matchmakers and other ways to change members.
