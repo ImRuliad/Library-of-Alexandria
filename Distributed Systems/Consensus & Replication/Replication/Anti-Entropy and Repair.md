@@ -14,6 +14,7 @@ sources:
   - https://research.google/pubs/whats-the-difference-efficient-set-reconciliation-without-prior-context/
   - https://arxiv.org/abs/2212.13567
   - https://github.com/hoytech/negentropy
+  - https://arxiv.org/pdf/2608.26537
   - https://cassandra.apache.org/doc/4.0/cassandra/operating/hints.html
   - https://cassandra.apache.org/doc/4.0/cassandra/operating/read_repair.html
   - https://cassandra.apache.org/doc/latest/cassandra/managing/operating/repair.html
@@ -37,7 +38,7 @@ sources:
   - https://forum.scylladb.com/t/release-scylladb-2026-1/5327
   - https://release-catalog.apache.org/cassandra/5.0.8/index.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -349,7 +350,7 @@ Consensus-replicated systems ([[Raft]], [[Paxos]]) already work this way: a lagg
 
 ### Set Reconciliation Without Trees
 
-*Merkle trees are one answer to "what's in your set that isn't in mine?" Newer techniques answer it in fewer rounds or with less state, and are spreading in peer-to-peer and sync systems.*
+*Merkle trees are one answer to "what's in your set that isn't in mine?" Newer techniques answer it in fewer rounds or with less state, and are spreading in peer-to-peer and sync systems. [[Set Reconciliation]] covers them in depth.*
 
 | Technique | Idea | Cost |
 |---|---|---|
@@ -408,7 +409,7 @@ Open problems worth tracking:
 - **Who wins a conflict.** Repair copies the "newest" version by timestamp. With last-writer-wins, repair faithfully spreads whichever write had the higher clock, which may not be the one the application wanted ([[Time and Clocks]], [[Replication]]). Version vectors or [[CRDTs]] avoid silent loss at the cost of merge logic.
 - **Membership and range changes.** Dynamo noted that range changes force tree rebuilds; any repair scheme has to reason about ownership changing mid-repair. Cassandra's move of ownership into a consensus log ([[Cluster Metadata and Routing|transactional cluster metadata]]) is meant to make that tractable ([[Gossip and Membership]], [[Partitioning]]).
 - **Testing.** Repair bugs show up as rare resurrection or overstreaming under specific failure timings, the kind of thing [[Deterministic Simulation Testing]] and [[Formal Methods in Practice]] target.
-- **Beyond trees.** Set reconciliation sketches (IBLTs, range-based fingerprints) could replace Merkle trees in databases too; how they interact with LSM compaction and tombstones is mostly unexplored in production databases (our reading).
+- **Beyond trees.** [[Set Reconciliation|Set reconciliation]] sketches (IBLTs, range-based fingerprints) could replace Merkle trees in databases too; a 2026 paper reports IBLTs verifying Oracle-to-MySQL replication in production in at most two rounds ([Wu et al.](https://arxiv.org/pdf/2608.26537)), though that is cross-system verification, not replica repair; how they interact with LSM compaction and tombstones is mostly unexplored in production databases (our reading).
 
 ## ***Resources***
 ---
@@ -457,3 +458,4 @@ Open problems worth tracking:
 - [[Raft]] — Log catch-up, the consensus world's answer to divergence.
 - [[Gray and Fail-Slow Failures]] — Slow nodes that make repair fall behind.
 - [[Deterministic Simulation Testing]] — Finding repair bugs that need rare timings.
+- [[Set Reconciliation]] — IBLTs, BCH sketches, Rateless IBLTs and range-based reconciliation as alternatives to Merkle trees.

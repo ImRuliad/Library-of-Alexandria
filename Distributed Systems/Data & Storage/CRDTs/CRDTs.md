@@ -19,7 +19,7 @@ sources:
   - https://redis.io/docs/latest/operate/rs/databases/active-active/
   - https://redis.io/docs/latest/operate/rs/databases/active-active/develop/develop-for-aa/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -292,5 +292,6 @@ Open problems worth tracking:
 - [[Paxos]] and [[Raft]] — The consensus alternative when you need invariants.
 - [[Distributed Transactions]] — Coordination for the operations CRDTs can't express.
 - [[Gossip and Membership]] — Anti-entropy and gossip, the usual way state-based CRDTs spread.
+- [[Set Reconciliation]] — Finding which changes a peer is missing: Bloom-filter hash-graph sync, negentropy, range-based reconciliation in iroh.
 - [[Distributed SQL]] — Multi-region databases that choose consensus instead.
 - [[Byzantine Fault Tolerance]] — When peers may send malicious updates.

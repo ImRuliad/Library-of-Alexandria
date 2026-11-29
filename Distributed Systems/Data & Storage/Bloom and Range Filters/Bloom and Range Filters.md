@@ -44,7 +44,7 @@ sources:
   - https://people.cs.umass.edu/%7Eramesh/Site/HOME_files/CCRpaper_1.pdf
   - https://bitcoinops.org/en/topics/compact-block-filters/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -78,7 +78,7 @@ updated: 2026-11-26
 - **Bloom filters (1970)** set $k$ bits per key in an $m$-bit array. At about 10 bits per key they give roughly 1% false positives. They are simple and fast but use about 44% more space than the theoretical minimum and can't delete or grow.
 - **Newer point filters** close that gap. Cuckoo and quotient filters store short fingerprints, so they support deletes; xor, binary fuse and Ribbon filters are static but within about 1% to 13% of the minimum. RocksDB's Ribbon filter gives the same 1% rate as Bloom with about 7 bits per key instead of about 10.
 - **Range filters** answer "is the range $[a, b]$ empty?" Prefix Bloom filters, SuRF (a succinct trie), Rosetta (Bloom filters over binary prefixes), learned filters (SNARF, Oasis), Grafite (a provable bound) and Memento (dynamic) each trade space, speed, robustness to tricky queries, and whether the set can change.
-- **Where filters live in distributed systems:** one per SSTable in [[LSM Trees]] (Bigtable, Cassandra, RocksDB, HBase), one per Parquet column chunk in [[Lakehouse Table Formats|lakehouse]] files on [[Object Storage]], built on the fly to shrink the probe side of a distributed join (Spark), shipped between caches (Summary Cache), and in set reconciliation for [[Anti-Entropy and Repair|anti-entropy]].
+- **Where filters live in distributed systems:** one per SSTable in [[LSM Trees]] (Bigtable, Cassandra, RocksDB, HBase), one per Parquet column chunk in [[Lakehouse Table Formats|lakehouse]] files on [[Object Storage]], built on the fly to shrink the probe side of a distributed join (Spark), shipped between caches (Summary Cache), and in [[Set Reconciliation|set reconciliation]] for [[Anti-Entropy and Repair|anti-entropy]].
 - **Where it is now (Nov 2026).** Ribbon is RocksDB's recommended filter for long-lived data; DuckDB (1.2, 2025) reads and writes Parquet Bloom filters; TimescaleDB 2.27 (May 2026) uses Bloom filters to prune writes, not only reads; Salesforce reported a production range filter (CRaFT, CIDR 2026) that filters 86% of scans; and research has moved to range filters that are dynamic (Memento, SIGMOD 2025) and adaptive to adversarial queries (Aeris, SIGMOD 2026).
 
 ## ***The Problem***
@@ -373,7 +373,7 @@ sequenceDiagram
 ```
 
 - **Caches.** Summary Cache's proxies exchanged counting Bloom filters of their contents ([Fan et al.](https://pages.cs.wisc.edu/~cao/papers/summarycache.html)). Akamai found "nearly three-quarters of the objects were accessed only once" in one cluster, so it used a Bloom filter to cache an object only on its second request within a window; disk writes fell from 10,209 to 5,738 per second and byte hit rate rose from about 74% to 83% ([Maggs and Sitaraman, SIGCOMM CCR 2015](https://people.cs.umass.edu/%7Eramesh/Site/HOME_files/CCRpaper_1.pdf)). The same trick protects caches from scan pollution; see [[Hot Keys and Cache Stampedes]].
-- **Set reconciliation.** Invertible Bloom lookup tables let two replicas find the keys they disagree on in one round, with a message proportional to the difference, not the data; see [[Anti-Entropy and Repair]].
+- **Set reconciliation.** Invertible Bloom lookup tables let two replicas find the keys they disagree on in one round, with a message proportional to the difference, not the data; see [[Set Reconciliation]] and [[Anti-Entropy and Repair]].
 - **Exactly-once dedup.** Google's MillWheel checked each record ID against stored IDs with a Bloom filter as the fast path ([[Stream Processing]]).
 - **Light clients and privacy.** Bitcoin's original BIP 37 had a light client send a Bloom filter of its addresses to a full node, which leaked what it was interested in. BIP 157/158 reversed the direction: full nodes build a Golomb-coded set for each block and clients test them locally, trading more bandwidth for privacy ([Bitcoin Optech](https://bitcoinops.org/en/topics/compact-block-filters/)). A filter you send to someone else reveals the set it summarizes, to about the precision of its false-positive rate.
 
@@ -461,6 +461,7 @@ A filter shipped to another node is a snapshot. Keys added at the source after i
 - [[Secondary Indexes]] — Filters as the lightweight alternative to indexes in LSMs and lakehouses.
 - [[Object Storage]] — Where every skipped file or row group is a saved GET.
 - [[Anti-Entropy and Repair]] — Invertible Bloom lookup tables for one-round set reconciliation.
+- [[Set Reconciliation]] — How IBLTs, Bloom-filter hybrids (Graphene) and rateless sketches find differences between replicas.
 - [[Stream Processing]] — MillWheel's Bloom-filtered dedup for exactly-once.
 - [[Hot Keys and Cache Stampedes]] — Admission filters that keep one-hit wonders out of caches.
 - [[Partitioning]] — Range-partitioned data, where range filters prune whole partitions.

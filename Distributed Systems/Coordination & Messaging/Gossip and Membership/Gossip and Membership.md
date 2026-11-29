@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/abs/1803.03620
   - https://fly.io/blog/corrosion
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-29
 ---
 
 ## Table Of Contents
@@ -74,7 +74,7 @@ Demers and colleagues at Xerox PARC needed to keep a database replicated across 
 | Method | How | Strength | Weakness |
 |---|---|---|---|
 | **Direct mail** | Sender mails every site | Fast | Messages get lost; heavy load |
-| **[[Anti-Entropy and Repair|Anti-entropy]]** | Each site periodically picks a random partner and reconciles everything | Guarantees eventual delivery | Expensive comparisons |
+| **[[Anti-Entropy and Repair|Anti-entropy]]** | Each site periodically picks a random partner and reconciles everything | Guarantees eventual delivery | Expensive comparisons (cut by [[Set Reconciliation|set reconciliation]]) |
 | **Rumor mongering** | Sites push a "hot" update and lose interest once peers already know it | Cheap and fast | Some sites may miss it |
 
 Let $p_i$ be the fraction of sites still *not* updated after round $i$. With anti-entropy:
@@ -265,5 +265,6 @@ Open problems:
 - [[Time and Clocks]] — heartbeat timing and timeouts depend on local clocks
 - [[Replication]] — Dynamo-style rings, anti-entropy, and Cassandra moving metadata from gossip to a log
 - [[Anti-Entropy and Repair]] — Merkle trees, hints and read repair: anti-entropy as databases run it today
+- [[Set Reconciliation]] — making each anti-entropy exchange cost the difference, not the data: IBLTs, minisketch (Bitcoin's Erlay) and negentropy
 - [[Cluster Metadata and Routing]] — what replaces gossip as the source of truth for ownership (Cassandra's metadata log), and Redis Cluster's gossip plus redirects
 - [[Reconfiguration]] — authoritative membership changes in consensus groups, as opposed to gossip's failure detection
