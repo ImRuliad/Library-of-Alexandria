@@ -13,7 +13,7 @@ aliases:
   - SR
   - cvt.rs
   - Hardware Stochastic Rounding
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/2603.06060
   - https://arxiv.org/abs/1502.02551
@@ -161,7 +161,7 @@ timeline
 
 | Year | Step | Why it mattered |
 |---|---|---|
-| 2015 | [Gupta, Agrawal, Gopalakrishnan, Narayanan](https://arxiv.org/abs/1502.02551) (ICML) | Showed 16-bit fixed-point training works with SR and fails with RN; the paper that put SR into ML. |
+| 2015 | [Gupta, Agrawal, Gopalakrishnan, Narayanan](https://arxiv.org/abs/1502.02551) (ICML) | Showed deep networks train in 16-bit fixed point with SR at little or no accuracy loss, and that the rounding scheme decides the outcome; the paper that put SR into ML. |
 | 2020 | Graphcore's second-generation IPU launch: Colossus IPUs "unique in having support for Stochastic Rounding" ([Graphcore, July 2020](https://www.graphcore.ai/posts/introducing-second-generation-ipu-systems-for-ai-at-scale)) | First widely available AI chip with SR as an instruction rounding mode. |
 | 2020–21 | [Zamirai, Zhang, Aberger, De Sa](https://arxiv.org/pdf/2010.06192) | Pinned the BF16 accuracy gap on weight-update rounding; SR or Kahan summation closes it (simulated, not on hardware). |
 | 2024 | AMD MI300 `CVT_SR_FP8_F32` ([survey](https://arxiv.org/pdf/2603.06060)); LLVM support for gfx950's `v_cvt_scalef32_sr_*` ([LLVM PR 117797](https://lists.llvm.org/pipermail/llvm-branch-commits/2024-November/043870.html)) | First GPU vendor with SR in the ISA. |
@@ -195,7 +195,7 @@ What is documented as of November 2026:
 
 | Property | Detail | Source |
 |---|---|---|
-| Targets | sm_100a and sm_103a (B200, B300); LLVM requires PTX 8.7+ and these family-specific targets | [PR 165736](https://lists.llvm.org/pipermail/mlir-commits/2025-October/138807.html), [PR 160494](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250922/1740988.html), [survey](https://arxiv.org/pdf/2603.06060) |
+| Targets | sm_100a and sm_103a (B200, B300); LLVM's NVVM ops require these family-specific targets and its builtin tests guard on PTX 8.7+ | [PR 165736](https://lists.llvm.org/pipermail/mlir-commits/2025-October/138807.html), [PR 160494](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250922/1740988.html), [survey](https://arxiv.org/pdf/2603.06060) |
 | Conversions | f32x2 → f16x2, bf16x2 (optional relu, satfinite); f32x4 → E4M3x4, E5M2x4 (FP8), E2M3x4, E3M2x4 (FP6), E2M1x4 (FP4) | [LLVM commit](https://lists.llvm.org/pipermail/all-commits/Week-of-Mon-20251103/261033.html) |
 | Random operand | One 32-bit `rbits` per instruction ("randomness provided via an rbits parameter") | Same |
 | Bits used | 13 for FP16 targets, 16 for FP8, up to 16 for FP6/FP4 | [Survey](https://arxiv.org/pdf/2603.06060), Table 1 |
@@ -204,7 +204,7 @@ What is documented as of November 2026:
 From CUDA C++ with clang, the FP16 form is a builtin (NVCC users reach the same instruction through inline PTX; see [[PTX and SASS]]):
 
 ```cuda
-// Requires PTX >= 8.7 and sm_100a or sm_103a.
+// sm_100a or sm_103a; LLVM's tests guard this builtin on PTX >= 8.7.
 __device__ __half2 sr_pack_f16x2(float a, float b, unsigned rbits) {
     return __nvvm_ff2f16x2_rs(a, b, rbits);
 }
