@@ -7,7 +7,7 @@ tags:
   - quepaxa
   - ben-or
   - byzantine
-status: draft
+status: complete
 sources:
   - https://cs.nyu.edu/~apanda/classes/sp25/papers/benor83.pdf
   - https://courses.csail.mit.edu/6.852/15/papers/rabin.pdf
@@ -21,6 +21,7 @@ sources:
   - https://eprint.iacr.org/2020/841
   - https://arxiv.org/pdf/2209.00750
   - https://arxiv.org/abs/2102.08325
+  - https://arxiv.org/pdf/2102.08325v1
   - https://arxiv.org/abs/2105.11827
   - https://ar5iv.arxiv.org/html/2109.12616
   - https://cs.nyu.edu/~apanda/classes/sp24/papers/rabia-errata.pdf
@@ -109,7 +110,7 @@ Safety is deterministic; only liveness is probabilistic. This is the same split 
 
 #### **Local Coins and Common Coins**
 - **Local coin.** Each process flips its own coin. Processes that are undecided only converge if enough of their independent coins happen to land the same way, which for $n$ processes can take exponentially many rounds in expectation ([Ben-Or, Theorem 3](https://cs.nyu.edu/~apanda/classes/sp25/papers/benor83.pdf)).
-- **Common (shared) coin.** Every process sees the same random bit for round $r$, and nobody can predict it before enough processes have reached round $r$. Rabin got this from a trusted dealer that pre-distributed secret-shared coins, giving constant expected rounds ([Rabin, 1983](https://courses.csail.mit.edu/6.852/15/papers/rabin.pdf)). Cachin, Kursawe and Shoup removed the dealer at run time with a threshold coin built on the Diffie-Hellman problem: each process releases a share, and any large enough set of shares reveals the coin ([CKS, PODC 2000](https://eprint.iacr.org/2000/034)). The key setup still has to happen once, by a dealer or by distributed key generation.
+- **Common (shared) coin.** Every process sees the same random bit for round $r$, and nobody can predict it before enough processes have reached round $r$. Rabin got this from a non-faulty dealer that prepares secret-shared coins in advance, giving an expected four rounds for $t < n/10$ ([Rabin, 1983](https://courses.csail.mit.edu/6.852/15/papers/rabin.pdf)). Cachin, Kursawe and Shoup removed the dealer at run time with a threshold coin built on the Diffie-Hellman problem: each process releases a share, and any large enough set of shares reveals the coin ([CKS, PODC 2000](https://eprint.iacr.org/2000/034)). The key setup still has to happen once, by a dealer or by distributed key generation.
 - **Crash-fault shortcut.** If nobody is malicious, the "coin" can be a pseudorandom function of the round number with a seed fixed at deployment. Rabia does exactly this, so the coin costs no messages ([Rabia](https://ar5iv.arxiv.org/html/2109.12616)). It is not unpredictable to a powerful adversary, which is why the adversary model matters.
 
 #### **Who Controls the Schedule: Adversary Models**
@@ -254,7 +255,7 @@ With Byzantine processes, two things change:
 
 **Dumbo (CCS 2020).** The $n$ binary agreements were the bottleneck. Dumbo1 runs only a small number $k$ of them, independent of $n$, and Dumbo2 a constant number, using multi-valued validated agreement (MVBA). On 100 EC2 instances in 10 regions it reported multi-fold latency and throughput gains over HoneyBadgerBFT ([Guo et al.](https://eprint.iacr.org/2020/841)). **Dumbo-NG (CCS 2022)** runs transaction broadcast continuously alongside a sequence of MVBA instances, reporting 4 to 8 times Dumbo's peak throughput on up to 64 nodes across 16 AWS regions, with latency that stays nearly flat as load rises ([Gao et al.](https://arxiv.org/pdf/2209.00750)).
 
-**DAG-Rider (PODC 2021) and Tusk (EuroSys 2022).** Processes reliably broadcast blocks that reference earlier blocks, building a DAG of who saw what. Ordering then needs no extra messages: each process reads the DAG locally, and a common coin, revealed only after the relevant rounds exist, picks which block anchors the next stretch of the order ([DAG-Rider](https://arxiv.org/abs/2102.08325)). Because the coin is drawn after the DAG is built, the adversary cannot target the anchor in advance. Tusk runs this idea on the Narwhal mempool and reported about 160,000 transactions/s at about 3 s latency on a WAN ([Narwhal and Tusk](https://arxiv.org/abs/2105.11827)). The partially synchronous successors (Bullshark, Mysticeti) are in [[Byzantine Fault Tolerance]] and [[Leaderless Consensus]].
+**DAG-Rider (PODC 2021) and Tusk (EuroSys 2022).** Processes reliably broadcast blocks that reference earlier blocks, building a DAG of who saw what. Ordering then needs no extra messages: each process reads the DAG locally. DAG-Rider groups rounds into waves of four; when a process finishes a wave it reads a common coin that names one process, whose block from the wave's first round becomes the wave leader. The leader is committed if at least $2f + 1$ blocks in the wave's fourth round have a path to it, which happens with probability about 2/3 per wave, so a commit takes about six rounds in expectation ([DAG-Rider](https://arxiv.org/pdf/2102.08325v1)). Because the coin is drawn after the DAG is built, the adversary cannot target the anchor in advance. Tusk runs this idea on the Narwhal mempool and reported about 160,000 transactions/s at about 3 s latency on a WAN ([Narwhal and Tusk](https://arxiv.org/abs/2105.11827)). The partially synchronous successors (Bullshark, Mysticeti) are in [[Byzantine Fault Tolerance]] and [[Leaderless Consensus]].
 
 #### **Rabia: Randomized Crash-Fault SMR in One Datacenter**
 Rabia (SOSP 2021) asks what randomized consensus buys a plain crash-fault replicated log ([Pan et al.](https://ar5iv.arxiv.org/html/2109.12616)):
