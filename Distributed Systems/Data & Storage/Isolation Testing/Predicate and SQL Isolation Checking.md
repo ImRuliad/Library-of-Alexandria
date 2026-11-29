@@ -315,7 +315,7 @@ When there is no model of the right answer, compare against something that shoul
 - **Item checkers are widening.** Boomslang (arXiv, April 2026) supports range queries and iterators in a modular black-box checker ([Zhang, Mu and Tan](https://arxiv.org/pdf/2604.20587)), a step toward predicates without database hooks; see [[Isolation Testing#Where It Is Now|Isolation Testing]].
 - **SQL engine testers disagree.** APTrans reported that in its 72-hour comparison every TxCheck and Troc report on MySQL, MariaDB and OceanBase was a false positive, while all of its own were true positives ([Liu et al.](https://arxiv.org/html/2511.17377v1)); WriteCheck reported that Elle, Cobra and Emme caught none of its 29 critical bugs ([Cui et al.](https://www.vldb.org/pvldb/vol18/p2547-cui.pdf)). These are each team's claims about benchmarks they chose; no independent comparison exists yet.
 - **Testing the application's level, too.** Augur (OOPSLA, October 2026) predicts real unserializable behaviour for SQL applications run at read committed or repeatable read, including all five checkout benchmarks of the Spree e-commerce app ([Geng et al.](https://arxiv.org/pdf/2609.05288)).
-- **Proof as an alternative.** Work on proving implementations meet RC or SI (planned note [[Verified Database Isolation]]) sidesteps sampling entirely, but so far for key-value interfaces, not SQL.
+- **Proof as an alternative.** Work on proving implementations meet RC or SI (see [[Verified Database Isolation]]) sidesteps sampling entirely, but so far for key-value interfaces, not SQL.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -374,5 +374,5 @@ Open problems:
 - [[Change Data Capture]] — The change feeds Emme uses to recover version order.
 - [[Compiler Testing and Fuzzing]] — Differential and metamorphic testing, the ideas NoREC and DT2 borrow.
 - [[Formal Methods in Practice]] — Solvers and proofs, the other side of Troubadour and verified isolation.
-- [[Verified Database Isolation]] — Planned: proving rather than testing isolation.
+- [[Verified Database Isolation]] — Proving rather than testing isolation; every proof so far uses key-value interfaces, not SQL.
 - [[Deterministic Simulation Testing]] — Reproducible concurrency and faults, which SQL-level testers mostly lack.

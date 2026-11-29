@@ -332,7 +332,7 @@ Differential testing helps too: Jepsen's 2026 ParticleDB test generated random t
 - **Optimal weak-level checking:** AWDIT closed the complexity question for RC and RA (PLDI 2025) ([Møldrup and Pavlogiannis](https://arxiv.org/pdf/2504.06975)).
 - **One checker, many levels:** Boomslang (Apr 2026 preprint) supports range queries, iterators and duplicate values, adds five previously uncheckable levels, and found a new TiDB 8.5.4 pessimistic repeatable-read bug ([Zhang, Mu and Tan](https://arxiv.org/pdf/2604.20587)).
 - **Predicates:** Emme and Enne's journal version (2026) and Troubadour (OOPSLA 2025) make predicate anomalies checkable with a little help from the database or a SQL model ([Clark et al.](https://www.doc.ic.ac.uk/~afd/papers/2026/TOCS.pdf), [Pick et al.](https://pages.cs.wisc.edu/~aws/papers/oopsla25b.pdf)).
-- **Proof instead of test:** a 2026 Aarhus paper uses the Iris separation logic in Rocq to prove that any implementation meeting their key-value specs provides read uncommitted, read committed or snapshot isolation "for free" ([Mathiasen, Timany and Birkedal](https://arxiv.org/pdf/2607.15877)); see [[Formal Methods in Practice]].
+- **Proof instead of test:** a 2026 Aarhus paper uses the Iris separation logic in Rocq to prove that any implementation meeting their key-value specs provides read uncommitted, read committed or snapshot isolation "for free" (see [[Verified Database Isolation]]) ([Mathiasen, Timany and Birkedal](https://arxiv.org/pdf/2607.15877)); see [[Formal Methods in Practice]].
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -398,3 +398,4 @@ Open problems:
 - [[Logs and Streaming]] — Jepsen checks Kafka-style transactions for G0, G1 and aborted reads.
 - [[MVCC and Version Garbage Collection]] — The version order that isolation checkers try to recover.
 - [[Fault Injection and Chaos Engineering]] — Injecting faults in production as well as in tests.
+- [[Verified Database Isolation]] — Proving, rather than testing, that a protocol or its code meets an isolation level.

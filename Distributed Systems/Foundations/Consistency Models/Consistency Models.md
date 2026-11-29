@@ -335,3 +335,4 @@ Open problems worth tracking:
 - [[Isolation Testing]] — How Elle and other checkers test isolation claims from observed histories.
 - [[MVCC and Version Garbage Collection]] — The versions behind snapshot isolation and how long they are kept.
 - [[Reconciliation and Control Loops]] — Read-your-writes in practice: Kubernetes controllers waiting for their own writes to reach their cache.
+- [[Verified Database Isolation]] — Machine-checked proofs that a protocol or its code delivers these levels.

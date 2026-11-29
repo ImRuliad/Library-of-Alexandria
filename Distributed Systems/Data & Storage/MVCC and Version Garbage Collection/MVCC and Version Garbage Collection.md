@@ -42,7 +42,7 @@ sources:
   - https://etcd.io/docs/v3.6/op-guide/maintenance/
   - https://rocksdb.org/blog/2026/06/22/range-tombstone-conversion.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-11-28
 ---
 
 ## Table Of Contents
@@ -482,3 +482,4 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Bloom and Range Filters]] — Skipping files full of dead versions.
 - [[Lakehouse Table Formats]] — Snapshots, time travel and vacuum at the granularity of files.
 - [[Database Branching and Zero-Copy Clones]] — Branches, clones and tags as extra roots that hold old versions alive.
+- [[Verified Database Isolation]] — vMVCC, an MVCC library proven strictly serializable, and an MVCC store proven to meet an SI spec.
