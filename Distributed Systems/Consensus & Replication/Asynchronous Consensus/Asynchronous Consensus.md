@@ -395,7 +395,7 @@ The design point: pay nothing extra in the common case, and fall back to asynchr
 - [[Wide-Area Consensus]] — where timeouts hurt most, and where Meerkat fits.
 - [[Byzantine Fault Tolerance]] — PBFT, HotStuff and partially synchronous DAG protocols.
 - [[Proof-of-Stake Consensus]] — stake-weighted BFT; DAG and threshold-coin ideas in production chains.
-- [[Reliable Broadcast]] (planned) — Bracha's echo/ready broadcast, the building block under asynchronous BFT.
+- [[Reliable Broadcast]] — Bracha's echo/ready broadcast, the building block under asynchronous BFT.
 - [[Tail Latency and Hedging]] — the hedged request idea that QuePaxa's proposers borrow.
 - [[Gray and Fail-Slow Failures]] — slow-but-alive leaders that fool timeouts.
 - [[Flexible Quorums]] — quorum intersection, the counting argument behind every safety proof here.

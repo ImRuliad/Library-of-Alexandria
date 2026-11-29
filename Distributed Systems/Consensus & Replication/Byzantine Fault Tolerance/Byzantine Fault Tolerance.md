@@ -263,6 +263,7 @@ Open problems:
 - [[Deterministic Simulation Testing]] — how teams find bugs in consensus implementations
 - [[Formal Methods in Practice]] — proving BFT protocols safe before coding them
 - [[Coordination Services]] — ZooKeeper and etcd use crash-fault consensus, not BFT
+- [[Reliable Broadcast]] — Bracha's echo/ready broadcast and the consistent-broadcast certificates under DAG mempools
 - [[Weighted and Dynamic Quorums]] — Stake-weighted voting power and WHEAT/AWARE vote weights for geo-replicated BFT
 - [[Heterogeneous Quorum Systems]] — BFT where each node chooses whom it trusts: Stellar's federated Byzantine agreement and its successors
 - [[Proof-of-Stake Consensus]] — BFT with votes weighted by stake: CometBFT, Ethereum's Casper FFG, slashing and accountable safety

@@ -253,6 +253,7 @@ Open problems:
 ## Related Notes
 
 - [[Failure Models]] — why a slow node and a dead node look the same
+- [[Reliable Broadcast]] — deterministic delivery guarantees, including against lying senders
 - [[Gray and Fail-Slow Failures]] — the partial failures that make membership flap
 - [[CRDTs]] — Corrosion pairs gossip with CRDTs; both need tombstones for deletes
 - [[Raft]] — timeouts in Raft are failure detectors that may be wrong

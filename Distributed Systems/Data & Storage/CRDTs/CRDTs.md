@@ -147,7 +147,7 @@ timeline
 | What's sent | Whole state, or a delta | Each operation |
 | Requirement | Merge is a semilattice join; updates are monotonic | Concurrent operations commute |
 | Network needs | Any delivery: lost, duplicated, reordered messages are fine | Reliable, exactly-once, causally ordered delivery |
-| Cost | Bandwidth (large states) | A reliable causal broadcast layer |
+| Cost | Bandwidth (large states) | A [[Reliable Broadcast|reliable causal broadcast]] layer |
 | Equivalence | Can emulate op-based | Can emulate state-based ([SSS 2011, Theorems 3–4](https://www.cs.tufts.edu/~nr/cs257/archive/marc-shapiro/CRDTs_SSS-2011.pdf)) |
 
 Delta-state CRDTs sit in between: they send small state fragments that are still merged by join, so they keep state-based tolerance at near op-based bandwidth ([Almeida et al.](https://arxiv.org/abs/1603.01529)).
@@ -252,7 +252,7 @@ Results from the paper: steady-state memory of roughly 73 KiB to 1 MiB across tr
 |---|---|---|
 | CRDT instead of consensus | Writes during partitions and offline; no coordination latency | No linearizability; no invariants like uniqueness or "never negative" |
 | State-based | Works over any unreliable network | Large states unless you use deltas |
-| Op-based | Small messages | Needs reliable causal broadcast |
+| Op-based | Small messages | Needs [[Reliable Broadcast|reliable causal broadcast]] |
 | Add-wins vs remove-wins vs LWW | A defined answer for every conflict | The answer may not be what users wanted |
 | Per-element IDs and tombstones | Correct merges | Memory and storage growth; garbage collection needs everyone caught up |
 

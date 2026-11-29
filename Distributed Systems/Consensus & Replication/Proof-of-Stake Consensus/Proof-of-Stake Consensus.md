@@ -440,4 +440,4 @@ Open problems:
 - [[Gossip and Membership]] — how votes and blocks spread through the validator network.
 - [[Erasure Coding]] — weight qualification for erasure-coded dissemination.
 - [[Wide-Area Consensus]] — validators are spread across the planet, so every round trip is a WAN round trip.
-- [[Asynchronous Consensus]] and [[Reliable Broadcast]] (planned) — the randomized and broadcast building blocks under DAG-based PoS protocols.
+- [[Asynchronous Consensus]] and [[Reliable Broadcast]] — the randomized and broadcast building blocks under DAG-based PoS protocols.

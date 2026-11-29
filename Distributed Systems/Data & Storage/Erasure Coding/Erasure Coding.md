@@ -480,3 +480,4 @@ Open problems:
 - [[Tail Latency and Hedging]] — Reading extra fragments to cut the tail of degraded reads.
 - [[Algorithm-Based Fault Tolerance]] — The same parity idea applied to a computation, kept valid through arithmetic.
 - [[Checkpointing]] — XOR and erasure-coded redundancy for in-memory checkpoints (SCR, Leto).
+- [[Reliable Broadcast]] — Coded fragments that bring Byzantine broadcast to near-optimal bytes.

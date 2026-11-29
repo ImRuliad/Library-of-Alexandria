@@ -173,7 +173,7 @@ timeline
 
 ## ***How It Works***
 ---
-*Every protocol here is a known symmetric protocol (Bracha broadcast, Byzantine Paxos, DAG-Rider) with "a quorum" replaced by "one of my quorums" and "f+1 nodes" replaced by "a blocking set for me". The subtlety is entirely in which substitutions stay sound.*
+*Every protocol here is a known symmetric protocol ([[Reliable Broadcast|Bracha broadcast]], Byzantine Paxos, DAG-Rider) with "a quorum" replaced by "one of my quorums" and "f+1 nodes" replaced by "a blocking set for me". The subtlety is entirely in which substitutions stay sound.*
 
 ### Federated Voting: Vote, Accept, Confirm
 
@@ -359,6 +359,7 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 *The symmetric versions of every idea here, and the other ways to break "one node, one vote".*
 
 - [[Byzantine Fault Tolerance]] — the $3f + 1$ threshold model this generalizes; Bracha broadcast and PBFT.
+- [[Reliable Broadcast]] — Bracha's echo/ready broadcast, the symmetric original of federated voting.
 - [[Flexible Quorums]] — which quorums must intersect, in the crash-fault setting.
 - [[Weighted and Dynamic Quorums]] — unequal votes inside one shared system, including stake weights.
 - [[Proof-of-Stake Consensus]] — the other answer to open membership: weight votes by stake.
