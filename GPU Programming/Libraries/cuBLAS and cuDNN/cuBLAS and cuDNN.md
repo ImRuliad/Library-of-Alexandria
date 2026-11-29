@@ -271,7 +271,7 @@ NVIDIA describes grouped GEMM as "a generalization of the batched APIs". It matt
 ### cuBLASXt, cuBLASMp and cuBLASDx
 
 - **cuBLASXt** is a host API for level-3 BLAS on one or more GPUs: data can stay on the host, and "the Library will take care of dispatching the operation to, and transferring the data to, one or multiple GPUs" ([cuBLAS docs](https://docs.nvidia.com/cuda/cublas/index.html)). It suits matrices bigger than GPU memory, not deep learning.
-- **cuBLASMp** is "a high-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra": it uses a 2D block-cyclic data layout, PBLAS-like C APIs and an NCCL communication backend, and has a guide for using it for tensor parallelism ([cuBLASMp docs](https://docs.nvidia.com/cuda/cublasmp/index.html)); see [[Multi-GPU Communication - NVLink and NCCL|Multi-GPU Communication: NVLink and NCCL]].
+- **cuBLASMp** is "a high-performance, multi-process, GPU-accelerated library for distributed basic dense linear algebra": it uses a 2D block-cyclic data layout, PBLAS-like C APIs and an NCCL communication backend, and has a guide for using it for tensor parallelism ([cuBLASMp docs](https://docs.nvidia.com/cuda/cublasmp/index.html)); its overlapped AllGather + GEMM and GEMM + ReduceScatter are covered in [[Compute-Communication Overlap for Tensor Parallelism]]; see [[Multi-GPU Communication - NVLink and NCCL|Multi-GPU Communication: NVLink and NCCL]].
 - **cuBLASDx** is a separate download ("not shipped with the CUDA Toolkit") documented in its own section of the cuBLAS docs. It runs GEMM and TRSM inside your own kernel; see [[Device-Side Math Libraries (MathDx)]].
 
 ### cuDNN Legacy and Graph APIs
@@ -461,3 +461,4 @@ In PyTorch, `torch.use_deterministic_algorithms(True)` makes PyTorch use determi
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — cuSOLVER's IRS solvers, which run their LU on low-precision cuBLAS GEMMs and refine in FP64.
 - [[Deterministic and Batch-Invariant Kernels]] — The reproducibility guarantees above in context, plus batch invariance and zero-workspace cuBLASLt.
 - [[Dense LU and Cholesky Factorization on GPUs]] — How cuSOLVER builds getrf and potrf on these GEMM, TRSM and SYRK kernels.
+- [[Compute-Communication Overlap for Tensor Parallelism]] — cuBLASMp's overlapped tensor-parallel GEMMs beside Transformer Engine, FLUX and PyTorch async TP.

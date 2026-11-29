@@ -87,7 +87,7 @@ Every form of [[Distributed Training|distributed training]] and multi-GPU infere
 | Expert parallel ([[Mixture of Experts]]) | Tokens to their experts | Twice per MoE layer | All-to-all |
 | Pipeline parallel | Activations between stages | Per micro-batch | Send / receive |
 
-*Worked example.* Tensor parallelism over 8 GPUs on a layer with hidden size 8,192, batch × sequence = 8,192 tokens, BF16: each all-reduce moves an activation of $8192 \times 8192 \times 2 = 134$ MB. A ring all-reduce sends about $2 \cdot \frac{7}{8} \cdot 134 \approx 235$ MB per GPU. Over PCIe Gen5 x16 (about 64 GB/s per direction) that is about 3.7 ms; over H100 NVLink (450 GB/s per direction) about 0.5 ms. With two of these per layer and 80 layers, PCIe would add roughly 0.6 s per forward pass. That gap is why tensor parallelism stays inside an NVLink domain.
+*Worked example.* Tensor parallelism over 8 GPUs on a layer with hidden size 8,192, batch × sequence = 8,192 tokens, BF16: each all-reduce moves an activation of $8192 \times 8192 \times 2 = 134$ MB. A ring all-reduce sends about $2 \cdot \frac{7}{8} \cdot 134 \approx 235$ MB per GPU. Over PCIe Gen5 x16 (about 64 GB/s per direction) that is about 3.7 ms; over H100 NVLink (450 GB/s per direction) about 0.5 ms. With two of these per layer and 80 layers, PCIe would add roughly 0.6 s per forward pass. That gap is why tensor parallelism stays inside an NVLink domain. Hiding what remains under the GEMMs is the subject of [[Compute-Communication Overlap for Tensor Parallelism]].
 
 ## ***Foundations***
 ---
@@ -345,3 +345,4 @@ ncclCommDestroy(comm);
 - [[Distributed GPU Shuffles]] — Variable-size all-to-all for database joins and group-bys, over NCCL send/recv groups or UCX.
 - [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.
 - [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).
+- [[Compute-Communication Overlap for Tensor Parallelism]] — Hiding tensor-parallel all-gathers and reduce-scatters under the GEMMs that depend on them.

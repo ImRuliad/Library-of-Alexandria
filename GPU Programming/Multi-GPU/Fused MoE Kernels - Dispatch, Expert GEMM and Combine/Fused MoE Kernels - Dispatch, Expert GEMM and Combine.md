@@ -487,3 +487,4 @@ Source: [NVLinkOneSided](https://arxiv.org/pdf/2611.13188).
 - [[Mixture of Experts]] — The model architecture.
 - [[Expert Parallelism and MoE Serving]] — EP layouts, load balancing and serving systems.
 - [[LLM Serving]] — Where decode-time MoE kernels run.
+- [[Compute-Communication Overlap for Tensor Parallelism]] — The dense-model sibling: the same tile-level overlap for tensor-parallel AllGather+GEMM and GEMM+ReduceScatter (FLUX, TileLink, async TP).
