@@ -666,3 +666,4 @@ xychart-beta
 - [[Linear and Uniqueness Types]] — Static ownership that rules out use-after-free at compile time.
 - [[Hardened Allocators and Type Isolation]] — Production allocators that make heap bugs hard to exploit: typed pools, AllocToken, Scudo, GWP-ASan, MiraclePtr.
 - [[Hardened C++ Standard Libraries]] — Bounds checks cheap enough to leave on in production, the spatial counterpart to what ASan finds in testing.
+- [[Constant-Time Code Generation]] — MSan and Valgrind reused as constant-time checkers by marking secrets as uninitialized.

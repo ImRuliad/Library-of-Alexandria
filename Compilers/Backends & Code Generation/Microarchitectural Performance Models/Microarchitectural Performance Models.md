@@ -495,3 +495,4 @@ quadrantChart
 - [[Floating-Point Semantics]] — Why splitting a float accumulator needs reassociation permission.
 - [[Spectre Mitigations in Compilers]] — Microarchitectural behavior that changes what code is safe, not just how fast it is.
 - [[Branch Lowering and If-Conversion]] — Misprediction penalties and latencies feeding the branch-versus-cmov cost model.
+- [[Constant-Time Code Generation]] — Where data-dependent latency is a security bug, not a modelling nuisance.

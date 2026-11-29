@@ -454,7 +454,7 @@ Open problems as of late 2026:
 - **Performance gap.** CompCert was about 7% behind `gcc -O1` in 2009, and verified compilers still lack aggressive loop and vector optimizations ([[Loop Optimizations]], [[Vectorization]]); Axon is 2.18x behind gfortran. Credible compilation is the most promising way to add optimizations without proof debt.
 - **Scope of production validation.** Alive2 doesn't handle loops beyond a bound, most intrinsics or interprocedural passes; Arrival doesn't model SIMD or atomics. Whole-program and link-time transformations ([[Linking and LTO]]) are mostly unvalidated.
 - **Whole-program theorems.** CompCert's 2009 theorem is stated for a whole source program and its compiled output; mixing verified and unverified code, other languages or hand assembly needs extra reasoning outside that theorem.
-- **Speculative and concurrent execution.** The behavior models here are sequential traces; timing and microarchitectural side channels are outside them (see [[Transient Execution Attacks and Mitigations]]).
+- **Speculative and concurrent execution.** The behavior models here are sequential traces; timing and microarchitectural side channels are outside them, though a modified CompCert has been proven to preserve constant time ([[Constant-Time Code Generation]]; see [[Transient Execution Attacks and Mitigations]]).
 - **LLM-written proofs.** Agents can now produce tens of thousands of lines of compiler proof, but have been observed weakening statements to make them provable. Statement review, fixed theorem statements written before the agent starts, and small trusted kernels matter more, not less.
 - **Testing still matters.** Csmith found the bugs in CompCert's unverified parts, and the Axon author used testing to find common bugs before proving. Verification and [[Compiler Testing and Fuzzing]] are complements.
 
@@ -530,3 +530,4 @@ Open problems as of late 2026:
 - [[Proof Assistant Kernels]] — The trusted checkers under every verified compiler, and Candle, a kernel verified via CakeML.
 - [[Reproducible Builds]] — Trusting trust, diverse double-compiling and full-source bootstrapping: other ways to trust a compiler binary.
 - [[Mechanized Language Specifications]] — Mechanized source semantics a verified compiler is proved against: SpecTec-generated Wasm, WasmCert, MiniRust, K's C semantics, Sail ISA models.
+- [[Constant-Time Code Generation]] — Constant-time-preserving CompCert and Jasmin: compilers proven not to add timing leaks.

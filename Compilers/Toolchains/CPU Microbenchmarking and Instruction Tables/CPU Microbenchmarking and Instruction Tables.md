@@ -461,3 +461,4 @@ The SpacemiT X60 shows the whole loop. The core had no usable LLVM model, so Iga
 - [[Instruction Selection]] — Where tuning flags such as false-dependency breaking take effect.
 - [[Floating-Point Semantics]] — Why per-operand FMA latency matters for accumulator loops.
 - [[Spectre Mitigations in Compilers]] — Another place where undocumented microarchitectural behaviour drives code generation.
+- [[Constant-Time Code Generation]] — Why value-dependent latency (division, some multipliers) matters for cryptography, and the DIT, DOIT and Zkt instruction lists.

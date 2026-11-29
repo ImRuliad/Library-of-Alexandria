@@ -469,7 +469,7 @@ At the other end, **Ultimate SLH** (Zhang, Barthe, Chuengsatiansup, Schwabe and 
 - [[Software Fault Isolation]] — Wasmtime's three bounds-check code shapes, including the Spectre-guarded one.
 - [[WebAssembly]] — Linear memory, guard pages and masking.
 - [[JIT Compilation]] — Why same-process untrusted code ended up behind process isolation.
-- [[Constant-Time Code Generation]] — Planned: keeping secret-dependent code branch-free through the optimizer; speculative constant-time extends it.
+- [[Constant-Time Code Generation]] — Keeping secret-dependent code branch-free through the optimizer: barriers, pass flags, `ct.select`, DIT and Zkt; speculative constant-time extends it.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: CET and kCFI, which also rewrite indirect branches and conflict with retpolines.
 - [[Calling Conventions and ABIs]] — SLH smuggles its predicate through the stack pointer to avoid an ABI change.
 - [[Inline Caches and Code Patching]] — Indirect dispatch that retpolines make expensive; the kernel's boot-time patching of thunk sites.
