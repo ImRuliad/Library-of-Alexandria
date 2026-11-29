@@ -332,6 +332,7 @@ stateDiagram-v2
 
 - **Why delete-only first:** if a server in write-only state adds an entry and a server still in absent state deletes the row, the entry would be orphaned. Delete-only servers clean up such entries, so the two adjacent states can safely overlap.
 - **Why the backfill is safe:** by the time it runs, every server maintains the index for new writes, so the backfill only has to cover rows that existed before.
+- **More detail:** schema leases, write fencing, constraints, drops and how CockroachDB, TiDB and Spanner implement the protocol are in [[Online Schema Change]].
 
 CockroachDB, TiDB and YugabyteDB use variants of this protocol for online `CREATE INDEX`. Spanner backfills in the background without taking the database offline, and warns that "index creation can take from several minutes to many hours" depending on data size and load ([Spanner docs](https://docs.cloud.google.com/spanner/docs/secondary-indexes)). Aurora DSQL exposes the background build directly: `CREATE INDEX ASYNC` "immediately returns a `job_id`," doesn't lock or block the base table, and a migration can call `sys.wait_for_job` before using the index. A failed build leaves the index `INVALID` until you drop it, for example when a unique index finds duplicates ([AWS docs](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/working-with-create-index-async.html)).
 
@@ -440,3 +441,4 @@ Open problems:
 - [[Bloom and Range Filters]] — The lightweight alternative to indexes in LSMs and lakehouses.
 - [[Lakehouse Table Formats]] — File-level statistics instead of secondary indexes.
 - [[Global ID Generation]] — Primary-key choice (sequential, Snowflake, UUIDv4, UUIDv7) and how it shapes index locality and hotspots.
+- [[Online Schema Change]] — The full F1 protocol for index builds and other DDL, plus MySQL and Postgres online DDL tools.

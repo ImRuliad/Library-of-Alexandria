@@ -266,3 +266,4 @@ Open problems:
 - [[RDMA and Datacenter Transports]] — leases when the server never sees the read: FaRM's precise membership, and Mu fencing an old leader by revoking RDMA write permission
 - [[Time in Virtual Machines]] — VM pauses and live migration break leases like GC pauses do, and can also step the clock under the holder
 - [[Virtual Actors]] — single activation as a lease: Orleans' duplicate activations fenced by storage ETags, and Durable Objects' 3-of-5 follower quorum that fences the old instance
+- [[Online Schema Change]] — F1's schema leases and write fencing, which bound how far behind any server's schema can be.

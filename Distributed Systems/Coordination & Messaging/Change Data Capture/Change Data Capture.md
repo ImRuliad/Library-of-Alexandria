@@ -319,7 +319,7 @@ Debezium's **incremental snapshots** do the same thing: a SQL `INSERT` into a si
 
 - **Per-key order.** Using the primary key as the message key routes every change to one row to the same partition ([[Partitioning]]), so a consumer sees that row's changes in commit order. Changes to different rows in one transaction can land in different partitions and be seen in a different order or partially.
 - **Exactly-once into Kafka.** With KIP-618, a Connect worker writes source records "and their offsets in a Kafka transaction" and fences old task instances, so a restarted connector doesn't publish the same change twice into Kafka. It requires distributed mode, the Connect offset API, at most one task per source partition, and a source that can resume from a stored offset ([KIP-618](https://cwiki.apache.org/confluence/display/KAFKA/KIP-618:+Exactly-Once+Support+for+Source+Connectors)). This covers Kafka only; sinks still need the idempotent apply above. Fencing old tasks is the same idea as [[Leases and Fencing]].
-- **Schema changes.** Each event's shape follows the table, so `ALTER TABLE` becomes a schema change in the stream; Debezium records schema history and typically pairs with a schema registry, and Flink CDC's pipelines propagate schema evolution to sinks ([Flink CDC 3.6](https://flink.apache.org/2026/03/30/apache-flink-cdc-3.6.0-release-announcement/)).
+- **Schema changes.** Each event's shape follows the table, so `ALTER TABLE` becomes a schema change in the stream ([[Online Schema Change]] covers making the change itself online); Debezium records schema history and typically pairs with a schema registry, and Flink CDC's pipelines propagate schema evolution to sinks ([Flink CDC 3.6](https://flink.apache.org/2026/03/30/apache-flink-cdc-3.6.0-release-announcement/)).
 
 ### The Transactional Outbox
 
@@ -487,3 +487,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Message Queues]] — Queues versus logs as CDC transports; the inbox table on the consuming side.
 - [[Lakehouse Table Formats]] — Iceberg and Delta as CDC destinations; deletion vectors and merge-on-read.
 - [[Incremental View Maintenance]] — Planned: materialized views derived from change streams.
+- [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.

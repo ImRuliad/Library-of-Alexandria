@@ -294,3 +294,4 @@ Open problems worth tracking:
 - [[MVCC and Version Garbage Collection]] — GC windows, protected timestamps and service safe points in these systems.
 - [[Serverless Databases]] — CockroachDB's virtual clusters: stateless SQL nodes per tenant over shared KV.
 - [[Global ID Generation]] — Why these systems default to UUIDv4, unique_rowid(), bit-reversed sequences or AUTO_RANDOM instead of plain sequences.
+- [[Online Schema Change]] — How Spanner, CockroachDB and TiDB change schemas online with F1's intermediate states and schema leases.

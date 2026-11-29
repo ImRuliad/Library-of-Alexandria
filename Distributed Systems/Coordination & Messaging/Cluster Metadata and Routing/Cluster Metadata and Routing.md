@@ -466,3 +466,4 @@ The lesson both write-ups point toward: the fast, global propagation that makes 
 - [[Diskless Streaming]] — Offset-assigning coordinators over object storage.
 - [[Reconfiguration]] — Changing a consensus group's voters, the step underneath replica moves.
 - [[Virtual Actors]] — Per-object routing maps: Orleans' directory cache and Dapr's sidecar hash tables.
+- [[Online Schema Change]] — Schema as versioned metadata: F1's schema leases and the two-version rule.

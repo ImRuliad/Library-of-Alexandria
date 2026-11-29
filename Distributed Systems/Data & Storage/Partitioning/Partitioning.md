@@ -561,3 +561,4 @@ Open problems worth tracking:
 - [[Cluster Metadata and Routing]] — How routers learn the current map, epochs that catch stale caches, and staged ownership changes.
 - [[Multi-Tenant Storage QoS]] — Token buckets and admission control for tenants sharing storage, DynamoDB alongside Ceph, CockroachDB and TiDB.
 - [[Global ID Generation]] — Picking keys that don't pile onto the last range: UUIDv4, bit-reversed sequences, AUTO_RANDOM and cached sequences.
+- [[Online Schema Change]] — The same copy, catch up, cut over pattern applied to schema changes (gh-ost, Spirit, Vitess).

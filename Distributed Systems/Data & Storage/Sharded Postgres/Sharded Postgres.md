@@ -347,7 +347,7 @@ Open problems:
 - **Choosing the key once.** Changing a shard key means rewriting every table that carries it. Online resharding (Vitess, Neki, Citus) moves shards cheaply but doesn't change the key ([[Partitioning]]).
 - **Consistent cross-shard reads without special clocks.** Limitless uses time-based snapshots; Citus documents none and the other open-source systems don't describe any. A portable answer would need either clocks ([[Time and Clocks]]) or a sequencer ([[Deterministic Transactions]]).
 - **Global secondary indexes.** A lookup by a non-key column (email, file name) must scatter unless you maintain a separate index sharded by that column, which then needs cross-shard atomic updates ([[Secondary Indexes]]).
-- **Schema changes.** DDL must reach every shard and either succeed everywhere or nowhere; a migration that fails on shard 17 of 32 leaves a mixed schema.
+- **Schema changes.** DDL must reach every shard and either succeed everywhere or nowhere; a migration that fails on shard 17 of 32 leaves a mixed schema. Citus propagates DDL from the coordinator and Vitess gates per-shard cut-overs, but neither is atomic ([[Online Schema Change#DDL Across Shards|Online Schema Change]]).
 - **Hot tenants.** Hashing spreads tenants, not load; one giant tenant still fits on one shard. Citus's tenant isolation and schema-based sharding move a big tenant to its own node, but can't split it ([[Hot Keys and Cache Stampedes]]).
 - **Operating many clusters.** $S \cdot r$ servers to patch, back up and fail over; managed services win here, and disaggregated storage ([[Disaggregated Systems]]) may let shards share storage and move faster.
 - **Testing.** Cross-shard bugs show up only under concurrency and failure, which is where [[Isolation Testing]] and [[Deterministic Simulation Testing]] earn their keep.
@@ -399,3 +399,4 @@ Open problems:
 - [[Hot Keys and Cache Stampedes]] — Hot tenants and keys too big for one shard: caching, coalescing and salting.
 - [[Deterministic Transactions]] — Ordering before execution, another route to cross-shard consistency.
 - [[Global ID Generation]] — Snowflake, cached sequences, UUIDv7 and the other ways to mint IDs across shards.
+- [[Online Schema Change]] — Running DDL on every shard: propagation, gated cut-over, shadow tables and F1-style states.

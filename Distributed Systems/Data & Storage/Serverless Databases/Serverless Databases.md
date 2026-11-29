@@ -355,7 +355,7 @@ The effect: with no limits, a well-behaved tenant next to a noisy one had a p99 
 - **Why it fits serverless.** A branch with its own compute that scales to zero costs only its deltas when idle. Branching from the past depends on a "history window" of retained WAL: 6 hours on Neon's Free plan, 1 day by default on paid plans, up to 30 days, and longer windows cost more storage (ibid.).
 - **The catch.** Every branch and every restore point holds old data alive, so garbage collection needs to track references, the same horizon problem as in [[MVCC and Version Garbage Collection#The Horizon|MVCC]]. The storage side, other engines (SlateDB, RocksDB-Cloud) and table-format branches (lakeFS, Nessie) are in [[Databases on Object Storage#Readers, Checkpoints, Clones and Branches|Databases on Object Storage]] and [[Database Branching and Zero-Copy Clones]].
 
-**How agents use it.** On Lakebase, agents create about four times as many databases as people; projects average about 10 branches, some nested over 500 deep; and about half of agentic apps have a database compute lifetime under 10 seconds ([Pandis, Shamgunov and Xin, Mar 2026](https://www.databricks.com/blog/how-agentic-software-development-will-change-databases)). An agent trying a schema change branches production, runs its migration and tests against the branch's own compute, and discards the branch, paying for seconds of compute and a few megabytes of deltas.
+**How agents use it.** On Lakebase, agents create about four times as many databases as people; projects average about 10 branches, some nested over 500 deep; and about half of agentic apps have a database compute lifetime under 10 seconds ([Pandis, Shamgunov and Xin, Mar 2026](https://www.databricks.com/blog/how-agentic-software-development-will-change-databases)). An agent trying a [[Online Schema Change|schema change]] branches production, runs its migration and tests against the branch's own compute, and discards the branch, paying for seconds of compute and a few megabytes of deltas.
 
 ### Billing Units
 
@@ -442,3 +442,4 @@ CockroachDB's switch is instructive: customers found RUs "opaque," so it moved t
 - [[Queueing Theory for Systems]] — Why headroom shrinks with more tenants and why utilization near 100% hurts.
 - [[Tail Latency and Hedging]] — Cold starts as a source of tail latency.
 - [[MicroVMs and Sandboxing]] — VM-grade isolation for per-tenant compute (Operating Systems area).
+- [[Online Schema Change]] — Applying a schema change to production online once it has been tried on a branch.

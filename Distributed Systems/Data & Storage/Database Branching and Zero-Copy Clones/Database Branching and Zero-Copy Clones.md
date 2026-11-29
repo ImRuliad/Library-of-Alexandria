@@ -441,3 +441,4 @@ The price is a storage engine built for versioning rather than OLTP speed: you a
 - [[Change Data Capture]] — Logical change streams, a possible route to merging database branches.
 - [[Backup and Point-in-Time Recovery]] — Planned: PITR windows and restore, which Neon and Lakebase implement as branches.
 - [[Global ID Generation]] — Why copied sequences collide across branches, and which ID schemes survive a copy.
+- [[Online Schema Change]] — Running the migration you tested on a branch against production without downtime.
