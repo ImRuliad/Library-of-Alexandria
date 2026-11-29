@@ -5,7 +5,7 @@ tags:
   - replication
   - geo-replication
   - wide-area
-status: draft
+status: complete
 sources:
   - https://etcd.io/docs/v3.6/tuning
   - https://css.csail.mit.edu/6.824/2014/papers/megastore.pdf
@@ -276,7 +276,7 @@ DPaxos targets edge applications such as AR/VR and vehicles, where data should l
 - **Expanding quorums:** leaders publish the replication quorums they intend to use (*intents*). Election quorums need only intersect each other; when a candidate's promises reveal an intent, the candidate expands its quorum to cover it. In the paper's words, "Leader Election quorums in DPaxos are smaller than traditional Paxos and expand only in the presence of conflicts," and DPaxos is "the first Paxos protocol that allows Leader Election to not intersect with all Replication quorums."
 - **Variants:** *Delegate quorums* (a majority of nodes in a majority of zones) or *Leader Zone* quorums (a majority of one designated zone, which can migrate).
 
-Results on seven AWS regions with $f_d = 1$, $f_z = 0$ and a 10 ms artificial delay inside each zone: DPaxos and Flexible Paxos decided in 11 to 13 ms everywhere versus 91 to 282 ms for Multi-Paxos, with about 23 times Multi-Paxos's throughput. Leader election from California took 11 ms when the previous leader was in the same zone and 267 ms when it was in Mumbai. The cost of $f_z = 0$ is plain: a zone failure can lose recent commits' availability until that zone returns, so this setting fits data whose users and failure domain are the same place.
+Results on seven AWS regions with $f_d = 1$, $f_z = 0$ and a 10 ms artificial delay inside each zone: DPaxos and Flexible Paxos decided in 11 to 13 ms everywhere versus 91 to 282 ms for Multi-Paxos, with about 23 times Multi-Paxos's throughput. Leader election from California took 11 ms when the previous leader was in the same zone and 267 ms when it was in Mumbai. The cost of $f_z = 0$ follows from the quorum rule: every commit lives only inside one zone, so if that zone goes down its recent writes cannot be reached elsewhere until it returns. The setting fits data whose users and failure domain are the same place.
 
 ### Domain Leaders Under a Global Leader (CD-Raft)
 
