@@ -18,7 +18,7 @@ aliases:
   - DFloat11
   - ZipServ
   - ZipGEMM
-status: draft
+status: complete
 sources:
   - https://arxiv.org/html/2504.11651v3
   - https://neurips.cc/virtual/2025/poster/115225
@@ -89,7 +89,7 @@ updated: 2026-11-29
 - **Capacity is a hard wall.** Llama 3.1 405B in BF16 is 811.71 GB, more than one 8×80 GB node; DFloat11 shrinks it to 551.22 GB so it runs on one node ([DFloat11](https://arxiv.org/html/2504.11651v3)). Below the wall, every freed gigabyte becomes [[KV Cache]] and batch size.
 - **Training is a memory and network problem.** Activations saved for the backward pass, optimizer state and gradients dominate memory; all-to-all, all-gather and reduce-scatter traffic dominate multi-node step time (see [[Distributed Training]]).
 - **Lossy fixes have a price.** [[Quantization]] to FP8 or FP4 changes values, so it needs calibration and evaluation, and some workloads (reference serving, RL weight sync, reproducible research, training itself) want bit-exact tensors.
-- **General codecs don't fit.** Byte-oriented Zstd or LZ4 find few repeats in float tensors; ZipNN found LZ matches "mostly random" and dropped the LZ stage ([ZipNN](https://arxiv.org/html/2411.05239v2)). And a decoder that runs at a fraction of HBM bandwidth makes a memory-bound kernel slower, not faster.
+- **General codecs don't fit.** Byte-oriented Zstd or LZ4 find few repeats in float tensors; ZipNN found "the random repetitions found by the LZ phase are naturally short" and chose to "forgo the LZ compression part" ([ZipNN](https://arxiv.org/html/2411.05239v2)). And a decoder that runs at a fraction of HBM bandwidth makes a memory-bound kernel slower, not faster.
 
 ## ***Foundations***
 
@@ -224,11 +224,11 @@ ZipServ (Fan et al., HKUST, ASPLOS '26) gives up about 0.7 bits per weight to ma
 - **3-bit code per weight.** The 7 most frequent exponents in a layer are numerically consecutive in 99.6% of studied matrices, so codes 001 to 111 mean "BaseExp + code". Code 000 means fallback: that weight is stored as a full BF16 value in a separate buffer.
 - **Three bitmaps per 8×8 tile.** One 64-bit bitmap per bit-plane of the code, plus a packed sign-mantissa byte buffer for in-range weights and the fallback buffer.
 - **Tile hierarchy matching hardware.** 8×8 FragTiles, 16×16 TensorCoreTiles (matching `mma.m16n8k16`), 64×64 BlockTiles, with fragments stored in the register layout the [[Tensor Cores]] expect, so a decoded value is already where the MMA wants it.
-- **Rate.** About 11.3 bits per element vs a bound of about 10.6. Measured weight footprints: 72.4% (Llama-3.1-8B, 14.96 → 10.83 GB), 71.3% (Mistral-24B), 71.1% (Llama-3.1-70B, 131.56 → 93.52 GB).
+- **Rate.** "An average of 11.3 bits per element", against a bound of $8 + 2.6 = 10.6$ bits. Measured weight footprints: 72.4% (Llama-3.1-8B, 14.96 → 10.83 GB), 71.3% (Mistral-24B), 71.1% (Llama-3.1-70B, 131.56 → 93.52 GB).
 
 **ZipGEMM.** "Load-compressed, compute-decompressed": [[TMA and Asynchronous Copies|async copies]] bring compressed tiles into shared memory, each thread decodes its fragment into registers, and the values feed `mma` directly; decompressed weights never reach global memory. A two-level pipeline (tile-level double buffering plus slice-level interleaving) overlaps decode with tensor-core work, with split-K tiling for skinny decode GEMMs.
 
-**Stage-aware serving.** Decode (memory-bound) uses ZipGEMM. Prefill (compute-bound) decompresses to global memory and calls cuBLAS, for about 2 to 4% overhead.
+**Stage-aware serving.** Decode (memory-bound) uses ZipGEMM. Prefill (compute-bound) decompresses to global memory and calls cuBLAS, costing "~4%/2% of the GEMM time at N = 8192/16384".
 
 | Kernel vs cuBLAS (average) | RTX 4090 | L40S |
 |---|---|---|
@@ -237,7 +237,7 @@ ZipServ (Fan et al., HKUST, ASPLOS '26) gives up about 0.7 bits per weight to ma
 | nvCOMP + GEMM | 0.19× | 0.23× |
 | DietGPU + GEMM | 0.17× | 0.20× |
 
-End to end it averaged 1.22× vLLM's throughput with 17.6% lower latency. Two caveats from the paper itself: DFloat11's compressor was not available, so its numbers were scaled from block latency; and on A100 and H800, whose tensor cores are much faster relative to bandwidth, ZipGEMM "may not always" beat cuBLAS.
+End to end it averaged 1.22× vLLM's throughput with 17.6% lower latency. Two caveats from the paper itself: DFloat11's compressor was not available, so its numbers were scaled from block latency; and on A100 and H800, whose tensor cores are much faster relative to bandwidth, ZipGEMM "may not always match the highly optimized cuBLAS baseline".
 
 ### Decoding a Tile in CUDA
 
@@ -351,7 +351,7 @@ Sources: [DFloat11](https://arxiv.org/html/2504.11651v3), [NVIDIA checkpoint blo
 *As of late November 2026: lossless BF16 compression is a solved coding problem (about 1.45× is all there is) and an active kernel problem. Fused decode-GEMM kernels beat cuBLAS on bandwidth-starved GPUs, collectives gain on NICs but not NVLink, and the frontier has moved to training tensors and to entropy-coding already-quantized models.*
 
 - **Shipping software.** DFloat11 (NeurIPS 2025) is the most packaged: `dfloat11` 0.5.0 (Aug 24, 2025) with a compressor and pre-compressed Qwen 3, Gemma 3, Llama 3.1, FLUX.1 and Wan2.1 models, and `vllm-df11` 0.0.1 (Sep 12, 2025) for vLLM ≥ 0.9.0 ([PyPI](https://pypi.org/project/dfloat11/), [vllm-df11](https://pypi.org/project/vllm-df11/)). Neither package has had a newer release listed on PyPI since. MINE ships as an open-source vLLM plugin (Nov 2026). As far as this run found, all of them are plugins or research code, not built-in features of vLLM, SGLang, cuBLAS or CUTLASS.
-- **Fused inference kernels (2026).** ZipServ (ASPLOS '26, Mar) for consumer and inference GPUs (RTX 4090, L40S, RTX 5090: 1.34× on Llama-3.1-8B); Tan et al. (Jun 2026) for A100 and H200 with near-entropy ANS. Gains shrink on data-center GPUs: ZipServ says ZipGEMM "may not always" beat cuBLAS on A100 and H800, and Tan et al. reach 1.0 to 1.2× of CUTLASS on A100 and H200, because fast tensor cores leave the decoder less time to hide.
+- **Fused inference kernels (2026).** ZipServ (ASPLOS '26, Mar) for consumer and inference GPUs (RTX 4090, L40S, RTX 5090: 1.34× on Llama-3.1-8B); Tan et al. (Jun 2026) for A100 and H200 with near-entropy ANS. Gains shrink on data-center GPUs: ZipServ says ZipGEMM "may not always match the highly optimized cuBLAS baseline" on A100 and H800, and Tan et al. reach 1.0 to 1.2× of CUTLASS on A100 and H200, because fast tensor cores leave the decoder less time to hide.
 - **NVIDIA's own tooling** covers lossless BF16 for checkpoints, not for weights in a live GEMM: nvCOMP's ANS `<f2` mode gives 1.46 to 1.48× on BF16 weights (Apr 2026), with nvCOMP 6.0 and nvCOMPDx 0.2.0 adding float8 and float32 modes. See [[GPU Data Compression]] for the library side.
 - **Training (Oct 2026).** LCT shows 22 to 25% lower peak memory for 7 to 8% slower steps on RTX 3090-class GPUs, BF16 only, without GEMM fusion yet.
 - **Communication (Apr 2026).** ZipCCL and UCCL-Zip give 1.1 to 1.5× on NIC-bound transfers and nothing or worse on NVLink.
