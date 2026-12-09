@@ -332,7 +332,7 @@ The pattern since mid-2025: the separate "o-series" or "-reasoner" model merged 
 
 #### **From Budgets to Effort Levels**
 
-- **Anthropic** went from a manual `budget_tokens` (Claude 3.7, Feb 2025) to adaptive thinking with effort (Opus 4.6, Feb 2026), then removed manual budgets (Sonnet 5, Jun 30, 2026), then made thinking always-on on its top model (Sep 22, 2026). Effort can now be changed mid-conversation without losing the prompt cache, and a `between_tools` mode on Sonnet 5.5 skips up-front thinking but still thinks between tool calls ([Claude docs](https://platform.claude.com/docs/en/release-notes/overview)).
+- **Anthropic** went from a manual `budget_tokens` (Claude 3.7, Feb 2025) to adaptive thinking with effort (Opus 4.6, Feb 2026), then removed manual budgets (Sonnet 5, Jun 30, 2026), then made thinking always-on on its top model (Sep 22, 2026). Effort can now be changed mid-conversation without losing the prompt cache, and a `between_tools` mode on Sonnet 5.5 skips up-front thinking but still thinks between [[Tool Use and MCP|tool calls]] ([Claude docs](https://platform.claude.com/docs/en/release-notes/overview)).
 - **OpenAI** added `max` effort ("more time to reason, explore alternatives, and run checks than xhigh") and `ultra`, which "coordinates four agents in parallel by default, trading more tokens for stronger results and faster time-to-result" ([OpenAI, Jul 2026](https://openai.com/index/gpt-5-6/)). Parallel thinking became a product tier.
 - **Google** says Neon's four levels "scale steadily" so teams can trade intelligence for token spend ([Google, Nov 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)).
 
@@ -436,6 +436,7 @@ Sources for unlinked rows: [OpenAI o1](https://openai.com/index/learning-to-reas
 - [[Mixture of Experts]] — Low active parameters make long thinking affordable at frontier scale.
 - [[Looped Transformers]] — Reasoning in hidden state instead of text, and what that means for monitoring.
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Whether the thinking text reflects the real reasoning, and how labs monitor it.
+- [[Tool Use and MCP]] — How models call tools and MCP servers between thinking steps.
 - [[Context Engineering and Agent Memory]] — How agents keep long runs inside the window: compaction, notes, sub-agents and memory.
 - [[Transformer]] — Fixed compute per token is the limitation that chain of thought works around.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — The decode-cost arithmetic behind the price of thinking tokens.

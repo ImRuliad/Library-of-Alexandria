@@ -211,7 +211,7 @@ timeline
 | Nov 2024 to Jan 2025 | Rule-based "verifiable" rewards drive RL directly | Learned reward models get hacked at scale | [[RL for Reasoning]] |
 | Dec 2024 to May 2025 | Coding environments from real repos: SWE-Gym (2,438 instances), SWE-smith (50k instances, 128 repos) | Agents need executable tasks, not text Q&A | [Pan et al.](https://arxiv.org/abs/2412.21139), [Yang et al.](https://arxiv.org/abs/2504.21798) |
 | May 2025 | Reasoning Gym: "over 100 data generators and verifiers" with adjustable difficulty | Fixed datasets saturate and leak; generators make unlimited fresh tasks | [Stojanovski et al.](https://arxiv.org/abs/2505.24760) |
-| Jul 2025 | Kimi K2: 3,000+ real MCP tools and 20,000+ synthetic tools, tasks with rubrics, simulated users | Real tool use is scarce and hard to sandbox | [Kimi Team](https://arxiv.org/html/2507.20534v2) |
+| Jul 2025 | Kimi K2: 3,000+ real [[Tool Use and MCP|MCP]] tools and 20,000+ synthetic tools, tasks with rubrics, simulated users | Real tool use is scarce and hard to sandbox | [Kimi Team](https://arxiv.org/html/2507.20534v2) |
 | Oct 2025 | OpenEnv hub (Meta and Hugging Face) | Environments were locked inside each trainer | [HF, Oct 2025](https://huggingface.co/blog/openenv) |
 | Dec 2025 | DeepSeek-V3.2 synthesizes 1,827 environments; INTELLECT-3 trains on an open hub of 500+ | Agentic RL needs breadth, and open labs need shared environments | [DeepSeek-AI](https://arxiv.org/html/2512.02556), [Prime Intellect](https://arxiv.org/pdf/2512.16144) |
 | 2026 | One sandbox per rollout; tens of thousands of environments; a paid market | Coding and office agents became the main RL target | [HF, Sep 2026](https://huggingface.co/blog/sergiopaniego/rl-environments-2026) |
@@ -468,6 +468,7 @@ Open problems:
 - [[Distillation]] — Environments also produce successful trajectories used for supervised fine-tuning and distillation.
 - [[Long Context]] — Agent rollouts run to hundreds of thousands of tokens.
 - [[Synthetic Data]] — Generated tasks, tools and self-play data, and when model-written data helps or collapses.
+- [[Tool Use and MCP]] — The tool-calling interface and protocol that agent environments expose, and τ-bench's pass^k.
 - [[Context Engineering and Agent Memory]] — What agents keep in context across long episodes, and RL-trained memory policies (MEM1, MemCalib).
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch reward hacking, and why the monitor must stay out of the reward.
 - [[Reward Hacking in Code Benchmarks]] — The compilers view: how kernel, peephole and proof optimizers exploit their checkers, and how to harden them.

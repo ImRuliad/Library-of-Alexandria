@@ -87,7 +87,7 @@ A [[Transformer]] has no memory between calls: each request starts from its weig
 | Naive approach | What happens |
 |---|---|
 | Keep the whole history in the window | Hits the limit; cost grows with every step; accuracy decays well before the limit ([[Long Context]]) |
-| Load every tool definition up front | A five-server MCP setup (58 tools) spends about 55K tokens before the user says anything ([Anthropic, Nov 2025](https://www.anthropic.com/engineering/advanced-tool-use)) |
+| Load every tool definition up front | A five-server [[Tool Use and MCP|MCP]] setup (58 tools) spends about 55K tokens before the user says anything ([Anthropic, Nov 2025](https://www.anthropic.com/engineering/advanced-tool-use)) |
 | Pipe every tool result through the model | One meeting transcript adds about 50K tokens, copied again when passed to the next tool ([Anthropic, Nov 2025](https://www.anthropic.com/engineering/code-execution-with-mcp)) |
 | Summarize aggressively | Details are lost for good; repeated rewrites "collapse" a playbook of 18,282 tokens to 122 ([Zhang et al., 2025](https://arxiv.org/html/2510.04618v3)) |
 | Start each session blank | The agent re-explores the same codebase and repeats the same mistakes |
@@ -399,4 +399,5 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Attention]] — The $n^2$ pairwise relationships behind the "attention budget".
 - [[Tokenization and Embeddings]] — Embeddings power the similarity search under most memory retrieval.
 - [[Transformer]] — Stateless per call: the reason agents need external memory at all.
+- [[Tool Use and MCP]] — How tool calling and MCP work, tool search and programmatic calling in depth, and tool poisoning.
 - [[Capability-Safe Code for AI Agents]] — How code-execution agents are sandboxed: capability boundaries, capture checking and information-flow labels.

@@ -567,6 +567,7 @@ Results reported: compile around 10 ms vs over 1,000 ms for XGrammar on tool cal
 - [[Speculative Decoding]] — Draft trees must also be grammar-checked; persistent stacks make rollback cheap.
 - [[KV Cache]] — Jump-forward decoding reuses cached prefixes when it inserts forced text.
 - [[Reasoning Models]] — Constraining only the answer, not the thinking, is a common pattern.
+- [[Tool Use and MCP]] — The tool-calling APIs whose schema-valid arguments this guarantees.
 - [[Type Systems and Inference]] — Type-constrained decoding extends masks from syntax to types.
 - [[E-Graphs and Equality Saturation]] — ChopChop uses e-graphs to constrain decoding to equivalent programs.
 - [[Abstract Interpretation]] — Over-approximating whether a prefix can still succeed is the same move.
