@@ -46,7 +46,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -344,8 +344,8 @@ The preconditioner usually decides both the iteration count and the time per ite
 | Jacobi (diagonal) | One elementwise multiply | Excellent | Weak; fuse it into the vector update |
 | Block-Jacobi | Small dense GEMVs, one per block | Very good | Blocks inverted up front with [[Batched Small-Matrix Linear Algebra\|batched]] kernels; see mixed precision below |
 | Polynomial (Chebyshev, GMRES polynomial) | A few extra SpMVs | Very good | Trades reductions for SpMVs; needs eigenvalue estimates or a setup run |
-| ILU / IC with exact triangular solves | Two sparse triangular solves | Poor | Level-set parallelism only; see [[Sparse Linear Algebra on GPUs#Sparse Triangular Solve\|SpTRSV]] |
-| ILU with iterative triangular solves (Jacobi sweeps, ISAI) | A few SpMVs | Good | Approximate the triangular solve; can fail on hard matrices |
+| ILU / IC with exact triangular solves | Two sparse triangular solves | Poor | Level-set parallelism only; see [[Sparse Linear Algebra on GPUs#Sparse Triangular Solve\|SpTRSV]] and [[Incomplete Factorization Preconditioners on GPUs]] |
+| ILU with iterative triangular solves (Jacobi sweeps, ISAI) | A few SpMVs | Good | Approximate the triangular solve; can fail on hard matrices ([[Incomplete Factorization Preconditioners on GPUs]]) |
 | [[Algebraic Multigrid on GPUs\|Algebraic multigrid (AMG)]] | SpMVs plus smoothers per level | Good on fine levels, latency-bound on coarse | AMGX, hypre BoomerAMG; best for elliptic PDEs |
 | Geometric multigrid with Gauss-Seidel | Triangular-like sweeps per level | Needs coloring | What HPCG uses |
 
@@ -474,6 +474,7 @@ Open problems:
 
 - [[Sparse Linear Algebra on GPUs]] — SpMV, SpTRSV, cuSPARSE, cuDSS and AMGX: the kernels every iteration calls.
 - [[Algebraic Multigrid on GPUs]] — The preconditioner that keeps iteration counts flat on elliptic problems: setup, smoothers and coarse levels.
+- [[Incomplete Factorization Preconditioners on GPUs]] — ILU/IC on GPUs: level scheduling, multicoloring, ParILU/ParILUT, Jacobi and ISAI triangular solves.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — GMRES-IR as the refinement engine for low-precision dense factorizations.
 - [[Dense LU and Cholesky Factorization on GPUs]] — The direct alternative, and the dense kernels inside s-step orthogonalization.
 - [[Batched Small-Matrix Linear Algebra]] — Inverting block-Jacobi blocks, and batched Krylov for many small systems.

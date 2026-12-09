@@ -39,7 +39,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -269,7 +269,7 @@ Solving $Lx = b$ row by row creates a dependency graph: $x_i$ needs every $x_j$ 
 - **Level scheduling.** An analysis phase groups rows into levels whose rows depend only on earlier levels; each level is one parallel step. Cheap to run, but deep, narrow dependency graphs leave the GPU idle and each level costs a synchronization.
 - **Synchronization-free.** One analysis pass counts each component's dependencies; the solve then lets each row spin on an in-degree counter that predecessors decrement with atomics, so no global barriers are needed ([Liu et al., 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf), [[CUDA Memory Model and Atomics]]).
 
-cuSPARSE exposes this as `SpSV` (one right-hand side) and `SpSM` (many), each split into analysis and solve calls so the analysis can be reused across solves.
+cuSPARSE exposes this as `SpSV` (one right-hand side) and `SpSM` (many), each split into analysis and solve calls so the analysis can be reused across solves. The main consumer is ILU/IC preconditioning, where the triangular solve is often replaced by Jacobi sweeps or approximate inverses instead; see [[Incomplete Factorization Preconditioners on GPUs]].
 
 ### cuSPARSE and the Generic API
 
@@ -437,7 +437,9 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [2:4 Sparse Llama FP8 on Hopper](https://developers.redhat.com/articles/2024/12/18/24-sparse-llama-fp8-sota-performance-nvidia-hopper-gpus): Red Hat, Dec 2024; production 2:4 numbers.
 - [Is 2:4 Sparsity Still Worth It?](https://arxiv.org/pdf/2610.28947): 2026 preprint comparing 2:4 with quantization on H100 and Blackwell.
 
-## Related Notes
+## ***Related Notes***
+---
+*The kernels here feed the solvers, preconditioners and ML workloads below, and borrow balancing and accumulation tricks from the dense and graph notes.*
 
 - [[Roofline Model and Arithmetic Intensity]] — Why SpMV is bandwidth-bound; the worked numbers above.
 - [[Memory Coalescing]] — What ELL and vector CSR are designed to achieve.
@@ -462,4 +464,5 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Batched Small-Matrix Linear Algebra]] — Batched dense factorizations for frontal matrices and block preconditioners, and cuDSS batches.
 - [[Dense LU and Cholesky Factorization on GPUs]] — The dense LU and Cholesky kernels that sparse direct solvers apply to frontal matrices.
 - [[Krylov Solvers on GPUs]] — CG, GMRES and their preconditioners: the iterative solvers built on SpMV and SpTRSV.
+- [[Incomplete Factorization Preconditioners on GPUs]] — ILU/IC on GPUs, the main consumer of SpTRSV, and the iterative alternatives to it.
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling over CSR and the feature gathers that feed GNN SpMM.
