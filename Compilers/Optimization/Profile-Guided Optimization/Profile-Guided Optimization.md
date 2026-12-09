@@ -535,3 +535,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Compiler Benchmarking Methodology]] — Why SPEC base forbids feedback-directed optimization while fleet benchmarks expect it.
 - [[AOT Caches and Training Runs]] — Training runs for JIT runtimes: Leyden's cached profiles, ReadyToRun with .mibc, Android Baseline Profiles.
 - [[Precise Hardware Sampling]] — The PMU side of sampled PGO: skid, PEBS, IBS, SPE and the branch-record buffers AutoFDO reads.
+- [[Closed-World AOT Compilation]] — PGO and learned static profiles as the only profile source for a binary with no JIT.

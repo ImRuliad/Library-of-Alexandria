@@ -131,7 +131,7 @@ The fallback is always correct-but-slower: Leyden in its default `auto` mode war
 
 ### Open World versus Closed World
 
-*An AOT cache is not the same thing as static compilation. A closed-world compiler assumes it sees every class that will ever run; an AOT cache assumes nothing and lets the runtime load, profile and compile anything new.*
+*An AOT cache is not the same thing as static compilation. A [[Closed-World AOT Compilation|closed-world compiler]] assumes it sees every class that will ever run; an AOT cache assumes nothing and lets the runtime load, profile and compile anything new.*
 
 | | Closed-world AOT (GraalVM Native Image, .NET Native AOT) | AOT cache (Leyden, ReadyToRun, ART profiles) |
 |---|---|---|
@@ -334,7 +334,7 @@ The general fix is the one [[Profile-Guided Optimization]] uses for static compi
 | AOT cache with profiles | Faster | JIT still reaches peak | Same JDK and JARs | Training run in the build |
 | AOT cache with code | Fastest of the caches | JIT replaces cached code | Plus same CPU features and GC | Bigger cache, stricter keys |
 | Checkpoint/restore | Fastest | Already warm | Tied to machine shape | Process image per target |
-| Closed-world AOT | Fast | Lower without profiles | One target per build | No dynamic loading |
+| [[Closed-World AOT Compilation|Closed-world AOT]] | Fast | Lower without profiles | One target per build | No dynamic loading |
 
 - **Representative training.** Every gain depends on the training run. Writing a driver that covers real paths without side effects (no real payments, no production database writes) is engineering work each team repeats; Leyden recommends canaries and integration tests, and Android's answer is crowd-sourced Cloud Profiles, which only large apps get.
 - **Cache size.** PetClinic's class cache is 130 MB ([JEP 483](https://openjdk.org/jeps/483)); R2R assemblies are two to three times larger ([Microsoft Learn](https://learn.microsoft.com/dotnet/core/deploying/ready-to-run)); Android caps the binary profile at 1.5 MB. Container images and app downloads pay for it.
@@ -382,3 +382,4 @@ The general fix is the one [[Profile-Guided Optimization]] uses for static compi
 - [[Code Layout]] — Ordering code by profile, as Android's Startup Profiles do for DEX files.
 - [[Compiler Benchmarking Methodology]] — Measuring startup and warm-up so a stale cache shows up.
 - [[Garbage Collection]] — Why heap-object caches had to change for ZGC's colored pointers.
+- [[Closed-World AOT Compilation]] — The other pole: no JIT, a whole-program analysis and reflection declared up front.

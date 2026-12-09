@@ -521,9 +521,7 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 ---
 
 ## ***Related Notes***
-
 ---
-
 *Partial evaluation sits between the interpreter and the JIT: these notes cover what it feeds, what it relies on, and its cousins.*
 
 - [[JIT Compilation]] — Method versus tracing JITs, meta-tracing in context, copy-and-patch.
@@ -543,3 +541,4 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 - [[Compiler Pipeline]] — Where a generated compiler would sit if you used the second projection.
 - [[Normalization by Evaluation]] — Danvy's type-directed partial evaluation is the same algorithm as Berger and Schwichtenberg's normalizer.
 - [[Calling Conventions and ABIs]] — `preserve_none` and tail-call dispatch in CPython's newer interpreter.
+- [[Closed-World AOT Compilation]] — Native Image runs safe static initializers at build time and snapshots the heap.

@@ -547,3 +547,4 @@ quadrantChart
 - [[Compiler Testing and Fuzzing]] — Fuzzing modes that lower thresholds to reach rare tiers.
 - [[Software Fault Isolation]] — JIT memory as a security boundary.
 - [[Garbage Collection]] — GC pauses and heap growth that show up in warm-up curves.
+- [[Closed-World AOT Compilation]] — Skipping the tiers entirely by compiling the whole program ahead of time.

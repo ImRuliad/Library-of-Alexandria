@@ -570,3 +570,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Compiler Benchmarking Methodology]] — Link order as a hidden variable that shifted measured speedups by several percent.
 - [[Precise Hardware Sampling]] — The LBR and branch-record hardware behind sampled and post-link profiles.
 - [[Executable Loading and Dynamic Linking]] — The run-time half: how the kernel and `ld.so` load what the linker wrote, apply relocations and bind the GOT and PLT.
+- [[Closed-World AOT Compilation]] — Whole-program dead-code removal for Java and .NET, down to classes, fields and virtual methods.

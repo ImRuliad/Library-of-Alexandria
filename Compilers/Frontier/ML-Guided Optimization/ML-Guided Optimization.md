@@ -573,3 +573,4 @@ Open problems as of late 2026:
 - [[LLM-Written Kernels]] — Agents writing GPU kernels, and how their speedups get audited.
 - [[Reward Hacking in Code Benchmarks]] — What RL and evolved heuristics do with a weak reward, from SPEC special-casing to Sakana.
 - [[Compiler Benchmarking Methodology]] — How rewards and evaluations get measured: noise, layout bias, SPEC versus fleet benchmarks.
+- [[Closed-World AOT Compilation]] — GraalSP and GraalNN predict profiles for Native Image builds that have no training run.

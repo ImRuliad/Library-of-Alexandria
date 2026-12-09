@@ -412,7 +412,9 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 **LLVM**
 - [RFC: Add guard intrinsics to LLVM](https://lists.llvm.org/pipermail/llvm-dev/2016-February/095709.html) (2016, with [Sanjoy Das's reply](https://lists.llvm.org/pipermail/llvm-dev/2016-February/095567.html) on how guards and deopt bundles should be modeled); [D17732 review](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20160229/337349.html); [GuardWidening.cpp](https://llvm.org/docs/doxygen/GuardWidening_8cpp_source.html); [LoopPredication.cpp](https://llvm.org/docs/doxygen/LoopPredication_8cpp_source.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*Deoptimization ties speculation to the runtime machinery that makes it safe to undo; these notes cover both sides.*
 
 - [[JIT Compilation]] — Tiers, inline caches and type feedback: where speculations come from.
 - [[Escape Analysis]] — Scalar-replaced objects that the deoptimizer must rematerialize.
@@ -436,3 +438,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle assumptions and RPython quasi-immutable fields: speculation the interpreter writer declares.
 - [[Code Cache Management]] — Not-entrant methods are freed once no frame uses them; frame states add to every method's footprint.
 - [[AOT Caches and Training Runs]] — Cached code built on training-run speculation, deoptimized when production differs.
+- [[Closed-World AOT Compilation]] — Compiled code with no deoptimizer behind it, and the peak-performance gap that follows.

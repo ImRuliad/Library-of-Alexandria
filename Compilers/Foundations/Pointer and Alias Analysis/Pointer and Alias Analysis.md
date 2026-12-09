@@ -646,7 +646,9 @@ Open problems:
 **Courses**
 - [DCC888 Pointer Analysis slides](https://homepages.dcc.ufmg.br/%7Efernando/classes/dcc888/ementa/slides/PointerAnalysis.pdf): Fernando Pereira, UFMG; constraints, cycle detection, wave propagation pseudocode.
 
-## Related Notes
+## ***Related Notes***
+---
+*Alias and points-to answers feed most optimizations; these notes cover the frameworks underneath and the passes and tools that consume them.*
 
 - [[Dataflow Analysis]] — The lattice and fixed-point framework underneath; has the short Andersen vs Steensgaard table and Doop's rules.
 - [[SSA Form]] — MemorySSA, HSSA and GCC virtual operands, the main consumers of alias answers.
@@ -666,3 +668,4 @@ Open problems:
 - [[Capture Checking and Capabilities]] — Separation checking and Pony's reference capabilities: alias facts stated in types.
 - [[Control-Flow Analysis for Higher-Order Programs]] — The same problem for function values: which closures reach each call, and why k-CFA is exponential for closures but polynomial for objects.
 - [[Incremental Datalog and Differential Dataflow]] — Updating Doop-style points-to results after an edit instead of re-running them.
+- [[Closed-World AOT Compilation]] — GraalVM Native Image's type-based points-to analysis, saturation and SkipFlow, used to decide what code ships.

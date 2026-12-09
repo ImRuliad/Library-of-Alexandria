@@ -413,3 +413,4 @@ Open problems:
 - [[LLVM]] — The back end that optimizes each Rust and C++ instance.
 - [[Profile-Guided Optimization]] — Profiles can say which instances are hot enough to specialize.
 - [[ML-Guided Optimization]] — Learned cost models for which instances and inlines to make.
+- [[Closed-World AOT Compilation]] — .NET Native AOT pre-generates every struct generic instance because no JIT can make them later.

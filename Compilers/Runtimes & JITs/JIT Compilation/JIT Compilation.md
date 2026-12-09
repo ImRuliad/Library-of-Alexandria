@@ -132,7 +132,7 @@ Three facts make a JIT pay off:
 | Strategy | When code is generated | Knows | Start-up | Peak speed | Examples |
 |---|---|---|---|---|---|
 | Interpreter (tree or bytecode) | Never | Everything, but uses none of it | Instant | Slowest; dispatch per operation | CPython's default build, V8's Ignition, JSC's LLInt |
-| AOT compiler | Before shipping | Static types; maybe an old profile | Fast, no warm-up | Good for static languages, weak for dynamic ones | GCC, Clang, Go, Native AOT for .NET, GraalVM Native Image |
+| AOT compiler | Before shipping | Static types; maybe an old profile | Fast, no warm-up | Good for static languages, weak for dynamic ones | GCC, Clang, Go, Native AOT for .NET, GraalVM Native Image (see [[Closed-World AOT Compilation]]) |
 | Baseline JIT | First calls | Bytecode only; removes dispatch | Small delay | Faster; dispatch overhead gone | V8 Sparkplug, JSC Baseline, HotSpot C1 level 1 |
 | Optimizing JIT | Hot code | Live types, shapes, branch and call profiles | Long warm-up | Best for dynamic code | V8 TurboFan, JSC FTL, HotSpot C2, .NET RyuJIT tier 1 |
 
@@ -426,7 +426,7 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - **Warm-up and performance cliffs.** A tiny code change can move a site from monomorphic to megamorphic or trigger repeated deopts, with large slowdowns and no compiler message. Tooling to explain JIT decisions is still poor.
 - **Proving the optimizer safe.** Most browser JIT exploits start from an optimizer bug, a wrong range or a missing guard. Formal models of speculation and deopt exist ([Flückiger et al., POPL 2018](https://arxiv.org/pdf/1711.03050)), but production JITs are tested, not verified; fuzzing is the main defense ([[Compiler Testing and Fuzzing]], [[Verified Compilers]]).
 - **Funding a JIT for a community language.** CPython's experience shows the engineering and maintenance cost of a JIT can outlast the funding that started it, and that a JIT needs a governance path, not just benchmarks.
-- **JIT versus AOT, again.** Native Image, .NET Native AOT and Leyden show the static languages moving partly back toward AOT for start-up, while dynamic languages still need run-time facts for peak speed.
+- **JIT versus AOT, again.** [[Closed-World AOT Compilation|Native Image, .NET Native AOT]] and [[AOT Caches and Training Runs|Leyden]] show the static languages moving partly back toward AOT for start-up, while dynamic languages still need run-time facts for peak speed.
 
 ## ***Resources***
 ---
@@ -450,7 +450,9 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [Classic BPF vs eBPF](https://docs.kernel.org/bpf/classic_vs_extended.html) (kernel docs); [Whose Baseline Compiler Is It Anyway?](https://ar5iv.labs.arxiv.org/html/2305.13241) (Titzer).
 - [Interpreter Exploitation: Pointer Inference and JIT Spraying](https://static.usenix.org/legacy/events/woot10/tech/full_papers/Blazakis.pdf) (Blazakis, WOOT 2010); [Edge security modes](https://learn.microsoft.com/en-us/DeployEdge/microsoft-edge-security-browse-safer); [Protecting code compiled just in time](https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md) (Apple).
 
-## Related Notes
+## ***Related Notes***
+---
+*JIT compilation touches almost every part of a runtime; these notes cover the pieces it depends on and the alternatives to it.*
 
 - [[Compiler Pipeline]] — Where JITs sit next to AOT compilers and interpreters.
 - [[Intermediate Representations]] — Bytecode, uops, sea of nodes and V8's move to CFG IRs.
@@ -483,3 +485,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Code Cache Management]] — Where compiled code lives: reserved ranges, segmented heaps, unloading and hot-code relocation.
 - [[AOT Caches and Training Runs]] — Skipping warm-up with cached classes, profiles and code from a training run.
 - [[Spectre Mitigations in Compilers]] — V8's speculation poisoning, its cost, and why site isolation replaced it.
+- [[Closed-World AOT Compilation]] — Native Image and .NET Native AOT: dropping the JIT for startup, and what it costs at peak.
