@@ -397,6 +397,7 @@ Open problems:
 ---
 *The notes this one builds on or feeds into, each with what it adds.*
 
+- [[Software GPU Schedulers for Multi-Tenant Inference]] — Scheduling between tenants on one GPU, rather than tasks inside one kernel.
 - [[Megakernels]] — The inference systems that made device-side schedulers mainstream: interpreters, counters, MPK and production engines.
 - [[Work Stealing and Dynamic Load Balancing]] — Queue mechanics, stealing and donation, termination and Cluster Launch Control.
 - [[Persistent Kernels and Stream-K]] — The one-block-per-SM loop every scheduler here runs inside.

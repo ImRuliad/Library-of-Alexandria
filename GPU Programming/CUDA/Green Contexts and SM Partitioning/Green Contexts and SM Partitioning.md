@@ -29,7 +29,7 @@ sources:
   - https://docs.nvidia.com/holoscan/archive/4.2.0/api/cpp/classholoscan_1_1cudagreencontextpool.html
   - https://arxiv.org/abs/2412.19437
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -384,6 +384,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 ---
 *The scheduling and sharing notes this one sits between.*
 
+- [[Software GPU Schedulers for Multi-Tenant Inference]] — Research schedulers that use SM partitions, slicing and feed control to protect inference SLOs.
 - [[MIG and MPS - Sharing a GPU]] — Multi-process sharing; green contexts are the in-process member of the family.
 - [[Streams, Events and Async Execution]] — Streams, priorities and why priorities do not reserve SMs.
 - [[Programmatic Dependent Launch]] — The other way to shave latency between kernels, by overlap instead of reservation.

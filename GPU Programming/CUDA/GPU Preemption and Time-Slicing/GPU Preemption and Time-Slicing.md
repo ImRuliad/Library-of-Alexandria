@@ -38,8 +38,9 @@ sources:
   - https://lists.freedesktop.org/archives/amd-gfx/2017-November/015771.html
   - https://docs.kernel.org/7.1/_sources/gpu/amdgpu/gc/mes.rst.txt
   - https://cursor.com/blog/mixture-of-kittens
+  - https://arxiv.org/pdf/2611.25091
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -316,7 +317,7 @@ Hardware preemption switches whole contexts on a millisecond clock and gives no 
 | **Kernel ticks** (Hummingbird, 2026) | PTX transform into split-kernels (about 77 µs on average, capped at 400 µs), at most one best-effort split queued at a time | 139 µs average; 3.0x REEF's SLO attainment on A100, also L40S and H100 ([arXiv 2601.04071](https://arxiv.org/html/2601.04071v1)) | Same slicing limits |
 | **Cooperative yield** (Blackwell CLC) | A persistent kernel asks the hardware for its next tile; a failed request can mean a higher-priority kernel is waiting, so the block exits | About one tile | Blackwell only; the kernel must be written for it ([CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cluster-launch-control.html); [[Persistent Kernels and Stream-K]]) |
 
-The common lesson: latency comes from **bounding the work in flight**, not from saving state faster. All slicing systems share the same blind spot, kernels that must be co-resident (cooperative grids, persistent kernels), which is exactly where hardware preemption is also least useful.
+Policies, newer systems and a side-by-side comparison are in [[Software GPU Schedulers for Multi-Tenant Inference]]. The common lesson: latency comes from **bounding the work in flight**, not from saving state faster. All slicing systems share the same blind spot, kernels that must be co-resident (cooperative grids, persistent kernels), which is exactly where hardware preemption is also least useful.
 
 ### AMD: CWSR and the MES
 
@@ -329,7 +330,7 @@ AMD's equivalent of instruction-level preemption is **compute wave save restore 
 - **MPS v3 weighted time-slicing (CUDA 13.5, Nov 4, 2026).** Multiple MPS servers on one GPU are still time-sliced against each other, but you can now set a base timeslice, scale it per server and tune how fast the GPU switches, alongside SM partitions that lend and borrow SMs ([NVIDIA](https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/); [[MIG and MPS - Sharing a GPU]]).
 - **Kubernetes exposes the slice length.** NVIDIA's DRA driver, donated to the Kubernetes project in March 2026, has an alpha `TimeSlicingSettings` gate with `Short`/`Medium`/`Long` intervals per resource claim ([DRA driver docs](https://dra-driver-nvidia-gpu.sigs.k8s.io/docs/guides/gpu-allocation/time-slicing/); [[GPU Cluster Infrastructure]]).
 - **Cooperative preemption in production kernels.** Cursor's Mixture-of-Kittens MoE training megakernel on GB300 NVL72 (Aug 2026) uses Cluster Launch Control so it can yield SMs to higher-priority streams such as FSDP all-gathers ([Cursor](https://cursor.com/blog/mixture-of-kittens); [[Work Stealing and Dynamic Load Balancing]]).
-- **Software preemption keeps getting faster.** Hummingbird (arXiv, Jan 2026) reports 139 µs average preemption delay on A100s and evaluates on H100 and L40S, and a November 2026 arXiv paper, *Berth: SLO-Preserving GPU Sharing Without New Preemption* (arXiv 2611.25091), argues from its title for scheduling around existing mechanisms instead; this run could not read it (arXiv rate limit), so its claims are not summarised here.
+- **Software preemption keeps getting faster.** Hummingbird (arXiv, Jan 2026) reports 139 µs average preemption delay on A100s and evaluates on H100 and L40S, and Berth (arXiv 2611.25091, Nov 2026) argues for scheduling around the existing time-slicer instead: it gates best-effort launches while a latency-critical request runs and shortens the best-effort context's slice to 500 µs, reporting 95.8% mean SLO attainment on an A100 against 97.9% running alone ([Berth](https://arxiv.org/pdf/2611.25091); [[Software GPU Schedulers for Multi-Tenant Inference]]).
 - **Partitioning instead of preemption.** For latency-critical work inside one process, the 2026 answer is still to reserve SMs with [[Green Contexts and SM Partitioning|green contexts]] rather than to preempt; CUDA 13.4 and 13.5 extended green contexts to multi-die Blackwell parts.
 
 ## ***Trade-offs & Open Problems***
@@ -337,7 +338,7 @@ AMD's equivalent of instruction-level preemption is **compute wave save restore 
 *Preemption trades throughput for responsiveness, and the price is set by how much on-chip state a GPU carries. The unsolved part is preemption inside one process, where today's AI workloads actually share the GPU.*
 
 - **State size grows every generation.** Bigger register files and shared memory, plus Blackwell's separate 256 KB Tensor Memory per SM ([[Blackwell Architecture]]), make each switch more expensive. Whether Tensor Memory is saved the same way is not documented publicly.
-- **Slices are coarse and opaque.** Millisecond slices are fine for desktops, not for microsecond inference SLOs. NVIDIA documents slice lengths for vGPU but not for bare-metal `compute-policy`, and descriptions disagree: Bakita and Anderson measured 1 to 2 ms, while the LithOS authors describe switches "every few hundred microseconds".
+- **Slices are coarse and opaque.** Millisecond slices are fine for desktops, not for microsecond inference SLOs. NVIDIA documents slice lengths for vGPU but not for bare-metal `compute-policy`, and descriptions disagree: Bakita and Anderson measured 1 to 2 ms, while the LithOS authors describe switches "every few hundred microseconds". Berth (Nov 2026) reports the driver's default compute slice as 2,048 µs, set per compute group through the `NVA06C_CTRL_CMD_SET_TIMESLICE` control, and measured a probe kernel's wait next to long kernels on an A100 at P99 1.62 ms, max 2.26 ms, with a switch of about 0.2 ms ([Berth](https://arxiv.org/pdf/2611.25091)).
 - **No priorities across contexts.** The runlist is round-robin. GCAPS had to patch about 300 lines of the Tegra driver to get priority-based preemption, with runlist update delays averaging 421 µs on Xavier NX and 783 µs on Orin Nano ([GCAPS](https://par.nsf.gov/servlets/purl/10527894)).
 - **No intra-process preemption.** The scheduler never takes back a running block within a context. Every fix (slicing, flags, CLC, green contexts) needs either a cooperative kernel or a reserved partition.
 - **Sharing modes cut both ways.** MPS and MIG remove time-slicing overhead but also remove the context switch that could rescue an inter-process wait. Under time-slicing, DCGM cannot attribute metrics to containers ([[MIG and MPS - Sharing a GPU]]).
@@ -368,6 +369,7 @@ AMD's equivalent of instruction-level preemption is **compute wave save restore 
 
 - [[MIG and MPS - Sharing a GPU]] — The sharing modes that replace or remove time-slicing.
 - [[Green Contexts and SM Partitioning]] — Reserving SMs inside one process instead of preempting.
+- [[Software GPU Schedulers for Multi-Tenant Inference]] — The research schedulers built on top of these mechanisms, compared.
 - [[Streams, Events and Async Execution]] — Stream priorities, which never preempt running blocks.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spin-waits need co-residency, and what preemption adds.
 - [[Cooperative Groups]] — Grid-wide barriers and cooperative launch under sharing.

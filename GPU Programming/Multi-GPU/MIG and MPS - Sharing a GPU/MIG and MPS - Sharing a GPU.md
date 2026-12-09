@@ -41,7 +41,7 @@ sources:
   - https://proceedings.mlr.press/v235/duan24a.html
   - https://arxiv.org/abs/2207.11428v1
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -326,6 +326,7 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 ---
 *The neighbours: how one GPU is scheduled internally, and how many GPUs talk to each other.*
 
+- [[Software GPU Schedulers for Multi-Tenant Inference]] — SLO-aware schedulers (Orion, Tally, LithOS, Berth, Prism) built on MPS and these sharing modes.
 - [[Occupancy and Latency Hiding]] — Why a small kernel leaves SMs idle, the reason sharing pays.
 - [[Streams, Events and Async Execution]] — Concurrency inside one context, the starting point for MPS.
 - [[GPU Memory Hierarchy]] — L2 and HBM, the resources only MIG partitions.
