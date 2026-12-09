@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://escholarship.org/content/qt3j76d3td/qt3j76d3td.pdf
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -460,3 +460,4 @@ Open problems:
 - [[Lock-Free Data Structures and Memory Ordering]] — Algorithms that need no scheduler fairness.
 - [[CPU Scheduling]] — Fair schedulers, the model GPUs do not provide.
 - [[GPU Preemption and Time-Slicing]] — What inter-process preemption can and cannot rescue for spin-waits.
+- [[Sparse Triangular Solve Kernels]] — Sync-free solves that spin on other blocks' rows, and the ticket fix applied to them.

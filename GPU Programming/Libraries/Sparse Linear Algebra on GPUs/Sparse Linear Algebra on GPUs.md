@@ -269,7 +269,7 @@ Solving $Lx = b$ row by row creates a dependency graph: $x_i$ needs every $x_j$ 
 - **Level scheduling.** An analysis phase groups rows into levels whose rows depend only on earlier levels; each level is one parallel step. Cheap to run, but deep, narrow dependency graphs leave the GPU idle and each level costs a synchronization.
 - **Synchronization-free.** One analysis pass counts each component's dependencies; the solve then lets each row spin on an in-degree counter that predecessors decrement with atomics, so no global barriers are needed ([Liu et al., 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf), [[CUDA Memory Model and Atomics]]).
 
-cuSPARSE exposes this as `SpSV` (one right-hand side) and `SpSM` (many), each split into analysis and solve calls so the analysis can be reused across solves. The main consumer is ILU/IC preconditioning, where the triangular solve is often replaced by Jacobi sweeps or approximate inverses instead; see [[Incomplete Factorization Preconditioners on GPUs]].
+cuSPARSE exposes this as `SpSV` (one right-hand side) and `SpSM` (many), each split into analysis and solve calls so the analysis can be reused across solves. Kernel design in depth (chains, thread vs warp per row, blocked and supernodal solves, multi-GPU, ALG2) is in [[Sparse Triangular Solve Kernels]]. The main consumer is ILU/IC preconditioning, where the triangular solve is often replaced by Jacobi sweeps or approximate inverses instead; see [[Incomplete Factorization Preconditioners on GPUs]].
 
 ### cuSPARSE and the Generic API
 
@@ -467,3 +467,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Krylov Solvers on GPUs]] — CG, GMRES and their preconditioners: the iterative solvers built on SpMV and SpTRSV.
 - [[Incomplete Factorization Preconditioners on GPUs]] — ILU/IC on GPUs, the main consumer of SpTRSV, and the iterative alternatives to it.
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling over CSR and the feature gathers that feed GNN SpMM.
+- [[Sparse Triangular Solve Kernels]] — SpTRSV in depth: level sets, sync-free counters, blocking, supernodes, SpSM and multi-GPU.

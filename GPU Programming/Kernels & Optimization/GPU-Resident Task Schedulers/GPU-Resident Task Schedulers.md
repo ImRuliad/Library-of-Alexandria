@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://arxiv.org/pdf/2604.07609
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -87,7 +87,7 @@ Three mismatches recur:
 | **Latency** | Each boundary pays launch, prologue and tail; tiny kernels are dominated by it | LLM decode at batch 1, where "each kernel launch typically incurs 5-10 μs of latency, while the fastest kernels may complete in 2 μs" ([Event Tensor](https://arxiv.org/html/2604.13327v1)) |
 | **Dynamism** | The graph's shape depends on data the CPU has not seen yet, so either the host waits for it or the graph is padded to the worst case | MoE routing, recursive algorithms, graph traversal, procedural geometry |
 
-The sparse triangular solve shows the cost of the barrier view clearly. A level-set solver groups rows into levels and runs a barrier between levels; on the `hollywood-2009` matrix that means 82,735 runtime synchronizations. Replacing the levels with per-row in-degree counters gave 2.69x on that matrix and 2.3x on average over cuSPARSE on a GTX Titan X, and the counter setup was on average 43.7x cheaper than cuSPARSE's level analysis ([Liu et al., Euro-Par 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf)). That is a GPU-resident task scheduler in miniature: the DAG is the matrix, the tasks are rows, and the "scheduler" is the order in which blocks are dispatched.
+The sparse triangular solve shows the cost of the barrier view clearly. A level-set solver groups rows into levels and runs a barrier between levels; on the `hollywood-2009` matrix that means 82,735 runtime synchronizations. Replacing the levels with per-row in-degree counters gave 2.69x on that matrix and 2.3x on average over cuSPARSE on a GTX Titan X, and the counter setup was on average 43.7x cheaper than cuSPARSE's level analysis ([Liu et al., Euro-Par 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf)). That is a GPU-resident task scheduler in miniature ([[Sparse Triangular Solve Kernels]]): the DAG is the matrix, the tasks are rows, and the "scheduler" is the order in which blocks are dispatched.
 
 The alternatives each cover part of the problem. [[CUDA Graphs]] remove CPU launch cost but keep kernel-granular barriers and a fixed shape (conditional nodes add loops and branches, not data-sized fan-out). [[Programmatic Dependent Launch]] overlaps one kernel's prologue with the previous one's tail. [[CUDA Dynamic Parallelism and Device Graph Launch|Device-side launch]] handles data-sized work but still costs microseconds per launch. A GPU-resident scheduler is what remains when tasks are too small and too dynamic for any of these.
 
@@ -414,3 +414,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Why dynamic task order can change floating-point results.
 - [[MIG and MPS - Sharing a GPU]] — Sharing that breaks the whole-GPU assumption.
 - [[GPU Memory Model Testing and Verification]] — Testing the ordering these runtimes depend on.
+- [[Sparse Triangular Solve Kernels]] — Sync-free SpTRSV and its successors: the matrix as a task DAG.

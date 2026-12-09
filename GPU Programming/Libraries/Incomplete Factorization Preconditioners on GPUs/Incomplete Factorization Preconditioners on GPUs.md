@@ -210,7 +210,7 @@ timeline
 
 ### Exact Route 1 - Level Scheduling
 
-The default in cuSPARSE, rocSPARSE and hipSPARSE. An analysis pass computes the level of each row (a breadth-first traversal of the dependency graph), then the solve launches one parallel step per level ([Naumov 2012](https://research.nvidia.com/sites/default/files/publications/nvr-2012-003.pdf)). Refinements:
+The default in cuSPARSE, rocSPARSE and hipSPARSE; the kernels themselves are covered in [[Sparse Triangular Solve Kernels]]. An analysis pass computes the level of each row (a breadth-first traversal of the dependency graph), then the solve launches one parallel step per level ([Naumov 2012](https://research.nvidia.com/sites/default/files/publications/nvr-2012-003.pdf)). Refinements:
 
 - **Chaining small levels.** Naumov's implementation groups levels into "chains", running small levels with a single-block kernel and large ones with a multi-block kernel ([Naumov 2012](https://research.nvidia.com/sites/default/files/publications/nvr-2012-003.pdf)). The benefit, as I read it, is that a run of tiny levels can then synchronize inside one block instead of paying a launch per level.
 - **Synchronization-free.** Each row waits on an in-degree counter that its predecessors decrement with atomics, so there are no global barriers, only fine-grained waiting ([[Sparse Linear Algebra on GPUs#Sparse Triangular Solve|SpTRSV]], [[CUDA Memory Model and Atomics]]). This removes the per-level launch cost but not the dependency chain itself.
@@ -472,3 +472,4 @@ Open problems:
 - [[Roofline Model and Arithmetic Intensity]] — Why the level-scheduled solve misses the bandwidth bound.
 - [[ROCm and HIP]] — rocSPARSE and hipSPARSE on AMD GPUs.
 - [[Unified Memory]] — hypre's host-setup ILU variants.
+- [[Sparse Triangular Solve Kernels]] — The exact solve in depth: level sets and chains, sync-free kernels, blocked and supernodal SpTRSV, SpSM.

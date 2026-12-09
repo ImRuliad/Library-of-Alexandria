@@ -345,7 +345,7 @@ The preconditioner usually decides both the iteration count and the time per ite
 | Jacobi (diagonal) | One elementwise multiply | Excellent | Weak; fuse it into the vector update |
 | Block-Jacobi | Small dense GEMVs, one per block | Very good | Blocks inverted up front with [[Batched Small-Matrix Linear Algebra\|batched]] kernels; see mixed precision below |
 | Polynomial (Chebyshev, GMRES polynomial) | A few extra SpMVs | Very good | Trades reductions for SpMVs; needs eigenvalue estimates or a setup run |
-| ILU / IC with exact triangular solves | Two sparse triangular solves | Poor | Level-set parallelism only; see [[Sparse Linear Algebra on GPUs#Sparse Triangular Solve\|SpTRSV]] and [[Incomplete Factorization Preconditioners on GPUs]] |
+| ILU / IC with exact triangular solves | Two sparse triangular solves | Poor | Level-set parallelism only; see [[Sparse Triangular Solve Kernels\|SpTRSV]] and [[Incomplete Factorization Preconditioners on GPUs]] |
 | ILU with iterative triangular solves (Jacobi sweeps, ISAI) | A few SpMVs | Good | Approximate the triangular solve; can fail on hard matrices ([[Incomplete Factorization Preconditioners on GPUs]]) |
 | [[Algebraic Multigrid on GPUs\|Algebraic multigrid (AMG)]] | SpMVs plus smoothers per level | Good on fine levels, latency-bound on coarse | AMGX, hypre BoomerAMG; best for elliptic PDEs |
 | Geometric multigrid with Gauss-Seidel | Triangular-like sweeps per level | Needs coloring | What HPCG uses |
@@ -493,3 +493,4 @@ Open problems:
 - [[Graph Analytics on GPUs]] — PageRank and power iteration, the same SpMV-plus-reduction loop.
 - [[AMD MI300A and APU Programming]] — The MI300A APU in El Capitan, and how its allocator choice sets solver bandwidth.
 - [[HPCG and HPG-MxP Optimization]] — What vendor HPCG codes change (multicolor Gauss-Seidel, ELL, overlap), HPG-MxP's rules, and how to read HPCG/HPL ratios.
+- [[Sparse Triangular Solve Kernels]] — Why the exact ILU/IC apply is latency-bound and the GPU kernels that attack it.
