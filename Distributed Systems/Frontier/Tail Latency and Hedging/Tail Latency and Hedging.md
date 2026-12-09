@@ -500,3 +500,4 @@ Open problems:
 - [[Collective Communication]] — Lockstep group operations where hedging cannot help and one straggler stalls everyone.
 - [[Asynchronous Consensus]] — QuePaxa applies hedging to consensus: backup proposers start after a delay instead of waiting on a timeout.
 - [[SSD Interference and Data Placement]] — Flash garbage collection as a tail-latency source, and how data placement reduces it.
+- [[Service Discovery]] — Client-side balancing, subsetting and the endpoint lists hedged requests choose from.

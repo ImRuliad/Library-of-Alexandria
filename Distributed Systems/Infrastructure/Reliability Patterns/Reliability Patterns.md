@@ -283,3 +283,4 @@ Open problems:
 - [[Rate Limiting]] — per-client quotas (token buckets, GCRA, distributed limiters, 429 and Retry-After), the client-contract side of overload control
 - [[KV Cache Serving as a Distributed Cache]] — a metastable loop measured in LLM agent serving: evictions cause misses that keep sessions alive, and KV-budget admission gets out of it
 - [[Database Admission Control]] — load shedding inside the database: CPU slots, LSM write tokens, epoch-LIFO and replication flow control
+- [[Service Discovery]] — Health checks that remove capacity, stale endpoint caches, and the DynamoDB DNS record that went empty.

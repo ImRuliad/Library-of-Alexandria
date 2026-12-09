@@ -188,7 +188,7 @@ flowchart LR
 | Controller | Assigner, several worldwide | Orchestrator + allocator, split across mini-SMs | Assigner, multi-tenant, one per region | One elected leader per namespace |
 | Server library | Slicelet | SM library (`add_shard`, `drop_shard`) | Slicelet | Executor |
 | Client library | Clerk (C++, Java, Go) | Service Router | Clerk | Spectator |
-| Distribution | Two-tier Distributor tree, pull model | Service discovery, multi-level tree | From the Assigner | Streamed from the controller |
+| Distribution | Two-tier Distributor tree, pull model | [[Service Discovery]], multi-level tree | From the Assigner | Streamed from the controller |
 | State store | Backend store; Chubby for leases | ZooKeeper | No ZooKeeper-style dependency | etcd |
 
 Sources: [Adya et al.](https://cs.ubc.ca/~andy/538w-2016/papers/osdi16-adya.pdf), [Shard Manager paper](https://research.facebook.com/file/245575980870853/Shard-Manager-A-Generic-Shard-Management-Framework-for-Geo-distributed-Applications.pdf), [Databricks](https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder), [Dicer README](https://github.com/databricks/dicer), [Uber](https://www.uber.com/blog/introducing-shard-manager/).
@@ -400,3 +400,4 @@ The same idea now hides inside managed systems. Elasticsearch Serverless (Decemb
 - [[Tail Latency and Hedging]] — Handling slow owners at request time.
 - [[Locality-Aware Data Placement]] — Akkio's µ-shards and other ways of placing data in the region that reads it.
 - [[Virtual Actors]] — Auto-sharding at one-object granularity: Orleans' per-grain directory, Dapr's hash ring and Durable Objects' single named instance.
+- [[Service Discovery]] — The discovery path that carries shard assignments to clients.

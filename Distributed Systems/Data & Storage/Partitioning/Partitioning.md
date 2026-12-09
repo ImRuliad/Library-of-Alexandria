@@ -423,7 +423,7 @@ flowchart LR
 - **CockroachDB:** the same idea with two levels of *meta ranges* (`meta1` → `meta2` → data); `meta1` is never split and its location is gossiped, and each node caches the `meta2` entries it has used ([CockroachDB docs](https://docs.cockroachlabs.com/docs/stable/architecture/distribution-layer.md)).
 - **Vitess:** VSchema, shard records and routing rules live in a global topology server and serving maps in a per-cell one, cached locally by VTGate ([Vitess cutover](https://vitess.io/docs/reference/vreplication/internal/cutover/)).
 - **DynamoDB:** routers once downloaded a table's whole routing table; a 99.75% cache hit rate hid cold-start spikes where metadata traffic reached 75% of request volume. The fix was MemDS, an in-memory metadata store; routers refresh asynchronously on every hit, so metadata load stays constant. Storage nodes remain authoritative and correct a router that guessed wrong ([Elhemali et al.](https://usenix.org/system/files/atc22-elhemali.pdf)).
-- **Shard Manager:** shard maps flow through service discovery to a client routing library ([Shard Manager paper](https://research.facebook.com/file/245575980870853/Shard-Manager-A-Generic-Shard-Management-Framework-for-Geo-distributed-Applications.pdf)).
+- **Shard Manager:** shard maps flow through [[Service Discovery|service discovery]] to a client routing library ([Shard Manager paper](https://research.facebook.com/file/245575980870853/Shard-Manager-A-Generic-Shard-Management-Framework-for-Geo-distributed-Applications.pdf)).
 
 The design rule that DynamoDB's story illustrates: a routing cache is fine, but the system must survive it being stale (the owner rejects or redirects) and survive it being empty (cold caches shouldn't stampede the metadata store). The metadata store itself is a [[Coordination Services|coordination service]] or a consensus log; [[Cluster Metadata and Routing]] covers how the map is stored, versioned and corrected in each system.
 
@@ -562,3 +562,4 @@ Open problems worth tracking:
 - [[Multi-Tenant Storage QoS]] — Token buckets and admission control for tenants sharing storage, DynamoDB alongside Ceph, CockroachDB and TiDB.
 - [[Global ID Generation]] — Picking keys that don't pile onto the last range: UUIDv4, bit-reversed sequences, AUTO_RANDOM and cached sequences.
 - [[Online Schema Change]] — The same copy, catch up, cut over pattern applied to schema changes (gh-ost, Spirit, Vitess).
+- [[Service Discovery]] — How shard maps and instance lists reach clients, as in Meta's ServiceRouter.

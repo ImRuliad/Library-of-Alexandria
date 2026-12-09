@@ -459,3 +459,4 @@ The same pattern one level up: pre-provisioned capacity in other regions and a t
 - [[Message Queues]] — Per-cell queues as an isolation boundary.
 - [[Databases on Object Storage]] — Single-zone storage tiers and the cross-zone replication they reintroduce.
 - [[Region Recovery and Dependency Cycles]] — Planned: bringing a whole region back from zero.
+- [[Service Discovery]] — xDS, Kubernetes PreferSameZone routing and the discovery failures behind zonal outages.

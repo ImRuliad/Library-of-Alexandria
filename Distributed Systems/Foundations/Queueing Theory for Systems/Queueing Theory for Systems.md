@@ -448,3 +448,4 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — Cells as bounded queues you can evacuate; headroom for losing a zone.
 - [[KV Cache Serving as a Distributed Cache]] — Little's law in closed-loop agent serving, and a renewal-law drain condition for prefix-cache collapse.
 - [[Database Admission Control]] — Multiprogramming limits, lock thrashing and per-resource admission queues inside databases.
+- [[Service Discovery]] — Where power-of-two-choices balancers get their endpoint lists, and server-reported load (ORCA, Uber, ServiceRouter).

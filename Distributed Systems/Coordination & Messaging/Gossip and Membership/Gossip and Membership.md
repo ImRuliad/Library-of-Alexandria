@@ -212,7 +212,7 @@ Everyone moves through the same sequence of membership views, which gossip alone
 
 - **HashiCorp memberlist:** SWIM plus Lifeguard underpins Consul, Nomad and Serf ([Lifeguard](https://arxiv.org/pdf/1707.00788)).
 - **Cassandra:** gossip plus phi accrual, with operators adding nodes one at a time; Murat's reading group noted bootstrapping 100 nodes this way can take hours ([Murat Demirbas on Rapid](https://muratbuffalo.blogspot.com/2020/05/stable-and-consistent-membership-at.html)).
-- **Fly.io Corrosion (October 2025 write-up):** SWIM membership plus [[CRDTs]] in SQLite (cr-sqlite) for global service discovery across thousands of workers, with no consensus and state converging in seconds. The cautionary tale: in September 2024 a bad update triggered a deadlock bug in Fly.io's proxies, and Corrosion spread it to every proxy within seconds, causing what Fly.io calls its worst outage. Fixes included watchdogs, Antithesis testing, checkpoint backups and splitting into regional clusters to limit blast radius ([Fly.io](https://fly.io/blog/corrosion)).
+- **Fly.io Corrosion (October 2025 write-up):** SWIM membership plus [[CRDTs]] in SQLite (cr-sqlite) for global [[Service Discovery|service discovery]] across thousands of workers, with no consensus and state converging in seconds. The cautionary tale: in September 2024 a bad update triggered a deadlock bug in Fly.io's proxies, and Corrosion spread it to every proxy within seconds, causing what Fly.io calls its worst outage. Fixes included watchdogs, Antithesis testing, checkpoint backups and splitting into regional clusters to limit blast radius ([Fly.io](https://fly.io/blog/corrosion)).
 
 ## ***Trade-offs & Open Problems***
 
@@ -269,3 +269,4 @@ Open problems:
 - [[Cluster Metadata and Routing]] — what replaces gossip as the source of truth for ownership (Cassandra's metadata log), and Redis Cluster's gossip plus redirects
 - [[Reconfiguration]] — authoritative membership changes in consensus groups, as opposed to gossip's failure detection
 - [[Virtual Actors]] — how membership detection speed sets the window for duplicate actor activations (Orleans)
+- [[Service Discovery]] — Membership turned into routable instance sets: DNS, registries, xDS and client-side balancing.
