@@ -476,5 +476,6 @@ Open problems:
 - [[Time and Clocks]] — The partly synchronized clocks epoch-LIFO relies on.
 - [[Hot Keys and Cache Stampedes]] — Single-key overload that admission control cannot fix.
 - [[Fair LLM Serving]] — The same admission and fairness problems with KV cache and tokens.
+- [[KV Cache Serving as a Distributed Cache]] — Admitting by the scarce resource (KV-cache budget) to break a metastable eviction loop in agent serving.
 - [[Agent-Level Scheduling for LLM Workloads]] — Scheduling whole programs of dependent calls, the LLM analog of epoch-LIFO's whole-transaction ordering.
 - [[CPU Scheduling]] — The OS scheduler that admission control works around.
