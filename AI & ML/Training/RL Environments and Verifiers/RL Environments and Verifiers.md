@@ -146,7 +146,7 @@ The words overlap in practice. This note uses them like this:
 | **Verifier** | Anything that judges whether an attempt is correct; the general term | A unit test suite; a trained model that scores math solutions |
 | **Rule-based verifier** | Deterministic code, no learned parts | Parse `\boxed{}` and compare with `math-verify`; run tests |
 | **Grader** | A product term for a scoring function, usually returning 0 to 1 | OpenAI's `string_check`, `text_similarity`, `score_model` and `python` graders ([OpenAI docs](https://developers.openai.com/api/docs/guides/graders)) |
-| **Reward model** | A learned model that outputs a score, usually trained on human preferences | The RLHF reward model in [[RL for Reasoning#RLHF with a Reward Model and PPO\|RLHF]] |
+| **Reward model** | A learned model that outputs a score, usually trained on human preferences | The RLHF reward model in [[RL for Reasoning#RLHF with a Reward Model and PPO\|RLHF]]; see [[Preference Optimization - RLHF and DPO\|Preference Optimization]] |
 | **LLM judge / rubric** | A general LLM prompted to score against criteria | Rubrics as Rewards (see [[RL for Reasoning#Rewards Beyond Verifiers\|Rewards Beyond Verifiers]]) |
 | **RLVR** | RL with *verifiable* rewards: rule-based checks, named in Tulu 3 (Nov 2024) | DeepSeek-R1's accuracy and format rewards |
 
@@ -459,6 +459,7 @@ Open problems:
 ---
 *Read RL for Reasoning first for the algorithms that consume these rewards; the rest cover what the environment loop runs on and what it trains.*
 
+- [[Preference Optimization - RLHF and DPO]] — Bradley-Terry and generative reward models, and the DPO stage that uses preference pairs instead of a verifier.
 - [[RL for Reasoning]] — The policy-gradient algorithms, reward design and reward-hacking results that environments feed.
 - [[Reasoning Models]] — Test-time verifiers, best-of-N and the reasoning models trained in these environments.
 - [[LLM Serving]] — The inference engines that generate rollouts, the slowest part of agentic RL.

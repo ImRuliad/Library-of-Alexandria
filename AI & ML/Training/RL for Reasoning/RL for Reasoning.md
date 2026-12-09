@@ -292,7 +292,7 @@ $$
 
 *In plain English: raise the probability of the preferred answer and lower the rejected one, each measured relative to the reference model, with $\beta$ controlling how far you may go. It is supervised learning on fixed preference pairs: no reward model, no sampling, no RL loop.*
 
-DPO became the default for cheap preference tuning, but it learns only from a fixed dataset of pairs. It cannot explore, so it is not what labs use to teach reasoning, where the point is for the model to find solutions nobody wrote down.
+DPO became the default for cheap preference tuning, but it learns only from a fixed dataset of pairs. Its derivation, variants (IPO, KTO, ORPO, SimPO) and failure modes are in [[Preference Optimization - RLHF and DPO]]. It cannot explore, so it is not what labs use to teach reasoning, where the point is for the model to find solutions nobody wrote down.
 
 #### **GRPO and Group-Relative Advantages**
 
@@ -503,6 +503,7 @@ Open problems:
 ## Related Notes
 
 - [[Reasoning Models]] — What RL-trained models do at inference: long chains of thought and test-time compute.
+- [[Preference Optimization - RLHF and DPO]] — Reward models, DPO and its variants: the preference stage that comes before RL with verifiers.
 - [[RL Environments and Verifiers]] — The tasks, sandboxes and verifiers that produce the rewards, and how they get hacked.
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch reward hacking, and why the monitor must stay out of the reward.
 - [[Distillation]] — How reasoning learned with RL is distilled into small models.
