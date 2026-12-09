@@ -365,7 +365,7 @@ The pattern for autumn 2026 launches on vLLM is day-0 support with a DSpark draf
 
 The 2026 shift is from drafters that generate one token per step to drafters that generate the whole block at once, removing the $\gamma c$ term in the speedup formula.
 
-- **DFlash (Feb 2026, ICML 2026):** a lightweight block-diffusion model drafts a block "in a single forward pass," conditioned on context features from the target. Over 6x lossless acceleration, up to 2.5x higher speedup than EAGLE-3 ([Chen, Liang, Liu](https://arxiv.org/abs/2602.06036)). Follow-ups include DFlash 2, supported in TensorRT-LLM.
+- **DFlash (Feb 2026, ICML 2026):** a lightweight block-diffusion model (see [[Diffusion Language Models]]) drafts a block "in a single forward pass," conditioned on context features from the target. Over 6x lossless acceleration, up to 2.5x higher speedup than EAGLE-3 ([Chen, Liang, Liu](https://arxiv.org/abs/2602.06036)). Follow-ups include DFlash 2, supported in TensorRT-LLM.
 - **P-EAGLE (Mar 2026):** EAGLE-style drafter that produces multiple draft tokens in one forward pass, merged into vLLM ([vLLM blog](https://vllm.ai/blog/tags/speculative-decoding)).
 - **PARD:** predicts all draft tokens in one pass using mask tokens ([TensorRT-LLM docs](https://nvidia.github.io/TensorRT-LLM/latest/features/speculative-decoding.html)).
 - **DSpark (Jul 2026, DeepSeek):** pure parallel drafts lose quality on later tokens, so DSpark pairs a parallel backbone with a light sequential module that models dependencies inside the block ("semi-autoregressive"), and adds **confidence-scheduled verification**: it estimates how likely each prefix is to survive and sets each request's verify length from that and the engine's throughput profile ([DSpark](https://huggingface.co/papers/2607.05147)).
@@ -452,6 +452,7 @@ Open problems:
 
 ## Related Notes
 
+- [[Diffusion Language Models]] — Block-diffusion drafters come from this family; full diffusion LMs drop autoregression altogether.
 - [[KV Cache]] — Verification reads the cache once for many tokens; rejected tokens' cache entries must be rolled back.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — The arithmetic-intensity argument for why scoring several tokens costs about one step.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill vs decode costs that speculation exploits.

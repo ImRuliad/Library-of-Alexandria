@@ -281,7 +281,7 @@ A curated, regularly updated paper list is [Awesome-Multi-Token-Prediction](http
 | Drafter quality ceiling | A depth-1 MTP module drafts one token well; dedicated block drafters now beat it in production | [DSpark](https://huggingface.co/papers/2607.05147), [vLLM recipe](https://recipes.vllm.ai/deepseek-ai/DeepSeek-V4.1-Flash) |
 | Not settled by [[Scaling Laws]] | No public scaling law yet says how much MTP is worth in compute-equivalent terms at frontier scale; evidence is ablations at one or two sizes | Inferred from the sources above |
 
-Open questions: whether MTP's quality gain survives once the drafting role is handed to a post-trained drafter (DeepSeek's V4.1 choice); whether the benefit is really "planning" or mostly a better-conditioned gradient (Huang et al. vs Teoh); and whether multi-token objectives help open-ended, creative generation, where Nagarajan et al. found teacherless and diffusion training more diverse and original than next-token training on small tasks ([Nagarajan et al., 2025](https://arxiv.org/abs/2504.15266)).
+Open questions: whether MTP's quality gain survives once the drafting role is handed to a post-trained drafter (DeepSeek's V4.1 choice); whether the benefit is really "planning" or mostly a better-conditioned gradient (Huang et al. vs Teoh); and whether multi-token objectives help open-ended, creative generation, where Nagarajan et al. found teacherless and [[Diffusion Language Models|diffusion]] training more diverse and original than next-token training on small tasks ([Nagarajan et al., 2025](https://arxiv.org/abs/2504.15266)).
 
 ## ***Resources***
 ---
@@ -321,6 +321,7 @@ Open questions: whether MTP's quality gain survives once the drafting role is ha
 ---
 *Read Speculative Decoding next for how the MTP heads are used at inference; the rest cover the model parts MTP attaches to and the training stages it spans.*
 
+- [[Diffusion Language Models]] — The non-autoregressive way to emit several tokens per pass.
 - [[Speculative Decoding]] — The draft-then-verify loop, acceptance maths, and the production drafters (EAGLE, DFlash, DSpark) MTP competes with.
 - [[Transformer]] — The trunk, causal masking and teacher forcing that MTP changes only at the output.
 - [[Tokenization and Embeddings]] — The shared embedding and output head the MTP module reuses, and why byte-level models favour larger $n$.

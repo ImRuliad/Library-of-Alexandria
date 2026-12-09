@@ -365,7 +365,7 @@ flowchart LR
 | H-Net | Jul 2025 | Learned end to end ("dynamic chunking") | One-stage byte H-Net beats a compute- and data-matched BPE Transformer; multi-stage matches a token model twice its size; nearly 4x data efficiency on DNA; bigger gains for Chinese and code ([Hwang, Wang & Gu](https://arxiv.org/abs/2507.07955)) |
 | Bolmo (Ai2) | Dec 2025 | Non-causal boundary predictor with one byte of lookahead | "Byteifies" the Olmo 3 7B backbone with about 49B tokens of extra training; close to subword Olmo 3 7B overall, nearly 20 points better on character benchmarks; decodes about 125 vs 150 bytes per second ([Ai2](https://allenai.org/blog/bolmo)) |
 | ByteFlow | Mar 2026, ICLR 2026 | Coding rate of latent representations, Top-K for a static graph | Beats BPE Transformers and earlier byte models (no numbers in abstract) ([Deng et al.](https://arxiv.org/abs/2603.03583)) |
-| Fast BLT (Meta FAIR) | May 2026 | BLT patching; faster byte decoder | Byte-by-byte decoding is memory-bound; diffusion block decoding and self-speculation cut estimated memory-bandwidth cost by over 50%, up to 77% with no task loss (BLT-S) ([Kallini et al.](https://arxiv.org/html/2605.08044v1)) |
+| Fast BLT (Meta FAIR) | May 2026 | BLT patching; faster byte decoder | Byte-by-byte decoding is memory-bound; [[Diffusion Language Models\|diffusion]] block decoding and self-speculation cut estimated memory-bandwidth cost by over 50%, up to 77% with no task loss (BLT-S) ([Kallini et al.](https://arxiv.org/html/2605.08044v1)) |
 
 The October 2026 scaling study (East China Normal and Fudan, 200M to 3B) gives the clearest picture so far: at equal training compute, subword models are *always* better, but byte models reach lower bits-per-byte at equal parameter count, prefer smaller models with up to 3.2x more bytes per parameter, and lead on fine-grained tasks at every scale (CUTE 99.93 vs 80.83 at 3B). Byte drafts gave 3.4x more accepted tokens in speculative decoding than subword drafts ([Wang et al., Oct 2026](https://arxiv.org/html/2610.05978v1)).
 
@@ -428,6 +428,7 @@ The October 2026 scaling study (East China Normal and Fudan, 200M to 3B) gives t
 
 ## Related Notes
 
+- [[Diffusion Language Models]] — Diffusion block decoding, used by Fast BLT for bytes.
 - [[Transformer]] — The architecture whose input embedding and output head this note describes.
 - [[Scaling Laws]] — Why loss constants depend on the tokenizer, and why counting embedding parameters skewed Kaplan's exponents.
 - [[Positional Encoding]] — Position information added to or rotated into the token embeddings.
