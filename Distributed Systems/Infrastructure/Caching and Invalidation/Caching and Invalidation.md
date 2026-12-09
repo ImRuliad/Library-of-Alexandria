@@ -33,7 +33,7 @@ sources:
   - https://kubernetes.io/blog/2026/04/28/kubernetes-v1-36-staleness-mitigation-for-controllers/
   - https://dev.to/readyset/october-product-update-2026-2mhm
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -315,7 +315,7 @@ The same idea now appears in Kubernetes: controllers read from informer caches t
 - **Polaris (Meta, 2022).** "Pretends to be a cache server and receives cache invalidation events," then queries cache replicas as a client. A stale answer is rechecked at timescales such as one, five or ten minutes and reported only if still stale, and the expensive database check is deferred until then, which bounds database load. A flag shows whether the cache server has processed the invalidation, separating lag from true inconsistency. *Consistency tracing* logs cache mutations only in the short window where writes and fills race, which is how on-call engineers found the version-4 bug in "less than 30 minutes" ([Meta, 2022](https://engineering.fb.com/2022/06/08/core-infra/cache-made-consistent/)).
 - **Uber.** First *Compare Cache*, which shadows reads against the database and reported the cache "99.99% consistent" after Flux invalidation ([Uber, 2024](https://www.uber.com/us/en/blog/how-uber-serves-over-40-million-reads-per-second-using-an-integrated-cache)); then *Cache Inspector*, a second Flux pipeline with a one-minute induced delay that compares binlog values to cached values and exports per-table mismatch rates and a staleness histogram ([Uber, 2025](https://www.uber.com/us/en/blog/how-uber-serves-over-150-million-reads/)).
 
-Both are drift detectors for one kind of derived data; the general problem is planned as [[Drift Detection for Derived Data]].
+Both are drift detectors for one kind of derived data; the general problem, and the other detector families, are in [[Drift Detection for Derived Data]].
 
 ## ***Where It Is Now***
 ---
@@ -396,7 +396,7 @@ Open problems:
 - [[Time and Clocks]] — Monotonic commit timestamps as cache versions.
 - [[Reliability Patterns]] — Look-aside caches in metastable failures.
 - [[RDMA and Datacenter Transports]] — One-sided reads that let replicas share one logical cache.
-- [[Drift Detection for Derived Data]] — Planned: Polaris-style checks generalized to views and indexes.
+- [[Drift Detection for Derived Data]] — Polaris-style checks alongside snapshot diffs, bisection and scrutiny jobs for views, indexes and migrations.
 - [[Deterministic Simulation Testing]] — Finding fill-versus-invalidation interleavings before production.
 - [[Page Cache and Memory Reclaim]] — The OS's write-back cache, the same pattern on one machine.
 - [[KV Cache]] — Caching in LLM serving, where entries are reused prefixes rather than rows.

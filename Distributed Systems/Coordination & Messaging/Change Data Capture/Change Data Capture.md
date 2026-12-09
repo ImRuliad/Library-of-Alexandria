@@ -40,7 +40,7 @@ sources:
   - https://confluent.io/blog/tableflow-is-now-generally-available
   - https://opensource.googleblog.com/2025/08/whats-new-in-iceberg-v3.html
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -489,3 +489,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Materialized Views and Derived Data]] — Server-maintained views, incremental view maintenance, and why async views drift.
 - [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.
 - [[Caching and Invalidation]] — CDC as the invalidation source for caches: mcsqueal, TAO's replication stream, Uber's Flux and markers.
+- [[Drift Detection for Derived Data]] — Checking that CDC-fed copies still match the source: delayed rechecks, snapshot diffs, DMS validation.

@@ -43,7 +43,7 @@ sources:
   - https://materialize.com/docs/reference/isolation-level/
   - https://scattered-thoughts.net/writing/internal-consistency-in-streaming-systems/
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -261,7 +261,7 @@ In May 2025 Runtian Liu proposed **CEP-48: First-Class Materialized View Support
 - **Different sort orders.** The proposal's answer was that base and view are "not two unordered sets, but rather two sets ordered by different keys": snapshot both, build [[Anti-Entropy and Repair|Merkle trees]] over the view's token ranges by scanning both, and rebuild only mismatched ranges, at the cost of temporary disk and more trees ([dev list](https://go.mail-archive.com/dev@cassandra.apache.org/msg25900.html)).
 - **Outcome.** By July 31 2025 the author had "removed the repair section and added a backfill section", calling repair "a highly complex and still largely theoretical challenge" for a future CEP, and retitled it around consistency, reliability and backfill ([dev list](https://go.mail-archive.com/dev@cassandra.apache.org/msg26320.html)). A September 2025 dev-list summary reports "The vote for this CEP has passed" ([summary](https://go.mail-archive.com/dev@cassandra.apache.org/msg26546.html)).
 
-So the hot path is being hardened, and the drift detector everyone wanted is still unbuilt. The [[Secondary Indexes]] note reaches the same conclusion from the index side.
+So the hot path is being hardened, and the drift detector everyone wanted is still unbuilt ([[Drift Detection for Derived Data]] covers the detectors that do exist elsewhere). The [[Secondary Indexes]] note reaches the same conclusion from the index side.
 
 ### Insert Triggers: ClickHouse
 
@@ -323,7 +323,7 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 | Dataflow engine | Engine-side, off the write path | Consistent timestamps (Materialize, Feldera) or eventual (many stream processors) | Low if the engine is deterministic and replays from a log |
 | Declared lag (Snowflake, BigQuery, Enzyme) | Batch, scheduled | Consistent snapshot within the lag | Low; full refresh is the fallback |
 
-- **Detecting drift across key orders.** Comparing base and view needs either a full scan of both or a hash structure that can be maintained under two partitionings. CEP-48's Merkle-over-view-ranges design is the most concrete public attempt, and it was deferred. [[Set Reconciliation]] techniques that work on unordered sets are a possible direction; nobody has shown them on views at Cassandra scale.
+- **Detecting drift across key orders.** Comparing base and view needs either a full scan of both or a hash structure that can be maintained under two partitionings. CEP-48's Merkle-over-view-ranges design is the most concrete public attempt, and it was deferred ([[Drift Detection for Derived Data#Comparing Across Key Orders|Comparing Across Key Orders]]). [[Set Reconciliation]] techniques that work on unordered sets are a possible direction; nobody has shown them on views at Cassandra scale.
 - **Operators that don't incrementalize.** Median, `EXCEPT`, `MIN` under deletes and non-deterministic functions push engines back to full recompute. Cost-based switching (Snowflake `ADAPTIVE`, Enzyme) hides this but doesn't remove it; a large backfill still costs a full rebuild.
 - **State size.** A join view keeps both inputs. Noria-style partial state, and RisingWave keeping its state in object storage ([[Stream Processing]]), bound memory at the cost of slow first reads.
 - **Schema changes to views.** BigQuery won't let you change a view's query after creation ([docs](https://docs.cloud.google.com/bigquery/docs/materialized-views-intro)); most engines rebuild. Changing a view without a full backfill is the view-side version of [[Online Schema Change]].
@@ -377,6 +377,7 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 - [[Isolation Testing]] — Checking consistency claims like those above.
 - [[Distributed Transactions]] — What in-transaction view maintenance costs across shards.
 - [[Set Reconciliation]] — Efficient set comparison, a possible route to view repair.
+- [[Drift Detection for Derived Data]] — How to notice a view, index or cache has drifted: snapshot diffs, two-way scrutiny, sampling.
 - [[Caching and Invalidation]] — Caches as unmanaged materialized views: look-aside races, CDC invalidation, markers and read-your-writes.
 - [[Incremental Computation]] — The general theory, including DBSP.
 - [[Incremental Datalog and Differential Dataflow]] — Recursive views: DRed, differential dataflow, DBSP.

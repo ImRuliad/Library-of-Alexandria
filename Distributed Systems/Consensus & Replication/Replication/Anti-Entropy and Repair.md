@@ -38,7 +38,7 @@ sources:
   - https://forum.scylladb.com/t/release-scylladb-2026-1/5327
   - https://release-catalog.apache.org/cassandra/5.0.8/index.html
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -439,7 +439,9 @@ Open problems worth tracking:
 - ScyllaDB: [incremental repair](https://docs.scylladb.com/manual/stable/features/incremental-repair.html), [automatic repair](https://docs.scylladb.com/manual/stable/features/automatic-repair.html), [2026.1 release notes](https://forum.scylladb.com/t/release-scylladb-2026-1/5327).
 - Riak: [active anti-entropy](https://docs.riak.com/riak/kv/2.1.3/learn/concepts/active-anti-entropy), [TicTac AAE](https://www.tiot.jp/riak-docs/riak/kv/3.2.3/using/cluster-operations/tictac-active-anti-entropy).
 
-## Related Notes
+## ***Related Notes***
+---
+*Repair sits between replication, which creates the copies, and the tools that compare data in other shapes; these are its closest neighbours.*
 
 - [[Replication]] — Dynamo-style quorums, sloppy quorums and why replicas diverge in the first place.
 - [[Gossip and Membership]] — Demers' anti-entropy and rumor mongering, and their convergence math.
@@ -460,3 +462,4 @@ Open problems worth tracking:
 - [[Deterministic Simulation Testing]] — Finding repair bugs that need rare timings.
 - [[Set Reconciliation]] — IBLTs, BCH sketches, Rateless IBLTs and range-based reconciliation as alternatives to Merkle trees.
 - [[Materialized Views and Derived Data]] — Why repairing an asynchronous view needs more than base-table repair: orphaned view rows.
+- [[Drift Detection for Derived Data]] — Comparing a source with copies in a different key order, shape or system, where Merkle-tree repair doesn't apply.

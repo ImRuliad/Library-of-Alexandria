@@ -36,7 +36,7 @@ sources:
   - https://www.mongodb.com/docs/manual/tutorial/maintain-uniqueness-in-sharded-clusters/
   - https://docs.citusdata.com/en/v12.0/faq/faq.html
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -381,7 +381,7 @@ Notable recent moves (dates from each vendor's own docs or announcements):
 
 Open problems:
 
-- **Repairing asynchronous indexes.** Base and index are partitioned by different keys, so you cannot compare them range by range; a full comparison is a cluster-wide join. Cassandra's materialized views have stalled on this for years ([[Materialized Views and Derived Data]]).
+- **Repairing asynchronous indexes.** Base and index are partitioned by different keys, so you cannot compare them range by range; a full comparison is a cluster-wide join. Cassandra's materialized views have stalled on this for years ([[Materialized Views and Derived Data]]). Phoenix's scrutiny and IndexTool verification jobs are the main public examples of doing it anyway ([[Drift Detection for Derived Data#Two-Way Scrutiny for Indexes and Views|Two-Way Scrutiny]]).
 - **Write amplification with many indexes.** Every transactional index adds partitions to the commit. Wide tables with 10 indexes turn single-row updates into 10-plus-partition transactions; deterministic and batched designs ([[Deterministic Transactions]]) may lower the per-index cost.
 - **Low-cardinality and hot index values.** An index on `status` with three values puts every write for `status = 'active'` on one index partition: a [[Hot Keys and Cache Stampedes|hot key]] the base table never had. Global indexes need the same salting and splitting tricks as base data ([[Partitioning]]).
 - **Index lag you can see.** Asynchronous indexes rarely expose *how* stale they are; read-your-writes through a GSI is not available, and applications discover lag by surprise ([[Consistency Models]]).
@@ -443,3 +443,4 @@ Open problems:
 - [[Lakehouse Table Formats]] — File-level statistics instead of secondary indexes.
 - [[Global ID Generation]] — Primary-key choice (sequential, Snowflake, UUIDv4, UUIDv7) and how it shapes index locality and hotspots.
 - [[Online Schema Change]] — The full F1 protocol for index builds and other DDL, plus MySQL and Postgres online DDL tools.
+- [[Drift Detection for Derived Data]] — Checking an index against its table in both directions: missing entries and orphans.

@@ -38,7 +38,7 @@ sources:
   - https://cdn.jsdelivr.net/gh/xataio/pgroll@main/README.md
   - https://www.martinfowler.com/bliki/ParallelChange.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -441,3 +441,4 @@ Open problems:
 - [[LSM Trees]] — Why ingesting pre-sorted SSTs is the fast path for index backfills.
 - [[Lakehouse Table Formats]] — Schema evolution in table formats downstream.
 - [[Materialized Views and Derived Data]] — Backfilling views, and why changing a view's query usually means a rebuild.
+- [[Drift Detection for Derived Data]] — Verifying a copy before cut-over: VDiff, Ghostferry's verifiers, pt-table-checksum.
