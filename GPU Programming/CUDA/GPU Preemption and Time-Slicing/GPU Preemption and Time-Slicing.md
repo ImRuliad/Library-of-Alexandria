@@ -126,6 +126,7 @@ Bakita and Anderson reverse-engineered how NVIDIA GPUs pick the next piece of wo
 - A **Time-Slice Group (TSG)** wraps all of one context's channels together with its context state. One process's CUDA context is one TSG.
 - A **runlist** is the list of TSGs the hardware may schedule on an engine. "The GPU globally round-robin timeslices across tasks' TSGs," and within the active TSG all channels are scanned for pending commands.
 - Only one TSG is active per engine at a time. That is the hardware reason two processes' kernels never overlap without MPS ([MPS architecture](https://docs.nvidia.com/deploy/mps/latest/architecture.html)).
+- How work gets into a channel (pushbuffers, GPFIFO entries, doorbells), the runlist format and the timeslice encoding are covered in [[GPU Host Interface - Channels, Pushbuffers and Runlists]].
 
 ```mermaid
 block-beta
@@ -369,6 +370,7 @@ AMD's equivalent of instruction-level preemption is **compute wave save restore 
 
 - [[MIG and MPS - Sharing a GPU]] — The sharing modes that replace or remove time-slicing.
 - [[Green Contexts and SM Partitioning]] — Reserving SMs inside one process instead of preempting.
+- [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — Channels, doorbells and the runlist format underneath time-slicing.
 - [[Software GPU Schedulers for Multi-Tenant Inference]] — The research schedulers built on top of these mechanisms, compared.
 - [[Streams, Events and Async Execution]] — Stream priorities, which never preempt running blocks.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spin-waits need co-residency, and what preemption adds.

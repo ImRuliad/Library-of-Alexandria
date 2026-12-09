@@ -18,7 +18,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
   - https://docs.pytorch.org/devlogs/eager/2026-09-29-cross-stream-memory-without-record-stream/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -364,6 +364,7 @@ Open problems:
 ---
 *The notes this one builds on or feeds into, each with what it adds.*
 
+- [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — How streams map onto hardware channels, and why more streams than channels serialize.
 - [[CUDA Programming Model]] — Kernels, grids and the host/device split that streams schedule.
 - [[CUDA Graphs]] — Capture a stream's work once and replay it with one launch.
 - [[Programmatic Dependent Launch]] — Letting the next kernel in a stream start before the current one ends.

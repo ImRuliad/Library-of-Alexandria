@@ -145,7 +145,7 @@ Occupancy queries respect the partition: `cudaOccupancyMaxPotentialClusterSize` 
 
 ### Work Queues - The Second Shared Resource
 
-SMs are not the only thing two streams share. Streams map onto a limited number of hardware *work queues* (channels), sized by `CUDA_DEVICE_MAX_CONNECTIONS`. If two green contexts' streams land on the same queue, their kernels can serialize even though they own different SMs.
+SMs are not the only thing two streams share. Streams map onto a limited number of hardware *work queues* (channels), sized by `CUDA_DEVICE_MAX_CONNECTIONS`. If two green contexts' streams land on the same queue, their kernels can serialize even though they own different SMs ([[GPU Host Interface - Channels, Pushbuffers and Runlists]] explains channels and false dependencies).
 
 CUDA 13.1 added a work-queue resource you can put into the descriptor ([13.1.2 driver API](https://docs.nvidia.com/cuda/archive/13.1.2/cuda-driver-api/group__CUDA__GREEN__CONTEXTS.html)):
 
@@ -384,6 +384,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 ---
 *The scheduling and sharing notes this one sits between.*
 
+- [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — Work queues as hardware channels; what limits concurrent streams.
 - [[Software GPU Schedulers for Multi-Tenant Inference]] — Research schedulers that use SM partitions, slicing and feed control to protect inference SLOs.
 - [[MIG and MPS - Sharing a GPU]] — Multi-process sharing; green contexts are the in-process member of the family.
 - [[Streams, Events and Async Execution]] — Streams, priorities and why priorities do not reserve SMs.

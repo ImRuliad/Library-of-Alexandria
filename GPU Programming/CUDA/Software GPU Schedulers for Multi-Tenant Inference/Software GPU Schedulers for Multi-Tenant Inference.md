@@ -377,6 +377,7 @@ LithOS lists "cooperative and persistent kernels can't be sliced" as a limitatio
 ---
 *The hardware mechanisms these schedulers build on, and the serving systems they protect.*
 
+- [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — The runlists and channels these schedulers rewrite or throttle.
 - [[GPU Preemption and Time-Slicing]] — The hardware time-slicer, context-switch costs and the first comparison of software preemption.
 - [[MIG and MPS - Sharing a GPU]] — The sharing modes these schedulers sit on top of.
 - [[Green Contexts and SM Partitioning]] — Static SM reservation inside one process.

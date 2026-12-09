@@ -326,6 +326,7 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 ---
 *The neighbours: how one GPU is scheduled internally, and how many GPUs talk to each other.*
 
+- [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — TSGs, runlists and MPS clients as subcontexts in one TSG.
 - [[Software GPU Schedulers for Multi-Tenant Inference]] — SLO-aware schedulers (Orion, Tally, LithOS, Berth, Prism) built on MPS and these sharing modes.
 - [[Occupancy and Latency Hiding]] — Why a small kernel leaves SMs idle, the reason sharing pays.
 - [[Streams, Events and Async Execution]] — Concurrency inside one context, the starting point for MPS.
