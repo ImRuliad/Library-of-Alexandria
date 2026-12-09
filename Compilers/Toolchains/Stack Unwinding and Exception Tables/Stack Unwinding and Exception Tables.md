@@ -404,7 +404,7 @@ A profiler, unlike an exception, needs only the chain of return addresses, needs
 | Frame pointers | Follow the `rbp` chain in the kernel | 1 to 2% at run time in most measurements; breaks at any frame built without them; wrong in prologues and epilogues |
 | DWARF | perf copies a slice of the user stack per sample and unwinds it later with `.eh_frame` | High overhead and large samples; unsuited to busy servers, especially JIT runtimes |
 | Hardware branch records (Intel LBR) | Read the CPU's record of recent calls | 16 or 32 entries deep, so no full stacks |
-| Runtime-specific eBPF walkers | Read the interpreter's or VM's own frame structures | Brittle across runtime versions |
+| Runtime-specific eBPF walkers ([[eBPF Whole-System Profilers]]) | Read the interpreter's or VM's own frame structures | Brittle across runtime versions |
 | ORC / SFrame | Small per-pc tables a kernel can read | ORC works for the kernel today; SFrame for user space is still landing |
 | Shadow stacks | Read the hardware's return-address stack (Intel CET, AMD) | Possible future source of stacks |
 
@@ -530,3 +530,4 @@ Open problems:
 - [[Debug Information and DWARF]] — Planned: the rest of DWARF, of which CFI is one part.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: hardware return-address stacks as a future source of stack traces.
 - [[Precise Hardware Sampling]] — LBR, BRBE and LBR call-stack mode, and why branch records are shallow.
+- [[eBPF Whole-System Profilers]] — `.eh_frame` compiled into BPF-searchable stack-delta tables, plus runtime-specific walkers.

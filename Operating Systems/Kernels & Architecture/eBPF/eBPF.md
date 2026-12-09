@@ -340,3 +340,4 @@ Open problems worth tracking:
 - [[Rust in the Linux Kernel]] — Safe Rust as an alternative to bytecode verification.
 - [[Formally Verified OS Components]] — Proving the verifier and JITs correct.
 - [[Kernel Observability and Tracing]] — The tracepoints, kprobes, perf events and ring buffers that BPF tracing programs attach to, and when to use ftrace or perf instead.
+- [[eBPF Whole-System Profilers]] — BPF profilers that unwind native, Java, Python, JavaScript and .NET stacks for every process on a host.
