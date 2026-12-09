@@ -90,7 +90,7 @@ Airbnb's 2013 write-up is a clean list of the three obvious fixes and why each d
 | A central load balancer | "A big fat point of failure", which itself still needs discovery (usually DNS) |
 | A registry library in every app (ZooKeeper) | Needs a client per language; their Ruby ZooKeeper client caused outages when ZooKeeper was down; off-the-shelf software can't use it |
 
-So discovery is really two questions. *Who is up?* is a membership problem (see [[Gossip and Membership]]). *Who should get this request?* is a load-balancing problem (see [[Queueing Theory for Systems]]). Every design below answers both, at different places and with different staleness.
+So discovery is really two questions. *Who is up?* is a membership problem (see [[Gossip and Membership]]). *Who should get this request?* is a load-balancing problem (see [[Load Balancing]] and [[Queueing Theory for Systems]]). Every design below answers both, at different places and with different staleness.
 
 It differs from [[Cluster Metadata and Routing]] in granularity. That note covers *which node owns key range K* inside one storage system; this one covers *which instances of service S exist and are healthy*, across a whole fleet. The two meet in systems like ServiceRouter, which carry shard maps through the discovery path.
 
@@ -266,7 +266,7 @@ Each response is acknowledged with the `version_info` the client is now using an
 
 ### Client-Side Load Balancing and Subsetting
 
-Once the caller has the endpoint list, it still has to pick one per request.
+Once the caller has the endpoint list, it still has to pick one per request. The algorithms in general (L4 versus L7, consistent hashing, least-request) belong to [[Load Balancing]]; this section covers what changes when the caller does the picking.
 
 - **Power of two choices.** Sample two endpoints, send to the less loaded. The math is in [[Queueing Theory for Systems#Load Balancing, the Power of Two Choices|Queueing Theory for Systems]], and Google's Prequal variant is in [[Tail Latency and Hedging]].
 - **Whose load?** A caller sees only its own outstanding requests, a small slice of each server's load. gRPC's weighted round robin therefore "weights backends purely by the CPU utilization and request rate reported by the endpoint," because client-side tracking would give "incorrect weights" ([A58 discussion, Feb 2023](https://groups.google.com/g/grpc-io/c/p18GXTlDapM)). Servers report through ORCA, per query in trailers or out of band on a stream ([gRPC docs](https://grpc.io/docs/guides/custom-backend-metrics)). Uber's Assisted Load Balancing does the same with concurrent-request counts in response headers, and cut P99 CPU utilization by 12% on average, over 30% for some services ([Uber, Mar 2024](https://www.uber.com/en-GB/blog/load-balancing-handling-heterogeneous-hardware/)).
@@ -293,7 +293,7 @@ ServiceRouter (SR) is the most complete published system that merges discovery, 
 - The Endpoints API is deprecated (1.33); EndpointSlices are the only API new Service features support ([Kubernetes](https://kubernetes.io/blog/2025/04/24/endpoints-deprecation/)).
 - `PreferSameZone` and `PreferSameNode` traffic distribution are stable as of 1.35 ([KEP-3015](https://www.kubernetes.dev/resources/keps/3015/)).
 - kube-proxy's IPVS backend was deprecated in 1.35; on November 16, 2026 SIG Network announced its removal in Kubernetes 1.40, recommending the nftables backend (GA in 1.33), because the kernel IPVS API "has turned out to be a bad match for the Kubernetes Services API" ([Kubernetes, Nov 2026](https://kubernetes.io/blog/2026/11/16/ipvs-removal/)).
-- Gateway API mesh support (routes whose parent is a Service rather than a Gateway) has been stable since v1.1 in May 2024 ([Istio](https://istio.io/latest/blog/2024/gateway-mesh-ga/)). Gateway API [v1.5](https://kubernetes.io/blog/2026/04/21/gateway-api-v1-5/) (April 2026) moved more features to stable, and [v1.6](https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/) (August 2026) graduated TCPRoute and UDPRoute to the Standard channel.
+- Gateway API mesh support (routes whose parent is a Service rather than a Gateway) has been stable since v1.1 in May 2024 ([Istio](https://istio.io/latest/blog/2024/gateway-mesh-ga/)). Gateway API [v1.5](https://kubernetes.io/blog/2026/04/21/gateway-api-v1-5/) (April 2026) moved more features to stable, and [v1.6](https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/) (released June 30, 2026) graduated TCPRoute and UDPRoute to the Standard channel.
 
 **Meshes without sidecars.** Istio's ambient mode went GA in v1.24 on November 7, 2024: a per-node ztunnel for L4 and mTLS, and optional per-namespace or per-service waypoint proxies for L7, with claimed resource savings that "can exceed 90%" in some cases ([Istio](https://istio.io/blog/2024/ambient-reaches-ga/)). With Meta's library-first design and proxyless gRPC, the direction is clear: fewer per-pod proxies, discovery data delivered by xDS either way.
 
@@ -374,6 +374,7 @@ Both incidents share a shape with Eureka's self-preservation rule pointing the o
 - [[Cluster Metadata and Routing]] — Shard maps inside storage systems, and the full analysis of the DynamoDB DNS race.
 - [[Gossip and Membership]] — SWIM, failure detection and Fly.io's gossip-based global discovery.
 - [[Coordination Services]] — Chubby, ZooKeeper and etcd, the stores behind many registries.
+- [[Load Balancing]] — The balancing algorithms themselves: L4 versus L7, least-request, consistent hashing.
 - [[Queueing Theory for Systems]] — The power of two choices behind most client-side balancers.
 - [[Tail Latency and Hedging]] — Prequal, hedging and adaptive replica selection.
 - [[Zonal Isolation and Cell-Based Architecture]] — Zone-aware routing, cell isolation and Slack's xDS drains.
