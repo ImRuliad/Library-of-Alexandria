@@ -418,4 +418,4 @@ Open problems:
 - [[4. Master Operation]] — GFS re-replication, the repair path after a checksum mismatch.
 - [[Crash Consistency]] — Planned: fsync semantics and torn writes, the ordering half of storage correctness.
 - [[Durability Modeling]] — Planned: how scrub intervals and repair windows set durability.
-- [[SSD Interference and Data Placement]] — Planned: SSD internals that shape latent errors and scrub cost.
+- [[SSD Interference and Data Placement]] — SSD garbage collection, write amplification and FDP placement on drives shared by many tenants.

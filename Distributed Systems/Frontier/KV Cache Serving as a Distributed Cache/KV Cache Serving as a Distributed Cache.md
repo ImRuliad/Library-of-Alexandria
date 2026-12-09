@@ -418,3 +418,4 @@ Open problems:
 - [[Tail Latency and Hedging]] — Tail TTFT when requests land on cold engines.
 - [[GPU Cluster Infrastructure]] — The fleets these caches run on.
 - [[In-Network Computing]] — Switch-resident caches for hot keys, another place to put a cache.
+- [[SSD Interference and Data Placement]] — Write amplification when KV cache tiers spill to local flash, and LMCache's FDP write-stream RFC.

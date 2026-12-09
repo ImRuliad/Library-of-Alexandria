@@ -113,7 +113,7 @@ Dean and Barroso list where component-level variability comes from ([CACM 2013](
 - **Global resource sharing:** switches, shared file systems.
 - **Maintenance:** data reconstruction, log compaction ([[LSM Trees]]), garbage collection.
 - **Queueing** in servers and switches, which amplifies all of the above ([[Queueing Theory for Systems]]).
-- **Hardware trends:** power limits and energy-saving modes, and flash garbage collection, which can raise SSD read latency "by a factor of 100".
+- **Hardware trends:** power limits and energy-saving modes, and flash garbage collection, which can raise SSD read latency "by a factor of 100" ([[SSD Interference and Data Placement]]).
 
 Queueing is the multiplier. [[Queueing Theory for Systems#Variability, Pollaczek-Khinchine and Kingman|Kingman's formula]] says waiting time grows with both utilization and service-time variance, so a server that is occasionally slow also makes everything queued behind it slow.
 
@@ -499,3 +499,4 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — Injecting slowness to test tail tolerance; FIS gray-failure scenarios and Xinda.
 - [[Collective Communication]] — Lockstep group operations where hedging cannot help and one straggler stalls everyone.
 - [[Asynchronous Consensus]] — QuePaxa applies hedging to consensus: backup proposers start after a delay instead of waiting on a timeout.
+- [[SSD Interference and Data Placement]] — Flash garbage collection as a tail-latency source, and how data placement reduces it.

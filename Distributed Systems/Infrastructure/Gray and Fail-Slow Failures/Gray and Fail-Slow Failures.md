@@ -257,7 +257,7 @@ From 101 reports across 12 institutions with 100 to over 10,000 nodes each ([Gun
 **Faults change form:**
 - *Stop to slow:* one dead power supply throttles the CPUs it no longer feeds.
 - *Transient to slow:* 1 to 50% packet loss triggers retries that cut throughput by orders of magnitude.
-- *Partial to slow:* bad SSD chips shrink over-provisioned space, so garbage collection runs more often.
+- *Partial to slow:* bad SSD chips shrink over-provisioned space, so garbage collection runs more often ([[SSD Interference and Data Placement]]).
 
 **Faults cascade:** one stopped fan made the others run at full speed, and the vibration slowed the disks.
 
@@ -492,3 +492,4 @@ Open problems worth tracking:
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks, lemon nodes and the quarantine loop that eviction feeds.
 - [[Collective Communication]] — How one slow or silent rank stalls a collective, and how tracing finds it.
 - [[Checkpointing]] — The last rung of the mitigation ladder: checkpoint and restart elsewhere.
+- [[SSD Interference and Data Placement]] — SSD garbage collection and shared spare space as a source of slow drives on shared storage.
