@@ -244,7 +244,7 @@ The quality gap matters less when diffusion only *proposes* tokens. Block-diffus
 - **Reasoning at scale:** whether diffusion models can be trained with RL to match autoregressive reasoning is open; DiffusionGemma's SD-RL is a first step ([[RL for Reasoning]]).
 - **Variable length and long outputs** still lean on block-autoregressive structure.
 - **Fair speed comparisons:** vendor figures differ by hardware, batch size and baseline (1,000 vs 1,500 tokens/s for the same model), and autoregressive models keep getting faster with [[Speculative Decoding]] and [[Multi-Token Prediction]].
-- **Evaluation of quality versus speed** together, not separately, lacks a standard ([[LLM Evaluation and Benchmarks]], planned).
+- **Evaluation of quality versus speed** together, not separately, lacks a standard ([[LLM Evaluation and Benchmarks]]).
 
 ## ***Resources***
 ---
@@ -286,4 +286,4 @@ The quality gap matters less when diffusion only *proposes* tokens. Block-diffus
 - [[RL for Reasoning]] — RL for diffusion models, a young area.
 - [[Distillation]] — Sampler distillation to cut denoising steps.
 - [[Tokenization and Embeddings]] — Diffusion over bytes and patches in byte-level models.
-- [[LLM Evaluation and Benchmarks]] — (planned) Comparing quality and speed together.
+- [[LLM Evaluation and Benchmarks]] — Comparing quality and speed together.

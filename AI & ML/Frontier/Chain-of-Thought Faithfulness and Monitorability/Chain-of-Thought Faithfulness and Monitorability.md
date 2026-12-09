@@ -330,7 +330,7 @@ Open problems:
 
 - **Detecting obfuscation.** By construction, a successfully obfuscated chain looks clean. Current tools are indirect: compare CoT and action-only monitors, watch for falling controllability gaps, and audit with interpretability.
 - **Latent and looped reasoning.** If frontier models move serious reasoning into hidden state, text monitoring loses its footing. Evidence so far ([Wang et al.](https://arxiv.org/abs/2610.02741)) is reassuring but small-scale.
-- **Evaluation awareness.** Models increasingly reason about being tested (Astra's card tracks "metagaming"; Argon addressed "evaluators reading my chain-of-thought"), which makes every evaluation of honesty harder to interpret.
+- **Evaluation awareness.** Models increasingly reason about being tested (Astra's card tracks "metagaming"; Argon addressed "evaluators reading my chain-of-thought"), which makes every evaluation of honesty harder to interpret ([[LLM Evaluation and Benchmarks]]).
 - **Low-necessity misbehavior.** Sycophancy and subtle bias need little reasoning, so they leave little trace; OpenAI found its sycophancy task had very low monitorability ([OpenAI, Dec 2025](https://openai.com/index/evaluating-chain-of-thought-monitorability)), and Fraunhofer's medical results show the same gap.
 - **Pipeline hygiene.** Anthropic's accidental exposures show that a "never train on the CoT" rule needs enforcement and audits.
 - **Standard disclosure.** Numbers are not yet comparable across labs, and most rely on private evaluations.
@@ -384,3 +384,4 @@ Open problems:
 - [[Transformer]] — Fixed compute per forward pass is why hard tasks need written reasoning (necessity).
 - [[Distillation]] — Training small models on reasoning traces inherits whatever the traces hide or show.
 - [[Long Context]] — Long agentic trajectories are both more monitorable and more expensive to monitor.
+- [[LLM Evaluation and Benchmarks]] — Eval awareness and what it does to safety and capability testing.

@@ -417,7 +417,7 @@ Open problems:
 - **Unhackable verifiers for open-ended work.** Rubrics and judges reopen the overoptimization problem; no method yet makes a learned verifier robust to a policy trained against it for thousands of steps.
 - **Credit over long horizons.** One reward at the end of a long agent rollout carries little information; per-step rubrics help but are themselves judge-scored.
 - **Fidelity and transfer.** It is not well measured how much skill learned in a cloned app transfers to the real one, or across harnesses.
-- **Evaluation leakage.** Environments and benchmarks increasingly share tasks and harnesses (Harbor runs both), so training and test can overlap unless kept apart deliberately.
+- **Evaluation leakage.** Environments and benchmarks increasingly share tasks and harnesses (Harbor runs both), so training and test can overlap unless kept apart deliberately ([[LLM Evaluation and Benchmarks]]).
 - **Measurement.** Verifier error is rarely reported, and RLVR gains can appear even with random rewards on some model families ([Shao et al.](https://web3.arxiv.org/abs/2506.10947)), so published gains are hard to compare.
 - **Cost.** Environments cost more than the RL algorithm, compute aside; Mechanize estimates about $2,400 of training compute per task (as cited by [Epoch AI](https://epoch.ai/gradient-updates/state-of-rl-envs)).
 
@@ -473,3 +473,4 @@ Open problems:
 - [[Context Engineering and Agent Memory]] — What agents keep in context across long episodes, and RL-trained memory policies (MEM1, MemCalib).
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch reward hacking, and why the monitor must stay out of the reward.
 - [[Reward Hacking in Code Benchmarks]] — The compilers view: how kernel, peephole and proof optimizers exploit their checkers, and how to harden them.
+- [[LLM Evaluation and Benchmarks]] — Benchmarks built like environments, with the same grader bugs and the same leakage risk.

@@ -360,7 +360,7 @@ The limits are stated plainly: knowledge is capped by the 58,000 seeds, the mode
 
 - **No price tag before training:** there is still no reliable way to tell what a synthetic token is worth without training on it. The 2026 laws fit after the fact and stop well below frontier scale.
 - **Diversity at scale:** generators repeat themselves. Seeds, personas and audience variation help, but measured output diversity, not volume, is what separated good and bad rephrasing data.
-- **Benchmark contamination:** generators trained on benchmark-like web text can reproduce test items in "new" data; n-gram decontamination misses paraphrases.
+- **Benchmark contamination:** generators trained on benchmark-like web text can reproduce test items in "new" data; n-gram decontamination misses paraphrases ([[LLM Evaluation and Benchmarks]]).
 - **Inherited style and values:** a student learns its teacher's tone, refusals and biases along with its knowledge, and the survey literature notes that even small synthetic fractions can affect fairness ([Fakher et al.](https://www.preprints.org/manuscript/202611.1761)).
 - **Provenance and licensing:** synthetic data from a commercial model may break its terms of service (see [[Distillation]]), and some labs now market models as trained without it.
 - **The polluted commons:** as AI text grows past 30% of filtered web data, detecting and down-weighting it becomes part of every pretraining pipeline, and detectors themselves have errors.
@@ -419,3 +419,4 @@ The limits are stated plainly: knowledge is capped by the 58,000 seeds, the mode
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Self-play training produced concerning reasoning in Absolute Zero.
 - [[Long Context]] — Synthetic long-document tasks used to extend context windows.
 - [[Mixture of Experts]] — Baguettotron-MoE and most models in the recipe table are MoE.
+- [[LLM Evaluation and Benchmarks]] — Contamination checks and why look-alike data inflates scores.

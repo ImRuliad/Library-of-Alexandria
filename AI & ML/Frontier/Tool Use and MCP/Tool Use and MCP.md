@@ -299,7 +299,7 @@ The defenses that work are architectural rather than clever: treat descriptions 
 - **Prompt injection through tools** has no general solution. Detectors either miss attacks or flag benign text (one flagged 85.53% of benign descriptions) ([Hu et al.](https://arxiv.org/abs/2610.36108)).
 - **Tool retrieval quality**: the best published retriever still misses a needed tool in the top ten for more than half of ToolRet queries ([Sattanathan](https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools)).
 - **Training for tool use** at scale needs realistic environments with real side effects, which are scarce and hard to sandbox; most labs simulate tools ([[RL Environments and Verifiers]]).
-- **Evaluation**: BFCL, τ-bench and successors measure different things; agentic benchmarks age quickly ([[LLM Evaluation and Benchmarks]], planned).
+- **Evaluation**: BFCL, τ-bench and successors measure different things; agentic benchmarks age quickly ([[LLM Evaluation and Benchmarks]]).
 - **Monitoring**: when tools are called from generated code, the trace a reviewer reads is code, not individual calls; see [[Chain-of-Thought Faithfulness and Monitorability]].
 
 ## ***Resources***
@@ -353,4 +353,4 @@ The defenses that work are architectural rather than clever: treat descriptions 
 - [[Capability-Safe Code for AI Agents]] — Capability boundaries for agents that run code over tools.
 - [[MicroVMs and Sandboxing]] — The isolation layer under code execution and MCP servers.
 - [[Computer-Use Agents]] — (planned) Agents whose tool is the screen itself.
-- [[LLM Evaluation and Benchmarks]] — (planned) BFCL, τ-bench and agentic evaluation in context.
+- [[LLM Evaluation and Benchmarks]] — BFCL, τ-bench and agentic evaluation in context.

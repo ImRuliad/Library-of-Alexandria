@@ -261,3 +261,4 @@ The authors said the graphs gave "satisfying insight for about a quarter of the 
 - [[Preference Optimization - RLHF and DPO]] — Refusal features are assembled during fine-tuning from pretraining concepts.
 - [[Model Merging]] — What a merge keeps or drops inside, still mostly unstudied.
 - [[Distillation]] — Another pair of related models whose internals could be compared.
+- [[LLM Evaluation and Benchmarks]] — Eval awareness, which activation decoders help detect.

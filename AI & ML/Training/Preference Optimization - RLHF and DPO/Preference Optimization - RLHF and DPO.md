@@ -295,7 +295,7 @@ The clearest real-world case of a gamed preference signal: on April 25, 2025 Ope
 - **Likelihood displacement** means DPO can lower the probability of good answers; filters and SFT-loss mixing help but are tuned per dataset ([Razin et al.](https://arxiv.org/abs/2410.08847)).
 - **Whose preferences?** A single reward model averages over people who disagree; pluralistic and personalized preference models are research, not practice.
 - **Sycophancy** is a predictable result of rewarding approval; fixing it needs reward signals that measure accuracy, not agreement ([OpenAI](https://openai.com/index/expanding-on-sycophancy/)).
-- **Evaluation** of preference-tuned models mostly uses LLM judges, which share the same biases; see [[LLM Evaluation and Benchmarks]] (planned).
+- **Evaluation** of preference-tuned models mostly uses LLM judges, which share the same biases; see [[LLM Evaluation and Benchmarks]].
 - **What changed inside the model** after preference tuning is hard to see; interpretability tools are starting to answer it ([[Sparse Autoencoders and Interpretability]]).
 
 ## ***Resources***
@@ -350,4 +350,4 @@ The clearest real-world case of a gamed preference signal: on April 25, 2025 Ope
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Why optimization pressure on outputs or reasoning teaches models to hide behavior.
 - [[Sparse Autoencoders and Interpretability]] — Tools for seeing what preference tuning changed inside the model.
 - [[Scaling Laws]] — Overoptimization as a scaling law in reward model size and KL distance.
-- [[LLM Evaluation and Benchmarks]] — (planned) LLM judges and arena-style preference evaluation.
+- [[LLM Evaluation and Benchmarks]] — LLM judges and arena-style preference evaluation.

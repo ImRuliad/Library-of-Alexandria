@@ -386,7 +386,7 @@ Sources for unlinked rows: [OpenAI o1](https://openai.com/index/learning-to-reas
 | Pretraining is not replaced | Test-time compute substitutes for parameters only when inference tokens are small relative to pretraining and problems are not too hard ([Snell et al.](https://arxiv.org/html/2408.03314)) | Frontier models are both huge MoEs and heavy thinkers |
 | Context limits | Thinking consumes the context window, and long chains strain the [[KV Cache]] | 1M-token windows and outputs (Gemini 4 Argon); compaction of older context |
 | Faithfulness | The chain may not reflect the real computation; RL can hide reward hacking ([Chen et al.](https://arxiv.org/abs/2505.05410)) | Monitorability reported in system cards; OpenAI says Astra is harder to monitor |
-| Benchmark saturation | AIME, GPQA and ARC-AGI-1 and 2 are near ceiling; newer sets change versions (FrontierMath v2) | Scores across versions and effort settings are not comparable |
+| Benchmark saturation | AIME, GPQA and ARC-AGI-1 and 2 are near ceiling; newer sets change versions (FrontierMath v2) | Scores across versions and effort settings are not comparable; see [[LLM Evaluation and Benchmarks]] |
 
 ## ***Resources***
 ---
@@ -439,5 +439,6 @@ Sources for unlinked rows: [OpenAI o1](https://openai.com/index/learning-to-reas
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Whether the thinking text reflects the real reasoning, and how labs monitor it.
 - [[Tool Use and MCP]] — How models call tools and MCP servers between thinking steps.
 - [[Context Engineering and Agent Memory]] — How agents keep long runs inside the window: compaction, notes, sub-agents and memory.
+- [[LLM Evaluation and Benchmarks]] — How reasoning benchmarks saturate, leak and should be read.
 - [[Transformer]] — Fixed compute per token is the limitation that chain of thought works around.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — The decode-cost arithmetic behind the price of thinking tokens.

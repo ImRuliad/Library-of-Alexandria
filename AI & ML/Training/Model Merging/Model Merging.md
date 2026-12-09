@@ -242,7 +242,7 @@ Inside a [[Mixture of Experts]] layer, merging similar experts is an obvious way
 **Open problems:**
 - **Why it works at all** for LLMs, and why larger models merge better, has no formal account ([Song & Zheng](https://arxiv.org/abs/2603.09938)).
 - **Predicting mergeability** without running the merge and evaluating it.
-- **Silent loss:** a merge can keep benchmark scores while dropping a behavior nobody measured, including safety training; evaluation has to be broad ([[LLM Evaluation and Benchmarks]], planned).
+- **Silent loss:** a merge can keep benchmark scores while dropping a behavior nobody measured, including safety training; evaluation has to be broad ([[LLM Evaluation and Benchmarks]]).
 - **Different architectures or origins** cannot be merged with these methods; that needs distillation instead ([[Distillation]]).
 - **What a merge does inside the model** is mostly unstudied; feature-level tools could show which features each parent contributes ([[Sparse Autoencoders and Interpretability]]).
 
@@ -289,4 +289,4 @@ Inside a [[Mixture of Experts]] layer, merging similar experts is an obvious way
 - [[Optimizers]] — Learning-rate schedules that checkpoint averaging replaces.
 - [[Scaling Laws]] — Fits that assume an annealed endpoint.
 - [[Sparse Autoencoders and Interpretability]] — Tools that could show what a merge keeps or drops.
-- [[LLM Evaluation and Benchmarks]] — (planned) Measuring what a merge silently loses.
+- [[LLM Evaluation and Benchmarks]] — Measuring what a merge silently loses.
