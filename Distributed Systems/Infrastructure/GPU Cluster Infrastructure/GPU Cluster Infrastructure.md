@@ -506,3 +506,4 @@ Open problems worth tracking:
 - [[RDMA and Datacenter Transports]] — RDMA as a systems building block and how transports moved from PFC to lossy multipath (IRN, SRD, Falcon, UET, MetaRoCE).
 - [[Collective Communication]] — The algorithms, cost models and fault-tolerance protocols of the collectives every step ends with.
 - [[Checkpointing]] — Consistent cuts, interval math, async and multi-tier checkpoints, reshardable formats.
+- [[In-Network Computing]] — The wider idea behind SHARP and Ultra Ethernet's in-network collectives, and why switch offloads are hard.

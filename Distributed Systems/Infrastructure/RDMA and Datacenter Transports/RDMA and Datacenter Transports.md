@@ -377,3 +377,4 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 - [[Prefill-Decode Disaggregation]] — KV-cache transfer over RDMA.
 - [[Linux Networking Stack]] — The kernel path RDMA bypasses.
 - [[Collective Communication]] — The all-reduce and all-to-all algorithms that run over RDMA between nodes.
+- [[In-Network Computing]] — Switch and NIC offloads, and MTP, a transport built for messages that offloads answer, hold or drop.

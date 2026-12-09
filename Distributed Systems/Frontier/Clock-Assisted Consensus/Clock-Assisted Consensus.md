@@ -409,3 +409,4 @@ Open problems worth tracking:
 - [[Deterministic Simulation Testing]] — Testing with injected clock skew and jumps.
 - [[AI-Assisted Protocol Design]] — The agent-designed protocol work that found bugs in EPaxos Revisited.
 - [[Hot Keys and Cache Stampedes]] — Contention that no ordering trick removes.
+- [[In-Network Computing]] — Network sequencers next to switch caches, locks and chain replication, and the hardware situation in 2026.

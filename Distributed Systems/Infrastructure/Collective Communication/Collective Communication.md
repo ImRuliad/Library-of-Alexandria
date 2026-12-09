@@ -420,7 +420,7 @@ sequenceDiagram
 - [[Deterministic and Batch-Invariant Kernels]] — Why reduction order changes results (GPU Programming area).
 - [[GPU Fault Tolerance in Production]] — NCCL timeouts and Xid errors from the device side (GPU Programming area).
 - [[ROCm and HIP]] — RCCL on AMD GPUs.
-- [[In-Network Computing]] — Planned: programmable switches for aggregation, caching and coordination.
+- [[In-Network Computing]] — Programmable switches for aggregation, caching, locks and ordering, and where in-network collectives stand in late 2026.
 - [[Checkpointing]] — The fallback when a group cannot shrink and continue.
 - [[Multi-Datacenter Training]] — Site-aware rings and trees, and collectives across WANs.
 - [[Elastic Training and Job Migration]] — Planned: growing and shrinking whole jobs.

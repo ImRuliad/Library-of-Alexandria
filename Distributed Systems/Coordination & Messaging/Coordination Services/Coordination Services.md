@@ -245,3 +245,4 @@ Open problems and lessons:
 - [[Reconfiguration]] — ZooKeeper's dynamic reconfiguration and etcd's learners in the context of consensus membership changes
 - [[Virtual Actors]] — Dapr's Raft-backed placement service and Orleans' in-cluster directory as purpose-built homes for actor ownership
 - [[Caching and Invalidation]] — Chubby's consistent client caches next to look-aside and write-through caches at web scale
+- [[In-Network Computing]] — NetChain and NetLock, coordination state and lock queues held in switch data planes at microsecond latency
