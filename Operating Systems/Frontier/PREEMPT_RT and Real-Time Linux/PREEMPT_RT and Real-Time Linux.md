@@ -200,7 +200,7 @@ for (;;) {
 
 In plain words: run at real-time priority 80, lock all memory so a page fault can never delay the loop, then wake every millisecond on an absolute timeline so lateness doesn't accumulate.
 
-System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpusets), stop the tick and RCU callbacks there (`nohz_full`, `rcu_nocbs`), steer device interrupts elsewhere, and disable deep CPU idle states and firmware interrupts (SMIs) that add hardware latency ([[Interrupts and Exceptions]]). `SCHED_DEADLINE` is the alternative to fixed priorities when tasks have known runtimes and periods.
+System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpusets), stop the tick and RCU callbacks there (`nohz_full`, `rcu_nocbs`), steer device interrupts elsewhere, and disable deep CPU idle states (or cap them with a PM QoS latency limit, see [[Power Management]]) and firmware interrupts (SMIs) that add hardware latency ([[Interrupts and Exceptions]]). `SCHED_DEADLINE` is the alternative to fixed priorities when tasks have known runtimes and periods.
 
 ### Measuring Latency
 
@@ -270,3 +270,4 @@ System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpuset
 - [[Kernel Architectures]] — Co-kernel designs (Xenomai) versus a fully preemptible monolith.
 - [[Virtualization and Hypervisors]] — Partitioning hypervisors that run an RTOS beside Linux.
 - [[Timekeeping and Timers]] — hrtimers, timer slack and `clock_nanosleep` on the clocks RT loops use.
+- [[Power Management]] — Idle-state exit latencies and the PM QoS limits real-time setups use.

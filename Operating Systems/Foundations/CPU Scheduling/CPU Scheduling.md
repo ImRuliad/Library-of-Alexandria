@@ -430,7 +430,7 @@ Linux keeps a **run queue per CPU** (a global queue would be a lock-contention h
 Modern CPUs mix core types: Arm big.LITTLE, Intel P-cores with E-core and LPE-core clusters.
 
 - The scheduler normalises each CPU's **capacity** to 1024 and compares it with each task's PELT utilisation signal, so a task too big for a small core is a "misfit" and gets moved up ([EAS docs](https://docs.kernel.org/scheduler/sched-energy.html)).
-- **Energy Aware Scheduling (EAS)** uses an energy model to pick the CPU that adds the least energy at wakeup. It applies only to asymmetric systems, needs the schedutil governor, and switches off when a CPU passes 80% of capacity ("overutilized"), falling back to normal balancing ([EAS docs](https://docs.kernel.org/scheduler/sched-energy.html)).
+- **Energy Aware Scheduling (EAS)** uses an energy model to pick the CPU that adds the least energy at wakeup. It applies only to asymmetric systems, needs the schedutil governor, and switches off when a CPU passes 80% of capacity ("overutilized"), falling back to normal balancing ([EAS docs](https://docs.kernel.org/scheduler/sched-energy.html)). The energy model, schedutil and the frequency drivers it relies on are covered in [[Power Management]].
 - On x86 hybrids, **asymmetric packing** prefers higher-priority CPUs (`arch_asym_cpu_priority()` in [fair.c](https://github.com/torvalds/linux/blob/master/kernel/sched/fair.c)), and **cluster scheduling** (added 2021) spreads work across cores sharing an L2. That broke down on clusters of small cores; Linux 7.3 fixed it so leftover tasks spread evenly across E-core clusters, tested on Alder Lake, Lunar Lake and Panther Lake ([Phoronix, Aug 2026](https://www.phoronix.com/news/Linux-7.3-Better-Intel-Hybrid)).
 
 #### **Preemption Models and PREEMPT_RT**
@@ -569,3 +569,4 @@ Open problems:
 - [[Formally Verified OS Components]] — Why scheduler correctness is hard to prove.
 - [[Kernel Observability and Tracing]] — Scheduler tracepoints, run-queue latency histograms and off-CPU analysis.
 - [[Timekeeping and Timers]] — The tick, HRTICK (on by default since 7.1) and `sched_clock()`.
+- [[Power Management]] — cpuidle, cpufreq/schedutil and the energy model behind EAS.

@@ -311,7 +311,7 @@ Error paths are where drivers leak. A probe that acquires ten resources needs te
 
 #### **Power Management**
 
-Because the driver model knows the tree, it can suspend children before parents and resume parents before children. Drivers implement `struct dev_pm_ops` callbacks for system sleep (`suspend`, `resume`) and **runtime PM** (`runtime_suspend`, `runtime_resume`), which powers a device down whenever it's idle, reference-counted by `pm_runtime_get()`/`pm_runtime_put()` ([runtime PM](https://docs.kernel.org/power/runtime_pm.html)).
+Because the driver model knows the tree, it can suspend children before parents and resume parents before children. Drivers implement `struct dev_pm_ops` callbacks for system sleep (`suspend`, `resume`) and **runtime PM** (`runtime_suspend`, `runtime_resume`), which powers a device down whenever it's idle, reference-counted by `pm_runtime_get()`/`pm_runtime_put()` ([runtime PM](https://docs.kernel.org/power/runtime_pm.html)). How this fits with CPU idle states, frequency scaling and system sleep is in [[Power Management]].
 
 #### **Drivers Outside the Kernel - UIO, VFIO and User-Space Drivers**
 
@@ -398,3 +398,4 @@ Open problems:
 - [[Lock-Free Data Structures and Memory Ordering]] — Barriers and descriptor rings shared with devices.
 - [[Kernel Observability and Tracing]] — Tracing driver probes and interrupts.
 - [[Confidential Computing]] — Hardening drivers against malicious devices and hypervisors.
+- [[Power Management]] — Runtime PM in context: cpuidle, cpufreq, PM QoS and system sleep states.
