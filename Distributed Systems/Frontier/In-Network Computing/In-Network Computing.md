@@ -19,6 +19,7 @@ sources:
   - https://www.drkp.net/papers/nopaxos-osdi16.pdf
   - https://par.nsf.gov/servlets/purl/10184464
   - https://homes.cs.washington.edu/~drkp/papers/pegasus-osdi20.pdf
+  - https://www.usenix.org/conference/osdi24/presentation/zhang-hanze
   - https://www.usenix.org/conference/nsdi25/presentation/kim
   - https://arxiv.org/html/2407.21324v3
   - https://www.usenix.org/system/files/nsdi25-ji.pdf
@@ -150,6 +151,7 @@ timeline
     2020 : NetLock (SIGCOMM) and Pegasus (OSDI)
     2021 : SwitchML in-network aggregation (NSDI)
     2023 : Intel ends investment in its switch line (Jan)
+    2024 : FISSLOCK splits lock grants from holder lists (OSDI)
     2025 : Tofino P4 software open-sourced (Jan) : OrbitCache and MTP (NSDI)
     2026 : In-network collectives overview (Jan) : Ultra Ethernet 1.1 adds in-network collectives (Oct) : SIGCOMM papers on DPUs, INC verification and LLM aggregation
 ```
@@ -275,6 +277,7 @@ $$
 - **Policies in the pipeline.** A circular queue per lock gives first-come-first-served and so no starvation; one queue per pipeline stage gives roughly 10 to 20 priority levels; switch meters enforce per-tenant quotas.
 - **Failures.** Locks carry lease timestamps, and the control plane clears expired ones (see [[Leases and Fencing]]). A restarted switch starts empty and resyncs with the servers before granting again: soft state, per the HotOS rules.
 - **Results.** Median grant latency 8 µs (99th percentile 12 µs) on shared locks; against the DSLR lock manager on TPC-C, 14.0x to 18.4x throughput and 4.7x to 20.3x lower average latency.
+- **Lock fission (FISSLOCK, OSDI 2024).** The follow-up from Shanghai Jiao Tong University splits a lock into the *grant decision*, made synchronously in the switch, and the *list of holders and waiters*, kept asynchronously on servers. Keeping only the decision in SRAM lets it support over a million locks and migrate them on demand; it reports 1.76x (TATP) and 2.28x (TPC-C) transaction throughput over NetLock ([OSDI 2024](https://www.usenix.org/conference/osdi24/presentation/zhang-hanze)). It is the same move Pegasus made for caching: less state in the switch.
 
 ### Ordering in the Switch - NOPaxos
 
@@ -331,7 +334,7 @@ Offloads break transports. A switch that answers a request, drops a message on p
 | Values in circulating packets (OrbitCache) | Variable-length items | Very small cache; slightly higher latency |
 | Directory in switch (Pegasus) | Any value size, handles writes, little SRAM | Reads still hit a server |
 | Replicated state in switches (NetChain) | Sub-10 µs strongly consistent coordination | No rich API; controller-driven recovery stalls a chain |
-| Locks in switch (NetLock) | Up to 18x throughput over server lock managers | Limited priorities; switch restart empties the queue |
+| Locks in switch (NetLock, FISSLOCK) | Up to 18x throughput over server lock managers | Limited priorities; switch restart empties the queue; holder lists must move to servers to scale |
 | Ordering in switch (NOPaxos) | Replication near unreplicated speed | Needs switch control; not available to cloud tenants |
 | Reduction in switch (SHARP, UEC INC) | Up to half the traffic for big reductions | Limited number types, per-group switch state, vendor lock-in |
 
@@ -365,6 +368,7 @@ Open problems:
 **Coordination, locks and ordering**
 - [NetChain: Scale-Free Sub-RTT Coordination](https://arxiv.org/pdf/1802.08236): Jin et al., NSDI 2018 (extended version).
 - [NetLock: Fast, Centralized Lock Management Using Programmable Switches](https://par.nsf.gov/servlets/purl/10184464): Yu et al., SIGCOMM 2020.
+- [Fast and Scalable In-network Lock Management Using Lock Fission (FISSLOCK)](https://www.usenix.org/conference/osdi24/presentation/zhang-hanze): Zhang et al., OSDI 2024.
 - [Just Say NO to Paxos Overhead](https://www.drkp.net/papers/nopaxos-osdi16.pdf): Li et al., OSDI 2016.
 
 **Transport, collectives and 2026**
