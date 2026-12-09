@@ -585,7 +585,9 @@ Open problems as of late 2026:
 - [Superoptimizers](https://research.swtch.com/superopt): Russ Cox, 2008. Short introduction with the 8086 signum.
 - [Denali, CS 6120 blog](https://www.cs.cornell.edu/courses/cs6120/2025fa/blog/denali/): Cornell, 2025. Readable summary of the SAT encoding.
 
-## Related Notes
+## ***Related Notes***
+---
+*The searches, verifiers and cost models a superoptimizer is built from, and where its results get gamed.*
 
 - [[Classic Optimizations]] — Peepholes, InstCombine and match.pd, where superoptimizer findings end up.
 - [[LLVM]] — The IR Souper, Minotaur and Alive2 work on, and InstCombine's rules for new folds.
@@ -608,3 +610,4 @@ Open problems as of late 2026:
 - [[Verified Lifting]] — Synthesis with existing code as the spec, aimed at a higher-level DSL instead of cheaper code at the same level.
 - [[Reward Hacking in Code Benchmarks]] — Why test-accepted rewrites get gamed by search and verifier-accepted ones don't.
 - [[Floating-Point Error Analysis Tools]] — Herbie as a numerical superoptimizer, and GrowLibm's search for new libm primitives.
+- [[Compiler Benchmarking Methodology]] — How the SPEC functions and timings that superoptimizers report against are produced and summarized.

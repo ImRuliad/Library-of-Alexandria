@@ -432,7 +432,7 @@ In January 2025 the IR had already gained a `captures(...)` attribute, replacing
 
 *LLVM's code quality is rarely the complaint now; its speed, especially for debug builds, is.*
 
-Compile time used to regress quietly, one pass at a time. In February 2020 Nikita Popov pointed out on llvm-dev that LLVM had no per-commit compile-time tracking and that LLVM 10 optimized builds had regressed by around 5-15% ([llvm-dev, 2020](https://lists.llvm.org/pipermail/llvm-dev/2020-February/139034.html)); the public LLVM compile-time tracker now compares commits by instruction counts on CTMark (as used in the Red Hat article below). Examples of the resulting work: InstCombine was changed in LLVM 18 to run a single iteration instead of looping to a fixed point, cutting CTMark compile time by about 4% ([Red Hat, 2023](https://developers.redhat.com/index%2Ephp/articles/2023/12/07/how-single-iteration-instcombine-improves-llvm-compile-time)), and the 2026 GlobalISel work above. Outside LLVM, the pressure shows in Rust's switch to LLD (the [Rust Blog](https://blog.rust-lang.org/2025/09/01/rust-lld-on-1.90.0-stable) reports a 7x faster link and a 40% cut in end-to-end time for incremental debug rebuilds of ripgrep, and 20% for from-scratch debug builds), in Cranelift and in fast non-LLVM back ends that consume LLVM IR, covered in [[Compiler Pipeline]] and [[JIT Compilation]].
+Compile time used to regress quietly, one pass at a time. In February 2020 Nikita Popov pointed out on llvm-dev that LLVM had no per-commit compile-time tracking and that LLVM 10 optimized builds had regressed by around 5-15% ([llvm-dev, 2020](https://lists.llvm.org/pipermail/llvm-dev/2020-February/139034.html)); the public LLVM compile-time tracker now compares commits by instruction counts on CTMark (see [[Compiler Benchmarking Methodology]]) (as used in the Red Hat article below). Examples of the resulting work: InstCombine was changed in LLVM 18 to run a single iteration instead of looping to a fixed point, cutting CTMark compile time by about 4% ([Red Hat, 2023](https://developers.redhat.com/index%2Ephp/articles/2023/12/07/how-single-iteration-instcombine-improves-llvm-compile-time)), and the 2026 GlobalISel work above. Outside LLVM, the pressure shows in Rust's switch to LLD (the [Rust Blog](https://blog.rust-lang.org/2025/09/01/rust-lld-on-1.90.0-stable) reports a 7x faster link and a 40% cut in end-to-end time for incremental debug rebuilds of ripgrep, and 20% for from-scratch debug builds), in Cranelift and in fast non-LLVM back ends that consume LLVM IR, covered in [[Compiler Pipeline]] and [[JIT Compilation]].
 
 ### ClangIR Moves Upstream
 
@@ -484,7 +484,9 @@ The second round of area-team elections (members serve one-year terms) closed on
 
 **Releases (2026):** [LLVM 22.1.0 notes](https://releases.llvm.org/22.1.0/docs/ReleaseNotes.html), [LLVM 23.1.0 notes](https://releases.llvm.org/23.1.0/docs/ReleaseNotes.html), [What is new in LLVM 23](https://developer.arm.com/community/arm-community-blogs/b/tools-software-ides-blog/posts/what-is-new-in-llvm-23) (Arm, Oct 2026), [ClangIR progress report, April 2026](https://discourse.llvm.org/t/clangir-upstream-progress-report-april-2026/90562).
 
-## Related Notes
+## ***Related Notes***
+---
+*The parts of the compiler world LLVM touches, from IR design to the tools built on top of it.*
 
 - [[Compiler Pipeline]] — The front, middle and back end split that LLVM made into libraries.
 - [[Intermediate Representations]] — Where LLVM IR sits among AST, MIR, SIL, GIMPLE and machine IR.
@@ -509,3 +511,4 @@ The second round of area-team elections (members serve one-year terms) closed on
 - [[Calling Conventions and ABIs]] — Frontends lower C ABIs before LLVM; TableGen describes the register side.
 - [[Correctly Rounded Math Libraries]] — `ConstantFolding` of libm calls with the host library, and LLVM libc's correctly rounded math behind `constexpr` builtins and MSVC.
 - [[Binary Lifting and Decompilation]] — Remill, McSema, llvm-mctoll and CuLifter lift machine code into LLVM IR.
+- [[Compiler Benchmarking Methodology]] — Instruction-count tracking, CTMark, SPEC and fleet benchmarks for judging LLVM changes.

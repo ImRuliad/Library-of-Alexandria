@@ -435,7 +435,9 @@ V8 does the same for Ignition: `--interpreted-frames-native-stack` creates "copi
 - [V8's Linux perf integration](https://v8.dev/docs/linux-perf) and [Node.js: using Linux perf](https://nodejs.org/learn/diagnostics/poor-performance/using-linux-perf); [Python support for the Linux perf profiler](https://docs.python.org/3.13/howto/perf_profiling.html); [.NET PerfMapEnabled](https://learn.microsoft.com/en-us/dotnet/core/runtime-config/debugging-profiling); [Wasmtime: using perf](https://docs.wasmtime.dev/examples-profiling-perf.html) and [`perf_jitdump.rs`](https://docs.wasmtime.dev/api/src/wasmtime_jit_debug/perf_jitdump.rs.html).
 - [OpenTelemetry Profiles public alpha](https://opentelemetry.io/blog/2026/profiles-alpha), March 2026; [Elastic continuous profiling with OpenTelemetry](https://www.elastic.co/observability-labs/blog/continuous-profiling-opentelemetry).
 
-## Related Notes
+## ***Related Notes***
+---
+*The runtime machinery that decides what a profiler can see, and the measurement practice around it.*
 
 - [[Safepoints and Stack Maps]] — Where polls go, and the per-pc metadata a profiler reuses.
 - [[JIT Compilation]] — Tiers, code caches and why JIT code is invisible to native tools.
@@ -453,3 +455,4 @@ V8 does the same for Ignition: `--interpreted-frames-native-stack` creates "copi
 - [[Stack Unwinding and Exception Tables]] — Frame pointers vs unwind tables, which native profilers need.
 - [[Tiering Policies and Warm-up]] — Profiling a program whose compiled code is still changing.
 - [[Green Threads and Virtual Threads]] — How virtual threads mount and unmount, and why an unmounted thread is invisible to a signal-based sampler.
+- [[Compiler Benchmarking Methodology]] — Measurement bias and statistics for whole-program timing, the companion to profiling.

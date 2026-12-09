@@ -386,7 +386,7 @@ For RL training specifically, Anthropic reports that framing the task honestly i
 | Whole-program superoptimization | Still test-validated (SuperCoder), because equivalence checkers don't scale to its control flow | [Wei et al.](https://arxiv.org/html/2505.11480v3) |
 | Formal math | Benchmark statements audited and found faulty at scale; recommended practice is `proof_wanted` for open statements, `autoImplicit` off, no axioms in problem files, `#print axioms`, no `native_decide`, pinned versions, and `comparator` | [Faults, ICML 2026](https://arxiv.org/pdf/2606.29493); [comparator](https://raw.githubusercontent.com/leanprover/comparator/master/README.md) |
 | Proof checkers | After the January SafeVerify bypass and July kernel bug, Lean ships several independent kernels and sandboxed checking | [[Proof Assistant Kernels]] |
-| Compiler benchmarks | SPEC still polices benchmark-specific optimization; production ML-in-LLVM work argues for fleet benchmarks over SPEC because RL exploits weak rewards | [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/spec-invalidates-2600-intel-cpu-benchmarks-says-companys-compiler-used-unfair-optimizations-that-boosted-performance); [Trofin, CGO 2026](https://www.llvm.org/devmtg/2026-01/slides/ml-optimizations-in-production-llvm.pdf) |
+| Compiler benchmarks | SPEC still polices benchmark-specific optimization (run rules in [[Compiler Benchmarking Methodology]]); production ML-in-LLVM work argues for fleet benchmarks over SPEC because RL exploits weak rewards | [Tom's Hardware](https://www.tomshardware.com/pc-components/cpus/spec-invalidates-2600-intel-cpu-benchmarks-says-companys-compiler-used-unfair-optimizations-that-boosted-performance); [Trofin, CGO 2026](https://www.llvm.org/devmtg/2026-01/slides/ml-optimizations-in-production-llvm.pdf) |
 
 ```mermaid
 quadrantChart
@@ -458,7 +458,9 @@ quadrantChart
 - [comparator](https://raw.githubusercontent.com/leanprover/comparator/master/README.md): Lean's statement and axiom checker for untrusted proofs.
 - [Lean kernel advisory](https://www.openwall.com/lists/oss-security/2026/08/02/1): oss-security, Aug 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes on the checkers that get gamed, the domains where it happens, and the stronger checkers that close the gaps.*
 
 - [[LLM-Written Kernels]] — The full account of kernel harness exploits and correctness layers this note summarizes.
 - [[Superoptimization]] — Searches that accept candidates through a verifier, and why Alive2 is the gatekeeper.
@@ -481,3 +483,4 @@ quadrantChart
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch hacks, and why the monitor must stay out of the reward.
 - [[Verified Compilers]] — Moving trust into a small checked core.
 - [[Binary Lifting and Decompilation]] — Re-executability on shipped tests overstating LLM decompilers' correctness.
+- [[Compiler Benchmarking Methodology]] — SPEC's run rules and benchmark rotation, measurement bias, and fleet benchmarks as the stronger checker for compilers.

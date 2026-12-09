@@ -477,7 +477,9 @@ quadrantChart
 - [Instruction Cost Modelling: Can we do better?](https://llvm.org/devmtg/2025-10/slides/technical_talks/hickey.pdf): Gokhale, Amilkanthwar & Hickey (NVIDIA), LLVM Dev Meeting 2025.
 - [Past, Present, and Future Scheduling Model in LLVM](https://llvm.org/devmtg/2025-10/slides/tutorials/hsu.pdf): Min Hsu, LLVM Dev Meeting 2025 tutorial.
 
-## Related Notes
+## ***Related Notes***
+---
+*Where model inputs come from, what consumes model outputs, and the microarchitectural effects models must capture.*
 
 - [[CPU Microbenchmarking and Instruction Tables]] — How the per-instruction latency, µop and port tables these models read are measured.
 - [[Instruction Scheduling]] — The TableGen scheduling models llvm-mca simulates, and the scheduler that consumes them.
@@ -496,3 +498,4 @@ quadrantChart
 - [[Spectre Mitigations in Compilers]] — Microarchitectural behavior that changes what code is safe, not just how fast it is.
 - [[Branch Lowering and If-Conversion]] — Misprediction penalties and latencies feeding the branch-versus-cmov cost model.
 - [[Constant-Time Code Generation]] — Where data-dependent latency is a security bug, not a modelling nuisance.
+- [[Compiler Benchmarking Methodology]] — Measuring whole programs, where models help explain gaps that timings show.

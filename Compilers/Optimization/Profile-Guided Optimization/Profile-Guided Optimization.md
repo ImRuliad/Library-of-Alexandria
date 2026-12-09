@@ -510,7 +510,9 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [Profile-Guided Code Layout](https://www.cs.cornell.edu/courses/cs6120/2019fa/blog/profile-guided-code-layout): Cornell CS 6120 blog, 2019. Pettis-Hansen implemented on Bril.
 - [From Profiling to Optimization](https://arxiv.org/abs/2507.16649v1): Liu et al., 2025 survey.
 
-## Related Notes
+## ***Related Notes***
+---
+*Where profiles come from, what consumes them, and how the gains they bring get measured.*
 
 - [[Code Layout]] — The block placement, splitting and function ordering algorithms that consume block and call counts.
 - [[Linking and LTO]] — Post-link layout with BOLT and Propeller, and how PGO stacks with LTO; this note avoids repeating it.
@@ -530,3 +532,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Inline Caches and Code Patching]] — Inline caches as the runtime cousin of indirect-call promotion, and the source of type feedback.
 - [[Branch Lowering and If-Conversion]] — Profile-driven select-versus-branch decisions (LLVM SelectOptimize) and probability-weighted switch trees.
 - [[Data Layout Optimization]] — Profiles applied to data: hot/cold fields, static data partitioning and MemProf allocation hints.
+- [[Compiler Benchmarking Methodology]] — Why SPEC base forbids feedback-directed optimization while fleet benchmarks expect it.

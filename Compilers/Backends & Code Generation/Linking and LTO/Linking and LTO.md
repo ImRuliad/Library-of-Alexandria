@@ -545,7 +545,9 @@ The gains stack because each layer works with information the earlier ones lacke
 - [BOLT](https://research.facebook.com/file/534990324471927/BOLT-A-Practical-Binary-Optimizer-for-Data-Centers-and-Beyond.pdf) (Panchenko, Auler, Nell, Ottoni, CGO 2019; [arXiv](https://arxiv.org/abs/1807.06735)); [Propeller](https://research.google/pubs/propeller-a-profile-guided-relinking-optimizer-for-warehouse-scale-applications/) (Shen et al., ASPLOS 2023).
 - Kernel guides for [AutoFDO](https://docs.kernel.org/6.13/dev-tools/autofdo.html) and [Propeller](https://docs.kernel.org/6.13/dev-tools/propeller.html); Jakub Beránek, [Speeding up the Rust compiler without changing its code](https://kobzol.github.io/rust/rustc/2022/10/27/speeding-rustc-without-changing-its-code.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*What the linker shares with the rest of the toolchain: ABIs, layout, reproducibility and measurement.*
 
 - [[Compiler, Assembler, Linker, and Loader]] — The owner's basic note on build stages, ELF/COFF and sections that this note builds on.
 - [[Persistent Compiler Caches]] — Compile caches like ccache and sccache, which skip compiles but cannot cache the link.
@@ -565,3 +567,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Reproducible Builds]] — Deterministic link output: content-hash build IDs, archive ordering and LTO partitions.
 - [[Calling Conventions and ABIs]] — The contract separately compiled objects must share at every external call.
 - [[Data Layout Optimization]] — Whole-program struct transformations that only work under LTO, and hot/cold data sections.
+- [[Compiler Benchmarking Methodology]] — Link order as a hidden variable that shifted measured speedups by several percent.
