@@ -533,3 +533,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Branch Lowering and If-Conversion]] — Profile-driven select-versus-branch decisions (LLVM SelectOptimize) and probability-weighted switch trees.
 - [[Data Layout Optimization]] — Profiles applied to data: hot/cold fields, static data partitioning and MemProf allocation hints.
 - [[Compiler Benchmarking Methodology]] — Why SPEC base forbids feedback-directed optimization while fleet benchmarks expect it.
+- [[AOT Caches and Training Runs]] — Training runs for JIT runtimes: Leyden's cached profiles, ReadyToRun with .mibc, Android Baseline Profiles.

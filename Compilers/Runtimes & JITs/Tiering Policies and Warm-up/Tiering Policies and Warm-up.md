@@ -539,7 +539,7 @@ quadrantChart
 - [[Code Cache Management]] — The code memory that higher tiers and OSR consume.
 - [[Inline Caches and Code Patching]] — The feedback whose stability gates tier-up, and the W^X writes that add to startup.
 - [[Compiler Benchmarking Methodology]] — Planned: measurement practice beyond warm-up, from SPEC run rules to noise control.
-- [[AOT Caches and Training Runs]] — Planned: the Leyden cache, ReadyToRun and Baseline Profiles in depth.
+- [[AOT Caches and Training Runs]] — The Leyden cache, ReadyToRun and Baseline Profiles in depth, and training-production mismatch.
 - [[Persistent Compiler Caches]] — Caching compiler output across runs, the build-system cousin of AOT caches.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle's compilation thresholds for partially evaluated code.
 - [[WebAssembly]] — Liftoff and dynamic tiering, a lower-speculation tiered pipeline.

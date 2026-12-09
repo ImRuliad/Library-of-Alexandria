@@ -481,7 +481,7 @@ Open problems:
 - [[Linking and LTO]] — The step wrapper caches cannot cache, and why linking became the bottleneck.
 - [[Compiler Pipeline]] — Where preprocessing, codegen units and object files sit in a compile.
 - [[Tiering Policies and Warm-up]] — The runtime cousin: JITs persisting profiles and code across runs.
-- [[AOT Caches and Training Runs]] — Planned: Leyden's AOT cache and shipped profiles, persistent caches for JIT runtimes.
+- [[AOT Caches and Training Runs]] — Leyden's AOT cache, ReadyToRun and shipped profiles: persistent caches for JIT runtimes.
 - [[Reproducible Builds]] — Deterministic outputs, the precondition for stable keys and good hit rates.
 - [[C++ Modules]] — BMIs, dependency scanning and flag matching: the reasons ccache cannot cache modules yet.
 - [[Object Storage]] — S3-style stores that back sccache, Go helpers and Bazel remote caches.

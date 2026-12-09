@@ -385,7 +385,7 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - **Performance cliffs nobody can see.** A deopt loop shows up as "this function got slower", not as an error. JSC's thresholds, HotSpot's trap limits and Truffle's cycle detector are all heuristics, and JDK-8374307 shows that interactions between them can still produce storms after decades of tuning ([hotspot-compiler-dev](https://mail.openjdk.org/pipermail/hotspot-compiler-dev/2025-December/101194.html)). Developer-facing tools to explain deopts remain thin.
 - **Correctness and security.** A missing guard, a guard placed after a side effect, or a wrong frame state means optimized code runs on a false assumption or resumes in an impossible state. sourir proves the optimizations correct in a model ([POPL 2018](https://arxiv.org/pdf/1711.03050)), but production engines are tested, not verified; see [[Verified Compilers]] and [[Translation Validation]].
 - **Metadata cost.** Frame states can exceed the code they describe ([PPPJ 2014](https://ssw.jku.at/General/Staff/GD/PPPJ-2014-duboscq-29.pdf)), which matters for memory-constrained devices and for AOT caches that want to store speculative code.
-- **Speculation across runs.** AOT caches (Project Leyden, .NET ReadyToRun) want to reuse profiles from training runs, but a speculation that was safe in training may not be in production; that tension sits between [[JIT Compilation]] and [[Profile-Guided Optimization]].
+- **Speculation across runs.** [[AOT Caches and Training Runs|AOT caches]] (Project Leyden, .NET ReadyToRun) want to reuse profiles from training runs, but a speculation that was safe in training may not be in production; that tension sits between [[JIT Compilation]] and [[Profile-Guided Optimization]].
 - **When to stop deopting.** Deoptless shows a different point in the design space ([PLDI 2022](https://arxiv.org/abs/2203.02340)); whether specialized continuations pay off in a production engine, with inlining and global invalidation, is untested.
 
 ## ***Resources***
@@ -435,3 +435,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Inline Caches and Code Patching]] — Where the type feedback behind speculation is recorded.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle assumptions and RPython quasi-immutable fields: speculation the interpreter writer declares.
 - [[Code Cache Management]] — Not-entrant methods are freed once no frame uses them; frame states add to every method's footprint.
+- [[AOT Caches and Training Runs]] — Cached code built on training-run speculation, deoptimized when production differs.

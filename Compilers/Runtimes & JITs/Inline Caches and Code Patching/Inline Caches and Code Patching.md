@@ -408,7 +408,7 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - **Sharing optimized-tier ICs.** SpiderMonkey's docs call Ion's baked-in stub values "probably a mistake" and aim to share them like Baseline's; JSC's Handler IC is still Baseline-only ([CacheIR](https://firefox-source-docs.mozilla.org/js/cacheir.html), [WebKit](https://lists.webkit.org/pipermail/webkit-changes/2024-May/301474.html)).
 - **Weak hardware models.** Exactly which patch sequences are safe on Arm and RISC-V cores, especially for indirect branches and multi-instruction updates, remains subtle; Arm warns that a mixture of old and new instructions "may run in any order" ([Arm](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/caches-self-modifying-code-working-with-threads)).
 - **Security versus speed.** Writable code is a classic exploit target. Per-thread permission schemes shrink the window, but the cost of W^X lands at startup, the phase [[Tiering Policies and Warm-up]] tries hardest to shorten.
-- **Keeping IC state alive across runs.** Caches start empty every run; shipping recorded feedback (AOT caches, baseline profiles) is part of the warm-up work in [[Tiering Policies and Warm-up]].
+- **Keeping IC state alive across runs.** Caches start empty every run; shipping recorded feedback ([[AOT Caches and Training Runs|AOT caches]], baseline profiles) is part of the warm-up work in [[Tiering Policies and Warm-up]].
 
 ---
 
