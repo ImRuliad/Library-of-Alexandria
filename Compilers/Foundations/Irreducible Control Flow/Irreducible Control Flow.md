@@ -46,7 +46,7 @@ sources:
   - https://bytecodealliance.github.io/zulip-archive/stream/217117-cranelift/topic/reducible.20cfgs.3F.html
   - https://bytecodealliance.github.io/zulip-archive/stream/225357-git-wasmtime/topic/wasmtime.20.2F.20PR.20.2313391.20Handle.20irreducible.20control.20flow.20in.20b.2E.2E.2E.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -364,7 +364,7 @@ flowchart LR
 
 - **LLVM Wasm backend (Feb to Mar 2026).** `WebAssemblyFixIrreducibleControlFlow` was reworked to compute SCCs per region and recompute them after each fix (PR #181755, Feb 20, 2026, reapplied as #184441 with a regression test and an `UnreachableMachineBlockElim` run before it, approved Mar 4 to 5, 2026) ([llvm-commits](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260216/1854779.html), [PR #184441](https://app.semanticdiff.com/gh/llvm/llvm-project/pull/184441/overview)). With that fix in, the hidden `wasm-disable-fix-irreducible-control-flow-pass` switch, added in Oct 2023 because the pass took some builds "from 30 minutes to ~6 seconds" when disabled, was removed on Mar 6, 2026 as "no longer necessary nor desirable" ([2023](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20231016/1225970.html), [2026](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260302/1867460.html)).
 - **LLVM generic pass (Aug 2024).** `FixIrreducible` switched from a custom SCC walk to `CycleInfo`, which finds all cycles in one pass, handles each irreducible cycle separately (fewer guard predecessors and φ operands), and keeps natural loops whose header is also an irreducible entry; AMDGPU's pipeline now computes CycleInfo before it ([PR #101386](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20240729/1417904.html)).
-- **CycleInfo internals (Jul 2026).** MaskRay describes `GenericCycleInfo` moving to a flat layout, where each cycle is a contiguous slice of one block array so containment is an interval check, and toward single-pass Wei-style construction (that section of the post is still marked TODO) ([MaskRay](https://maskray.me/blog/2026-07-12-irreducible-loops)).
+- **CycleInfo internals (Jul 2026).** MaskRay describes `GenericCycleInfo` moving to a flat layout, where each cycle is a contiguous slice of one block array so containment is an interval check, and to single-pass Wei-style construction ([MaskRay](https://maskray.me/blog/2026-07-12-irreducible-loops)). As of Dec 2026 LLVM main builds both `CycleInfo` and `LoopInfo` with Wei et al.'s single DFS ([GenericCycleImpl.h](https://llvm.org/docs/doxygen/GenericCycleImpl_8h_source.html), [GenericLoopInfoImpl.h](https://llvm.org/doxygen/GenericLoopInfoImpl_8h_source.html)); see [[Loop-Nesting Forests]].
 - **Creating irreducible loops on purpose (Nov 2025).** DFA jump threading, which threads `switch`-in-a-loop state machines into direct jumps, was enabled by default on Nov 4, 2025, citing 13% on CoreMark on x86 ([commit](https://llvm.googlesource.com/llvm-project/+/0ba7bfc34fa292a34b31f6338464744b5cad58a3)). It was reverted within days and a reapply opened on Nov 22, 2025 ([revert](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251110/1775945.html), [reapply](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251117/1783194.html)); whether it is on by default in current releases is unconfirmed here. If it sticks, mainstream `-O2` pipelines will produce more irreducible loops than the source code contains.
 - **Cranelift (May 2026).** A bug where the egraph pass dropped blocks reachable only through back edges in irreducible control flow was fixed in Wasmtime PR #13391 (merged May 18, 2026) by running `eliminate_unreachable_code` mid-pass ([Zulip](https://bytecodealliance.github.io/zulip-archive/stream/225357-git-wasmtime/topic/wasmtime.20.2F.20PR.20.2313391.20Handle.20irreducible.20control.20flow.20in.20b.2E.2E.2E.html)). "Designed to handle it" still leaves edge cases.
 - **HotSpot C2.** Still no loop optimizations on irreducible loops; JDK-8348572 (Jan 2025) fixed another C2 assert "due to unexpected irreducible loop" ([JBS](https://bugs.openjdk.org/browse/JDK-8348572)).
@@ -447,7 +447,7 @@ flowchart LR
 - [[MLIR]] — `scf` keeps control flow structured; `cf` does not.
 - [[Classic Optimizations]] — CFG simplification, where jump threading lives.
 - [[Jump Threading]] — Planned: the pass family that most often creates irreducible loops, including DFA jump threading.
-- [[Loop-Nesting Forests]] — Planned: Havlak, DJ-graphs, Wei et al. and LLVM CycleInfo in depth.
+- [[Loop-Nesting Forests]] — Havlak, DJ-graphs, Ramalingam, Wei et al. and LLVM LoopInfo versus CycleInfo in depth.
 - [[Control-Flow Structurization]] — Planned: GPU structurizers that need reducible input.
 - [[GPU Kernel Compilers]] — GPU backends structurize control flow and must fix irreducibility first.
 - [[Sea of Nodes]] — C2's region nodes and how irreducible loops appear in its graph.

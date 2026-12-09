@@ -110,7 +110,7 @@ $$
 
 **In plain English:** start from the block that jumps back to the header and walk the CFG backwards, stopping at the header. Everything you collect is the loop body.
 
-LLVM's terminology matches this: a loop has one **header**; a **latch** is a block with an edge to the header; that edge is a **backedge**; edges leaving the loop go from **exiting blocks** to **exit blocks** ([LLVM Loop Terminology](https://llvm.org/docs/LoopTerminology.html)). Loops whose bodies are disjoint or nested form a **loop nest** tree, and nest transformations operate on paths through that tree.
+LLVM's terminology matches this: a loop has one **header**; a **latch** is a block with an edge to the header; that edge is a **backedge**; edges leaving the loop go from **exiting blocks** to **exit blocks** ([LLVM Loop Terminology](https://llvm.org/docs/LoopTerminology.html)). Loops whose bodies are disjoint or nested form a **loop nest** tree (a [[Loop-Nesting Forests|loop-nesting forest]]), and nest transformations operate on paths through that tree.
 
 **Reducible vs irreducible.** (See [[Irreducible Control Flow]].) If every cycle in the CFG has a header that dominates it, the CFG is *reducible* and every cycle is a natural loop. Code built from `goto`, some state machines, and some optimizations can create a cycle with two entries, which has no such header. LLVM notes that "a cycle in the CFG does not imply there is a loop"; its `FixIrreducible` pass can insert new headers to turn such cycles into loops, but it is not in the default pipelines, so loop passes simply skip irreducible regions ([LLVM Loop Terminology](https://llvm.org/docs/LoopTerminology.html)).
 
@@ -478,6 +478,7 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 
 - [[Classic Optimizations]] — The scalar passes (GVN, PRE, DCE) that clean up after LICM and strength reduction.
 - [[Dataflow Analysis]] — Dominators and the analyses loop detection is built on.
+- [[Loop-Nesting Forests]] — How compilers find loops and their nesting in any CFG, from natural loops to LLVM's CycleInfo.
 - [[SSA Form]] — Phi nodes, LCSSA and how induction variables appear in SSA.
 - [[Intermediate Representations]] — Why low-level IR makes dependence analysis hard and affine IR makes it easy.
 - [[Vectorization]] — The main consumer of interchange, distribution and unrolling.

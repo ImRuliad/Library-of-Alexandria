@@ -490,6 +490,7 @@ The second round of area-team elections (members serve one-year terms) closed on
 
 - [[Compiler Pipeline]] — The front, middle and back end split that LLVM made into libraries.
 - [[Intermediate Representations]] — Where LLVM IR sits among AST, MIR, SIL, GIMPLE and machine IR.
+- [[Loop-Nesting Forests]] — LoopInfo versus CycleInfo, and their 2026 move to a single-DFS construction.
 - [[SSA Form]] — The form LLVM IR is always in, and how mem2reg and SROA build it.
 - [[Classic Optimizations]] — InstCombine, GVN, SCCP and the poison/freeze semantics in depth.
 - [[Instruction Selection]] — SelectionDAG and GlobalISel algorithms.

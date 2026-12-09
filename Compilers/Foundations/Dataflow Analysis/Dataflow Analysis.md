@@ -600,3 +600,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Incremental Datalog and Differential Dataflow]] — Keeping Datalog analysis results current after an edit: DRed, differential dataflow, DBSP, IncA and LADDDER.
 - [[Control-Flow Analysis for Higher-Order Programs]] — Interprocedural analysis when call targets are themselves data: 0CFA as set constraints, pushdown call/return matching.
 - [[Typestate and Session Types]] — Clang's consumed analysis, a forward dataflow problem over unconsumed, consumed and unknown states.
+- [[Loop-Nesting Forests]] — The loop structure that decides iteration order and how fast a solver converges.

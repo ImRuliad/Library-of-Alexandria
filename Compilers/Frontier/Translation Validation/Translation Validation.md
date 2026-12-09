@@ -182,7 +182,7 @@ Necula's validator is the classic black-box example: it calls two executions equ
 | Handles loop-restructuring passes | Badly: unrolling changes iteration counts | Needs special rules (permutations, unroll correspondences) |
 | Automation | Push-button | Relation inference is heuristic or must be emitted |
 
-Alive2 unrolls each loop, inner loops first, using Tarjan-Havlak loop analysis so that the work stays linear in the unroll factor rather than exponential. Back edges in the last copy go to a *sink* block, whose reachability is negated and added to the precondition, so the check only considers executions that finish within the bound. The paper says the factor should be at least 2 for passes that do not manipulate loops and may need to reach 64 for vectorization; bugs needing more iterations are missed (its example needs about $2^{16}$), and infinite loops without `mustprogress` are not supported ([PLDI 2021](https://www-old.cs.utah.edu/~regehr/alive2-pldi21.pdf)).
+Alive2 unrolls each loop, inner loops first, using Tarjan-Havlak loop analysis (see [[Loop-Nesting Forests]]) so that the work stays linear in the unroll factor rather than exponential. Back edges in the last copy go to a *sink* block, whose reachability is negated and added to the precondition, so the check only considers executions that finish within the bound. The paper says the factor should be at least 2 for passes that do not manipulate loops and may need to reach 64 for vectorization; bugs needing more iterations are missed (its example needs about $2^{16}$), and infinite loops without `mustprogress` are not supported ([PLDI 2021](https://www-old.cs.utah.edu/~regehr/alive2-pldi21.pdf)).
 
 Unbounded approaches pay for completeness in automation. Four ways people have tried:
 
@@ -578,3 +578,4 @@ Open problems:
 - [[Calling Conventions and ABIs]] — The ABI obligations arm-tv checks at each call.
 - [[Binary Lifting and Decompilation]] — How lifters model machine state as IR, and how lifters themselves are validated.
 - [[Loop Invariants and Hoare Logic]] — The invariants and verification conditions an unbounded validator needs.
+- [[Loop-Nesting Forests]] — The Tarjan-Havlak loop analysis Alive2 uses to unroll inner loops first.
