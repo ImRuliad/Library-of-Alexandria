@@ -58,7 +58,7 @@ sources:
   - https://www.infoq.com/news/2026/09/java-news-roundup-sep07-2026/
   - https://developer.android.com/baseline-profiles
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -548,3 +548,4 @@ quadrantChart
 - [[Software Fault Isolation]] — JIT memory as a security boundary.
 - [[Garbage Collection]] — GC pauses and heap growth that show up in warm-up curves.
 - [[Closed-World AOT Compilation]] — Skipping the tiers entirely by compiling the whole program ahead of time.
+- [[Checkpoint-Restore for Runtimes]] — Skipping warm-up by restoring a snapshot of an already-tiered process.

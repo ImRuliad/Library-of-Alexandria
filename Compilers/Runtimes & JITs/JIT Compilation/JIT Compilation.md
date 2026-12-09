@@ -62,7 +62,7 @@ sources:
   - https://daringfireball.net/2024/06/apple_disables_webkits_jit_in_lockdown_mode
   - https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -486,3 +486,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[AOT Caches and Training Runs]] — Skipping warm-up with cached classes, profiles and code from a training run.
 - [[Spectre Mitigations in Compilers]] — V8's speculation poisoning, its cost, and why site isolation replaced it.
 - [[Closed-World AOT Compilation]] — Native Image and .NET Native AOT: dropping the JIT for startup, and what it costs at peak.
+- [[Checkpoint-Restore for Runtimes]] — CRaC, SnapStart and V8 snapshots: freezing a warm process, JIT code included, and restoring it on another CPU.

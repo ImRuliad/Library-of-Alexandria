@@ -140,7 +140,7 @@ The fallback is always correct-but-slower: Leyden in its default `auto` mode war
 | Peak performance | Limited by build-time knowledge | JIT can reach it after warm-up |
 | What happens to new code | Must be known at build time | Interpreted and JIT-compiled as usual |
 
-Leyden's AOT code JEP rules out the closed-world route for HotSpot: "totally excluding the JIT often leads to lower peak performance", and excluding the interpreter bloats the cache ([JEP draft 8335368](https://openjdk.org/jeps/8335368)). Checkpoint/restore (CRaC) is a third option: snapshot a whole warmed-up process. It restored faster than Leyden in VirtusLab's tests, but the image is tied to the machine shape it was taken on ([VirtusLab](https://virtuslab.com/blog/software-development/jep-544-project-leyden-takes-the-next-step/)).
+Leyden's AOT code JEP rules out the closed-world route for HotSpot: "totally excluding the JIT often leads to lower peak performance", and excluding the interpreter bloats the cache ([JEP draft 8335368](https://openjdk.org/jeps/8335368)). [[Checkpoint-Restore for Runtimes|Checkpoint/restore]] (CRaC) is a third option: snapshot a whole warmed-up process. It restored faster than Leyden in VirtusLab's tests, but the image is tied to the machine shape it was taken on ([VirtusLab](https://virtuslab.com/blog/software-development/jep-544-project-leyden-takes-the-next-step/)).
 
 ## ***How We Got Here***
 ---
@@ -333,7 +333,7 @@ The general fix is the one [[Profile-Guided Optimization]] uses for static compi
 | Plain JIT | Slow | Best after warm-up | Any machine | Warm-up on every start |
 | AOT cache with profiles | Faster | JIT still reaches peak | Same JDK and JARs | Training run in the build |
 | AOT cache with code | Fastest of the caches | JIT replaces cached code | Plus same CPU features and GC | Bigger cache, stricter keys |
-| Checkpoint/restore | Fastest | Already warm | Tied to machine shape | Process image per target |
+| [[Checkpoint-Restore for Runtimes\|Checkpoint/restore]] | Fastest | Already warm | Tied to machine shape | Process image per target |
 | [[Closed-World AOT Compilation|Closed-world AOT]] | Fast | Lower without profiles | One target per build | No dynamic loading |
 
 - **Representative training.** Every gain depends on the training run. Writing a driver that covers real paths without side effects (no real payments, no production database writes) is engineering work each team repeats; Leyden recommends canaries and integration tests, and Android's answer is crowd-sourced Cloud Profiles, which only large apps get.
@@ -383,3 +383,4 @@ The general fix is the one [[Profile-Guided Optimization]] uses for static compi
 - [[Compiler Benchmarking Methodology]] — Measuring startup and warm-up so a stale cache shows up.
 - [[Garbage Collection]] — Why heap-object caches had to change for ZGC's colored pointers.
 - [[Closed-World AOT Compilation]] — The other pole: no JIT, a whole-program analysis and reflection declared up front.
+- [[Checkpoint-Restore for Runtimes]] — Saving the whole warmed process instead of selected artifacts; faster, but tied to the machine shape.
