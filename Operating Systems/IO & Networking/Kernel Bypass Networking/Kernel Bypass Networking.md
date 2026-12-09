@@ -223,7 +223,7 @@ flowchart TB
 
 - **Poll-mode drivers (PMDs)** read and write the NIC's descriptor rings directly, with no interrupts except for link changes. Each RX queue is polled by exactly one core ("lcore"), so the API is lock-free; calls are burst-oriented to spread overhead ([DPDK ethdev guide](https://doc.dpdk.org/guides-25.11/prog_guide/ethdev/ethdev.html)).
 - **Two app models:** *run-to-completion* (one core receives, processes, transmits) or *pipeline* (cores pass packets to each other over rings).
-- **Hugepages** (2 MB or 1 GB) back the packet buffer pools so the NIC's DMA targets and the app's accesses hit few TLB entries; pages are reserved per [[NUMA]] node, ideally at boot ([DPDK system requirements](https://doc.dpdk.org/guides-20.11/linux_gsg/sys_reqs.html)).
+- **[[Huge Pages and Folios|Hugepages]]** (2 MB or 1 GB) back the packet buffer pools so the NIC's DMA targets and the app's accesses hit few TLB entries; pages are reserved per [[NUMA]] node, ideally at boot ([DPDK system requirements](https://doc.dpdk.org/guides-20.11/linux_gsg/sys_reqs.html)).
 - **`rte_ring`** is a fixed-size lockless FIFO that needs one 32-bit compare-and-swap per operation (a linked-list queue needs several), with single- and multi-producer/consumer modes ([ring library](https://doc.dpdk.org/guides/prog_guide/ring_lib.html)). It also backs the buffer pool (mempool).
 
 The heart of every DPDK app is a loop like this:
@@ -428,7 +428,9 @@ Drop rates from the [XDP paper](https://courses.grainger.illinois.edu/ece598hpn/
 - [Evolution of io_uring Zero-Copy Receive](https://netdevconf.info/0x1A/docs/netdev-0x1a-paper41-talk-paper.pdf): Begunkov, Netdev 0x1A, 2026.
 - [Ultra Ethernet specifications](https://ultraethernet.org/specification): UEC.
 
-## Related Notes
+## ***Related Notes***
+---
+*Bypass touches the kernel network stack, storage, memory and scheduling; these notes cover the pieces it replaces or relies on.*
 
 - [[Linux Networking Stack]] — The general-purpose path that bypass skips: sk_buff, NAPI, GRO/GSO, qdiscs.
 - [[NVMe and User-Space Storage]] — SPDK, the storage counterpart of DPDK.
@@ -438,6 +440,7 @@ Drop rates from the [XDP paper](https://courses.grainger.illinois.edu/ece598hpn/
 - [[System Calls and the User-Kernel Boundary]] — The per-call cost batching and shared rings avoid.
 - [[Memory Allocators]] — The slab allocations behind every `sk_buff`.
 - [[Virtual Memory and Paging]] — Huge pages, pinning and the IOMMU.
+- [[Huge Pages and Folios]] — hugetlbfs pools, reserved at boot, behind DPDK buffer pools.
 - [[CPU Scheduling]] — Why dedicated polling cores fight the scheduler.
 - [[Kernel Architectures]] — Exokernels and "the OS as control plane".
 - [[Unikernels and Library OSes]] — User-space stacks as library OSes.

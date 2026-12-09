@@ -110,7 +110,7 @@ timeline
     2026 : LSFMM debates unifying reclaim; virtual swap space RFC; RWF_DONTCACHE for block devices in 7.3
 ```
 
-- **Folios:** a folio is "guaranteed to either be a single page or to be the head page of a compound page", removing head/tail ambiguity. Introduced in 5.16, with page cache and reclaim conversion in 5.18; an early version alone sped kernel builds about 7% ([Oracle](https://blogs.oracle.com/linux/intro-to-folios)).
+- **Folios** (in depth in [[Huge Pages and Folios]])**:** a folio is "guaranteed to either be a single page or to be the head page of a compound page", removing head/tail ambiguity. Introduced in 5.16, with page cache and reclaim conversion in 5.18; an early version alone sped kernel builds about 7% ([Oracle](https://blogs.oracle.com/linux/intro-to-folios)).
 - **MGLRU:** by early 2022 it had shipped to "tens of millions of Chrome OS users" and "about a million Android users", showing a 40% fleet-wide drop in kswapd CPU on x86 at Google ([MGLRU v6 discussion](https://lists.infradead.org/pipermail/linux-arm-kernel/2022-January/712275.html)). It was merged for Linux 6.1.
 
 ## ***How It Works***
@@ -227,6 +227,7 @@ Open problems:
 
 - [[Virtual Memory and Paging]]: page tables, accessed bits and page faults that reclaim depends on.
 - [[Memory Allocators]]: the buddy allocator that reclaim refills.
+- [[Huge Pages and Folios]]: folios, large page-cache folios and how THPs are split or shrunk under reclaim.
 - [[File Systems]]: writeback and how dirty folios reach storage.
 - [[io_uring]]: asynchronous I/O, including uncached buffered I/O.
 - [[Containers, Namespaces and cgroups]]: per-cgroup memory limits and reclaim.

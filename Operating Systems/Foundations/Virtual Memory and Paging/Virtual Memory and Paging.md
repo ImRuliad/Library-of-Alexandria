@@ -381,6 +381,8 @@ int main(void) {
 `madvise()` then tunes a range after the fact (`MADV_HUGEPAGE`, `MADV_DONTNEED`, `MADV_COLLAPSE`).
 
 #### **Huge Pages: hugetlbfs and THP**
+This is the short version; [[Huge Pages and Folios]] covers pools, collapse and split, the underused-THP shrinker, mTHP sizes, folios and fragmentation in depth.
+
 Two ways to get 2 MB (PMD) or 1 GB (PUD) pages on x86-64:
 
 | | hugetlbfs | Transparent huge pages (THP) |
@@ -525,11 +527,14 @@ Open problems worth tracking:
 - [Linux 7.0 MM changes](https://phoronix.com/news/linux-7.0-mm), [Linux 7.3 released](https://phoronix.com/news/Linux-7.3-Released), [Linux 7.4 MM merge](https://phoronix.com/news/Linux-7.4-MM): Phoronix, 2026.
 - [Prepare Play apps for devices with 16 KB page size](https://android-developers.googleblog.com/2025/05/prepare-play-apps-for-devices-with-16kb-page-size.html): Android Developers, May 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*Paging touches nearly every other part of the OS; these notes go deeper on each neighbour.*
 
 - [[Processes and Threads]] — Each process owns an address space; threads share one.
 - [[System Calls and the User-Kernel Boundary]] — `mmap()`, `brk()`, `madvise()` and the kernel half of every address space.
 - [[Interrupts and Exceptions]] — A page fault is an exception; shootdowns use IPIs.
+- [[Huge Pages and Folios]] — hugetlbfs, THP, mTHP and folios in depth: collapse, split, shrinker, contiguity.
 - [[Memory Allocators]] — The buddy allocator hands out frames and folios; user-space allocators decide whether huge pages pay off.
 - [[Page Cache and Memory Reclaim]] — File pages, swap, accessed bits and reclaim, the other side of demand paging.
 - [[CXL and Memory Tiering]] — Hot/cold page detection and promotion across memory tiers.

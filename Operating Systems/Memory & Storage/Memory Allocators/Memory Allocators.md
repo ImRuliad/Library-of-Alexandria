@@ -238,6 +238,7 @@ Open problems:
 
 - [[Virtual Memory and Paging]]: where user-space allocations become physical pages.
 - [[Page Cache and Memory Reclaim]]: what happens when the buddy allocator runs low.
+- [[Huge Pages and Folios]]: high-order allocations, pageblock mobility, compaction and hugepage-aware allocation.
 - [[Read-Copy-Update (RCU)]]: `kfree_rcu()` and why sheaves make it cheaper.
 - [[Locks and Synchronization]]: the contention per-CPU caches avoid.
 - [[CXL and Memory Tiering]]: allocation across memory tiers.

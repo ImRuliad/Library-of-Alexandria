@@ -223,7 +223,7 @@ A **pool** is a CXL device (or switch-attached set) whose capacity is carved amo
 
 - **Hot-page detection.** No consensus on one framework: NUMA balancing, DAMON and pghot overlap, and maintainers want one answer before merging another.
 - **Fairness and isolation.** Whoever allocates first gets DRAM. Per-cgroup tier limits address this, but Michal Hocko questioned whether memcg should control tiers at all ([LWN](https://lwn.net/Articles/1092001/)); research such as Equilibria (2026) studies multi-tenant fairness.
-- **Huge pages and folios.** Migrating a 2 MiB folio is costly; splitting it loses TLB reach (see [[Virtual Memory and Paging]]).
+- **Huge pages and folios.** Migrating a 2 MiB folio is costly; splitting it loses TLB reach (see [[Huge Pages and Folios]] and [[Virtual Memory and Paging]]).
 - **Is it worth it?** Matthew Wilcox's question stands: some argue the savings are smaller than vendors claim, and Pond's own estimate is single-digit DRAM savings.
 - **Sharing across hosts.** CXL 3.x multi-host shared memory needs software coherence and failure handling that operating systems don't have yet.
 
@@ -255,9 +255,12 @@ A **pool** is a CXL device (or switch-attached set) whose capacity is carved amo
 - [Weighted interleave](https://lwn.net/Articles/956866/): LWN.
 - [DAMON-based tiering for CXL](https://lkml.rescloud.iu.edu/2406.1/06401.html): Honggyu Kim, SK hynix, 2024.
 
-## Related Notes
+## ***Related Notes***
+---
+*Tiering reuses NUMA, reclaim and paging machinery; these notes cover each piece.*
 
 - [[NUMA]] — The placement machinery tiering reuses: nodes, policies, NUMA balancing.
+- [[Huge Pages and Folios]] — Why migrating or splitting large folios between tiers is costly.
 - [[Virtual Memory and Paging]] — Page tables, accessed bits and the hinting faults promotion relies on.
 - [[Page Cache and Memory Reclaim]] — Reclaim, swap and zswap, the path demotion plugs into.
 - [[Memory Allocators]] — Zones, nodes and GFP flags that decide where new pages land.
