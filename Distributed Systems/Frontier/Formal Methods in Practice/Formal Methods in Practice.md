@@ -219,7 +219,7 @@ Open problems:
 - **Spec to code conformance.** Still hard for multithreaded production code ([MongoDB](https://mongodb.com/blog/post/engineering/conformance-checking-at-mongodb-testing-our-code-matches-our-tla-specs)).
 - **Emergent performance failures.** In 2015 AWS knew of no feasible way to model a real system so tools could predict sustained slowdowns from feedback loops like retries ([CACM 2015](https://6826.csail.mit.edu/2019/papers/formal-methods-amazon.pdf)). By 2025 AWS was using discrete-event simulation and probabilistic model checking for this ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)). See [[Reliability Patterns]].
 - **Skills.** Steep learning curves, academic tooling and a gap in formal methods education remain the main barriers ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)).
-- **AI help.** LLMs write plausible-looking specs that admit impossible states or forbid real ones ([SIGOPS blog](https://www.cs.cmu.edu/~15712/papers/can-llms-model-real-world-systems-in-tla.pdf)), so a human still has to judge whether the model is faithful.
+- **AI help.** LLMs write plausible-looking specs that admit impossible states or forbid real ones ([SIGOPS blog](https://www.cs.cmu.edu/~15712/papers/can-llms-model-real-world-systems-in-tla.pdf)), so a human still has to judge whether the model is faithful (the same problem as [[Autoformalization]] in mathematics).
 
 ## ***Resources***
 

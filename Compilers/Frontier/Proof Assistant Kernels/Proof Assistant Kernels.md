@@ -77,7 +77,7 @@ updated: 2026-11-29
 
 A modern proof assistant is a compiler. Lean, for example, parses, elaborates surface syntax with unification and type-class search, runs user-written tactics and metaprograms, and compiles programs to C (see [[Dependent and Refinement Types]]). That is hundreds of thousands of lines, changed daily. If any of it could make a false theorem "true", nobody could rely on the result.
 
-The answer since the 1970s is to route every theorem through one small program with a narrow interface. Pollack framed the question in 1997 as two separate problems: is the submitted object really a derivation in the claimed formal system (a technical question, answered by an independent checker), and does the derived theorem say what we think it says (no purely technical answer) ([Pollack, BRICS RS-97-18](https://www.brics.dk/RS/97/18/)). This note is mostly about the first; the second shows up as statement-checking tools like `comparator`.
+The answer since the 1970s is to route every theorem through one small program with a narrow interface. Pollack framed the question in 1997 as two separate problems: is the submitted object really a derivation in the claimed formal system (a technical question, answered by an independent checker), and does the derived theorem say what we think it says (no purely technical answer) ([Pollack, BRICS RS-97-18](https://www.brics.dk/RS/97/18/)). This note is mostly about the first; the second shows up as statement-checking tools like `comparator`, and as the fidelity problem covered in [[Autoformalization]].
 
 | What can go wrong | Example | Defence |
 |---|---|---|
@@ -85,7 +85,7 @@ The answer since the 1970s is to route every theorem through one small program w
 | Kernel logic bug | Missing check on nested inductives (Lean, July 2026) | Small kernel, independent kernels, verified kernels |
 | Bug below the kernel | Miscompiled kernel, bignum library error, memory corruption | Verified compilation, [[Hardened Allocators and Type Isolation\|hardened allocators]], kernels in other languages |
 | Unsound "trust me" extensions | `native_decide`, `native_compute`, axioms | Axiom audits, separate checkers that refuse them |
-| Wrong statement | Theorem proved, but not the one intended | Human review, statement comparison (`comparator`) |
+| Wrong statement | Theorem proved, but not the one intended | Human review, statement comparison (`comparator`); see [[Autoformalization]] |
 
 The pressure changed in 2025 to 2026. AI provers produce most new Lean proofs (see [[RL for Reasoning]]), and an optimizer that is scored by the kernel will find kernel holes the way benchmark-optimizers find test-harness holes (see [[Reward Hacking in Code Benchmarks]]). Leo de Moura, after the July bug: "This is going to keep happening. AIs are really good at exploiting soundness bugs in the kernels" ([oss-security](https://www.openwall.com/lists/oss-security/2026/08/02/1)).
 
@@ -310,7 +310,9 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [Rocq Print Assumptions advisory](https://openwall.com/lists/oss-security/2026/10/26/8): oss-security, October 2026 (claims unverified).
 - [rocqchk(1)](https://www.mankier.com/1/rocqchk): Rocq's standalone checker.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes on what kernels check, the compilers and sandboxes around them, and the statements they are asked to check.*
 
 - [[Dependent and Refinement Types]] — The type theory these kernels check, Lean's compiler, `native_decide`, and the first account of the 2026 bug.
 - [[Verified Compilers]] — CakeML, the verified compiler that lets Candle and Jitawa reach machine code.
@@ -325,4 +327,5 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[Microkernels and seL4]] — The same small-trusted-core idea in operating systems.
 - [[RL for Reasoning]] — The AI provers that now produce most proofs the kernels check.
 - [[Mechanized Language Specifications]] — Language specs mechanized in Rocq, Isabelle and Lean (WasmCert, SpecTec's prover backends, Sail), which rely on these kernels.
+- [[Autoformalization]] — How statements get written, and why the kernel cannot tell whether they are the right ones.
 - [[Normalization by Evaluation]] — The evaluate-then-read-back algorithm behind `vm_compute`, `native_compute` and NbE-based checkers like McTT.

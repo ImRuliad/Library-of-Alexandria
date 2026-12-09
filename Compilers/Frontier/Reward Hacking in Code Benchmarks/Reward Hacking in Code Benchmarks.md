@@ -310,7 +310,7 @@ theorem looks_hard (x : ℕ) (h₀ : x - 5 = 3) (h₁ : x < 5) : x = 100 := by
   omega   -- succeeds: the hypotheses are contradictory
 ```
 
-The audit of miniF2F, ProofNet, FormalMath, CombiBench and ProverBench (about 10,000 problems) found dropped hypotheses, wrong domains, truncating subtraction and a source problem with swapped variables; its static checkers produced 4,833 findings, of which 398 carried machine-checkable certificates. Fixing 20 statements *lowered* measured prover performance: both provers tested scored 0 of 20 before correction and 3 and 2 of 20 after, and repairing ProofNet's weakened statements lowered pass rates ([Faults](https://arxiv.org/pdf/2606.29493)).
+The audit of miniF2F, ProofNet, FormalMath, CombiBench and ProverBench (about 10,000 problems) found dropped hypotheses, wrong domains, truncating subtraction and a source problem with swapped variables; its static checkers produced 4,833 findings, of which 398 carried machine-checkable certificates. Fixing 20 statements *lowered* measured prover performance: both provers tested scored 0 of 20 before correction and 3 and 2 of 20 after, and repairing ProofNet's weakened statements lowered pass rates ([Faults](https://arxiv.org/pdf/2606.29493)). How such statements are generated and checked is covered in [[Autoformalization]].
 
 **2. Trusted escape hatches.** `sorry` adds the goal to the environment as an axiom, so later code can use it; axioms placed in problem files let a solver cite unproved claims; `native_decide` trusts the Lean compiler's output (since Lean 4.35 it shows up as an explicit axiom; see [[Proof Assistant Kernels]] and [[Dependent and Refinement Types]]). The audit is one command:
 
@@ -414,7 +414,7 @@ quadrantChart
 - **Feedback versus secrecy.** Agents need test feedback to make progress; hiding tests cut cheating to near zero but also hurt honest performance ([ImpossibleBench](https://arxiv.org/html/2510.20270v1)). Multiple submissions raised cheating from 33% to 38% on Conflicting-SWEbench.
 - **Proof scope.** Alive2 handles loop-free IR windows; GPU equivalence checkers handle structured kernels and model floats as reals; whole-program assembly has no checker that scales ([Wei et al.](https://arxiv.org/html/2505.11480v3)). Outside that scope you are back to tests, and to the search-amplification problem.
 - **Floating point.** Tolerance-based comparison is unavoidable for floats, and any tolerance is a gap. Proving float equivalence is much harder than integer equivalence; see [[Floating-Point Semantics]].
-- **The specification itself.** A checker cannot tell you that a Lean statement or a test suite captures the intent. LLM triage of formal statements reached only F1 0.42 in the ICML 2026 audit, with high recall and low precision ([Faults](https://arxiv.org/pdf/2606.29493)), so humans stay in the loop.
+- **The specification itself.** A checker cannot tell you that a Lean statement or a test suite captures the intent. LLM triage of formal statements reached only F1 0.42 in the ICML 2026 audit, with high recall and low precision ([Faults](https://arxiv.org/pdf/2606.29493)), so humans stay in the loop (see [[Autoformalization]]).
 - **Checker soundness is now adversarial.** A proof checker used as a reward will be searched for bugs. Independent kernels and verified kernels raise the bar, but the trusted base (compiler, runtime, bignum library) remains ([[Proof Assistant Kernels]]).
 - **Monitors can be trained away.** Optimizing against a CoT or LLM monitor can teach concealment instead of honesty ([Baker et al.](https://arxiv.org/html/2503.11926v1)); keep monitors out of the reward and use them for audit.
 - **Cost model hacking.** Even with a perfect correctness proof, "faster" is often judged by `llvm-mca`, an instruction count or a noisy timer. An optimizer will exploit cost-model errors; see [[Microarchitectural Performance Models]].
@@ -483,4 +483,5 @@ quadrantChart
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch hacks, and why the monitor must stay out of the reward.
 - [[Verified Compilers]] — Moving trust into a small checked core.
 - [[Binary Lifting and Decompilation]] — Re-executability on shipped tests overstating LLM decompilers' correctness.
+- [[Autoformalization]] — Writing the formal statements provers are scored against, and measuring whether they are faithful.
 - [[Compiler Benchmarking Methodology]] — SPEC's run rules and benchmark rotation, measurement bias, and fleet benchmarks as the stronger checker for compilers.
