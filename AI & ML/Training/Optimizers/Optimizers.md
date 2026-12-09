@@ -507,6 +507,7 @@ The pattern: matrix-aware optimizers (Muon, SOAP, Shampoo) are genuinely better 
 
 ## Related Notes
 
+- [[Parameter-Efficient Fine-Tuning]] — LoRA freezes most weights, so most of Adam's state disappears.
 - [[Distributed Training]] — ZeRO shards optimizer state first; why Muon's whole-matrix step complicates sharding.
 - [[Scaling Laws]] — Learning-rate schedules decided the Kaplan vs Chinchilla disagreement; WSD makes scaling-law sweeps cheaper.
 - [[Residual Stream and Normalization]] — Norms, logit control and weight decay are the other half of training stability.

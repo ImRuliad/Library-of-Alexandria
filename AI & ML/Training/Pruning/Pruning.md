@@ -124,7 +124,7 @@ A useful rule: the finer the unit, the more you can remove without losing qualit
 Pruning is almost never the last step:
 
 - **None (one-shot):** SparseGPT and Wanda prune a frozen model in minutes to hours with no retraining; works up to about 50% unstructured on large models.
-- **Light healing:** LoRA or QLoRA fine-tuning on a small set. LLM-Pruner recovered in about 3 hours on about 50K samples ([Ma et al., 2023](https://arxiv.org/abs/2305.11627)); Gromov et al. healed layer-dropped models on a single 40GB A100 ([2024](https://arxiv.org/abs/2403.17887v2)).
+- **Light healing:** LoRA or QLoRA fine-tuning (see [[Parameter-Efficient Fine-Tuning]]) on a small set. LLM-Pruner recovered in about 3 hours on about 50K samples ([Ma et al., 2023](https://arxiv.org/abs/2305.11627)); Gromov et al. healed layer-dropped models on a single 40GB A100 ([2024](https://arxiv.org/abs/2403.17887v2)).
 - **Continued pretraining:** billions of tokens of ordinary next-token training (Sheared LLaMA).
 - **Distillation from the parent:** the parent's output distribution is the training target for the pruned child. This is what production recipes use, and it is why pruning and [[Distillation]] are usually discussed together. Minitron found KL-divergence distillation beat conventional retraining.
 
@@ -390,6 +390,7 @@ The advantage shrinks as the pruning ratio rises and nearly vanishes at 81%. **W
 ---
 *Pruning is one of the two main ways to shrink a trained model (the other is quantization), and in practice it is the first half of a prune-and-distill pipeline.*
 
+- [[Parameter-Efficient Fine-Tuning]] — LoRA and QLoRA, the usual healing step after pruning.
 - [[Distillation]] — How pruned children are retrained: the parent's logits are the target.
 - [[Quantization]] — Same network in fewer bits; usually the better speedup, and it stacks with pruning.
 - [[Mixture of Experts]] — Expert pruning targets MoE memory; MoE is itself built-in sparsity.
