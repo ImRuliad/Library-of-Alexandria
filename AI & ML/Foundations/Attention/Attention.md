@@ -205,7 +205,7 @@ The same operation shows up in three places, differing only in where $Q$, $K$, $
 |---|---|---|---|---|
 | Self-attention (bidirectional) | The sequence itself | The same sequence | None: every token sees every token | Encoders (BERT-style) |
 | Causal (masked) self-attention | The sequence itself | The same sequence | Future positions set to $-\infty$ before softmax | Decoder-only LLMs (GPT-style) |
-| Cross-attention | The decoder | The encoder output | None | Translation, multimodal models |
+| Cross-attention | The decoder | The encoder output | None | Translation, [[Multimodal Models\|multimodal models]] |
 
 The causal mask is what makes generation possible: token $t$ can only use tokens $\le t$, so the model can be trained on every position in parallel and still generate one token at a time. It is also why a [[KV Cache]] works: the keys and values of past tokens never change, so they can be stored and reused.
 
@@ -362,3 +362,4 @@ Open problems worth tracking:
 - [[Mixture of Experts]] — The other half of most 2026 frontier designs; nearly every model in the table above is MoE.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill vs generation and the KV cache, from How to Scale Your Model.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Explains why decoding attention is memory-bandwidth bound.
+- [[Multimodal Models]] — Image patches and audio frames in the same attention, plus Flamingo-style cross-attention bridges.

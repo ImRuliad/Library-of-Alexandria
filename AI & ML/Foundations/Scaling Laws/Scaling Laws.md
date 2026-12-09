@@ -365,3 +365,4 @@ Algorithmic progress is why scaling-law constants go stale: a better architectur
 - [[Tokenization and Embeddings]] — Why loss constants depend on the tokenizer, and why counting embedding parameters changed Kaplan's answer.
 - [[KV Cache]] — Part of why inference cost pushes labs toward smaller, overtrained models.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — The FLOPs and bandwidth arithmetic behind counting compute.
+- [[Multimodal Models]] — Scaling laws for native multimodal models: early and late fusion scale alike.

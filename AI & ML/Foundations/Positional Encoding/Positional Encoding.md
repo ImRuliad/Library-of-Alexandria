@@ -268,7 +268,7 @@ Raschka's survey of his architecture gallery (Nov 15, 2026) sums up the directio
 Rotate only some of each head's features and leave the rest position-free for content matching. That follows directly from the Gemma finding above: the slow, nearly unrotated pairs were being used for meaning anyway.
 
 - **MiniMax-M3:** rotates 64 of 128 features per head (32 pairs), applies QK-Norm before RoPE, and serves 1M tokens ([Raschka, Nov 2026](https://magazine.sebastianraschka.com/p/understanding-positional-embeddings)).
-- **Qwen3.5:** rotates a quarter of each head (`partial_rotary_factor: 0.25`) with base 10 million, interleaved multimodal RoPE ([vLLM recipe](https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html)).
+- **Qwen3.5:** rotates a quarter of each head (`partial_rotary_factor: 0.25`) with base 10 million, interleaved [[Multimodal Models#Positions for Images and Video|multimodal RoPE]] ([vLLM recipe](https://docs.vllm.ai/projects/recipes/en/latest/Qwen/Qwen3.5.html)).
 - **DeepSeek-V4:** applies RoPE only to the last 64 dimensions of each query and cached entry in its compressed attention, and rotates attention *outputs* back by their own position so the shared key-value entries carry relative position. Compressed blocks use learned positional biases instead. Context grows from 4K to 16K, 64K and 1M during pretraining, with no YaRN step ([DeepSeek-V4 report](https://huggingface.co/papers/2606.19348)).
 - A study of 1B to 8B models ("Fractional Rotation, Full Potential?") found rotating about 10% of features often matched full RoPE, though full RoPE still won some evaluations (cited in [Raschka, Nov 2026](https://magazine.sebastianraschka.com/p/understanding-positional-embeddings)).
 
@@ -360,3 +360,4 @@ Open problems:
 - [[Residual Stream and Normalization]] — QK-Norm, now often applied right before RoPE.
 - [[Tokenization and Embeddings]] — The embeddings that sinusoidal and learned positions were added to.
 - [[State Space Models]] — Order-aware by construction, so hybrids with them often need no explicit positions.
+- [[Multimodal Models]] — M-RoPE and interleaved MRoPE: rotary positions split into time, height and width.

@@ -287,3 +287,4 @@ The quality gap matters less when diffusion only *proposes* tokens. Block-diffus
 - [[Distillation]] — Sampler distillation to cut denoising steps.
 - [[Tokenization and Embeddings]] — Diffusion over bytes and patches in byte-level models.
 - [[LLM Evaluation and Benchmarks]] — Comparing quality and speed together.
+- [[Multimodal Models]] — Transfusion: diffusion for images and next-token prediction for text in one model.

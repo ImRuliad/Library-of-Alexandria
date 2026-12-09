@@ -378,3 +378,4 @@ Headline numbers in launch posts are rarely comparable across labs. Questions to
 - [[Diffusion Language Models]] — Needs quality and speed evaluated together.
 - [[Reward Hacking in Code Benchmarks]] — The compilers vault's account of gamed checkers.
 - [[Computer-Use Agents]] — (planned) OSWorld and GUI agent benchmarks.
+- [[Multimodal Models]] — Vision models that answer from language priors instead of the image.

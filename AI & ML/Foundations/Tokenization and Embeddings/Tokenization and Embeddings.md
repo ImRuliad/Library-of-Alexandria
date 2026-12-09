@@ -271,7 +271,7 @@ $$
 
 *In plain English: the embedding table costs $V \times d$ parameters, twice that if the output projection is a separate matrix. Since $V$ is fixed while the rest of the model grows roughly with $d^2$ times depth, the share is large for small models and small for big ones.*
 
-Gemma 3 publishes the split directly (vision encoder excluded, tied embeddings counted once):
+Gemma 3 publishes the split directly ([[Multimodal Models|vision encoder]] excluded, tied embeddings counted once):
 
 | Model | Embedding params | Non-embedding params | Embedding share |
 |---|---|---|---|
@@ -440,3 +440,4 @@ The October 2026 scaling study (East China Normal and Fudan, 200M to 3B) gives t
 - [[KV Cache]] — Fewer tokens per document means a smaller cache.
 - [[Mixture of Experts]] — DeepSeek-V3 config used here for its 129,280-entry vocabulary; MoE models still pay full embedding cost.
 - [[GPU Tokenization for LLMs]] — Running BPE and WordPiece on the GPU, and why tokenization now matters for TTFT.
+- [[Multimodal Models]] — Patch and audio-codec embeddings, the non-text counterparts of token embeddings.

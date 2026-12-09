@@ -237,7 +237,7 @@ $$
 |---|---|---|---|---|
 | Encoder-only | None (bidirectional) | Fill in masked tokens | Embeddings, classification, retrieval | BERT |
 | Decoder-only | Causal | Predict the next token | Generation, chat, reasoning, code | GPT series, LLaMA, Qwen, DeepSeek, Gemma |
-| Encoder-decoder | Encoder bidirectional; decoder causal + cross-attention | Map input text to output text | Translation, some speech and multimodal | Original Transformer, T5 |
+| Encoder-decoder | Encoder bidirectional; decoder causal + cross-attention | Map input text to output text | Translation, some speech and [[Multimodal Models\|multimodal]] | Original Transformer, T5 |
 
 *Sources: [Devlin et al.](https://arxiv.org/abs/1810.04805), [Radford et al.](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf), [Raffel et al.](https://arxiv.org/abs/1910.10683).*
 
@@ -411,3 +411,4 @@ Open problems worth tracking:
 - [[Distributed Training]] — How Transformers are split across thousands of chips.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill vs generation for a Transformer, from How to Scale Your Model.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why Transformer decoding is memory-bound.
+- [[Multimodal Models]] — One Transformer over text, image patches and audio codec tokens.
