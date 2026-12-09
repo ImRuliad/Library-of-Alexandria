@@ -262,7 +262,7 @@ The file sits at `META-INF/native-image/<groupId>/<artifactId>/reachability-meta
     {
       "condition": { "typeReached": "com.example.PluginLoader" },
       "type": "com.example.XmlCodec",
-      "methods": [ { "name": "<init>", "parameterTypes": [] } ]
+      "allPublicConstructors": true
     }
   ]
 }
