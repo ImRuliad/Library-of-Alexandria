@@ -400,3 +400,4 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Finding fill-versus-invalidation interleavings before production.
 - [[Page Cache and Memory Reclaim]] — The OS's write-back cache, the same pattern on one machine.
 - [[KV Cache]] — Caching in LLM serving, where entries are reused prefixes rather than rows.
+- [[KV Cache Serving as a Distributed Cache]] — A cache with no invalidation problem: content-addressed, immutable KV blocks, where placement, retention and admission are the hard parts.

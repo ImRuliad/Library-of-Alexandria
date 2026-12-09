@@ -370,3 +370,4 @@ An automatic mover must check residency before every migration: following a user
 - [[Distributed Transactions]] — The cost when one transaction touches two homes.
 - [[Tail Latency and Hedging]] — Migration pauses as a tail-latency source.
 - [[Hot Keys and Cache Stampedes]] — Data so popular that no single home works.
+- [[KV Cache Serving as a Distributed Cache]] — Routing LLM requests to the GPU that holds their prefix, traded against load.

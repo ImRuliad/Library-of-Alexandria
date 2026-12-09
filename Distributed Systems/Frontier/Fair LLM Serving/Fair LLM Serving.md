@@ -382,7 +382,7 @@ $$
 - [[Resource Fairness]] — Max-min fairness, fair queuing, the no-banked-credit floor and DRF; this note's summary table of VTC, DLPM, Equinox and FairInference lives there.
 - [[LLM Serving]] — Continuous batching, chunked prefill, prefix caching and disaggregation, the machinery these schedulers control.
 - [[KV Cache]] — The memory whose sharing and eviction decide isolation.
-- [[KV Cache Serving as a Distributed Cache]] — Planned: prefix caches, admission and metastable collapse in agent serving.
+- [[KV Cache Serving as a Distributed Cache]] — Prefix caches across a fleet: cache-aware routing, pooled tiers, KV-budget admission and metastable collapse in agent serving.
 - [[Queueing Theory for Systems]] — Stability of batched LLM queues; why fairness can't prevent overload.
 - [[Tail Latency and Hedging]] — Tails in batched serving and per-token latency targets.
 - [[Reliability Patterns]] — Load shedding and quotas; flow control decides who is shed.

@@ -396,3 +396,4 @@ Open problems:
 - [[LLM Inference Performance Simulators]] — Vidur, AIConfigurator and other tools that predict TTFT, TPOT and throughput for a serving configuration before deploying it.
 - [[Context Engineering and Agent Memory]] — The client side of prefix caching: how agents lay out prompts to hit the cache.
 - [[Agent-Level Scheduling for LLM Workloads]] — Scheduling and caching whole agent programs across tool calls instead of single requests.
+- [[KV Cache Serving as a Distributed Cache]] — Prefix caches as a distributed cache: index consistency, routing cost functions, pool design and admission.

@@ -280,3 +280,4 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — bulkheads at zone and cell grain, static stability, and draining a sick zone
 - [[Checkpointing]] — checkpoint/restart: bounding how much work a failure throws away
 - [[Rate Limiting]] — per-client quotas (token buckets, GCRA, distributed limiters, 429 and Retry-After), the client-contract side of overload control
+- [[KV Cache Serving as a Distributed Cache]] — a metastable loop measured in LLM agent serving: evictions cause misses that keep sessions alive, and KV-budget admission gets out of it

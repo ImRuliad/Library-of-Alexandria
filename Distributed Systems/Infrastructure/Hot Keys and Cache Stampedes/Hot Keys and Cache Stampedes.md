@@ -385,3 +385,4 @@ Open problems:
 - [[Global ID Generation]] — Sequential primary keys as a built-in hot range, and the key schemes that scatter them.
 - [[Caching and Invalidation]] — The freshness side: look-aside vs write-through, stale sets, invalidation markers, TAO and read-your-writes.
 - [[In-Network Computing]] — NetCache, OrbitCache and Pegasus: serving or steering hot keys from the top-of-rack switch.
+- [[KV Cache Serving as a Distributed Cache]] — Hot prefixes, cold-start herds and the metastable collapse of prefix caches in agent serving, in depth.

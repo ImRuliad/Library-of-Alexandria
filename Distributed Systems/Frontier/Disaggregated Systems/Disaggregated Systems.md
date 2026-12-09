@@ -494,3 +494,4 @@ Open problems worth tracking:
 - [[Multi-Tenant Storage QoS]] — Isolating tenants on shared remote flash: ReFlex and Gimbal.
 - [[RDMA and Datacenter Transports]] — One-sided versus RPC designs (FaRM, FaSST, eRPC, Mu) and the lossy multipath transports under them.
 - [[Serverless Databases]] — What the compute/storage split buys: in-place autoscaling, scale to zero and branching.
+- [[KV Cache Serving as a Distributed Cache]] — The pooled KV tier as a page server: Mooncake Store, tiers, and cache-aware routing across engines.

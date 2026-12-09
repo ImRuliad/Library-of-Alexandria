@@ -446,3 +446,4 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — Testing under overload, and why cascading failures need load plus a trigger.
 - [[Rate Limiting]] — Rate versus concurrency limits through Little's Law; Uber's move from static limits.
 - [[Zonal Isolation and Cell-Based Architecture]] — Cells as bounded queues you can evacuate; headroom for losing a zone.
+- [[KV Cache Serving as a Distributed Cache]] — Little's law in closed-loop agent serving, and a renewal-law drain condition for prefix-cache collapse.
