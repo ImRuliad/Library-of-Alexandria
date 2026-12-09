@@ -421,7 +421,7 @@ Plain reading: the GPU machines sit right at the roofline ceiling from the [[#Wo
 | Low-synch Gram-Schmidt | One reduction per iteration | Lagged normalization; more delicate stability analysis |
 | Low-precision storage (basis, preconditioner, matrix) | Up to 2x fewer bytes | Possible extra iterations; 16-bit often fails; needs safeguards |
 | Iterative triangular solves (ISAI, sweeps) | Parallel preconditioner apply | Approximate; fails on some matrices |
-| AMG preconditioner | Near-constant iteration counts on elliptic PDEs | Expensive setup (SpGEMM), latency-bound coarse levels |
+| AMG preconditioner | Near-constant iteration counts on elliptic PDEs | Expensive setup ([[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs|SpGEMM]]), latency-bound coarse levels |
 | Direct solver instead (cuDSS) | Robust, no convergence worries | Fill-in memory, factorization time |
 
 Open problems:

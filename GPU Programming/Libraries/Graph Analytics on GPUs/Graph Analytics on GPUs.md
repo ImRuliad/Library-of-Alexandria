@@ -383,6 +383,7 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 *The sparse-matrix view, the primitives underneath, and the hardware and communication that set the limits.*
 
 - [[Sparse Linear Algebra on GPUs]] — CSR, SpMV load imbalance and SpMSpV; graph analytics is the same problem with semirings.
+- [[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs]] — Sparse-times-sparse products behind GraphBLAS `mxm` and Markov clustering.
 - [[Parallel Reduction and Scan]] — Prefix sums build frontiers and power the merge-path schedule.
 - [[Warp Divergence and Warp-Level Primitives]] — Why one thread per vertex stalls warps; warp-aggregated atomics.
 - [[Memory Coalescing]] — Neighbor lookups are gathers; the bytes-per-edge model.

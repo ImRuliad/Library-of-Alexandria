@@ -236,7 +236,7 @@ Aggregation AMG avoids this step entirely: the tentative $T$ is a 0/1 matrix wit
 
 ### The Galerkin Product - SpGEMM Dominates Setup
 
-Forming $A_c = P^T A P$ takes sparse-sparse products: hypre's slides show it as a triple product (with $(RA)P$ variants), and a `RAP2` option, off by default, splits it into two separate multiplications ([hypre docs](https://hypre.readthedocs.io/en/latest/solvers-boomeramg.html)). The output size of a sparse product isn't known in advance, so GPU kernels run a symbolic pass (count each row's nonzeros) and a numeric pass (fill them). Hypre's kernel uses hash-based accumulators with unsorted rows, sizes memory by a row upper bound or a stochastic estimate (Cohen's method), and bins rows by nonzero count for load balance ([Li, ECP 2022](https://www.exascaleproject.org/wp-content/uploads/2022/06/LiRuipengBofSlides.pdf)). The general algorithm is in [[Sparse Linear Algebra on GPUs#SpMM, SpGEMM and SDDMM|Sparse Linear Algebra on GPUs]]; the hashing in [[Sorting and Hashing on GPUs]].
+Forming $A_c = P^T A P$ takes sparse-sparse products: hypre's slides show it as a triple product (with $(RA)P$ variants), and a `RAP2` option, off by default, splits it into two separate multiplications ([hypre docs](https://hypre.readthedocs.io/en/latest/solvers-boomeramg.html)). The output size of a sparse product isn't known in advance, so GPU kernels run a symbolic pass (count each row's nonzeros) and a numeric pass (fill them). Hypre's kernel uses hash-based accumulators with unsorted rows, sizes memory by a row upper bound or a stochastic estimate (Cohen's method), and bins rows by nonzero count for load balance ([Li, ECP 2022](https://www.exascaleproject.org/wp-content/uploads/2022/06/LiRuipengBofSlides.pdf)). The general algorithm is in [[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs]] and [[Sparse Linear Algebra on GPUs#SpMM, SpGEMM and SDDMM|Sparse Linear Algebra on GPUs]]; the hashing in [[Sorting and Hashing on GPUs]].
 
 Three things make the AMG case special:
 
@@ -404,6 +404,7 @@ Open problems:
 *AMG is a consumer of sparse kernels and a supplier of preconditioners; these are the notes on either side of it.*
 
 - [[Krylov Solvers on GPUs]] — The CG and GMRES loops that AMG preconditions, and their synchronization costs.
+- [[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs]] — How the Galerkin product's SpGEMMs are sized, accumulated and balanced.
 - [[Sparse Linear Algebra on GPUs]] — SpMV, SpGEMM and cuSPARSE: the kernels inside every AMG level.
 - [[Incomplete Factorization Preconditioners on GPUs]] — ILU smoothers and the triangular-solve problem.
 - [[HPCG and HPG-MxP Optimization]] — Geometric multigrid with Gauss-Seidel, the benchmark cousin of AMG.

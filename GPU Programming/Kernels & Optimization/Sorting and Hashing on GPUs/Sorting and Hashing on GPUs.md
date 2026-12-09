@@ -466,6 +466,7 @@ Open problems:
 *The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Parallel Reduction and Scan]] — Radix sort is histogram + scan + scatter; Onesweep reuses decoupled look-back.
+- [[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs]] — Shared-memory hash tables and segmented sorts as per-row accumulators.
 - [[CUDA Memory Model and Atomics]] — CAS, memory ordering, and why concurrent hash tables are hard to get right.
 - [[Grouped GEMM and Ragged Batches]] — Where the MoE permutation's counting sort feeds the expert GEMMs.
 - [[Warp Divergence and Warp-Level Primitives]] — Ballot and shuffle drive local ranking and cooperative probing.
