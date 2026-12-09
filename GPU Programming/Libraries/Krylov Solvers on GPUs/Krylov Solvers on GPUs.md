@@ -38,6 +38,7 @@ sources:
   - https://library.eecs.utk.edu/files/ut-eecs-15-736.pdf
   - https://www.osti.gov/servlets/purl/1089988
   - https://top500.org/lists/hpcg/2026/06/
+  - https://tomshardware.com/tech-industry/supercomputers/china-tops-the-top500-with-a-cpu-only-supercomputer-ending-el-capitans-reign
   - https://hpcwire.com/off-the-wire/top500-leadership-holds-steady-as-new-system-turnover-falls-to-a-historic-low
   - https://github.com/NVIDIA/AMGX
   - https://icl.utk.edu/files/print//ginkgo-sc25.pdf
@@ -79,7 +80,7 @@ updated: 2026-12-09
 *Krylov solvers (CG, GMRES, BiCGSTAB) solve huge sparse systems with nothing but sparse matrix-vector products, vector updates and dot products. On a GPU all three are memory-bound, and the dot products add a global synchronization every iteration, so the craft is moving fewer bytes and synchronizing less often.*
 
 - **What they are.** Iterative solvers for $Ax = b$ that build the answer from the Krylov subspace $\{b, Ab, A^2b, \dots\}$. **CG** is for symmetric positive definite (SPD) matrices; **GMRES** and **BiCGSTAB** handle general ones. A **preconditioner** $M \approx A$ makes them converge in tens instead of thousands of iterations.
-- **Why GPUs find them hard.** A CG iteration does about 0.15 flops per byte, so an H100 at 3.35 TB/s can sustain at most about 0.5 TFLOP/s of its 34 TFLOP/s FP64 ([[#Worked Example - Why CG Runs at About 1 Percent of Peak|worked example]]). The HPCG benchmark, which is preconditioned CG, scores about 1% of HPL on today's GPU exascale machines ([HPCG list](https://top500.org/lists/hpcg/2026/06/)).
+- **Why GPUs find them hard.** A CG iteration does about 0.15 flops per byte, so an H100 at 3.35 TB/s can sustain at most about 0.5 TFLOP/s of its 34 TFLOP/s FP64 ([[#Worked Example - Why CG Runs at About 1 Percent of Peak|worked example]]). The [[HPCG and HPG-MxP Optimization|HPCG]] benchmark, which is preconditioned CG, scores about 1% of HPL on today's GPU exascale machines ([HPCG list](https://top500.org/lists/hpcg/2026/06/)).
 - **The two enemies.** *Bandwidth*: every iteration streams the matrix and several vectors through HBM. *Synchronization*: every dot product is a global reduction, and a scalar like $\alpha = r^Tr / p^Tq$ must be known before the next step can start.
 - **The fixes.** *Fuse* vector updates with reductions and keep scalars on the device ([Rupp et al.](https://arxiv.org/pdf/1410.4054): 6+ launches per CG iteration down to 2). *Pipeline* so the reduction overlaps the SpMV ([Ghysels and Vanroose 2014](https://petsc.org/main/manualpages/KSP/KSPPIPECG/)). *Batch* reductions: s-step and low-synchronization GMRES cut to one or two syncs per iteration or per $s$ iterations ([Swirydowicz et al.](https://arxiv.org/pdf/1809.05805), [Yamazaki et al.](https://arxiv.org/html/2402.15033v1)). *Store less*: keep the Krylov basis or preconditioner in FP32/FP16 while computing in FP64 ([CB-GMRES](https://arxiv.org/pdf/2009.12101), [adaptive block-Jacobi](https://riunet.upv.es/bitstream/10251/182695/3/FlegarAnztCojean%20-%20Adaptive%20Precision%20Block-Jacobi%20for%20High%20Performance%20Preconditioning%20in%20the%20Gi....pdf)).
 - **Libraries.** cuSPARSE and cuBLAS give the building blocks; packaged solvers live in AMGX, Ginkgo, PETSc, Trilinos (Belos, Kokkos Kernels) and hypre.
@@ -392,16 +393,16 @@ Batched Krylov is a separate regime: thousands of small independent systems, one
 
 | System | HPCG (PFlop/s) | HPL Rmax (PFlop/s) | HPCG / HPL |
 |---|---|---|---|
-| LineShine | 22.00 | 2,198.4 | 1.0% |
+| LineShine (LX2 Arm CPU with on-package HBM, no GPU) | 22.00 | 2,198.4 | 1.0% |
 | El Capitan (MI300A) | 17.41 | 1,809 | 0.96% |
 | Fugaku (A64FX CPU) | 16.00 | 442.0 | 3.6% |
 | Frontier (MI250X) | 14.05 | 1,353 | 1.04% |
 
-Plain reading: the GPU machines sit right at the roofline ceiling from the [[#Worked Example - Why CG Runs at About 1 Percent of Peak|worked example]]; Fugaku's CPUs have far fewer flops per byte of bandwidth, so the same bandwidth-bound solver reaches a larger fraction of its (smaller) HPL. Meanwhile El Capitan leads HPL-MxP at 16.7 exaflop/s (same source), the dense mixed-precision counterpart covered in [[Mixed-Precision Iterative Refinement and HPL-MxP]].
+Plain reading: the GPU machines sit right at the roofline ceiling from the [[#Worked Example - Why CG Runs at About 1 Percent of Peak|worked example]]. LineShine has no GPUs at all (two Armv9 LX2 CPUs per node, each with 32 GB of on-package HBM at up to 4 TB/s; [Tom's Hardware](https://tomshardware.com/tech-industry/supercomputers/china-tops-the-top500-with-a-cpu-only-supercomputer-ending-el-capitans-reign)), yet lands at the same 1%, because its HBM gives it a similar bytes-per-flop balance. Fugaku's CPUs have far fewer flops per byte of bandwidth, so the same bandwidth-bound solver reaches a larger fraction of its (smaller) HPL. Meanwhile El Capitan leads HPL-MxP at 16.7 exaflop/s (same source), the dense mixed-precision counterpart covered in [[Mixed-Precision Iterative Refinement and HPL-MxP]].
 
 **Recent results worth knowing (2025 to 2026):**
 
-- **HPG-MxP at full scale.** ORNL ran the HPCG-like mixed-precision benchmark (GMRES-IR, one geometric multigrid V-cycle with forward Gauss-Seidel as preconditioner) on 9,408 Frontier nodes and reported 1.6x from mixing FP64 and FP32 ([Kashi et al.](https://ar5iv.labs.arxiv.org/html/2507.11512)).
+- **[[HPCG and HPG-MxP Optimization|HPG-MxP]] at full scale.** ORNL ran the HPCG-like mixed-precision benchmark (GMRES-IR, one geometric multigrid V-cycle with forward Gauss-Seidel as preconditioner) on 9,408 Frontier nodes and reported 1.6x from mixing FP64 and FP32 ([Kashi et al.](https://ar5iv.labs.arxiv.org/html/2507.11512)).
 - **Precision as run-time control.** EvoCG (PPoPP'27) uses a tiny reinforcement-learning policy inside the CG loop to choose FP64, FP32 or BF16 per matrix tile, on a Tile-CSC format with warp-centric kernels: 2.52x over cuSPARSE, 3.06x over PETSc and 2.48x over Ginkgo (geomean, 47 SuiteSparse SPD matrices, A100), and 1.28x over its own FP64 version at 11.4% more iterations; no run diverged ([EvoCG](https://arxiv.org/html/2611.04469)).
 - **More directions per iteration.** ORNL's MBPCG solves several copies of the system from random starts with a block CG built on the Chronopoulos-Gear variant, reporting up to 5x shorter solves on hard sparse systems on a V100; it is orthogonal to preconditioning ([Xu and Regev](https://arxiv.org/pdf/2608.07327)).
 - **Iterative triangular solves.** The Nov 2026 Dargaville and Pain comparison (above) is the current best map of when ISAI, Jacobi sweeps, GMRES polynomials or AIRG should replace an exact ILU solve on a GPU ([arXiv 2611.00552](https://arxiv.org/pdf/2611.00552)).
@@ -491,3 +492,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible reductions.
 - [[Graph Analytics on GPUs]] — PageRank and power iteration, the same SpMV-plus-reduction loop.
 - [[AMD MI300A and APU Programming]] — The MI300A APU in El Capitan, and how its allocator choice sets solver bandwidth.
+- [[HPCG and HPG-MxP Optimization]] — What vendor HPCG codes change (multicolor Gauss-Seidel, ELL, overlap), HPG-MxP's rules, and how to read HPCG/HPL ratios.

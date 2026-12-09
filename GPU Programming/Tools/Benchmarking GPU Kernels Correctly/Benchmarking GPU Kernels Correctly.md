@@ -443,3 +443,4 @@ None of these is exotic, and single rows already move results by double digits: 
 - [[LLM-Written Kernels]] — Kernel-generating agents, whose results depend on hardened harnesses.
 - [[GPU Microbenchmarking]] — Measuring the hardware itself (latencies, cache geometry, instruction rates) rather than a kernel.
 - [[Correctness Checking for Generated Kernels]] — Tolerances, hidden inputs, isolation and physics floors for the correctness gate in front of every timing.
+- [[HPCG and HPG-MxP Optimization]] — A system benchmark whose rules (counted setup time, iteration penalty, validation tests) show how to keep optimizations honest.
