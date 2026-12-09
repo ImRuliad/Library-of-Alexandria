@@ -321,7 +321,9 @@ Open problems:
 - [Accelerating HPC Applications with NVIDIA Nsight Compute Roofline Analysis](https://developer.nvidia.com/blog/accelerating-hpc-applications-with-nsight-compute-roofline-analysis): NVIDIA, 2020.
 - [NVIDIA CUDA 13.5 release blog](https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/): Nov 2026, including the tools updates.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Roofline Model and Arithmetic Intensity]] — The model behind Nsight Compute's roofline charts.
 - [[Occupancy and Latency Hiding]] — What the occupancy, scheduler and stall sections diagnose.

@@ -450,7 +450,9 @@ Open problems and pitfalls:
 - [PERKS: a Locality-Optimized Execution Model for Iterative Memory-bound GPU Applications](https://arxiv.org/abs/2204.02064): Zhang, Wahib, Chen, Meng, Wang, Endo, Matsuoka, 2022-2023.
 - [Mirage Persistent Kernel (MPK)](https://arxiv.org/html/2512.22219v1): Ji, Cheng, Zhang et al. (CMU and others), Dec 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Warp Divergence and Warp-Level Primitives]] — Volta's independent thread scheduling and the `*_sync` intrinsics that tiles wrap.
 - [[Parallel Reduction and Scan]] — `cg::reduce`, scans and the cross-block options grid sync competes with.

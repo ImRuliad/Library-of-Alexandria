@@ -339,7 +339,9 @@ Open problems:
 - [Uncovering the Memory Hierarchy of Modern NVIDIA GPUs for Accurate Simulation](https://arxiv.org/pdf/2611.13860): Wang, Zhou, Liu, Wang, Chen (HKUST Guangzhou, Tsinghua), 2026.
 - [FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving](https://arxiv.org/html/2501.01005v2): Ye et al., MLSys 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Megakernels]] — The kernels that outgrow the instruction cache, and the L2 warming that keeps them fed.
 - [[Register Pressure and Spilling]] — The resource that pulls the other way: rolling loops can cost registers.

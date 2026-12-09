@@ -311,7 +311,9 @@ The pattern: AMD's hardware is competitive on paper, especially in memory capaci
 - [InferenceX v2: NVIDIA Blackwell vs AMD](https://newsletter.semianalysis.com/p/inferencex-v2-nvidia-blackwell-vs), SemiAnalysis, Feb 2026, and the [InferenceX dashboard](https://inferencex.semianalysis.com).
 - [Spectral Compute aims to set CUDA free](https://hpcwire.com/2026/07/09/spectral-compute-aims-to-set-cuda-free-will-it-succeed), HPCwire, Jul 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[CUDA Programming Model]] — The model HIP copies almost name for name.
 - [[GPU Architecture Basics]] — SMs vs CUs, warps vs wavefronts.

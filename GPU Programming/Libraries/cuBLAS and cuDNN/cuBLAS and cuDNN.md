@@ -436,7 +436,9 @@ In PyTorch, `torch.use_deterministic_algorithms(True)` makes PyTorch use determi
 - [torch.nn.attention source docs](https://docs.pytorch.org/docs/2.7/_modules/torch/nn/attention.html): SDPA backends including cuDNN.
 - [AMD HIPIFY cuBLAS table](https://rocmdocs.amd.com/projects/HIPIFY/en/latest/reference/tables/CUBLAS_API_supported_by_ROC.html): every cuBLAS/cuBLASLt identifier and its ROCm mapping.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Tiled Matrix Multiplication (GEMM)]] — The algorithm inside every cuBLAS GEMM kernel.
 - [[Floating-Point Emulation on Tensor Cores]] — BF16x9, Ozaki-I, Ozaki-II and ADP explained.

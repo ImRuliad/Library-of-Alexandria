@@ -430,7 +430,9 @@ Open problems:
 - [A Performance Model for Warp Specialization Kernels](https://arxiv.org/abs/2506.11209): Liu & Grover, Jun 2025.
 - [HipKittens: Fast and Furious AMD Kernels](https://arxiv.org/abs/2511.08083): Hazy Research, Nov 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[TMA and Asynchronous Copies]] — The copy engine the producer role drives, and the mbarriers roles synchronize on.
 - [[Tensor Cores]] — `wgmma` and single-thread `tcgen05.mma`, the units the consumer and MMA roles feed.

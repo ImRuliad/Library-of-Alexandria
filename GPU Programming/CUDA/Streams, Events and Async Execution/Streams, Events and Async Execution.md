@@ -360,7 +360,9 @@ Open problems:
 - [Using the NVIDIA CUDA Stream-Ordered Memory Allocator, Part 1](https://developer.nvidia.com/blog/using-cuda-stream-ordered-memory-allocator-part-1): Kini & Hemstad, Jul 2021.
 - [Cross-stream memory management: wait_event instead of record_stream](https://docs.pytorch.org/devlogs/eager/2026-09-29-cross-stream-memory-without-record-stream/): Wei Feng, PyTorch DevLog, Sep 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[CUDA Programming Model]] — Kernels, grids and the host/device split that streams schedule.
 - [[CUDA Graphs]] — Capture a stream's work once and replay it with one launch.

@@ -397,7 +397,9 @@ Open problems:
 - [DeepEP](https://github.com/deepseek-ai/DeepEP): DeepSeek's expert-parallel communication library, an example of production PTX tricks.
 - [ptxas wgmma serialization thread](https://forums.developer.nvidia.com/t/ptxas-mysterious-warning-for-wgmma-mma-async-instruction-serialization/340610): NVIDIA forums, 2025. A real case of reading SASS to find a ptxas problem.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[CUDA Programming Model]] — The source level that compiles down to PTX.
 - [[GPU Architecture Basics]] — SMs, warps and schedulers, the hardware SASS runs on.

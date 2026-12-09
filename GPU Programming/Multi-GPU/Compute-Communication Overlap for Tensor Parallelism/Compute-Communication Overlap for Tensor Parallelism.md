@@ -454,7 +454,9 @@ Bars: GEMM intensity from the worked example. Line: H100 dense BF16 peak divided
 **Practitioner posts**
 - [AMD ROCm blog: Triton-distributed](https://rocm.blogs.amd.com/software-tools-optimization/triton-distributed-c/README.html), May 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — The expert-parallel sibling: the same tile-level overlap applied to all-to-all dispatch and combine.
 - [[GPU-Initiated Communication with NVSHMEM]] — Device-side puts and signals under FLUX and many fused kernels.

@@ -331,7 +331,9 @@ Open problems:
 - [MPK: A Compiler and Runtime for Mega-Kernelizing Tensor Programs](https://www.usenix.org/conference/osdi26/presentation/cheng): Cheng et al., OSDI 2026.
 - [Cohere megakernels](https://cohere.com/blog/megakernels): Sep 2026. A production decode megakernel and its limits.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Roofline Model and Arithmetic Intensity]] — Why fused memory-bound kernels still sit on the bandwidth roof.
 - [[GPU Memory Hierarchy]] — Registers and shared memory, where fused intermediates live.

@@ -449,7 +449,9 @@ Open problems:
 - [How GPU acceleration builds billion-scale vector indexes on Amazon OpenSearch Service](https://aws.amazon.com/blogs/big-data/how-gpu-acceleration-builds-billion-scale-vector-indexes-on-amazon-opensearch-service/): AWS, Aug 2026.
 - [Accelerating Vector Search: hipVS and hipRAFT on AMD](https://rocm.blogs.amd.com/software-tools-optimization/hipvs/README.html) and [hipVS docs](https://rocm.docs.amd.com/projects/hipVS/en/latest).
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Top-k and Sampling Kernels]] — WarpSelect, radix select and cuVS `select_k`: the k-selection every ANN index ends with.
 - [[Tiled Matrix Multiplication (GEMM)]] — Brute-force distances are a GEMM; tiling is how the distance matrix stays on chip.

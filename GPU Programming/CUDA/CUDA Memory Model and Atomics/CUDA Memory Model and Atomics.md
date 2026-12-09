@@ -437,7 +437,9 @@ Open problems:
 - [Nvidia's B200: Keeping the CUDA Juggernaut Rolling](https://old.chipsandcheese.com/?p=37649): Chips and Cheese, Dec 2025 (atomic latency and throughput).
 - NVIDIA forums: [where atomics execute](https://forums.developer.nvidia.com/t/where-do-atomic-operations-go-and-why-are-atomics-to-shared-faster-than-those-to-gmem/220300) (2022), [RED vs ATOMG](https://forums.developer.nvidia.com/t/difference-between-red-and-atomg-sass-instruction/203469) (2022), [fence.sc.sys vs fence.acq_rel.sys](https://forums.developer.nvidia.com/t/can-threadfence-system-in-function-nvshmemi-barrier-threadgroup-changed-to-fence-acq-rel-sys/337127) (2025).
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Parallel Reduction and Scan]] — The last-block pattern, atomics across blocks and determinism levels.
 - [[Warp Divergence and Warp-Level Primitives]] — Independent thread scheduling and warp-aggregated atomics.

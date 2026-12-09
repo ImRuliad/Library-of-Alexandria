@@ -390,7 +390,9 @@ The common pattern is the same as for MoE: replace a padded dense tensor with pa
 - [ByteTransformer](https://arxiv.org/abs/2210.03052): Zhai et al., IPDPS 2023. Padding-free transformer inference.
 - [FlashAttention](https://github.com/Dao-AILab/flash-attention): `flash_attn_varlen_func` and `cu_seqlens`.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Tiled Matrix Multiplication (GEMM)]] — The tile loop a grouped GEMM runs per group; tile and wave quantization.
 - [[Persistent Kernels and Stream-K]] — Persistent tile loops, raster order and the PyTorch persistent MoE kernel.

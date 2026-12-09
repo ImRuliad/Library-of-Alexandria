@@ -431,7 +431,9 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 - [cyBERT](https://developer.nvidia.com/blog/cybert-rapids-ai/): NVIDIA, Jan 2020, and the [Morpheus cyBERT log parsing example](https://docs.nvidia.com/morpheus/examples/log_parsing/README.html). ML log parsing instead of regex.
 - [ParPaRaw: Massively Parallel Parsing of Delimiter-Separated Raw Data](https://arxiv.org/pdf/1905.13415): Stehle and Jacobsen, PVLDB 2020. The enumeration trick in a GPU parser.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU String Processing]] — String layouts, thread vs warp per string, and libcudf's regex interpreter in context.
 - [[Regular Expression Engines]] — Thompson, Glushkov, backtracking and DFA engines on the CPU; the theory under this note.

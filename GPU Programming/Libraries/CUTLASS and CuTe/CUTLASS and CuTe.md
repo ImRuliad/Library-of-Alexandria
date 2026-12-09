@@ -356,7 +356,9 @@ It is the same vocabulary as the C++ version, without template instantiation. NV
 - [Stream-K](https://arxiv.org/pdf/2301.03598): Osama et al., 2023. Work-centric GEMM decomposition.
 - [FlashAttention-4](https://arxiv.org/abs/2603.05451): Zadouri et al., 2026. A flagship CuTe DSL kernel.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Tiled Matrix Multiplication (GEMM)]] — The algorithm CUTLASS implements at every level.
 - [[Tensor Cores]] — What CuTe's MMA atoms drive.

@@ -418,7 +418,9 @@ None of these is exotic, and single rows already move results by double digits: 
 **Hardware reference**
 - [NVIDIA Hopper Architecture In-Depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/): H100 L2 size.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Profiling with Nsight Compute and Nsight Systems]] — The profilers' own clock and cache controls, and how to validate a harness's timeline.
 - [[GEMM Autotuning and Kernel Selection]] — The biggest consumer of kernel timings; its stopwatch choices come from here.

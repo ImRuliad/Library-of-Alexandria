@@ -426,7 +426,9 @@ Open problems:
 - [Sakana AI CUDA Engineer walk-back (GIGAZINE, Feb 2025)](https://www.gigazine.net/news/20250225-sakana-ai-cuda-engineer-walks-back/)
 - [NVIDIA H100 specifications](https://www.nvidia.com/en-us/data-center/h100/)
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Benchmarking GPU Kernels Correctly]] — The timing side of the same harness; correctness gates every timed number.
 - [[Reward Hacking in Code Benchmarks]] — The general pattern across code, kernels, superoptimizers and provers.

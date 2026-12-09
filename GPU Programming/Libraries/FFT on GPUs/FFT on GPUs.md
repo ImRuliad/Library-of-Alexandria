@@ -405,7 +405,9 @@ FlashFFTConv also adds two sparse variants: **partial convolutions** (zero the t
 - [FP8 is All You Need (Part 2)](https://arxiv.org/abs/2606.23698): Matsuoka, May 2026 (v3 Sep 2026). Full-FP64 3D FFT on FP8 Tensor Cores; projected, not measured.
 - [Beating vDSP: a radix-8 Stockham FFT on Apple Silicon](https://arxiv.org/abs/2603.27569): Bergach, Mar 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Roofline Model and Arithmetic Intensity]] — Why the FFT sits on the memory side of the roof.
 - [[Floating-Point Emulation on Tensor Cores]] — Ozaki-II and the FP8 route to FP64 FFTs.

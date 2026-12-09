@@ -359,7 +359,9 @@ Open problems:
 - [Uncovering the Memory Hierarchy of Modern NVIDIA GPUs for Accurate Simulation](https://arxiv.org/pdf/2611.13860): Wang, Zhou, Liu, Wang, Chen (HKUST Guangzhou, Tsinghua), Nov 2026. GemAtlas; constant paths, GCC geometry.
 - [Microbenchmarking NVIDIA's Blackwell Architecture](https://arxiv.org/html/2512.02189v3): Jarmusch, Chandrasekaran (Delaware), 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU Memory Hierarchy]] — Where the constant caches sit beside registers, shared memory, L1 and L2.
 - [[Instruction Cache and Code Size on GPUs]] — The GCC holds both code and constants; big kernels evict both.

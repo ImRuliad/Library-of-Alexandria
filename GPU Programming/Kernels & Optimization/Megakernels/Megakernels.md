@@ -437,7 +437,9 @@ Open problems:
 - [Megakernels Considered Harmful: Wavefront Path Tracing on GPUs](https://research.nvidia.com/publication/2013-07_megakernels-considered-harmful-wavefront-path-tracing-gpus): Laine, Karras, Aila (NVIDIA), HPG 2013.
 - [FasterTransformer](https://github.com/NVIDIA/FasterTransformer): NVIDIA, 2019 to 2023.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Persistent Kernels and Stream-K]] — The one-block-per-SM loop that megakernels extend from one op to a whole model.
 - [[Kernel Fusion]] — Megakernels as the last step of fusion; launch overhead and fusion trade-offs.

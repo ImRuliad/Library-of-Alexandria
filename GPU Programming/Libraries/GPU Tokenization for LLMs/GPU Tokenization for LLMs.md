@@ -354,7 +354,9 @@ $$\text{speedup} = \frac{1}{(1-f) + f/s} \;\le\; \frac{1}{1-f}$$
 **Other domains**
 - [DNATokenizer](https://arxiv.org/abs/2601.05531v1): Niktab and Patel, Jan 2026. GPU-first DNA tokenization.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Tokenization and Embeddings]] — What BPE, WordPiece and vocabularies are, and why models use them.
 - [[GPU String Processing]] — Offsets layouts and thread/warp/block-per-string granularity, the substrate for GPU tokenizers.

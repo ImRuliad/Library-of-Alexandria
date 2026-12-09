@@ -405,7 +405,9 @@ Open problems:
 - [CoRun: Padding is Simple and Efficient for Deterministic LLM Inference](https://arxiv.org/pdf/2608.14376): Zhao et al., Aug 2026.
 - [DETENT: Batch-Invariant LLM Serving and RL Rollouts at Near-Stock Speed](https://arxiv.org/pdf/2611.10611): Xin et al., 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Parallel Reduction and Scan]] — The trees whose shape decides the bits; CCCL's determinism levels started there.
 - [[Reproducible Floating-Point Summation]] — Binned, exact and fixed-point accumulators behind `gpu_to_gpu`, with error bounds.

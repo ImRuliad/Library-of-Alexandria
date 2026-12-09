@@ -450,7 +450,9 @@ Open problems:
 - [Optimizing DeepSeek-V3.2 on NVIDIA Blackwell GPUs](https://nvidia.github.io/TensorRT-LLM/blogs/tech_blog/blog15_Optimizing_DeepSeek_V32_on_NVIDIA_Blackwell_GPUs.html) and [Guess-Verify-Refine Top-K for Blackwell](https://nvidia.github.io/TensorRT-LLM/blogs/tech_blog/blog21_Temporal_Correlation_Meets_Sparse_Attention.html): TensorRT-LLM tech blogs.
 - [Adaptive Top-K Selection on AMD GPUs](https://rocm.blogs.amd.com/software-tools-optimization/adaptive-topk/README.html): AMD ROCm blog, Feb 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Sorting and Hashing on GPUs]] — Radix sort's histogram-scan-scatter is the machinery radix select reuses; full sorts are the baseline top-k beats.
 - [[Parallel Reduction and Scan]] — Block reductions and scans drive the histogram, bin search and inverse-transform sampling.

@@ -462,7 +462,9 @@ Source: [NVLinkOneSided](https://arxiv.org/pdf/2611.13188).
 - [NVIDIA: Hybrid-EP](https://developer.nvidia.com/blog/optimizing-communication-for-mixture-of-experts-training-with-hybrid-expert-parallel): Feb 2026.
 - [LMSYS: More Than DeepInfer](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer): SGLang's DeepSeek-V4.1 kernel stack, Oct 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Grouped GEMM and Ragged Batches]] — The expert GEMMs these kernels feed: layouts, masked GEMMs, gather and scatter epilogues.
 - [[Megakernels]] — The general idea of one persistent kernel per model or layer.

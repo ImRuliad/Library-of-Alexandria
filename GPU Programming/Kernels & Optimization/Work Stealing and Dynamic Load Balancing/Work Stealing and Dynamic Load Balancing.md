@@ -425,7 +425,9 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [Gluon Cluster Launch Control tutorial](https://triton-lang.org/main/getting-started/tutorials/gluon/cluster-launch-control.html): Triton docs.
 - [Mixture-of-Kittens](https://cursor.com/blog/mixture-of-kittens): Cursor, Aug 2026. CLC for yielding to priority streams in an MoE megakernel.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Persistent Kernels and Stream-K]] — Tile schedulers for GEMM and attention, CUTLASS's CLC pipeline, Aila-Laine persistent threads.
 - [[Megakernels]] — Whole-model task schedulers that use the queues described here.

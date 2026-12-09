@@ -339,7 +339,9 @@ Open problems:
 **Background**
 - [Defeating Nondeterminism in LLM Inference](https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) (Thinking Machines, Sep 2025).
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Deterministic and Batch-Invariant Kernels]] — The single-GPU side: batch-invariant matmul, attention and norms that these collectives complete.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NCCL's algorithms, protocols, channels and the NVLink hardware underneath.

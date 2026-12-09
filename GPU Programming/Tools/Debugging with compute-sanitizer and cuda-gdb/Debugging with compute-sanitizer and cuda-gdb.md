@@ -453,7 +453,9 @@ HSA_XNACK=1 ./mini
 - [ROCgdb documentation](https://rocm.docs.amd.com/projects/ROCgdb) and [AddressSanitizer on the GPU](https://rocm.docs.amd.com/en/docs-6.1.5/conceptual/using-gpu-sanitizer.html).
 - [Nsight Visual Studio Code Edition](https://docs.nvidia.com/nsight-visual-studio-code-edition/latest/introduction/index.html): graphical cuda-gdb front end.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[CUDA Programming Model]] — Where launches, error codes and the thread hierarchy are introduced.
 - [[Streams, Events and Async Execution]] — Why errors surface late; `CUDA_LAUNCH_BLOCKING`.

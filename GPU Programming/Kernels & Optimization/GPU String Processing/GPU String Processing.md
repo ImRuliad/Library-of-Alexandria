@@ -454,7 +454,9 @@ versus about 21 if every warp had uniform work, roughly 8× slower than the band
 - [HybridSA: GPU Acceleration of Multi-pattern Regex Matching using Bit Parallelism](https://par.nsf.gov/servlets/purl/10618058): Le Glaunec, Kong and Mamouras, OOPSLA 2024.
 - [BlockBPE: Parallel BPE Tokenization](https://arxiv.org/html/2507.11941v1): You, ES-FoMo at ICML 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU Databases and Dataframes]] — The engines (libcudf, Sirius, Spark RAPIDS) whose string operators this note opens up.
 - [[Warp Divergence and Warp-Level Primitives]] — Why uneven string lengths idle lanes, and the warp votes used in warp-per-string kernels.

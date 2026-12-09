@@ -313,7 +313,9 @@ Open problems:
 - [vLLM CUDA Graphs design](https://docs.vllm.ai/en/stable/design/cuda_graphs/): modes, capture sizes, padding.
 - [GraCE: Unlocking CUDA Graphs with Compiler Support for ML Workloads](https://www.usenix.org/system/files/osdi26-ghosh.pdf): Ghosh, Nayak, Panwar & Basu, OSDI '26.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Streams, Events and Async Execution]] — Graphs are captured from streams; PDL and events carry over.
 - [[CUDA Programming Model]] — Kernel launches, grids and blocks that graph nodes freeze.

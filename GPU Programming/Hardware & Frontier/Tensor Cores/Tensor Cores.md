@@ -377,7 +377,9 @@ Open problems:
 - [Blackwell GPU wiki: SM100 vs SM120](https://0xsero.github.io/blackwell-gpu-wiki/blackwell/sm100-vs-sm120/): what consumer Blackwell lacks.
 - [Matrix Core Programming on AMD CDNA3 and CDNA4](https://rocm.blogs.amd.com/software-tools-optimization/matrix-cores-cdna/README.html): AMD, Sep 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU Architecture Basics]] — Where Tensor Cores sit inside the SM, next to the CUDA cores and warp schedulers.
 - [[Tiled Matrix Multiplication (GEMM)]] — How a big GEMM is broken into the tiles Tensor Core instructions consume.

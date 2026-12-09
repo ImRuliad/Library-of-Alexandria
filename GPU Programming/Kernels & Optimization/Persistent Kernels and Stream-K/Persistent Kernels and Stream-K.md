@@ -422,7 +422,9 @@ Open problems and pitfalls:
 - [Stream-K Optimization and Exploration](https://arxiv.org/pdf/2407.00044): 2024.
 - [Stream-K++: Adaptive GPU GEMM Kernel Scheduling and Selection using Bloom Filters](https://arxiv.org/pdf/2408.11417): 2024.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Tiled Matrix Multiplication (GEMM)]] — The tile computation a persistent kernel loops over, and the basics of tile and wave quantization.
 - [[Occupancy and Latency Hiding]] — Blocks per SM sets the persistent grid size and the wave size.

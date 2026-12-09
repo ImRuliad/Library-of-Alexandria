@@ -346,7 +346,9 @@ Open problems:
 - [Performance Evaluation of Advanced Features in CUDA Unified Memory](https://arxiv.org/abs/1910.09598): Chien, Peng & Markidis, 2019.
 - [GPUVM: GPU-driven Unified Virtual Memory](https://arxiv.org/abs/2411.05309): Nazaraliyev, Sadredini & Abu-Ghazaleh, Nov 2024.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU Memory Hierarchy]] — HBM, L2 and the on-chip memories that migrated pages land in.
 - [[CUDA Programming Model]] — Host and device code, and where `cudaMalloc` fits.

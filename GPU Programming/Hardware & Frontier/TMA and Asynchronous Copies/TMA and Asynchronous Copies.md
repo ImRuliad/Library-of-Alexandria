@@ -376,7 +376,9 @@ Open problems:
 - [FlashAttention-3](https://arxiv.org/html/2407.08608v2): Shah et al., 2024. Warp specialization with TMA and WGMMA.
 - [ThunderKittens](https://hazyresearch.stanford.edu/blog/2024-05-12-tk): Hazy Research, May 2024. Why address generation matters.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[GPU Memory Hierarchy]] — The global, L2 and shared-memory levels these copies move between.
 - [[Shared Memory and Bank Conflicts]] — Why TMA swizzles tiles as it writes them.

@@ -461,7 +461,9 @@ Open problems:
 - [Efficiently Processing Joins and Grouped Aggregations on GPUs](https://arxiv.org/abs/2312.00720v2): Wu, Koutsoukos and Alonso, PACMMOD 2025.
 - [Megatron-Core MoE permute](https://docs.nvidia.com/megatron-core/developer-guide/latest/apidocs/core/core.inference.moe.permute.html): token permutation as count, scan, scatter.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Parallel Reduction and Scan]] — Radix sort is histogram + scan + scatter; Onesweep reuses decoupled look-back.
 - [[CUDA Memory Model and Atomics]] — CAS, memory ordering, and why concurrent hash tables are hard to get right.

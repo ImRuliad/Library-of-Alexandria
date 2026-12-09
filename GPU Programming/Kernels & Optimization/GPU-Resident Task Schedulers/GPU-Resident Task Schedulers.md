@@ -393,7 +393,9 @@ Open problems:
 - [Understanding GPU Megakernels: Why Residency Can Mislead](https://arxiv.org/pdf/2611.00495): Qiang et al. (UC San Diego and RadixArk), Nov 2026.
 - [Task-Based Tensor Computations on Modern GPUs (Cypress)](https://arxiv.org/html/2504.07004v1): Yadav, Garland, Aiken, Bauer, PLDI 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Megakernels]] — The inference systems that made device-side schedulers mainstream: interpreters, counters, MPK and production engines.
 - [[Work Stealing and Dynamic Load Balancing]] — Queue mechanics, stealing and donation, termination and Cluster Launch Control.

@@ -367,7 +367,9 @@ The placement is this note's judgement, not a measurement. The pattern behind it
 - [TLX: Triton Low-level Language Extensions](https://arxiv.org/html/2605.10905v2): Meta and UCSD, 2026.
 - [TileBench](https://arxiv.org/pdf/2609.29067): 2026 benchmark of tile languages on B200.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[CUDA Programming Model]] — The per-thread model Triton replaces with blocks.
 - [[PTX and SASS]] — What Triton compiles to on NVIDIA GPUs.

@@ -369,7 +369,9 @@ Open problems:
 - [Microbenchmarking NVIDIA's Blackwell Architecture: An in-depth Architectural Analysis](https://arxiv.org/html/2512.02189v3): Jarmusch & Chandrasekaran, Univ. of Delaware, Dec 2025.
 - [HipKittens: Fast and Furious AMD Kernels](https://arxiv.org/html/2511.08083v1): Hazy Research, Nov 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Occupancy and Latency Hiding]] — The full occupancy formula; registers are usually the binding limit.
 - [[GPU Memory Hierarchy]] — Where registers, local memory, L1, L2 and HBM sit, and their latencies.
