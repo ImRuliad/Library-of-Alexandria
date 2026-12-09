@@ -555,7 +555,9 @@ Open problems:
 - Phoronix: [Linux 7.3 scheduler](https://www.phoronix.com/news/Linux-7.3-Scheduler), [7.3 Intel hybrid](https://www.phoronix.com/news/Linux-7.3-Better-Intel-Hybrid), [7.4 scheduler](https://phoronix.com/news/Linux-7.4).
 - [Inside the Linux 2.6 Completely Fair Scheduler](https://developer.ibm.com/tutorials/l-completely-fair-scheduler/): IBM Developer, history from O(n) to CFS.
 
-## Related Notes
+## ***Related Notes***
+---
+*Scheduling sits between the processes it runs, the hardware it places them on, and the power and real-time machinery that depends on its choices.*
 
 - [[Processes and Threads]] — What the scheduler schedules: task states, run queues, context switches.
 - [[Interrupts and Exceptions]] — The tick and wakeups that give the scheduler control; threaded IRQs under PREEMPT_RT.

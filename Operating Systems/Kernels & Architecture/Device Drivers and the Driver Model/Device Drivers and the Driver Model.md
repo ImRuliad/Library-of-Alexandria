@@ -382,7 +382,9 @@ Open problems:
 - [Linux 7.0 driver core](https://phoronix.com/news/linux-7.0-driver-core), [Nova in 7.3](https://www.phoronix.com/news/NVIDIA-Nova-Rust-Linux-7.3), [Nova in 7.4](https://phoronix.com/news/NVIDIA-Nova-Linux-7.4-Changes), [Rust in 7.4](https://phoronix.com/news/Linux-7.4-Rust): Phoronix.
 - [The future for Tyr](https://lwn.net/Articles/1055590/): LWN, Feb 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Drivers connect to almost every subsystem: the buses and firmware that describe devices, the subsystems they plug into, and the power and isolation machinery around them.*
 
 - [[Kernel Architectures]] — Why monolithic kernels run drivers in kernel mode, and the alternatives.
 - [[Microkernels and seL4]] — Drivers as isolated user-space servers.

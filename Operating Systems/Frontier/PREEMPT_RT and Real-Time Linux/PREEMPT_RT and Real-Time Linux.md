@@ -258,7 +258,9 @@ System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpuset
 - [OSADL QA Farm latency monitoring](https://www.osadl.org/Continuous-latency-monitoring.qa-farm-monitoring.0.html): OSADL.
 - [Improving real-time performance with rtla](https://www.thegoodpenguin.co.uk/blog/improving-real-time-performance-with-the-realtime-linux-analysis-tool-rtla/): The Good Penguin.
 
-## Related Notes
+## ***Related Notes***
+---
+*Real-time Linux builds on the scheduler, locking and interrupt handling, and has to tame timers and power management to keep latency bounded.*
 
 - [[CPU Scheduling]] — RT and deadline classes, preemption models, lazy preemption and deadline servers.
 - [[Locks and Synchronization]] — rt_mutex, priority inheritance, proxy execution and lock types on RT.
