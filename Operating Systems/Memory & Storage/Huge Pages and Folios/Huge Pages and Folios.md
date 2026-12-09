@@ -299,7 +299,7 @@ $$
 
 #### **Keeping Memory Contiguous**
 
-A huge page is only possible if 512 (or 262,144) adjacent frames are free at once. Linux keeps that possible with three tools:
+A huge page is only possible if 512 (or 262,144) adjacent frames are free at once. Linux keeps that possible with three tools (covered in depth, with fallback rules, the fragmentation score and current work, in [[Memory Compaction and Anti-Fragmentation]]):
 
 1. **Grouping by mobility.** Each pageblock (2 MiB on x86) is tagged movable, reclaimable or unmovable, and allocations of one type are steered to blocks of that type, so a stray kernel allocation doesn't pin a block full of user pages ([Gorman, v30](https://lkml.iu.edu/hypermail/linux/kernel/0709.1/0382.html)).
 2. **Compaction.** `kcompactd` (background) or direct compaction (in the faulting thread, which is where THP latency spikes come from) migrates movable pages to free whole blocks ([compaction v8](https://lkml.rescloud.iu.edu/1004.2/01235.html)).
@@ -394,6 +394,7 @@ A huge page is only possible if 512 (or 262,144) adjacent frames are free at onc
 
 - [[Virtual Memory and Paging]]: page-table levels, TLBs, contiguous PTEs per architecture, memdescs and 64 KiB base pages.
 - [[Memory Allocators]]: the buddy allocator, external fragmentation, and hugepage-aware user-space allocators.
+- [[Memory Compaction and Anti-Fragmentation]]: pageblock migratetypes, kcompactd, proactive compaction, defrag_mode, ZONE_MOVABLE and CMA.
 - [[Page Cache and Memory Reclaim]]: large folios in the page cache, LRU aging and swap.
 - [[File Systems]]: which file systems support large folios and block sizes above the page size.
 - [[NUMA]]: huge pages per node and NUMA balancing migrations.

@@ -227,6 +227,7 @@ Open problems:
 
 - [[Virtual Memory and Paging]]: page tables, accessed bits and page faults that reclaim depends on.
 - [[Memory Allocators]]: the buddy allocator that reclaim refills.
+- [[Memory Compaction and Anti-Fragmentation]]: kcompactd, watermark boosting and defrag_mode, which drive reclaim to keep whole pageblocks free.
 - [[Huge Pages and Folios]]: folios, large page-cache folios and how THPs are split or shrunk under reclaim.
 - [[File Systems]]: writeback and how dirty folios reach storage.
 - [[io_uring]]: asynchronous I/O, including uncached buffered I/O.

@@ -484,7 +484,7 @@ The paging idea keeps getting borrowed. [[PagedAttention]] (vLLM, SOSP 2023) sto
 
 Open problems worth tracking:
 - **Making large folios first-class.** Folios larger than a PMD, mixed-size mappings and mapcount removal must all land before 1 GB THP and memdescs can ([LWN](https://lwn.net/Articles/1071716/), [LWN](https://lwn.net/Articles/1073418/)).
-- **Fragmentation.** Every larger size depends on finding contiguous physical memory; compaction works at PMD granularity today ([LWN](https://lwn.net/Articles/1071716/)).
+- **Fragmentation.** Every larger size depends on finding contiguous physical memory; compaction works at PMD granularity today ([LWN](https://lwn.net/Articles/1071716/)). See [[Memory Compaction and Anti-Fragmentation]].
 - **Shootdown scaling.** IPIs scale with core count; broadcast invalidation needs global ASIDs, which are scarce ([LWN](https://lwn.net/Articles/1008298/)).
 - **Page tables as a NUMA problem.** On big machines page tables themselves sit on the wrong socket; replication (Mitosis) helps but isn't mainline ([Mitosis](https://arxiv.org/pdf/1910.05398)).
 - **Security.** KPTI and other isolation schemes put page-table switching back on hot paths; address-space isolation for the kernel was a 2025 summit topic ([2025 index](https://lwn.net/Articles/lsfmmbpf2025/)). See [[Transient Execution Attacks and Mitigations]] and [[Kernel Security Hardening]].
@@ -536,6 +536,7 @@ Open problems worth tracking:
 - [[Interrupts and Exceptions]] — A page fault is an exception; shootdowns use IPIs.
 - [[Huge Pages and Folios]] — hugetlbfs, THP, mTHP and folios in depth: collapse, split, shrinker, contiguity.
 - [[Memory Allocators]] — The buddy allocator hands out frames and folios; user-space allocators decide whether huge pages pay off.
+- [[Memory Compaction and Anti-Fragmentation]] — How Linux keeps physical memory contiguous enough for huge pages; migration relies on the reverse map.
 - [[Page Cache and Memory Reclaim]] — File pages, swap, accessed bits and reclaim, the other side of demand paging.
 - [[CXL and Memory Tiering]] — Hot/cold page detection and promotion across memory tiers.
 - [[Virtualization and Hypervisors]] — EPT/NPT nested paging and the 24-reference walk.
