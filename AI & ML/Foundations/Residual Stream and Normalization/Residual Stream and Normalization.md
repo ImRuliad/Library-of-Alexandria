@@ -136,7 +136,7 @@ Anthropic's interpretability team reframed the Transformer around that running s
 
 - The **residual stream** is the vector $x$ that flows from the embedding to the unembedding. It is "the sum of the output of all the previous layers and the original embedding."
 - Every attention head and MLP **reads** from it with a linear projection and **writes** back by adding. Nothing overwrites; "once added, information persists in a subspace unless another layer actively deletes it."
-- They call the stream "a communication channel": layers talk to later layers by writing into subspaces that those layers read. Its width $d_{\text{model}}$ is the channel's bandwidth, and because far more features are written than there are dimensions, the model communicates "in superposition."
+- They call the stream "a communication channel": layers talk to later layers by writing into subspaces that those layers read. Its width $d_{\text{model}}$ is the channel's bandwidth, and because far more features are written than there are dimensions, the model communicates "in superposition" (unpacking that is the job of [[Sparse Autoencoders and Interpretability|sparse autoencoders]]).
 - Some heads and neurons act as memory management, "clearing residual stream dimensions set by other layers" by writing the negative of what they read.
 
 This picture explains most of what follows. Normalization controls the scale of what each layer *reads*; the residual add controls how writes *accumulate*; and once you think of the stream as shared memory, widening it (hyper-connections) or letting layers choose which past writes to read (Attention Residuals) are natural next steps.
@@ -462,6 +462,7 @@ Ten years after ResNet, the unit-weight sum $x + F(x)$ is no longer taken for gr
 
 ## Related Notes
 
+- [[Sparse Autoencoders and Interpretability]] — Reading features out of the residual stream.
 - [[Transformer]] — The architecture whose blocks these norms and residual paths sit inside.
 - [[Attention]] — Where QK-Norm acts, bounding the logits of the score matrix.
 - [[Attention Sinks and Gated Attention]] — Massive activations in the residual stream create attention sinks; gating and sink logits are the alternatives.

@@ -92,7 +92,7 @@ But attention alone is not a model. It only takes weighted averages, which are l
 #### **Embeddings and the Residual Stream**
 Text is split into tokens (word pieces), and each token ID is looked up in an embedding table to get a vector of width $d_{model}$ (512 in the original, 4,096 to 8,192 in large 2026 models). Attention has no notion of order, so position information is added, originally with fixed sine waves and today usually with rotary embeddings that rotate queries and keys (see [[Positional Encoding]]) ([Su et al., 2021](https://arxiv.org/abs/2104.09864)).
 
-From there on, each token's vector is best pictured as a **residual stream**: a running scratchpad that every layer reads from and writes back into by addition. Anthropic's interpretability team popularized this view; it explains why layers can be added, removed or analyzed somewhat independently ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html)).
+From there on, each token's vector is best pictured as a **residual stream**: a running scratchpad that every layer reads from and writes back into by addition. Anthropic's [[Sparse Autoencoders and Interpretability|interpretability]] team popularized this view; it explains why layers can be added, removed or analyzed somewhat independently ([Elhage et al., 2021](https://transformer-circuits.pub/2021/framework/index.html)).
 
 #### **Residual Connections**
 A residual (skip) connection computes $y = x + F(x)$ instead of $y = F(x)$. The layer only has to learn a *change* to its input. If a layer is useless it can learn $F(x) \approx 0$ and pass $x$ through untouched, and gradients flow straight back through the "$x +$" path. ResNets introduced this in 2015 to train image networks over 100 layers deep ([He et al., 2015](https://arxiv.org/abs/1512.03385)). Without it, a 60 to 100 layer Transformer would not train.
@@ -398,6 +398,7 @@ Open problems worth tracking:
 
 ## Related Notes
 
+- [[Sparse Autoencoders and Interpretability]] — How researchers read what the layers compute.
 - [[Attention]] — The operation at the heart of every block; covers scaled dot-product, multi-head, and the 2026 attention variants.
 - [[Positional Encoding]] — How a Transformer knows token order: sinusoidal, RoPE, and context extension.
 - [[KV Cache]] — Why causal decoding can reuse past keys and values, and what that costs.

@@ -91,7 +91,7 @@ A [[Reasoning Models|reasoning model]] writes thousands of tokens of thinking be
 | What you can watch | What it catches | What it misses |
 |---|---|---|
 | Final output or action only | Visibly wrong or harmful results | Sabotage that looks normal; a test-skipping hack that "passes" |
-| Model internals (interpretability) | In principle, everything | Not yet reliable or cheap enough to run on every request |
+| Model internals ([[Sparse Autoencoders and Interpretability\|interpretability]]) | In principle, everything | Not yet reliable or cheap enough to run on every request |
 | **Chain of thought** | Intent stated in plain text ("Let's hack: skip the tests") | Reasoning the model does not write down, or writes misleadingly |
 
 Two questions decide whether the third row is worth anything:
@@ -376,6 +376,7 @@ Open problems:
 ---
 *Read Reasoning Models first for what the chain of thought is and why it got long; RL for Reasoning and RL Environments and Verifiers explain the training pressure that can erode it.*
 
+- [[Sparse Autoencoders and Interpretability]] — Tools for reading model internals, and their limits.
 - [[Reasoning Models]] — The models whose thinking is being monitored; hidden thinking, effort levels and token efficiency.
 - [[RL for Reasoning]] — The RL training loop, reward hacking, and why rewards must not grade the chain of thought.
 - [[RL Environments and Verifiers]] — The test suites and checkers models learn to hack, and the monitors that catch it.
