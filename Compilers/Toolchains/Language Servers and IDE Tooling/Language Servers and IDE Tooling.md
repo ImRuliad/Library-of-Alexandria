@@ -47,7 +47,7 @@ sources:
   - https://circleci.com/blog/claude-code-lsp/
   - https://www.how2shout.com/news/claude-code-v2-0-74-lsp-language-server-protocol-update.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -536,7 +536,9 @@ Open problems:
 - [Claude Code LSP](https://circleci.com/blog/claude-code-lsp/): CircleCI blog, June 2026. Measured LSP vs grep for an agent.
 - [Serena](https://github.com/oraios/serena): Oraios. Language servers exposed to agents over MCP.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Language Servers and IDE Tooling: the ideas it builds on and the ones that build on it.*
 
 - [[Lexing and Parsing]] — Resilient parsing, red-green trees, rowan and tree-sitter's GLR algorithm in depth.
 - [[Incremental Computation]] — The algorithms under salsa: red-green verification, backdating, durability and early cutoff.

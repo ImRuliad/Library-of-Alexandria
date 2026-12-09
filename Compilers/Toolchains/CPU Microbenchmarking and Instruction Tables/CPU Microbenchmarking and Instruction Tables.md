@@ -37,7 +37,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250811/1706148.html
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20180122/518116.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -445,7 +445,9 @@ The SpacemiT X60 shows the whole loop. The core had no usable LLVM model, so Iga
 **Teardowns**
 - [Zen5's AVX512 Teardown + More](https://numberworld.org/blogs/2024_8_7_zen5_avx512_teardown/): Alexander Yee, updated March 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to CPU Microbenchmarking and Instruction Tables: the ideas it builds on and the ones that build on it.*
 
 - [[Microarchitectural Performance Models]] — llvm-mca, uiCA, OSACA and learned models that consume these tables.
 - [[Instruction Scheduling]] — The TableGen scheduling models that measurements validate and fill.

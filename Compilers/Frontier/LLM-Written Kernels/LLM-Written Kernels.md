@@ -47,7 +47,7 @@ sources:
   - https://icml.cc/virtual/2026/82785
   - https://www.usenix.org/conference/osdi26/presentation/cheng
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -507,7 +507,9 @@ The pattern of the merges matters: small fused glue kernels, large isolated spee
 **Docs**
 - [triton.autotune](https://triton-lang.org/main/python-api/generated/triton.autotune.html): Triton docs.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to LLM-Written Kernels: the ideas it builds on and the ones that build on it.*
 
 - [[GPU Kernel Compilers]] — The tile languages agents target, and the short KernelBench summary this note expands.
 - [[ML-Guided Optimization]] — LLMs elsewhere in compilers, and the "Kernel-Agent Reckoning" timeline.

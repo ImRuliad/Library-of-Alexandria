@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2505.22610
   - https://arxiv.org/abs/2511.01183
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -457,7 +457,9 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - Discourse: [GlobalISel vs SelectionDAG in 2025](https://discourse.llvm.org/t/instruction-selection-globalisel-vs-selectiondag-in-2025/87602), [GlobalISel status 2026](https://discourse.llvm.org/t/whats-the-current-status-of-globalisel-2026/90440), [GlobalISel by default on AArch64](https://discourse.llvm.org/t/status-on-enabling-globalisel-by-default-on-clang-on-aarch64/89964).
 - GlobalISel milestones: [O0 call for testing, 2017](https://lists.llvm.org/pipermail/llvm-dev/2017-March/111586.html), [r321655, 2018](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20180115/517073.html), [D137269](https://reviews.llvm.org/D137269), [PR 174746](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260216/1850707.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Instruction Selection: the ideas it builds on and the ones that build on it.*
 
 - [[Compiler Pipeline]] — Where selection sits between IR optimization and register allocation.
 - [[Intermediate Representations]] — The IRs selectors consume (LLVM IR, GIMPLE, CLIF) and produce (MIR, RTL).

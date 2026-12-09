@@ -43,7 +43,7 @@ sources:
   - https://releases.llvm.org/22.1.0/docs/ReleaseNotes.html
   - https://www.cs.cornell.edu/courses/cs6120/2025fa/lesson/2/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -483,7 +483,9 @@ Status per that post: Turbofan's whole JavaScript backend and the whole Wasm pip
 - JIT IRs: [Maglev](https://v8.dev/blog/maglev), [B3](https://webkit.org/blog/5852/), [PEP 836](https://peps.python.org/pep-0836/).
 - Reference docs: [Cranelift IR](https://cocalc.com/github/bytecodealliance/wasmtime/blob/main/cranelift/docs/ir.md), [GIMPLE](https://gcc.gnu.org/onlinedocs/gccint/GIMPLE.html), [rustc MIR](https://rustc-dev-guide.rust-lang.org/mir), [SIL](https://apple-swift.readthedocs.io/en/latest/SIL.html), [Wasm rationale](https://github.com/WebAssembly/design/blob/main/Rationale.md), [Python dis](https://docs.python.org/3.14/library/dis.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Intermediate Representations: the ideas it builds on and the ones that build on it.*
 
 - [[Compiler Pipeline]] — Where each IR sits between front end and code generation.
 - [[SSA Form]] — Construction and destruction of the property every modern IR uses.

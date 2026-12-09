@@ -58,7 +58,7 @@ sources:
   - https://bernsteinbear.com/blog/cps/
   - https://mlir.llvm.org/docs/Rationale/Rationale/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -510,7 +510,9 @@ Open problems:
 - [Into CPS, never to return](https://bernsteinbear.com/blog/cps/): Max Bernstein, 2024.
 - [Wikipedia: Continuation-passing style](https://en.wikipedia.org/wiki/Continuation-passing_style).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to CPS and ANF: the ideas it builds on and the ones that build on it.*
 
 - [[SSA Form]] — The imperative twin: φ nodes are continuation parameters, and block arguments are the modern spelling.
 - [[Intermediate Representations]] — Where CPS and ANF sit among ASTs, CFGs and graph IRs.

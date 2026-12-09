@@ -44,7 +44,7 @@ sources:
   - https://dblp.uni-trier.de/rec/conf/pldi/StichnothLC99.html
   - https://www.cs.purdue.edu/homes/hosking/ismm2000/papers/tarditi.pdf
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -442,7 +442,9 @@ quadrantChart
 - [Cranelift user stack maps](https://docs.wasmtime.dev/api/src/cranelift_codegen/ir/user_stack_maps.rs.html) and the [moving-GC discussion](https://bytecodealliance.github.io/zulip-archive/stream/217117-cranelift/topic/Support.20for.20moving.20GCs.20via.20user.20stack.20maps.html), Sept 2025.
 - [OCaml 4.14 changes](https://ocaml.org/releases/4.14.0) and the [`[@poll error]` discussion](https://discuss.ocaml.org/t/using-poll-error-attribute-to-implement-systhread-safe-data-structures/12804).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Safepoints and Stack Maps: the ideas it builds on and the ones that build on it.*
 
 - [[Garbage Collection]] — The main client: roots, moving collectors, precise vs conservative scanning.
 - [[Deoptimization and Speculation]] — Frame states recorded at the same safepoints as GC maps.

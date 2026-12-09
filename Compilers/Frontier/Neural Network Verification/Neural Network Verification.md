@@ -52,7 +52,7 @@ sources:
   - https://www.easa.europa.eu/en/downloads/144162/en
   - https://theaircurrent.com/tac-explains/glossary-ai-ml-terms-aircraft-certification/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -619,7 +619,9 @@ quadrantChart
 - [EASA AI Days 2026 material](https://www.easa.europa.eu/en/downloads/144162/en): ARP6983/ED-324 Draft 8 overview.
 - [Glossary of AI/ML terms in aircraft certification](https://theaircurrent.com/tac-explains/glossary-ai-ml-terms-aircraft-certification/): The Air Current, November 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Neural Network Verification: the ideas it builds on and the ones that build on it.*
 
 - [[Abstract Interpretation]] — The theory under every incomplete verifier; DeepPoly, zonotopes and CROWN are abstract domains with ReLU transformers.
 - [[Dataflow Analysis]] — Same transfer-function machinery, but here on an acyclic graph with no widening.

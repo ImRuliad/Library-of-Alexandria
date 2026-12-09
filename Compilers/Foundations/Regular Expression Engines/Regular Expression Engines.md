@@ -40,7 +40,7 @@ sources:
   - https://raw.githubusercontent.com/PCRE2Project/pcre2/master/NEWS
   - https://openwall.com/lists/oss-security/2026/09/04/7
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -479,7 +479,9 @@ Barrière and Pit-Claudel (PLDI 2024) found that JavaScript's semantics for null
 **Background**
 - [Regular expression](https://en.wikipedia.org/wiki/Regular_expression) and [Brzozowski derivative](https://en.wikipedia.org/wiki/Brzozowski_derivative): Wikipedia. History and algorithm families.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Regular Expression Engines: the ideas it builds on and the ones that build on it.*
 
 - [[Lexing and Parsing]] — Lexer generators are offline regex engines: regex to NFA to minimized DFA.
 - [[Grammar-Constrained Decoding]] — Compiles regexes and grammars to token masks; Outlines' FSM index and llguidance's derivative lexer.

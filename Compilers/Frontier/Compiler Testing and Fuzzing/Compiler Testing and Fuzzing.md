@@ -51,7 +51,7 @@ sources:
   - https://www.llvm.org/devmtg/2025-10
   - https://2026.ecoop.org/details/ICOOOLPS-2026-icooolps-2026/1/Pragmatic-Approaches-to-Improving-Compiler-Correctness
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -522,7 +522,9 @@ Open problems as of late 2026:
 - [2025 US LLVM Developers' Meeting](https://www.llvm.org/devmtg/2025-10): talks on Alive2 for RISC-V, C-Vise and MLIR crash reproducers.
 - [Pragmatic Approaches to Improving Compiler Correctness](https://2026.ecoop.org/details/ICOOOLPS-2026-icooolps-2026/1/Pragmatic-Approaches-to-Improving-Compiler-Correctness): CF Bolz-Tereick, ICOOOLPS 2026 keynote.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Compiler Testing and Fuzzing: the ideas it builds on and the ones that build on it.*
 
 - [[Classic Optimizations]] — UB, poison and Alive2, the semantics that decide whether a test is valid and the gate on InstCombine changes.
 - [[Verified Compilers]] — The proof-based alternative; Csmith found nothing in CompCert's verified middle end.

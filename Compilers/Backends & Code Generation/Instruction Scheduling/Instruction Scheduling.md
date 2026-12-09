@@ -72,7 +72,7 @@ sources:
   - https://ar5iv.labs.arxiv.org/html/2210.03894
   - https://github.com/google/gematria
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -600,7 +600,9 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [CMU 15-411 scheduling lecture](https://www.cs.cmu.edu/afs/cs/academic/class/15411-f19/www/lec/23-scheduling.pdf); [EECS 583 modulo scheduling, part 1](https://web.eecs.umich.edu/~mahlke/courses/583f18/lectures/583L13.pdf) and [part 2](https://web.eecs.umich.edu/~mahlke/courses/583f18/lectures/583L14.pdf) (Mahlke, Michigan).
 
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Instruction Scheduling: the ideas it builds on and the ones that build on it.*
 
 - [[CPU Microbenchmarking and Instruction Tables]] — How the latencies, µop counts and port sets in scheduling models are measured.
 - [[Register Allocation]] — The phase-ordering partner: pressure versus latency, false dependences after allocation.

@@ -43,7 +43,7 @@ sources:
   - https://gcc.gnu.org/gcc-16/changes.html
   - https://gcc.gnu.org/pipermail/gcc-announce/2026/000190.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -575,7 +575,9 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [Enabling the next iteration of the borrow checker on nightly](https://blog.rust-lang.org/2026/08/04/enabling-polonius-alpha-on-nightly): Rust blog, Aug 2026; [2026 Polonius goal](https://goals.rust-lang.org/2026/polonius.html).
 - [GCC 16 changes](https://gcc.gnu.org/gcc-16/changes.html); [Clang 23 release notes](https://releases.llvm.org/23.1.0/tools/clang/docs/ReleaseNotes.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Dataflow Analysis: the ideas it builds on and the ones that build on it.*
 
 - [[SSA Form]] — Why one definition per variable makes sparse analyses like SCCP possible.
 - [[Classic Optimizations]] — DCE, CSE, constant folding and PRE, the main consumers of these facts.

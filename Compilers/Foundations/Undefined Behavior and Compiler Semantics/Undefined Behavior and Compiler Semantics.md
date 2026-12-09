@@ -48,7 +48,7 @@ sources:
   - https://arxiv.org/pdf/2606.12064
   - https://releases.llvm.org/20.1.0/tools/clang/docs/ReleaseNotes.html
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -630,7 +630,9 @@ Open problems:
 - [This year in LLVM (2025)](https://www.npopov.com/2026/01/31/This-year-in-LLVM-2025.html): Nikita Popov. Provenance, `ptrtoaddr`, captures.
 - Herb Sutter's trip reports for [March 2026](https://herbsutter.com/2026/03/) and [November 2026](https://herbsutter.com/category/c/): C++26 status, hardening numbers.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Undefined Behavior and Compiler Semantics: the ideas it builds on and the ones that build on it.*
 
 - [[Classic Optimizations]] — InstCombine, `nsw` and poison in everyday folds; the Lee et al. story in more detail.
 - [[Pointer and Alias Analysis]] — Strict aliasing with real output, TBAA, Stacked and Tree Borrows, LLVM capture and provenance work.

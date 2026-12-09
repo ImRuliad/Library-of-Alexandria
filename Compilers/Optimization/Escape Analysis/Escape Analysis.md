@@ -58,7 +58,7 @@ sources:
   - https://mjtsai.com/blog/?p=23981
   - https://forums.swift.org/t/accepted-with-modifications-se-0446-nonescapable-types/75504
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -657,7 +657,9 @@ quadrantChart
 - [Seeing Escape Analysis Working](https://chrisseaton.com/truffleruby/seeing-escape-analysis/): Chris Seaton, 2020. Graal graphs before and after, including partial escape.
 - [This year in LLVM (2025)](https://www.npopov.com/2026/01/31/This-year-in-LLVM-2025.html): Nikita Popov, 2026. Capture and provenance tracking.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Escape Analysis: the ideas it builds on and the ones that build on it.*
 
 - [[Pointer and Alias Analysis]] — Escape analysis is points-to analysis asking one question; LLVM capture facts live there.
 - [[JIT Compilation]] — C2, Graal and V8 run escape analysis after inlining and rely on deopt to be optimistic.

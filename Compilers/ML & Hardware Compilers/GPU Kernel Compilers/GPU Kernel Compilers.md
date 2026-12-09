@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2504.17577
   - https://engineering.fb.com/2026/11/10/open-source/tlx-a-hardware-native-gpu-compiler-for-production-ml/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -462,7 +462,9 @@ KernelBench (Ouyang et al., Stanford, Feb 2025) has 250 PyTorch workloads in thr
 - [PTX ISA](https://docs.nvidia.com/cuda/developer-preview/13.4/parallel-thread-execution/index.html), [CUDA platform overview](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html), [Writing CUDA SIMT kernels](https://docs.nvidia.com/cuda/archive/13.1.1/cuda-programming-guide/02-basics/writing-cuda-kernels.html), [Blackwell tuning guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html), [Understanding PTX](https://developer.nvidia.com/blog/understanding-ptx-the-assembly-language-of-cuda-gpu-computing), [LLVM NVPTX user guide](https://rocm.docs.amd.com/projects/llvm-project/en/latest/LLVM/llvm/html/NVPTXUsage.html) and [AMDGPU back-end user guide](https://llvm.org/docs/AMDGPU/../AMDGPUUsage.html).
 - [Pallas docs](https://docs.jax.dev/en/latest/pallas/), [Pallas design](https://docs.jax.dev/en/latest/pallas/design/design.html) and [Mosaic GPU with Pallas](https://docs.jax.dev/en/latest/pallas/gpu/reference.html); [TileLang repo](https://github.com/tile-ai/tilelang); [Helion as a PyTorch Foundation project](https://www.linuxfoundation.org/press/pytorch-foundation-welcomes-helion-as-a-foundation-hosted-project-to-standardize-open-portable-and-accessible-ai-kernel-authoring).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to GPU Kernel Compilers: the ideas it builds on and the ones that build on it.*
 
 - [[ML Compilers]] — The graph level above: fusion decisions that produce the kernels described here.
 - [[MLIR]] — The framework under Triton, CuTe DSL, CUDA Tile IR, Mojo and Pallas.

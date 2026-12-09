@@ -53,7 +53,7 @@ sources:
   - https://llvm.org/devmtg/2024-04/slides/Keynote/Amini-Niu-HowSlowIsMLIR.pdf
   - https://users.cs.utah.edu/~regehr/papers/pldi25.pdf
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -455,7 +455,9 @@ ClangIR (`-fclangir`) puts a `cir` dialect between Clang's AST and LLVM IR; upst
 - Users: [StableHLO](https://openxla.org/stablehlo), [CIRCT](https://circt.llvm.org/), [Flang HLFIR](https://flang.llvm.org/docs/HighLevelFIR.html), [tt-mlir dialects](https://docs.tenstorrent.com/tt-mlir/dialects-overview.html), [CUDA Tile IR](https://github.com/NVIDIA/cuda-tile).
 - Status: [ClangIR September 2026 report](https://discourse.llvm.org/t/clangir-progress-report-september-2026/91947), [MLIR charter proposal](https://discourse.llvm.org/t/mlir-organization-charter/84118), [canonicalization round table](https://discourse.llvm.org/t/eurollvm-2026-round-table-summary-mlir-canonicalization/90588).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to MLIR: the ideas it builds on and the ones that build on it.*
 
 - [[Intermediate Representations]] — Where MLIR sits among CFG, SSA and graph IRs.
 - [[SSA Form]] — Block arguments versus phi nodes, and MLIR's interface-driven mem2reg.

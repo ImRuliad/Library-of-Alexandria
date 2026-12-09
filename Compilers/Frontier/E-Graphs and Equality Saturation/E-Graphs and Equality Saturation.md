@@ -46,7 +46,7 @@ sources:
   - https://isa-afp.org/entries/Equality_Saturation_Checker.html
   - https://arxiv.org/abs/2510.09932
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -444,7 +444,9 @@ Open problems as of late 2026:
 - [egglog changelog](https://docs.rs/crate/egglog/2.0.0/source/CHANGELOG.md).
 - Workshops: [EGRAPHS 2025 program](https://pldi25.sigplan.org/program/program-egraphs-2025), [EGRAPHS 2026](https://pldi26.sigplan.org/home/egraphs-2026).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to E-Graphs and Equality Saturation: the ideas it builds on and the ones that build on it.*
 
 - [[Classic Optimizations]] — The destructive passes and the phase-ordering problem equality saturation sidesteps.
 - [[Compiler Pipeline]] — Pass managers and why their order is hand-tuned.

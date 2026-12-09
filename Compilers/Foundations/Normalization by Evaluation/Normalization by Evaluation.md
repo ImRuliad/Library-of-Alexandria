@@ -29,7 +29,7 @@ sources:
   - https://arxiv.org/abs/2610.21131
   - https://rocq-prover.org/changelog/2026-03-30-rocq-9.2.0
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -353,7 +353,9 @@ Open problems:
 - [Normalization by Evaluation with Substitutions as Operations](https://arxiv.org/abs/2610.21131): Hu, October 2026.
 - [Rocq 9.2.0 release](https://rocq-prover.org/changelog/2026-03-30-rocq-9.2.0): `native_compute` back on OCaml 5.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Normalization by Evaluation: the ideas it builds on and the ones that build on it.*
 
 - [[Proof Assistant Kernels]] — Where conversion checking lives, and the trust cost of `vm_compute` and `native_compute`.
 - [[Dependent and Refinement Types]] — The type theories whose definitional equality NbE decides.

@@ -62,7 +62,7 @@ sources:
   - https://android.googlesource.com/platform/libcore/+/b7d483c7d5f/src/hotspot/share/c1/c1_LinearScan.hpp
   - https://chromium.googlesource.com/external/v8/+/refs/heads/master/src/compiler/register-allocator.cc
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -468,7 +468,9 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - Source code: LLVM [RegAllocGreedy history](https://src.rcs.uwaterloo.ca/source/history/llvm-project/llvm/lib/CodeGen/RegAllocGreedy.cpp), GCC [ira.cc](https://gnu.googlesource.com/gcc.git/+/refs/heads/trunk/gcc/ira.cc), regalloc2 [FASTALLOC.md](https://docs.rs/crate/regalloc2/0.15.1/source/doc/FASTALLOC.md), HotSpot [c1_LinearScan.hpp](https://android.googlesource.com/platform/libcore/+/b7d483c7d5f/src/hotspot/share/c1/c1_LinearScan.hpp).
 
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Register Allocation: the ideas it builds on and the ones that build on it.*
 
 - [[Dataflow Analysis]] — Liveness, the backward dataflow problem every allocator starts from.
 - [[SSA Form]] — Chordal interference, φ-copies and SSA destruction.

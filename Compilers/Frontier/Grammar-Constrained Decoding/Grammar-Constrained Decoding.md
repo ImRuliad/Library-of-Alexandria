@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/pdf/2603.05540
   - https://arxiv.org/pdf/2608.28229
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -559,7 +559,9 @@ Results reported: compile around 10 ms vs over 1,000 ms for XGrammar on tool cal
 - [Introducing Structured Outputs in the API](https://openai.com/index/introducing-structured-outputs-in-the-api/): OpenAI, 2024; [GPT-5 new params and tools](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_new_params_and_tools): OpenAI cookbook (CFG custom tools).
 - [Structured outputs on the Claude Developer Platform](https://claude.com/blog/structured-outputs-on-the-claude-developer-platform) and [docs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs): Anthropic, 2025 to 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Grammar-Constrained Decoding: the ideas it builds on and the ones that build on it.*
 
 - [[Lexing and Parsing]] — The foundation: DFAs, pushdown automata, Earley; this note runs that machinery once per generated token.
 - [[Tokenization and Embeddings]] — Why BPE tokens straddle grammar terminals, the root of the hard part.

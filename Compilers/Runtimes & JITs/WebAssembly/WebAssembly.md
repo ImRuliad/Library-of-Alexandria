@@ -76,7 +76,7 @@ sources:
   - https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts
   - https://docs.rs/crate/wasmtime-cli/41.0.3/source/ADOPTERS.md
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -473,7 +473,9 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - LLVM: [WebAssembly backend README](https://llvm.googlesource.com/llvm/+/master/lib/Target/WebAssembly/README.txt); [Binaryen README](https://chromium.googlesource.com/external/github.com/WebAssembly/binaryen/+show/refs/heads/docs/README.md).
 - Languages: [Rust wasip2 tier 2](https://blog.rust-lang.org/2024/11/26/wasip2-tier-2/), [Go WASI](https://go.dev/blog/wasi), [Go wasmexport](https://go.dev/blog/wasmexport), [Kotlin/Wasm](https://kotlinlang.org/docs/wasm-overview.html), [Dart Wasm](https://dart.dev/web/wasm).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to WebAssembly: the ideas it builds on and the ones that build on it.*
 
 - [[JIT Compilation]] — Tiering, baseline compilers and deoptimization, of which Wasm engines are a low-speculation case.
 - [[Compiler Pipeline]] — Where Wasm sits as a portable IR between front and back ends.

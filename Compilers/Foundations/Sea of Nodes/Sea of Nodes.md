@@ -30,7 +30,7 @@ sources:
   - https://github.com/SeaOfNodes/Simple/blob/main/chapter13/README.md
   - https://discourse.julialang.org/t/sea-of-nodes-ir/131171
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -504,7 +504,9 @@ Open problems:
 - [Sea of nodes](https://en.wikipedia.org/wiki/Sea_of_nodes) and [Cliff Click](https://en.wikipedia.org/wiki/Cliff_Click): Wikipedia. History and the list of formal papers.
 - [Sea of Nodes IR thread](https://discourse.julialang.org/t/sea-of-nodes-ir/131171): Julia discourse, July 2025. A language community weighing it after V8.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Sea of Nodes: the ideas it builds on and the ones that build on it.*
 
 - [[Intermediate Representations]] — The survey this note deepens; has the IR comparison and V8 summary table.
 - [[SSA Form]] — Sea of nodes is SSA with the blocks removed; Phi and dominance carry over directly.

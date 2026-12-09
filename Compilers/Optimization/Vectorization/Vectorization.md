@@ -42,7 +42,7 @@ sources:
   - https://llvm.org/pubs/2012-05-13-InPar-ispc.html
   - https://www-inf.telecom-sudparis.eu/COURS/CSC5001/Supports/Cours/OpenMP/OpenMP-4.0-C.pdf
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -494,7 +494,9 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [Intel AVX10 paper rev 3.0](https://cdrdv2-public.intel.com/849709/356368-003-intel-avx10-technical-paper.pdf); [RVV 1.0 spec](https://docs.riscv.org/reference/isa/unpriv/v-st-ext.html); [Arm vectors on Grace](https://nvidia.github.io/grace-cpu-benchmarking-guide/developer/vectorization.html).
 - [P1928R15](https://isocpp.org/files/papers/P1928R15.pdf), [P3691R1](https://www.open-std.org/JTC1/SC22/wg21/docs/papers/2025/p3691r1.pdf), [libstdc++ std::simd](https://gcc.gnu.org/pipermail/libstdc++-cvs/2026q1/044515.html); [Rust std::simd](https://doc.rust-lang.org/std/simd/index.html); [Google Highway](https://github.com/google/highway).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Vectorization: the ideas it builds on and the ones that build on it.*
 
 - [[Loop Optimizations]] — Interchange, distribution, unrolling and the dependence tests vectorization relies on.
 - [[Microarchitectural Performance Models]] — TTI cost tables and the tools (llvm-mca, uiCA) used to check them.

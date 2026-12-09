@@ -52,7 +52,7 @@ sources:
   - https://www.cecs.uci.edu/~papers/micro03/pdf/hazelwood-GenerationalCache.pdf
   - https://commit.csail.mit.edu/papers/2005/RIO-cacheconscap.pdf
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -432,7 +432,9 @@ java -XX:+UnlockExperimentalVMOptions -XX:+HotCodeHeap -XX:+NMethodRelocation \
 - [Generational Cache Management of Code Traces in Dynamic Optimization Systems](https://www.cecs.uci.edu/~papers/micro03/pdf/hazelwood-GenerationalCache.pdf): Hazelwood and Smith, MICRO-36, 2003.
 - [Maintaining Consistency and Bounding Capacity of Software Code Caches](https://commit.csail.mit.edu/papers/2005/RIO-cacheconscap.pdf): Bruening and Amarasinghe, CGO 2005.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Code Cache Management: the ideas it builds on and the ones that build on it.*
 
 - [[JIT Compilation]] — The code generator that fills the cache.
 - [[Tiering Policies and Warm-up]] — Tiers multiply code volume; JavaScriptCore raises thresholds as executable memory fills.

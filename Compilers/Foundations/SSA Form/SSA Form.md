@@ -48,7 +48,7 @@ sources:
   - https://www.isa-afp.org/browser_info/current/AFP/Formal_SSA/outline.pdf
   - https://www.isa-afp.org/browser_info/current/AFP/Minimal_SSA/outline.pdf
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -590,7 +590,9 @@ The biggest recent representation change was V8's. In March 2025 the V8 team des
 - [CLIR: fuzzing Cranelift](https://arxiv.org/pdf/2606.26977): Cao et al., 2026.
 - [LLVM 2004 CGO paper](https://llvm.org/pubs/2004-01-30-CGO-LLVM.html) and [Wikipedia: SSA form](https://en.wikipedia.org/wiki/SSA_form).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to SSA Form: the ideas it builds on and the ones that build on it.*
 
 - [[Intermediate Representations]] — Where SSA sits among ASTs, three-address code, CFGs and graph IRs.
 - [[Dataflow Analysis]] — The dense analyses SSA makes sparse; dominators as a dataflow problem.

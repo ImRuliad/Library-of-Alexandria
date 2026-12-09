@@ -56,7 +56,7 @@ sources:
   - https://railsatscale.com/2025-01-08-new-for-ruby-3-4-modular-garbage-collectors-and-mmtk/
   - https://docs.julialang.org/en/v1.13-dev/devdocs/gc-mmtk/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -457,7 +457,9 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [WebKit Riptide](https://webkit.org/blog/7122/), [WasmGC in Chrome](https://developer.chrome.com/blog/wasmgc), [Wasm 3.0](https://webassembly.org/news/2025-09-17-wasm-3.0/).
 - [Ruby 3.4 modular GC and MMTk](https://railsatscale.com/2025-01-08-new-for-ruby-3-4-modular-garbage-collectors-and-mmtk/), [Julia + MMTk](https://docs.julialang.org/en/v1.13-dev/devdocs/gc-mmtk/).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Garbage Collection: the ideas it builds on and the ones that build on it.*
 
 - [[JIT Compilation]] — JITs emit barriers, safepoint polls and GC maps, and elide barriers using profile data.
 - [[LLVM]] — `gc.statepoint`, `gc.relocate` and the stack-map section.

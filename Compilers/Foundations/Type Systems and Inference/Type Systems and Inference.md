@@ -51,7 +51,7 @@ sources:
   - https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048
   - https://www.infoq.com/news/2026/09/swift-6-4-released/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -460,7 +460,9 @@ Open problems:
 - Python: [ty announcement](https://astral.sh/blog/ty), [ty type system](https://docs.astral.sh/ty/features/type-system/), [ty repo](https://github.com/astral-sh/ty/), [ty 0.0.110](https://github.com/astral-sh/ty/releases/tag/0.0.110), [Pyrefly v1.0](https://pyrefly.org/blog/v1.0/).
 - Swift and Kotlin: [type checker roadmap](https://forums.swift.org/t/roadmap-for-improving-the-type-checker/82952), [recent improvements](https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048), [Swift 6.4 on InfoQ](https://www.infoq.com/news/2026/09/swift-6-4-released/), [Kotlin 2.0](https://blog.jetbrains.com/kotlin/2024/05/celebrating-kotlin-2-0-fast-smart-and-multiplatform/).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Type Systems and Inference: the ideas it builds on and the ones that build on it.*
 
 - [[Compiler Pipeline]] — Where type checking sits between parsing and lowering.
 - [[Lexing and Parsing]] — Produces the AST the checker walks.

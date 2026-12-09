@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2607.02684
   - https://users.cs.utah.edu/~regehr/generalization-oopsla24.pdf
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -479,7 +479,9 @@ Open problems:
 - **GCC.** [match.pd language](https://softwarefreedom.sourceforge.io/gccint/The-Language.html); [tree-ssa-pre.cc](https://gnu.googlesource.com/gcc/+/refs/heads/master/gcc/tree-ssa-pre.cc); [GCC 16 changes](https://gcc.gnu.org/gcc-16/changes.html).
 - **Explainers.** Matt Godbolt's [Advent of Compiler Optimisations 2025](https://xania.org/AoCO2025-archive), especially [Inlining - the ultimate optimisation](https://bbv.xania.org/202512/17-inlining-the-ultimate-optimisation); Chris Lattner's [What Every C Programmer Should Know About Undefined Behavior](https://blog.llvm.org/2011/05/what-every-c-programmer-should-know.html) (2011); John Regehr's [A Guide to Undefined Behavior in C and C++](https://blog.regehr.org/archives/213/embed) (2010).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Classic Optimizations: the ideas it builds on and the ones that build on it.*
 
 - [[Dataflow Analysis]] — Lattices, worklists and the full SCCP walk-through these passes rely on.
 - [[SSA Form]] — The representation that makes SCCP, GVN and ADCE sparse; mem2reg builds it.

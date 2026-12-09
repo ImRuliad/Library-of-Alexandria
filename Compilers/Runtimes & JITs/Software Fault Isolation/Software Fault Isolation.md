@@ -63,7 +63,7 @@ sources:
   - https://www.phoronix.com/news/Kage-Linux-Driver-Isolation
   - https://lpc.events/event/20/contributions/2398/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -542,7 +542,9 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [Principles and Implementation Techniques of Software-Based Fault Isolation](https://www.scs.stanford.edu/~zyedidia/docs/papers/sfi-survey.pdf): Gang Tan, Foundations and Trends in Privacy and Security, 2017. The best single survey of the design space.
 - MIT 6.858 reading: the [NaCl paper](https://css.csail.mit.edu/6.858/2018/readings/nacl.pdf) is assigned in the security course.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Software Fault Isolation: the ideas it builds on and the ones that build on it.*
 
 - [[WebAssembly]] — Wasm's linear memory and guard regions are the most widely deployed SFI design; this note goes deeper on the codegen.
 - [[JIT Compilation]] — V8's sandbox exists because JIT bugs produce unsafe machine code.

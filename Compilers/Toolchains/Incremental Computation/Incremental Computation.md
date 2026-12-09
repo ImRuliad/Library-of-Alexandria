@@ -40,7 +40,7 @@ sources:
   - https://research.vmware.com/announcements/vrg-paper-wins-a-vldb-23-best-research-paper-award
   - https://arxiv.org/html/2312.07946v2
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -459,7 +459,9 @@ Liu's 2025 *Foundations and Trends* survey ties incremental computation back to 
 - [Zig devlog 2025](https://ziglang.org/devlog/2025/): x86 backend default, incremental compilation and `--watch`.
 - [Next.js 16](https://nextjs.org/blog/next-16): Turbopack as default bundler, October 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Incremental Computation: the ideas it builds on and the ones that build on it.*
 
 - [[Language Servers and IDE Tooling]] — salsa's API, rust-analyzer's architecture and why IDEs drove query-based compilers.
 - [[Compiler Pipeline]] — The batch pipeline and how query-based compilers reorganize it.

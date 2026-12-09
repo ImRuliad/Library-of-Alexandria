@@ -57,7 +57,7 @@ sources:
   - https://mermaid.js.org/syntax/railroad.html
   - https://forums.swift.org/t/dropping-the-requirement-for-c-only-bootstrapping/87739/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -537,7 +537,9 @@ The old lexer/parser split reappears exactly: regular token-level structure is p
 - [PEP 617](https://peps.python.org/pep-617/); [Clang features](https://clang.llvm.org/features.html); [GCC 3.4 changes](https://gcc.gnu.org/gcc-3.4/changes.html); [GCC 15 porting](https://gcc.gnu.org/gcc-15/porting_to.html); [re2c](https://re2c.org/).
 - [llguidance](https://github.com/guidance-ai/llguidance); [XGrammar](https://arxiv.org/abs/2411.15100); [Mermaid railroad diagrams](https://mermaid.js.org/syntax/railroad.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Lexing and Parsing: the ideas it builds on and the ones that build on it.*
 
 - [[Compiler Pipeline]] — Where lexing and parsing sit among the front, middle and back end.
 - [[Compiler, Assembler, Linker, and Loader]] — The owner's note on the C build stages that start with this front end.

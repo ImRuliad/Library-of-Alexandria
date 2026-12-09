@@ -41,7 +41,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260105/1814751.html
   - https://cs.cornell.edu/courses/cs6120/2025fa/self-guided
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -578,7 +578,9 @@ Open problems:
 - [ClangIR upstream progress report, April 2026](https://discourse.llvm.org/t/clangir-upstream-progress-report-april-2026/90562) and the [AArch64 GlobalISel-for-optnone patch](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20260105/1814751.html) (Jan 2026).
 - Compile time: [Rust Project Goals 2026: Fast Builds](https://goals.rust-lang.org/2026/roadmap-fast-builds.html), [lld on 1.90.0 stable](https://blog.rust-lang.org/2025/09/01/rust-lld-on-1.90.0-stable), [TPDE](https://arxiv.org/abs/2505.22610) (Schwarz, Kamm and Engelke, 2025), [If LLVM is so slow, is anything being done about it?](https://discourse.llvm.org/t/if-llvm-is-so-slow-is-anything-being-done-about-it/75389) (LLVM Discourse, Dec 2023).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Compiler Pipeline: the ideas it builds on and the ones that build on it.*
 
 - [[Compiler, Assembler, Linker, and Loader]] — The owner's note on the C build stages, object files and ELF sections that this pipeline ends in.
 - [[Lexing and Parsing]] — The first two front-end stages in depth.

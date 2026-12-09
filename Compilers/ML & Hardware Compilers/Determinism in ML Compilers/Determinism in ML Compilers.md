@@ -41,7 +41,7 @@ sources:
   - https://developer.nvidia.com/gtc/2019/video/s9911
   - https://github.com/NVIDIA/framework-reproducibility
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -361,7 +361,9 @@ Open problems:
 - [CoRun (arXiv 2608.14376)](https://arxiv.org/pdf/2608.14376), [DETENT (arXiv 2611.10611)](https://arxiv.org/pdf/2611.10611), [Deterministic split-K for LoRA (arXiv 2611.10334)](https://arxiv.org/pdf/2611.10334).
 - History: [GTC 2019 "Determinism in Deep Learning"](https://developer.nvidia.com/gtc/2019/video/s9911), [NVIDIA framework-reproducibility](https://github.com/NVIDIA/framework-reproducibility), [torch.set_deterministic (1.7)](https://pytorch.org/docs/1.7.0/generated/torch.set_deterministic.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to Determinism in ML Compilers: the ideas it builds on and the ones that build on it.*
 
 - [[Deterministic and Batch-Invariant Kernels]] — The kernel half: split-K, split-KV, atomics, reproducible accumulators and their costs.
 - [[ML Compilers]] — TorchInductor, XLA and TVM, whose choices this note pins.

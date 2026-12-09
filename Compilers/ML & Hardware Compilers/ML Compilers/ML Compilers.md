@@ -47,7 +47,7 @@ sources:
   - https://hc32.hotchips.org/assets/program/conference/day2/HotChips2020_ML_Training_Cerebras_v03.pdf
   - https://arxiv.org/abs/2601.17754
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -443,7 +443,9 @@ The lesson: for [[LLM Serving]], the heavy kernels ([[FlashAttention]], MoE GEMM
 - LLM serving: [torch.compile in vLLM](https://vllm.ai/blog/2025-08-20-torch-compile) (vLLM, Aug 2025); [Advanced CUDA Graph Techniques in SGLang](https://www.lmsys.org/blog/2026-08-17-advanced-cuda-graph) (Aug 2026).
 - Ecosystem: [TVM FFI](https://tvm.apache.org/2025/10/21/tvm-ffi) (Apache TVM, Oct 2025); [Mojo 1.0](https://modular.com/blog/modular-26-5-mojo-1-0-is-here) (Modular, Aug 2026); [Qualcomm completes Modular acquisition](https://www.qualcomm.com/news/releases/2026/07/qualcomm-completes-acquisition-of-modular) (Jul 2026); [Mojo compiler open-sourced](https://hwbusters.com/news/qualcomm-open-sourced-the-mojo-compiler-three-weeks-after-paying-3-9-billion-for-it/) (Hardware Busters); [Mojo 1.1](https://www.phoronix.com/news/Mojo-1.1-Released) (Phoronix); [AWS Neuron 2.31.0](https://aws.amazon.com/about-aws/whats-new/2026/07/aws-announce-neuron-2-31-0/) (Jul 2026).
 
-## Related Notes
+## ***Related Notes***
+---
+*The vault notes nearest to ML Compilers: the ideas it builds on and the ones that build on it.*
 
 - [[GPU Kernel Compilers]] — Triton, CUTLASS/CuTeDSL, Pallas and Helion: the tile languages ML compilers emit.
 - [[MLIR]] — The shared infrastructure under XLA's emitters, Shardy, IREE, Triton and Mojo.
