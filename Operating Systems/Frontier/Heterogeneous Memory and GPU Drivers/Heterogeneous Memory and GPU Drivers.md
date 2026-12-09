@@ -242,7 +242,9 @@ NPUs and AI accelerators that don't draw anything use **DRM accel** (`/dev/accel
 - [Linux 7.0 graphics drivers](https://phoronix.com/news/linux-7.0-graphics-drivers), [Linux 7.3 DRM](https://phoronix.com/news/Linux-7.3-DRM): Phoronix.
 - [Nova in 7.3](https://phoronix.com/news/NVIDIA-Nova-Rust-Linux-7.3), [Nova in 7.4](https://phoronix.com/news/NVIDIA-Nova-Linux-7.4-Changes), [Nova at LPC 2026](https://www.phoronix.com/news/Nova-Driver-LPC-2026), [vGPU on Nova](https://phoronix.com/news/NVIDIA-Upstream-vGPU-Nova): Phoronix.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Heterogeneous Memory and GPU Drivers: what it builds on, what builds on it, and the alternatives.*
 
 - [[Virtual Memory and Paging]] — Page tables, faults and TLBs, which GPUs now mirror.
 - [[NUMA]] — Device memory exposed as CPU-less nodes.

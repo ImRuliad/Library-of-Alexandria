@@ -306,7 +306,7 @@ These shrink what a compromised or malicious process can reach in the first plac
 
 | Mechanism | Purpose |
 |---|---|
-| **LSMs** (Linux Security Modules) | Hooks on security-relevant operations. SELinux and AppArmor do mandatory access control; Smack and TOMOYO are alternatives; Yama restricts ptrace; LoadPin requires modules from one file system; **Landlock** lets unprivileged processes sandbox themselves; **BPF LSM** runs [[eBPF]] programs on the hooks; **IPE** (6.12) permits execution only from integrity-protected storage like dm-verity ([Phoronix](https://phoronix.com/news/Linux-6.12-IPE-LSM-Security)). Since 6.8, `lsm_list_modules`, `lsm_get_self_attr` and `lsm_set_self_attr` let programs query stacked LSMs ([pull](https://lkml.iu.edu/hypermail/linux/kernel/2401.0/04584.html)). |
+| **LSMs** ([[Linux Security Modules and Landlock|Linux Security Modules]]) | Hooks on security-relevant operations. SELinux and AppArmor do mandatory access control; Smack and TOMOYO are alternatives; Yama restricts ptrace; LoadPin requires modules from one file system; **Landlock** lets unprivileged processes sandbox themselves; **BPF LSM** runs [[eBPF]] programs on the hooks; **IPE** (6.12) permits execution only from integrity-protected storage like dm-verity ([Phoronix](https://phoronix.com/news/Linux-6.12-IPE-LSM-Security)). Since 6.8, `lsm_list_modules`, `lsm_get_self_attr` and `lsm_set_self_attr` let programs query stacked LSMs ([pull](https://lkml.iu.edu/hypermail/linux/kernel/2401.0/04584.html)). |
 | **Lockdown LSM** | Stops even root from modifying the running kernel (`/dev/mem`, unsigned modules, kexec of unsigned images), so a root compromise can't become a kernel compromise; pairs with Secure Boot (see [[Boot Process]]) |
 | **Module signing** | Only signed modules load; Linux 7.0 added ML-DSA post-quantum signatures and removed SHA-1 signing ([linuxiac](https://linuxiac.com/linux-kernel-7-0-released/)) |
 | **seccomp** | Per-process syscall filter, the base of every container and browser sandbox (see [[System Calls and the User-Kernel Boundary]], [[MicroVMs and Sandboxing]]) |
@@ -412,6 +412,7 @@ These shrink what a compromised or malicious process can reach in the first plac
 - [[Kernel Architectures]] — Why a monolith needs all of this.
 - [[Microkernels and seL4]] — The small-TCB alternative.
 - [[eBPF]] — BPF LSM, JIT hardening and signed programs.
+- [[Linux Security Modules and Landlock]] — The LSM hook framework, SELinux, AppArmor, BPF LSM and Landlock in depth.
 - [[Containers, Namespaces and cgroups]] — LSM profiles and user namespaces as attack surface.
 - [[MicroVMs and Sandboxing]] — seccomp and Landlock as process sandboxes.
 - [[Boot Process]] — Secure Boot and lockdown.

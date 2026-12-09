@@ -271,7 +271,9 @@ $$L = (1 - r)\,L_{local} + r\,L_{remote}$$
 - [Topology-aware scheduling](https://lwn.net/Articles/1079561/): Jianyong Wu, RFC, Jun 2026.
 - [Multi-threaded kswapd](https://lwn.net/Articles/1093236/): Ehab Ababneh, RFC, Sep 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to NUMA: what it builds on, what builds on it, and the alternatives.*
 
 - [[CXL and Memory Tiering]] — CPU-less nodes, demotion and promotion built on NUMA machinery.
 - [[Virtual Memory and Paging]] — Page faults and PTEs, which first touch and hinting faults rely on.

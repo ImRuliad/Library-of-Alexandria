@@ -427,7 +427,9 @@ Open problems worth tracking:
 - [Hierarchical Queued NUMA-aware spinlock RFC v2](https://lkml.iu.edu/hypermail/linux/kernel/2512.0/04980.html): Dec 2025.
 - [The futex_waitv() syscall and gaming on Linux](https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/): Collabora.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Locks and Synchronization: what it builds on, what builds on it, and the alternatives.*
 
 - [[Read-Copy-Update (RCU)]] — The kernel's way to let readers skip locks entirely.
 - [[Processes and Threads]] — Context switches, which set the cost of sleeping on a lock.

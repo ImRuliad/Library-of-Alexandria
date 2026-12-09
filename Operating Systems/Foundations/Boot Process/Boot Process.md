@@ -368,7 +368,9 @@ Open problems:
 - systemd [260](https://www.theregister.com/2026/03/18/systemd_260/), [261](https://helpnetsecurity.com/2026/06/22/systemd-261-released/), [262](https://www.phoronix.com/news/systemd-262).
 - [x86 Secure Launch v15](https://lists.infradead.org/pipermail/kexec/2026-February/035020.html) and the [EFI stub discussion](https://lkml.iu.edu/2601.3/02897.html).
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Boot Process: what it builds on, what builds on it, and the alternatives.*
 
 - [[Linux/Misc/The Boot Process.md|The Boot Process]] — Nicholas's earlier step-by-step note on the legacy BIOS and real-mode path.
 - [[Processes and Threads]] — PID 1 and `kthreadd`, the ancestors of every process and kernel thread.

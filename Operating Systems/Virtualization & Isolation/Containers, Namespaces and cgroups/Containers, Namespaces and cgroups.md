@@ -291,7 +291,7 @@ Because lower layers are shared, their pages in the page cache are shared too, a
 |---|---|
 | **Capabilities** | Split root's power into ~40 pieces; runtimes drop most (e.g. keep `NET_BIND_SERVICE`, drop `SYS_ADMIN`, `SYS_MODULE`) |
 | **seccomp-bpf** | A BPF filter on every system call; Docker's default profile blocks dozens of rarely needed ones. `seccomp()` syscall since 3.17; needs `no_new_privs` or `CAP_SYS_ADMIN` ([seccomp(2)](https://man7.org/linux/man-pages/man2/seccomp.2.html)) |
-| **LSMs** | AppArmor or SELinux profiles confine file, network and capability use by label |
+| **LSMs** | [[Linux Security Modules and Landlock|AppArmor or SELinux]] profiles confine file, network and capability use by label |
 | **Masked / read-only paths** | Hide or freeze `/proc/kcore`, `/proc/sysrq-trigger`, `/sys/firmware` and similar |
 | **User namespaces** | Make container root an unprivileged host UID, so an escape lands as nobody |
 
@@ -394,7 +394,9 @@ The common mitigation in every case: user namespaces, non-root container process
 - [Kubernetes v1.36: User Namespaces GA](https://kubernetes.io/blog/2026/04/23/kubernetes-v1-36-userns-ga/): Kubernetes, Apr 2026.
 - [The Shift to cgroup v2 in Kubernetes](https://kubernetes.io/blog/2026/10/06/kubernetes-cgroups-v2-shift/): Kubernetes, Oct 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Containers, Namespaces and cgroups: what it builds on, what builds on it, and the alternatives.*
 
 - [[Virtualization and Hypervisors]] — The heavier isolation model containers were built to avoid.
 - [[MicroVMs and Sandboxing]] — gVisor, Firecracker and Kata: container interfaces with VM-grade isolation.
@@ -406,6 +408,7 @@ The common mitigation in every case: user namespaces, non-root container process
 - [[File Systems]] — overlayfs, mount trees and the VFS.
 - [[eBPF]] — The BPF machinery behind seccomp filters and container networking.
 - [[Kernel Security Hardening]] — Capabilities, LSMs and namespaces as defences.
+- [[Linux Security Modules and Landlock]] — AppArmor, SELinux and Landlock, including limits on user namespaces.
 - [[Kernel Architectures]] — Why a shared monolithic kernel is the trust boundary.
 - [[Cluster Scheduling]] — Kubernetes and Borg, which schedule containers across machines.
 - [[Time and Clocks]] — The clocks the time namespace virtualizes.

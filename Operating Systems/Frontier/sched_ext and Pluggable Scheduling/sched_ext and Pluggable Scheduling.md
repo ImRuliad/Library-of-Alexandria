@@ -261,7 +261,9 @@ This replaces static partitioning with cpusets: the parent decides how much CPU 
 - [Making a Steam Deck scheduler work on large servers](https://lpc.events/event/19/contributions/2099/): Dai and Newton, Meta, LPC 2025.
 - [Meta deploys the Steam Deck's scheduler](https://www.tomshardware.com/software/linux/facebook-deploys-the-steam-decks-linux-scheduler-across-its-data-centers-valves-low-latency-scheduler-perfect-for-managing-metas-workloads-at-massive-data-centers): Tom's Hardware, Dec 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to sched_ext and Pluggable Scheduling: what it builds on, what builds on it, and the alternatives.*
 
 - [[CPU Scheduling]] — The class stack, EEVDF and the policies sched_ext replaces.
 - [[eBPF]] — The verifier, struct_ops, maps and arenas that sched_ext is built from.

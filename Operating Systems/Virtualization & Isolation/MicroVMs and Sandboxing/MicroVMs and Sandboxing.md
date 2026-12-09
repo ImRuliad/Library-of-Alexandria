@@ -292,7 +292,7 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - When several filters stack, the most restrictive verdict wins (`KILL_PROCESS` over `TRAP` over ... over `ALLOW`).
 - The docs are blunt: seccomp "is not a sandbox", but a tool for reducing kernel attack surface, to be combined with other mechanisms.
 
-**Landlock** (Linux 5.13) fills the path gap: an unprivileged process can restrict its own file-system access (and in later ABIs, TCP ports and signals) with three system calls, `landlock_create_ruleset`, `landlock_add_rule` and `landlock_restrict_self` ([Landlock](https://docs.kernel.org/userspace-api/landlock.html)). **Chromium's Linux sandbox** combines a user/PID/network-namespace layer with a seccomp-bpf layer per process type ([Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/sandbox/linux/README.md)). See [[Kernel Security Hardening]] and [[eBPF]].
+**[[Linux Security Modules and Landlock|Landlock]]** (Linux 5.13) fills the path gap: an unprivileged process can restrict its own file-system access (and in later ABIs, TCP and UDP ports, signals, UNIX sockets and, in 7.4, namespaces and capabilities) with three system calls, `landlock_create_ruleset`, `landlock_add_rule` and `landlock_restrict_self` ([Landlock](https://docs.kernel.org/userspace-api/landlock.html)). **Chromium's Linux sandbox** combines a user/PID/network-namespace layer with a seccomp-bpf layer per process type ([Chromium](https://chromium.googlesource.com/chromium/src/+/HEAD/sandbox/linux/README.md)). See [[Kernel Security Hardening]] and [[eBPF]].
 
 ## ***Where It Is Now***
 ---
@@ -363,7 +363,9 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - [Sandboxing untrusted AI agents at scale](https://opensource.googleblog.com/2026/11/sandboxing-untrusted-ai-agents-at-scale.html): Google, Nov 2026.
 - [Why microVMs: the architecture behind Docker Sandboxes](https://www.docker.com/blog/why-microvms-the-architecture-behind-docker-sandboxes/): Docker, Apr 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to MicroVMs and Sandboxing: what it builds on, what builds on it, and the alternatives.*
 
 - [[Virtualization and Hypervisors]] — KVM, VMMs and hardware virtualization that microVMs build on.
 - [[Containers, Namespaces and cgroups]] — The shared-kernel model these sandboxes harden or replace.
@@ -374,6 +376,7 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - [[Rust in the Linux Kernel]] — Memory-safe languages for boundary code.
 - [[eBPF]] — The classic BPF that seccomp filters are written in.
 - [[Kernel Security Hardening]] — LSMs, Landlock and attack-surface reduction.
+- [[Linux Security Modules and Landlock]] — How Landlock and the other LSMs work.
 - [[Transient Execution Attacks and Mitigations]] — Side channels that cross VM boundaries.
 - [[Page Cache and Memory Reclaim]] — Reclaiming memory from idle guests.
 - [[Kernel Bypass Networking]] — virtio and device paths microVMs use for I/O.

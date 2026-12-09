@@ -395,7 +395,9 @@ Recent changes:
 - [The Nitro System journey](https://docs.aws.amazon.com/whitepapers/latest/security-design-of-aws-nitro-system/the-nitro-system-journey.html): AWS whitepaper.
 - [Reinventing virtualization with the AWS Nitro System](https://www.allthingsdistributed.com/2020/09/reinventing-virtualization-with-nitro.html): Werner Vogels, 2020.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Virtualization and Hypervisors: what it builds on, what builds on it, and the alternatives.*
 
 - [[MicroVMs and Sandboxing]] — Firecracker and friends: VMs cut down to container speed.
 - [[Containers, Namespaces and cgroups]] — Isolation that shares the kernel instead of virtualizing hardware.

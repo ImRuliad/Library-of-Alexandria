@@ -360,7 +360,9 @@ Open problems:
 - [mqueue non-destructive peek](https://lkml.iu.edu/2603.1/13800.html) and [F_MQ_PEEK RFC](https://lkml.iu.edu/2603.3/04497.html): March 2026.
 - [As ye clone(), so shall ye AUTOREAP](https://lwn.net/Articles/1059673/): LWN, Feb 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Signals and IPC: what it builds on, what builds on it, and the alternatives.*
 
 - [[Processes and Threads]] — What signals target; pidfds, `clone3` and process creation.
 - [[System Calls and the User-Kernel Boundary]] — Signals are delivered on the return-to-user path; `EINTR` and syscall restart.

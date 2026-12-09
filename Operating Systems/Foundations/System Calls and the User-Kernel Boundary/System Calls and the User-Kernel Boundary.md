@@ -538,7 +538,9 @@ Open problems worth tracking:
 - [Collabora's contributions to Linux 5.11](https://www.collabora.com/news-and-blog/news-and-events/new-year-new-kernel-collabora-contributions-linux-511.html): Feb 2021, Syscall User Dispatch.
 - Phoronix release coverage: [FRED merged for 6.9](https://www.phoronix.com/news/Intel-FRED-Merged-Linux-6.9), [FRED default in 7.1](https://www.phoronix.com/news/Linux-7.1-Enabled-Intel-FRED), [vDSO getrandom on more architectures](https://phoronix.com/news/Linux-6.12-Random), [glibc vDSO getrandom](https://phoronix.com/news/glibc-getrandom-vDSO-Merged), [int 0x80 in SEV/TDX guests](https://phoronix.com/news/Linux-SEV-TDX-int-0x80-Misuse), [Linux 7.3 released](https://phoronix.com/news/Linux-7.3-Released); and [HWCooling on Phoronix's FRED benchmarks](https://www.hwcooling.net/en/performance-boost-for-intel-cpus-impact-of-fred-measured/), Apr 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to System Calls and the User-Kernel Boundary: what it builds on, what builds on it, and the alternatives.*
 
 - [[Processes and Threads]] — The process is what a syscall acts on behalf of; `pt_regs` and the kernel stack are per thread.
 - [[Interrupts and Exceptions]] — The same trap machinery (IDT, now FRED) delivers syscalls, faults and device interrupts.

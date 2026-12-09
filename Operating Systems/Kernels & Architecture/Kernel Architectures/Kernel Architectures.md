@@ -337,7 +337,9 @@ Open problems worth tracking:
 - [Linux 7.0 officially concluding the Rust experiment](https://phoronix.com/news/linux-7.0-rust): Phoronix, Feb 2026.
 - [Linux 7.3 released](https://phoronix.com/news/Linux-7.3-Released): Phoronix, Oct 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Kernel Architectures: what it builds on, what builds on it, and the alternatives.*
 
 - [[Microkernels and seL4]] — The microkernel design in depth, and the verified kernel that proved it can be fast.
 - [[Unikernels and Library OSes]] — The exokernel's library-OS idea, revived for the cloud.

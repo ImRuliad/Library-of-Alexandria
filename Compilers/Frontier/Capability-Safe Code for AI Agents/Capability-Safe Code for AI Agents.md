@@ -415,6 +415,7 @@ Three trends stand out. First, the boundary approach won on cost: isolates and i
 - [[MicroVMs and Sandboxing]] — The OS and VM layer every system here still runs inside.
 - [[Containers, Namespaces and cgroups]] — Process-level isolation and its limits.
 - [[Kernel Security Hardening]] — seccomp, LSMs, Landlock and other OS least-privilege mechanisms.
+- [[Linux Security Modules and Landlock]] — Landlock, the unprivileged OS sandbox agents can apply to themselves.
 - [[Hardware Memory Safety]] — CHERI: capabilities enforced by the CPU.
 - [[Tool Use and MCP]] — The tool-calling and MCP layer that code mode replaces, and the 2026 tool-poisoning attacks.
 - [[Context Engineering and Agent Memory]] — Code mode's other motive: keeping tool results out of the context window.

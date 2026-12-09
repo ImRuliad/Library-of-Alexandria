@@ -522,7 +522,9 @@ Open problems worth tracking:
 - [Linux 7.1 enables FRED by default](https://www.phoronix.com/news/Linux-7.1-Enabled-Intel-FRED): Phoronix, Apr 2026.
 - [AMD adopts FRED for Zen 6](https://www.tomshardware.com/pc-components/cpus/amd-adopts-fred-together-with-intel-for-zen-6-architecture-replacement-for-decades-old-idt-can-improve-performance-and-stability): Tom's Hardware, Feb 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Interrupts and Exceptions: what it builds on, what builds on it, and the alternatives.*
 
 - [[System Calls and the User-Kernel Boundary]] — System calls use the same entry machinery; under FRED they are one more event type.
 - [[Virtual Memory and Paging]] — The page fault is the most important fault, and TLB shootdowns are the most expensive IPIs.

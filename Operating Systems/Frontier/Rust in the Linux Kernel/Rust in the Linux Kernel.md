@@ -371,7 +371,9 @@ Outside the kernel tree, the pull is the same. Android's 6.12 kernel is the firs
 - [A proactive approach to more secure code](https://www.microsoft.com/en-us/msrc/blog/2019/07/a-proactive-approach-to-more-secure-code): Microsoft MSRC, Jul 2019.
 - [Chromium memory safety](https://chromium.org/Home/chromium-security/memory-safety): Chromium project.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Rust in the Linux Kernel: what it builds on, what builds on it, and the alternatives.*
 
 - [[Kernel Architectures]] — Monolithic kernels and language-based "framekernels" like Asterinas that use Rust for isolation.
 - [[Locks and Synchronization]] — The locking rules Rust's guards turn into type checks.

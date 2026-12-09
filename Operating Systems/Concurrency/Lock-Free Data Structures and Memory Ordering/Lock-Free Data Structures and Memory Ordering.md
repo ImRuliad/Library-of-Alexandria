@@ -379,7 +379,9 @@ Open problems:
 - [Kernel hazard pointers RFC v5](https://lkml.iu.edu/2602.2/09055.html), Feb 2026, and [LWN write-up](https://lwn.net/Articles/1084015/), July 2026.
 - [crossbeam-epoch](https://docs.rs/crossbeam-epoch/latest/crossbeam_epoch/): epoch-based reclamation in Rust.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Lock-Free Data Structures and Memory Ordering: what it builds on, what builds on it, and the alternatives.*
 
 - [[Locks and Synchronization]] — Atomic instructions, spinlocks, futexes; the blocking alternative.
 - [[Read-Copy-Update (RCU)]] — The kernel's main reclamation scheme for read-mostly data.

@@ -599,7 +599,9 @@ Open problems worth tracking:
 **Measurements**
 - [Measuring context switching and memory overheads for Linux threads](https://eli.thegreenplace.net/2018/measuring-context-switching-and-memory-overheads-for-linux-threads/): Eli Bendersky, Sept 2018.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Processes and Threads: what it builds on, what builds on it, and the alternatives.*
 
 - [[System Calls and the User-Kernel Boundary]] — fork, exec, clone and wait are system calls; user registers are saved on entry, before any context switch.
 - [[Virtual Memory and Paging]] — Address spaces, copy-on-write fork, page tables swapped on a process switch, PCID and the TLB.

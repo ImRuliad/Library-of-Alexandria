@@ -352,7 +352,9 @@ Open problems:
 **Current work**
 - [SFrame format](https://sourceware.org/binutils/wiki/sframe), [SFrame unwinding patch series v15](https://lwn.net/Articles/1073871/) (May 2026), [Fedora frame pointers change](https://fedoraproject.org/wiki/Changes/fno-omit-frame-pointer), [OpenTelemetry eBPF profiler](https://github.com/open-telemetry/opentelemetry-ebpf-profiler).
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Kernel Observability and Tracing: what it builds on, what builds on it, and the alternatives.*
 
 - [[eBPF]] — The verifier, maps, BTF and program types that BPF tracing is built on.
 - [[CPU Scheduling]] — Scheduler tracepoints and run-queue latency.

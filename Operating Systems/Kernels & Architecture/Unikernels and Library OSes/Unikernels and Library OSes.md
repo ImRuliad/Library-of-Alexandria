@@ -300,7 +300,9 @@ Open problems worth tracking:
 - [How to run a million sandboxes on one server](https://www.infoq.com/news/2026/03/qcon-million-sandboxes-server): InfoQ on Felipe Huici's QCon London 2026 talk.
 - [We raised $6M to build the future of AI cloud infra](https://unikraft.com/blog/we-raised-6m-to-build-the-future-of-ai-cloud-infra): Unikraft, Oct 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Unikernels and Library OSes: what it builds on, what builds on it, and the alternatives.*
 
 - [[Kernel Architectures]] — Exokernels, library OSes and how they compare with monolithic and microkernel designs.
 - [[Microkernels and seL4]] — The opposite answer: maximum internal isolation instead of none.

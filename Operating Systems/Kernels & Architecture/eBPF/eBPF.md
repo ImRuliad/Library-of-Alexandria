@@ -323,7 +323,9 @@ Open problems worth tracking:
 **Research**
 - [Safe and usable kernel extensions with Rex](https://arxiv.org/pdf/2502.18832): 2025.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to eBPF: what it builds on, what builds on it, and the alternatives.*
 
 - [[Kernel Architectures]] — eBPF as the monolithic kernel's answer to safe extensibility.
 - [[Unikernels and Library OSes]] — The opposite way to customize the OS: move it into the app.
@@ -336,6 +338,7 @@ Open problems worth tracking:
 - [[Locks and Synchronization]] — BPF spinlocks and the resilient queued spinlock.
 - [[Containers, Namespaces and cgroups]] — cgroup hooks and Kubernetes networking with Cilium.
 - [[Kernel Security Hardening]] — BPF LSM, signing and the verifier as attack surface.
+- [[Linux Security Modules and Landlock]] — The LSM hooks BPF LSM programs attach to.
 - [[Transient Execution Attacks and Mitigations]] — Why the verifier inserts speculation barriers.
 - [[Rust in the Linux Kernel]] — Safe Rust as an alternative to bytecode verification.
 - [[Formally Verified OS Components]] — Proving the verifier and JITs correct.

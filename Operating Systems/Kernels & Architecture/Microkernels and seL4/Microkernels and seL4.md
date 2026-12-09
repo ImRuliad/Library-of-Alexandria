@@ -338,7 +338,9 @@ Open problems worth tracking:
 **Background**
 - [Minix 3 and reliable operating systems](https://www.cs.vu.nl/~ast/reliable-os/): Tanenbaum's group on self-healing microkernel systems.
 
-## Related Notes
+## ***Related Notes***
+---
+*Notes that connect to Microkernels and seL4: what it builds on, what builds on it, and the alternatives.*
 
 - [[Kernel Architectures]] — Where microkernels sit among monolithic, hybrid, exokernel and framekernel designs.
 - [[Unikernels and Library OSes]] — The opposite answer: no internal isolation, maximum specialization.
