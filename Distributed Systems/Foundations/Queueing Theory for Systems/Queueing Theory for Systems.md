@@ -444,4 +444,5 @@ Open problems:
 - [[Tail Latency and Hedging]] — Fan-out, tails and hedged requests.
 - [[Fair LLM Serving]] — Fairness and latency isolation in batched LLM queues (VTC, DLPM, FairInference).
 - [[Fault Injection and Chaos Engineering]] — Testing under overload, and why cascading failures need load plus a trigger.
+- [[Rate Limiting]] — Rate versus concurrency limits through Little's Law; Uber's move from static limits.
 - [[Zonal Isolation and Cell-Based Architecture]] — Cells as bounded queues you can evacuate; headroom for losing a zone.

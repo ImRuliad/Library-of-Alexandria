@@ -428,6 +428,6 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — Coarse-grained isolation that bounds a bad tenant's blast radius.
 - [[Block Layer and IO Schedulers]] — BFQ, mq-deadline, Kyber and the cgroup IO controllers on one Linux host.
 - [[Containers, Namespaces and cgroups]] — `io.weight`, `io.max` and `io.latency` as container settings.
-- [[Rate Limiting]] — Token and leaky buckets in general (planned).
+- [[Rate Limiting]] — Token buckets, GCRA and sliding windows in general, and how per-key limits are enforced across a fleet.
 - [[HTAP and Workload Isolation]] — Separating analytics from transactions on shared storage (planned).
 - [[Serverless Databases]] — CockroachDB's fair queues and per-tenant CPU token buckets in a shared KV layer.

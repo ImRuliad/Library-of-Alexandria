@@ -141,7 +141,7 @@ timeline
          : FairInference delta-token latency fairness
 ```
 
-- **Before 2024, rate limits.** Hosted APIs limited requests and tokens per minute per organization. This bounds abuse but is not work-conserving and gives no latency isolation. Continuous batching ([[LLM Serving#How We Got Here|Orca, vLLM]]) made it possible to decide admission every decode step, which is what a fair scheduler needs.
+- **Before 2024, rate limits.** Hosted APIs [[Rate Limiting|limited]] requests and tokens per minute per organization. This bounds abuse but is not work-conserving and gives no latency isolation. Continuous batching ([[LLM Serving#How We Got Here|Orca, vLLM]]) made it possible to decide admission every decode step, which is what a fair scheduler needs.
 - **2024, VTC.** Sheng, Cao, Li, Zhu, Li, Zhuo, Gonzalez and Stoica (Berkeley, Stanford, Duke) defined service fairness for LLM serving, gave VTC with matching upper and lower bounds, and implemented it in S-LoRA ([OSDI 2024](https://usenix.org/conference/osdi24/presentation/sheng)).
 - **2025, repairs.** Cao, Wang and colleagues at Berkeley and LMSYS showed VTC's fair order breaks up requests that share a prefix and wastes the cache; DLPM restores locality with a bounded fairness cost ([arXiv 2501.14312](https://arxiv.org/html/2501.14312v1)). Equinox (SJTU) argued token counts ignore latency and efficiency ([arXiv 2508.16646](https://arxiv.org/html/2508.16646v1)). FairBatching (SJTU) found the unfairness inside each batch, between prefills and decodes ([arXiv 2510.14392](https://arxiv.org/html/2510.14392v1)).
 - **2026, agents and isolation.** Justitia (SJTU, preprint March 2026) moved fairness to the level of whole task-parallel agents ([arXiv 2510.17015](https://arxiv.org/pdf/2510.17015)). Production routers gained flow control. FairInference (Berkeley, September 2026) redefined the goal as bounded token latency relative to isolation ([arXiv 2609.18112](https://arxiv.org/pdf/2609.18112)).
@@ -391,3 +391,4 @@ $$
 - [[Cluster Scheduling]] — Fairness at the level of whole GPU jobs rather than tokens.
 - [[Agent-Level Scheduling for LLM Workloads]] — Making whole agent programs fast: program-level priorities, KV retention across tool calls, workflow-aware eviction.
 - [[Multi-Tenant Storage QoS]] — The same reservations, limits and cost models for shared disks and SSDs.
+- [[Rate Limiting]] — The edge token buckets, ramp limits and 429 contract in general.

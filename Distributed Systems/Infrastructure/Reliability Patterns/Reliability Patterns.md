@@ -279,3 +279,4 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — experiments that exercise timeouts, fallbacks and recovery on purpose; ChAP found mismatched timeouts
 - [[Zonal Isolation and Cell-Based Architecture]] — bulkheads at zone and cell grain, static stability, and draining a sick zone
 - [[Checkpointing]] — checkpoint/restart: bounding how much work a failure throws away
+- [[Rate Limiting]] — per-client quotas (token buckets, GCRA, distributed limiters, 429 and Retry-After), the client-contract side of overload control

@@ -546,4 +546,5 @@ Open problems worth tracking:
 - [[LLM Serving]] — Continuous batching, the setting VTC and FairInference schedule.
 - [[KV Cache]] — The memory whose eviction and prefix sharing fair LLM schedulers must account for.
 - [[Fair LLM Serving]] — The LLM-serving deep dive: VTC's bounds, DLPM and D²LPM, Equinox, FairBatching, Justitia, FairInference and gateway flow control.
+- [[Rate Limiting]] — Hard per-key caps: token buckets, GCRA and global limits across a fleet, the non-work-conserving alternative to fair sharing.
 - [[Multi-Tenant Storage QoS]] — The storage deep dive: IO cost models, PARDA, IOCost, ReFlex and Gimbal, Libra, 2DFQ, Ceph's mClock profiles and database admission control.
