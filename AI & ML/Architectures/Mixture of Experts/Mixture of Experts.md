@@ -462,6 +462,7 @@ The pattern: returns from sparsity are real but diminishing (1.69x, then 1.39x, 
 
 ## Related Notes
 
+- [[Model Merging]] — Merging versus pruning experts, and checkpoint averaging in MoE pretraining.
 - [[Transformer]] — The architecture whose FFN sub-layer MoE replaces.
 - [[Scaling Laws]] — Why $N$ in $6ND$ is the active count, and how MoE laws extend dense ones.
 - [[Distributed Training]] — Expert parallelism, all-to-all and how EP combines with data, tensor and pipeline parallelism.

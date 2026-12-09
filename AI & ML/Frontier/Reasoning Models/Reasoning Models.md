@@ -424,6 +424,7 @@ Sources for unlinked rows: [OpenAI o1](https://openai.com/index/learning-to-reas
 
 ## Related Notes
 
+- [[Model Merging]] — Interpolating thinking and instruct weights as a training-free dial for reasoning length.
 - [[Scaling Laws]] — Test-time compute is the second scaling axis; train-to-test laws push pretraining toward overtraining.
 - [[RL for Reasoning]] — The training algorithms (PPO, GRPO and successors) and reward design behind reasoning models.
 - [[RL Environments and Verifiers]] — The tasks, sandboxes and checkers reasoning models are trained in, and how verifiers fail.

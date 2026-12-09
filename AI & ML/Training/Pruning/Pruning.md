@@ -269,7 +269,7 @@ $$S_j = \frac{1}{N_j}\sum_{t\,\in\,\mathcal{X}_j} g_j(t)\,\lVert f_j(t)\rVert_2$
 
 **Small example (illustrative numbers):** expert A gets 1,000 tokens with average gate 0.05 and output norm 2, so $S_A = 0.1$. Expert B gets 50 tokens with gate 0.6 and output norm 3, so $S_B = 1.8$. Frequency-based pruning would remove B; REAP removes A.
 
-Why prune instead of merge two experts into one? A merged expert gets a single gate, so the router loses the ability to weight the two halves differently per token. REAP's authors show this leaves an error that no merged expert can remove, and that in fine-grained MoEs it collapses the layer's output space; pruning just renormalizes the remaining gates ([Lasby et al.](https://arxiv.org/html/2510.13999v2)). Pruning also keeps weights byte-identical, so already-quantized block formats need no re-quantization. On models from 20B to 1T parameters, removing 50% of experts from Qwen3-Coder-480B and Kimi-K2 cost at most about 2% accuracy on code generation. Expert pruning leaves active parameters per token unchanged, so it saves memory and devices, not FLOPs (see [[Expert Parallelism and MoE Serving]]).
+Why prune instead of merge two experts into one (see [[Model Merging]] for merging in general)? A merged expert gets a single gate, so the router loses the ability to weight the two halves differently per token. REAP's authors show this leaves an error that no merged expert can remove, and that in fine-grained MoEs it collapses the layer's output space; pruning just renormalizes the remaining gates ([Lasby et al.](https://arxiv.org/html/2510.13999v2)). Pruning also keeps weights byte-identical, so already-quantized block formats need no re-quantization. On models from 20B to 1T parameters, removing 50% of experts from Qwen3-Coder-480B and Kimi-K2 cost at most about 2% accuracy on code generation. Expert pruning leaves active parameters per token unchanged, so it saves memory and devices, not FLOPs (see [[Expert Parallelism and MoE Serving]]).
 
 #### **N to M Sparsity and Hardware**
 
@@ -390,6 +390,7 @@ The advantage shrinks as the pruning ratio rises and nearly vanishes at 81%. **W
 ---
 *Pruning is one of the two main ways to shrink a trained model (the other is quantization), and in practice it is the first half of a prune-and-distill pipeline.*
 
+- [[Model Merging]] — Weight averaging and task arithmetic; REAP's case against merging experts.
 - [[Parameter-Efficient Fine-Tuning]] — LoRA and QLoRA, the usual healing step after pruning.
 - [[Distillation]] — How pruned children are retrained: the parent's logits are the target.
 - [[Quantization]] — Same network in fewer bits; usually the better speedup, and it stacks with pruning.

@@ -366,7 +366,7 @@ Schedule shapes:
 
 - **Cosine** decays smoothly from peak to a floor over a fixed, pre-chosen length. Its drawback is that the length must be known in advance: stopping early leaves the model mid-decay, which is what skewed Kaplan's scaling laws (see [[Scaling Laws]]).
 - **Linear decay to zero (D2Z)** beats cosine-to-10% at compute-optimal data sizes: a 610M model trained at 80 tokens per parameter with D2Z reached lower loss than one trained at 200 tokens per parameter with a 10x cosine decay, which the authors call a 60% compute saving ([Bergsma et al., 2025](https://arxiv.org/abs/2502.15938)).
-- **Warmup-stable-decay (WSD)** holds $\eta$ constant and decays only in a short final phase (often 10 to 20% of training). Any stable-phase checkpoint can be decayed into a finished model, so one long run yields many model sizes' worth of data points, and training can be extended without restarting. MiniCPM introduced it; Hägele et al. showed it matches cosine and makes scaling-law fits much cheaper ([Hu et al., 2024](https://arxiv.org/abs/2404.06395); [Hägele et al., 2024](https://arxiv.org/abs/2405.18392)). DeepSeek-V3 used a WSD-like shape: constant to 10T tokens, then cosine decay ([DeepSeek-AI, 2024](https://arxiv.org/abs/2412.19437)).
+- **Warmup-stable-decay (WSD)** holds $\eta$ constant and decays only in a short final phase (often 10 to 20% of training). Any stable-phase checkpoint can be decayed into a finished model, so one long run yields many model sizes' worth of data points, and training can be extended without restarting. Averaging stable-phase checkpoints can stand in for the decay itself ([[Model Merging#Merging Inside Pretraining|Model Merging]]). MiniCPM introduced it; Hägele et al. showed it matches cosine and makes scaling-law fits much cheaper ([Hu et al., 2024](https://arxiv.org/abs/2404.06395); [Hägele et al., 2024](https://arxiv.org/abs/2405.18392)). DeepSeek-V3 used a WSD-like shape: constant to 10T tokens, then cosine decay ([DeepSeek-AI, 2024](https://arxiv.org/abs/2412.19437)).
 - **Schedule-free** methods drop the decay entirely: they keep an average of iterates that plays the role annealing would, so no stopping time needs to be fixed. Schedule-free AdamW won AlgoPerf's self-tuning track ([Defazio et al., 2024](https://arxiv.org/abs/2405.15682); [Kasimbeg et al., 2025](https://arxiv.org/abs/2502.15015)).
 
 ```mermaid
@@ -507,6 +507,7 @@ The pattern: matrix-aware optimizers (Muon, SOAP, Shampoo) are genuinely better 
 
 ## Related Notes
 
+- [[Model Merging]] — Averaging constant-learning-rate checkpoints as a stand-in for the decay phase (PMA, WSM).
 - [[Parameter-Efficient Fine-Tuning]] — LoRA freezes most weights, so most of Adam's state disappears.
 - [[Distributed Training]] — ZeRO shards optimizer state first; why Muon's whole-matrix step complicates sharding.
 - [[Scaling Laws]] — Learning-rate schedules decided the Kaplan vs Chinchilla disagreement; WSD makes scaling-law sweeps cheaper.
