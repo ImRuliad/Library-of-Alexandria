@@ -568,3 +568,4 @@ Open problems:
 - [[Virtualization and Hypervisors]] — vCPU scheduling and steal time (the 7.4 steal governor).
 - [[Formally Verified OS Components]] — Why scheduler correctness is hard to prove.
 - [[Kernel Observability and Tracing]] — Scheduler tracepoints, run-queue latency histograms and off-CPU analysis.
+- [[Timekeeping and Timers]] — The tick, HRTICK (on by default since 7.1) and `sched_clock()`.

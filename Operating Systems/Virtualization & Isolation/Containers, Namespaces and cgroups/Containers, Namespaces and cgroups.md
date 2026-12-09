@@ -145,7 +145,7 @@ Three system calls manage them:
 - **`unshare(2)`** moves the *calling* process into new namespaces.
 - **`setns(2)`** joins an existing namespace, given a file descriptor for one of the `/proc/<pid>/ns/*` entries. This is how `docker exec` and `nsenter` get "inside" a running container.
 
-Each `/proc/<pid>/ns/*` entry is a symlink like `net:[4026531992]`; two processes in the same namespace show the same number, and holding the file open or bind-mounting it keeps the namespace alive with no process in it ([namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)). The time namespace exists so that a container can be [[Time and Clocks|checkpointed and moved]] to another host without its monotonic clock jumping.
+Each `/proc/<pid>/ns/*` entry is a symlink like `net:[4026531992]`; two processes in the same namespace show the same number, and holding the file open or bind-mounting it keeps the namespace alive with no process in it ([namespaces(7)](https://man7.org/linux/man-pages/man7/namespaces.7.html)). The time namespace exists so that a container can be [[Time and Clocks|checkpointed and moved]] to another host without its monotonic clock jumping; [[Timekeeping and Timers#Time Namespaces|Timekeeping and Timers]] covers its offsets file and limits.
 
 ### User Namespaces and Rootless Containers
 
@@ -409,3 +409,4 @@ The common mitigation in every case: user namespaces, non-root container process
 - [[Kernel Architectures]] — Why a shared monolithic kernel is the trust boundary.
 - [[Cluster Scheduling]] — Kubernetes and Borg, which schedule containers across machines.
 - [[Time and Clocks]] — The clocks the time namespace virtualizes.
+- [[Timekeeping and Timers]] — How time namespaces offset `CLOCK_MONOTONIC` and `CLOCK_BOOTTIME`.

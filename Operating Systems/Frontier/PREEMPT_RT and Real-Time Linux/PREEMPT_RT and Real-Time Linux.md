@@ -269,3 +269,4 @@ System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpuset
 - [[Microkernels and seL4]] — The verified, certifiable route to hard real-time.
 - [[Kernel Architectures]] — Co-kernel designs (Xenomai) versus a fully preemptible monolith.
 - [[Virtualization and Hypervisors]] — Partitioning hypervisors that run an RTOS beside Linux.
+- [[Timekeeping and Timers]] — hrtimers, timer slack and `clock_nanosleep` on the clocks RT loops use.

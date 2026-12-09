@@ -348,3 +348,4 @@ The same reasoning applies to commit wait in [[Distributed Transactions]] and HL
 - [[Confidential Computing]] — Secure TSC and guests that can't trust the host.
 - [[System Calls and the User-Kernel Boundary]] — Why the clocksource decides whether `clock_gettime` is a syscall.
 - [[CPU Scheduling]] — The host scheduler decides when a vCPU runs.
+- [[Timekeeping and Timers]] — Clocksources, the timekeeper and the vDSO inside the guest kernel.

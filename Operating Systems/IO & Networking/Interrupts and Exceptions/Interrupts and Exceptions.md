@@ -425,7 +425,7 @@ Classically each CPU took a periodic **scheduling-clock tick** 100 to 1000 times
 | `CONFIG_NO_HZ_IDLE` (default) | The CPU is idle | Slightly slower idle entry and exit | Almost everyone |
 | `CONFIG_NO_HZ_FULL` + `nohz_full=` | Idle, or exactly one runnable task | Costlier user/kernel transitions (RCU must be told); a residual tick about once per second; RCU callbacks offloaded | HPC, trading, real-time, packet processing |
 
-The docs' extreme example: a mainframe running 1,500 OS instances "might find that half of its CPU time was consumed" by unnecessary ticks. One CPU must always keep its tick for timekeeping, and the `nohz_full` set is fixed at boot.
+The docs' extreme example: a mainframe running 1,500 OS instances "might find that half of its CPU time was consumed" by unnecessary ticks. One CPU must always keep its tick for timekeeping, and the `nohz_full` set is fixed at boot. How the tick, hrtimers, the timer wheel and clocksources fit together is in [[Timekeeping and Timers]].
 
 ## ***Where It Is Now***
 ---
@@ -538,3 +538,4 @@ Open problems worth tracking:
 - [[Linux in Networking]] — Existing vault note on the Linux network stack, including NAPI.
 - [[Boot Process]] — Where the IDT and interrupt controllers are first set up.
 - [[Device Drivers and the Driver Model]] — How drivers request IRQs, set up MSI-X and DMA, and get bound to devices.
+- [[Timekeeping and Timers]] — Clocksources, clock event devices, hrtimers, the timer wheel and NO_HZ.

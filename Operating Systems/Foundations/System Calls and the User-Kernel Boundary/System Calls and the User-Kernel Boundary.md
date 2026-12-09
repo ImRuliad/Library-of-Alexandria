@@ -387,7 +387,7 @@ Some calls only read information the kernel already publishes, like the current 
 - The kernel passes the vDSO's base address in the auxiliary vector as `AT_SYSINFO_EHDR`, and the address is randomized at every `execve`.
 - The vDSO still contains a real `SYSCALL` as a fallback when the fast path cannot answer ([entry_64.S](https://github.com/torvalds/linux/blob/master/arch/x86/entry/entry_64.S)).
 
-The vDSO's clock reads are what make cheap, frequent timestamps possible, which matters for tracing and for the timekeeping discussed in [[Time and Clocks]] and [[Clock Synchronization]].
+The vDSO's clock reads are what make cheap, frequent timestamps possible, which matters for tracing and for the timekeeping discussed in [[Timekeeping and Timers]], [[Time and Clocks]] and [[Clock Synchronization]].
 
 #### **Crossing Less Often: Batching and io_uring**
 If you cannot avoid the kernel, you can amortize the crossing. [[io_uring]] (merged in v5.1-rc1, March 2019 ([Axboe, Kernel Recipes 2019](https://archives.kernel-recipes.org/wp-content/uploads/2025/01/kernel-recipes-2019-axboe.pdf))) puts a **submission queue** and **completion queue** in memory shared by the application and the kernel ([LWN, Jan 2019](https://lwn.net/Articles/776703/)):
@@ -559,3 +559,4 @@ Open problems worth tracking:
 - [[Clock Synchronization]] — The clocks the vDSO reads are the ones NTP and PTP discipline.
 - [[Compiler, Assembler, Linker, and Loader]] — The vDSO is an ELF shared object the loader finds via the auxiliary vector.
 - [[Signals and IPC]] — Signal delivery on the exit-to-user path, the signal frame and `rt_sigreturn`.
+- [[Timekeeping and Timers]] — The timekeeper data the vDSO reads for `clock_gettime()`.
