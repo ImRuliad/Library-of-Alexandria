@@ -468,3 +468,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Incomplete Factorization Preconditioners on GPUs]] — ILU/IC on GPUs, the main consumer of SpTRSV, and the iterative alternatives to it.
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling over CSR and the feature gathers that feed GNN SpMM.
 - [[Sparse Triangular Solve Kernels]] — SpTRSV in depth: level sets, sync-free counters, blocking, supernodes, SpSM and multi-GPU.
+- [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Coloring and independent sets on the sparsity graph, for parallel smoothers and AMG coarsening.

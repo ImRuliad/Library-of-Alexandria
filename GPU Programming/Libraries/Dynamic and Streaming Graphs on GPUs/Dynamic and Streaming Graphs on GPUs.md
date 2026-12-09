@@ -412,3 +412,4 @@ Open problems:
 - [[Filtered and Streaming Vector Search on GPUs]] — GrAND and SVFusion in detail, next to cuVS extend, merge and tombstone filters.
 - [[GPU Databases and Dataframes]] — Where edge lists usually live, and the rebuild path through cuDF.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Cross-partition edges in multi-GPU dynamic graphs.
+- [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Includes DMG-MIS, which keeps an independent set valid under batched edge updates.

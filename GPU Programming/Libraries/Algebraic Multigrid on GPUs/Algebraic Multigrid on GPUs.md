@@ -216,10 +216,10 @@ hypre's GPU sample configuration shows the choices as switches: PMIS coarsening 
 
 ### Parallel Coarsening - PMIS, MIS-2 and Matching
 
-Classical Ruge-Stüben coarsening picks C-points one at a time by a greedy measure, which is inherently sequential. GPU libraries use randomized independent sets instead:
+Classical Ruge-Stüben coarsening picks C-points one at a time by a greedy measure, which is inherently sequential. GPU libraries use randomized independent sets instead (the algorithms themselves are in [[Parallel Graph Coloring, MIS and Matching on GPUs]]):
 
 - **PMIS** (classical AMG). A randomized independent-set algorithm: in each round, points that win a random-weighted comparison against all their strong neighbors become C-points, their strong neighbors become F-points, and the rest go to the next round. hypre's GPU builds default to PMIS and its CPU builds to HMIS, and PMIS is the only GPU-supported coarsening listed ([hypre docs](https://hypre.readthedocs.io/en/latest/solvers-boomeramg.html)); hypre's GPU sample also turns on `SetUseGpuRand`. Aggressive coarsening runs a second PMIS stage on the squared strength graph ([Li, ECP 2022](https://www.exascaleproject.org/wp-content/uploads/2022/06/LiRuipengBofSlides.pdf)).
-- **MIS-2** (aggregation). Pick roots so that no two are within distance 2, then each root plus its neighbors forms an aggregate; a second MIS-2 pass on leftovers and a final "join the most strongly coupled aggregate" pass finish the job. Kelley and Rajamanickam's version is deterministic and got 8.97x geomean over the Bell et al. baseline on a V100 from worklists, packed status bits, SIMD and random priorities ([arXiv 2204.02934](https://arxiv.org/pdf/2204.02934)).
+- **MIS-2** (aggregation). Pick roots so that no two are within distance 2, then each root plus its neighbors forms an aggregate; a second MIS-2 pass on leftovers and a final "join the most strongly coupled aggregate" pass finish the job. Kelley and Rajamanickam's version is deterministic and got 8.97x over the Bell et al. baseline on a V100 from worklists, packed status bits, SIMD and random priorities ([arXiv 2204.02934](https://arxiv.org/pdf/2204.02934)).
 - **Graph matching** (pairwise aggregation). AmgX aggregates with parallel graph matching ([NVIDIA Research](https://research.nvidia.com/publication/2015-10_amgx-library-gpu-accelerated-algebraic-multigrid-and-preconditioned-iterative)); BootCMatchG pairs unknowns by maximum weight matchings, and its multi-GPU version aggregates each rank's rows independently, with no communication, accepting irregular aggregates at rank boundaries ([Bernaschi et al.](https://ar5iv.labs.arxiv.org/html/2303.02352)).
 
 The price of parallel coarsening is a different, usually less regular hierarchy. Bell et al. needed more iterations on structured problems because MIS(2) aggregates are less regular than sequential ones.
@@ -408,7 +408,8 @@ Open problems:
 - [[Sparse Linear Algebra on GPUs]] — SpMV, SpGEMM and cuSPARSE: the kernels inside every AMG level.
 - [[Incomplete Factorization Preconditioners on GPUs]] — ILU smoothers and the triangular-solve problem.
 - [[HPCG and HPG-MxP Optimization]] — Geometric multigrid with Gauss-Seidel, the benchmark cousin of AMG.
-- [[Graph Analytics on GPUs]] — MIS, coloring and matching, the graph kernels behind parallel coarsening.
+- [[Parallel Graph Coloring, MIS and Matching on GPUs]] — MIS, coloring and matching, the graph kernels behind parallel coarsening.
+- [[Graph Analytics on GPUs]] — Frontier-based traversal and the load-balancing tricks these graph kernels share.
 - [[Sorting and Hashing on GPUs]] — Hash accumulators and sort-based SpGEMM.
 - [[Tensor Cores]] — Where AmgT and ACC-AMG run dense SpGEMM tiles.
 - [[Roofline Model and Arithmetic Intensity]] — Why a V-cycle is a bandwidth problem.

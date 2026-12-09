@@ -352,7 +352,7 @@ The preconditioner usually decides both the iteration count and the time per ite
 
 The triangular-solve problem is concrete: a Nov 2026 comparison of iterative replacements for ILU triangular solves on a GPU found ISAI gave "the largest median speedups over a hipSPARSE exact triangular solve", 4.5x for ILU(0) and 6.8x for ILU(1), mostly from small problems where launch latency dominates the exact solve's hundreds of dependent level sets (median 529 for ILU(0)). On large problems all four methods gave about 2.1 to 2.6x, Jacobi sweeps failed on 21 of 91 matrices, and only a multigrid-style AIRG kept iteration counts flat under refinement ([Dargaville and Pain](https://arxiv.org/pdf/2611.00552)). NVIDIA attacked the same problem from the exact side: CUDA 13.5's new cuSPARSE SpSV algorithm is 2.7x faster than the old one by geomean ([[Sparse Linear Algebra on GPUs]]).
 
-HPCG's preconditioner is a geometric multigrid with symmetric Gauss-Seidel smoothing on a 27-point Poisson problem; the authors note that coarse levels are latency-bound while fine levels and dot products are bandwidth-bound ([Dongarra, Heroux and Luszczek](https://library.eecs.utk.edu/files/ut-eecs-15-736.pdf)). Making Gauss-Seidel parallel on a GPU generally means multicoloring (rows of one color have no dependency on each other), which can change the iteration count.
+HPCG's preconditioner is a geometric multigrid with symmetric Gauss-Seidel smoothing on a 27-point Poisson problem; the authors note that coarse levels are latency-bound while fine levels and dot products are bandwidth-bound ([Dongarra, Heroux and Luszczek](https://library.eecs.utk.edu/files/ut-eecs-15-736.pdf)). Making Gauss-Seidel parallel on a GPU generally means [[Parallel Graph Coloring, MIS and Matching on GPUs|multicoloring]] (rows of one color have no dependency on each other), which can change the iteration count.
 
 ### Mixed Precision Inside the Solver
 
@@ -494,3 +494,4 @@ Open problems:
 - [[AMD MI300A and APU Programming]] — The MI300A APU in El Capitan, and how its allocator choice sets solver bandwidth.
 - [[HPCG and HPG-MxP Optimization]] — What vendor HPCG codes change (multicolor Gauss-Seidel, ELL, overlap), HPG-MxP's rules, and how to read HPCG/HPL ratios.
 - [[Sparse Triangular Solve Kernels]] — Why the exact ILU/IC apply is latency-bound and the GPU kernels that attack it.
+- [[Parallel Graph Coloring, MIS and Matching on GPUs]] — How the colorings behind multicolor Gauss-Seidel and ILU are computed.

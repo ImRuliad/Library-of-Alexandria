@@ -402,3 +402,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA active-message layer behind the Graph500 record.
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling as a bounded frontier expansion, plus GPU feature stores (cuGraph-PyG, WholeGraph).
 - [[Dynamic and Streaming Graphs on GPUs]] — Hornet, faimGraph, slab-hash and packed-memory-array adjacency, plus incremental BFS, SSSP and PageRank.
+- [[Parallel Graph Coloring, MIS and Matching on GPUs]] — MIS, coloring and matching kernels, built on the same frontier and load-balancing machinery.
