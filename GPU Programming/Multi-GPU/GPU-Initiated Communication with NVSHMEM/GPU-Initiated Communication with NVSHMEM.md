@@ -372,3 +372,4 @@ The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism
 - [[RDMA and Datacenter Transports]] — RDMA queue pairs and transports from the distributed-systems side.
 - [[Kernel Bypass Networking]] — Verbs and user-space networking from the operating-system side.
 - [[Compute-Communication Overlap for Tensor Parallelism]] — FLUX and other fused tensor-parallel GEMMs that write output tiles to peers and wait on arrival signals.
+- [[UCX and UCXX for GPU Communication]] — The host-driven point-to-point library behind NVSHMEM's `ucx` remote transport, now growing its own GPU device API.

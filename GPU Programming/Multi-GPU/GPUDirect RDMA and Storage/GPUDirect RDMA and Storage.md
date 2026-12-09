@@ -158,7 +158,7 @@ timeline
 - **Page size:** GPU pages are 64 KB (CPU pages are usually 4 KB) and BAR1 is mapped in 64 KB chunks, so buffers should be aligned to 64 KB ([RDMA guide](https://docs.nvidia.com/cuda/gpudirect-rdma/)).
 - **Ordering:** "Only CUDA synchronization and work submission APIs provide memory ordering of GPUDirect RDMA operations." A kernel cannot assume a NIC write has landed just because the NIC said so; it needs a CUDA-ordered signal (same source).
 - **What is not supported:** "CUDA Unified Memory is not explicitly supported in combination with GPUDirect RDMA" (same source), because [[Unified Memory|managed pages]] can migrate.
-- **Who uses it:** NCCL's NET transport (see [[Multi-GPU Communication - NVLink and NCCL]]), MPI libraries such as MVAPICH2-GDR and Open MPI with UCX, NVSHMEM, and NIXL for KV-cache transfer.
+- **Who uses it:** NCCL's NET transport (see [[Multi-GPU Communication - NVLink and NCCL]]), MPI libraries such as MVAPICH2-GDR and Open MPI with [[UCX and UCXX for GPU Communication|UCX]], NVSHMEM, and NIXL for KV-cache transfer.
 
 ### Two Kernel Paths - nvidia-peermem and dma-buf
 
@@ -306,3 +306,4 @@ The two devices "must share the same upstream PCI Express root complex", and bec
 - [[Distributed GPU Shuffles]] — Query-engine exchanges (Spark RAPIDS, GPU Presto) that ride on GPUDirect RDMA across nodes.
 - [[GPU Parquet and File Decoding]] — A main GDS user in analytics: cuDF Parquet scans, and why they need MiB-scale row groups.
 - [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM's symmetric heap and device API, the main user of IBGDA.
+- [[UCX and UCXX for GPU Communication]] — UCX's rendezvous protocols, which use GPUDirect RDMA for zero-copy GPU transfers across nodes and fall back to host staging without it.

@@ -215,7 +215,7 @@ Since NCCL 2.28 the fixed-size case also has `ncclAlltoAll`, and the copy-engine
 
 ### UCX Exchanges - Spark RAPIDS and Velox
 
-UCX is a communication library that chooses a transport per pair of endpoints. Query engines like it because it fits their existing point-to-point exchange model better than collectives do.
+[[UCX and UCXX for GPU Communication|UCX]] is a communication library that chooses a transport per pair of endpoints. Query engines like it because it fits their existing point-to-point exchange model better than collectives do.
 
 ```mermaid
 sequenceDiagram
@@ -366,3 +366,4 @@ The same machinery appears outside databases. Expert parallelism in [[Mixture of
 - [[Gang and Topology-Aware Scheduling]] — Keeping chatty exchanges inside one NVLink domain.
 - [[GPU-Initiated Communication with NVSHMEM]] — Device-side puts and signals, a possible future transport for shuffles.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Fusing the all-to-all into compute kernels.
+- [[UCX and UCXX for GPU Communication]] — The transport under Spark RAPIDS, Velox and RapidsMPF exchanges: transport selection, eager vs rendezvous, tagged and active messages, tuning.

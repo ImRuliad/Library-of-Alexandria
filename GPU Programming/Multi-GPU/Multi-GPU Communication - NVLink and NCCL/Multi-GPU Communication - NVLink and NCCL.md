@@ -348,3 +348,4 @@ ncclCommDestroy(comm);
 - [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.
 - [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Hiding tensor-parallel all-gathers and reduce-scatters under the GEMMs that depend on them.
+- [[UCX and UCXX for GPU Communication]] — Point-to-point messaging with tags and active messages over NVLink, RDMA or TCP; why query engines and KV-cache transfer use it instead of NCCL.
