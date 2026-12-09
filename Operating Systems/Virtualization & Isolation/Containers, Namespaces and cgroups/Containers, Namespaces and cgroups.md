@@ -413,3 +413,4 @@ The common mitigation in every case: user namespaces, non-root container process
 - [[Cluster Scheduling]] — Kubernetes and Borg, which schedule containers across machines.
 - [[Time and Clocks]] — The clocks the time namespace virtualizes.
 - [[Timekeeping and Timers]] — How time namespaces offset `CLOCK_MONOTONIC` and `CLOCK_BOOTTIME`.
+- [[Executable Loading and Dynamic Linking]] — `binfmt_misc` in user namespaces and emulated multi-architecture images.

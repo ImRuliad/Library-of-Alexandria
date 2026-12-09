@@ -237,7 +237,7 @@ The kernel changes that fixed it, mostly by Ingo Molnar in 2002: **thread groups
 The classic API has three calls ([OSTEP ch. 5](https://pages.cs.wisc.edu/~remzi/OSFEP/cpu-api.pdf)):
 
 - `fork()` returns twice: the child's PID in the parent, 0 in the child. The child is a copy of the parent (copy-on-write memory, duplicated file descriptors).
-- `execve(path, argv, envp)` replaces the calling process's program. Same PID, same open file descriptors (unless close-on-exec), new code, data and stack. It does not return on success.
+- `execve(path, argv, envp)` replaces the calling process's program. Same PID, same open file descriptors (unless close-on-exec), new code, data and stack. It does not return on success. How the kernel and the dynamic loader build that new program is in [[Executable Loading and Dynamic Linking]].
 - `wait()` / `waitpid()` blocks until a child exits and collects its exit status, freeing the zombie.
 
 What a shell does for `ls > out.txt`:
@@ -618,3 +618,4 @@ Open problems worth tracking:
 - [[Compiler, Assembler, Linker, and Loader]] — What `exec` loads, and how the loader lays out TLS.
 - [[Boot Process]] — How PID 1, the ancestor of every process, is started.
 - [[Signals and IPC]] — How processes notify and talk to each other: signals, pidfds, pipes, sockets, shared memory.
+- [[Executable Loading and Dynamic Linking]] — What `execve` does inside: format handlers, ELF segments, the auxiliary vector and `ld.so`.

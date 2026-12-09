@@ -545,3 +545,4 @@ Open problems worth tracking:
 - [[Compiler, Assembler, Linker, and Loader]] — How executables are laid out into the pages that `mmap()` maps.
 - [[PagedAttention]] — LLM serving's reuse of paging for the KV cache.
 - [[KV Cache]] — The memory PagedAttention pages.
+- [[Executable Loading and Dynamic Linking]] — How `execve` and `ld.so` turn ELF segments into mappings, and how PIE and ASLR pick their addresses.

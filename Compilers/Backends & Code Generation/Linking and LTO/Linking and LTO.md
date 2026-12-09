@@ -569,3 +569,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Data Layout Optimization]] — Whole-program struct transformations that only work under LTO, and hot/cold data sections.
 - [[Compiler Benchmarking Methodology]] — Link order as a hidden variable that shifted measured speedups by several percent.
 - [[Precise Hardware Sampling]] — The LBR and branch-record hardware behind sampled and post-link profiles.
+- [[Executable Loading and Dynamic Linking]] — The run-time half: how the kernel and `ld.so` load what the linker wrote, apply relocations and bind the GOT and PLT.

@@ -420,3 +420,4 @@ These shrink what a compromised or malicious process can reach in the first plac
 - [[Kernel Observability and Tracing]] — Finding and debugging the bugs.
 - [[LLVM]] — The compiler behind kCFI, `__counted_by` and allocation tokens.
 - [[Hardened Allocators and Type Isolation]] — Allocation tokens, typed allocators and their user-space counterparts in detail.
+- [[Executable Loading and Dynamic Linking]] — User-space ASLR, PIE, RELRO and loader sealing, the counterparts of the kernel's own defences.

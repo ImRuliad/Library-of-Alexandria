@@ -562,3 +562,4 @@ Open problems worth tracking:
 - [[Compiler, Assembler, Linker, and Loader]] — The vDSO is an ELF shared object the loader finds via the auxiliary vector.
 - [[Signals and IPC]] — Signal delivery on the exit-to-user path, the signal frame and `rt_sigreturn`.
 - [[Timekeeping and Timers]] — The timekeeper data the vDSO reads for `clock_gettime()`.
+- [[Executable Loading and Dynamic Linking]] — How the kernel maps the vDSO at `execve` and the loader binds to it.
