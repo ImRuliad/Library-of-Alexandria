@@ -74,7 +74,7 @@ sources:
   - https://research.google/pubs/ai-propeller-warehouse-scale-inter-procedural-code-layout-optimization-with-alphaevolve/
   - https://fosdem.org/schedule/event/fosdem-2025-4109-profile-guided-optimization-pgo-in-llvm-current-challenges-from-the-adopter-perspective
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -255,7 +255,7 @@ The weakness is cost. Meta measured instrumentation-based PGO's profiling overhe
 
 *Profile the real optimized binary with hardware branch records, map samples back to source lines through debug info, and feed that to the next build.*
 
-AutoFDO uses the CPU's last-branch record (LBR on Intel, BRS or `amd_lbr_v2` on AMD Zen 3 and 4, SPE or ETM on Arm) to capture the last few taken branches at each sample. From branch pairs it reconstructs which address ranges executed (fall-through runs between branches), and the debug line table maps addresses to source lines and discriminators. The Linux kernel's guide gives the full flow ([kernel AutoFDO docs](https://www.kernel.org/doc/html/latest/dev-tools/autofdo.html)); adapted to a user-space binary with the event and period from Android's guide ([simpleperf doc](https://android.googlesource.com/platform/system/extras/+/b87b1e619739159edcf4363927204f5bff6a2775/simpleperf/doc/collect_lbr_data_for_autofdo.md)):
+AutoFDO uses the CPU's last-branch record (LBR on Intel, BRS or `amd_lbr_v2` on AMD Zen 3 and 4, BRBE on Arm, with SPE branch samples or ETM traces as Arm alternatives; see [[Precise Hardware Sampling]]) to capture the last few taken branches at each sample. From branch pairs it reconstructs which address ranges executed (fall-through runs between branches), and the debug line table maps addresses to source lines and discriminators. The Linux kernel's guide gives the full flow ([kernel AutoFDO docs](https://www.kernel.org/doc/html/latest/dev-tools/autofdo.html)); adapted to a user-space binary with the event and period from Android's guide ([simpleperf doc](https://android.googlesource.com/platform/system/extras/+/b87b1e619739159edcf4363927204f5bff6a2775/simpleperf/doc/collect_lbr_data_for_autofdo.md)):
 
 ```bash
 # Sample taken branches with branch stacks (-b) on the production binary
@@ -534,3 +534,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Data Layout Optimization]] — Profiles applied to data: hot/cold fields, static data partitioning and MemProf allocation hints.
 - [[Compiler Benchmarking Methodology]] — Why SPEC base forbids feedback-directed optimization while fleet benchmarks expect it.
 - [[AOT Caches and Training Runs]] — Training runs for JIT runtimes: Leyden's cached profiles, ReadyToRun with .mibc, Android Baseline Profiles.
+- [[Precise Hardware Sampling]] — The PMU side of sampled PGO: skid, PEBS, IBS, SPE and the branch-record buffers AutoFDO reads.

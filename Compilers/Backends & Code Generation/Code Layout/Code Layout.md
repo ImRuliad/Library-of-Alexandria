@@ -51,7 +51,7 @@ sources:
   - https://mail.openjdk.org/pipermail/hotspot-runtime-dev/2025-December/083350.html
   - https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/runtime
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -535,3 +535,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Branch Lowering and If-Conversion]] — The same branch probabilities decide whether a branch stays a branch, becomes a cmov, or a switch becomes a jump table.
 - [[Data Layout Optimization]] — The data side of the same idea: hot/cold fields, BOLT's reorder-data and LLVM's static data partitioning.
 - [[Compiler Benchmarking Methodology]] — Why link order and alignment bias benchmark results, and why SPEC's small code footprint undervalues layout work.
+- [[Precise Hardware Sampling]] — LBR, SPE and BRBE, the hardware that records the branch profiles BOLT and Propeller lay out from.

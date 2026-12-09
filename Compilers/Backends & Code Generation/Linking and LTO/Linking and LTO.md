@@ -71,7 +71,7 @@ sources:
   - https://github.com/rust-lang/rust/blob/main/src/tools/opt-dist/src/main.rs
   - https://conf.researchr.org/details/cgo-2024/cgo-2024-main-conference/28/Revamping-Sampling-Based-PGO-with-Context-Sensitivity-and-Pseudo-instrumentation
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -568,3 +568,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Calling Conventions and ABIs]] — The contract separately compiled objects must share at every external call.
 - [[Data Layout Optimization]] — Whole-program struct transformations that only work under LTO, and hot/cold data sections.
 - [[Compiler Benchmarking Methodology]] — Link order as a hidden variable that shifted measured speedups by several percent.
+- [[Precise Hardware Sampling]] — The LBR and branch-record hardware behind sampled and post-link profiles.

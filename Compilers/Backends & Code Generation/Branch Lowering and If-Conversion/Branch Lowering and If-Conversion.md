@@ -55,7 +55,7 @@ sources:
   - https://releases.llvm.org/23.1.0/docs/ReleaseNotes.html
   - https://github.com/llvm/llvm-project/pull/242389
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -425,7 +425,7 @@ br i1 %3, label %5, label %4, !prof !5      ; likely_ok: %3 is err == 0
 - `__builtin_unpredictable` attaches `!unpredictable`, which SelectOptimize honours by never converting that select to a branch.
 - The metadata format is documented in [Branch Weight Metadata](https://www.llvm.org/docs/BranchWeightMetadata.html); for switches, "branch weights are assigned to every case (including the default case, which is always case #0)," and an optional `expected` field records that the weights came from a builtin rather than a profile. C++20's `[[likely]]` and `[[unlikely]]` attributes feed the same mechanism.
 
-Real profiles are better than hints: they give actual counts, and with hardware branch sampling (LBR on x86, BRBE on Arm) they can in principle also give misprediction rates, which the SelectOptimize authors listed as planned work ([D120230 thread](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20220314/1018244.html)). The same probabilities drive block placement; see [[Code Layout]].
+Real profiles are better than hints: they give actual counts, and with hardware branch sampling (LBR on x86, BRBE on Arm; see [[Precise Hardware Sampling]]) they can in principle also give misprediction rates, which the SelectOptimize authors listed as planned work ([D120230 thread](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20220314/1018244.html)). The same probabilities drive block placement; see [[Code Layout]].
 
 ### Switch Lowering in LLVM
 
@@ -565,3 +565,4 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Predication and Conditional Faulting]] — Full predication, APX `CFCMOV`, masked vector memory and first-faulting loads in depth.
 - [[Warp Divergence and Warp-Level Primitives]] — Predication per GPU lane.
 - [[LLVM]] — All the LLVM passes described here.
+- [[Precise Hardware Sampling]] — Precise mispredict samples and LBR mispredict bits, the data that says which branches deserve a cmov.

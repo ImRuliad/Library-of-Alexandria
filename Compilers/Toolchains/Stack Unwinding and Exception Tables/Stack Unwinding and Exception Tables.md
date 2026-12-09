@@ -54,7 +54,7 @@ sources:
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2024/p3166r0.html
   - https://www.di.ens.fr/~zappa/projects/frdwarf/dwarf-oopsla19-slides.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -529,3 +529,4 @@ Open problems:
 - [[Calling Conventions and ABIs]] — Callee-saved registers and the ABI contract unwinding relies on.
 - [[Debug Information and DWARF]] — Planned: the rest of DWARF, of which CFI is one part.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: hardware return-address stacks as a future source of stack traces.
+- [[Precise Hardware Sampling]] — LBR, BRBE and LBR call-stack mode, and why branch records are shallow.

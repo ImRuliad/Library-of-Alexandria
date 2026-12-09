@@ -47,7 +47,7 @@ sources:
   - https://www.elastic.co/observability-labs/blog/continuous-profiling-opentelemetry
   - https://opentelemetry.io/blog/2026/profiles-alpha
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -180,7 +180,7 @@ In plain English: the profile is a histogram of polls, each weighted by the tota
 
 *Removing safepoint bias does not make a profile exact. Hardware, scheduling and the profiler's own presence each tilt the numbers.*
 
-- **Skid.** Out-of-order CPUs and interrupt latency mean the pc recorded for a hardware sample is often a few instructions *after* the expensive one. Wakart's verdict: "This is as good as it gets," so read pc-to-line attribution as approximate and check nearby code ([QCon SF 2015](https://qconsf.com/sf2015/system/files/presentation-slides/profilers_are_lying_hobbitses.pdf)). See [[Microarchitectural Performance Models]] for why the "expensive instruction" is itself fuzzy on an out-of-order core.
+- **Skid.** Out-of-order CPUs and interrupt latency mean the pc recorded for a hardware sample is often several to dozens of instructions *after* the expensive one (AMD's IBS paper says up to 72); PEBS, IBS and SPE exist to remove it, see [[Precise Hardware Sampling]]. Wakart's verdict: "This is as good as it gets," so read pc-to-line attribution as approximate and check nearby code ([QCon SF 2015](https://qconsf.com/sf2015/system/files/presentation-slides/profilers_are_lying_hobbitses.pdf)). See [[Microarchitectural Performance Models]] for why the "expensive instruction" is itself fuzzy on an out-of-order core.
 - **Missed threads and failed samples.** Signal-based samplers may skip rarely scheduled threads, and samples that `AsyncGetCallTrace` cannot decode end up in an "unknown" bucket that does not count toward the total, which skews the percentages ([ej-technologies, 2024](https://www.ej-technologies.com/blog/2024/02/why-jvmti-sampling-is-better-than-async-sampling-on-modern-jvms/)). JFR's old execution sampler looked at only a rotating subset of threads per interval ([JEP 509](https://openjdk.org/jeps/509)).
 - **Observer effect.** An attached profiler changes timing, and in a JIT that can change which methods get compiled or inlined. Burchell et al. offer this as the likely cause of bimodal results and of runs that got *faster* with a profiler attached ([MPLR 2023](https://stefan-marr.de/downloads/mplr23-burchell-et-al-dont-trust-your-profiler.pdf)).
 
@@ -456,3 +456,4 @@ V8 does the same for Ignition: `--interpreted-frames-native-stack` creates "copi
 - [[Tiering Policies and Warm-up]] — Profiling a program whose compiled code is still changing.
 - [[Green Threads and Virtual Threads]] — How virtual threads mount and unmount, and why an unmounted thread is invisible to a signal-based sampler.
 - [[Compiler Benchmarking Methodology]] — Measurement bias and statistics for whole-program timing, the companion to profiling.
+- [[Precise Hardware Sampling]] — Skid and the hardware that removes it: PEBS, IBS, SPE and branch records.

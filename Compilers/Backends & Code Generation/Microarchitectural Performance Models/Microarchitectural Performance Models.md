@@ -44,7 +44,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251215/1800518.html
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250224/1576275.html
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -499,3 +499,4 @@ quadrantChart
 - [[Branch Lowering and If-Conversion]] — Misprediction penalties and latencies feeding the branch-versus-cmov cost model.
 - [[Constant-Time Code Generation]] — Where data-dependent latency is a security bug, not a modelling nuisance.
 - [[Compiler Benchmarking Methodology]] — Measuring whole programs, where models help explain gaps that timings show.
+- [[Precise Hardware Sampling]] — Measuring the real machine: what a sampled pc means on an out-of-order core, and PEBS, IBS and SPE.
