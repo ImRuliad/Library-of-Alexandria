@@ -20,7 +20,7 @@ sources:
   - https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available
   - https://www.scylladb.com/2026/06/24/raft-strong-consistency/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -295,3 +295,4 @@ Open problems worth tracking:
 - [[Serverless Databases]] — CockroachDB's virtual clusters: stateless SQL nodes per tenant over shared KV.
 - [[Global ID Generation]] — Why these systems default to UUIDv4, unique_rowid(), bit-reversed sequences or AUTO_RANDOM instead of plain sequences.
 - [[Online Schema Change]] — How Spanner, CockroachDB and TiDB change schemas online with F1's intermediate states and schema leases.
+- [[Database Admission Control]] — How CockroachDB and TiDB keep a node from collapsing under overload: slots, tokens, epoch-LIFO, runaway queries.

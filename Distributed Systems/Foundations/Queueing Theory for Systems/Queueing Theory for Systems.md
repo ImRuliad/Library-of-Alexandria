@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/abs/2504.07347
   - https://icml.cc/virtual/2026/poster/66051
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -327,7 +327,7 @@ Why these signals work, in queueing terms:
 - **Time, not length.** CoDel separates "good queue", a burst that drains within about a round trip, from "bad queue", a standing queue that adds delay without adding throughput. Queue length can't tell them apart when service times vary; sojourn time can.
 - **Concurrency is Little's Law in reverse.** A concurrency limit caps $L$. With $L$ capped, any rise in $W$ forces $\lambda$ (accepted rate) down instead of letting the queue grow. Netflix's gradient estimates whether the extra in-flight work is being served or just queued.
 - **Client throttling cuts the cost of rejection.** Even a fast reject costs the server something. In the SRE example, a client that sent 1,000 requests with 400 accepted rejects $(1000 - 800)/1001 \approx 20\%$ of new requests itself, before they reach the overloaded backend.
-- **Who gets rejected matters.** Google tags requests CRITICAL_PLUS, CRITICAL, SHEDDABLE_PLUS and SHEDDABLE and sheds from the bottom ([SRE book](https://sre.google/sre-book/handling-overload/)); AWS prioritizes health checks, requests that finish workflows and later pages of paginated reads ([Builders' Library](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)). [[Resource Fairness]] covers fair shares among tenants.
+- **Who gets rejected matters.** Google tags requests CRITICAL_PLUS, CRITICAL, SHEDDABLE_PLUS and SHEDDABLE and sheds from the bottom ([SRE book](https://sre.google/sre-book/handling-overload/)); AWS prioritizes health checks, requests that finish workflows and later pages of paginated reads ([Builders' Library](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)). [[Resource Fairness]] covers fair shares among tenants, and [[Database Admission Control]] shows these ideas inside a database (CPU slots, LSM write tokens, epoch-LIFO).
 
 ### Retries, Feedback and Metastability
 
@@ -447,3 +447,4 @@ Open problems:
 - [[Rate Limiting]] — Rate versus concurrency limits through Little's Law; Uber's move from static limits.
 - [[Zonal Isolation and Cell-Based Architecture]] — Cells as bounded queues you can evacuate; headroom for losing a zone.
 - [[KV Cache Serving as a Distributed Cache]] — Little's law in closed-loop agent serving, and a renewal-law drain condition for prefix-cache collapse.
+- [[Database Admission Control]] — Multiprogramming limits, lock thrashing and per-resource admission queues inside databases.

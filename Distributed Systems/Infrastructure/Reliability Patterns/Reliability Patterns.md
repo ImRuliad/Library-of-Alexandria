@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/pdf/2606.00942
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -167,6 +167,7 @@ Ways to protect goodput, from the [Builders' Library](https://builder.aws.com/co
 - **Throttle at the client.** Google's adaptive throttling lets a client keep sending until its requests reach about twice its accepted requests, then rejects new requests locally with rising probability, so an overloaded backend does not even see them.
 - **Measure capacity in resources, not requests.** Request costs vary too much; Google recommends provisioning on CPU.
 - **Watch your metrics.** Fast rejections can make latency look *better* during an overload ([AWS Builders' Library](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload)).
+- **Databases shed inside the engine too.** A proxy only counts requests; a database can meter CPU, LSM write debt and follower capacity separately and order work by tenant, priority and transaction age. See [[Database Admission Control]].
 
 ### Circuit Breakers and Their Limits
 
@@ -281,3 +282,4 @@ Open problems:
 - [[Checkpointing]] — checkpoint/restart: bounding how much work a failure throws away
 - [[Rate Limiting]] — per-client quotas (token buckets, GCRA, distributed limiters, 429 and Retry-After), the client-contract side of overload control
 - [[KV Cache Serving as a Distributed Cache]] — a metastable loop measured in LLM agent serving: evictions cause misses that keep sessions alive, and KV-budget admission gets out of it
+- [[Database Admission Control]] — load shedding inside the database: CPU slots, LSM write tokens, epoch-LIFO and replication flow control

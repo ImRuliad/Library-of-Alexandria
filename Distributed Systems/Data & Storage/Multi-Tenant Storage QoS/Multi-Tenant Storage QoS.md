@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/html/2607.16578
   - https://arxiv.org/html/2610.02676v1
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -326,6 +326,8 @@ Rebuild traffic after a disk loss is exactly the "background recovery" class; ho
 - **Replication admission control.** Regular writes are paced at a quorum's rate, background ("elastic") replication at the slowest replica's; from v25.1, leaders also pace catch-up traffic to restarted nodes.
 - **Results:** on TPC-C with 3,000 warehouses, throughput held at about 1,050 txn/s with admission control and collapsed from 1,200 to 400 txn/s within 10 minutes without it.
 
+CPU slots, epoch-LIFO, elastic CPU tokens, replication flow control, MongoDB's tickets and TiDB's runaway queries are covered in depth in [[Database Admission Control]].
+
 **TiDB resource control** prices everything in Request Units and gives each *resource group* an `RU_PER_SEC` refill rate, a `PRIORITY` and optional `BURSTABLE` mode. TiDB enforces the rate with a token bucket; TiKV schedules by priority ([TiDB docs](https://docs.pingcap.com/tidb/dev/tidb-resource-control-ru-groups/)). It has been on by default since v7.0.
 
 *Worked example (TiDB's RU rates, my arithmetic):* a query sending 8 read requests in 2 batches that return 640 KiB and use 6 ms of CPU costs $1 + 1 + 10 + 2 = 14$ RU. A group with `RU_PER_SEC = 600` can run about 43 such queries per second before waiting for tokens. A 10 KiB single-request write costs $(1 + 1 + 10) = 12$ RU per replica, so 36 RU with three replicas: in RU terms, one small write costs more than two of those reads.
@@ -431,3 +433,4 @@ Open problems:
 - [[Rate Limiting]] — Token buckets, GCRA and sliding windows in general, and how per-key limits are enforced across a fleet.
 - [[HTAP and Workload Isolation]] — Separating analytics from transactions on shared storage (planned).
 - [[Serverless Databases]] — CockroachDB's fair queues and per-tenant CPU token buckets in a shared KV layer.
+- [[Database Admission Control]] — CPU slots, LSM write tokens, epoch-LIFO, elastic CPU and replication flow control inside the database, with MongoDB, TiDB and Vitess.

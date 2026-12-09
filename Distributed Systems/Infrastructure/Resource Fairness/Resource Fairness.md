@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2609.18112
   - https://docs.aws.amazon.com/en_gb/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -548,3 +548,4 @@ Open problems worth tracking:
 - [[Fair LLM Serving]] — The LLM-serving deep dive: VTC's bounds, DLPM and D²LPM, Equinox, FairBatching, Justitia, FairInference and gateway flow control.
 - [[Rate Limiting]] — Hard per-key caps: token buckets, GCRA and global limits across a fleet, the non-work-conserving alternative to fair sharing.
 - [[Multi-Tenant Storage QoS]] — The storage deep dive: IO cost models, PARDA, IOCost, ReFlex and Gimbal, Libra, 2DFQ, Ceph's mClock profiles and database admission control.
+- [[Database Admission Control]] — Tenant-fair admission queues, priorities and priority inversion inside a database node.

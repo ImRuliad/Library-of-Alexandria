@@ -35,7 +35,7 @@ sources:
   - https://www.cs.cmu.edu/~pavlo/blog/2026/01/2025-databases-retrospective.html
   - https://docs.snowflake.com/en/release-notes/2026/other/2026-02-24-snowflake-postgres-ga
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -443,3 +443,4 @@ CockroachDB's switch is instructive: customers found RUs "opaque," so it moved t
 - [[Tail Latency and Hedging]] — Cold starts as a source of tail latency.
 - [[MicroVMs and Sandboxing]] — VM-grade isolation for per-tenant compute (Operating Systems area).
 - [[Online Schema Change]] — Applying a schema change to production online once it has been tried on a branch.
+- [[Database Admission Control]] — How CockroachDB's per-node admission queues order tenants, priorities and background work.

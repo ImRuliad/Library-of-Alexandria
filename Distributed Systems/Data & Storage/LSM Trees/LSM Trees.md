@@ -57,7 +57,7 @@ sources:
   - https://www.vldb.org/pvldb/vol19/p3786-zablotchi.pdf
   - https://en.wikipedia.org/wiki/Log-structured_merge-tree
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -537,3 +537,4 @@ Open problems worth tracking:
 - [[MVCC and Version Garbage Collection]] — GC windows, protected timestamps and GC in compaction filters.
 - [[Databases on Object Storage]] — SlateDB, turbopuffer and Lakebase compared: commit points, caches and GC on object storage.
 - [[Multi-Tenant Storage QoS]] — Charging tenants for the flush and compaction IO their writes cause (Libra), and CockroachDB's write tokens from L0 health.
+- [[Database Admission Control]] — Admitting writes at the rate level 0 can be compacted, and the other admission queues around it.
