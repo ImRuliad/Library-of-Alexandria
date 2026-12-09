@@ -353,7 +353,7 @@ $$
 - **Who pays for shared prefixes.** DLPM rewards reuse within a client only; charging a system prompt that a hundred tenants share is unsolved.
 - **Cluster-wide latency fairness.** FairInference covers one GPU. Disaggregated prefill and decode, wide expert parallelism ([[LLM Serving#Disaggregated Serving|LLM Serving]]) and multi-replica routing each add a place where isolation can leak, and D²LPM's bound already scales with worker count.
 - **A trustworthy isolation baseline.** "What you'd get on $1/N$ of a GPU" is a simulation. Underestimates break guarantees; overestimates waste capacity.
-- **Fairness for agents and programs.** Calls inside one agent depend on each other; per-call fairness can slow the whole agent, and per-agent fairness needs predictions ([Justitia](https://arxiv.org/pdf/2510.17015)).
+- **Fairness for agents and programs.** Calls inside one agent depend on each other; per-call fairness can slow the whole agent, and per-agent fairness needs predictions ([Justitia](https://arxiv.org/pdf/2510.17015)). Program-aware ordering and cache retention across tool calls are covered in [[Agent-Level Scheduling for LLM Workloads]].
 - **Trust.** Gateway fairness keys are headers; if clients can set them, a tenant can claim many identities. The tenant ID must come from authentication, the same lesson as shuffle sharding and [[Resource Fairness#Shuffle Sharding|per-tenant isolation]] elsewhere.
 - **Stability.** Fair schedulers still face queueing collapse when load exceeds capacity; fairness decides who waits, not whether the queue grows ([[Queueing Theory for Systems]], [[Reliability Patterns]]).
 
@@ -389,4 +389,5 @@ $$
 - [[Message Queues]] — SQS fair queues, the same noisy-tenant problem with message groups as tenants.
 - [[GPU Cluster Infrastructure]] — The shared accelerators underneath.
 - [[Cluster Scheduling]] — Fairness at the level of whole GPU jobs rather than tokens.
+- [[Agent-Level Scheduling for LLM Workloads]] — Making whole agent programs fast: program-level priorities, KV retention across tool calls, workflow-aware eviction.
 - [[Multi-Tenant Storage QoS]] — The same reservations, limits and cost models for shared disks and SSDs.

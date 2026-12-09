@@ -395,3 +395,4 @@ Open problems:
 - [[Prefill-Decode Disaggregation]] — Separate prefill and decode pools: sizing, KV transfer cost and when it pays.
 - [[LLM Inference Performance Simulators]] — Vidur, AIConfigurator and other tools that predict TTFT, TPOT and throughput for a serving configuration before deploying it.
 - [[Context Engineering and Agent Memory]] — The client side of prefix caching: how agents lay out prompts to hit the cache.
+- [[Agent-Level Scheduling for LLM Workloads]] — Scheduling and caching whole agent programs across tool calls instead of single requests.
