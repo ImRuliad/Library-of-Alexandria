@@ -243,7 +243,7 @@ After `jump-threading`. Block `%6` (one call plus the branch, under the threshol
   ret void
 ```
 
-One call to `g` was duplicated to save one conditional branch per execution. In the full `-O2` pipeline SimplifyCFG gets there first on this input (its "fold branch on value known in predecessor" does the same thing for small blocks), which is a good reminder that threading is spread across passes, not owned by one.
+One call to `g` was duplicated to save one conditional branch per execution. In the full `-O2` pipeline SimplifyCFG gets there first on this input (it folds a branch whose value is known in a predecessor when the block in between is small), which is a good reminder that threading is spread across passes, not owned by one.
 
 ### DFA Jump Threading - Switch-in-a-Loop State Machines
 
@@ -295,7 +295,7 @@ flowchart TB
     end
 ```
 
-The copies of the loop header are new entries into the loop body: the result is irreducible on purpose. That is why the pass runs late, after the loop optimizations that need natural loops.
+The copies of the loop header are new entries into the loop body: the result is irreducible on purpose. Where it runs matters. In LLVM 18's `-O2` pipeline with the flag on, `dfa-jump-threading` sits in the function simplification pipeline after the first loop group (LICM, trivial unswitching, `indvars`, full unrolling) and just before the second `jump-threading`, but before the loop vectorizer and runtime unroller (local `opt -print-pipeline-passes` run). So those later loop passes do see the irreducible result; a state-machine loop is rarely a vectorization candidate anyway.
 
 ### GCC - Backward Threaders on Ranger
 
