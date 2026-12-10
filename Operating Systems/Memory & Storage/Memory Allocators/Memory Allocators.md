@@ -245,5 +245,6 @@ Open problems:
 - [[CXL and Memory Tiering]]: allocation across memory tiers.
 - [[eBPF]]: a heavy user of `kmalloc_nolock()`.
 - [[Processes and Threads]]: per-thread caches in user-space allocators.
+- [[Thread-Local Storage]]: how allocators reach their per-thread caches, and what that costs in a `dlopen`ed library.
 - [[Hardware Memory Safety]]: allocators that set MTE tags and retag freed memory.
 - [[Hardened Allocators and Type Isolation]]: hardened and type-segregated allocators (Scudo, PartitionAlloc, xzone malloc, typed kmalloc partitions).

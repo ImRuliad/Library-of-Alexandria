@@ -462,7 +462,7 @@ All three put a scheduler in the language runtime. A user-level switch saves a h
 The shared catch: user-level scheduling works only while tasks don't block the underlying kernel thread. That is why these runtimes pair with non-blocking or completion-based I/O such as epoll and [[io_uring]].
 
 #### **Thread-Local Storage**
-Each thread needs some variables of its own: `errno`, allocator caches, a "current request" pointer. C11 spells it `_Thread_local` (GCC `__thread`):
+Full detail (layouts, the DTV, TLS descriptors, `dlopen` limits) is in [[Thread-Local Storage]]. Each thread needs some variables of its own: `errno`, allocator caches, a "current request" pointer. C11 spells it `_Thread_local` (GCC `__thread`):
 
 ```c
 static _Thread_local int calls;      /* one copy per thread */
@@ -614,6 +614,7 @@ Open problems worth tracking:
 - [[eBPF]] — The mechanism under sched_ext.
 - [[Transient Execution Attacks and Mitigations]] — Why context switches now stuff the return stack buffer.
 - [[Kernel Security Hardening]] — `no_new_privs`, and the security questions new spawn APIs raise.
+- [[Thread-Local Storage]] — The ELF TLS ABI in depth: Variant I/II layouts, the DTV, `__tls_get_addr` and TLS descriptors.
 - [[Memory Allocators]] — Per-thread allocator caches are the classic use of thread-local storage and the classic fork deadlock.
 - [[Compiler, Assembler, Linker, and Loader]] — What `exec` loads, and how the loader lays out TLS.
 - [[Boot Process]] — How PID 1, the ancestor of every process, is started.
