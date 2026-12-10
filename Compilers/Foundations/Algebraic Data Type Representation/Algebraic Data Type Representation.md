@@ -510,3 +510,4 @@ These tags then steer JIT speculation: a JIT checks the tag once and specializes
 - [[Deoptimization and Speculation]] — What happens when a speculated tag check fails.
 - [[Hardware Memory Safety]] — Hardware uses of pointer high bits that compete with software tags.
 - [[Coverage Checking with Guards and GADTs]] — Exhaustiveness when some constructors are impossible, the same question as uninhabited variants.
+- [[Enum Dispatch]] — Using an enum of known types instead of a trait object, and what its layout costs.

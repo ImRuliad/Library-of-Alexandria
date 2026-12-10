@@ -422,3 +422,4 @@ Open problems:
 - [[Existential Specialization]] — Cloning per concrete type for erased values: Swift's existential specializer and LLVM function specialization on a constant vtable.
 - [[Function Specialization]] — Optional cloning per constant value, guarded by a cost model, where monomorphization's cloning per type is mandatory.
 - [[Inlining]] — Inline decisions on monomorphized code, and why Rust's `#[inline]` is about cross-crate availability.
+- [[Enum Dispatch]] — Inlinable calls over a mixed collection, where monomorphization needs one type per call site.

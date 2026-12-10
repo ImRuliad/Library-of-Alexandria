@@ -441,7 +441,7 @@ func main() { println(local(3), Total(Sq{2})) }
 
 **Open problems**
 
-- **Boxes stored in data structures.** `[any Shape]`, `Vec<Box<dyn Shape>>` and `std::vector<std::function<...>>` lose the pack the moment the element is stored. Only whole-program type analysis or profiles can recover anything, and then only per site. The usual manual fix is an enum of known cases ([[Algebraic Data Type Representation]]).
+- **Boxes stored in data structures.** `[any Shape]`, `Vec<Box<dyn Shape>>` and `std::vector<std::function<...>>` lose the pack the moment the element is stored. Only whole-program type analysis or profiles can recover anything, and then only per site. The usual manual fix is an enum of known cases ([[Enum Dispatch]], [[Algebraic Data Type Representation]]).
 - **Optionals and multiple packs.** Pestov's 2017 point still holds: a `nil` `any P?` has no type to bind, so the existential-to-generic rewrite needs a separate path.
 - **Ownership and new type-system features.** The Swift 6.4 bug reports show every new feature (noncopyable types, borrow accessors, suppressed associated types) has to be threaded through the thunk's generic signature.
 - **Visibility across modules.** Swift's library evolution and Rust's separate crates hide bodies, so the pack and the open rarely meet across a boundary without `@inlinable`, `#[inline]` or LTO ([[Linking and LTO]]).
@@ -501,3 +501,4 @@ func main() { println(local(3), Total(Sq{2})) }
 - [[Function Specialization]] — The LLVM and GCC cloning passes in general, and why `scaled` falls under LLVM's 500-unit size gate.
 - [[Closed-World AOT Compilation]] — Whole-program assumptions that make single-implementor devirtualization safe.
 - [[Inlining]] — The inliner that usually finishes the job once a call through a witness table or vtable becomes direct.
+- [[Enum Dispatch]] — The manual fix for stored boxes: an enum of the known types whose `match` arms inline.

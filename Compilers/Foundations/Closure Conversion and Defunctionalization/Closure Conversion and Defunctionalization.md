@@ -533,3 +533,4 @@ Open problems:
 - [[Tail Recursion Modulo Cons]] — Defunctionalized continuations are one instance of the context laws; constructor contexts are the in-place one.
 - [[Normalization by Evaluation]] — NbE evaluators represent functions as closures (environment plus code), defunctionalized in verified checkers like McTT.
 - [[Inlining]] — Inlining once a closure call becomes direct, and online inlining in Chez Scheme.
+- [[Enum Dispatch]] — The same closed-set move applied to trait objects and protocol existentials.

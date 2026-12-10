@@ -529,3 +529,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Calling Conventions and ABIs]] — How fat pointers and indirect results are passed.
 - [[Algebraic Data Type Representation]] — An enum of known cases is the closed-world alternative to a trait object.
 - [[Existential Specialization]] — How compilers recover the concrete type behind `any P`, `dyn Trait` and `std::function` and delete the box.
+- [[Enum Dispatch]] — The closed-world alternative to a trait object in practice: `enum_dispatch`, Swift wrapper enums, sealed and closed hierarchies.

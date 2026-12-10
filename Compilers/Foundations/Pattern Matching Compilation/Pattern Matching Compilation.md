@@ -454,7 +454,7 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 - **Most tests fail.** In a $k$-th case match, $k-1$ tests answer "no". Subtype-check schemes tuned for hits do poorly there, which HotSpot engineers cited when replacing the old one-element secondary super cache (see [[Subtype Checking]]).
 - **Interfaces cost more.** A test against a class is a display load and compare; a test against an interface searches the secondary supers. A switch over a sealed *interface*'s permitted records tests the records (final classes, cheap), but a `case Comparable c` is an interface test.
 - **Order is a tuning knob.** Because first match wins and dominance forbids some orders, programmers can only reorder disjoint cases. Putting frequent cases first helps; the JIT's type profile at each `instanceof` also lets C2 speculate on the common class (see [[Deoptimization and Speculation]]).
-- **Sealed hierarchies could do better.** A closed set of final permitted classes could be numbered and dispatched like tags, as closed-world compilers do with preorder ranges ([[Closed-World AOT Compilation]]). The `typeSwitch` design keeps that option open, since the bootstrap sees the real classes, but as of the master source checked for this note it emits a linear `instanceof` chain.
+- **Sealed hierarchies could do better.** A closed set of final permitted classes could be numbered and dispatched like tags, as closed-world compilers do with preorder ranges ([[Closed-World AOT Compilation]]); see [[Enum Dispatch]] for why that matters for performance. The `typeSwitch` design keeps that option open, since the bootstrap sees the real classes, but as of the master source checked for this note it emits a linear `instanceof` chain.
 
 ---
 
@@ -547,3 +547,4 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 - [[Generic Variance and Reified Casts]] — The casts javac inserts around erased generics, also type tests.
 - [[Regular Expression Engines]] — The string-matching cousin: automata, backtracking and their size/time trade-off.
 - [[Coverage Checking with Guards and GADTs]] — Exhaustiveness beyond plain constructors: Lower Your Guards, GADT impossible cases, OCaml refutation cases, Rust empty types and Java's remainder.
+- [[Enum Dispatch]] — Sealed and closed hierarchies against tagged enums as a replacement for virtual calls.

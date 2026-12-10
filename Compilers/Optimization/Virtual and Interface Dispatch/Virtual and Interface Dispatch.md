@@ -559,3 +559,4 @@ Open problems:
 - [[Existential Specialization]] — Devirtualization for existentials: Swift's concrete existential peephole and existential specializer, Rust `dyn` after inlining, `std::function`.
 - [[Inlining]] — What happens to a devirtualized call next: the cost model that decides whether it is inlined.
 - [[JIT Inlining Heuristics]] — C2's type-profile rules (two rows, 90% majority) and TurboFan's four-target polymorphic inlining.
+- [[Enum Dispatch]] — Replacing an open interface with a closed enum so the call becomes a tag `match` with inlinable arms.
