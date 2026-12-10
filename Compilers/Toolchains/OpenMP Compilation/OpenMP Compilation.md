@@ -9,7 +9,7 @@ tags:
   - llvm
   - gcc
   - runtimes
-status: draft
+status: complete
 sources:
   - https://gcc.gnu.org/onlinedocs/gcc-16.2.0/libgomp/Implementing-PARALLEL-construct.html
   - https://www.airs.com/dnovillo/Papers/gcc2006.pdf
