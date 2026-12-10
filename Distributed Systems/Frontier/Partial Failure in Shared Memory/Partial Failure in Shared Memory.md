@@ -233,7 +233,7 @@ Recovery costs differ by orders of magnitude, and the slow part is often not the
 The cheapest recovery is none. Three ways to arrange that:
 
 - **Lock-free shared structures.** cxlalloc's shared structures are lock-free, so "a crashed thread cannot leave live threads waiting on a lock," and recovery never scans the heap. Supporting recovery costs **0.3%** over a non-recoverable build ([cxlalloc](https://www.cs.utexas.edu/users/witchel/pubs/ni26asplos-cxlalloc.pdf)). See [[Lock-Free Data Structures and Memory Ordering]] for why a stalled thread can't block a lock-free one.
-- **One writer per word.** Borges, a shared log on a CXL device, has no locks on its fast path: because current pods lack cross-host coherence, each shared word has a single writer, and a new state becomes visible only after it is checksummed, fenced and published by swapping one pointer. A crash can leave a half-written cut but never a visible one ([Borges](https://www.cs.utexas.edu/~witchel/pubs/chen26sosp-borges.pdf)).
+- **One writer per word.** Borges, a [[Shared Logs|shared log]] on a CXL device, has no locks on its fast path: because current pods lack cross-host coherence, each shared word has a single writer, and a new state becomes visible only after it is checksummed, fenced and published by swapping one pointer. A crash can leave a half-written cut but never a visible one ([Borges](https://www.cs.utexas.edu/~witchel/pubs/chen26sosp-borges.pdf)).
 - **Don't die in the middle (AEP).** AEP changes the Linux kernel so a process killed inside a protected allocator routine is not terminated until the routine finishes: a shadow page is unmapped so the process traps back to the kernel right after the critical section. This handles process deaths on one node in under 500 lines of kernel change; it cannot help when the whole host dies, so AEP-DSM still uses an era-based protocol between nodes ([AEP](https://huilucs.github.io/pubs/aep.pdf)).
 
 ### 5. Don't Lose What Was Only in the Cache
@@ -353,3 +353,4 @@ Numbers worth comparing:
 - [[Memory Allocators]] — The single-machine allocators (mimalloc and others) cxlalloc is measured against (Operating Systems).
 - [[Reference Counting and Reuse]] — Reference counting in language runtimes, the single-process cousin of CXL-SHM's crash-safe counts (Compilers).
 - [[CXL and Memory Tiering]] — CXL devices and memory tiering on one host (Operating Systems).
+- [[Shared Logs]] — Borges beside CORFU, Delos and Scalog, the designs it builds on.

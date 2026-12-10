@@ -392,7 +392,7 @@ Open problems:
 - [[Coordination Services]] — Keeper, FoundationDB-style metadata services as commit points.
 - [[Consistency Models]] — Strong vs eventual reads over a cached object store.
 - [[Lakehouse Table Formats]] — Delta, Iceberg, Hudi and DuckLake commit protocols and catalogs.
-- [[Shared Logs]] — Planned: sequencer plus shared storage.
+- [[Shared Logs]] — Sequencer plus shared storage: CORFU, Delos, Scalog and Conflux.
 - [[Cloud-Native Database Storage]] — Page servers and GetPage@LSN in Aurora, Socrates, Taurus, Neon, AlloyDB and HorizonDB.
 - [[Disaggregated LSMs and Compaction Offload]] — Compaction as a service: remote workers, scheduling, zombie results.
 - [[Serverless Databases]] — Scale to zero, autoscaling and branching for agent-created databases.

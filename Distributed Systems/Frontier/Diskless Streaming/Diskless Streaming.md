@@ -119,7 +119,7 @@ KIP-1150 sets the requirement that diskless topics keep Kafka's semantics (order
 
 ---
 
-*The pattern of "clients write data to shared storage, a sequencer hands out positions" is older than Kafka. Diskless designs reinvent it with S3 as the storage units.*
+*The pattern of "clients write data to shared storage, a sequencer hands out positions" is older than Kafka. Diskless designs reinvent it with S3 as the storage units; [[Shared Logs]] has the full lineage.*
 
 **CORFU (NSDI 2012)** built a shared log over a cluster of flash units. A client gets a *token* (a log position) from a sequencer, then writes directly to the storage page for that position; clients read by mapping positions to pages themselves. Write-once storage means "only one write to any given log position can succeed," and since clients write directly, throughput scales with the cluster's aggregate bandwidth, not a single leader's ([CORFU, NSDI 2012](https://usenix.org/conference/nsdi12/technical-sessions/presentation/balakrishnan); [Colyer's summary](https://blog.acolyer.org/2017/05/02/corfu-a-distributed-shared-log/)). A client that takes a token and dies leaves a *hole*, which others fill with junk.
 
@@ -453,3 +453,4 @@ This note found no Jepsen analysis of a diskless system since Bufstream 0.1.0 (N
 - [[Lakehouse Table Formats]] — Iceberg and Delta, where Ursa writes, and their commit protocols.
 - [[Write-Ahead Logging]] — WAL tiers in front of object storage, and WAL-on-object-storage designs like SlateDB.
 - [[Databases on Object Storage]] — Commit-point versus sequencer designs for object-native engines.
+- [[Shared Logs]] — CORFU, Delos, Scalog, LazyLog and Borges: the research lineage diskless designs reuse.

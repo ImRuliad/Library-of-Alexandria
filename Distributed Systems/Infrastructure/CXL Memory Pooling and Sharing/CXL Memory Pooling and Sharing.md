@@ -272,7 +272,7 @@ It ran on real CXL 2.0 hardware (two hosts, one shared device) with software cac
 |---|---|---|---|---|
 | **Pasha** (CIDR 2025) | Partitions in local DRAM; cross-host active tuples moved to CXL | HW for sync metadata, SW for tuples | Partial failure as future work | 5.9x over a network Sundial on TPC-C NewOrder+Payment at 60/90% cross-warehouse, 8 VMs ([slides](https://www.cs.utexas.edu/~vijay/slides/pasha-slides.pdf)) |
 | **Tigon** (OSDI 2025) | Same idea; indexes, latches and 2PL locks in the 200 MB coherent region | Per-row bitmap of hosts allowed to cache; others flush | Fail-stop, logs on local SSD | Up to 2.5x a CXL-transport shared-nothing DB on TPC-C; 1 to 8 hosts scaled 5.7x vs 2.4x ([paper](https://dx-tang.github.io/paper/tigon-osdi25.pdf)) |
-| **MEGALON** (OSDI 2026) | Index replicated in each host's DRAM; tiny coherence records (lock bit, free bit, counter) in coherent memory; a shared log keeps index replicas in sync | Seqlock-style readers flush stale lines | Fail-stop | 3 to 14x over a design keeping all metadata coherent on YCSB; 12x larger datasets without churn ([paper](https://www.usenix.org/system/files/osdi26-hu-jiyu.pdf)) |
+| **MEGALON** (OSDI 2026) | Index replicated in each host's DRAM; tiny coherence records (lock bit, free bit, counter) in coherent memory; a [[Shared Logs|shared log]] keeps index replicas in sync | Seqlock-style readers flush stale lines | Fail-stop | 3 to 14x over a design keeping all metadata coherent on YCSB; 12x larger datasets without churn ([paper](https://www.usenix.org/system/files/osdi26-hu-jiyu.pdf)) |
 | **CTXNL** (arXiv 2025) | Records in GFAM | Strict for metadata, loose for records with explicit sync at commit | n/a | Up to 2.08x vanilla CXL sharing; vanilla sharing was 2.51x slower than local DRAM ([paper](https://arxiv.org/pdf/2502.11046)) |
 
 The pattern: a cross-host transaction stops being [[Distributed Transactions|two-phase commit]] over messages and becomes a single-host transaction using locks in shared memory. Tigon's own numbers show the limit: with no multi-partition transactions, the shared-nothing baseline was up to **37% faster**, so a pod helps only when work really crosses partitions. MEGALON's shared log for keeping replicas consistent is the [[Logs and Streaming|log-as-truth]] idea in miniature.
@@ -378,3 +378,4 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 - [[RDMA and Datacenter Transports]] — The network alternative CXL pods are measured against.
 - [[Disaggregated Memory Indexes]] — B-trees and LSMs built for RDMA and CXL memory pools.
 - [[GPU Cluster Infrastructure]] — Where CXL pools are pitched as a KV cache tier.
+- [[Shared Logs]] — Shared-log designs, including Borges on a CXL device.

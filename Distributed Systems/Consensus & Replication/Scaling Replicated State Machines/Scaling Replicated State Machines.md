@@ -433,7 +433,7 @@ Open problems:
 - [[Auto-Sharding]] — Moving ranges around when one gets hot.
 - [[Distributed Transactions]] — The price of partitioning.
 - [[Erasure Coding]] — Coding log entries to cut leader bandwidth.
-- [[Shared Logs]] — Storage and ordering as separate services (planned).
+- [[Shared Logs]] — Storage and ordering as separate services.
 - [[Logs and Streaming]] — Logs as the core abstraction.
 - [[Leases and Fencing]] — Lease reads and leader leases.
 - [[Deterministic Transactions]] — Ordering first so execution can be parallel.

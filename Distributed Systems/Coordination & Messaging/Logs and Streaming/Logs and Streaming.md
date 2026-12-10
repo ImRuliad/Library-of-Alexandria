@@ -526,3 +526,4 @@ Open problems worth tracking:
 - [[Write-Ahead Logging]] — The single-node log that Kafka generalizes, and its fsync and group-commit trade-offs.
 - [[Materialized Views and Derived Data]] — Tables and views rebuilt from the log; the derived-data view of the world.
 - [[Caching and Invalidation]] — Caches kept fresh by tailing the database's log instead of dual writes.
+- [[Shared Logs]] — One totally ordered log shared by many services, with ordering split from storage.
