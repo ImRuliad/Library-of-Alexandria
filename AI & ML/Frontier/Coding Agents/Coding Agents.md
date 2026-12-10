@@ -26,9 +26,10 @@ sources:
   - https://arxiv.org/abs/2510.20270
   - https://arxiv.org/abs/2601.11868
   - https://arxiv.org/abs/2607.07946
-  - https://cognition.ai/blog/introducing-devin
+  - https://cognition.com/blog/introducing-devin
   - https://openai.com/index/introducing-swe-bench-verified/
   - https://www.anthropic.com/news/swe-bench-sonnet
+  - https://www.anthropic.com/news/3-5-models-and-computer-use
   - https://www.anthropic.com/news/claude-3-7-sonnet
   - https://openai.com/index/introducing-codex/
   - https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/
@@ -54,6 +55,7 @@ sources:
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/
   - https://github.com/MoonshotAI/Kimi-K3
   - https://buttondown.com/theaggregate/archive/the-best-open-weights-model-is-now-kimi-k31-pro/
+  - https://technode.com/2026/11/05/moonshot-ai-releases-kimi-k3-1-pro-model-weights/
   - https://www.anthropic.com/research/claude-code-expertise
   - https://cursor.com/blog/reward-hacking-coding-benchmarks
 created: 2026-12-09
@@ -141,7 +143,7 @@ The same property makes code the main domain for reinforcement learning with ver
 
 Models are stochastic, so a task attempted $n$ times with $c$ successes is summarized by pass@k, the chance that at least one of $k$ attempts works; the unbiased estimator from the HumanEval paper is $1 - \binom{n-c}{k}/\binom{n}{k}$, derived and worked through in [[LLM Evaluation and Benchmarks#Best-of-k and All-of-k Metrics|LLM Evaluation and Benchmarks]]. Codex solved 28.8% of HumanEval with one sample and 70.2% with 100 ([Chen et al.](https://arxiv.org/abs/2107.03374)).
 
-pass@k assumes an oracle picks the good sample. A real system has to pick without knowing the answer. AlphaCode showed how far that goes: generate a very large number of candidate programs per competitive-programming problem, filter them on the example tests in the problem statement, cluster the survivors by behavior, and submit a handful; it was estimated to rank around the median of human Codeforces competitors ([Li et al., Feb 2022](https://arxiv.org/abs/2203.07814)). "Sample many, filter with tests" became a standard ingredient, and [[#Tests as Feedback, and Choosing Among Patches|How It Works]] quantifies how much the filter's quality limits it.
+pass@k assumes an oracle picks the good sample. A real system has to pick without knowing the answer. AlphaCode showed how far that goes: generate a very large number of candidate programs per competitive-programming problem, filter them on the example tests in the problem statement, cluster the survivors by behavior, and submit a handful; in simulated Codeforces contests with over 5,000 participants it averaged a ranking in the top 54.3% ([Li et al., Feb 2022](https://arxiv.org/abs/2203.07814)). "Sample many, filter with tests" became a standard ingredient, and [[#Tests as Feedback, and Choosing Among Patches|How It Works]] quantifies how much the filter's quality limits it.
 
 ### The Agent-Computer Interface
 
@@ -152,7 +154,7 @@ SWE-agent's central idea is that models need interfaces built for them, as human
 - **Reject bad edits at the door.** An edit command runs a linter and refuses changes that break syntax, so the agent never builds on a broken file.
 - **Give concise, informative feedback**, including an explicit message when a command succeeds with no output.
 
-With these, GPT-4 Turbo resolved 12.5% of full SWE-bench, against 3.8% for the previous best non-interactive system ([Yang et al.](https://arxiv.org/abs/2405.15793)). The tool design, not only the model, moved the number. Later harnesses kept the lesson and simplified the tools (see [[#Anatomy of a Harness|Anatomy of a Harness]]).
+With these, GPT-4 Turbo resolved 12.5% (12.47%) of full SWE-bench, against 3.8% for the previous best non-interactive system ([Yang et al.](https://arxiv.org/abs/2405.15793)). The tool design, not only the model, moved the number. Later harnesses kept the lesson and simplified the tools (see [[#Anatomy of a Harness|Anatomy of a Harness]]).
 
 ## ***How We Got Here***
 ---
@@ -182,16 +184,16 @@ timeline
 | Jul 2021 | **Codex / HumanEval** ([Chen et al.](https://arxiv.org/abs/2107.03374)) | Made functional correctness, not text similarity, the measure of code generation, and introduced pass@k. |
 | Feb 2022 | **AlphaCode** ([Li et al.](https://arxiv.org/abs/2203.07814)) | Showed that massive sampling plus test-based filtering could compete with humans on contest problems: compute at test time and a filter can substitute for a single perfect answer. |
 | Oct 2023 | **SWE-bench** ([Jimenez et al.](https://arxiv.org/abs/2310.06770)) | Moved evaluation from functions to repositories: 2,294 real issues from 12 Python projects, graded by the project's own tests. Best model 1.96%. |
-| Mar 2024 | **Devin** ([Cognition](https://cognition.ai/blog/introducing-devin)) | A startup demo of an autonomous "AI software engineer" with shell, editor and browser, reporting 13.86% on a SWE-bench subset. Made the agent framing mainstream. |
+| Mar 2024 | **Devin** ([Cognition](https://cognition.com/blog/introducing-devin)) | A startup demo of an autonomous "AI software engineer" with shell, editor and browser, reporting 13.86% resolved end-to-end on a random quarter of SWE-bench, unassisted, against a previous best of 1.96%. Made the agent framing mainstream. |
 | Mar 2024 | **LiveCodeBench** ([Jain et al.](https://arxiv.org/abs/2403.07974)) | Contest problems collected continuously with release dates, so a model can be scored only on problems published after its training cutoff. A response to contamination of static sets. |
 | May 2024 | **SWE-agent** ([Yang et al.](https://arxiv.org/abs/2405.15793)) | Open agent that named the agent-computer interface; 12.5% on full SWE-bench. Showed tool design is a lever. |
 | Jul 2024 | **OpenHands** (formerly OpenDevin) ([Wang et al.](https://arxiv.org/abs/2407.16741)) | Open platform for coding agents with sandboxed runtimes; became a common research harness. |
-| Jul 2024 | **Agentless** ([Xia et al.](https://arxiv.org/abs/2407.01489)) | A fixed localize, repair, validate pipeline resolved 27.33% of SWE-bench Lite at about $0.34 per issue, beating open agents. Forced the question of how much autonomy actually helps. |
-| Aug 2024 | **SWE-bench Verified** ([OpenAI](https://openai.com/index/introducing-swe-bench-verified/)) | 500 tasks screened by professional developers to remove underspecified issues and unfair tests. Became the headline coding number for 18 months. |
-| Oct 2024 | **SWE-bench Multimodal** ([Yang et al.](https://arxiv.org/abs/2410.03859)); **Claude 3.5 Sonnet's two-tool scaffold** ([Anthropic](https://www.anthropic.com/news/swe-bench-sonnet)) | Multimodal added JavaScript issues with screenshots and found Python-tuned systems generalized poorly. Anthropic reached 49% on Verified with only a bash tool and a string-replace editor: a strong model needs a thin harness. |
+| Jul 2024 | **Agentless** ([Xia et al.](https://arxiv.org/abs/2407.01489)) | A fixed localize, repair, validate pipeline resolved 32.00% of SWE-bench Lite (96 of 300, with GPT-4o) at an average $0.70 per issue, beating open agents. Forced the question of how much autonomy actually helps. |
+| Aug 2024 | **SWE-bench Verified** ([OpenAI](https://openai.com/index/introducing-swe-bench-verified/)) | 500 tasks, from samples screened by 93 experienced Python developers to remove underspecified issues and unfair tests. Became the headline coding number for 18 months. |
+| Oct 2024 | **SWE-bench Multimodal** ([Yang et al.](https://arxiv.org/abs/2410.03859)); **Claude 3.5 Sonnet's two-tool scaffold** ([Anthropic, Oct 2024](https://www.anthropic.com/news/3-5-models-and-computer-use); [scaffold write-up, Jan 2025](https://www.anthropic.com/news/swe-bench-sonnet)) | Multimodal added 617 JavaScript tasks with visual elements and found top SWE-bench systems generalized poorly. Anthropic reached 49% on Verified with only a bash tool and a string-replace editor: a strong model needs a thin harness. |
 | Dec 2024 to Jul 2025 | **SWE-Gym, SWE-RL, R2E-Gym, SWE-smith, DeepSWE agent** | Executable training environments built from real repositories made RL on coding agents practical for open labs (see [[#Training Coding Agents with RL\|Training]]). |
-| Feb to Jun 2025 | **Claude Code** ([Anthropic, Feb 2025](https://www.anthropic.com/news/claude-3-7-sonnet)), **Codex** ([OpenAI, May 2025](https://openai.com/index/introducing-codex/)), **Copilot coding agent** ([GitHub, May 2025](https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/)), **Jules** ([Google](https://blog.google/technology/google-labs/jules/)), **Gemini CLI** ([Google, Jun 2025](https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/)) | Agents moved from research to products, in two shapes: a terminal agent on the developer's machine, and a cloud agent that works in its own container and returns a pull request. |
-| Feb 2025 | **SWE-Lancer** ([Miserendino et al.](https://arxiv.org/abs/2502.12115)) | Priced tasks: over 1,400 real freelance jobs worth $1 million in payouts, graded by end-to-end tests written by engineers. Tied scores to money. |
+| Feb to Jun 2025 | **Claude Code** ([Anthropic, Feb 2025](https://www.anthropic.com/news/claude-3-7-sonnet)), **Codex** ([OpenAI, May 2025](https://openai.com/index/introducing-codex/)), **Copilot coding agent** ([GitHub, May 2025](https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/)), **Jules** ([Google, May 2025](https://blog.google/technology/google-labs/jules/)), **Gemini CLI** ([Google, Jun 2025](https://blog.google/technology/developers/introducing-gemini-cli-open-source-ai-agent/)) | Agents moved from research to products, in two shapes: a terminal agent on the developer's machine, and a cloud agent that works in its own container and returns a pull request. |
+| Feb 2025 | **SWE-Lancer** ([Miserendino et al.](https://arxiv.org/abs/2502.12115)) | Priced tasks: over 1,400 real freelance jobs worth $1 million in payouts, graded by end-to-end tests triple-verified by experienced engineers. Tied scores to money. |
 | Mar 2025 | **METR time horizons** ([Kwa et al.](https://arxiv.org/abs/2503.14499)) | Scored agents by the human length of tasks they can do; mostly software tasks. Horizon doubling about every 7 months. |
 | Apr to Sep 2025 | **Multi-SWE-bench, SWE-bench Multilingual, SWE-bench Pro** ([Zan et al.](https://arxiv.org/abs/2504.02605), [SWE-bench](https://www.swebench.com/multilingual), [Deng et al.](https://arxiv.org/abs/2509.16941)) | Beyond Python and beyond popular repos: Pro used copyleft and private commercial repositories to resist contamination. |
 | Jan 2026 | **Terminal-Bench 2.0 paper** ([Merrill et al.](https://arxiv.org/abs/2601.11868)) | Hard terminal tasks with human-written solutions and tests, beyond patch-a-repo; later run as a "continuous benchmark" through version 4.x. |
@@ -227,7 +229,7 @@ The model never touches the machine directly; the harness executes each tool cal
 |---|---|---|
 | **Shell** (`bash`) | Run any command: build, test, git, package managers | One general tool covers thousands of special cases; models already know Unix |
 | **File view** | Read a file or a line range | Bounded output protects the context window (the SWE-agent lesson) |
-| **Edit by exact string replacement** (`str_replace`) | Replace one unique occurrence of `old_str` with `new_str`; fail if absent or ambiguous | Avoids rewriting whole files and avoids line-number drift; a failed match is a clear, recoverable error. Anthropic's Oct 2024 scaffold used exactly a bash tool plus an editor with view, create, `str_replace` and insert ([Anthropic](https://www.anthropic.com/news/swe-bench-sonnet)) |
+| **Edit by exact string replacement** (`str_replace`) | Replace one unique occurrence of `old_str` with `new_str`; fail if absent or ambiguous | Avoids rewriting whole files and avoids line-number drift; a failed match is a clear, recoverable error. Anthropic's Oct 2024 scaffold used exactly a `bash` tool plus a `str_replace_editor` with view, create, `str_replace`, insert and `undo_edit` ([Anthropic](https://www.anthropic.com/news/swe-bench-sonnet)) |
 | **Search** (grep, glob, ripgrep) | Find symbols and files | Cheap, exact, no index to keep fresh |
 | **Semantic tools** | Go to definition, find references, diagnostics via a language server | Grep cannot tell a definition from a comment; see [[Language Servers and IDE Tooling]] |
 | **Task / subagent** | Hand a self-contained subtask to a fresh model instance | Keeps the lead agent's window small |
@@ -242,7 +244,7 @@ Before editing, an agent must find the relevant few hundred lines in a repositor
 | Approach | How | Strength | Weakness |
 |---|---|---|---|
 | **Agentic search** | The model greps, globs and opens files itself, step by step | Always current; exact; follows its own hypotheses | Many tool calls; can miss code named differently from the query |
-| **Repository map** | A compact outline of the codebase (files, classes, function signatures), ranked by how often symbols are referenced; Aider builds it with tree-sitter and a graph ranking ([Aider docs](https://aider.chat/docs/repomap.html)) | Gives global structure in a few thousand tokens | Must be recomputed as the code changes; signatures only |
+| **Repository map** | A compact outline of the codebase (files, classes, function signatures), ranked by how often symbols are referenced; Aider ranks it with a graph ranking algorithm over file dependencies ([Aider docs](https://aider.chat/docs/repomap.html)) | Gives global structure in a few thousand tokens | Must be recomputed as the code changes; signatures only |
 | **Embedding retrieval** | Chunk and embed the codebase, retrieve by vector similarity ([[Retrieval-Augmented Generation]]) | Finds code by meaning, across naming differences | Index goes stale; chunks break across functions; similarity is not relevance |
 | **Hierarchical localization** | Narrow from files to classes and functions to edit locations, with the model ranking at each level (Agentless) | Cheap and predictable | Fixed order cannot recover from an early wrong turn |
 
@@ -290,7 +292,7 @@ A coding agent runs code it wrote and code the repository pulls in, so it needs 
 |---|---|---|---|
 | **Local, permission-gated** | Developer's machine | Human approves commands; allowlists | Default mode of terminal agents |
 | **Local, OS-sandboxed** | Developer's machine | Filesystem and network limits from OS primitives (bubblewrap on Linux, Seatbelt on macOS) so routine commands need no prompt | Claude Code's sandbox mode, which Anthropic says cut permission prompts by 84% internally ([Anthropic, Oct 2025](https://www.anthropic.com/engineering/claude-code-sandboxing)) |
-| **Cloud container or microVM** | Provider's infrastructure | One fresh container or [[MicroVMs and Sandboxing\|microVM]] per task, often with network off while the agent works | Codex cloud tasks ([OpenAI, May 2025](https://openai.com/index/introducing-codex/)); Copilot coding agent in GitHub Actions; RL rollouts |
+| **Cloud container or microVM** | Provider's infrastructure | One fresh container or [[MicroVMs and Sandboxing\|microVM]] per task, often with network off while the agent works | Codex cloud tasks, internet disabled during tasks at launch ([OpenAI, May 2025](https://openai.com/index/introducing-codex/)); Copilot coding agent in GitHub Actions; RL rollouts |
 
 The kernel-level mechanics (Firecracker, gVisor, snapshot and restore for agents that sit idle most of the time) are in [[MicroVMs and Sandboxing]] and [[Containers, Namespaces and cgroups]]. Two limits worth keeping in mind:
 
@@ -315,10 +317,10 @@ flowchart LR
 |---|---|---|---|
 | **SWE-Gym** ([Pan et al.](https://arxiv.org/abs/2412.21139)) | Dec 2024 | 2,438 real Python task instances, each with a runnable environment and tests; used to train both agents and verifiers | First open training set of executable repo tasks |
 | **SWE-RL** ([Wei et al., Meta](https://arxiv.org/abs/2502.18449)) | Feb 2025 | RL on GitHub pull-request data with a cheap rule reward: similarity between the generated and the real patch, no execution needed | Llama3-SWE-RL-70B at 41.0% on SWE-bench Verified |
-| **R2E-Gym** ([Jain et al.](https://arxiv.org/abs/2504.07164)) | Apr 2025 | Procedurally curated environments from commits, with synthesized tests; hybrid verifiers combining execution and execution-free scoring | Open 32B agent at 51% on Verified with test-time scaling |
+| **R2E-Gym** ([Jain et al.](https://arxiv.org/abs/2504.07164)) | Apr 2025 | Procedurally curated environments from commits, with synthesized tests; hybrid verifiers combining execution and execution-free scoring | Open 32B agent at 34.4% pass@1 and 51% on Verified with test-time scaling |
 | **SWE-smith** ([Yang et al.](https://arxiv.org/abs/2504.21798)) | Apr 2025 | Synthesize tasks by breaking tests in working codebases: 50k instances from 128 repos | SWE-agent-LM-32B at 40.2% on Verified |
 | **DeepSWE agent** ([Together AI and Agentica](https://together.ai/blog/deepswe)) | Jul 2025 | Pure RL on Qwen3-32B in R2E-Gym environments, fully open recipe | 42.2% pass@1 and 59% with test-time scaling on Verified (self-reported). Not the 2026 DeepSWE benchmark |
-| **Cursor Composer** ([Cursor](https://cursor.com/blog/composer)) | Oct 2025 onward | In-house model trained with RL inside the product's own harness and tools | "hundreds of thousands of concurrent sandboxed coding environments", per the review cited in [[RL Environments and Verifiers]] |
+| **Cursor Composer** ([Cursor](https://cursor.com/blog/composer)) | Oct 2025 onward | In-house model trained with RL inside the product's own harness and tools | "hundreds of thousands of concurrent sandboxed coding environments in the cloud" ([Cursor, Oct 2025](https://cursor.com/blog/composer)) |
 | **Kimi K3** ([Moonshot](https://github.com/MoonshotAI/Kimi-K3)) | Jul 2026 | Agentic RL inside reconstructed Claude Code and Codex harnesses, with resumable microVMs | See [[#Open Models\|Open Models]] |
 
 Three lessons from this line of work:
@@ -340,7 +342,7 @@ All numbers below are the best reported in sources read for this note. Vendor nu
 | **SWE-bench Verified** | 500 curated Python issues | Retired by OpenAI on Feb 23, 2026 after frontier scores reached 80.9%; 59.4% of the 138 problems o3 could not reliably solve had material test or description flaws, and every frontier model tested could reproduce some gold patches ([OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)) |
 | **SWE-bench Pro** (public, 731 tasks) | Harder, multi-language, contamination-resistant issues | Frontier pass rates rose from 23.3% to 80.3% in eight months; OpenAI's Jul 8, 2026 audit estimated about 30% of tasks broken (27.4% flagged automatically, 34.1% by human reviewers) and withdrew its recommendation ([OpenAI](https://openai.com/index/separating-signal-from-noise-coding-evaluations)). Absent from the Sep 2026 Anthropic and OpenAI launch tables |
 | **Terminal-Bench 4.0** (66 tasks, 8-hour timeout) | Hard terminal tasks across software, ML, security, science | Vendor runs, Sep 2026: Claude Opus 5.5 66.4% (xhigh effort, Claude Code harness), GPT-6 Astra 57.9%, Fable 5.1 55.8% ([Anthropic](https://www.anthropic.com/claude-opus-5-5); [OpenAI](https://openai.com/index/gpt-6-astra/)). Independent run with one harness (mini-swe-agent, pass@1 over 3 repeats), read Dec 9, 2026: Kimi K3.1 Pro 67.2%, Gemini 4 Carbon 65.2%, GPT-6.2 Astra 64.1% ([Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-v4-0)). Gemini 4 Neon reports 65.2% on 4.1 (Nov 18, 2026, [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)) |
-| **FrontierCode** (Cognition) | Would a maintainer merge the patch? Rubrics written with 20+ open-source maintainers; any blocker failure scores 0 | v1 at release (Jun 8, 2026): best Claude Opus 4.8 at 34.3% Main, 13.4% on the 50-task Diamond subset ([Cognition](https://cognition.com/blog/frontier-code)). v1.1 Main, Sep 2026 vendor tables: Opus 5.5 54.4%, GPT-6 Astra 53.3%. v2.0 (Oct 27, 2026): Claude Fable 5.2 50.2%, Opus 5.5 47.3%, Gemini 4 Neon 46.2% ([Cognition](https://cognition.com/blog/frontier-code-2.0)) |
+| **FrontierCode** (Cognition) | Would a maintainer merge the patch? Rubrics written with 20+ open-source maintainers; any blocker failure scores 0 | v1 at release (Jun 8, 2026): best Claude Opus 4.8 at 34.3% Main, 13.4% on the 50-task Diamond subset ([Cognition](https://cognition.com/blog/frontier-code)). v1.1 Main, Anthropic's Sep 2026 table: Opus 5.5 54.4%, GPT-6 Astra 53.3% (OpenAI's own table differs for other models, e.g. Opus 5 53.4% versus Anthropic's 48.0%). v2.0 (Oct 27, 2026): the post's text names Opus 5.5 top at launch at 47%; its chart shows Claude Fable 5.2 50.2%, Opus 5.5 47.3%, Gemini 4 Neon 46.2% ([Cognition](https://cognition.com/blog/frontier-code-2.0)) |
 | **DeepSWE** benchmark (v1.1) | 113 original long-horizon tasks in 91 repos, five languages, never pushed upstream | GPT-6 Astra 74.1%, Gemini 3.8 Flash 73.8%, Claude Opus 5 73.7% (OpenAI's table, Sep 2026) ([OpenAI](https://openai.com/index/gpt-6-astra/); [Huang et al.](https://arxiv.org/abs/2607.07946)) |
 | **CursorBench 4.0** | Cursor's internal tasks from real usage | Opus 5.5 57.8% at max effort, 52.5% at default (Anthropic's table, Sep 2026) |
 
@@ -388,7 +390,7 @@ Read with care: the intervals are enormous, most long task times are researcher 
 | **GitHub Copilot coding agent** | Assign an issue; the agent works in a GitHub Actions environment and opens a draft pull request | Announced May 2025 ([GitHub](https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/)); Copilot CLI and VS Code are also harnesses GitHub uses to compare models |
 | **Google** | Gemini CLI (open source, Jun 2025), Jules (asynchronous cloud agent), Antigravity (agent-first development platform) | Gemini 4 Neon's best SWE-sweep score (39.0%) is in Antigravity versus 12.8% in mini-SWE-agent, a large harness effect ([Google, Nov 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)) |
 | **OpenHands** | Open-source platform and research harness | Common baseline in papers ([Wang et al.](https://arxiv.org/abs/2407.16741)) |
-| **Devin** (Cognition) | Autonomous cloud engineer; Cognition also builds FrontierCode | [Cognition](https://cognition.ai/blog/introducing-devin) |
+| **Devin** (Cognition) | Autonomous cloud engineer; Cognition also builds FrontierCode | [Cognition](https://cognition.com/blog/introducing-devin) |
 
 The products converged on the same core (shell, exact-match editing, search, subagents, compaction, sandbox) and now compete on model-harness co-training, speed and cost. Anthropic quotes testers reporting a 680,000-line migration in under a day and a C to Rust rewrite of HAProxy in 9.5 hours (customer anecdotes on a vendor page, Sep 2026).
 
@@ -397,7 +399,7 @@ The products converged on the same core (shell, exact-match editing, search, sub
 | Model (date) | Reported coding results | Notes |
 |---|---|---|
 | **Kimi K3** (Moonshot, Jul 2026) | DeepSWE 67.5 (Fable 5 70.0, GPT-5.6 Sol 73.0); Terminal-Bench 2.1 88.3 (Sol 88.8, Fable 5 88.0), in the Kimi Code harness, data as of Jul 23, 2026 ([Moonshot](https://github.com/MoonshotAI/Kimi-K3), self-reported) | 2.8T total, 104B active parameters; Kimi K3 License |
-| **Kimi K3.1 Pro** (Nov 2026) | First on Artificial Analysis's Terminal-Bench 4.0 board at 67.2% (read Dec 9, 2026) ([Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-v4-0)) | The page does not label open-weight status; a newsletter reports it as the leading open-weights model from Nov 5, 2026 ([The Aggregate, Nov 2026](https://buttondown.com/theaggregate/archive/the-best-open-weights-model-is-now-kimi-k31-pro/), secondary) |
+| **Kimi K3.1 Pro** (Nov 2026) | First on Artificial Analysis's Terminal-Bench 4.0 board at 67.2% (read Dec 9, 2026) ([Artificial Analysis](https://artificialanalysis.ai/evaluations/terminalbench-v4-0)) | The page does not label open-weight status; press reports Moonshot released the weights on Hugging Face ([TechNode, Nov 5, 2026](https://technode.com/2026/11/05/moonshot-ai-releases-kimi-k3-1-pro-model-weights/)), and a newsletter calls it the leading open-weights model ([The Aggregate, Nov 2026](https://buttondown.com/theaggregate/archive/the-best-open-weights-model-is-now-kimi-k31-pro/), secondary) |
 | **DeepSeek V4.1 Flash** (late 2026) | LiveBench Coding 96.0 versus 81.8 for Kimi K3.1 Pro, but Terminal-Bench 4.0 about 32 to 34% ([The Aggregate](https://buttondown.com/theaggregate/archive/the-best-open-weights-model-is-now-kimi-k31-pro/), secondary) | Strong at bug fixing, weak at long terminal tasks: different benchmarks reward different skills |
 | **GLM-5.2** (Zhipu) | DeepSWE 46.2, Terminal-Bench 2.1 82.7 in Claude Code (Moonshot's table) | Trained on over 10k verifiable environments per [[RL Environments and Verifiers]] (GLM-5) |
 | **Qwen** | No late-2026 coding agent numbers found in sources read for this note | |
@@ -482,9 +484,9 @@ The detailed treatment is in [[Reward Hacking in Code Benchmarks]] and [[RL Envi
 - [Q4 2026 Capability Update](https://metr.org/blog/2026-11-20-q4-2026-capability-update/): METR, Nov 2026. Time horizons and reward-hack handling.
 
 **Lab posts and docs**
-- [Introducing Devin](https://cognition.ai/blog/introducing-devin): Cognition, Mar 2024.
+- [Introducing Devin](https://cognition.com/blog/introducing-devin): Cognition, Mar 2024.
 - [Introducing SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/): OpenAI, Aug 2024.
-- [Raising the bar on SWE-bench Verified](https://www.anthropic.com/news/swe-bench-sonnet): Anthropic, Oct 2024. The two-tool scaffold.
+- [Raising the bar on SWE-bench Verified](https://www.anthropic.com/news/swe-bench-sonnet): Anthropic, Jan 2025 (result announced Oct 2024). The two-tool scaffold.
 - [Claude 3.7 Sonnet and Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet): Anthropic, Feb 2025.
 - [Introducing Codex](https://openai.com/index/introducing-codex/): OpenAI, May 2025.
 - [GitHub Copilot coding agent](https://github.blog/news-insights/product-news/github-copilot-meet-the-new-coding-agent/): GitHub, May 2025.

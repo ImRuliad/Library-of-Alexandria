@@ -21,6 +21,7 @@ sources:
   - https://arxiv.org/abs/2506.03143
   - https://arxiv.org/abs/2507.05791
   - https://arxiv.org/abs/2507.15846
+  - https://arxiv.org/abs/2502.13923
   - https://arxiv.org/abs/2511.21631
   - https://arxiv.org/abs/2512.22047
   - https://arxiv.org/abs/2602.06391
@@ -76,7 +77,7 @@ updated: 2026-12-09
 - **Benchmarks climbed in difficulty:** ScreenSpot (Jan 2024, about 1,200 instructions, targets average 2.01% of the screen), ScreenSpot-v2 (Oct 2024, fixed 11.32% annotation errors), ScreenSpot-Pro (Apr 2025, 1,581 instructions in 23 professional apps, targets average 0.07% of the screen), then UI-Vision, OSWorld-G and, in late 2026, diagnostic sets like PointerBench and ScreenHaystack.
 - **Four technical levers did most of the work:** big synthetic grounding datasets (UGround 10M elements, OS-Atlas 13M, Jedi 4M), higher input resolution, zoom-in or cascaded search at inference, and RL with point-in-box or Gaussian rewards on small curated sets (UI-R1 used 136 tasks).
 - **Output design is still argued over:** numbered marks over elements (Set-of-Mark), coordinates written as text tokens (the default), or coordinate-free heads that attend to image patches (GUI-Actor, Jun 2025).
-- **Where it is now (Dec 2026):** OpenAI reports GPT-6 Astra at 92.7% on ScreenSpot-Pro without tools and Claude Fable 5 at 87.3% (Sep 2026, vendor table). The best open 7 to 9B grounders sit around 60 to 73% (MAI-UI 73.5%, UI-Venus-2-9B 73.0%, self-reported). Newer benchmarks show the gap has moved to sub-element precision (between two characters, onto a cell border) and to position-dependent "blind zones".
+- **Where it is now (Dec 2026):** OpenAI reports GPT-6 Astra at 92.7% on ScreenSpot-Pro without tools and Claude Fable 5 at 87.3% (Sep 2026, vendor table). The best open grounders sit around 60 to 74% (UI-Venus-2-9B 73.0%; MAI-UI-32B 73.5% with zoom-in, 67.9% without; self-reported). Newer benchmarks show the gap has moved to sub-element precision (between two characters, onto a cell border) and to position-dependent "blind zones".
 
 ## ***The Problem***
 ---
@@ -187,7 +188,7 @@ timeline
 | May 2025 | **Jedi + OSWorld-G** ([Xie et al.](https://arxiv.org/abs/2505.13227)) | 4M synthesized examples by decomposing interfaces and synthesizing parts; as a grounder for GPT-4o it lifted OSWorld from 5% to 27%. |
 | Jun 2025 | **GUI-Actor** ([Wu et al.](https://arxiv.org/abs/2506.03143)) | Questioned writing coordinates as text at all: an attention head over image patches, with a verifier, beat UI-TARS-72B on ScreenSpot-Pro at 7B. |
 | Jul 2025 | **GTA1, GUI-G²** ([Yang et al.](https://arxiv.org/abs/2507.05791), [Tang et al.](https://arxiv.org/abs/2507.15846)) | RL grounding passed 50% on ScreenSpot-Pro at 7B; Gaussian rewards gave partial credit near the target. |
-| Nov to Dec 2025 | **Qwen3-VL, MAI-UI** ([Qwen](https://arxiv.org/abs/2511.21631), [Zhou et al.](https://arxiv.org/abs/2512.22047)) | General base models shipped strong grounding out of the box (Qwen3-VL-235B 62.0%), with coordinates normalized to 0 to 1000; MAI-UI reported 73.5%. |
+| Nov to Dec 2025 | **Qwen3-VL, MAI-UI** ([Qwen](https://arxiv.org/abs/2511.21631), [Zhou et al.](https://arxiv.org/abs/2512.22047)) | General base models shipped strong grounding out of the box (Qwen3-VL-235B 62.0%), with coordinates normalized to 0 to 1000; MAI-UI-32B reported 73.5% with zoom-in. |
 | Sep to Oct 2026 | **GPT-6 Astra; ScreenHaystack, PointerBench** | Frontier models passed 90% on ScreenSpot-Pro, so research turned to where they still fail. |
 
 The common driver: each fix exposed the next bottleneck. Data fixed ScreenSpot, which exposed resolution and icons; zoom and RL fixed much of ScreenSpot-Pro, which exposed sub-element precision and spatial unevenness.
@@ -222,7 +223,7 @@ GUI-Actor's argument against text coordinates is threefold: weak alignment betwe
 Text coordinates come in two conventions:
 
 - **Normalized:** a fraction of the image size, scaled to a fixed range. SeeClick used $[0,1]$ with two decimals; OS-Atlas's InternVL models used $[0, 1000]$ ([Wu et al.](https://arxiv.org/abs/2410.23218)); Qwen3-VL moved to $[0, 1000]$, "different from Qwen2.5-VL", for robustness to resolution and aspect ratio and simpler post-processing ([Qwen, Nov 2025](https://arxiv.org/abs/2511.21631)).
-- **Absolute:** pixels of the image the model was shown. Easy to read but tied to whatever resizing happened before the model saw it.
+- **Absolute:** pixels of the image the model was shown. Qwen2.5-VL used coordinates based on the input image's actual size rather than normalized ones ([Qwen, Feb 2025](https://arxiv.org/abs/2502.13923)). Easy to read but tied to whatever resizing happened before the model saw it.
 
 Converting a normalized prediction $(u, v)$ in range $[0, K]$ to real screen pixels, when the screenshot was $W \times H$ and the harness resized the real screen by factor $s$:
 
@@ -252,7 +253,7 @@ flowchart TD
     V -- yes --> O[Map point back to full-screen coordinates]
 ```
 
-**ScreenSeekeR** (ScreenSpot-Pro paper, Apr 2025) uses GPT-4o as a planner to guess where the target and its likely neighbors are, scores candidate boxes with a centrality vote and non-maximum suppression, and recursively crops until a patch is at most 1280 pixels, where OS-Atlas-7B grounds and the planner checks. It raised OS-Atlas-7B from 18.9% to 48.1% with no training ([Li et al.](https://arxiv.org/abs/2504.07981)). The paper also reports a simpler re-grounding baseline (ReGround).
+**ScreenSeekeR** (ScreenSpot-Pro paper, Apr 2025) uses GPT-4o as a planner to guess where the target and its likely neighbors are, scores candidate boxes with a centrality vote and non-maximum suppression, and recursively crops until a patch is at most 1280 pixels, where OS-Atlas-7B grounds and the planner checks. It raised OS-Atlas-7B from 18.9% to 48.1% with no training ([Li et al.](https://arxiv.org/abs/2504.07981)). The paper's simplest baseline, ReGround, crops the region around the model's first prediction and grounds again; it reached 40.2% with OS-Atlas-7B, the best result without a planner ([Li et al.](https://arxiv.org/abs/2504.07981)).
 
 By 2026 zoom-in is a standard add-on. RankGround (Sep 2026) measured the trade on ScreenSpot-Pro ([RankGround](https://arxiv.org/abs/2609.18690)):
 
@@ -336,7 +337,7 @@ Aria-UI's use of action history and GUI-G1's finding that long reasoning hurts p
 |---|---|---|
 | GPT-6 Astra | 92.7% | OpenAI launch page, Sep 2026, "no tools", self-reported ([OpenAI](https://openai.com/index/gpt-6-astra/)) |
 | Claude Opus 4.8 | 87.9% | Aggregator, self-reported, retrieved Oct 25, 2026 ([llm-stats](https://llm-stats.com/benchmarks/screenspot-pro)); not checked at Anthropic |
-| Claude Fable 5 | 87.3% | OpenAI's table, Sep 2026; its footnote says the Fable ScreenSpot-Pro score comes from Mythos, "a version of Fable with fewer safeguards" |
+| Claude Fable 5 | 87.3% | OpenAI's table, Sep 2026; its footnote says the Fable ScreenSpot-Pro score comes from Mythos, "Fable with fewer safeguards" |
 | GPT-5.2 | 86.3% | Aggregator, self-reported |
 | Qwen3.8 Max | 84.5% | Aggregator, self-reported |
 | Meta Muse Spark | 84.1% | Aggregator, self-reported |
@@ -346,21 +347,21 @@ Aria-UI's use of action history and GUI-G1's finding that long reasoning hurts p
 How to read these:
 
 - **Settings are not uniform.** OpenAI lists GPT-5.6 Sol at 76.9% "no tools" while the aggregator lists GPT-5.2 at 86.3%; the likely difference is tools or zoom, which the aggregator does not record. Compare only within one table.
-- **All of these are self-reported.** The aggregator marks all 26 of its ScreenSpot-Pro entries as self-reported, none verified.
+- **All of these are self-reported.** The aggregator marks all 28 of its ScreenSpot-Pro entries as self-reported, none verified (Dec 2026).
 - **From 0.8% to 92.7% in 17 months.** GPT-4o scored 0.8% at ScreenSpot-Pro's release (Apr 2025). On static, single-screenshot grounding in professional apps, frontier models now miss fewer than one target in ten.
 
 ### Open Grounding Models, Dated
 
 | Model (date) | Size | ScreenSpot-Pro | OSWorld-G | UI-Vision | Notes |
 |---|---|---|---|---|---|
-| **MAI-UI** (Dec 2025) | 2B to 235B-A22B family | 73.5% | 70.9% | 49.2% | Best reported family scores; MMBench-GUI L2 91.3% ([Zhou et al.](https://arxiv.org/abs/2512.22047), self-reported) |
-| **UI-Venus-2-9B** (Aug 2026) | 9B, from Qwen3.5-9B | 73.0% | 78.5% on "OSWorld-G-R" | 53.2% | VenusBench-GD 77.1%; 27B variant also released ([model card](https://huggingface.co/inclusionAI/UI-Venus-2-9B), [report](https://huggingface.co/papers/2609.00028)) |
+| **MAI-UI-32B** (Dec 2025) | 32B; family 2B, 8B, 32B, 235B-A22B | 73.5% | 70.9% | 49.2% | All three with zoom-in (67.9% ScreenSpot-Pro without; 8B 65.8%); MMBench-GUI L2 91.3%; Tongyi Lab, Alibaba ([Zhou et al.](https://arxiv.org/abs/2512.22047), self-reported) |
+| **UI-Venus-2-9B** (Aug 2026) | 9B, from Qwen3.5-9B | 73.0% | 78.5% on "OSWorld-G-R" | 53.2% | VenusBench-GD 77.1%; 27B variant reports 74.1% ScreenSpot-Pro; Ant Group ([model card](https://huggingface.co/inclusionAI/UI-Venus-2-9B), [report](https://huggingface.co/papers/2609.00028)) |
 | **GroundGUI-8B** (Oct 2026) | 8B, from Qwen3-VL-8B | 63.9% | 65.4% | 38.3% | ScreenSpot-v2 95.2% ([GroundGUI](https://arxiv.org/abs/2610.19100)) |
 | **Qwen3-VL-235B-A22B** (Nov 2025) | 235B MoE | 62.0% | | | General model, instruct variant; 8B 54.6% ([Qwen](https://arxiv.org/abs/2511.21631)) |
 | **POINTS-GUI-G-8B** (Feb 2026) | 8B | 59.9% | 66.0% | 49.9% | ScreenSpot-v2 95.7% ([WeChat AI](https://arxiv.org/abs/2602.06391)) |
 | **GTA1-7B** (Jul 2025) | 7B | 50.1% | 55.1% | | ScreenSpot-v2 92.4% ([GTA1 repo](https://github.com/Yan98/GTA1)) |
 
-Two patterns stand out. **ScreenSpot-v2 is saturated** for open models (95%+), so it no longer separates them. **Open models trail frontier models by about 20 points** on ScreenSpot-Pro on reported numbers (settings differ), but zoom-in narrows that: UI-Venus at 8B goes from 58.9% direct to 71.0% with RankGround ([Sep 2026](https://arxiv.org/abs/2609.18690)). The open grounders are also small enough (2 to 9B) to run beside a larger planner or on device.
+Two patterns stand out. **ScreenSpot-v2 is saturated** for open models (95%+), so it no longer separates them. **Open models trail frontier models by about 20 points** on ScreenSpot-Pro on reported numbers (settings differ), but zoom-in narrows that: UI-Venus at 8B goes from 58.9% direct to 71.0% with RankGround ([Sep 2026](https://arxiv.org/abs/2609.18690)). Many open grounders are also small enough (2 to 9B) to run beside a larger planner or on device.
 
 ### Saturation and Harder Successors
 
@@ -411,9 +412,9 @@ With ScreenSpot-Pro above 90% at the frontier, late-2026 work asks what the rema
 - [OS-Atlas](https://arxiv.org/abs/2410.23218): Wu et al., Oct 2024 (ICLR 2025). 13M-element cross-platform corpus and ScreenSpot-v2.
 - [Aria-UI](https://arxiv.org/abs/2412.16256): Yang et al., Dec 2024 (ACL Findings 2025). Instruction diversity and action-history context.
 - [Qwen3-VL Technical Report](https://arxiv.org/abs/2511.21631): Qwen, Nov 2025. Normalized 0 to 1000 coordinates; strong built-in grounding.
-- [MAI-UI](https://arxiv.org/abs/2512.22047): Zhou et al., Dec 2025. Open GUI agent family with 73.5% ScreenSpot-Pro.
+- [MAI-UI](https://arxiv.org/abs/2512.22047): Zhou et al. (Tongyi Lab, Alibaba), Dec 2025. Open GUI agent family, 2B to 235B-A22B; 32B with zoom-in 73.5% ScreenSpot-Pro.
 - [POINTS-GUI-G](https://arxiv.org/abs/2602.06391): WeChat AI, Feb 2026. Data cleaning, resolution and binary-reward RL recipe.
-- [UI-Venus-2 report](https://huggingface.co/papers/2609.00028): inclusionAI, Aug 2026. 9B and 27B grounders on Qwen3.5.
+- [UI-Venus-2 report](https://huggingface.co/papers/2609.00028): inclusionAI (Ant Group), Aug 2026. 9B (from Qwen3.5-9B) and 27B grounders.
 - [GroundGUI](https://arxiv.org/abs/2610.19100): Oct 2026. ScreenRef data and distillation-to-RL.
 
 **Papers: output design, zoom and RL**

@@ -9,6 +9,7 @@ tags:
 status: draft
 sources:
   - https://doi.org/10.1561/1500000019
+  - https://lucene.apache.org/core/10_4_0/core/org/apache/lucene/search/similarities/BM25Similarity.html
   - https://arxiv.org/abs/2002.08909
   - https://arxiv.org/abs/2004.04906
   - https://arxiv.org/abs/2004.12832
@@ -127,7 +128,7 @@ $$
 \text{BM25}(q, d) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{f(t,d)\,(k_1 + 1)}{f(t,d) + k_1\left(1 - b + b\,\frac{|d|}{\text{avgdl}}\right)}
 $$
 
-*In plain English: each query word contributes more if it is rare in the corpus (IDF) and if it appears often in this document ($f(t,d)$), but the term-frequency bonus saturates (controlled by $k_1$, typically about 1.2) and long documents are penalized for having more words to match by chance (controlled by $b$, typically 0.75).*
+*In plain English: each query word contributes more if it is rare in the corpus (IDF) and if it appears often in this document ($f(t,d)$), but the term-frequency bonus saturates (controlled by $k_1$, typically about 1.2) and long documents are penalized for having more words to match by chance (controlled by $b$, typically 0.75; both are Lucene's defaults, [Lucene docs](https://lucene.apache.org/core/10_4_0/core/org/apache/lucene/search/similarities/BM25Similarity.html)).*
 
 BM25 needs no training, runs on an inverted index (word to list of documents), handles exact identifiers, product codes and names that embeddings blur, and is still the baseline every paper reports. Its weakness is vocabulary mismatch: "car" does not match "automobile". BEIR found it "a robust baseline" zero-shot across 18 datasets, often beating neural retrievers trained on other data ([Thakur et al., Apr 2021](https://arxiv.org/abs/2104.08663)).
 
@@ -135,7 +136,7 @@ BM25 needs no training, runs on an inverted index (word to list of documents), h
 
 A **dense** retriever maps query and document separately into the same $d$-dimensional space with a neural encoder (a **bi-encoder** or two-tower model) and scores them by dot product or cosine similarity. Because documents are encoded once, offline, a corpus of millions becomes a matrix and search becomes nearest-neighbor lookup.
 
-**DPR** (Karpukhin et al., Apr 2020) made this work for open-domain QA: two BERT encoders trained on question-passage pairs with other passages in the batch as negatives beat Lucene BM25 by 9 to 19 points absolute in top-20 passage retrieval accuracy ([arXiv](https://arxiv.org/abs/2004.04906)). Modern embedding models are the same shape with an LLM backbone, contrastive pretraining on billions of weakly paired texts, instructions prepended to queries ("Represent this question for retrieving supporting documents"), and often **Matryoshka** training so the first 256 or 768 dimensions of a 3072-dimensional vector are usable on their own. Matryoshka representation learning reported up to 14 times smaller embeddings at the same accuracy on ImageNet-1K ([Kusupati et al., May 2022](https://arxiv.org/abs/2205.13147)). How tokens become vectors in the first place is in [[Tokenization and Embeddings]]; the contrastive objective is shared with [[Vision Encoders and Contrastive Pretraining]].
+**DPR** (Karpukhin et al., Apr 2020) made this work for open-domain QA: two BERT-base encoders trained on question-passage pairs, using the other passages in the batch plus one BM25 hard negative as negatives, beat Lucene BM25 by 9 to 19 points absolute in top-20 passage retrieval accuracy ([arXiv](https://arxiv.org/abs/2004.04906)). Modern embedding models are the same shape with an LLM backbone, contrastive pretraining on billions of weakly paired texts, instructions prepended to queries ("Represent this question for retrieving supporting documents"), and often **Matryoshka** training so the first 256 or 768 dimensions of a 3072-dimensional vector are usable on their own. Matryoshka representation learning reported up to 14 times smaller embeddings at the same accuracy on ImageNet-1K ([Kusupati et al., May 2022](https://arxiv.org/abs/2205.13147)). How tokens become vectors in the first place is in [[Tokenization and Embeddings]]; the contrastive objective is shared with [[Vision Encoders and Contrastive Pretraining]].
 
 ### Cross-Encoders and Late Interaction
 
@@ -302,7 +303,7 @@ A and C, found by both systems, beat B and D, each found by one, even though B a
 
 First-stage retrieval is tuned for recall; a reranker re-scores the top 50 to 200 candidates for precision. Two families:
 
-- **Cross-encoders** read query and passage together and output a relevance score. Small ones (MiniLM, MonoT5) are fast; LLM-backbone ones such as Qwen3-Reranker (0.6B, 4B, 8B) are stronger and slower ([Zhang et al., Jun 2025](https://arxiv.org/abs/2506.05176)).
+- **Cross-encoders** read query and passage together and output a relevance score. Small ones (MiniLM, MonoT5) are fast; LLM-backbone ones such as Qwen3-Reranker (0.6B, 4B, 8B), which reads query and document in one prompt and scores the probability of answering "yes", are stronger and slower ([Zhang et al., Jun 2025](https://arxiv.org/abs/2506.05176)).
 - **LLM rerankers** prompt a general model to judge or *order* passages. RankGPT (Apr 2023) showed instructed GPT-4 matched or beat supervised rerankers, and distilled that ranking into a 440M model that beat a 3B supervised one on BEIR ([Sun et al.](https://arxiv.org/abs/2304.09542)).
 
 The trade is latency. A study of 22 reranking methods (Aug 2025) found LLM listwise rerankers best on familiar benchmarks (RankGPT with GPT-4 at 75.59 nDCG@10 on TREC DL19), but on queries written after the models' training data, all categories dropped 5 to 15% and lightweight models closed much of the gap; the fastest lightweight model took about 11.7 seconds for a test run that took over 53 minutes with a 1B LLM listwise reranker ([Abdallah et al.](https://arxiv.org/abs/2508.16757)). In practice: a small cross-encoder for interactive search, an LLM reranker where a few seconds per query is acceptable.
@@ -373,7 +374,7 @@ Exact nearest-neighbor search over $n$ vectors of dimension $d$ costs $O(nd)$ pe
 Read these carefully: RTEB ranks entries with incomplete task coverage, and a model scored only on public sets can rank above one scored on all 30. An April 2026 compilation warns that scores across MTEB versions are only approximately comparable and that all are provider-submitted ([Awesome Agents, Apr 2026](https://awesomeagents.ai/leaderboards/embedding-model-leaderboard-mteb-april-2026/)).
 
 **Model families in use (Dec 2026):**
-- **Qwen3-Embedding** (Jun 2025): 0.6B, 4B and 8B embedders and matching rerankers on Qwen3 backbones, trained in stages (large-scale unsupervised pretraining, then supervised fine-tuning on high-quality data, then model merging), with Qwen3 models synthesizing much of the training data; open weights ([Zhang et al.](https://arxiv.org/abs/2506.05176)).
+- **Qwen3-Embedding** (Jun 2025): 0.6B, 4B and 8B embedders and matching rerankers on Qwen3 backbones, trained in stages (large-scale unsupervised pretraining, then supervised fine-tuning on high-quality data, then model merging), with Qwen3 models synthesizing much of the training data; the embedders support Matryoshka (custom-dimension) output; open weights under Apache 2.0 ([Zhang et al.](https://arxiv.org/abs/2506.05176)).
 - **Gemini Embedding 2** (preview Mar 10, 2026; paper May 2026): Google's first natively multimodal embedder; text (8,192 tokens), up to six images, 120 seconds of video, audio without transcription and PDFs up to six pages in one space, with Matryoshka output from a 3,072-dimension default down to 1,536 or 768 ([Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/)). Google reports 69.9 on MTEB Multilingual and 84.0 on MTEB Code ([Shanbhogue et al.](https://arxiv.org/abs/2605.27295), self-reported).
 - **Commercial APIs:** Voyage 4, Cohere Embed 5, OpenAI text-embedding-3, NVIDIA Nemotron embedders; see the RTEB table for their ranks.
 
@@ -387,7 +388,7 @@ On Aug 18, 2026 Sentence Transformers v6.0 added a `MultiVectorEncoder` type tha
 
 ### Reasoning-Intensive Retrieval
 
-**BRIGHT** (Jul 2024, ICLR 2025) collected queries from StackExchange, coding and math where the relevant document shares few words with the question and finding it needs reasoning (for example, a theorem that solves a problem). Leading MTEB models scored far lower on it than on MTEB, and having an LLM reason about the query before searching helped substantially ([Su et al.](https://arxiv.org/abs/2407.12883)). Reproducible baselines published for SIGIR 2026 give the current picture in nDCG@10: BM25 13.7, the best conventional dense model (BGE-large-en-v1.5) 13.8, reasoning-trained retrievers Diver-Retriever-4B 29.1 and Reason-Embed-4B 36.9, and RRF fusion of Reason-Embed-4B with query-side BM25 35.9 ([Sharifymoghaddam et al., Jun 2026](https://arxiv.org/abs/2509.02558)). The authors note top scores "remain relatively low". Training embedders on reasoning-heavy data roughly doubled scores, but this is far from solved.
+**BRIGHT** (Jul 2024, ICLR 2025) collected queries from StackExchange, coding and math where the relevant document shares few words with the question and finding it needs reasoning (for example, a theorem that solves a problem). The leading MTEB model, SFR-Embedding-Mistral, scored 59.0 nDCG@10 on MTEB's retrieval subset but 18.3 on BRIGHT, and having an LLM (GPT-4, Llama-3-70B and others) write out reasoning about the query before searching improved retrieval by up to 12.2 points ([Su et al.](https://arxiv.org/abs/2407.12883)). Reproducible baselines published for SIGIR 2026 give the current picture in nDCG@10: BM25 13.7, the best conventional dense model (BGE-large-en-v1.5) 13.8, reasoning-trained retrievers Diver-Retriever-4B 29.1 and Reason-Embed-4B 36.9, and RRF fusion of Reason-Embed-4B with query-side BM25 35.9 ([Sharifymoghaddam et al., Jun 2026](https://arxiv.org/abs/2509.02558)). The authors note top scores "remain relatively low". Training embedders on reasoning-heavy data roughly doubled scores, but this is far from solved.
 
 ### Agentic Search and Deep Research
 
@@ -412,7 +413,7 @@ The "is RAG dead?" debate returns with every longer window. The evidence by date
 - **Dec 2024:** across QA benchmarks, long-context prompting "generally outperforms" RAG, most on Wikipedia-style questions; summarization-based retrieval matched long context, chunk-based retrieval did worse, and RAG kept an edge on dialogue and general queries ([Li et al.](https://arxiv.org/abs/2501.01880)).
 - **Jul 2025:** context rot, accuracy falling with input length even on easy tasks and with a single related distractor, across 18 models ([Chroma](https://www.trychroma.com/research/context-rot)); details in [[Long Context]].
 - **Sep 2026:** OpenAI reports GPT-6 Astra at 96.3% on 8-needle MRCR v2 between 512K and 1M tokens, versus 73.8% for GPT-5.6 Sol ([OpenAI](https://openai.com/index/gpt-6-astra/), vendor-reported). Frontier models now use a 1M window far better than in 2025.
-- **Mar 2026:** coding agents that search a corpus stored as files beat the same model reading the full context by a wide margin on BrowseComp-Plus (about 750M tokens; 88.5 versus 20.0) and were about equal on LongBench v2 ([Cao et al.](https://arxiv.org/abs/2603.20432), as summarized in [[Long Context]]).
+- **Mar 2026:** coding agents that search a corpus stored as files beat the same model (GPT-5) given a randomly sampled 100K-token context by a wide margin on BrowseComp-Plus (about 750M tokens; 88.5 versus 20.0) and were about equal on LongBench v2 ([Cao et al.](https://arxiv.org/abs/2603.20432), as summarized in [[Long Context]]).
 
 **A working rule (Dec 2026):** if the corpus fits comfortably in the window (Anthropic's 2024 rule of thumb was about 200,000 tokens) and is reused across many queries, put it in context and rely on prompt caching ([[KV Cache]], [[LLM Serving]]). If it is larger, changes often, has per-user permissions, or the cost per query matters, retrieve; for multi-hop questions, let the model search iteratively. The two compose: retrieval decides what enters a long window, and long context lets the model read whole documents rather than fragments.
 
