@@ -71,7 +71,7 @@ sources:
   - https://github.com/rust-lang/rust/blob/main/src/tools/opt-dist/src/main.rs
   - https://conf.researchr.org/details/cgo-2024/cgo-2024-main-conference/28/Revamping-Sampling-Based-PGO-with-Context-Sensitivity-and-Pseudo-instrumentation
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -574,5 +574,6 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Virtual and Interface Dispatch]] — Vtable layouts and the devirtualization that LTO type metadata enables, with a worked single-implementation example.
 - [[Function Specialization]] — LLVM turns off its function specializer in the LTO compile step and runs it at link time, where more constant arguments are visible.
 - [[Inlining]] — What cross-module inlining decides once LTO makes callees from other files visible.
+- [[Sample-Profile Inlining]] — Why ThinLTO pre-link holds back inlining under a sampled profile, and the import hints it records instead.
 - [[Partial Inlining and Function Outlining]] — Partial inlining and hot/cold splitting, which LLVM runs in the full-LTO post-link pipeline.
 - [[OpenMP Compilation]] — Offload device linking through clang-linker-wrapper, and GPU state machines built at link time.

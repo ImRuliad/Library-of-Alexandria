@@ -301,6 +301,8 @@ The walk stops as soon as cost reaches the threshold, unless `-inline-cost-full`
 | Cold or hot callee by profile | | min(current, 45) / max(current, 325) |
 | Target hooks | `adjustInliningThreshold`, then `× getInliningThresholdMultiplier()` | Multiplier is 1 by default, 11 on AMDGPU |
 
+With a sampled (AutoFDO or CSSPGO) profile, a separate inliner inside the sample loader runs before this one and re-inlines the hot call sites the profiled binary had inlined; [[Sample-Profile Inlining]] covers that pass and its own thresholds.
+
 Then three bonuses are added. The first two are a percentage of the threshold and are *speculative*: added at the start of the walk and withdrawn when the callee turns out not to qualify.
 
 $$
@@ -591,6 +593,7 @@ Open problems:
 - [[Call Graph Construction]] — The graph and SCCs the bottom-up inliner walks.
 - [[Escape Analysis]] — SROA and scalar replacement, the most common payoff of inlining.
 - [[Profile-Guided Optimization]] — Hot and cold call sites, and the cost-benefit path.
+- [[Sample-Profile Inlining]] — The inliner that replays decisions from AutoFDO and CSSPGO profiles before this one runs.
 - [[ML-Guided Optimization]] — MLGO and Magellan, learned inlining for size.
 - [[Linking and LTO]] — Cross-module inlining, and why separate compilation blocks it.
 - [[Code Layout]] — The instruction-cache side of code growth, and the fix proposed for over-inlining.

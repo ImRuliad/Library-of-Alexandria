@@ -74,7 +74,7 @@ sources:
   - https://research.google/pubs/ai-propeller-warehouse-scale-inter-procedural-code-layout-optimization-with-alphaevolve/
   - https://fosdem.org/schedule/event/fosdem-2025-4109-profile-guided-optimization-pgo-in-llvm-current-challenges-from-the-adopter-perspective
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -271,6 +271,8 @@ clang -O2 -g -fprofile-sample-use=app.prof app.c -o app
 Several profiles can be combined with `llvm-profdata merge` (`--sample`), and the kernel's equivalent flags are `CONFIG_AUTOFDO_CLANG=y` and `make LLVM=1 CLANG_AUTOFDO_PROFILE=<profile>` ([kernel docs](https://www.kernel.org/doc/html/latest/dev-tools/autofdo.html)).
 
 The payoff is operational: no special build and no training workload, so profiles come from production continuously. Google's CGO 2016 paper reported a 10.5% geomean improvement, 85% of the gain of instrumented FDO, an 8x increase in FDO users, and "over half of CPU cycles" spent in some flavour of FDO-optimized binary ([Chen, Li, Moseley](https://research.google/pubs/pub45290/)). The weaknesses are imprecision and attribution: line tables are imperfectly maintained through optimization, and the profile for a function merges all of its callers.
+
+Because the counts are filed under the profiled binary's inline stacks, the compiler has to re-inline those hot call sites before it can attach them; [[Sample-Profile Inlining]] covers that replay inliner, CSSPGO's priority inliner and pre-inliner, and the ThinLTO split.
 
 ### CSSPGO and Pseudo-Probes
 
@@ -527,6 +529,7 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[LLVM]] — `llvm-profdata`, `llvm-profgen`, the sample loader and branch-weight metadata.
 - [[Virtual Memory and Paging]] — Page faults that startup function ordering reduces.
 - [[Compiler Testing and Fuzzing]] — Profile-dependent miscompiles and reproducibility.
+- [[Sample-Profile Inlining]] — How the sample loader replays and prioritizes inlining from AutoFDO and CSSPGO profiles.
 - [[Sampling Profilers and Safepoint Bias]] — How sampled profiles go wrong in JIT runtimes, and how `perf` names JIT code.
 - [[Tiering Policies and Warm-up]] — When JITs collect profiles, and AOT caches that ship them from a training run.
 - [[Inline Caches and Code Patching]] — Inline caches as the runtime cousin of indirect-call promotion, and the source of type feedback.
