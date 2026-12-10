@@ -345,3 +345,4 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 - [[Multi-Die GPUs and Locality Domains]] — MLOPart and AMD CPX/NPS4 as per-die partitions.
 - [[GPU Preemption and Time-Slicing]] — Time-slicing and compute preemption in depth.
 - [[Prefill-Decode Multiplexing on One GPU]] — Splitting one GPU's SMs between an LLM's prefill and decode phases.
+- [[Deploying CUDA in Containers and Clusters]] — How MIG devices and shared GPUs are injected into containers (CDI names, device plugin strategies).

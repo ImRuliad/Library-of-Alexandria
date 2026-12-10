@@ -392,3 +392,4 @@ Open problems: letting multi-GPU jobs survive an uncorrectable memory error with
 - [[Cluster Scheduling]] — Cordon, drain and reliability-aware placement.
 - [[GPU Data Compression]] — GPU ANS checkpoint compression that shortens checkpoint stalls.
 - [[GPU Power, Thermals and Power Smoothing]] — Throttle reasons, power smoothing Xids 162 to 165 and the DCGM pulse test.
+- [[Deploying CUDA in Containers and Clusters]] — The GPU Operator, Container Toolkit and driver versions on the nodes being monitored.

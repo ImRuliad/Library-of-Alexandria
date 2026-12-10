@@ -32,7 +32,7 @@ sources:
   - https://dev-discuss.pytorch.org/t/notice-cuda-12-6-wheels-will-no-longer-be-published-from-pytorch-2-15-drops-maxwell-pascal-volta/3432
   - https://docs.rs/cudarc/latest/cudarc/runtime/sys/enum.cudaError.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -336,7 +336,7 @@ sequenceDiagram
     end
 ```
 
-The forward compatibility package `cuda-compat-<major>-<minor>` installs a newer `libcuda.so`, PTX JIT compiler and NVVM into e.g. `/usr/local/cuda-13.4/compat/`; "This package only provides the libraries, and does not configure the system to find such libraries", so you set `LD_LIBRARY_PATH` yourself. It works only on data center GPUs, select NGC Server Ready RTX SKUs and Jetson; "the forward-compatible upgrade path is for CUDA only", so OpenGL and Vulkan interop are not covered, and errors 803 (driver mismatch) and 804 (hardware not supported) report misuse. Its support table runs one way only: every `cuda-compat-13-x` package works on base drivers from 535 up to the branch before its own, but "older forward compatibility packages are not supported on new driver versions", so remove the package when the system driver catches up ([Forward Compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/forward-compatibility.html)).
+The forward compatibility package `cuda-compat-<major>-<minor>` installs a newer `libcuda.so`, PTX JIT compiler and NVVM into e.g. `/usr/local/cuda-13.4/compat/`; "This package only provides the libraries, and does not configure the system to find such libraries", so you set `LD_LIBRARY_PATH` yourself. It works only on data center GPUs, select NGC Server Ready RTX SKUs and Jetson; "the forward-compatible upgrade path is for CUDA only", so OpenGL and Vulkan interop are not covered, and errors 803 (driver mismatch) and 804 (hardware not supported) report misuse. Its support table runs one way only: a `cuda-compat-13-x` package works only on the listed base driver branches below its own (as of Nov 11, 2026, 13.1 to 13.4 on 535, 570 and 580, but 13.5 on 535 and 580 only, not 570, and "New Feature Branches are not supported targets"), and "older forward compatibility packages are not supported on new driver versions", so remove the package when the system driver catches up ([Forward Compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/forward-compatibility.html)). In containers, official CUDA and NGC images carry these libraries and the NVIDIA Container Toolkit decides when to load them; see [[Deploying CUDA in Containers and Clusters#Forward Compatibility Inside Containers|Deploying CUDA in Containers and Clusters]].
 
 ### Checking What a Binary Contains
 
@@ -440,3 +440,4 @@ Open problems:
 - [[Linking and LTO]] — LTO IR, one of the image kinds a fatbin can hold.
 - [[Compiler, Assembler, Linker, and Loader]] — The CPU-side pipeline that fatbin registration rides on.
 - [[GPU Kernel Compilers]] — The compiler-side view of GPU code generation.
+- [[Deploying CUDA in Containers and Clusters]] — These rules in containers: injected drivers, cuda-compat in images, cache volumes and CI checks.

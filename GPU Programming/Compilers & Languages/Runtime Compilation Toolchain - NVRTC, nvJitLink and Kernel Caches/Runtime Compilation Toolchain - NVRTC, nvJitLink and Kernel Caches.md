@@ -437,3 +437,4 @@ AMD's [[ROCm and HIP|HIP]] mirrors the design closely. HIPRTC has the same creat
 - [[Linking and LTO]] — Link-time optimization, which nvJitLink brings to runtime.
 - [[Persistent Compiler Caches]] — Cache keys, toolchain identity and cache security in ccache, sccache and friends.
 - [[GPU Kernel Compilers]] — The compiler-side view of GPU code generation.
+- [[Deploying CUDA in Containers and Clusters]] — Keeping JIT caches alive across short-lived containers.
