@@ -554,3 +554,4 @@ Open problems:
 - [[Subtype Checking]] — `instanceof` and casts: displays, HotSpot's primary and secondary supers, and the 2024 hashed table.
 - [[Swift Witness Tables and Resilience]] — Protocol witness tables kept beside the value, existentials, and dispatch across Swift's resilience boundary.
 - [[Pattern Matching Compilation]] — The alternative to a virtual call: test the class case by case, as Java's pattern `switch` does.
+- [[Generic Variance and Reified Casts]] — Bridge methods for erased generics, and devirtualization inside .NET's shared generic code.

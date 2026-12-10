@@ -526,4 +526,4 @@ The Ikaros numbers line up with the theory: GHC's constraint-based checker, with
 - [[Compiler Testing and Fuzzing]] — Ikaros and the wider practice of finding compiler bugs automatically.
 - [[Effect Types]] — Another analysis that must be sound under separate compilation.
 - [[Lazy Evaluation and the STG Machine]] — Planned: why Haskell needs "inaccessible" as well as "redundant".
-- [[Generic Variance and Reified Casts]] — Planned: erased generics, the reason Java's generic sealed checks are compile-time only.
+- [[Generic Variance and Reified Casts]] — Erased generics, the reason Java's generic sealed checks are compile-time only.

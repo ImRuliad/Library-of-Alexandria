@@ -473,7 +473,7 @@ Open problems:
 - **[[Pattern Matching Compilation|Pattern matching]] shifts the mix.** A `switch` over sealed types tests case after case, so most tests fail; schemes tuned for hits (one-element caches) do worst there, which Haley cited against the old cache ([RFR](https://mail.openjdk.org/pipermail/hotspot-dev/2024-March/085895.html)).
 - **Interfaces in closed-world targets.** Wasm GC's single-supertype rule means every producer reinvents interface tests in user code; Wasm-level support for multiple supertypes would need a new encoding with the same predictable cost.
 - **Profiling blind spots.** Red Hat found Java Flight Recorder gave no useful stacks and async-profiler produced broken ones inside type-check stubs, which hid the problem ([Red Hat](https://redhatperf.github.io/post/type-check-scalability-issue)); see [[Sampling Profilers and Safepoint Bias]].
-- **Generic variance.** Covariant arrays and variant generic interfaces in .NET make "is A a subtype of B" depend on type arguments, which is why the general .NET path is a cache rather than an encoding.
+- **Generic variance.** Covariant arrays and variant generic interfaces in .NET make "is A a subtype of B" depend on type arguments, which is why the general .NET path is a cache rather than an encoding; see [[Generic Variance and Reified Casts]].
 
 ---
 
@@ -530,3 +530,4 @@ Open problems:
 - [[Value Types and Flattening]] — Value classes are final, so a test against one is a single class compare.
 - [[Swift Witness Tables and Resilience]] — Swift's protocol conformance records and how `as? P` searches them at run time.
 - [[Pattern Matching Compilation]] — How `switch` and `match` become ordered chains of these tests, and why Java's `typeSwitch` is a linear `instanceof` run.
+- [[Generic Variance and Reified Casts]] — Which casts exist in the first place: covariant array stores, javac's inserted `checkcast`s for erased generics, and .NET's variant interface casts.

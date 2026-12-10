@@ -544,6 +544,6 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 - [[Closed-World AOT Compilation]] — Where a sealed set of classes could be numbered like tags.
 - [[Deoptimization and Speculation]] — How a JIT speculates on the common class at a type test.
 - [[Method Handles and invokedynamic]] — Planned: the bootstrap mechanism behind `typeSwitch`.
-- [[Generic Variance and Reified Casts]] — Planned: the casts javac inserts around erased generics, also type tests.
+- [[Generic Variance and Reified Casts]] — The casts javac inserts around erased generics, also type tests.
 - [[Regular Expression Engines]] — The string-matching cousin: automata, backtracking and their size/time trade-off.
 - [[Coverage Checking with Guards and GADTs]] — Exhaustiveness beyond plain constructors: Lower Your Guards, GADT impossible cases, OCaml refutation cases, Rust empty types and Java's remainder.

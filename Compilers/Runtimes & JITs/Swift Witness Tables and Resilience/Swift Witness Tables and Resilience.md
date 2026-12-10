@@ -514,4 +514,4 @@ Open problems:
 - [[Reference Counting and Reuse]] — What the copy and destroy witnesses do for reference-holding values.
 - [[Closed-World AOT Compilation]] — The opposite assumption: a whole program with no unknown clients, where all of this can be resolved statically.
 - [[Library Evolution and Resilient ABIs]] — Planned: shipping compiled generic libraries across Swift, .NET, Rust and C++.
-- [[Generic Variance and Reified Casts]] — Planned: casts against generic types on the JVM and .NET.
+- [[Generic Variance and Reified Casts]] — Casts against generic types on the JVM and .NET.

@@ -417,3 +417,4 @@ Open problems:
 - [[Multi-Stage Programming]] — Programmer-controlled specialization: staging generalizes compile-time instantiation to any static value.
 - [[Virtual and Interface Dispatch]] — The other side of the choice: `dyn` vtables, itabs and interface tables, and when compilers devirtualize them.
 - [[Swift Witness Tables and Resilience]] — Swift's runtime type passing in detail: metadata, value and protocol witness tables, existentials and resilience.
+- [[Generic Variance and Reified Casts]] — What erasure and shared reified code mean for casts and `instanceof T`, and Kotlin's per-call-site reification by inlining.

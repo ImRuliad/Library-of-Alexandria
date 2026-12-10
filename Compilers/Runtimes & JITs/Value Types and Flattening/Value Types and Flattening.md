@@ -466,3 +466,4 @@ sequenceDiagram
 - [[Calling Conventions and ABIs]] — Platform rules for passing structs in registers or by hidden reference.
 - [[Data Layout Optimization]] — Field reordering, splitting and peeling as compiler optimizations, and Rust's layout sort.
 - [[Swift Witness Tables and Resilience]] — How Swift's generic code, existentials and resilient library types use value and protocol witness tables.
+- [[Generic Variance and Reified Casts]] — Erased versus reified generics, and why Valhalla's specialized generics are still future work.

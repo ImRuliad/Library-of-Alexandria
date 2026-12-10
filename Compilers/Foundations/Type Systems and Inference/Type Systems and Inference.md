@@ -491,3 +491,4 @@ Open problems:
 - [[Swift Witness Tables and Resilience]] — Dictionary passing extended to layout: how Swift compiles protocols and associated types without specializing.
 - [[Pattern Matching Compilation]] — Compiling matches on algebraic data types and sealed hierarchies, and checking them for exhaustiveness.
 - [[Coverage Checking with Guards and GADTs]] — How the type checker decides whether a GADT match is exhaustive, and why that question is undecidable in general.
+- [[Generic Variance and Reified Casts]] — Variance (covariant, contravariant, invariant), declaration-site versus use-site, and what erasure or reification leaves to check at run time.
