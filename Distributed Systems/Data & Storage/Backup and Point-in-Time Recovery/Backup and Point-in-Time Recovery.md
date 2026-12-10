@@ -305,7 +305,7 @@ sequenceDiagram
     participant K as TiKV nodes
     participant C as Coordinator / PD
     participant S as Object storage
-    K->>S: Change-log files every few minutes
+    K->>S: Change-log files, uploaded periodically
     K->>C: Local checkpoint ts per region
     C->>C: Global checkpoint ts = minimum
     C->>K: Hold GC above local checkpoints
