@@ -557,3 +557,4 @@ Open problems as of late 2026:
 - [[Correctly Rounded Math Libraries]] — Correctly rounded functions give floating-point tests an exact oracle instead of a tolerance.
 - [[Floating-Point Error Analysis Tools]] — Sound error bounds as a stronger oracle than fixed tolerances.
 - [[Binary Lifting and Decompilation]] — Differential fuzzing of decompilers (BIN2WRONG) and formal validation of lifters.
+- [[Coverage Checking with Guards and GADTs]] — Ikaros (OOPSLA 2025), a solver-backed generator that found 16 bugs in scalac and javac exhaustiveness checkers.

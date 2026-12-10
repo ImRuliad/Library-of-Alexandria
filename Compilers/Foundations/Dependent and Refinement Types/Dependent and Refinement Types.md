@@ -591,3 +591,4 @@ Open problems:
 - [[Effect Types]] — The other big extension of types with facts the compiler can use: what a computation does, not what its value satisfies.
 - [[Normalization by Evaluation]] — How checkers decide definitional equality by evaluating terms into values and reading them back.
 - [[Loop Invariants and Hoare Logic]] — Where verification conditions come from, and how loop invariants are found.
+- [[Coverage Checking with Guards and GADTs]] — Impossible cases from indexed types, absurd patterns, and the guards that would need SMT to check.

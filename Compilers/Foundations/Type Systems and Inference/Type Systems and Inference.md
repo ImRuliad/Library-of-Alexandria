@@ -490,3 +490,4 @@ Open problems:
 - [[Subtype Checking]] — The run-time side of nominal subtyping: how `instanceof` and casts are answered in a few instructions.
 - [[Swift Witness Tables and Resilience]] — Dictionary passing extended to layout: how Swift compiles protocols and associated types without specializing.
 - [[Pattern Matching Compilation]] — Compiling matches on algebraic data types and sealed hierarchies, and checking them for exhaustiveness.
+- [[Coverage Checking with Guards and GADTs]] — How the type checker decides whether a GADT match is exhaustive, and why that question is undecidable in general.

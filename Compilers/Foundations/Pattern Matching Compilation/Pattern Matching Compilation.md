@@ -483,7 +483,7 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 
 - **Size versus speed.** Decision trees test less but can be exponentially large; backtracking is linear but re-tests. Sharing (DAGs, hash-consing) narrows the gap, and so do generic cleanups such as rustc's MIR optimizations.
 - **Optimal is out of reach.** Usefulness is NP-complete, and choosing the best column order is guided by heuristics measured on small benchmark sets (54 matches in Maranget 2008). rustc still uses the naive first-match-pair choice and notes it "might do better".
-- **Guards and side effects.** A guard can fail after its pattern matched, so its row can't be merged with later rows, and checkers treat guards as opaque except for literal `true` ([JEP 441](https://openjdk.org/jeps/441)). Lower Your Guards reasons about guards that are themselves pattern bindings, but arbitrary boolean guards stay opaque.
+- **Guards and side effects.** A guard can fail after its pattern matched, so its row can't be merged with later rows, and checkers treat guards as opaque except for literal `true` ([JEP 441](https://openjdk.org/jeps/441)). Lower Your Guards reasons about guards that are themselves pattern bindings, but arbitrary boolean guards stay opaque (see [[Coverage Checking with Guards and GADTs]]).
 - **User code in patterns.** Extractors, `Deref` impls and `PartialEq` on strings run during matching. Their side effects fix the test order, and rustc's exhaustiveness depends for soundness on the standard `str` equality being correct.
 - **Open versus closed worlds.** Exhaustiveness over a sealed hierarchy is "a compile-time approximation of true run-time exhaustiveness" ([JEP 441](https://openjdk.org/jeps/441)); separate compilation needs a run-time `MatchException` path, and dispatch can't assume dense tags.
 - **Messages.** Witnesses help, but reporting every missing case is expensive and noisy; Rust deliberately omits irrelevant witnesses, and the choice of which counterexample to show is still a design question.
@@ -546,3 +546,4 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 - [[Method Handles and invokedynamic]] — Planned: the bootstrap mechanism behind `typeSwitch`.
 - [[Generic Variance and Reified Casts]] — Planned: the casts javac inserts around erased generics, also type tests.
 - [[Regular Expression Engines]] — The string-matching cousin: automata, backtracking and their size/time trade-off.
+- [[Coverage Checking with Guards and GADTs]] — Exhaustiveness beyond plain constructors: Lower Your Guards, GADT impossible cases, OCaml refutation cases, Rust empty types and Java's remainder.

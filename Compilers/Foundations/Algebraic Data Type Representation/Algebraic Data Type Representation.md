@@ -509,4 +509,4 @@ These tags then steer JIT speculation: a JIT checks the tag once and specializes
 - [[Inline Caches and Code Patching]] — How JITs speculate on dynamic tags.
 - [[Deoptimization and Speculation]] — What happens when a speculated tag check fails.
 - [[Hardware Memory Safety]] — Hardware uses of pointer high bits that compete with software tags.
-- [[Coverage Checking with Guards and GADTs]] — Planned: exhaustiveness when some constructors are impossible, the same question as uninhabited variants.
+- [[Coverage Checking with Guards and GADTs]] — Exhaustiveness when some constructors are impossible, the same question as uninhabited variants.
