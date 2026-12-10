@@ -68,7 +68,7 @@ updated: 2026-12-10
 - **The guarantee.** The recorded state is reachable from the state when the snapshot began, and the state when it ended is reachable from it. So a *stable* property (termination, deadlock, garbage) true in the snapshot is true at the end, and false in the snapshot means it was false at the start.
 - **Descendants.** Lai-Yang and Mattern drop the FIFO requirement by coloring messages; vector clocks characterize consistent cuts exactly; Babaoglu and Marzullo turn snapshots into global predicate detection (*Possibly* and *Definitely*).
 - **In production.** Flink's asynchronous barrier snapshotting is Chandy-Lamport with *alignment*: on acyclic graphs, an operator waits for the barrier on every input, so no channel state needs saving ([Carbone et al., 2015](https://arxiv.org/abs/1506.08603)). Under backpressure that wait is the problem, so *unaligned* checkpoints (Flink 1.11) save in-flight buffers again. MVCC databases take snapshots by *timestamp* instead of markers.
-- **Now (Dec 2026).** Flink 2.3 (June 2026) lets checkpoints complete while a job is still recovering from an unaligned checkpoint; CheckMate (2024) compared coordinated, uncoordinated and communication-induced protocols for streaming; Beaver (OSDI 2024) takes causally consistent *partial* snapshots of cloud services.
+- **Now (Dec 2026).** Flink 2.3 (June 2026) lets checkpoints complete while a job is still recovering from an unaligned checkpoint; CheckMate (2024) found uncoordinated checkpointing beats Flink-style coordinated checkpointing on skewed workloads; Beaver (OSDI 2024) takes causally consistent *partial* snapshots of cloud services.
 
 ## ***The Problem***
 ---
@@ -103,7 +103,7 @@ $$
 
 *In plain English:* the picture may show a letter still in the post (sent, not received), but never a letter delivered that nobody sent. The first kind becomes channel state; the second, an orphan, makes the state impossible.
 
-**Vector clocks make the test mechanical.** With vector timestamps $V(e)$, where $V(e)[i]$ counts the events of $p_i$ that happened before or at $e$ ([[Time and Clocks#Vector Clocks|Vector Clocks]]), Mattern showed a cut is consistent exactly when no process's cut state "knows" more of $p_i$'s history than $p_i$'s own cut state ([Mattern, 1989](https://pages.cs.wisc.edu/~remzi/Classes/739/Fall2018/Papers/mattern89.pdf)):
+**Vector clocks make the test mechanical.** With vector timestamps $V(e)$, where $V(e)[i]$ counts the events of $p_i$ that happened before or at $e$ ([[Time and Clocks#Vector Clocks|Vector Clocks]]), Mattern showed a cut is consistent exactly when no process's cut state "knows" more of $p_i$'s history than $p_i$'s own cut state. His Theorem 6 says it as: the cut's time (the componentwise maximum of the cut states' vectors) equals the vector of each process's own entry; the inequality below is the same condition ([Mattern, 1989](https://pages.cs.wisc.edu/~remzi/Classes/739/Fall2018/Papers/mattern89.pdf)):
 
 $$
 C = (c_1, \dots, c_n) \text{ is consistent} \iff \forall i, j:\ V(c_j)[i] \le V(c_i)[i]
@@ -165,7 +165,7 @@ timeline
 
 **The original (1985).** Chandy and Lamport needed a way to detect stable properties in a system with no global clock. Their algorithm assumes reliable, FIFO channels and a strongly connected graph so markers reach everyone; it "can be superimposed on" the computation without changing it ([1985](https://www.cs.princeton.edu/courses/archive/fall17/cos418/papers/chandy_lamport.pdf)).
 
-**Relaxing assumptions (1986 to 1993).** Several processes may start snapshots at once (Spezialetti and Kearns combine them); channels may reorder (Lai and Yang piggyback a one-bit color on every message; Mattern replaces message logs with counters) ([Mattern, 1993](https://www.cs.mcgill.ca/~carl/distsnapmat.pdf); [Lai and Yang, 1987](https://www.cs.mcgill.ca/~carl/distsnaply.pdf); [Kshemkalyani et al. survey](https://arxiv.org/pdf/1601.08039)). Mattern's vector time gave the clean characterization of consistent cuts above, and the same machinery computes *global virtual time* in optimistic parallel simulation ([Mattern, 1989](https://pages.cs.wisc.edu/~remzi/Classes/739/Fall2018/Papers/mattern89.pdf)).
+**Relaxing assumptions (1986 to 1993).** Several processes may start snapshots at once (Spezialetti and Kearns optimized that case); channels may reorder (Lai and Yang piggyback a one-bit color on every message; Mattern replaces message logs with counters) ([Lai and Yang, 1987](https://www.cs.mcgill.ca/~carl/distsnaply.pdf); [Mattern, 1993](https://www.cs.mcgill.ca/~carl/distsnapmat.pdf); [Srivatsa, 2018](https://arxiv.org/pdf/1601.08039)). Mattern's vector time gave the clean characterization of consistent cuts above ([Mattern, 1989](https://pages.cs.wisc.edu/~remzi/Classes/739/Fall2018/Papers/mattern89.pdf)), and his 1993 paper used two cuts to compute *global virtual time* in optimistic parallel simulation.
 
 **From theory to recovery (1990s to 2002).** Checkpointing protocols split into coordinated (snapshot-based), uncoordinated and communication-induced families, plus message logging; the rollback-recovery survey concluded coordinated checkpointing wins on balance ([Elnozahy et al., 2002](https://cs.cornell.edu/courses/cs717/2001fa/papers/alvisi-survey.pdf)). That story is in [[Checkpointing]].
 
@@ -235,7 +235,7 @@ The diagram shows send order; arrival order is as in the table.
 - A channel's state is the white messages sent on it that the receiver gets after turning red.
 - To compute that, each process keeps a history of messages sent and received, which is the algorithm's main cost; no markers are needed for correctness.
 
-**Mattern (1993)** replaces histories with counters: each process counts white messages sent to and received from each neighbour, so the initiator knows how many white messages are still in flight and when the channel states are complete ([Mattern, 1993](https://www.cs.mcgill.ca/~carl/distsnapmat.pdf)). The same paper uses the scheme to approximate *global virtual time*: the minimum timestamp among unprocessed and in-flight events in an optimistic simulation, below which no rollback can reach.
+**Mattern (1993)** replaces histories with counters. "The messages in transit are precisely the white messages which are received by red processes", so a red process forwards a copy of each white message it receives to the initiator; counters of white messages sent and received tell the initiator how many are still in transit, and it treats the end of the snapshot as a termination-detection problem ([Mattern, 1993](https://www.cs.mcgill.ca/~carl/distsnapmat.pdf)). Three colors used in a cycle let snapshots repeat. The same paper approximates *global virtual time*, the minimum timestamp among unprocessed and in-flight events in an optimistic simulation, below which no rollback can reach: "use two cuts and to make sure that no messages cross both cuts", then take the minimum of the local clocks and of the messages sent between them.
 
 | Algorithm | Channels | Control messages | Extra cost |
 |---|---|---|---|
@@ -243,14 +243,14 @@ The diagram shows send order; arrival order is as in the table.
 | Lai-Yang | Non-FIFO | None required | One color bit per message; message histories |
 | Mattern | Non-FIFO | Counters, termination detection | One bit per message; counters |
 
-(Comparison per the survey of snapshot algorithms by [Kshemkalyani, Raynal and Singhal](https://arxiv.org/pdf/1601.08039).)
+(Channel and control-message columns per [Srivatsa's 2018 comparison](https://arxiv.org/pdf/1601.08039) and the original papers.)
 
 ### Many Initiators, Many Snapshots
 
 *Real systems take snapshots repeatedly and sometimes from several places at once. Markers need IDs, and concurrent snapshots need to be merged or kept apart.*
 
 - **Snapshot IDs.** A system that snapshots periodically tags each marker with a sequence number, so marker 7 and marker 8 can be in flight on the same channel. Flink's checkpoint barriers carry the checkpoint ID for exactly this reason ([[Stream Processing#Checkpoints: Aligned and Unaligned|Stream Processing]]).
-- **Concurrent initiators.** If several processes start at once, Spezialetti and Kearns let each process join whichever snapshot reaches it first and combine the partial snapshots into one, instead of running several independent ones (as described in the [survey](https://arxiv.org/pdf/1601.08039)).
+- **Concurrent initiators.** If several processes start at once, a naive system runs several independent snapshots. Spezialetti and Kearns (1986) optimized that case and the distribution of the recorded result, still on FIFO channels ([Srivatsa, 2018](https://arxiv.org/pdf/1601.08039)).
 - **A coordinator.** Production systems usually avoid the problem: one coordinator (Flink's JobManager, a training job's rank 0) starts every snapshot and collects every acknowledgement.
 
 ### Snapshots of Dataflows: Barriers, Alignment and Unaligned
@@ -281,7 +281,7 @@ So unaligned checkpoints are Chandy-Lamport's channel state brought back, with o
 
 With Lamport clocks, if $\mathrm{recv}(m)$ has timestamp $\le T$ then $\mathrm{send}(m)$ has a smaller timestamp, so the cut "all events with timestamp $\le T$" can contain no orphan ([[Time and Clocks]]). The noon example failed because physical clocks do not respect causality; hybrid logical clocks and TrueTime-style bounded clocks do, which is why MVCC databases can read "as of $T$" across every shard ([[MVCC and Version Garbage Collection]], [[Distributed Transactions]]).
 
-- **Backups.** CockroachDB's `BACKUP ... AS OF SYSTEM TIME` reads every range at one MVCC timestamp, so the backup is transactionally consistent across the cluster without pausing writes ([CockroachDB docs](https://docs.cockroachlabs.com/docs/v26.3/backup)).
+- **Backups.** CockroachDB's `BACKUP ... AS OF SYSTEM TIME` reads every range at one MVCC timestamp, so the backup is "consistent as of a given timestamp" across the cluster. Writes don't pause; the docs say foreground traffic continues "almost unaffected", though a contending transaction can be pushed to a later timestamp and retry ([CockroachDB docs](https://docs.cockroachlabs.com/docs/v26.3/backup)).
 - **Branches and clones** take the same kind of cut at the storage layer ([[Database Branching and Zero-Copy Clones]]).
 - **Storage volumes.** Below the database, AWS's multi-volume EBS snapshots give a crash-consistent point in time across all volumes of an instance ([AWS Storage Blog](https://aws.amazon.com/blogs/storage/taking-crash-consistent-snapshots-across-multiple-amazon-ebs-volumes-on-an-amazon-ec2-instance)). Crash-consistent means it looks like a power cut: whatever was not flushed is lost, and the application must recover as after a crash ([[Write-Ahead Logging]]).
 
@@ -306,11 +306,11 @@ The price of the timestamp approach is that the data must be versioned (old vers
 *As of December 2026 the algorithm is settled; the work is on making snapshots cheaper under backpressure and recovery, choosing among protocol families with evidence, and snapshotting systems that were never designed for it.*
 
 - **Flink 2.3 (June 25, 2026): checkpoints during recovery (FLIP-547).** Before, after restoring from an unaligned checkpoint a job "could only be triggered after all restored channel state had been fully consumed"; with large in-flight state "no new checkpoint could complete for hours", and a restart in that window redid the whole recovery. Two options (both off by default) now let checkpoints complete during recovery, and "Exactly-once semantics are unchanged" ([Flink 2.3 announcement](https://flink.apache.org/2026/06/25/apache-flink-2.3.0-release-announcement/)).
-- **CheckMate (2024).** Siachamis, Psarakis, Fragkoulis and colleagues implemented coordinated, uncoordinated and communication-induced checkpointing in one streaming system and compared them under the same workloads ([arXiv 2403.13629](https://arxiv.org/html/2403.13629v1); [code](https://github.com/delftdata/checkmate)). It is the first like-for-like test of the three families on streaming dataflows; which wins depends on workload skew and on cycles in the graph (details to confirm).
-- **Beaver (OSDI 2024).** From Microsoft Research and the University of Washington: a *partial* snapshot of just the services you care about inside a larger cloud system, causally consistent even though the services outside it are not instrumented and keep talking to them (details to confirm) ([Yu et al., OSDI 2024](https://homes.cs.washington.edu/~drkp/papers/beaver-osdi24.pdf)).
-- **Styx.** A TU Delft system that runs transactional stateful functions on a streaming dataflow and uses dataflow snapshots for fault tolerance, so that a transaction's effects are in a snapshot entirely or not at all ([Styx, arXiv 2312.06893](https://arxiv.org/html/2312.06893v4); details to confirm).
-- **Eventually consistent databases.** A 2025 paper applies asynchronous checkpointing to eventually consistent stores, where replicas never agree at one instant ([Asynchronous Checkpoint for Eventually Consistent Databases, arXiv 2510.06404](https://arxiv.org/abs/2510.06404); details to confirm).
-- **Streaming databases.** RisingWave injects barriers at the sources once per epoch, as Flink does, and a checkpoint commits all operators' state for that epoch to its shared Hummock store on object storage, so the snapshot is also the version that queries read ([RisingWave design doc](https://risingwavelabs.github.io/risingwave/design/checkpoint.html); details to confirm).
+- **CheckMate (2024).** George Siachamis and colleagues at TU Delft implemented coordinated, uncoordinated and communication-induced checkpointing in one streaming system and compared them under the same workloads ([arXiv 2403.13629](https://arxiv.org/html/2403.13629v1); [code](https://github.com/delftdata/checkmate)). Coordinated checkpointing did best with uniform load, uncoordinated was competitive there and beat it under skew, and the authors argue research should go into uncoordinated protocols because they cope with skew and support cyclic queries. Practice has not followed yet: every major engine still coordinates.
+- **Beaver (OSDI 2024).** Classic protocols assume every process can be instrumented and cut off from outside traffic, which is not true of a cloud service. Beaver, "the first practical partial snapshot protocol", takes a causally consistent snapshot of just part of a system while external traffic keeps flowing, using the cloud's software load balancers as the point where outside messages enter, with almost no overhead on user traffic ([Yu et al., OSDI 2024](https://homes.cs.washington.edu/~drkp/papers/beaver-osdi24.pdf); Penn, SJTU, Princeton, Microsoft and UW).
+- **Styx.** A TU Delft runtime that runs serializable transactions across stateful functions on a dataflow. It takes no barriers: transactions run in deterministic epochs, and the end of an epoch is already a consistent cut, so Styx snapshots there, asynchronously and incrementally (state deltas to S3 or MinIO, plus input offsets and sequencer counters). Recovery reloads the snapshot, rewinds the input log and replays, and determinism reproduces the same transactions ([Psarakis et al., arXiv 2312.06893](https://arxiv.org/html/2312.06893v4)).
+- **Eventually consistent databases.** Ravishankar, Kulkarni and Vaidya (2025, revised May 2026) argue that classic snapshots of fully replicated, eventually consistent stores either cost too much or capture dirty writes from unfinished transactions. They define a size-minimal *transaction-consistent* snapshot and give MuFASA, a fully asynchronous algorithm with $O(n)$ extra messages and one counter on existing messages, which yields strongly consistent snapshots of a weakly consistent run for diagnosing anomalies ([arXiv 2510.06404](https://arxiv.org/abs/2510.06404)).
+- **Streaming databases.** RisingWave's design doc says it uses Chandy-Lamport: sources emit barriers every `barrier_interval_ms`, fan-in operators forward a barrier only once it has arrived on every input, each node flushes that epoch's changes, and the meta service then commits them to shared storage. "The snapshot to be read is actually the latest completed checkpoint", so the checkpoint doubles as the version that reads see ([RisingWave design doc](https://risingwavelabs.github.io/risingwave/design/checkpoint.html)).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -345,7 +345,7 @@ The price of the timestamp approach is that the data must be versioned (old vers
 - [Efficient Algorithms for Distributed Snapshots and Global Virtual Time Approximation](https://www.cs.mcgill.ca/~carl/distsnapmat.pdf): Mattern, JPDC 1993.
 - [Consistent Global States of Distributed Systems: Fundamental Concepts and Mechanisms](https://pages.cs.wisc.edu/~remzi/Classes/739/Papers/BM93.pdf): Babaoglu and Marzullo, 1993.
 - [A Survey of Rollback-Recovery Protocols in Message-Passing Systems](https://cs.cornell.edu/courses/cs717/2001fa/papers/alvisi-survey.pdf): Elnozahy, Alvisi, Wang and Johnson, ACM CSUR 2002.
-- [Analysis of Distributed Snapshot Algorithms](https://arxiv.org/pdf/1601.08039): survey on arXiv.
+- [Analysis of Distributed Snapshot Algorithms](https://arxiv.org/pdf/1601.08039): Srivatsa, 2018. Simulated comparison of Chandy-Lamport, Lai-Yang, Spezialetti-Kearns and Mattern.
 
 **Dataflows**
 - [Lightweight Asynchronous Snapshots for Distributed Dataflows](https://arxiv.org/abs/1506.08603): Carbone et al., 2015.
@@ -355,9 +355,9 @@ The price of the timestamp approach is that the data must be versioned (old vers
 - [CheckMate: Evaluating Checkpointing Protocols for Streaming Dataflows](https://arxiv.org/html/2403.13629v1): 2024.
 
 **Recent systems**
-- [Beaver: Practical Partial Snapshots for Distributed Cloud Services](https://homes.cs.washington.edu/~drkp/papers/beaver-osdi24.pdf): OSDI 2024.
-- [Styx](https://arxiv.org/html/2312.06893v4).
-- [Asynchronous Checkpoint for Eventually Consistent Databases](https://arxiv.org/abs/2510.06404): arXiv, Oct 2025.
+- [Beaver: Practical Partial Snapshots for Distributed Cloud Services](https://homes.cs.washington.edu/~drkp/papers/beaver-osdi24.pdf): Yu, Zhang, Zhang, Sonchack, Ports and Liu, OSDI 2024.
+- [Styx: Transactional Stateful Functions on Streaming Dataflows](https://arxiv.org/html/2312.06893v4): Psarakis, Christodoulou, Siachamis, Fragkoulis and Katsifodimos.
+- [Asynchronous Checkpoint for Eventually Consistent Databases](https://arxiv.org/abs/2510.06404): Ravishankar, Kulkarni and Vaidya, arXiv, Oct 2025 (revised May 2026).
 - [RisingWave checkpoint design](https://risingwavelabs.github.io/risingwave/design/checkpoint.html).
 - [CockroachDB BACKUP](https://docs.cockroachlabs.com/docs/v26.3/backup); [AWS multi-volume crash-consistent EBS snapshots](https://aws.amazon.com/blogs/storage/taking-crash-consistent-snapshots-across-multiple-amazon-ebs-volumes-on-an-amazon-ec2-instance).
 
