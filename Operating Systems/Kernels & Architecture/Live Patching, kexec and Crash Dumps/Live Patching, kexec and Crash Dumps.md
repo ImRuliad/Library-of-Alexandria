@@ -7,7 +7,7 @@ tags:
   - kdump
   - live-update
   - linux
-status: draft
+status: complete
 sources:
   - https://docs.kernel.org/livepatch/livepatch.html
   - https://lkml.iu.edu/hypermail/linux/kernel/1502.1/00753.html
@@ -130,7 +130,7 @@ timeline
     2015 : Common livepatch core in Linux 4.0
     2017 : Hybrid per-task consistency model (4.12)
     2019 : Atomic replace for cumulative patches (5.1)
-    2025 : KHO (6.16) - arm64 livepatch support posted - crashkernel from CMA posted
+    2025 : KHO (6.16) - crashkernel from CMA (6.17) - arm64 livepatch support posted
     2026 : klp-build and LUO in 6.19 (released Feb) - VFIO and guest_memfd preservation series
 ```
 
@@ -199,7 +199,7 @@ Every task carries a flag (`TIF_PATCH_PENDING`) and a patch state. When a patch 
 2. **Stack check**: periodically, the kernel walks each sleeping task's stack. If no function being patched appears on it, the task is switched. This needs a *reliable* unwinder; when the stack can't be trusted, the task waits.
 3. **Kernel exit**: a task returning to user space (from a syscall, interrupt or signal) is by definition not inside any kernel function, so it switches there.
 4. **Idle**: each CPU's idle task switches in the idle loop.
-5. **Stragglers**: an admin can write to `signal` to send a fake signal that pushes sleeping tasks through kernel exit, or as a last resort `force`, which switches everyone without checks and marks the kernel as possibly inconsistent.
+5. **Stragglers**: every 15 seconds the kernel sends a fake signal to tasks still pending, which wakes sleeping ones and pushes them through kernel exit. As a last resort an admin can write 1 to `force`, which clears `TIF_PATCH_PENDING` on every task without checks; the patch module can then never be removed. Writing the opposite value to `enabled` cancels a transition, and `/proc/<pid>/patch_state` shows which tasks are holding it up.
 
 ```mermaid
 sequenceDiagram
@@ -313,7 +313,7 @@ With klp-build in 6.19, the kernel builds its own livepatch modules; objtool's k
 
 #### **Crash Dumps in 2026**
 
-The cost of `crashkernel=` is that hundreds of megabytes sit unused. Jiri Bohac's series reserves part of the crash kernel memory from **CMA** instead, so normal movable allocations can use it until a crash; the crash path relies on the fact that, after a panic, DMA into those pages has stopped ([v5, June 2025](https://lkml.rescloud.iu.edu/2506.1/06638.html)).
+The cost of `crashkernel=` is that hundreds of megabytes sit unused. Jiri Bohac's series, merged in Linux 6.17 (September 2025, [Kernelnewbies](https://kernelnewbies.org/Linux_6.17)), adds `crashkernel=1G,cma`: the crash kernel and initrd stay in a small normal reservation, and the rest comes from **CMA**, so movable allocations can use it until a crash ([v5, June 2025](https://lkml.rescloud.iu.edu/2506.1/06638.html)). The catch is DMA: a device may still be writing into a pinned page in that area when the crash kernel boots. The series waits 10 seconds before starting the crash kernel so pending transfers can finish, and the documentation says plainly that this makes kdump less reliable, a trade for people who prefer a less reliable dump to none. Movable pages that lived there are missing from the dump. The first version covered x86 only; other architectures were left to follow-up series.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -329,7 +329,7 @@ The cost of `crashkernel=` is that hundreds of megabytes sit unused. Jiri Bohac'
 
 Open problems:
 
-- **What can't be livepatched**: changes to structures, to functions that never return (the scheduler's core loop), to early boot code, or to assembly without proper annotations. Shadow variables cover some cases at the price of clumsy code.
+- **What can't be livepatched**: changes to structures, to functions that never return (the scheduler's core loop), to early boot code, to functions ftrace can't trace (`notrace`, some inlined code), or to assembly without proper annotations. Kretprobes on a patched function conflict with the redirect, so the docs warn against combining them. Shadow variables cover some cases at the price of clumsy code.
 - **Livepatch and security**: the same ability to rewrite functions at runtime is what rootkits want, so patches must be signed modules and lockdown applies.
 - **Versioned handover formats**: KHO/LUO need an ABI between *two kernel versions* for each preserved object, a new kind of compatibility promise inside the kernel.
 - **Crash dumps from confidential VMs and huge memory hosts**: encrypted guest memory can't be read by the host, and multi-terabyte hosts make even filtered dumps slow.
