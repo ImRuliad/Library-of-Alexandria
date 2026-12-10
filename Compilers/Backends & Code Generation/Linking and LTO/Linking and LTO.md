@@ -416,7 +416,7 @@ Two whole-program facts made this possible. `add` was imported into `main`'s mod
 
 *If the linker proves which classes exist, a virtual call with one possible target becomes a direct call.*
 
-In C++ an indirect call through a vtable blocks inlining. With LTO and `-fwhole-program-vtables`, Clang attaches **type metadata** to vtables and to the loaded function pointers at call sites, recording which class hierarchy each belongs to ([LLVM type metadata](https://llvm.org/docs/TypeMetadata.html)). At link time the WholeProgramDevirt pass sees every vtable for a hierarchy and can:
+In C++ an indirect call through a vtable ([[Virtual and Interface Dispatch]]) blocks inlining. With LTO and `-fwhole-program-vtables`, Clang attaches **type metadata** to vtables and to the loaded function pointers at call sites, recording which class hierarchy each belongs to ([LLVM type metadata](https://llvm.org/docs/TypeMetadata.html)). At link time the WholeProgramDevirt pass sees every vtable for a hierarchy and can:
 
 - **Single-implementation devirtualization.** Replace the call with a direct call when only one function can be the target.
 - **Virtual constant propagation.** When every implementation returns a constant for given constant arguments, store those constants next to the vtables and replace the call with a load.
@@ -571,3 +571,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Precise Hardware Sampling]] — The LBR and branch-record hardware behind sampled and post-link profiles.
 - [[Executable Loading and Dynamic Linking]] — The run-time half: how the kernel and `ld.so` load what the linker wrote, apply relocations and bind the GOT and PLT.
 - [[Closed-World AOT Compilation]] — Whole-program dead-code removal for Java and .NET, down to classes, fields and virtual methods.
+- [[Virtual and Interface Dispatch]] — Vtable layouts and the devirtualization that LTO type metadata enables, with a worked single-implementation example.

@@ -540,3 +540,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[WebAssembly]] — A typed calling convention enforced by the validator rather than a document.
 - [[System Calls and the User-Kernel Boundary]] — The kernel's own register convention for system calls.
 - [[Data Layout Optimization]] — Field reordering, splitting and peeling, and why ABI-visible layouts block them.
+- [[Virtual and Interface Dispatch]] — Itanium vtable components, thunks and relative vtables.

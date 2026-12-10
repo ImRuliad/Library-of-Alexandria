@@ -415,3 +415,4 @@ Open problems:
 - [[ML-Guided Optimization]] — Learned cost models for which instances and inlines to make.
 - [[Closed-World AOT Compilation]] — .NET Native AOT pre-generates every struct generic instance because no JIT can make them later.
 - [[Multi-Stage Programming]] — Programmer-controlled specialization: staging generalizes compile-time instantiation to any static value.
+- [[Virtual and Interface Dispatch]] — The other side of the choice: `dyn` vtables, itabs and interface tables, and when compilers devirtualize them.

@@ -129,7 +129,7 @@ $$
 | Question | Which method does this receiver's class select? | Where does this object keep property `x`? |
 | Key checked | Receiver class (Java `Klass`, Smalltalk class) | Hidden class / shape / map / structure |
 | Cached answer | Target entry point | Field offset, or a getter, or a prototype holder |
-| Megamorphic fallback | vtable / itable stub, global method cache | Global stub cache or megamorphic hash cache |
+| Megamorphic fallback | [[Virtual and Interface Dispatch\|vtable / itable stub]], global method cache | Global stub cache or megamorphic hash cache |
 | Typical users | Smalltalk, Self, HotSpot, .NET | V8, JavaScriptCore, SpiderMonkey, CPython |
 
 ### What Gets Rewritten
@@ -472,3 +472,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Free-Threaded CPython]] — Thread-local bytecode: each thread specializes its own copy so no thread runs a half-written cache.
 - [[Code Cache Management]] — The executable memory that patched code and IC stubs live in, and how it is freed.
 - [[JIT Code Memory Protection]] — The W^X schemes every patch goes through, why browsers dropped the mprotect flip, and JIT spraying.
+- [[Virtual and Interface Dispatch]] — The vtable and itable stubs a megamorphic call site falls back to, and .NET's stub-based interface dispatch.

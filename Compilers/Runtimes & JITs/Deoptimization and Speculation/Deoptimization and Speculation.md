@@ -439,3 +439,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Code Cache Management]] — Not-entrant methods are freed once no frame uses them; frame states add to every method's footprint.
 - [[AOT Caches and Training Runs]] — Cached code built on training-run speculation, deoptimized when production differs.
 - [[Closed-World AOT Compilation]] — Compiled code with no deoptimizer behind it, and the peak-performance gap that follows.
+- [[Virtual and Interface Dispatch]] — CHA dependencies and monomorphic and bimorphic guarded inlining, the most common speculation a JIT makes.
