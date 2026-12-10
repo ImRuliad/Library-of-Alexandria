@@ -493,3 +493,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[JIT Code Memory Protection]] — W^X schemes (permission flip, double mapping, per-thread keys, out-of-process JIT), JIT spraying and constant blinding.
 - [[Virtual and Interface Dispatch]] — Vtables, itables and the receiver-profile-guided inlining JIT tiers do.
 - [[Inlining]] — Ahead-of-time inline cost models next to a JIT's profile-driven inlining.
+- [[JIT Inlining Heuristics]] — The frequency, size and budget rules C2, Graal, TurboFan and RyuJIT use to inline.

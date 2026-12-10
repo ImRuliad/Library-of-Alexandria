@@ -633,3 +633,4 @@ Other current facts:
 - [[Classic Optimizations]] — The scalar passes that lose sight of code once it moves into another function.
 - [[OpenMP Compilation]] — The OpenMPIRBuilder outlines parallel regions with this same CodeExtractor.
 - [[Static Branch Prediction]] — How compilers guess coldness without a profile, and how strong each hint is.
+- [[JIT Inlining Heuristics]] — The JIT size limits that refuse callees too big to inline whole.

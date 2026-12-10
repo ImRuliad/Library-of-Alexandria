@@ -430,3 +430,4 @@ Open questions:
 - [[Inlining]] — The alternative to cloning: copying the callee into one caller, and how the two passes share call sites.
 - [[Partial Inlining and Function Outlining]] — Another way to get inlining's benefit without copying the whole callee: inline only its fast path.
 - [[OpenMP Compilation]] — Outlined parallel bodies and the callback edges that let constants reach them.
+- [[JIT Inlining Heuristics]] — How JITs pick call sites to inline from the profiles they collect themselves.

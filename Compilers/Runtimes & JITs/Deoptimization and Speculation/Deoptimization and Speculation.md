@@ -441,3 +441,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Closed-World AOT Compilation]] — Compiled code with no deoptimizer behind it, and the peak-performance gap that follows.
 - [[Virtual and Interface Dispatch]] — CHA dependencies and monomorphic and bimorphic guarded inlining, the most common speculation a JIT makes.
 - [[Inlining]] — Inlining in ahead-of-time compilers, which have no way back from a wrong guess.
+- [[JIT Inlining Heuristics]] — When monomorphic, bimorphic and majority-receiver inlines are emitted, and what their miss paths do.

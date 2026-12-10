@@ -558,3 +558,4 @@ Open problems:
 - [[Opaque Result Types and Type Erasure]] — When a language hides a type statically (`impl Trait`, `some P`) versus erasing it behind a vtable (`dyn Trait`, `any P`), and dyn compatibility rules.
 - [[Existential Specialization]] — Devirtualization for existentials: Swift's concrete existential peephole and existential specializer, Rust `dyn` after inlining, `std::function`.
 - [[Inlining]] — What happens to a devirtualized call next: the cost model that decides whether it is inlined.
+- [[JIT Inlining Heuristics]] — C2's type-profile rules (two rows, 90% majority) and TurboFan's four-target polymorphic inlining.

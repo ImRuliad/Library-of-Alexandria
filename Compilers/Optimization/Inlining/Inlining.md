@@ -490,7 +490,7 @@ rustc also has its own **MIR inliner**, which inlines before code generation to 
 
 A JIT compiles a hot method and builds an inlining tree from its call sites using the interpreter's profile: which receiver classes each virtual call has seen ([[Inline Caches and Code Patching]]). It can inline the common target behind a guard and fall back to [[Deoptimization and Speculation|deoptimization]] if the guard fails. HotSpot's C2 limits are in bytecode bytes: hot call sites may inline methods up to `FreqInlineSize` = 325 bytes, others only up to `MaxInlineSize` = 35 ([Fei Gao, leyden-dev, Sep 2025](https://mail.openjdk.org/pipermail/leyden-dev/2025-September/002706.html)).
 
-The weakness is the same as LLVM's: bytecode size is a poor proxy for the machine code a callee becomes. Gao's proposal records profiled compiled sizes and uses them to avoid over-inlining, reporting a 3 to 5% smaller code cache with no performance change, and it was posted to Project Leyden's list because Leyden's training runs ([[AOT Caches and Training Runs]]) are a natural place to collect such a profile. [[JIT Compilation]] and [[Tiering Policies and Warm-up]] cover where these decisions sit in a JIT's life.
+The weakness is the same as LLVM's: bytecode size is a poor proxy for the machine code a callee becomes. Gao's proposal records profiled compiled sizes and uses them to avoid over-inlining, reporting a 3 to 5% smaller code cache with no performance change, and it was posted to Project Leyden's list because Leyden's training runs ([[AOT Caches and Training Runs]]) are a natural place to collect such a profile. [[JIT Inlining Heuristics]] covers the full rule sets of C2, Graal, V8 and .NET; [[JIT Compilation]] and [[Tiering Policies and Warm-up]] cover where these decisions sit in a JIT's life.
 
 ---
 
@@ -605,3 +605,4 @@ Open problems:
 - [[JIT Compilation]] — Inlining in a compiler that runs while the program does.
 - [[Binary Lifting and Decompilation]] — Inlined code is what decompilers and binary similarity tools have to undo.
 - [[Static Branch Prediction]] — How hints and heuristics mark call sites cold when there is no profile.
+- [[JIT Inlining Heuristics]] — HotSpot C2, Graal, V8 and .NET thresholds and the profile-driven guarded inlining behind them.

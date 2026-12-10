@@ -453,3 +453,4 @@ java -XX:+UnlockExperimentalVMOptions -XX:+HotCodeHeap -XX:+NMethodRelocation \
 - [[Spectre Mitigations in Compilers]] — Retpolines and return thunks, which change what indirect calls into and out of the code cache cost.
 - [[AOT Caches and Training Runs]] — Leyden's cached code, which is loaded into and competes for the code cache.
 - [[JIT Code Memory Protection]] — How writes into the cache stay W^X, and who may open the write window.
+- [[JIT Inlining Heuristics]] — The inlining limits that decide how big each compiled method gets, and the profiled-size proposal that shrank the cache 3 to 5%.

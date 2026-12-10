@@ -689,3 +689,4 @@ quadrantChart
 - [[Existential Specialization]] — Removing an existential's box once its type is known; .NET 9 stack-allocated boxes and Rust `Box<dyn>` elision.
 - [[Inlining]] — Why escape and SROA wins usually arrive only after the callee that took the address is inlined.
 - [[OpenMP Compilation]] — GPU globalization, which OpenMPOpt undoes with heap-to-stack and heap-to-shared.
+- [[JIT Inlining Heuristics]] — Why C2 gives constructors and boxing methods the hot size limit so escape analysis can remove the allocation.
