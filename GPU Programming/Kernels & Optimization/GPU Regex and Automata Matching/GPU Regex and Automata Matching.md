@@ -395,12 +395,12 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 *Each design trades generality for GPU-friendliness, and the most GPU-friendly ones cover the fewest regex features.*
 
 - **Generality vs speed.** Table DFAs explode on big rule sets; NFA worklists handle any NFA but leave lanes idle; bit-parallel kernels are fast but need patterns that fit word widths and shift distances. HybridSA's answer is to send the rest to a CPU, which needs a training run to balance.
-- **Throughput vs latency.** All GPU designs need many streams or very long inputs to fill the machine; on one stream the CPU wins (ngAP). Batching adds latency, which matters in packet inspection.
+- **Throughput vs latency.** All GPU designs need many streams or very long inputs to fill the machine; on one stream the CPU wins (ngAP). Batching adds latency, which matters in packet inspection ([[GPU Deep Packet Inspection]]).
 - **Features with no GPU path.** Backreferences, lookaround and capture-heavy extraction aren't regular, or aren't cheap as automata. They're CPU fallbacks in cuDF and Spark RAPIDS, and none of the research engines above supports them.
 - **Memory.** ngAP's memo tables reach hundreds of MB to several GB; BitGen asks for a 24 GB GPU. Rule sets keep growing.
 - **Match semantics.** Research engines report "all matches" or match end positions; applications often need leftmost-longest matches with start offsets and capture groups, which costs another pass.
 - **Comparisons are hard.** Papers differ in GPU (RTX 3090, 4060 Ti), input size (1 MB to 1 GB), stream size, and whether transfers count; HybridSA and BitGen never benchmark each other. A shared, transfer-inclusive benchmark is missing.
-- **Data movement.** Kernel-only numbers hide PCIe cost (PFAC's 10×). Engines that already hold data on the GPU (dataframes, GPU-side packet capture) get the full benefit; offloading from a CPU pipeline may not.
+- **Data movement.** Kernel-only numbers hide PCIe cost (PFAC's 10×). Engines that already hold data on the GPU (dataframes, [[GPU Deep Packet Inspection|GPU-side packet capture]]) get the full benefit; offloading from a CPU pipeline may not.
 
 ## ***Resources***
 ---
@@ -455,6 +455,7 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 - [[Graph Analytics on GPUs]] — Frontier-based traversal, the same pattern as NFA worklists.
 - [[Work Stealing and Dynamic Load Balancing]] — Shared worklists and privatization, as in ngAP.
 - [[GPUDirect RDMA and Storage]] — Getting packets and files onto the GPU without a PCIe round trip.
+- [[GPU Deep Packet Inspection]] — The packet pipeline around the matcher: receive into GPU memory, batching vs latency, Gnort to DOCA GPUNetIO.
 - [[ROCm and HIP]] — hipDF's regex string methods on AMD.
 - [[Tokenization and Embeddings]] — Regex pre-tokenization in LLM tokenizers.
 - [[GPU Tokenization for LLMs]] — Pre-tokenizer regexes compiled to per-position boundary predicates on the GPU.

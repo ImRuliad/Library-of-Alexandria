@@ -448,3 +448,4 @@ Open problems and pitfalls:
 - [[Forward Progress and Inter-Block Synchronization]] — Why waits between persistent blocks assume co-residency, and the safe patterns.
 - [[Deterministic and Batch-Invariant Kernels]] — Why batch-invariant matmul gives up split-K and Stream-K, and what that costs.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — The launch-based alternative to pulling work inside a resident grid.
+- [[GPU Deep Packet Inspection]] — Persistent receive-and-match kernels polling a NIC or a DPDK gpudev ring.

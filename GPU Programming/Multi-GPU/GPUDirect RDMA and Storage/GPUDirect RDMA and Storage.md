@@ -307,3 +307,4 @@ The two devices "must share the same upstream PCI Express root complex", and bec
 - [[GPU Parquet and File Decoding]] — A main GDS user in analytics: cuDF Parquet scans, and why they need MiB-scale row groups.
 - [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM's symmetric heap and device API, the main user of IBGDA.
 - [[UCX and UCXX for GPU Communication]] — UCX's rendezvous protocols, which use GPUDirect RDMA for zero-copy GPU transfers across nodes and fall back to host staging without it.
+- [[GPU Deep Packet Inspection]] — Ethernet packets received into GPU memory by DPDK gpudev or by CUDA kernels with DOCA GPUNetIO, and what that does for intrusion detection.
