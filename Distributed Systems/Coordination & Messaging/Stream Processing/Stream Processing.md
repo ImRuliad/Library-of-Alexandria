@@ -41,7 +41,7 @@ sources:
   - https://blog.cloudflare.com/cloudflare-acquires-arroyo-pipelines-streaming-ingestion-beta/
   - https://risingwave.com/blog/data-streaming-landscape-2026-risingwave/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -354,7 +354,7 @@ This is [[Distributed Transactions|two-phase commit]] with the checkpoint coordi
 - If the job crashes after pre-commit but before the commit notification, the restored sink commits the pre-committed transaction, so commits must be idempotent.
 - If a commit keeps failing, data is lost; "the commit must eventually succeed".
 
-Two practical consequences follow. Output becomes visible only once per checkpoint, so end-to-end latency for `read_committed` consumers is at least the checkpoint interval. And because each Kafka transaction stays open for a whole checkpoint interval, a slow checkpoint risks the broker timing the transaction out before the sink can commit it. Side effects outside such sinks (an email, a payment call) are not covered; they need the idempotency keys of [[Reliability Patterns]].
+Two practical consequences follow. Output becomes visible only once per checkpoint, so end-to-end latency for `read_committed` consumers is at least the checkpoint interval. And because each Kafka transaction stays open for a whole checkpoint interval, a slow checkpoint risks the broker timing the transaction out before the sink can commit it. Side effects outside such sinks (an email, a payment call) are not covered; they need the idempotency keys of [[Reliability Patterns]] and [[Idempotency and Exactly-Once Effects]].
 
 ### Watermarks in Practice
 
@@ -519,6 +519,7 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 
 - [[Progress Tracking in Dataflows]] — Naiad and timely dataflow's frontier protocol, the alternative to watermarks for completeness.
 - [[Logs and Streaming]] — The replayable logs stream processors read and write, Kafka transactions, and the table/stream duality.
+- [[Idempotency and Exactly-Once Effects]] — Exactly-once effects beyond the sink: idempotency keys and uniqueness constraints.
 - [[LSM Trees]] — RocksDB and ForSt, where operator state lives.
 - [[Disaggregated LSMs and Compaction Offload]] — Separate compactor services, as in ForSt and RisingWave's Hummock.
 - [[Distributed Transactions]] — Two-phase commit, the protocol behind transactional sinks.

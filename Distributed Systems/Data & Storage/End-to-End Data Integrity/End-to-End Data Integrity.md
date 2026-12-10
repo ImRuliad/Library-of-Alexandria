@@ -333,7 +333,7 @@ Consensus systems need care here. A replica that lost or corrupted its log has f
 
 *The argument isn't only about checksums. Any guarantee that depends on the whole path, like exactly-once effects, has to be checked by the endpoints too.*
 
-The same reasoning that says a reliable network doesn't make file transfer reliable says a transactional database doesn't make a request exactly-once. A client that times out can't tell whether its request ran, and the database "happily accepts the duplicate request" as a separate transaction. The end-to-end fix is an operation ID created by the client and enforced by a uniqueness constraint, so retries become no-ops; Allegro records each checkout's ID and rejects duplicates for the same reason ([Chmura, Allegro, December 2025](https://blog.allegro.tech/2025/12/transactions-arent-enough.html)). [[Message Queues]], [[Distributed Transactions]] and [[Reliability Patterns]] cover idempotency in depth.
+The same reasoning that says a reliable network doesn't make file transfer reliable says a transactional database doesn't make a request exactly-once. A client that times out can't tell whether its request ran, and the database "happily accepts the duplicate request" as a separate transaction. The end-to-end fix is an operation ID created by the client and enforced by a uniqueness constraint, so retries become no-ops; Allegro records each checkout's ID and rejects duplicates for the same reason ([Chmura, Allegro, December 2025](https://blog.allegro.tech/2025/12/transactions-arent-enough.html)). [[Idempotency and Exactly-Once Effects]] covers idempotency in depth, with [[Message Queues]], [[Distributed Transactions]] and [[Reliability Patterns]] for the machinery around it.
 
 ## ***Where It Is Now***
 ---
@@ -399,6 +399,7 @@ Open problems:
 *This note is the design side of storage integrity; the field data on how often hardware lies lives in Silent Data Corruption, and repair lives in the replication and coding notes.*
 
 - [[Silent Data Corruption]] — Field studies of disk, memory and CPU corruption that make these checks necessary.
+- [[Idempotency and Exactly-Once Effects]] — The end-to-end argument applied to duplicate requests.
 - [[Anti-Entropy and Repair]] — Merkle trees, scrubbing and repair across replicas.
 - [[Erasure Coding]] — Checksums turn corruption into erasures that a code can rebuild.
 - [[Fleet Health and Hardware Screening]] — Finding the devices that corrupt data before checksums have to.

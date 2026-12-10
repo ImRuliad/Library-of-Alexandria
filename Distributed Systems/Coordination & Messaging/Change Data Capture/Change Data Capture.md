@@ -40,7 +40,7 @@ sources:
   - https://confluent.io/blog/tableflow-is-now-generally-available
   - https://opensource.googleblog.com/2025/08/whats-new-in-iceberg-v3.html
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -325,7 +325,7 @@ Debezium's **incremental snapshots** do the same thing: a SQL `INSERT` into a si
 
 *The service writes its business change and an event row in one local transaction; CDC relays the event row. You get "send if and only if commit" without two-phase commit, at the price of at-least-once delivery.*
 
-The pattern, per microservices.io: store each message "in an outbox as part of the same transaction that updates business entities", and have a separate relay forward it; benefits are that "2PC is not used", messages are sent "if and only if the database transaction commits", and in the order the application produced them. The cost is that the relay can publish twice, so consumers must be idempotent ([microservices.io](https://microservices.io/patterns/data/transactional-outbox)).
+The pattern, per microservices.io: store each message "in an outbox as part of the same transaction that updates business entities", and have a separate relay forward it; benefits are that "2PC is not used", messages are sent "if and only if the database transaction commits", and in the order the application produced them. The cost is that the relay can publish twice, so consumers must be idempotent ([microservices.io](https://microservices.io/patterns/data/transactional-outbox); see [[Idempotency and Exactly-Once Effects]]).
 
 ```mermaid
 flowchart LR
@@ -474,6 +474,7 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Stream Processing]] — The main consumer of CDC streams; watermarks and incremental views.
 - [[Replication]] — CDC reuses the database's replication log; failover slots follow the same safety rule.
 - [[Distributed Transactions]] — Why 2PC is avoided, and how sagas use outboxes.
+- [[Idempotency and Exactly-Once Effects]] — Making outbox consumers idempotent, and KIP-939 as the 2PC alternative to the outbox.
 - [[Reliability Patterns]] — Idempotent consumers and retries for at-least-once delivery.
 - [[Partitioning]] — Keying events by primary key for per-row order.
 - [[Secondary Indexes]] — Deriving indexes from a change stream instead of the write path.

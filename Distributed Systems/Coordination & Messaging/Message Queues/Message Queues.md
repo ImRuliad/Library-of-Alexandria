@@ -354,7 +354,7 @@ The costs are Postgres's own. Every claim and completion is an UPDATE that "writ
 
 ### Exactly-Once Processing on Top
 
-*Since every queue redelivers, exactly-once effects come from the consumer. There are three standard ways.*
+*Since every queue redelivers, exactly-once effects come from the consumer. There are three standard ways; [[Idempotency and Exactly-Once Effects]] covers each in depth, with the dedup windows of other brokers.*
 
 1. **Naturally idempotent operations.** "Set status to shipped" or "write thumbnail 42" can run twice safely. Prefer designing messages this way.
 2. **An inbox (deduplication) table.** In the same database transaction as the side effect, insert the message ID into a `processed_messages` table with a unique constraint. A redelivery hits the constraint and is skipped. This works only when the side effect is in that database.
@@ -453,6 +453,7 @@ On the producer side, the mirror problem (writing to the database and the queue 
 
 - [[Logs and Streaming]] — The log abstraction, consumer groups and the full share group mechanism.
 - [[Change Data Capture]] — The transactional outbox for publishing to a queue atomically with a database write.
+- [[Idempotency and Exactly-Once Effects]] — Idempotency keys, inbox tables and broker dedup windows that turn redelivery into once-only effects.
 - [[Stream Processing]] — Consumers that need ordered, replayable input use logs rather than queues.
 - [[Leases and Fencing]] — The visibility timeout is a lease; lease IDs on job rows are fencing tokens.
 - [[Reliability Patterns]] — Retries with backoff, idempotency and backpressure around queue consumers.

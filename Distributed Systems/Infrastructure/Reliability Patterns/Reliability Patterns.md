@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/pdf/2606.00942
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -155,7 +155,7 @@ sequenceDiagram
 - Reusing a token with *different* parameters returns a validation error, because the caller probably meant something else.
 - Recording the token and making the change must be one atomic operation, or a crash can leave a token with no resources or resources with no token.
 
-Compare how [[Distributed Transactions]] keep a commit decision from being applied twice.
+Compare how [[Distributed Transactions]] keep a commit decision from being applied twice. [[Idempotency and Exactly-Once Effects]] covers the general pattern: Stripe and IETF `Idempotency-Key` semantics, key windows, and dedup in brokers.
 
 ### Load Shedding and Priorities
 
@@ -267,6 +267,7 @@ Open problems:
 - [[Coordination Services]] — Chubby's authors saw client retry loops hammer the service
 - [[Leases and Fencing]] — the AWS 2025 collapse involved re-establishing leases fleet-wide
 - [[Distributed Transactions]] — another place where repeating a step must not repeat its effect
+- [[Idempotency and Exactly-Once Effects]] — idempotency keys, dedup windows and exactly-once effects in depth
 - [[Change Data Capture]] — at-least-once change streams that need idempotent consumers
 - [[Deterministic Simulation Testing]] — a way to test recovery paths before production does
 - [[Time and Clocks]] — timeouts and deadlines depend on clocks

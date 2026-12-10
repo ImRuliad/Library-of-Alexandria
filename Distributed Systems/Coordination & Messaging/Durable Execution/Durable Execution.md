@@ -77,7 +77,7 @@ updated: 2026-12-10
     - *Log-centric engine* (Restate): a replicated log plus per-partition processors holds each invocation's journal.
     - *Workflows on actors* (Dapr Workflow, Azure Durable Functions): one [[Virtual Actors|virtual actor]] per workflow instance owns its history.
     - Managed serverless versions: AWS Lambda durable functions, Cloudflare Workflows, Vercel Workflows.
-- **The catch.** A step that was running when the process died runs again. Durable execution gives *exactly-once recording of results*, not exactly-once *effects*; for that, each external call needs an idempotency key, and only steps that are themselves database transactions in the same database as the checkpoint get true once-and-only-once ([Stonebraker et al., CIDR 2026](https://www.vldb.org/cidrdb/papers/2026/p9-stonebraker.pdf)). See [[Idempotency and Exactly-Once Effects]] (planned).
+- **The catch.** A step that was running when the process died runs again. Durable execution gives *exactly-once recording of results*, not exactly-once *effects*; for that, each external call needs an idempotency key, and only steps that are themselves database transactions in the same database as the checkpoint get true once-and-only-once ([Stonebraker et al., CIDR 2026](https://www.vldb.org/cidrdb/papers/2026/p9-stonebraker.pdf)). See [[Idempotency and Exactly-Once Effects]].
 
 ## ***The Problem***
 ---
@@ -353,7 +353,7 @@ This is the durable-execution version of [[Online Schema Change]]: old data (jou
 - [[Actor-Oriented Databases]] — Transactions and indexing across actors, the database side of the same model.
 - [[Distributed Transactions]] — Sagas, which durable workflows make reliable to run.
 - [[Reliability Patterns]] — Retries, backoff and idempotency tokens that every step needs.
-- [[Idempotency and Exactly-Once Effects]] (planned) — Turning at-least-once step execution into once-only effects.
+- [[Idempotency and Exactly-Once Effects]] — Turning at-least-once step execution into once-only effects.
 - [[Checkpointing]] — The same save-progress-and-resume idea for long computations.
 - [[Write-Ahead Logging]] — The journal is a WAL whose records are step results.
 - [[Logs and Streaming]] — Restate's journal is a replicated log.

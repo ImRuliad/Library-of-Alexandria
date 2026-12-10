@@ -7,6 +7,7 @@ tags:
   - messaging
 status: draft
 sources:
+  - https://cwiki.apache.org/confluence/display/KAFKA/KIP-854+Separate+configuration+for+producer+ID+expiry
   - https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying
   - https://people.csail.mit.edu/matei/courses/2015/6.S897/readings/kafka.pdf
   - https://kafka.apache.org/44/design/design/
@@ -258,7 +259,7 @@ $$
 \text{seq}_{\text{new}} = \text{seq}_{\text{last}}(\text{PID}, p) + 1
 $$
 
-*In words:* the next batch must be exactly the next number. Lower means it's a duplicate (ignored); higher means something was lost in between (a fatal out-of-sequence error). *Example:* producer 42 sends batches 7 and 8 to partition 3. The ack for 7 is lost, so it resends 7. The broker's last sequence is already 8, so the resent 7 is recognized as a duplicate and not appended again. Idempotent delivery "guarantees that resending will not result in duplicate entries in the log" ([Kafka docs](https://kafka.apache.org/44/design/design/)). This is the idempotency-token pattern from [[Reliability Patterns]], built into the protocol.
+*In words:* the next batch must be exactly the next number. Lower means it's a duplicate (ignored); higher means something was lost in between (a fatal out-of-sequence error). *Example:* producer 42 sends batches 7 and 8 to partition 3. The ack for 7 is lost, so it resends 7. The broker's last sequence is already 8, so the resent 7 is recognized as a duplicate and not appended again. Idempotent delivery "guarantees that resending will not result in duplicate entries in the log" ([Kafka docs](https://kafka.apache.org/44/design/design/)). This is the idempotency-token pattern from [[Reliability Patterns]], built into the protocol; [[Idempotency and Exactly-Once Effects]] compares it with other brokers' dedup windows, including producer ID expiry after a default of one day ([KIP-854](https://cwiki.apache.org/confluence/display/KAFKA/KIP-854+Separate+configuration+for+producer+ID+expiry)).
 
 **Transactions.** Designed "primarily for applications that exhibit a 'read-process-write' pattern" ([Mehta and Gustafson, 2017](https://www.confluent.io/blog/transactions-apache-kafka/)):
 
@@ -500,6 +501,7 @@ Open problems worth tracking:
 *The log sits on replication and consensus, feeds stream processors and databases, and is moving onto object storage.*
 
 - [[Event Sourcing and CQRS]] — The log as the system of record, and why an event store needs more than an ordered topic.
+- [[Idempotency and Exactly-Once Effects]] — Why Kafka's exactly-once stops at Kafka, and the keys and constraints that carry it to other systems.
 - [[Replication]] — ISR, ELR and how Kafka's scheme compares with primary-backup, chain and quorum replication.
 - [[Raft]] — KRaft's controller quorum and Redpanda's per-partition groups.
 - [[Paxos]] — State machine replication, the log underneath consensus.
