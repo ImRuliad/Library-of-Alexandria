@@ -17,6 +17,7 @@ sources:
   - https://www.usenix.org/system/files/conference/fast18/fast18-alagappan.pdf
   - https://www.usenix.org/conference/osdi18/presentation/mohan
   - https://www.cs.utexas.edu/~vijay/optfs.htm
+  - https://research.cs.wisc.edu/wind/Publications/optfs-sosp13.html
   - https://www.usenix.org/conference/fast13/understanding-robustness-ssds-under-power-fault
   - https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/fsync.2.html
   - https://lwn.net/Articles/322823/
@@ -136,7 +137,7 @@ Pillai et al. call these the file system's **persistence properties** and measur
 
 And the applications assumed more than they got: 10 of 11 assumed some file-system update was atomic, and 7 of 11 had trouble recovering when operations persisted out of order.
 
-Optimistic Crash Consistency (SOSP 2013) made the separation explicit: journaling is slow largely because file systems enforce ordering with expensive cache flushes, so OptFS "decoupl[es] ordering and durability" and offers applications an ordering-only primitive, which it called `osync()`, at up to 10x ext4's performance on some workloads ([Chidambaram et al.](https://www.cs.utexas.edu/~vijay/optfs.htm)).
+Optimistic Crash Consistency (SOSP 2013) made the separation explicit: journaling is slow largely because file systems enforce ordering with expensive cache flushes, so OptFS "decoupl[es] ordering and durability" and gives applications two primitives, `osync()` for ordering only and `dsync()` for durability, at up to 10x ext4's performance on some workloads ([Chidambaram et al.](https://www.cs.utexas.edu/~vijay/optfs.htm); [ADSL](https://research.cs.wisc.edu/wind/Publications/optfs-sosp13.html)).
 
 ### What fsync Promises
 
