@@ -30,7 +30,7 @@ sources:
   - https://github.com/LMCache/LMCache/issues/7274
   - https://www.opencompute.org/wp-content/uploads/2026/12/Datacenter-NVMe-SSD-Specification-v2.8-FINAL.pdf
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -303,6 +303,7 @@ Placement and QoS solve different halves of the problem and need each other ([[M
 - [[io_uring]] — The per-IO path for write streams and NVMe passthrough.
 - [[Block Layer and IO Schedulers]] — Host-side scheduling that can't see device GC.
 - [[Multi-Tenant Storage QoS]] — Cost models and schedulers; placement makes their IO costs steadier.
+- [[Buffered vs Direct IO in Databases]] — Whether the database or the kernel's writeback decides when and how big writes reach the drive.
 - [[Gray and Fail-Slow Failures]] — Drives that run slow without failing, often from internal GC.
 - [[Tail Latency and Hedging]] — Where GC-induced stalls show up and how callers work around them.
 - [[LSM Trees]] — Compaction's own write amplification on top of the drive's, and RocksDB placement plug-ins.

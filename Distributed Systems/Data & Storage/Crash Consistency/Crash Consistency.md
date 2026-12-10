@@ -33,6 +33,8 @@ sources:
   - https://docs.kernel.org/filesystems/ext4/atomic_writes.html
   - https://lwn.net/Articles/1020591
   - https://lwn.net/Articles/1072019/
+  - https://lwn.net/Articles/1066981/
+  - https://lkml.rescloud.iu.edu/2608.2/04478.html
   - http://www.mail-archive.com/pgsql-hackers@lists.postgresql.org/msg220309.html
   - https://dev.mysql.com/doc/refman/9.7/en/innodb-doublewrite-buffer.html
   - https://homes.cs.washington.edu/~baris/public/crash-consistency-testing.pdf
@@ -282,7 +284,7 @@ CrashMonkey's key observation shaped the field: "all reported bugs result from c
 ---
 *As of December 10, 2026: untorn writes are in mainline Linux for direct I/O and being designed for buffered I/O; databases are working out how to drop double writes; crash testing has become routine in Jepsen-style analyses; and research is moving to verification and to persistent and shared memory.*
 
-- **Buffered atomic writes (May 2026).** At LSFMM+BPF 2026, Andres Freund reported that turning off PostgreSQL's full-page writes gave about 1.7x the transactions per second with 14x less variability. Because PostgreSQL uses buffered I/O, the direct-I/O atomic writes don't help it. Ojaswin Mujoo proposed an `RWF_WRITETHROUGH` flag that copies into the page cache and issues I/O at once; Jan Kara and Pankaj Raghav noted it gives neither atomicity nor `RWF_DSYNC` durability by itself. No design was settled; Amir Goldstein favored a well-documented new flag ([LWN, May 2026](https://lwn.net/Articles/1072019/)).
+- **Buffered atomic writes (May 2026).** At LSFMM+BPF 2026, Andres Freund reported that turning off PostgreSQL's full-page writes gave about 1.7x the transactions per second with 14x less variability. Because PostgreSQL uses buffered I/O, the direct-I/O atomic writes don't help it (see [[Buffered vs Direct IO in Databases]]). Ojaswin Mujoo presented an `RWF_WRITETHROUGH` flag that copies into the page cache and issues I/O at once; Jan Kara and Pankaj Raghav noted it gives neither atomicity nor `RWF_DSYNC` durability by itself. No design was settled; Amir Goldstein favored a well-documented new flag ([LWN, May 2026](https://lwn.net/Articles/1072019/)). Mujoo's buffered writethrough series reached an 11-patch RFC v3 in August 2026, still under review, with `RWF_ATOMIC` support on top listed as future work since v2 ([LWN, Apr 2026](https://lwn.net/Articles/1066981/); [LKML, Aug 2026](https://lkml.rescloud.iu.edu/2608.2/04478.html)).
 - **PostgreSQL doublewrite buffer (Feb 2026).** A pgsql-hackers patch set proposes a doublewrite buffer as an alternative to full-page writes, arguing that "FPW and checkpoint frequency are fundamentally at odds". Its sysbench numbers: 53,146 TPS with full-page writes off, 18,116 with them on, 31,460 with the doublewrite buffer. It is early and under review ([pgsql-hackers](http://www.mail-archive.com/pgsql-hackers@lists.postgresql.org/msg220309.html)).
 - **Direct-I/O atomic writes in production kernels.** Block layer 6.11 through XFS 6.16 and ext4 6.13 (single block) and bigalloc multi-block; Oracle ships XFS atomic writes in UEK8 for MySQL ([Oracle](https://blogs.oracle.com/linux/xfs-block-atomic-writes-in-uek8)). MySQL 9.7's documentation still describes doublewrite auto-disabling only for Fusion-io ([MySQL docs](https://dev.mysql.com/doc/refman/9.7/en/innodb-doublewrite-buffer.html)), so turning it off on `RWF_ATOMIC` devices remains an operator choice.
 - **Power failure as a standard Jepsen fault.** Jepsen's NATS 2.12.1 analysis (December 8, 2025) used LazyFS to drop unflushed writes. NATS documented the two-minute fsync default; Jepsen's page lists the file-corruption and split-brain issues as still under investigation ([Jepsen](https://jepsen.io/analyses/nats-2.12.1)). Ramos et al. report that etcd and MongoDB adopted LazyFS in their own testing ([VLDB 2024](https://www.vldb.org/pvldb/vol17/p3017-ramos.pdf)).
@@ -308,7 +310,7 @@ CrashMonkey's key observation shaped the field: "all reported bugs result from c
 Open problems:
 
 - **No portable contract.** What is atomic and ordered depends on OS, file system, mount options and device; ALICE's 16 configurations behaved differently, and macOS `fsync` means something weaker than Linux's. Applications still encode file-system folklore.
-- **Buffered I/O and atomicity.** The page cache can modify and write back pages at any time, which is "a large window in time where the pages could be modified" ([LWN](https://lwn.net/Articles/1072019/)). Until buffered atomic writes exist, PostgreSQL keeps paying for full-page writes or adopts a doublewrite buffer.
+- **Buffered I/O and atomicity.** The page cache can modify and write back pages at any time, which is "a large window in time where the pages could be modified" ([LWN](https://lwn.net/Articles/1072019/)). Until buffered atomic writes exist, PostgreSQL keeps paying for full-page writes or adopts a doublewrite buffer; moving to direct I/O is the other route ([[Buffered vs Direct IO in Databases]]).
 - **Error handling after a failed flush.** Kernel reporting improved after 2018, but the only safe reaction is still to crash and recover or rebuild from a replica ([[Write-Ahead Logging#When fsync Lies or Fails|Write-Ahead Logging]]).
 - **Cluster-level crash testing is young.** LazyFS's Jepsen integration handles lost writes; torn writes were left as future work ([Ramos et al.](https://www.vldb.org/pvldb/vol17/p3017-ramos.pdf)), and metadata durability isn't modeled.
 - **Correlated power loss.** Designs that rely on replicas instead of flushes assume independent failures; zones and cells make that more likely to hold, never certain ([[Durability Modeling]]).
@@ -363,6 +365,7 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Simulated disks that lose and tear writes.
 - [[Formal Methods in Practice]] — Proving recovery correct.
 - [[Partial Failure in Shared Memory]] — Crash consistency for CXL and RDMA shared memory.
+- [[Buffered vs Direct IO in Databases]] — Why untorn writes work for direct I/O but not yet for buffered databases like PostgreSQL.
 - [[Persistent Memory Crash Consistency]] — The byte-addressable version: flushes and fences instead of fsync, PM file systems, and the PoWER and Chipmunk work.
 - [[Zonal Isolation and Cell-Based Architecture]] — Separate power domains so replicas don't fail together.
 - [[Durability Modeling]] — Planned: correlated failures and what they do to durability.

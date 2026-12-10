@@ -427,7 +427,7 @@ The common thread: durability is decided at the log, and everything downstream o
 *As of November 2026, the classic WAL is mature and mostly getting better observability; the action is in where the log lives (a separate tier, object storage, a replicated journal) and in engines that make the log the primary store.*
 
 **Engines (dated).**
-- **PostgreSQL 18** (Sep 25, 2025) added an asynchronous I/O subsystem (`io_method`), WAL I/O rows in `pg_stat_io`, per-backend WAL statistics, and `idle_replication_slot_timeout` to invalidate idle slots that pin WAL ([release notes](https://www.postgresql.org/docs/current/release-18.html)).
+- **PostgreSQL 18** (Sep 25, 2025) added an asynchronous I/O subsystem (`io_method`; see [[Buffered vs Direct IO in Databases]]), WAL I/O rows in `pg_stat_io`, per-backend WAL statistics, and `idle_replication_slot_timeout` to invalidate idle slots that pin WAL ([release notes](https://www.postgresql.org/docs/current/release-18.html)).
 - **PostgreSQL 19** (Nov 19, 2026): `wal_compression = on` now picks "the best WAL compression method available" (the first of zstd, lz4 and pglz that the build supports) instead of always `pglz` ([config docs](https://www.postgresql.org/docs/19/runtime-config-wal.html)); full-page-image bytes are reported in `pg_stat_wal`, VACUUM logs and `EXPLAIN (ANALYZE, WAL)`; new wait events for `commit_delay` and WAL write and flush LSNs; logical replication can switch on automatically when `wal_level = replica` (with a new `effective_wal_level`); and a `WAIT` command lets standbys wait for an LSN to be written, flushed or replayed for read-your-writes ([release notes](https://www.postgresql.org/docs/release/19.0/)).
 - **InnoDB** has had the lock-free redo log since 8.0 (2018) and online redo resizing since 8.0.30 ([MySQL blog](https://dev.mysql.com/blog-archive/dynamic-innodb-redo-log-in-mysql-80/)).
 - **RocksDB** 11.x is adding blob direct writes; its v1 can't recover unflushed blob state through WAL replay ([[LSM Trees]]).
@@ -523,4 +523,5 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Databases on Object Storage]] — Commit-point designs on object storage, and logging to S3 Express One Zone.
 - [[Checkpointing]] — Checkpoint/restart for distributed jobs: consistent cuts, interval math and multi-tier saves.
 - [[Crash Consistency]] — What fsync and rename actually promise, untorn writes (RWF_ATOMIC), and testing recovery against every crash state.
+- [[Buffered vs Direct IO in Databases]] — Page cache or O_DIRECT for data files, double buffering, and why full-page writes persist under buffered I/O.
 - [[Persistent Memory Crash Consistency]] — Undo, redo and log-structured commits on byte-addressable memory, where a cache-line flush and a fence replace fsync.
