@@ -8,7 +8,7 @@ tags:
   - memory-protection
   - jit-spraying
   - pku
-status: draft
+status: complete
 sources:
   - https://developer.apple.com/documentation/apple-silicon/porting-just-in-time-compilers-to-apple-silicon
   - https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md
@@ -39,6 +39,8 @@ sources:
   - https://mail.openjdk.org/pipermail/hotspot-dev/2026-February/118388.html
   - https://bugs.openjdk.org/browse/JDK-8330170
   - https://lkml.iu.edu/hypermail/linux/kernel/2603.1/02852.html
+  - https://lore.kernel.org/all/cover.1463158442.git.daniel@iogearbox.net/T/
+  - https://www.ndss-symposium.org/ndss-paper/nojitsu-locking-down-javascript-engines
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -181,11 +183,11 @@ timeline
     2022 : .NET 7 W^X on by default (double mapping)
     2023 : V8 drops mprotect write protection for PKU ; Firefox 116 back to RWX off Apple silicon
     2024 : Linux 6.12 adds Arm POE
-    2026 : HotSpot lazy W^X switching on macOS AArch64
+    2026 : HotSpot lazy W^X switching on macOS AArch64 (4M mode flips down to 45K at jshell start-up)
 ```
 
 - **The RWX era and JIT spraying (2010).** Blazakis showed that ActionScript expressions like `a ^ 0x3c909090 ^ ...` compile to x86 `xor` instructions whose immediates are attacker-chosen bytes; jumping into the middle of them runs a different, attacker-designed instruction stream ([WOOT 2010](https://static.usenix.org/legacy/events/woot10/tech/full_papers/Blazakis.pdf)). The JIT, not the attacker, wrote the shellcode, so even a perfect W^X wouldn't have stopped it. Engines answered with **constant blinding** (below).
-- **JIT-ROP (2013).** Snow et al. showed that an attacker with a memory-disclosure bug can read code pages at run time, find gadgets and build a ROP chain on the fly, which undercuts fine-grained code randomization ([IEEE S&P 2013](https://www.cs.unc.edu/~fabian/papers/oakland2013.pdf)). This pushed interest in execute-only memory, which still isn't widely usable (see [[#Where It Is Now|Where It Is Now]]).
+- **JIT-ROP (2013).** Snow et al. showed that an attacker can "repeatedly abuse a memory disclosure to map an application's memory layout on-the-fly", find gadgets and compile a ROP payload at run time, concluding that "fine-grained ASLR may not be as promising as first thought" ([IEEE S&P 2013](https://www.cs.unc.edu/~fabian/papers/oakland2013.pdf)). This pushed interest in execute-only memory, which still isn't widely usable (see [[#Where It Is Now|Where It Is Now]]).
 - **Firefox W^X (2015 to 2016).** SpiderMonkey made every JIT page "either executable *or* writable, never both", flipping with `mprotect`/`VirtualProtect` through an `AutoWritableJitCode` RAII guard. Measured cost was under 1% on Kraken and Octane, under 3% on SunSpider and under 4% on macOS where `mprotect` is slower. It stayed cheap because Baseline IC stubs are shared and called indirectly, so attaching a stub doesn't write code ([de Mooij 2015](https://jandemooij.nl/blog/wx-jit-code-enabled-in-firefox/)). De Mooij considered double mapping and rejected it because, to be safe, the RW view would have to live in another process.
 - **iOS "bulletproof JIT" (2016).** JavaScriptCore mapped the JIT region twice, "once as r-x for execution and once as rw- for writing", with the RW view at a secret address. Project Zero later called it "rather easy to defeat due to the lack of CFI, for example via ROP" ([Groß 2020](https://projectzero.google/2020/09/jitsploitation-three.html)).
 - **Out-of-process JIT (2017).** Microsoft's Arbitrary Code Guard (ACG) forbids a process from creating new executable pages or making existing code writable. To keep a JIT, Edge moved Chakra's compiler into a separate sandboxed process that "maps it into the requesting content process" ([Microsoft 2017](https://blogs.windows.com/msedgedev/2017/02/23/mitigating-arbitrary-native-code-execution)). Project Zero's Ivan Fratric then found "multiple issues" in the JIT server itself in 2018 ([Project Zero](https://projectzero.google/2018/05/bypassing-mitigations-by-attacking-jit.html)): moving the JIT out of process moves the attack surface rather than removing it. Edge switched to Chromium and V8 in 2020, which ended this design in a shipping browser.
@@ -319,7 +321,7 @@ The rules, from Apple's porting guide ([Apple](https://developer.apple.com/docum
 
 For third-party browser engines on iOS (BrowserEngineKit), Apple goes further: the toggles `be_memory_inline_jit_restrict_rwx_to_rw_with_witness` and `..._to_rx_with_witness` must be inlined into the JIT's critical section; on `arm64e` the RW toggle returns a PAC-signed pointer that is checked before jumping into the code; and variables used inside the window must stay in registers or PAC-protected heap memory, not on the stack, "because an attacker might gain control of the stack" ([Apple BrowserEngineKit](https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md)).
 
-HotSpot's macOS/AArch64 port (JEP 391) had to bolt this per-thread model onto a VM that assumed writable code: each VM entry point that might write code needed a W^X mode guard, added "by trial and error" where the JVM crashed ([JDK-8330170](https://bugs.openjdk.org/browse/JDK-8330170)). Lazy switching, which flips the thread's mode only when a write actually happens, was integrated in February 2026 as JDK-8328306 ([hotspot-dev](https://mail.openjdk.org/pipermail/hotspot-dev/2026-February/118388.html)).
+HotSpot's macOS/AArch64 port (JEP 391) had to bolt this per-thread model onto a VM that assumed writable code: each VM entry point that might write code needed a W^X mode guard, added "by trial and error" where the JVM crashed ([JDK-8330170](https://bugs.openjdk.org/browse/JDK-8330170)). Lazy switching, integrated on 6 February 2026 as JDK-8328306, defers the move from `WXExec` to `WXWrite` "until we need to write": the thread enters an armed state and switches only on a real write, with a `SIGILL` handler catching any missed write site. In the change's experiments, eager switching flipped modes about 4 million times during `jshell` start-up, costing roughly 100 ms; lazy switching needed about 45 thousand ([hotspot-dev](https://mail.openjdk.org/pipermail/hotspot-dev/2026-February/118388.html)).
 
 ### V8 PKU ThreadIsolation and Validated Writes
 
@@ -336,7 +338,7 @@ The reasoning is laid out in V8's 2023 CFI post: once JIT pages are not attacker
 
 Deployment is the catch. A comment in V8's CFI design doc cites about 20% PKU support on Linux and about 1% on ChromeOS, with no PKU on macOS or Windows ([V8 CFI plans](https://docs.google.com/document/u/0/d/1O2jwK4dxI3nRcOJuPYkonhTkNQfbmwdvxQMyXgeaRHo/mobilebasic)). On machines without PKU or `MAP_JIT`, V8's JS code space has no write protection at all, and Wasm code falls back to the slow `mprotect` R-X/RWX switch ([code-space-access.h](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/wasm/code-space-access.h)).
 
-When even that isn't enough, V8 can run with no JIT: `--jitless` will "Disable runtime allocation of executable memory", running JavaScript in the Ignition interpreter and regular expressions in the regexp interpreter ([flag-definitions.h](https://raw.githubusercontent.com/v8/v8/main/src/flags/flag-definitions.h), [V8 jitless](https://v8.dev/blog/jitless)).
+When even that isn't enough, V8 can run with no JIT: `--jitless` will "Disable runtime allocation of executable memory", running JavaScript in the Ignition interpreter and regular expressions in the regexp interpreter. When it shipped in V8 7.4 (2019) it cost about 40% on Speedometer 2.0 and about 80% on the Web Tooling Benchmark, but only about 6% on a YouTube TV app simulation ([flag-definitions.h](https://raw.githubusercontent.com/v8/v8/main/src/flags/flag-definitions.h), [V8 jitless](https://v8.dev/blog/jitless)).
 
 ### NET Double Mapping
 
@@ -392,7 +394,7 @@ xor eax, 0x3c909090              mov ecx, 0x66417267     ; 0x3c909090 ^ 0x5ad1e2
 
 It costs an extra instruction and a register per constant, so engines skip "small" constants and some tiers. Maisuradze et al.'s DACHSHUND fuzzed Chrome and Edge JITs looking for constants that survive: they found 22 unique leaking patterns in Chrome (only from the optimizing compiler) and 21 in Edge (baseline and optimizing), including blinded constants "that second-stage code optimizers revert to a non-protected form", and showed 32-bit constants survive, not just 2-byte ones ([NDSS 2017](https://www.ndss-symposium.org/wp-content/uploads/2017/09/ndss2017_05B-1_Maisuradze_paper.pdf)). Firefox was left out of that study because SpiderMonkey didn't blind constants.
 
-The same attack hit the Linux kernel's BPF JIT, where Reshetova et al. argued "randomization can't stop BPF JIT spray" ([Black Hat EU 2016](https://www.blackhat.com/docs/eu-16/materials/eu-16-Reshetova-Randomization-Can't-Stop-BPF-JIT-Spray-wp.pdf)); the kernel added generic constant blinding controlled by the `net.core.bpf_jit_harden` sysctl, and a 2026 patch series proposes moving blinding from each architecture's JIT into the verifier ([LKML, Mar 2026](https://lkml.iu.edu/hypermail/linux/kernel/2603.1/02852.html)). The kernel's 7.2 hardening against spraying through reused JIT memory is covered in [[Kernel Security Hardening]].
+The same attack hit the Linux kernel's BPF JIT, where Reshetova et al. argued "randomization can't stop BPF JIT spray" ([Black Hat EU 2016](https://www.blackhat.com/docs/eu-16/materials/eu-16-Reshetova-Randomization-Can't-Stop-BPF-JIT-Spray-wp.pdf)); the kernel added generic constant blinding in 2016, which rewrites every 32- and 64-bit immediate into a masked register sequence before JIT compilation. It is controlled by the `net.core.bpf_jit_harden` sysctl (0 off by default, 1 for unprivileged users, 2 for everyone), and the documentation says it "trades off performance, but can mitigate JIT spraying" ([netdev, May 2016](https://lore.kernel.org/all/cover.1463158442.git.daniel@iogearbox.net/T/)); and a 2026 patch series proposes moving blinding from each architecture's JIT into the verifier ([LKML, Mar 2026](https://lkml.iu.edu/hypermail/linux/kernel/2603.1/02852.html)). The kernel's 7.2 hardening against spraying through reused JIT memory is covered in [[Kernel Security Hardening]].
 
 Other code-shaping defenses:
 
@@ -435,7 +437,7 @@ Other code-shaping defenses:
 - **Hardware.** Linux 6.12 added Arm POE support, which, unlike x86 PKU, can remove execute permission per key ([Phoronix](https://phoronix.com/news/Linux-6.12-ARM64-Changes), [kernel docs](https://docs.kernel.org/7.2/core-api/protection-keys.html)). That makes true per-thread W^X possible on Linux/Arm once CPUs with FEAT_S1POE are common. V8's CFI post named POE as Arm's counterpart to pkeys in 2023 ([V8](https://v8.dev/blog/control-flow-integrity)).
 - **The browser trend.** The industry has moved away from "W^X everywhere at any cost". Both V8 and SpiderMonkey dropped the `mprotect` flip because it cost page-load time and didn't hold up against an attacker with a write primitive and a second thread. The effort went instead into making memory corruption less useful in the first place: V8's heap sandbox (see [[Software Fault Isolation]]), CFI, and process isolation (see [[Spectre Mitigations in Compilers]]).
 - **No-JIT modes as a security setting.** V8's `--jitless` and similar modes (for example browser settings that turn off the JIT for less-visited sites, noted in [[JIT Compilation]]) remove the code heap as a target at the cost of peak speed.
-- **Research.** PKU-based in-process isolation (for example NoJITsu, which applies MPK inside a JavaScript engine, [Black Hat USA 2020](https://i.blackhat.com/USA-20/Wednesday/us-20-Park-NoJITsu-Locking-Down-JavaScript-Engines.pdf), and Jenny's syscall filtering) keeps showing that the protection key itself is the easy part and the kernel interface is the hard part ([Jenny](https://www.usenix.org/conference/usenixsecurity22/presentation/schrammel)).
+- **Research.** PKU-based in-process isolation (for example NoJITsu, which uses Intel MPK to protect each memory region of a JavaScript engine according to its role in code generation, [NDSS 2020](https://www.ndss-symposium.org/ndss-paper/nojitsu-locking-down-javascript-engines), and Jenny's syscall filtering) keeps showing that the protection key itself is the easy part and the kernel interface is the hard part ([Jenny](https://www.usenix.org/conference/usenixsecurity22/presentation/schrammel)).
 
 ---
 
@@ -483,7 +485,8 @@ Other code-shaping defenses:
 - [Bypassing Mitigations by Attacking JIT Server in Microsoft Edge](https://projectzero.google/2018/05/bypassing-mitigations-by-attacking-jit.html) (Fratric, Project Zero, 2018).
 - [JITSploitation III: Subverting Control Flow](https://projectzero.google/2020/09/jitsploitation-three.html) (Groß, Project Zero, 2020).
 - [PKU Pitfalls](https://www.usenix.org/conference/usenixsecurity20/presentation/connor) (Connor et al., USENIX Security 2020); [Jenny](https://www.usenix.org/conference/usenixsecurity22/presentation/schrammel) (Schrammel et al., USENIX Security 2022).
-- [NoJITsu: Locking Down JavaScript Engines](https://i.blackhat.com/USA-20/Wednesday/us-20-Park-NoJITsu-Locking-Down-JavaScript-Engines.pdf) (Park et al., Black Hat USA 2020).
+- [NoJITsu: Locking Down JavaScript Engines](https://www.ndss-symposium.org/ndss-paper/nojitsu-locking-down-javascript-engines) (Park et al., NDSS 2020; [Black Hat USA 2020 slides](https://i.blackhat.com/USA-20/Wednesday/us-20-Park-NoJITsu-Locking-Down-JavaScript-Engines.pdf)).
+- [BPF constant blinding series](https://lore.kernel.org/all/cover.1463158442.git.daniel@iogearbox.net/T/) (Borkmann, netdev, May 2016).
 - [bpf: Move constants blinding from JIT to verifier](https://lkml.iu.edu/hypermail/linux/kernel/2603.1/02852.html) (LKML, Mar 2026).
 
 ---
