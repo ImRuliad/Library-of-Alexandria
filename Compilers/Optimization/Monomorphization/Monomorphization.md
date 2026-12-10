@@ -324,7 +324,7 @@ extension Sequence where Element: BinaryInteger {
   ```
 
 - **Measure first.** "Generic functions are often the most important ones" for compile time because "they can be instantiated dozens or even hundreds of times in large programs"; `cargo llvm-lines` shows "which Rust functions cause the most LLVM IR to be generated" (same source).
-- **Erase deliberately where speed doesn't matter.** `&dyn Trait` or `Box<dyn Fn>` in Rust, `std::function` in C++, turn a generic parameter into one shared body with a vtable. This is the programmer choosing dictionary passing for one parameter.
+- **Erase deliberately where speed doesn't matter.** `&dyn Trait` or `Box<dyn Fn>` in Rust, `std::function` in C++, turn a generic parameter into one shared body with a vtable. This is the programmer choosing dictionary passing for one parameter; [[Opaque Result Types and Type Erasure]] measures the gap against `impl Trait`.
 - **Instantiate once, explicitly.** C++ `extern template`, as above.
 - **Let the linker fold.** ICF merges identical instances; [[Linking and LTO|LTO]] can deduplicate across units, though the Rust 2026 goal notes that link-time deduplication "adds analysis cost and only suits release builds" ([Rust goal](https://goals.rust-lang.org/2026/polymorphization.html)).
 
@@ -418,3 +418,4 @@ Open problems:
 - [[Virtual and Interface Dispatch]] — The other side of the choice: `dyn` vtables, itabs and interface tables, and when compilers devirtualize them.
 - [[Swift Witness Tables and Resilience]] — Swift's runtime type passing in detail: metadata, value and protocol witness tables, existentials and resilience.
 - [[Generic Variance and Reified Casts]] — What erasure and shared reified code mean for casts and `instanceof T`, and Kotlin's per-call-site reification by inlining.
+- [[Opaque Result Types and Type Erasure]] — `impl Trait` and `some P` hide a type but still monomorphize; `dyn Trait`, `any P` and `std::function` erase it.

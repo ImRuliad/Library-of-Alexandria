@@ -430,7 +430,7 @@ The first test is the "well-known" question from Chez and the C1/C4 rules from G
 | Standard ML (MLton) | Constructor of a per-flow-set datatype | `case` on the constructor | [MLton ClosureConvert](https://mlton.sourceforge.io/ClosureConvert) |
 | Haskell (GHC) | Heap closure on STG; selective late lambda lifting first | Known calls direct, unknown calls through the closure | [GHC.Stg.Lift](https://hackage.haskell.org/package/ghc-9.8.1/docs/src/GHC.Stg.Lift.html) |
 
-Rust and C++ are worth singling out. Giving every closure its own type and then monomorphizing every generic function that takes one is defunctionalization done per call site at compile time: inside a monomorphic `fn twice<F: Fn(i32) -> i32>(f: F, …)`, the call `f(x)` is a direct, inlinable call on a struct. Only when the program asks for type erasure (`Box<dyn Fn>`, `std::function`) does it pay for classic closure conversion. Rust 1.85 (February 2025) added async closures, which return futures when called and fix the earlier problem that closures "could not return futures that borrowed from the closure captures" ([InfoWorld](https://www.infoworld.com/article/3835168/rust-1-85-arrives-with-long-awaited-async-closures.html)).
+Rust and C++ are worth singling out. Giving every closure its own type and then monomorphizing every generic function that takes one is defunctionalization done per call site at compile time: inside a monomorphic `fn twice<F: Fn(i32) -> i32>(f: F, …)`, the call `f(x)` is a direct, inlinable call on a struct. Only when the program asks for [[Opaque Result Types and Type Erasure|type erasure]] (`Box<dyn Fn>`, `std::function`) does it pay for classic closure conversion. Rust 1.85 (February 2025) added async closures, which return futures when called and fix the earlier problem that closures "could not return futures that borrowed from the closure captures" ([InfoWorld](https://www.infoworld.com/article/3835168/rust-1-85-arrives-with-long-awaited-async-closures.html)).
 
 Elsewhere:
 
@@ -529,5 +529,6 @@ Open problems:
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Lambda dropping was built for partial-evaluator output.
 - [[Control-Flow Analysis for Higher-Order Programs]] — 0CFA, k-CFA and m-CFA: the analyses that decide which λs reach each call site.
 - [[Monomorphization]] — MLton's first step, and why Rust and C++ closure calls become static after instantiation.
+- [[Opaque Result Types and Type Erasure]] — Returning an unnameable closure type with `impl Fn` versus boxing it as `dyn Fn` or `std::function`.
 - [[Tail Recursion Modulo Cons]] — Defunctionalized continuations are one instance of the context laws; constructor contexts are the in-place one.
 - [[Normalization by Evaluation]] — NbE evaluators represent functions as closures (environment plus code), defunctionalized in verified checkers like McTT.

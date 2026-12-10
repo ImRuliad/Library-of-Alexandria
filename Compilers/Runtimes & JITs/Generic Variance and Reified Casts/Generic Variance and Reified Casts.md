@@ -488,3 +488,4 @@ Open problems:
 - [[Inline Caches and Code Patching]] — Per-site caching of type answers.
 - [[Closed-World AOT Compilation]] — Ahead-of-time compilers must enumerate generic instantiations and variant casts.
 - [[Reflection in Static Analysis]] — Erased generics and reflection are where static analyses lose type arguments.
+- [[Opaque Result Types and Type Erasure]] — The other meaning of "type erasure": existential boxes (`any P`, `dyn Trait`) and wrappers like `AnyView`, versus opaque types.
