@@ -10,24 +10,29 @@ aliases:
   - Event Sourcing
   - CQRS
   - Command Query Responsibility Segregation
-status: draft
+status: complete
 sources:
   - https://martinfowler.com/eaaDev/EventSourcing.html
   - https://martinfowler.com/bliki/CQRS.html
-  - https://cqrs.files.wordpress.com/2010/11/cqrs_documents.pdf
+  - https://issuu.com/tszeven/docs/cqrs02
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
   - https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs
   - https://microservices.io/patterns/data/event-sourcing.html
   - https://api.crossref.org/works/10.1109%2FSANER.2017.7884621
   - https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf
   - https://leanpub.com/esversioning/read
+  - https://leanpub.com/read/esversioning/leanpub-auto-weak-schema
+  - https://leanpub.com/read/esversioning/leanpub-auto-general-versioning-concerns
   - https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/
   - https://www.axoniq.io/concepts/dynamic-consistency-boundary
   - https://dcb.events/
   - https://docs.kurrent.io/server/v26.1/quick-start/whatsnew
   - https://kurrent.io/releases/kurrentdb/25-1
   - https://martendb.io/events/projections/async-daemon
-  - https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf
+  - https://queue.acm.org/detail.cfm?id=2884038
+  - https://kurrent.io/press/event-store-changes-name-to-kurrent-raises-12m-to-unify-streams-and-databases
+  - https://zenodo.org/records/21157057
+  - https://learn.microsoft.com/en-us/dotnet/orleans/grains/event-sourcing
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -75,7 +80,7 @@ updated: 2026-12-10
 
 Two separate problems lead here:
 
-1. **Lost history.** A bank account table that says "balance = 120" can't say how it got there. Audit logs bolted on beside the table drift from it, because nothing forces them to agree. Accounting solved this centuries ago by never erasing: entries are appended, and corrections are new entries. Pat Helland's "Immutability Changes Everything" makes the same case for computing: the log is the truth and the database is a cache of a subset of it ([Helland, CIDR 2015](https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf)).
+1. **Lost history.** A bank account table that says "balance = 120" can't say how it got there. Audit logs bolted on beside the table drift from it, because nothing forces them to agree. Accounting solved this centuries ago by never erasing: entries are appended, and corrections are new entries. Pat Helland's "Immutability Changes Everything" makes the same case for computing: "Accountants don't use erasers; otherwise they may go to jail", and "The truth is the log. The database is a cache of a subset of the log" ([Helland, ACM Queue 2015, first printed in CIDR 2015](https://queue.acm.org/detail.cfm?id=2884038)).
 2. **One model, two jobs.** The write side needs invariants: "don't ship an order that isn't paid", "don't overdraw". Read sides want denormalized shapes: an order list per customer, a search index, a monthly revenue report. Forcing both through one normalized schema makes the writes complex and the reads slow. CQRS lets each side have its own model ([Microsoft, CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs)).
 
 In a distributed system there is a third pull. Other services want to react to what happened. If events are the source of truth, publishing them is no longer a second write that can disagree with the first, which is the dual-write problem the [[Change Data Capture|outbox]] exists to solve.
@@ -123,7 +128,7 @@ The **aggregate** comes from domain-driven design: a cluster of objects treated 
 
 *Command Query Responsibility Segregation splits the code and storage that change data from the code and storage that read it. It grew out of Bertrand Meyer's rule that a method should either change state or return data, never both.*
 
-Meyer's command-query separation (CQS) applies to methods; Greg Young applied it to the architecture and called it CQRS around 2010 ([Young, CQRS Documents](https://cqrs.files.wordpress.com/2010/11/cqrs_documents.pdf); [Fowler, CQRS](https://martinfowler.com/bliki/CQRS.html)). Fowler warns that "for most systems CQRS adds risky complexity" and that it suits only specific parts of a system with complex domains or very different read and write loads ([Fowler, CQRS](https://martinfowler.com/bliki/CQRS.html)).
+Meyer's command-query separation (CQS) applies to methods (that attribution is general knowledge; Fowler's article links CQRS to CQS's vocabulary without naming him). Greg Young applied the idea to whole architectures around 2010, in what he called CQRS ([Young, CQRS Documents](https://issuu.com/tszeven/docs/cqrs02)). Fowler, who first heard the pattern from Young, puts the core in one line: you "can use a different model to update information than the model you use to read information". He also warns: "For some situations, this separation can be valuable, but beware that for most systems CQRS adds risky complexity" ([Fowler, Jul 2011](https://martinfowler.com/bliki/CQRS.html)).
 
 ```mermaid
 flowchart LR
@@ -173,26 +178,27 @@ timeline
     1988 : Bertrand Meyer's command-query separation (CQS)
     2003 : Eric Evans' Domain-Driven Design defines aggregates
     2005 : Martin Fowler describes Event Sourcing
-    2010 : Greg Young's CQRS Documents; Event Store database project starts
+    2010 : Greg Young's CQRS Documents
     2011 : Fowler's CQRS article
     2012 : Microsoft patterns and practices CQRS Journey
     2015 : Helland's Immutability Changes Everything (CIDR)
     2017 : Overeem et al. on event store data conversion (SANER)
          : Young's Versioning in an Event Sourced System
     2021 : Empirical study of event-sourced systems in industry (JSS)
-    2024 : Event Store renames itself Kurrent; EventStoreDB becomes KurrentDB
-    2025 : KurrentDB 25.1 adds secondary indexes and multi-stream appends
-         : Axon Framework 5 brings Dynamic Consistency Boundaries
-    2026 : DCB specification and research; KurrentDB 26.x
+    2023 : Sara Pellegrini and Milan Savić conceive Dynamic Consistency Boundaries
+    2024 : Event Store renames itself Kurrent (Dec 18); EventStoreDB becomes KurrentDB
+    2025 : KurrentDB 25.1 (Oct 21) adds secondary indexes and multi-stream appends
+         : Axon Framework 5 and Axon Server 2025.1 implement DCB
+    2026 : KurrentDB 26.0 and 26.1 add user-defined indexes, a SQL API and parallel projections
 ```
 
-The 1988, 2003, 2010 and 2012 dates are from general knowledge; the rest are from the sources in each section.
+The 1988, 2003, 2010 and 2012 dates are from general knowledge; the rest are from the sources in each section. AxonIQ's own page dates DCB's origin to 2023 in one place and 2024 in another ([AxonIQ](https://www.axoniq.io/concepts/dynamic-consistency-boundary)).
 
 Three shifts stand out:
 
 1. **From pattern to product.** Early systems stored events in a relational table with a unique `(stream_id, version)` index, which gives optimistic concurrency for free. Purpose-built stores (EventStoreDB, now KurrentDB; Axon Server) added subscriptions, projections and per-stream reads. PostgreSQL-backed libraries such as Marten kept the relational route.
 2. **From "it's a log, use Kafka" to "it isn't just a log".** Kafka gives ordered, replayable topics, but no per-entity check of an expected version on append, and reading one entity's history means scanning a partition. Most practitioners keep the event store separate and publish to Kafka for integration ([[Logs and Streaming]]).
-3. **From aggregates as fixed boundaries to dynamic ones.** Fixed aggregate streams make cross-entity rules awkward. Dynamic Consistency Boundaries (2023 onward) let one append be guarded by a query over events tagged with several entities ([dcb.events](https://dcb.events/)).
+3. **From aggregates as fixed boundaries to dynamic ones.** Fixed aggregate streams make cross-entity rules awkward. Dynamic Consistency Boundaries, introduced by Sara Pellegrini's "Killing the Aggregate", let one append be guarded by a query over events tagged with several entities ([dcb.events](https://dcb.events/)).
 
 ## ***How It Works***
 ---
@@ -208,7 +214,14 @@ Three shifts stand out:
 | `read(stream, fromVersion)` | Rebuild one aggregate | Index scan by stream |
 | `subscribe(fromGlobalPosition)` | Feed projections and integrations, in order | Global sequence or commit position; catch-up then live |
 
-**The global order trap.** Projections read "all events after position P". In a SQL store with an auto-increment `global_position`, a transaction that got position 101 can commit *after* one that got 102. A reader that saw 102 and moved its checkpoint past 101 skips that event forever. This is the same problem as cursor pagination over IDs that are not commit order (see [[Global ID Generation]]). Stores avoid it by assigning positions at commit (KurrentDB's log position), by tracking transaction IDs, or by having readers wait out a gap before moving on. Marten's async daemon has had to deal with exactly this kind of race ([Marten async daemon](https://martendb.io/events/projections/async-daemon)).
+**The global order trap.** Projections read "all events after position P". In a SQL store with an auto-increment `global_position`, a transaction that got position 101 can commit *after* one that got 102. A reader that saw 102 and moved its checkpoint past 101 skips that event forever. This is the same problem as cursor pagination over IDs that are not commit order (see [[Global ID Generation]]). Stores avoid it by assigning positions at commit (a single log writer, as in KurrentDB), or by making readers stop at gaps. Marten's async daemon does the latter on PostgreSQL ([Marten async daemon](https://martendb.io/events/projections/async-daemon)):
+
+- Its **high water mark** is "the point below which the daemon knows every event is committed and safely ordered", and it "advances contiguously, so it stops under any hole in the event sequence".
+- Most holes fill within milliseconds. But rolled-back saves and optimistic-concurrency losers "burn" sequence numbers forever, because PostgreSQL sequences are not transactional.
+- So before skipping a hole that has stayed open for `StaleSequenceThreshold` (default 3 s), the daemon checks whether any live transaction could still fill it. "While the answer is yes, the mark holds."
+- Events that commit into a skipped range anyway are logged, and single-stream projections are rebuilt. Other projections are not repaired automatically.
+
+**Worked example.** Transactions T1 and T2 take positions 101 and 102. T2 commits first; T1 is still running. The daemon sees 100 and 102 but not 101, so its mark stays at 100 and no projection advances past it. If T1 commits, the mark moves to 102. If T1 rolls back, 101 never fills; once no live transaction could hold it, the daemon records the skip and moves to 102. A naive reader that jumped to 102 would have lost T1's event in the commit case.
 
 ### Appending a Command, Step by Step
 
@@ -258,29 +271,33 @@ $$
 S_n = \text{foldl}(\text{apply}, S_k, [e_{k+1}, \ldots, e_n]) \quad \text{where } S_k \text{ is a snapshot taken at version } k
 $$
 
-**In plain English:** start from the saved state at version $k$ instead of from nothing, then apply just the newer events. With a snapshot every 100 events, an aggregate with 10,050 events loads 1 snapshot and 50 events instead of 10,050 events.
+**In plain English:** start from the saved state at version $k$ instead of from nothing, then apply just the newer events. With a snapshot every 100 events, an aggregate with 10,050 events loads 1 snapshot and 50 events instead of 10,050 events. Microsoft's guidance says the same: snapshot "every *N* events", and "Snapshots are an optimization, not a replacement for the eventstream" ([Microsoft, Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)).
 
-Snapshots have their own versioning problem. When the aggregate's code changes shape, old snapshots no longer fit. Because snapshots are only caches, the usual answer is to drop them and let them be rebuilt. Many practitioners say a stream that needs snapshots is a sign the aggregate is too long-lived. A "closing the books" pattern ends a stream (an accounting period, a shift) and starts a fresh one carrying forward a summary.
+Snapshots have their own versioning problem. When the aggregate's code changes shape, old snapshots no longer fit. Because snapshots are only caches, the usual answer is to drop them and let them be rebuilt. A common practitioner view (not from the sources above) is that a stream that needs snapshots is a sign the aggregate lives too long. The "closing the books" pattern ends a stream (an accounting period, a shift) and starts a fresh one carrying forward a summary.
 
 ### Event Schema Evolution and Upcasting
 
 *Events are stored forever but the code that reads them changes every week. Every event-sourced system needs a strategy for reading old shapes, and the choices trade runtime cost against rewriting history.*
 
-Overeem, Spoor and Jansen catalogued the techniques in "The Dark Side of Event Sourcing: Managing Data Conversion" ([SANER 2017](https://api.crossref.org/works/10.1109%2FSANER.2017.7884621)):
+Overeem, Spoor and Jansen first catalogued the techniques in "The Dark Side of Event Sourcing: Managing Data Conversion" ([SANER 2017](https://api.crossref.org/works/10.1109%2FSANER.2017.7884621)). Their 2021 industry study gives this list, with these definitions ([Overeem et al., JSS 2021](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)):
 
-| Technique | How | Cost |
+| Technique | How (paper's wording where quoted) | Cost |
 |---|---|---|
-| **Multiple versions** | Code handles `OrderPlaced_v1` and `OrderPlaced_v2` side by side | Every consumer carries every version forever |
-| **Upcasting** | A function converts v1 to v2 as events are read; code sees only v2 | Runtime cost on every read; chains of upcasters grow |
-| **Lazy transformation** | Upcast on read, then write the new form back | Store holds mixed versions for a long time |
-| **In-place transformation** | Rewrite stored events to the new shape | Breaks immutability; risky on a live store |
-| **Copy and transform** | Replay the whole store into a new store, transforming on the way, then switch | Safest for large changes; needs the time and space for a full copy |
+| **Versioned events** | Code handles `OrderPlaced_v1` and `OrderPlaced_v2` side by side | Every consumer carries every version forever |
+| **Weak schema** | "events are described in a minimalistic manner"; readers tolerate missing and extra fields | Only works for additive changes; renames break it |
+| **Upcasting** | Streams are transformed to the latest schema "by a new function: the upcast function", as they are read | Runtime cost on every read; chains of upcasters grow |
+| **In-place transformation** | "updates events to resemble the new schema, and thus forces ESSs to forgo of immutability" | Rewrites history on a live store |
+| **Copy-and-transform** | "existing streams are processed and new streams are created from transformed events" | Safest for large changes; needs time and space for a full copy |
 
-Weak schemas help: if consumers ignore unknown fields and default missing ones, adding a field needs no new version at all. Greg Young's book on versioning argues for exactly that, and for treating a meaning change as a new event type rather than a new version ([Young, Versioning in an Event Sourced System](https://leanpub.com/esversioning/read)). Axon Framework implements upcasters as a chain that runs between the store and the handlers, keyed by event type and revision ([Axon docs](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/)).
+The 2017 paper also discussed **lazy transformation** (upcast on read, write the new form back), but "The technique lazy transformations was not mentioned by any of the engineers" in the 2021 study.
+
+Greg Young's book gives the weak-schema mapping rules: fields present in both the JSON and the type take the JSON value, fields only in the JSON are ignored, and fields only on the type get a default ([Young, weak schema chapter](https://leanpub.com/read/esversioning/leanpub-auto-weak-schema)). On meaning changes he is blunt: "semantic meaning cannot change between versions of software". A sensor that switches from Celsius to Fahrenheit in the same field can't be detected by consumers, and the escalation is a copy-replace of the store ([Young, general versioning concerns](https://leanpub.com/read/esversioning/leanpub-auto-general-versioning-concerns)).
+
+Frameworks are moving from hand-written upcasters to declarative conversion. Axon Framework 5 converts a stored payload "to the handler's expected type" at handling time and offers "event transformation, the declarative successor to the Axon Framework 4 upcaster" ([Axon 5.3 docs](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/)).
 
 **Worked example.** `CustomerRegistered_v1 {name: "Ana Silva"}` must become `v2 {firstName, lastName}`. An upcaster splits `name` on the first space when it reads a v1 event: "Ana Silva" becomes `{firstName: "Ana", lastName: "Silva"}`. A name with no space gets an empty last name. That is a lossy guess the team must accept, because the original information isn't there. That is why events should carry as much as the producer knew at the time.
 
-A study of event-sourced systems in industry, by the same group, found that event system evolution was among the main challenges practitioners reported, alongside a steep learning curve and missing tooling ([Overeem et al., JSS 2021](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)).
+The 2021 study interviewed 25 engineers in 22 interviews and found "five challenges that practitioners experience: event system evolution, the steep learning curve, lack of available technology, rebuilding projections, and data privacy" ([Overeem et al., JSS 2021](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)).
 
 ### Replay and Side Effects
 
@@ -299,11 +316,11 @@ The same split shows up in [[Stream Processing]]: exactly-once inside the system
 
 **Sagas and process managers.** A process manager listens for events from one aggregate and sends commands to another, recording its progress as its own events. If a later step fails, it issues compensating commands. This is the saga pattern from [[Distributed Transactions#Sagas: Giving Up Atomic Isolation|Distributed Transactions]], with the log as its memory. Uniqueness across streams is the classic awkward case. It is usually solved with a reservation stream per unique value, or a separate unique index outside the event store.
 
-**Dynamic Consistency Boundaries (DCB).** Instead of one stream per aggregate, events carry tags (`student:7`, `course:42`), and an append comes with a condition: "fail if any event matching this query has been appended after position P". The decision model is built from the events that query returns, and the condition guards exactly the facts the decision read ([dcb.events](https://dcb.events/); [AxonIQ, DCB](https://www.axoniq.io/concepts/dynamic-consistency-boundary)). It is optimistic concurrency generalized from "this stream's version" to "this query's result".
+**Dynamic Consistency Boundaries (DCB).** Instead of one stream per aggregate, events carry tags (`student:7`, `course:42`), and "A DCB compliant Event Store allows to filter Events by their Type and/or Tags". To write, the client sends the same query it used to build its decision model, "along with the position of the last Event the client was aware of", and the store checks that "no new Events matching the same query were added in the meantime" ([dcb.events](https://dcb.events/)). It is optimistic concurrency generalized from "this stream's version" to "this query's result". The idea comes from Sara Pellegrini's "Killing the Aggregate" with Milan Savić, and AxonIQ implemented it in Axon Server and Axon Framework 5 ([AxonIQ, DCB](https://www.axoniq.io/concepts/dynamic-consistency-boundary)).
 
 **Worked example.** A course allows 30 students, and a student may take at most 5 courses. To subscribe student 7 to course 42, the handler queries events tagged `course:42` or `student:7`, finds 29 subscriptions to the course and 4 for the student, and appends `StudentSubscribed {student: 7, course: 42}` with the condition "no new events for these tags after position 9000". If another student took the last seat at position 9003, the append fails and the handler retries with fresh data. With fixed aggregates, this rule needs either one aggregate holding both (a contention hotspot) or a saga that can briefly overbook.
 
-KurrentDB 25.1 added multi-stream appends, which commit to several streams atomically, each with its own expected version ([KurrentDB 25.1](https://kurrent.io/releases/kurrentdb/25-1)). That is a lighter-weight route to the same goal.
+KurrentDB takes a stream-based route to the same goal. Its 25.1 client libraries "append events to multiple streams atomically", "allowing users to specify expected versions for each stream involved" ([KurrentDB 25.1](https://kurrent.io/releases/kurrentdb/25-1)). 26.1 lets an append also set expected versions for streams it doesn't write to ([What's new in 26.1](https://docs.kurrent.io/server/v26.1/quick-start/whatsnew)). That makes the guard cover facts the decision read but didn't change, which is DCB's core idea expressed with streams.
 
 ### Deleting Data From an Immutable Log
 
@@ -311,9 +328,9 @@ KurrentDB 25.1 added multi-stream appends, which commit to several streams atomi
 
 - **Crypto-shredding:** encrypt each person's fields with a key per person and delete the key on request. The events stay, and the data becomes noise. Backups and projections that stored plaintext still need cleaning.
 - **Reference instead of copy:** events carry a person ID and personal data lives in a separate deletable store.
-- **Stream deletion or truncation:** most stores can delete or truncate a whole stream (for example, scavenging in KurrentDB), which works when one person maps to one stream.
+- **Stream deletion or truncation:** stores can delete or truncate a whole stream, which works when one person maps to one stream (KurrentDB 26.1 even adds a `SoftDeleted` expected-version state, per its release notes).
 
-None of these is free, and adding one after launch means touching every event type that carries personal data.
+None of these is free, and adding one after launch means touching every event type that carries personal data. The 2021 industry study lists data privacy among its five challenges: "Personal information should not be kept in a system for all eternity", and two of its systems used "some form of anonymization and removal of information to comply" ([Overeem et al.](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)). Crypto-shredding is common practitioner advice; that paper does not discuss it.
 
 ### Event Sourcing vs CDC vs Outbox
 
@@ -325,11 +342,15 @@ The comparison table lives in [[Change Data Capture#CDC, Outbox and Event Sourci
 ---
 *As of December 2026, event sourcing is a settled niche: dedicated stores have matured, Dynamic Consistency Boundaries are the main new idea, and practitioners still name schema evolution and projection rebuilds as the costs.*
 
-- **KurrentDB (formerly EventStoreDB).** Event Store renamed itself Kurrent in late 2024. KurrentDB 25.1 (Oct 2025) added secondary indexes and multi-stream appends, and the 26.x line (26.0 and 26.1 in 2026) continues it ([KurrentDB 25.1](https://kurrent.io/releases/kurrentdb/25-1); [What's new in 26.1](https://docs.kurrent.io/server/v26.1/quick-start/whatsnew)).
-- **Dynamic Consistency Boundaries.** A public specification at dcb.events, implementations in several languages, Axon Framework 5's support, and 2026 research on DCB as multi-stream optimistic concurrency control ([dcb.events](https://dcb.events/); [AxonIQ](https://www.axoniq.io/concepts/dynamic-consistency-boundary)).
-- **Axon Framework 5.x** documents event versioning and upcaster migration paths for its 5.2 and 5.3 releases ([Axon 5.3 docs](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/)).
-- **Postgres as the event store** remains the common default for teams that don't want another database (Marten in .NET, plus many hand-rolled `events` tables) ([Marten](https://martendb.io/events/projections/async-daemon)).
-- **Guidance hasn't changed:** use event sourcing for parts of a system where history and audit are part of the domain, not everywhere ([Microsoft, Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing); [Fowler, CQRS](https://martinfowler.com/bliki/CQRS.html)).
+- **KurrentDB (formerly EventStoreDB).** Event Store renamed itself Kurrent on Dec 18, 2024 ([Kurrent press release](https://kurrent.io/press/event-store-changes-name-to-kurrent-raises-12m-to-unify-streams-and-databases)). KurrentDB 25.1 (Oct 21, 2025) added built-in category and event-type indexes and multi-stream appends ([25.1](https://kurrent.io/releases/kurrentdb/25-1)). The 2026 releases go further ([What's new](https://docs.kurrent.io/server/v26.1/quick-start/whatsnew)):
+    - 26.0: user-defined secondary indexes "from record content", archiving to GCP and Azure, a Kafka source connector, and the .NET 10 runtime.
+    - 26.1: an Arrow Flight SQL API over the indexed log, an experimental Projections V2 engine with "partition-based parallel processing", and expected versions on streams an append doesn't write.
+
+  The page gives no dates for 26.0 and 26.1. The direction is clear: event stores are adding the query and indexing features people used to build as projections.
+- **Dynamic Consistency Boundaries.** There is a public specification at dcb.events, AxonIQ ships it in Axon Server and Axon Framework 5, and community libraries exist (for example a PHP DCB event store). A July 2026 working paper (Antonio Lucca, for the F# framework Sharpino) implements DCB-style checks by tracking the versions of every external stream consulted during validation ([dcb.events](https://dcb.events/); [AxonIQ](https://www.axoniq.io/concepts/dynamic-consistency-boundary); [Zenodo](https://zenodo.org/records/21157057)).
+- **Axon Framework 5.3** replaces Axon 4's upcasters with payload conversion at handling time plus declarative event transformation ([Axon 5.3 docs](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/)).
+- **Postgres as the event store** remains the common route for teams that don't want another database. Marten's daemon documents a careful high-water-mark and gap-skipping design for doing it safely ([Marten](https://martendb.io/events/projections/async-daemon)).
+- **The guidance is unchanged.** Microsoft's pattern page says event sourcing might not suit "straightforward CRUD operations that don't require auditability, replay, or historical reconstruction of state", short-lived MVPs, or systems that need "consistency and real-time updates to the views of the data" ([Microsoft, Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing)).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -346,8 +367,8 @@ The comparison table lives in [[Change Data Capture#CDC, Outbox and Event Sourci
 
 Open problems:
 
-- **Schema evolution tooling** is still mostly hand-written upcasters; the 2021 industry study found little support ([Overeem et al.](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)).
-- **Rebuild time** grows with history. Replaying years of events to add one read model can take hours or days, which limits how freely read models can actually change.
+- **Schema evolution tooling** is still mostly hand-written; the 2021 industry study lists "lack of available technology" and "event system evolution" among its five challenges ([Overeem et al.](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf)). Declarative transformation in Axon 5 is one attempt to change that.
+- **Rebuild time** grows with history (the same study's "rebuilding projections" challenge). Replaying years of events to add one read model can take hours or days, which limits how freely read models can actually change.
 - **Global ordering at scale.** A single global position is simple for projections but a bottleneck for writes; partitioned stores give up a total order, and projections across partitions must merge.
 - **Erasure** in an immutable log is a design commitment, not a feature you can add later.
 - **Choosing boundaries.** Wrong aggregate boundaries are expensive to fix after launch; DCB is one answer, still young in production.
@@ -358,8 +379,8 @@ Open problems:
 
 **Foundational**
 - Martin Fowler, [Event Sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) (Dec 2005) and [CQRS](https://martinfowler.com/bliki/CQRS.html) (2011).
-- Greg Young, [CQRS Documents](https://cqrs.files.wordpress.com/2010/11/cqrs_documents.pdf) (2010) and [Versioning in an Event Sourced System](https://leanpub.com/esversioning/read) (2017).
-- Pat Helland, [Immutability Changes Everything](https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf) (CIDR 2015).
+- Greg Young, [CQRS Documents](https://issuu.com/tszeven/docs/cqrs02) (2010) and [Versioning in an Event Sourced System](https://leanpub.com/esversioning/read) (2017).
+- Pat Helland, [Immutability Changes Everything](https://queue.acm.org/detail.cfm?id=2884038) (ACM Queue 2015; first printed in CIDR 2015).
 
 **Patterns and guidance**
 - Microsoft Azure Architecture Center, [Event Sourcing pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) and [CQRS pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs).
@@ -370,8 +391,9 @@ Open problems:
 - Overeem et al., [An empirical characterization of event sourced systems and their schema evolution: lessons from industry](https://dspace.library.uu.nl/bitstream/1874/412217/1/1_s2.0_S0164121221000674_main.pdf) (Journal of Systems and Software, 2021).
 
 **Stores and frameworks**
-- Kurrent, [KurrentDB 25.1](https://kurrent.io/releases/kurrentdb/25-1) and [What's new in 26.1](https://docs.kurrent.io/server/v26.1/quick-start/whatsnew).
-- AxonIQ, [Event versioning (Axon 5.3)](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/) and [Dynamic Consistency Boundary](https://www.axoniq.io/concepts/dynamic-consistency-boundary); [dcb.events](https://dcb.events/).
+- Kurrent, [rename announcement](https://kurrent.io/press/event-store-changes-name-to-kurrent-raises-12m-to-unify-streams-and-databases) (Dec 2024), [KurrentDB 25.1](https://kurrent.io/releases/kurrentdb/25-1) and [What's new in 26.0 and 26.1](https://docs.kurrent.io/server/v26.1/quick-start/whatsnew).
+- AxonIQ, [Event versioning (Axon 5.3)](https://docs.axoniq.io/axon-framework-reference/5.3/events/event-versioning/) and [Dynamic Consistency Boundary](https://www.axoniq.io/concepts/dynamic-consistency-boundary); [dcb.events](https://dcb.events/); [Lucca, DCB via multi-stream optimistic concurrency control](https://zenodo.org/records/21157057) (Zenodo working paper, Jul 2026).
+- Microsoft, [Orleans event sourcing (JournaledGrain)](https://learn.microsoft.com/en-us/dotnet/orleans/grains/event-sourcing).
 - Marten, [Async daemon](https://martendb.io/events/projections/async-daemon).
 
 ## ***Related Notes***
@@ -390,4 +412,4 @@ Open problems:
 - [[Replication]] — State machine replication is event sourcing for servers.
 - [[Drift Detection for Derived Data]] — Checking that read models still match the log.
 - [[Logical Replication and Online Migrations]] — Copy-and-transform migrations for databases, the same move as rebuilding an event store.
-- [[Virtual Actors]] — Orleans grains with event-sourced state.
+- [[Virtual Actors]] — Orleans grains can keep event-sourced state through `JournaledGrain`.
