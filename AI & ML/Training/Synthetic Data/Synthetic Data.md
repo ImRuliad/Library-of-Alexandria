@@ -118,7 +118,7 @@ Diversity comes almost entirely from the seed. The same prompt sent a million ti
 - **Pretraining and mid-training:** rewrites of web text, generated textbooks and exercises, synthetic QA and reasoning traces mixed into the late high-quality phase. Covered in depth in [[Pretraining Data]].
 - **Supervised fine-tuning (SFT):** instruction-response pairs and multi-turn chats, now mostly written by other models. Training a small model on a big model's outputs is sequence-level [[Distillation]].
 - **Preference data:** chosen and rejected responses, judged by a model instead of a person (RLAIF). Constitutional AI replaced human harmlessness labels with a model applying written principles ([Bai et al., Dec 2022](https://arxiv.org/abs/2212.08073)).
-- **RL tasks:** generated problems, tools, simulated users and environments, scored by verifiers ([[RL Environments and Verifiers]]).
+- **RL tasks:** generated problems, tools, simulated users and environments, scored by verifiers ([[RL Environments and Verifiers]]); for robots and driving, learned simulators generate the scenarios ([[World Models]]).
 
 #### **Grounded vs Free Generation**
 
@@ -420,3 +420,4 @@ The limits are stated plainly: knowledge is capped by the 58,000 seeds, the mode
 - [[Long Context]] — Synthetic long-document tasks used to extend context windows.
 - [[Mixture of Experts]] — Baguettotron-MoE and most models in the recipe table are MoE.
 - [[LLM Evaluation and Benchmarks]] — Contamination checks and why look-alike data inflates scores.
+- [[World Models]] — Generated video, game and robot scenarios as training data for agents and policies.

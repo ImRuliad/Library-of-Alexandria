@@ -298,7 +298,7 @@ The weak spot is step 4. Passing tests is "an incomplete criterion": several fix
 
 #### **Synthesizing Environments at Scale**
 
-Hand-built environments do not reach tens of thousands, so labs generate them:
+Hand-built environments do not reach tens of thousands, so labs generate them (a different route, learning the simulator itself from video and interaction, is in [[World Models]]):
 
 - **Synthetic tools and users (Kimi K2, Jul 2025):** fetch 3,000+ real MCP tools, evolve 20,000+ synthetic tools by category and domain, generate agents and tasks with explicit rubrics, simulate users with LLM personas and tools with a stateful simulator, and keep only trajectories an LLM judge passes against the rubric. Real sandboxes are kept for coding, where tests give ground truth ([Kimi Team](https://arxiv.org/html/2507.20534v2)).
 - **Synthesized agentic tasks (DeepSeek-V3.2, Dec 2025):** 1,827 environments and about 85,000 agentic prompts ([DeepSeek-AI](https://arxiv.org/html/2512.02556)); SemiAnalysis reports 24,667 coding tasks for the same model.
@@ -477,3 +477,4 @@ Open problems:
 - [[Computer-Use Agents]] — GUI agents trained in VM farms and app replicas, and OSWorld's checkers.
 - [[Reward Models and Process Supervision]] — Trained verifiers: outcome and process reward models, generative judges and rubric rewards.
 - [[Coding Agents]] — What the coding environments train: harnesses, benchmarks and long-horizon software tasks.
+- [[World Models]] — Learned simulators as environments: imagined rollouts for model-based RL and generated worlds for training agents.

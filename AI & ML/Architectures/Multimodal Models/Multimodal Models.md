@@ -468,3 +468,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[GUI Grounding]] — Locating tiny screen elements, a stress test of how much detail a vision encoder keeps.
 - [[Image and Video Generation]] — The generation side: diffusion transformers, flow matching, video and unified generators.
 - [[Speech and Audio Models]] — The audio side in depth: codecs, ASR, TTS, Moshi, Thinker-Talker and 2026 realtime voice models.
+- [[World Models]] — Action-conditioned video prediction: models that generate the next frame given what an agent does.
