@@ -29,6 +29,12 @@ sources:
   - https://lwn.net/Articles/1102988/
   - https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/
   - https://en.wikipedia.org/wiki/Futex
+  - https://www.kernel.org/doc/html/v7.4-rc2/userspace-api/futex2.html
+  - https://www.man7.org/linux/man-pages/man2/get_robust_list.2.html
+  - https://man7.org/linux/man-pages/man2/FUTEX_LOCK_PI.2const.html
+  - https://man7.org/linux/man-pages/man2/FUTEX_CMP_REQUEUE_PI.2const.html
+  - https://man7.org/linux/man-pages/man2/FUTEX_FD.2const.html
+  - https://doc.rust-lang.org/src/std/sys/sync/mutex/futex.rs.html
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -115,7 +121,7 @@ The kernel identifies a futex by a **key** derived from its address:
 timeline
     title Linux futexes
     2002 : Futexes in 2.5.7 (Franke, Russell, Kirkwood) : NPTL builds pthreads on them
-    2004-2006 : Requeue for condvars : FUTEX_WAKE_OP : robust futexes (2.6.17) : PI futexes (2.6.18)
+    2004-2006 : Requeue for condvars (2.6.7) : FUTEX_WAKE_OP : robust futexes (2.6.17) : PI futexes (2.6.18)
     2007-2009 : Private futexes (2.6.22) : bitset waits (2.6.25) : requeue-PI (2.6.31)
     2014 : Hash table sized to 256 buckets per CPU
     2021 : futex_waitv (5.16) for Wine and Proton
@@ -126,11 +132,11 @@ timeline
 
 | When | What | Why |
 |---|---|---|
-| 2002 | Futexes, by Hubertus Franke, Rusty Russell and Matthew Kirkwood, in Linux 2.5.7 ([OLS 2002](https://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf)) | Fast user-level locks, also usable between processes |
+| 2002 | Futexes, by Hubertus Franke, Rusty Russell, Matthew Kirkwood and Ingo Molnár, first in Linux 2.5.7; today's four-argument semantics from 2.5.40 ([OLS 2002](https://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf); [futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); [Wikipedia](https://en.wikipedia.org/wiki/Futex)) | Fast user-level locks, also usable between processes |
 | 2002-2003 | NPTL replaces LinuxThreads, futex-based ([[Processes and Threads]]) | POSIX-correct, scalable threads |
-| 2004-2006 | `FUTEX_CMP_REQUEUE`, `FUTEX_WAKE_OP`; Drepper's "Futexes Are Tricky" catalogues the races ([Drepper](https://www.ic.unicamp.br/~islene/2s2013-mo806/futex/futex-are-tricky.pdf)) | Efficient condition variables; correct mutexes |
-| 2006 | Robust futexes (2.6.17) and PI futexes with `rt_mutex` (2.6.18), both from the real-time tree ([[PREEMPT_RT and Real-Time Linux]]) | Locks held by dead processes; priority inversion |
-| 2007-2009 | `FUTEX_PRIVATE_FLAG` (2.6.22), bitset waits, requeue-PI ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html)) | Speed for the common private case; PI-safe condvars |
+| 2004-2005 | `FUTEX_CMP_REQUEUE` (2.6.7), `FUTEX_WAKE_OP` (2.6.14); Drepper's "Futexes Are Tricky" catalogues the races ([Drepper](https://www.ic.unicamp.br/~islene/2s2013-mo806/futex/futex-are-tricky.pdf)) | Efficient condition variables; correct mutexes |
+| 2006 | Robust futexes (2.6.17) and PI futexes with `rt_mutex` (2.6.18), both from the real-time tree ([set_robust_list(2)](https://www.man7.org/linux/man-pages/man2/get_robust_list.2.html); [FUTEX_LOCK_PI(2const)](https://man7.org/linux/man-pages/man2/FUTEX_LOCK_PI.2const.html); [[PREEMPT_RT and Real-Time Linux]]) | Locks held by dead processes; priority inversion |
+| 2007-2009 | `FUTEX_PRIVATE_FLAG` (2.6.22), bitset waits (2.6.25), requeue-PI (2.6.31) ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); [FUTEX_CMP_REQUEUE_PI(2const)](https://man7.org/linux/man-pages/man2/FUTEX_CMP_REQUEUE_PI.2const.html)) | Speed for the common private case; PI-safe condvars |
 | 2014 | Global hash grows from 256 buckets to 256 per CPU ([Bueso](https://lkml.iu.edu/hypermail/linux/kernel/1401.1/02942.html)) | Bucket collisions on big machines |
 | 2021 | `futex_waitv` in 5.16, up to 128 futexes ([man page](https://man7.org/linux/man-pages/man2/futex_waitv.2.html)) | Windows `WaitForMultipleObjects` for Wine and Proton ([Collabora](https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/)) |
 | 2023 | `futex_wake()`, `futex_wait()`, `futex_requeue()` in 6.7 ([6.7 pull](https://lore.kernel.org/lkml/ZTzwTaf1iTnCHwJM@gmail.com/)) | Move away from the multiplexed `futex()` call; room for sizes and NUMA |
@@ -146,7 +152,7 @@ timeline
 The kernel keeps no per-futex object. Waiters sit in **hash buckets**; each bucket has a spinlock and a priority-sorted list of waiters, and any number of futexes may share a bucket ([Bueso, 2014](https://lkml.iu.edu/hypermail/linux/kernel/1401.1/02942.html)).
 
 - **Global table:** since 2014, $256 \times n_{\text{possible CPUs}}$ buckets rounded up to a power of two (16 on tiny `CONFIG_BASE_SMALL` builds), allocated across NUMA nodes. With 6.16's NUMA support the size is divided among the nodes, giving one table per node ([FUTEX2_NUMA review](https://lkml.rescloud.iu.edu/2503.3/03487.html)).
-- **Private table (6.16+):** a process gets its own hash, starting at 16 slots when it creates its first thread and growing with thread and CPU count, never beyond the global size; `prctl(PR_FUTEX_HASH, ...)` sets the size by hand, or 0 to use the global one ([PR_FUTEX_HASH](https://man7.org/linux/man-pages/man2/PR_FUTEX_HASH.2const.html)). The point: unrelated processes no longer collide in a bucket, which matters for real-time latency.
+- **Private table (merged in 6.16; the man page lists the `prctl` as Linux 6.17):** a process gets its own hash, starting at 16 slots once it creates its first thread and growing (never shrinking) with thread and CPU count, but never beyond the global table's size. `prctl(PR_FUTEX_HASH, ...)` sets the size by hand, which turns automatic resizing off ([PR_FUTEX_HASH](https://man7.org/linux/man-pages/man2/PR_FUTEX_HASH.2const.html)). The point: unrelated processes no longer collide in a bucket, which matters for real-time latency.
 
 #### **FUTEX_WAIT and FUTEX_WAKE Step by Step**
 
@@ -184,12 +190,12 @@ The original `futex()` system call multiplexes many operations through one `op` 
 | Operation | What it does | Used for |
 |---|---|---|
 | `FUTEX_WAIT` / `FUTEX_WAKE` | Conditional sleep; wake up to *n* | Everything |
-| `FUTEX_WAIT_BITSET` / `FUTEX_WAKE_BITSET` | Waiters carry a 32-bit mask; wakers wake only matching masks; absolute timeouts | Reader-writer locks, `CLOCK_REALTIME` deadlines |
-| `FUTEX_REQUEUE` / `FUTEX_CMP_REQUEUE` | Wake some waiters, move the rest to another futex's queue without waking them | Condition-variable broadcast without a thundering herd |
-| `FUTEX_WAKE_OP` | Atomically modify a second futex word and conditionally wake on both | Signal a condvar and release its mutex in one call |
+| `FUTEX_WAIT_BITSET` / `FUTEX_WAKE_BITSET` (2.6.25) | Waiters carry a 32-bit mask; wakers wake only matching masks; absolute timeouts | Reader-writer locks, `CLOCK_REALTIME` deadlines |
+| `FUTEX_REQUEUE` / `FUTEX_CMP_REQUEUE` (2.6.7) | Wake some waiters, move the rest to another futex's queue without waking them | Condition-variable broadcast without a thundering herd |
+| `FUTEX_WAKE_OP` (2.6.14) | Atomically modify a second futex word and conditionally wake on both | Signal a condvar and release its mutex in one call |
 | `FUTEX_LOCK_PI`, `FUTEX_LOCK_PI2`, `FUTEX_TRYLOCK_PI`, `FUTEX_UNLOCK_PI` | Kernel-managed lock with priority inheritance | PI mutexes |
-| `FUTEX_CMP_REQUEUE_PI`, `FUTEX_WAIT_REQUEUE_PI` | Requeue from a condvar onto a PI mutex | PI-safe condition variables |
-| `FUTEX_FD` | Get a file descriptor for a futex | Removed (it was racy) |
+| `FUTEX_CMP_REQUEUE_PI`, `FUTEX_WAIT_REQUEUE_PI` (2.6.31) | Requeue from a condvar onto a PI mutex | PI-safe condition variables |
+| `FUTEX_FD` | Get a file descriptor for a futex | Removed in 2.6.26 as "inherently racy" ([FUTEX_FD(2const)](https://man7.org/linux/man-pages/man2/FUTEX_FD.2const.html)) |
 
 Flags: `FUTEX_PRIVATE_FLAG` (2.6.22) for process-private futexes, and `FUTEX_CLOCK_REALTIME` (2.6.28) to measure timeouts against the wall clock ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); [[Timekeeping and Timers]]).
 
@@ -197,11 +203,11 @@ Flags: `FUTEX_PRIVATE_FLAG` (2.6.22) for process-private futexes, and `FUTEX_CLO
 
 - **Mutexes.** A default `pthread_mutex_t` in glibc contains a futex word and follows the "0 free, 1 locked, 2 locked with waiters" pattern: `pthread_mutex_lock` does a compare-and-swap and returns with no system call when the lock is free, and `pthread_mutex_unlock` calls `FUTEX_WAKE` only if the word said someone might be waiting ([Drepper](https://www.ic.unicamp.br/~islene/2s2013-mo806/futex/futex-are-tricky.pdf); [[Locks and Synchronization]]). Robust and PI mutex attributes switch to the kernel-defined word layouts below.
 - **Condition variables.** `pthread_cond_wait` must atomically release the mutex and sleep. With futexes this becomes: read the condvar's sequence word, unlock the mutex, `FUTEX_WAIT` on the sequence word with the value read. A signal that slips in between changes the word, so the wait returns immediately instead of missing it. Broadcast can use `FUTEX_CMP_REQUEUE` to wake one waiter and move the rest straight onto the mutex's futex, so they don't all wake up and fight for the mutex ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html)).
-- **Other libraries.** Semaphores, barriers, `pthread_once`, thread join (the kernel clears the thread ID and wakes a futex at exit via `CLONE_CHILD_CLEARTID`, see [[Processes and Threads]]), C++20 `std::atomic<T>::wait`/`notify`, and Rust's standard-library `Mutex` and `Condvar` on Linux are all thin layers over wait and wake ([Wikipedia](https://en.wikipedia.org/wiki/Futex)).
+- **Other libraries.** Semaphores, barriers, `pthread_once`, thread join (the kernel clears the thread ID and wakes a futex at exit via `CLONE_CHILD_CLEARTID`, see [[Processes and Threads]]), C++20 `std::atomic<T>::wait`/`notify` ([Wikipedia](https://en.wikipedia.org/wiki/Futex)), and Rust's standard-library `Mutex`, whose futex version uses the same 0 unlocked, 1 locked, 2 contended states and spins up to 100 times before `futex_wait` ([Rust std source](https://doc.rust-lang.org/src/std/sys/sync/mutex/futex.rs.html)), are all thin layers over wait and wake.
 
 #### **Priority-Inheritance Futexes**
 
-For PI futexes the kernel owns the word's format ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html)):
+For PI futexes the kernel owns the word's format: the top two bits are flags and the bottom 30 hold the owner's TID ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); [robust futex ABI](https://kernel.org/doc/html/latest/locking/robust-futex-ABI.html)):
 
 ```mermaid
 packet-beta
@@ -231,8 +237,8 @@ A process can die while holding a lock in shared memory; ordinary futexes would 
 
 #### **futex2 - futex_waitv and the New System Calls**
 
-- **`futex_waitv()`** (5.16) takes an array of up to 128 `{uaddr, val, flags}` entries and sleeps until any of them is woken, returning its index. Wine and Proton use it to implement Windows' wait-on-many-objects, replacing an eventfd-based approach ([man page](https://man7.org/linux/man-pages/man2/futex_waitv.2.html); [Collabora](https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/)).
-- **`futex_wake()`, `futex_wait()`, `futex_requeue()`** (6.7) split the multiplexed call into separate system calls with a new `FUTEX2_*` flag set: a size field (8, 16, 32 or 64 bits; the value is validated against it), `FUTEX2_PRIVATE`, and later `FUTEX2_NUMA` and `FUTEX2_MPOL` ([6.7 pull](https://lore.kernel.org/lkml/ZTzwTaf1iTnCHwJM@gmail.com/)).
+- **`futex_waitv()`** (5.16) takes an array of 1 to 128 `{uaddr, val, flags}` entries and sleeps until any of them is woken, returning its index. Wine and Proton use it to implement Windows' wait-on-many-objects, replacing an eventfd-based approach ([man page](https://man7.org/linux/man-pages/man2/futex_waitv.2.html); [futex2 docs](https://www.kernel.org/doc/html/v7.4-rc2/userspace-api/futex2.html); [Collabora](https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/)).
+- **`futex_wake()`, `futex_wait()`, `futex_requeue()`** (6.7) split the multiplexed call into separate system calls with a new `FUTEX2_*` flag set: a size field (the ABI names 8, 16, 32 and 64 bits, but the kernel docs say "Currently, the only supported one is 32 bit sized futex"), a private flag, a check of the value against the size, and later `FUTEX2_NUMA` and `FUTEX2_MPOL` ([6.7 pull](https://lore.kernel.org/lkml/ZTzwTaf1iTnCHwJM@gmail.com/); [futex2 docs](https://www.kernel.org/doc/html/v7.4-rc2/userspace-api/futex2.html)).
 
 #### **NUMA-Aware Futexes and Private Hashes**
 
@@ -248,11 +254,11 @@ The idea, "atomically sleep if this word still has this value", spread to other 
 
 | System | Interface |
 |---|---|
-| Windows | `WaitOnAddress` / `WakeByAddressSingle` / `WakeByAddressAll` |
-| macOS | `os_sync_wait_on_address` / `os_sync_wake_by_address_*` (public since macOS 14.4) |
-| FreeBSD | `_umtx_op` |
-| OpenBSD | `futex(2)` |
-| C++20 / Rust / JavaScript | `std::atomic::wait`; std `Mutex` and `Condvar` on Linux; `Atomics.wait` / `notify` |
+| Windows | `WaitOnAddress` / `WakeByAddressSingle` / `WakeByAddressAll`, since Windows 8 and Server 2012 |
+| Apple platforms | Futex support since macOS 14.4 and iOS 17.4 (`os_sync_wait_on_address`) |
+| OpenBSD | `futex(2)`, since 2016 |
+| C++20 | `std::atomic::wait`, `notify_one`, `notify_all` |
+| Rust | Standard-library `Mutex` built on futexes where the OS has them ([source](https://doc.rust-lang.org/src/std/sys/sync/mutex/futex.rs.html)) |
 
 ## ***Where It Is Now***
 ---
@@ -288,8 +294,9 @@ The idea, "atomically sleep if this word still has this value", spread to other 
 - [Futex (Wikipedia)](https://en.wikipedia.org/wiki/Futex): cross-platform overview.
 
 **ABI**
-- [futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html), [futex_waitv(2)](https://man7.org/linux/man-pages/man2/futex_waitv.2.html), [PR_FUTEX_HASH(2const)](https://man7.org/linux/man-pages/man2/PR_FUTEX_HASH.2const.html).
-- [The robust futex ABI](https://kernel.org/doc/html/latest/locking/robust-futex-ABI.html): kernel documentation.
+- [futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html) and its per-operation `2const` pages, [futex_waitv(2)](https://man7.org/linux/man-pages/man2/futex_waitv.2.html), [PR_FUTEX_HASH(2const)](https://man7.org/linux/man-pages/man2/PR_FUTEX_HASH.2const.html).
+- [The robust futex ABI](https://kernel.org/doc/html/latest/locking/robust-futex-ABI.html): kernel documentation, including the word's bit layout.
+- [futex2 userspace API](https://www.kernel.org/doc/html/v7.4-rc2/userspace-api/futex2.html): kernel documentation for `futex_waitv` and sizes.
 
 **Kernel history**
 - [futexes: Increase hash table size for better performance](https://lkml.iu.edu/hypermail/linux/kernel/1401.1/02942.html): Bueso, 2014.
