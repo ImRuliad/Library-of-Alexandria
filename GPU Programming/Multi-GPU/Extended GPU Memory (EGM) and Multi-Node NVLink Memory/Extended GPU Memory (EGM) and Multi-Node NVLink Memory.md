@@ -363,7 +363,7 @@ Bare-metal EGM lets the host OS own the CPU memory. To give EGM to virtual machi
 - **Operational weight.** IMEX daemons, node lists, per-user channels recreated at every boot, Fabric Manager and NVLSM must all agree. Misconfiguration shows up as `insufficient permission` or `ILLEGAL STATE` errors, or fabric support silently reported missing.
 - **Isolation is by convention.** If a shared channel 0 is world-accessible, users with their own channels can fall back to it "and not be isolated from each other" ([IMEX channels](https://docs.nvidia.com/multi-node-nvlink-systems/imex-guide/imexchannels.html)).
 - **Comparison with CXL.** [[CXL Memory Pooling and Sharing]] pools memory behind a CPU-attached standard link; EGM pools CPU memory behind GPUs on a proprietary fabric. Which model wins for disaggregated memory ([[Disaggregated Systems]]) at rack scale is open.
-- **Open questions:** how frameworks should tier KV caches and embeddings across HBM, local LPDDR5X and remote LPDDR5X; whether CFT's error channel becomes the default path for collectives; and how the EGM virtualization interface settles upstream.
+- **Open questions:** how frameworks should tier KV caches and embeddings across HBM, local LPDDR5X and remote LPDDR5X (today's managers stop at local tiers; see [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]]); whether CFT's error channel becomes the default path for collectives; and how the EGM virtualization interface settles upstream.
 
 ## ***Resources***
 ---
@@ -413,6 +413,7 @@ Bare-metal EGM lets the host OS own the CPU memory. To give EGM to virtual machi
 - [[MIG and MPS - Sharing a GPU]] — Sharing within a GPU; IMEX channels handle sharing across the fabric.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Expert-parallel traffic that rack-scale NVLink speeds up.
 - [[KV Cache]] — A main candidate for tiering into CPU memory.
+- [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]] — How KV managers tier across HBM, Grace LPDDR5X and storage today.
 - [[Gang and Topology-Aware Scheduling]] — Slurm blocks, IMEX channels per job and Kubernetes ComputeDomains.
 - [[GPU Cluster Infrastructure]] — NVL72 racks and the networks between them.
 - [[GPU Fault Tolerance in Production]] — DCGM IMEX watches and NVLink failures.

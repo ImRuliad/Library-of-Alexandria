@@ -23,7 +23,7 @@ sources:
   - https://developer.nvidia.com/blog/accelerate-large-scale-llm-inference-and-kv-cache-offload-with-cpu-gpu-memory-sharing
   - https://docs.nvidia.com/dccpu/vera-perf-tuning-guide/vera-cpu-and-superchip.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -359,6 +359,7 @@ Open problems:
 - [[GPU Architecture Basics]] — The GPU MMU and copy engines that unified memory relies on.
 - [[GPU Cluster Infrastructure]] — Superchip nodes and NVLink domains at rack scale.
 - [[KV Cache]] — The inference memory pressure that drives CPU offload on superchips.
+- [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]] — How serving stacks place KV and weights across HBM, CPU memory and storage, and why hints alone don't place pages.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink and peer-to-peer access between GPUs.
 - [[Coherent CPU-GPU Superchips]] — The NVLink-C2C hardware, coherence protocol and driver modes behind the hardware-coherent tier.
 - [[AMD MI300A and APU Programming]] — AMD's unified physical memory: no migration at all, but allocator and page size still decide GPU bandwidth.

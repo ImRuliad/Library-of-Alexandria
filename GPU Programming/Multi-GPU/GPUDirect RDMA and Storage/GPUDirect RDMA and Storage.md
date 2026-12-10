@@ -41,7 +41,7 @@ sources:
   - https://nvidianews.nvidia.com/news/nvidia-bluefield-4-powers-new-class-of-ai-native-storage-infrastructure-for-the-next-frontier-of-ai
   - https://developer.nvidia.com/blog/enhancing-distributed-inference-performance-with-the-nvidia-inference-transfer-library
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -298,6 +298,7 @@ The two devices "must share the same upstream PCI Express root complex", and bec
 - [[MIG and MPS - Sharing a GPU]] — Sharing one GPU; MIG instances and GPUDirect have their own limits.
 - [[Blackwell Architecture]] — GB200 and Grace with NVLink-C2C, where host memory is closer.
 - [[KV Cache]] — The inference data now being offloaded to storage.
+- [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]] — The per-GPU tiers (host, NVMe, pool flash, shared storage) KV managers load from, and when loading beats recompute.
 - [[LLM Serving]] — Disaggregated prefill and decode, which move KV cache over RDMA.
 - [[Mixture of Experts]] — Expert-parallel all-to-all, the workload behind DeepEP and GIN.
 - [[Page Cache and Memory Reclaim]] — What `O_DIRECT` and GDS bypass.

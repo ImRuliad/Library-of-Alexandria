@@ -29,7 +29,7 @@ sources:
   - https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory
   - https://hpcwire.com/off-the-wire/asus-ramps-up-nvidia-vera-rubin-nvl72-shipments-showcases-ai-factory-reference-architecture-at-sc26
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -389,5 +389,6 @@ Open problems:
 - [[GPU Cluster Infrastructure]] — Superchip nodes in racks and clusters.
 - [[GPU Power, Thermals and Power Smoothing]] — Module-scope power limits shared by the CPU and GPU.
 - [[KV Cache]] — The inference memory pressure that drives CPU-memory spill.
+- [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]] — KV and weight offload over NVLink-C2C, including zero-copy attention over Grace memory.
 - [[GPU Data Compression]] — Blackwell's Decompression Engine decompresses host data in transit over NVLink-C2C.
 - [[Out-of-Core GPU Query Processing and Spilling]] — Query engines spilling to host memory, which NVLink-C2C makes about 7x cheaper than PCIe.
