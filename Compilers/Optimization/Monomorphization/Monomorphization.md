@@ -414,3 +414,4 @@ Open problems:
 - [[Profile-Guided Optimization]] — Profiles can say which instances are hot enough to specialize.
 - [[ML-Guided Optimization]] — Learned cost models for which instances and inlines to make.
 - [[Closed-World AOT Compilation]] — .NET Native AOT pre-generates every struct generic instance because no JIT can make them later.
+- [[Multi-Stage Programming]] — Programmer-controlled specialization: staging generalizes compile-time instantiation to any static value.

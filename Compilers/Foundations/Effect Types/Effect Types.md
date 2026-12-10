@@ -409,3 +409,4 @@ The interesting convergence is personnel as much as ideas: the modal-effects aut
 - [[Region-Based Memory Management]] — Tofte and Talpin's effect-typed regions, the ML Kit, and stack allocation via locality.
 - [[Capture Checking and Capabilities]] — Scala's capture sets, boxes and separation checking, System C, and the object-capability lineage behind effects-as-capabilities.
 - [[Capability-Safe Code for AI Agents]] — Pure function types used to stop agent code leaking classified data.
+- [[Multi-Stage Programming]] — Quote-and-splice staging; recent proofs track let-insertion as an effect.

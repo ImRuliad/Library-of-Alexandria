@@ -483,3 +483,4 @@ KernelBench (Ouyang et al., Stanford, Feb 2025) has 250 PyTorch workloads in thr
 - [[Instruction Scheduling]] — Ordering instructions for pipelines, including modulo scheduling.
 - [[LLM-Written Kernels]] — Agents writing GPU kernels, and how their speedups get audited.
 - [[Determinism in ML Compilers]] — Why autotuned tile configs and FMA contraction change results, and how to pin them.
+- [[Multi-Stage Programming]] — The general technique behind building a kernel from a host-language program before compiling it.
