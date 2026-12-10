@@ -8,14 +8,14 @@ tags:
   - zram
   - compression
   - linux-kernel
-status: draft
+status: complete
 sources:
   - https://lwn.net/Articles/1056405/
   - https://lkml.iu.edu/hypermail/linux/kernel/2512.2/08117.html
   - https://phoronix.com/news/linux-7.0-mm
   - https://lkml.iu.edu/2602.2/02283.html
   - https://lkml.iu.edu/2604.1/09534.html
-  - https://hackernews-dynamic.seasondane.workers.dev/news/48208233
+  - https://lwn.net/Articles/1072657/
   - https://lkml.iu.edu/2604.2/06550.html
   - https://lkml.iu.edu/2606.1/11896.html
   - https://lwn.net/Articles/1098399/
@@ -284,7 +284,7 @@ cat /sys/fs/cgroup/<grp>/memory.stat | grep -E 'zswap|swap'
 ---
 *As of December 2026, the swap core has been rebuilt, compression paths are getting faster and large-folio aware, and the open design question is whether swap should become virtual.*
 
-- **Swap table merged through phase III.** 6.18 (table), 7.0 (one swap-in path, about 20% on Redis per Phoronix) and 7.1 (no more `swap_map`) are released. At LSFMM+BPF in May 2026, Song said most swap helpers are now folio-based, per-slot overhead is down to roughly 2 to 10 bytes, and the long-term target is about 3 ([LWN coverage](https://hackernews-dynamic.seasondane.workers.dev/news/48208233)). Phase IV (unified allocation, less static metadata) was posted in April 2026 ([v3](https://lkml.iu.edu/2604.2/06550.html)).
+- **Swap table merged through phase III.** 6.18 (table), 7.0 (one swap-in path, about 20% on Redis per Phoronix) and 7.1 (no more `swap_map`) are released. At LSFMM+BPF in May 2026, Song said most swap helpers are now folio-based and per-slot overhead fell from 3 to 11 bytes before 7.0 to 2 to 10 after; the next step aims at zero static overhead with at most 10 bytes per used slot, and the long-term maximum is 3. The same session also discussed `swap_ops` and flash-friendly swap ([LWN, Corbet, May 18, 2026](https://lwn.net/Articles/1072657/)). Phase IV (unified allocation, less static metadata) was posted in April 2026 ([v3](https://lkml.iu.edu/2604.2/06550.html)).
 - **vswap versus xswap.** Nhat Pham's *virtual swap space* gives each swapped folio a virtual slot whose backend (disk slot, zswap entry, or nothing for zero pages) is recorded per slot and can change without walking page tables; RFC v2 (June 2026, built on the swap table) matched baseline performance and freed memory 15% faster in one test ([RFC v2](https://lkml.iu.edu/2606.1/11896.html)). Baoquan He and Chris Li's *xswap* is a backing-less virtual swap device that gives zswap pages a slot without a disk, but must reserve its whole address range up front. In October 2026 neither side had prevailed; Johannes Weiner argued that admins can't size swap correctly when zswap's effectiveness depends on the workload ([LWN, Oct 8 2026](https://lwn.net/Articles/1098399/)).
 - **Faster zswap.** A batched `zswap_store()` for large folios compresses 8 pages per batch with software compressors, raising throughput 17% and cutting time to free memory 30% in a Chromebook VM test (v2, Oct 2026) ([LWN](https://lwn.net/Articles/1103365/)). Another series frees zswap's writeback folios as soon as the write completes instead of leaving them on the LRU: 99.4% fewer rotated pages on a kernel build and 6.1% more MySQL transactions (v2, Jul 2026) ([LWN](https://lwn.net/Articles/1085596/)). 7.1 added a per-cgroup counter of incompressible pages ([7.1 pull](https://lkml.iu.edu/2604.1/09534.html)).
 - **zram.** 7.0 added compressed writeback; 7.1 cleaned up recompression (chained recompression removed) and sped up LZ4 dictionary compression; 7.3 cut `zs_free()` lock contention in zsmalloc, up to 1.83x faster on a Raspberry Pi 4 and 1.39x on a 16-process Intel test (Wenchao Hao, Xiaomi) ([Phoronix](https://phoronix.com/news/Linux-7.3-MM), [WindowsForum](https://windowsforum.com/news/linux-7-3-cuts-zram-and-ksm-memory-pressure-stalls.443192/)). In October 2026 Sergey Senozhatsky posted a rework splitting per-CPU compression streams into read and write streams to fix priority inversion ([Phoronix, Oct 2026](https://phoronix.com/news/Linux-ZRAM-Rework-Savings)).
@@ -328,7 +328,7 @@ Open problems:
 - [Phase II v5](https://lkml.iu.edu/hypermail/linux/kernel/2512.2/08117.html) (Dec 2025), [phase III v3](https://lkml.iu.edu/2602.2/02283.html) (Feb 2026), [phase IV v3](https://lkml.iu.edu/2604.2/06550.html) (Apr 2026), all by Kairui Song.
 - [MM updates for 7.1-rc1](https://lkml.iu.edu/2604.1/09534.html): phase III, zswap and zram changes.
 - [Linux 7.0 MM changes](https://phoronix.com/news/linux-7.0-mm) (Phoronix).
-- LSFMM+BPF 2026 "Swap tables, flash-friendly swap, swap_ops, and more" (LWN, May 2026), seen via a [discussion mirror](https://hackernews-dynamic.seasondane.workers.dev/news/48208233).
+- LSFMM+BPF 2026 "Swap tables, flash-friendly swap, swap_ops, and more" ([LWN, May 18, 2026](https://lwn.net/Articles/1072657/)).
 
 **zswap and zram series (2025 to 2026)**
 - [Virtual Swap Space RFC v2](https://lkml.iu.edu/2606.1/11896.html) (Pham, Jun 2026).
