@@ -12,7 +12,7 @@ tags:
   - rdma
   - communication
   - moe
-status: draft
+status: complete
 sources:
   - https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html
   - https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2293/user-guide/docs/api/device.html
@@ -26,6 +26,7 @@ sources:
   - https://arxiv.org/html/2511.15076v2
   - https://arxiv.org/abs/2603.13606
   - https://arxiv.org/html/2603.13606v3
+  - https://arxiv.org/pdf/2603.13606v3
   - https://github.com/deepseek-ai/DeepEP
   - https://rocm.docs.amd.com/projects/rccl/en/latest/userguide/source/usage/deviceapi.html
 created: 2026-12-10
@@ -176,7 +177,7 @@ flowchart TD
 *Everything the kernel will touch is declared up front, so a kernel never discovers mid-flight that a resource is missing.*
 
 1. `ncclCommInitRank` — the ordinary NCCL communicator.
-2. `ncclMemAlloc` — VMM-backed device memory.
+2. `ncclMemAlloc` — device memory that NCCL can map to its peers.
 3. `ncclCommWindowRegister(..., NCCL_WIN_COLL_SYMMETRIC)` — collective, on every rank.
 4. Fill `ncclDevCommRequirements`: e.g. `lsaBarrierCount = nCTAs`, `lsaMultimem = true`, `ginSignalCount = nCTAs`, `ginConnectionType = NCCL_GIN_CONNECTION_FULL` (2.29.7+; older builds used the now-deprecated `ginForceEnable`).
 5. `ncclDevCommCreate(comm, &reqs, &devComm)`, then launch with ordinary `<<<grid, block>>>` syntax.
@@ -195,13 +196,13 @@ __global__ void lsaAllReduce(ncclWindow_t win, size_t offset, size_t count,
   ncclLsaBarrierSession<ncclCoopCta> bar{ncclCoopCta(), devComm,
                                          ncclTeamTagLsa(), blockIdx.x};
   bar.sync(ncclCoopCta(), cuda::memory_order_relaxed);   // peers are ready
-  ncclTeam lsa = ncclTeamLsa(devComm);
+  const int nLsa = devComm.lsaSize;                     // NVLink peers incl. me
   for (size_t i = blockIdx.x * blockDim.x + threadIdx.x; i < count;
        i += gridDim.x * blockDim.x) {
     float sum = 0.f;
-    for (int p = 0; p < lsa.nRanks; ++p)                  // read every peer
+    for (int p = 0; p < nLsa; ++p)                        // read every peer
       sum += ((float*)ncclGetLsaPointer(win, offset, p))[i];
-    for (int p = 0; p < lsa.nRanks; ++p)                  // write every peer
+    for (int p = 0; p < nLsa; ++p)                        // write every peer
       ((float*)ncclGetLsaPointer(win, offset, p))[i] = sum;
   }
   bar.sync(ncclCoopCta(), cuda::memory_order_release);   // publish results
@@ -210,7 +211,7 @@ __global__ void lsaAllReduce(ncclWindow_t win, size_t offset, size_t count,
 
 - The barrier constructor takes the coop, the device communicator, the LSA team tag and this CTA's barrier slot.
 - The first `sync` makes sure no peer is still writing the previous iteration's data.
-- `ncclTeamLsa(devComm).nRanks` is the size of the NVLink domain this GPU sees.
+- `devComm.lsaSize` (with `devComm.lsaRank`) is the size of the NVLink domain this GPU sees, the same fields the docs' example uses.
 - Each thread strides over elements; the inner loops turn into NVLink reads and writes to every peer.
 - The closing `sync` with release ordering makes the writes visible before anyone reads them.
 
@@ -240,18 +241,18 @@ __global__ void ginAllToAll(ncclWindow_t sendWin, ncclWindow_t recvWin,
             recvWin, devComm.rank * bytesPerPeer,      // lands in my row on the peer
             sendWin, peer * bytesPerPeer,              // the peer's chunk of my data
             bytesPerPeer,
-            ncclGin_SignalInc{sig});                   // bump peer's slot on arrival
+            ncclGin_WeakSignalInc{sig});               // bump peer's slot on arrival
   gin.waitSignal(ncclCoopCta(), sig, start + world.nRanks);  // all N rows arrived
 }
 ```
 
 - `ncclGin gin{devComm, 0}` binds to GIN context 0. A context wraps a set of NIC queue pairs; more contexts mean more parallel paths across NICs and ports.
 - Each thread takes a subset of peers and issues one `put` per peer: destination window and offset, source window and offset, byte count.
-- The remote action `ncclGin_SignalInc{sig}` adds 1 to signal `sig` *on the destination* once the data is visible there.
+- The remote action `ncclGin_WeakSignalInc{sig}` adds 1 to signal `sig` *on the destination* once the data is visible there.
 - `waitSignal` blocks the whole CTA until this rank's own slot has been incremented once by every peer. The threshold assumes exactly one put per peer.
 - Because ordering is only guaranteed between puts and a signal on the same context and peer, putting the signal *on* the put is what makes "signal arrived" mean "data arrived".
 
-The 2.32 docs' own example sends from every CTA, reserves one signal per CTA (`ginSignalCount = nCTAs`) and has each rank's receiving CTA chosen from its rank, and uses a weak variant of the increment action; the reference page from 2.29 lists `ncclGin_SignalInc`, `ncclGin_SignalAdd` and `ncclGin_CounterInc` ([NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [device API reference](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2293/user-guide/docs/api/device.html)).
+The 2.32 docs' own example (`PureGinAlltoAllKernel`) issues the same `put(ncclTeamWorld(devComm), r, recvwin, ..., sendwin, ..., size, ncclGin_WeakSignalInc{signalIndex})`, but sends from every CTA, reserves one signal per CTA (`ginSignalCount = nCTAs`) and picks each rank's receiving CTA from its rank. The 2.29 reference page lists the actions `ncclGin_SignalInc`, `ncclGin_SignalAdd` and `ncclGin_CounterInc`, and warns that `SignalInc` cannot be mixed with other signal updates without a reset ([NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [device API reference](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2293/user-guide/docs/api/device.html)).
 
 ### GDAKI and Proxy Backends
 
@@ -282,7 +283,7 @@ sequenceDiagram
 | Strength | Lowest latency, zero CPU | Runs nearly anywhere RDMA does, easier host-side debugging |
 | Small round trip (H100, 4 to 128 B) | 16.7 µs | 18.0 µs |
 
-The GIN paper (Nov 2025) listed ConnectX-6 Dx as GDAKI's minimum and said the Proxy backend works with "any RDMA NIC (InfiniBand, RoCE, iWARP)"; the 2.32 docs list CX4 or newer for both. Selection is automatic with an override (`NCCL_GIN_TYPE` in current docs, `NCCL_GIN_BACKEND` in the paper), and since 2.31 it can be chosen per device communicator ([GIN paper](https://arxiv.org/html/2511.15076v2); [NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [2.31.2 notes](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2312/release-notes/rel_2-31-2.html)). The same paper measured NVSHMEM at 16.0 µs over IBRC and 24.3 µs over IBGDA for the same ping-pong. For the doorbell mechanics see [[GPUDirect RDMA and Storage]].
+The GIN paper (Nov 2025) listed ConnectX-6 Dx as GDAKI's minimum and said the Proxy backend works with "any RDMA NIC (InfiniBand, RoCE, iWARP)"; the 2.32 docs list CX4 or newer for both. Selection is automatic: leave `ginType` in `ncclDevCommRequirements` at `NCCL_GIN_TYPE_NONE` to accept the communicator's pick, or request `NCCL_GIN_TYPE_GDAKI` or `NCCL_GIN_TYPE_PROXY` after checking `ginSupport` from `ncclCommQueryProperties()`; the paper named an `NCCL_GIN_BACKEND` environment override, and per-device-communicator selection arrived in 2.31 ([GIN paper](https://arxiv.org/html/2511.15076v2); [NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [2.31.2 notes](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2312/release-notes/rel_2-31-2.html)). The same paper measured NVSHMEM at 16.0 µs over IBRC and 24.3 µs over IBGDA for the same ping-pong. For the doorbell mechanics see [[GPUDirect RDMA and Storage]].
 
 Later backends: **EFA GDA** for AWS Elastic Fabric Adapter (2.31, contributed by the AWS EFA team; a thread-exclusive put path in 2.32.6), and **socket GIN** over TCP (2.32.3) for development without RDMA hardware ([2.31.2 notes](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2312/release-notes/rel_2-31-2.html); [2.32.3 notes](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2323/release-notes/rel_2-32-3.html)).
 
@@ -336,6 +337,7 @@ A DeepEP low-latency dispatch message is one BF16 token of hidden size 7,168 plu
 - **Calls:** `ncclEpDispatch`, `ncclEpCombine` and, for staged low-latency use, `ncclEpComplete`; a ctypes Python wrapper converts PyTorch tensors.
 - **Two modes:** Low-Latency (1 to 128 tokens per GPU, full all-to-all mesh, double-buffered, adapted from DeepEP's LL kernels, 3D expert-major output) and High-Throughput (4,096+ tokens, aggregate inside the NVLink domain then RDMA, adapted from Hybrid-EP, 2D output plus per-expert counts).
 - **Transports:** LSA for NVLink peers, GIN for remote ones.
+- **Results (H100, 1 to 8 nodes, 256 experts, hidden 7,168, 128 tokens, top-8, BF16):** LL dispatch "matches or exceeds DeepEP at multi-node scales (2–8 nodes)" and trails by about 4% on one node; LL combine trails by 5 to 12% at 1 to 4 nodes and converges at 8. Note that this DeepEP baseline itself ran over NCCL 2.29. In vLLM serving Qwen3-30B-A3B (DP=EP=8/16/32), NCCL EP was 7 to 10% behind DeepEP 1.2.1 on NVSHMEM in output throughput (755.1 vs 811.2 tok/s on one node; 563.3 vs 617.0 on four). HT numbers were not published; the paper calls NCCL EP "currently an experimental API" ([NCCL EP PDF](https://arxiv.org/pdf/2603.13606v3)).
 - **Where it lives:** moved out of the NCCL repository to `NVIDIA/nccl-extensions` in 2.32.6, alongside `nccl_m2n` ([2.32.6 notes](https://docs.nvidia.com/deeplearning/nccl/release-notes/rel_2-32-6.html)).
 
 **Its memory argument.** DeepEP's LL buffer holds a slot per expert per token: $O(E \cdot B \cdot P)$, doubled for double buffering, where $E$ is experts, $B$ the maximum tokens per rank and $P$ the token payload. NCCL EP sends each token once per destination *rank* (routing travels in the header) and packs combine replies by cached routing, giving $O(N \cdot B \cdot P) + O(B \cdot K \cdot P)$ for $N$ ranks and top-$K$ routing ([NCCL EP](https://arxiv.org/html/2603.13606v3)). The ratio is
@@ -370,13 +372,13 @@ In plain words: the old buffer grows with the number of experts, the new one wit
 ---
 *Moving communication into kernels trades launch overhead for SM time, weak ordering for speed, and a stable host API for a moving device ABI.*
 
-- **ABI churn.** Device structs were versioned in 2.29, but GIN kernels still "must be recompiled when NCCL is upgraded", and 2.30.3 again required recompiling GIN apps ([NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [2.30.3 notes](https://docs.nvidia.com/deeplearning/nccl/release-notes/rel_2-30-3.html)). Libraries that ship binaries, like DeepEP, pin NCCL versions; the Flow API is explicitly unstable.
+- **ABI churn.** Device structs were versioned in 2.29, but the docs still say "Kernels utilizing GIN are currently not backwards compatible and need to be recompiled when NCCL is upgraded.", and 2.30.3 again required recompiling GIN apps ([NCCL docs](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/deviceapi.html); [2.30.3 notes](https://docs.nvidia.com/deeplearning/nccl/release-notes/rel_2-30-3.html)). Libraries that ship binaries, like DeepEP, pin NCCL versions; the Flow API is explicitly unstable.
 - **SMs spent on communication.** Device-initiated puts run on SMs that would otherwise compute, and keeping a NIC full needs dozens of messages in flight (worked example above). Copy-engine collectives and NVLink SHARP exist to give those SMs back, but only for some patterns.
 - **Weak ordering is easy to misuse.** Only put-then-signal on one context to one peer is ordered; `flush` is local only. A wrong threshold in `waitSignal` or a signal sent on another context deadlocks or reads stale data, and spin-waiting kernels also need co-residency (see [[Forward Progress and Inter-Block Synchronization]]). Device-side timeouts (2.30, 2.31) turn some hangs into errors.
 - **Pre-sized resources.** Barrier slots, signals and counters are fixed at `ncclDevCommCreate`, grid size must match them, and NCCL EP's HT mode sizes buffers for the worst case of every token routing to one rank ([NCCL EP](https://arxiv.org/html/2603.13606v3)).
 - **Debugging.** GDAKI offers only device-side tooling; the proxy backend is easier to inspect ([GIN paper](https://arxiv.org/html/2511.15076v2)). See [[Debugging with compute-sanitizer and cuda-gdb]].
 - **Lock-in.** LSA, multimem and CFT are NVLink and CUDA features; GIN's GDAKI path needs NVIDIA NICs and DOCA. EFA and sockets widen GIN, but there is no confirmed AMD implementation.
-- **Evidence.** The published DeepEP comparison is one H100 cluster against NVSHMEM's IBGDA path. Independent Blackwell and NVL72 measurements of GIN are still missing.
+- **Evidence.** The published DeepEP comparison is one H100 cluster against NVSHMEM's IBGDA path, NCCL EP still trails DeepEP by 7 to 10% end to end in vLLM with no published HT results, and independent Blackwell and NVL72 measurements of GIN are still missing.
 - **Open questions:** whether NCCL EP or DeepEP V2 becomes the common MoE layer; whether NIIN lets NVSHMEM users migrate without rewriting; whether Flow becomes the standard way to write custom collectives; and whether CFT's error reporting reaches the default collectives (see [[GPU Fault Tolerance in Production]]).
 
 ## ***Resources***
