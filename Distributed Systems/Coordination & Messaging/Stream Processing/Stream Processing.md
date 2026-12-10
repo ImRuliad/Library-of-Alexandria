@@ -517,6 +517,7 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 ---
 *The input is a log, the state is an LSM tree, the snapshot is a distributed-systems classic, and the sinks are two-phase commit; these notes cover each piece.*
 
+- [[Progress Tracking in Dataflows]] — Naiad and timely dataflow's frontier protocol, the alternative to watermarks for completeness.
 - [[Logs and Streaming]] — The replayable logs stream processors read and write, Kafka transactions, and the table/stream duality.
 - [[LSM Trees]] — RocksDB and ForSt, where operator state lives.
 - [[Disaggregated LSMs and Compaction Offload]] — Separate compactor services, as in ForSt and RisingWave's Hummock.

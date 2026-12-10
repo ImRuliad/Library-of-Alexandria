@@ -298,7 +298,7 @@ Brandon's 2021 test moved $1 at a time between 10 accounts, 10 million times, an
 | ksqlDB | Correct | "None of the outputs are correct until the last" |
 | Flink DataStream, hand-written | Correct | Internally consistent |
 
-The cause is that a join or aggregate receives the debit and the credit of one transfer as separate events and emits after each. Fixing it means processing changes in timestamp order and only emitting once a timestamp is complete, which is what differential dataflow's frontiers do. Materialize states the goal as views that "can never go back in time" ([McSherry, 2020](https://materialize.com/blog/consistency/)) and now defaults to strict serializable reads, with serializable and bounded-staleness options and a preview of "real-time recency" that includes all upstream data visible when the query arrives ([Materialize docs](https://materialize.com/docs/reference/isolation-level/)). Snowflake's per-cycle snapshot consistency across a pipeline is the batch version of the same promise. See [[Consistency Models]] for the vocabulary and [[Isolation Testing]] for how such claims get checked.
+The cause is that a join or aggregate receives the debit and the credit of one transfer as separate events and emits after each. Fixing it means processing changes in timestamp order and only emitting once a timestamp is complete, which is what differential dataflow's frontiers do ([[Progress Tracking in Dataflows]]). Materialize states the goal as views that "can never go back in time" ([McSherry, 2020](https://materialize.com/blog/consistency/)) and now defaults to strict serializable reads, with serializable and bounded-staleness options and a preview of "real-time recency" that includes all upstream data visible when the query arrives ([Materialize docs](https://materialize.com/docs/reference/isolation-level/)). Snowflake's per-cycle snapshot consistency across a pipeline is the batch version of the same promise. See [[Consistency Models]] for the vocabulary and [[Isolation Testing]] for how such claims get checked.
 
 ## ***Where It Is Now***
 ---
@@ -365,6 +365,7 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 ---
 *Where views meet change streams, indexes, repair and the incremental-computation theory in the Compilers area.*
 
+- [[Progress Tracking in Dataflows]] — How a frontier proves a timestamp is complete; Materialize's read and write frontiers.
 - [[Event Sourcing and CQRS]] — Projections in event sourcing are materialized views over the event log, rebuilt by replay.
 - [[Change Data Capture]] — Deriving views outside the database from a change stream; the table/log duality.
 - [[Stream Processing]] — Streaming engines as view maintainers; declared freshness.

@@ -365,6 +365,7 @@ The price of the timestamp approach is that the data must be versioned (old vers
 ---
 *Snapshots rest on causality and feed recovery; these notes cover both sides.*
 
+- [[Progress Tracking in Dataflows]] — Frontiers derived from counts of outstanding work; Falkirk Wheel's rollback at frontiers instead of a global snapshot.
 - [[Time and Clocks]] — Happens-before, Lamport and vector clocks, the basis of consistent cuts.
 - [[Checkpointing]] — Rollback recovery, the four protocol families, interval math and training checkpoints.
 - [[Stream Processing]] — Barrier checkpoints, alignment and exactly-once sinks in Flink.
