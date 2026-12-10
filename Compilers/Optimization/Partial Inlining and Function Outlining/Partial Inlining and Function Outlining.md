@@ -10,7 +10,7 @@ tags:
   - llvm
   - gcc
   - rust
-status: draft
+status: complete
 sources:
   - https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/IPO/PartialInlining.cpp
   - https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/IPO/HotColdSplitting.cpp
@@ -40,6 +40,7 @@ sources:
   - https://doc.rust-lang.org/std/attribute.cold.html
   - https://doc.rust-lang.org/std/hint/fn.cold_path.html
   - https://doc.rust-lang.org/src/core/panicking.rs.html
+  - https://researchr.org/publication/SuganumaYN03
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -603,7 +604,7 @@ Other current facts:
 **Papers**
 
 - P. Zhao, J. N. Amaral, [Function Outlining](https://era.library.ualberta.ca/files/dn39x275d/TR04-25.pdf), University of Alberta TR04-25 (about 2004), with a survey of Muth and Debray, Way and Pollock, and Suganuma et al.
-- T. Suganuma, T. Yasue, T. Nakatani, "A Region-Based Compilation Technique for a Java Just-In-Time Compiler", PLDI 2003 (summarized in Zhao and Amaral).
+- T. Suganuma, T. Yasue, T. Nakatani, ["A Region-Based Compilation Technique for a Java Just-In-Time Compiler"](https://researchr.org/publication/SuganumaYN03), PLDI 2003 (summarized in Zhao and Amaral).
 - K. Pettis, R. C. Hansen, "Profile Guided Code Positioning", PLDI 1990 (see [[Code Layout]]).
 
 **Run locally for this note** (December 10, 2026): GCC 13.3.0 and Clang 18.1.3 on x86-64 Ubuntu; all sizes from `nm -S`, remarks from `-Rpass*`, GCC decisions from `-fdump-tree-fnsplit-details`. No benchmark timings were taken.
