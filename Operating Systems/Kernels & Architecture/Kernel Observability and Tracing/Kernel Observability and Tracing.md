@@ -33,7 +33,7 @@ sources:
   - https://perfetto.dev/docs/
   - https://lttng.org/docs/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -370,3 +370,4 @@ Open problems:
 - [[MicroVMs and Sandboxing]] — Minimal guest kernels and hidden PMUs.
 - [[Linking and LTO]] — Unwind tables and frame-pointer choices made at build time.
 - [[eBPF Whole-System Profilers]] — Continuous profilers that walk native and runtime stacks for every process from BPF.
+- [[Linux Audit Subsystem]] — The security event log: complete-or-panic records with login identity, versus best-effort tracing.

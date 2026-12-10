@@ -382,7 +382,7 @@ The helper is more restricted than its parent and can't undo the parent's limits
 | 4 | 6.7 | TCP bind and connect by port |
 | 5 | 6.10 | `IOCTL_DEV` on device files |
 | 6 | 6.12 | Scopes: abstract UNIX sockets, signals |
-| 7 | 6.15 | Audit logging of denials |
+| 7 | 6.15 | [[Linux Audit Subsystem|Audit]] logging of denials |
 | 8 | 7.0 | `RESTRICT_SELF_TSYNC`: sandbox all threads at once |
 | 9 | 7.1 | `RESOLVE_UNIX`: pathname UNIX sockets |
 | 10 | 7.2 | UDP bind and send; quiet flags for audit |
@@ -490,3 +490,4 @@ The 2002 SELinux number reflects early code on old hardware; the modern figure s
 - [[Transient Execution Attacks and Mitigations]] — Why indirect hook calls became expensive.
 - [[Microkernels and seL4]] — Capability-based access control as the alternative design.
 - [[Capability-Safe Code for AI Agents]] — Least privilege at the language level for agent code.
+- [[Linux Audit Subsystem]] — Where SELinux AVC and Landlock denial records go, and how Landlock's logging flags shape them.

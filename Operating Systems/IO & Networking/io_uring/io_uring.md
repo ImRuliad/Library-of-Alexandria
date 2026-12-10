@@ -19,7 +19,7 @@ sources:
   - https://lwn.net/Articles/1003083
   - https://phoronix.com/review/linux-73-features
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -214,7 +214,7 @@ All from [Kernel Recipes 2019](https://archives.kernel-recipes.org/wp-content/up
 | Batched or zero system calls per I/O | A second, huge kernel API (dozens of opcodes) to secure and maintain |
 | True async buffered file I/O | Work that can't complete inline is handed to kernel worker threads, so CPU use moves out of the calling thread |
 | Polling for lowest latency | Burns a CPU core per poller |
-| One interface for files, sockets and more | Operations don't appear as individual system calls, so seccomp filters and syscall-based monitoring miss them |
+| One interface for files, sockets and more | Operations don't appear as individual system calls, so seccomp filters and syscall-based monitoring miss them; Linux audit logs non-skipped operations as `URINGOP` records since 5.16, but skips high-volume ones such as `READ` and `WRITE` (see [[Linux Audit Subsystem]]) |
 | Registered resources | Pinned memory and long-lived kernel state per ring |
 
 Open problems:
@@ -251,3 +251,4 @@ Open problems:
 - [[Containers, Namespaces and cgroups]]: seccomp restrictions on io_uring.
 - [[Kernel Security Hardening]]: why io_uring is often disabled.
 - [[Lock-Free Data Structures and Memory Ordering]]: the acquire/release protocol behind single-producer/single-consumer rings.
+- [[Linux Audit Subsystem]]: `URINGOP` records and which io_uring operations audit skips.

@@ -56,7 +56,7 @@ sources:
   - https://lwn.net/Articles/1037202/
   - https://phoronix.com/news/Linux-7.3-Released
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -563,3 +563,4 @@ Open problems worth tracking:
 - [[Signals and IPC]] — Signal delivery on the exit-to-user path, the signal frame and `rt_sigreturn`.
 - [[Timekeeping and Timers]] — The timekeeper data the vDSO reads for `clock_gettime()`.
 - [[Executable Loading and Dynamic Linking]] — How the kernel maps the vDSO at `execve` and the loader binds to it.
+- [[Linux Audit Subsystem]] — Syscall auditing, the entry and exit work that adds per-call cost for audited tasks.

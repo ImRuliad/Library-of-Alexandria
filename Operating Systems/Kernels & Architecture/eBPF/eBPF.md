@@ -25,7 +25,7 @@ sources:
   - https://github.com/microsoft/ebpf-for-windows
   - https://arxiv.org/pdf/2502.18832
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -344,3 +344,4 @@ Open problems worth tracking:
 - [[Formally Verified OS Components]] — Proving the verifier and JITs correct.
 - [[Kernel Observability and Tracing]] — The tracepoints, kprobes, perf events and ring buffers that BPF tracing programs attach to, and when to use ftrace or perf instead.
 - [[eBPF Whole-System Profilers]] — BPF profilers that unwind native, Java, Python, JavaScript and .NET stacks for every process on a host.
+- [[Linux Audit Subsystem]] — The older kernel audit trail that BPF-based security monitors often replace or complement.

@@ -53,7 +53,7 @@ sources:
   - https://blogs.nvidia.com/blog/bluefield-4-ai-factory/
   - https://www.servethehome.com/nvidia-bluefield-4-processor-at-hot-chips-2026/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -103,7 +103,7 @@ Measured costs from Jesper Brouer's analysis ([LWN, Jan 2015](https://lwn.net/Ar
 
 | Operation | Cost |
 |---|---|
-| System call | ~42 ns (~75 ns with SELinux and auditing) |
+| System call | ~42 ns (~75 ns with SELinux and [[Linux Audit Subsystem|auditing]]) |
 | Cache miss | ~32 ns |
 | Atomic (`LOCK`-prefixed) instruction | ~8.25 ns |
 | Spinlock lock + unlock | ~16 ns |
