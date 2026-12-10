@@ -466,3 +466,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Run-to-run, GPU-to-GPU and batch-invariant reductions in full, with LLM serving's fixes and costs.
 - [[Reproducible Floating-Point Summation]] — Error bounds of tree vs serial sums, and the binned accumulator behind `gpu_to_gpu`.
 - [[Krylov Solvers on GPUs]] — Dot products as the global synchronization in every CG and GMRES iteration, and how pipelining hides them.
+- [[GPU CSV and JSON Parsing]] — Scans over composed state-transition vectors and stack depths.

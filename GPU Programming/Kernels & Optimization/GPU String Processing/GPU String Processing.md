@@ -484,3 +484,4 @@ versus about 21 if every warp had uniform work, roughly 8× slower than the band
 - [[GPU Tokenization for LLMs]] — BPE and WordPiece on the GPU: warp-per-pre-token merges, parallel pre-tokenization, exactness.
 - [[GPU Regex and Automata Matching]] — Multi-pattern regex engines: NFA worklists, Shift-And, bitstreams.
 - [[Lexing and Parsing]] — Regular expressions and finite automata, the theory under regex engines.
+- [[GPU CSV and JSON Parsing]] — How raw CSV and JSON text becomes string columns in the first place.

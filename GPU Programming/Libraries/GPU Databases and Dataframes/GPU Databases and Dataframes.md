@@ -419,3 +419,4 @@ Results come back as GPU-resident columns; other GPU libraries ([[Numba and CuPy
 - [[Query Compilation and JIT on GPUs]] — Compiling pipelines and expressions per query: HeavyDB, DogQC, cuDF JIT, compile cost and caches.
 - [[UCX and UCXX for GPU Communication]] — How Dask, Spark RAPIDS, Presto and RapidsMPF move GPU data between workers.
 - [[Out-of-Core GPU Query Processing and Spilling]] — How engines run past VRAM: spill tiers, reservations, RapidsMPF and Theseus spill managers, partitioned joins.
+- [[GPU CSV and JSON Parsing]] — cuDF's CSV and JSON readers, GpJSON and cuJSON.

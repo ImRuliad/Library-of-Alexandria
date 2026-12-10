@@ -338,7 +338,7 @@ On an RTX 3090 over ten apps (1 MB inputs), BitGen's geomean speedup is 19.5× o
 
 ### Speculation and Enumeration
 
-When there is one long stream and one automaton, split the stream into chunks and use the [[#Transition Functions Compose|composition trick]]. Each chunk runs from all start states (or a predicted few), then a scan fixes up the boundaries. Mytkowicz et al. did this with SIMD shuffle instructions as the table lookup and reached up to 3× on one core and 21× on 8 cores for Snort regexes ([ASPLOS 2014](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos302-mytkowicz.pdf)). On GPUs the pattern shows up mostly in parsing: ParPaRaw's state-transition vectors for CSV ([PVLDB 2020](https://arxiv.org/pdf/1905.13415)) and the planned [[GPU CSV and JSON Parsing]] note. AsyncAP avoids speculation entirely by noting that most patterns may start anywhere, so thread *k* can simply start fresh at position *k* ([AsyncAP](https://par.nsf.gov/servlets/purl/10488575)).
+When there is one long stream and one automaton, split the stream into chunks and use the [[#Transition Functions Compose|composition trick]]. Each chunk runs from all start states (or a predicted few), then a scan fixes up the boundaries. Mytkowicz et al. did this with SIMD shuffle instructions as the table lookup and reached up to 3× on one core and 21× on 8 cores for Snort regexes ([ASPLOS 2014](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/asplos302-mytkowicz.pdf)). On GPUs the pattern shows up mostly in parsing: ParPaRaw's state-transition vectors for CSV ([PVLDB 2020](https://arxiv.org/pdf/1905.13415)) and cuDF's JSON tokenizer, covered in [[GPU CSV and JSON Parsing]]. AsyncAP avoids speculation entirely by noting that most patterns may start anywhere, so thread *k* can simply start fresh at position *k* ([AsyncAP](https://par.nsf.gov/servlets/purl/10488575)).
 
 ### Regex Inside Dataframe Libraries
 
@@ -443,7 +443,7 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 - [[Query Compilation and JIT on GPUs]] — The JIT route that rewrote a regex into simple string ops.
 - [[GPU Databases and Dataframes]] — Where production GPU regex runs today.
 - [[GPU Parquet and File Decoding]] — ParPaRaw's DFA-plus-scan trick for CSV and JSON.
-- [[GPU CSV and JSON Parsing]] — Planned note on DFA state-transition vectors and tokenizers.
+- [[GPU CSV and JSON Parsing]] — DFA state-transition vectors for CSV, and a logical stack plus pushdown tokenizer for JSON.
 - [[Parallel Reduction and Scan]] — Composing transition functions and compacting sparse matches.
 - [[Warp Divergence and Warp-Level Primitives]] — Why per-thread automata stall warps, and branch-free kernels avoid it.
 - [[Memory Coalescing]] — The mask layout that makes Shift-And loads coalesced.
