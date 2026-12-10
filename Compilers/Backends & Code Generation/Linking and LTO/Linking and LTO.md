@@ -572,3 +572,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Executable Loading and Dynamic Linking]] — The run-time half: how the kernel and `ld.so` load what the linker wrote, apply relocations and bind the GOT and PLT.
 - [[Closed-World AOT Compilation]] — Whole-program dead-code removal for Java and .NET, down to classes, fields and virtual methods.
 - [[Virtual and Interface Dispatch]] — Vtable layouts and the devirtualization that LTO type metadata enables, with a worked single-implementation example.
+- [[Function Specialization]] — LLVM turns off its function specializer in the LTO compile step and runs it at link time, where more constant arguments are visible.

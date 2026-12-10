@@ -93,7 +93,7 @@ Which `area` runs? The declared type of `shape` says only "some `Shape`." The re
 
 - **Inline** the call, so every optimization that inlining enables ([[Classic Optimizations]]) stops at the call boundary.
 - **Remove dead code** at the level of whole methods and classes, the key size win in [[Closed-World AOT Compilation]] and [[Linking and LTO]].
-- **Run interprocedural analyses** like [[Escape Analysis]], interprocedural constant propagation or [[Taint Analysis|taint analysis]], which all walk call edges.
+- **Run interprocedural analyses** like [[Escape Analysis]], interprocedural constant propagation (with [[Function Specialization|cloning]] when callers disagree) or [[Taint Analysis|taint analysis]], which all walk call edges.
 - **Answer developer questions** like "who calls this?" or "is this vulnerable library function reachable from my `main`?" (the subject of [[Vulnerability Reachability Analysis]])
 
 The same problem shows up in every language with indirect calls: function pointers in C, closures in ML and JavaScript (the subject of [[Control-Flow Analysis for Higher-Order Programs]]), interface values in Go, and trait objects in Rust. This note focuses on the object-oriented and practical-tooling side; the higher-order-function side is covered there.
