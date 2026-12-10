@@ -304,7 +304,7 @@ Clang reached zero calls the expensive way: its inliner judged the whole functio
 
 *Every LLVM outlining pass hands a set of blocks to `CodeExtractor`, which builds the new function, the call, and the plumbing for values that cross the boundary.*
 
-Its header describes the job as tearing "out a code region, such as an individual loop or a parallel section, into a new function, replacing it with a call to the new function" ([CodeExtractor.cpp](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/CodeExtractor.cpp)). Clients include the partial inliner, hot/cold splitting and the block extractor pass (`extract-blocks` in [PassRegistry.def](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Passes/PassRegistry.def)). The file also names parallel sections as a use, and has an option to pack all arguments into one struct "when converting extracted functions to pthread-based code".
+Its header describes the job as tearing "out a code region, such as an individual loop or a parallel section, into a new function, replacing it with a call to the new function" ([CodeExtractor.cpp](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Transforms/Utils/CodeExtractor.cpp)). OpenMP parallel bodies are cut out the same way (see [[OpenMP Compilation]]). Clients include the partial inliner, hot/cold splitting and the block extractor pass (`extract-blocks` in [PassRegistry.def](https://github.com/llvm/llvm-project/blob/main/llvm/lib/Passes/PassRegistry.def)). The file also names parallel sections as a use, and has an option to pack all arguments into one struct "when converting extracted functions to pthread-based code".
 
 The extractor:
 
@@ -631,3 +631,4 @@ Other current facts:
 - [[Register Allocation]] — Where values live across the new call, and the spills splitting can add.
 - [[ML-Guided Optimization]] — Learned inlining decisions, made per call site.
 - [[Classic Optimizations]] — The scalar passes that lose sight of code once it moves into another function.
+- [[OpenMP Compilation]] — The OpenMPIRBuilder outlines parallel regions with this same CodeExtractor.

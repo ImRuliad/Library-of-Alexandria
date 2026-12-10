@@ -519,3 +519,4 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[Branch Lowering and If-Conversion]] — Scalar if-conversion to cmov and select, and the tree-level if-conversion that exists to help the vectorizer.
 - [[Data Layout Optimization]] — Struct-of-arrays layouts and structure peeling that give the vectorizer unit-stride loads.
 - [[Control-Flow Structurization]] — Partial linearization and GPU structurization of divergent control flow.
+- [[OpenMP Compilation]] — How `omp parallel for` outlines the loop, and the overlap check that outlining can force on the vectorizer.

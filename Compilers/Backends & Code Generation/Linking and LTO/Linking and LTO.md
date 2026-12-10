@@ -575,3 +575,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Function Specialization]] — LLVM turns off its function specializer in the LTO compile step and runs it at link time, where more constant arguments are visible.
 - [[Inlining]] — What cross-module inlining decides once LTO makes callees from other files visible.
 - [[Partial Inlining and Function Outlining]] — Partial inlining and hot/cold splitting, which LLVM runs in the full-LTO post-link pipeline.
+- [[OpenMP Compilation]] — Offload device linking through clang-linker-wrapper, and GPU state machines built at link time.

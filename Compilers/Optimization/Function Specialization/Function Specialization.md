@@ -429,3 +429,4 @@ Open questions:
 - [[Closure Conversion and Defunctionalization]] — Function values compiled to data; defunctionalization replaces calls through function values with a switch over a closed set, another way to remove the indirect call.
 - [[Inlining]] — The alternative to cloning: copying the callee into one caller, and how the two passes share call sites.
 - [[Partial Inlining and Function Outlining]] — Another way to get inlining's benefit without copying the whole callee: inline only its fast path.
+- [[OpenMP Compilation]] — Outlined parallel bodies and the callback edges that let constants reach them.

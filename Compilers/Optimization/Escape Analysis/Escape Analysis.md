@@ -517,7 +517,7 @@ define dso_local noundef i32 @no_capture(i32 noundef returned %0) ... {
 
 Without the fact, `&v` might have been stashed by `use_may_keep`, so `opaque()` could write `v` and the load stays. With it, `v` is provably unreachable from `opaque()`, the store is dead and the function returns its argument. Capture tracking now also distinguishes capturing a pointer's address from capturing its provenance, and alias analysis checks only provenance captures ([Popov, This year in LLVM 2025](https://www.npopov.com/2026/01/31/This-year-in-LLVM-2025.html), paraphrased); [[Pointer and Alias Analysis]] covers that side in depth.
 
-**Heap-to-stack.** The Attributor has an `AAHeapToStack` transformation that turns non-escaping heap allocations into `alloca`s. Its main production use is GPU OpenMP: OpenMPOpt applies it so that runtime "globalization" allocations (`__kmpc_alloc_shared`) can be "replaced with thread-private stack memory" ([Huber, llvm-commits 2021](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20210621/929502.html)). In ordinary C/C++ the default pipeline relies on removal instead, since a C++ `new` usually escapes into a destructor or container.
+**Heap-to-stack.** The Attributor has an `AAHeapToStack` transformation that turns non-escaping heap allocations into `alloca`s. Its main production use is GPU OpenMP (see [[OpenMP Compilation]]): OpenMPOpt applies it so that runtime "globalization" allocations (`__kmpc_alloc_shared`) can be "replaced with thread-private stack memory" ([Huber, llvm-commits 2021](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20210621/929502.html)). In ordinary C/C++ the default pipeline relies on removal instead, since a C++ `new` usually escapes into a destructor or container.
 
 ### JavaScript Engines
 
@@ -688,3 +688,4 @@ quadrantChart
 - [[Data Layout Optimization]] — Struct splitting and peeling, which need the same proof that a type never escapes.
 - [[Existential Specialization]] — Removing an existential's box once its type is known; .NET 9 stack-allocated boxes and Rust `Box<dyn>` elision.
 - [[Inlining]] — Why escape and SROA wins usually arrive only after the callee that took the address is inlined.
+- [[OpenMP Compilation]] — GPU globalization, which OpenMPOpt undoes with heap-to-stack and heap-to-shared.
