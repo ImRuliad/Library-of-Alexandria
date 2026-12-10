@@ -348,4 +348,4 @@ The practical picture: Prometheus and the systems built on its block format (Mim
 - [[Materialized Views and Derived Data]] — Downsampled data and recording rules as derived views.
 - [[Probabilistic Sketches]] — Mergeable histograms stored inside series.
 - [[GPU-Native Columnar Encodings]] — ALP and lightweight encodings decoded on GPUs.
-- [[Distributed Tracing and Sampling]] — Traces linked from metric exemplars (planned).
+- [[Distributed Tracing and Sampling]] — Traces linked from metric exemplars.

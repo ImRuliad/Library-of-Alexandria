@@ -502,3 +502,4 @@ Open problems:
 - [[SSD Interference and Data Placement]] — Flash garbage collection as a tail-latency source, and how data placement reduces it.
 - [[Service Discovery]] — Client-side balancing, subsetting and the endpoint lists hedged requests choose from.
 - [[Metrics Pipelines and Histograms]] — Collecting mergeable latency histograms so fleet percentiles are correct.
+- [[Distributed Tracing and Sampling]] — Traces and critical-path analysis that show which hop made a request slow, and samplers that keep slow requests.

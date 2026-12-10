@@ -494,3 +494,4 @@ Open problems worth tracking:
 - [[Collective Communication]] — How one slow or silent rank stalls a collective, and how tracing finds it.
 - [[Checkpointing]] — The last rung of the mitigation ladder: checkpoint and restart elsewhere.
 - [[SSD Interference and Data Placement]] — SSD garbage collection and shared spare space as a source of slow drives on shared storage.
+- [[Distributed Tracing and Sampling]] — Latency-based tail sampling and retroactive triggers that keep slow-but-successful requests.

@@ -424,3 +424,4 @@ sequenceDiagram
 - [[Checkpointing]] — The fallback when a group cannot shrink and continue.
 - [[Multi-Datacenter Training]] — Site-aware rings and trees, and collectives across WANs.
 - [[Elastic Training and Job Migration]] — Planned: growing and shrinking whole jobs.
+- [[Distributed Tracing and Sampling]] — Request tracing, context propagation and sampling in services; the general form of what Mycroft does for collectives.

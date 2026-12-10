@@ -293,7 +293,7 @@ Downsampled data is a [[Materialized Views and Derived Data|derived view]] of th
 - **Lexicographic sharding.** All of a target's series land on one leaf, so many queries finish on one leaf; the paper lists this as its main lesson. See [[Partitioning]] and [[Auto-Sharding]].
 - **Collection aggregation.** Clients write deltas; leaves bucket them by end time and reduce them (for example, sum). An admission window $T_W = T_D + (\text{TT.now.latest} - \text{TT.now.earliest})$ with $T_D = 10$ s rejects late deltas, using TrueTime bounds ([[Time and Clocks]], [[Clock Synchronization]]). On average 36 input series collapse into one, sometimes over a million, at about 25% of the CPU of the alternative.
 - **Standing queries.** About 95% of queries are standing (alerting and recording); up to 95% of those run entirely inside one zone, which keeps alerting up during partitions.
-- **Distributions with exemplars.** Histogram values can carry an exemplar, such as a trace ID, per bucket, the idea Remote-Write 2.0 now carries.
+- **Distributions with exemplars.** Histogram values can carry an exemplar, such as a trace ID, per bucket, the idea Remote-Write 2.0 now carries (see [[Distributed Tracing and Sampling]]).
 
 ## ***Where It Is Now***
 ---
@@ -352,3 +352,4 @@ Downsampled data is a [[Materialized Views and Derived Data|derived view]] of th
 - [[Materialized Views and Derived Data]] — Recording rules and downsampled data as derived views.
 - [[Time and Clocks]] and [[Clock Synchronization]] — TrueTime bounds in Monarch's admission window.
 - [[Reliability Patterns]] — Retries with backoff and idempotent receivers.
+- [[Distributed Tracing and Sampling]] — Exemplars that link a histogram bucket to a trace, and how trace sampling decides which traces exist to link to.
