@@ -331,7 +331,7 @@ Bootstrapping and DDC complement each other. A short audited chain gives you a t
 
 **Rebuilding at scale.** Google's OSS Rebuild (July 2025) rebuilds PyPI, npm and crates.io packages and attaches SLSA Build Level 3 provenance, comparing normalized artifacts rather than bytes ([Google](https://blog.google/security/introducing-oss-rebuild-open-source/)). A 2026 paper, "No Snake Oil", measured how far that is from bitwise: of 12,180 PyPI releases, only 19.1% of OSS Rebuild's rebuilds were byte-identical, though its `daleq4py` tool established equivalence for 78.9% ([report, July 2026](https://reproducible-builds.org/reports/2026-07/)).
 
-**Research directions (2026).** Attestable build chains that verify a build from observed file accesses without rebuilding; consumer-side reproduction to check SBOMs; aligning released packages with their version-control commits (VCAligner) ([June](https://reproducible-builds.org/reports/2026-06/), [July](https://reproducible-builds.org/reports/2026-07/) reports).
+**Research directions (2026).** Attestable build chains that verify a build from observed file accesses without rebuilding; consumer-side reproduction to check SBOMs (the inventory that [[Vulnerability Databases and VEX|vulnerability matching and VEX]] depend on); aligning released packages with their version-control commits (VCAligner) ([June](https://reproducible-builds.org/reports/2026-06/), [July](https://reproducible-builds.org/reports/2026-07/) reports).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -400,6 +400,7 @@ Open problems:
 - [[Verified Compilers]] — CakeML's bootstrap inside a proof assistant, a different answer to trusting the compiler.
 - [[Compiler Testing and Fuzzing]] — Differential testing across compilers, the same "diverse implementations" idea as DDC.
 - [[Vulnerability Reachability Analysis]] — The other supply-chain question: whether shipped code can reach a known-vulnerable dependency function.
+- [[Vulnerability Databases and VEX]] — Advisory data and "not affected" statements, which only mean something if they are tied to the artifact actually shipped.
 - [[Floating-Point Semantics]] — Reproducible *program results*, a neighbouring problem with different causes.
 - [[Incremental Computation]] — Early cutoff depends on unchanged inputs producing unchanged outputs.
 - [[LLVM]] — Reverse-iteration builds and ordered containers for deterministic codegen.
