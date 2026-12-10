@@ -452,3 +452,4 @@ Code and math corpora sit beside these: The Stack v2 (Feb 2024) was built with S
 - [[Transformer]] — The architecture all of this data trains.
 - [[LLM Evaluation and Benchmarks]] — Contamination, decontamination and how leaked test sets show up in scores.
 - [[Multimodal Models]] — How image, video and audio tokens enter pretraining, and when to add them.
+- [[Vision Encoders and Contrastive Pretraining]] — Image-text crawls (WIT, LAION, WebLI) and curation (DataComp, MetaCLIP) for vision encoders.

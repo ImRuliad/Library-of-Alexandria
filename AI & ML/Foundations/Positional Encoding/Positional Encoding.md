@@ -361,3 +361,4 @@ Open problems:
 - [[Tokenization and Embeddings]] — The embeddings that sinusoidal and learned positions were added to.
 - [[State Space Models]] — Order-aware by construction, so hybrids with them often need no explicit positions.
 - [[Multimodal Models]] — M-RoPE and interleaved MRoPE: rotary positions split into time, height and width.
+- [[Vision Encoders and Contrastive Pretraining]] — 2D RoPE and resized learned grids for native-resolution image encoders.

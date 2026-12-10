@@ -124,7 +124,7 @@ Models pick option 2. In Gemma 7B, the BOS token's value vector has the smallest
 
 Under a causal mask, token $i$ sees only tokens $1..i$. The first token is the only one that **every** query can see, so it is the one dependable parking spot. Xiao et al. make the same point: "initial tokens are visible to all subsequent tokens". Experiments confirm position, not content, decides. On Llama-2-13B with a 1,024-token cache, a pure sliding window scores perplexity 5158.07, keeping the first 4 tokens gives 5.40, and replacing those 4 tokens with line breaks still gives 5.60 ([Xiao et al., 2023](https://arxiv.org/html/2309.17453)). Likewise, in 120M-parameter models trained with BOS always at position one, the sink metric is 90.84% with BOS present and 0.05% when BOS is removed at inference, while loss jumps from 2.69 to 7.56 ([Barbero et al., 2025](https://arxiv.org/html/2504.02732v4)). Without a fixed BOS, whatever token sits first becomes the sink.
 
-The same thing happens in vision. ViTs have no "first token" that matters, so they repurpose low-information background patches as high-norm scratch tokens; adding a few extra "register" tokens gives them a proper place for this and cleans up attention maps ([Darcet et al., 2023](https://arxiv.org/abs/2309.16588)).
+The same thing happens in vision. [[Vision Encoders and Contrastive Pretraining|ViTs]] have no "first token" that matters, so they repurpose low-information background patches as high-norm scratch tokens; adding a few extra "register" tokens gives them a proper place for this and cleans up attention maps ([Darcet et al., 2023](https://arxiv.org/abs/2309.16588)).
 
 #### **Massive Activations**
 
@@ -386,3 +386,4 @@ The pairing is not an accident. A 128-token window has very few tokens to park o
 - [[Residual Stream and Normalization]] — A head "does nothing" by adding zero; pre-norm couples sinks and massive activations.
 - [[FlashAttention]] — Where the sink logit has to be folded into the log-sum-exp.
 - [[Transformer]] — The architecture all of this lives in.
+- [[Vision Encoders and Contrastive Pretraining]] — ViT registers in the context of how vision encoders are built and trained.

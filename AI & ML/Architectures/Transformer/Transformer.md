@@ -161,7 +161,7 @@ timeline
 | 2020 | Scaling laws: loss falls as a power law in parameters, data and compute. | A reason to build much bigger models (see [[Scaling Laws]]). | [Kaplan et al.](https://arxiv.org/abs/2001.08361) |
 | 2020 | GPT-3: 175B parameters, in-context learning. | Prompting instead of fine-tuning. | [Brown et al.](https://arxiv.org/abs/2005.14165) |
 | 2020 | Pre-LN analysis: post-norm puts large gradients near the output, so it needs warmup; pre-norm doesn't. | Explained why pre-norm trains more easily. | [Xiong et al.](https://arxiv.org/abs/2002.04745) |
-| 2020 | ViT: cut an image into patches and treat them as tokens. | Transformers took over vision too. | [Dosovitskiy et al.](https://arxiv.org/abs/2010.11929) |
+| 2020 | ViT: cut an image into patches and treat them as tokens ([[Vision Encoders and Contrastive Pretraining]]). | Transformers took over vision too. | [Dosovitskiy et al.](https://arxiv.org/abs/2010.11929) |
 | 2023 | LLaMA: pre-norm RMSNorm, SwiGLU, RoPE. | The recipe nearly every open model copied. | [Touvron et al.](https://arxiv.org/abs/2302.13971) |
 | 2024 to 2026 | MoE FFNs, GQA/MLA/sparse attention, QK-norm, new residual wiring, looping. | Cheaper serving and more capacity per FLOP (see [[#Where It Is Now\|Where It Is Now]]). | [Raschka](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison) |
 
@@ -412,3 +412,4 @@ Open problems worth tracking:
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill vs generation for a Transformer, from How to Scale Your Model.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why Transformer decoding is memory-bound.
 - [[Multimodal Models]] — One Transformer over text, image patches and audio codec tokens.
+- [[Vision Encoders and Contrastive Pretraining]] — ViT, the Transformer encoder over image patches, and how it is pretrained.

@@ -441,3 +441,4 @@ The October 2026 scaling study (East China Normal and Fudan, 200M to 3B) gives t
 - [[Mixture of Experts]] — DeepSeek-V3 config used here for its 129,280-entry vocabulary; MoE models still pay full embedding cost.
 - [[GPU Tokenization for LLMs]] — Running BPE and WordPiece on the GPU, and why tokenization now matters for TTFT.
 - [[Multimodal Models]] — Patch and audio-codec embeddings, the non-text counterparts of token embeddings.
+- [[Vision Encoders and Contrastive Pretraining]] — Patch embedding, the image counterpart of a token embedding table.
