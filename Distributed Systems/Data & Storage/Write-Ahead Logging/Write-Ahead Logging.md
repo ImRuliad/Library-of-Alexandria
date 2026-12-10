@@ -523,3 +523,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Databases on Object Storage]] — Commit-point designs on object storage, and logging to S3 Express One Zone.
 - [[Checkpointing]] — Checkpoint/restart for distributed jobs: consistent cuts, interval math and multi-tier saves.
 - [[Crash Consistency]] — What fsync and rename actually promise, untorn writes (RWF_ATOMIC), and testing recovery against every crash state.
+- [[Persistent Memory Crash Consistency]] — Undo, redo and log-structured commits on byte-addressable memory, where a cache-line flush and a fence replace fsync.

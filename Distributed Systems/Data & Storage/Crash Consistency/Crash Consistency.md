@@ -363,6 +363,7 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Simulated disks that lose and tear writes.
 - [[Formal Methods in Practice]] — Proving recovery correct.
 - [[Partial Failure in Shared Memory]] — Crash consistency for CXL and RDMA shared memory.
+- [[Persistent Memory Crash Consistency]] — The byte-addressable version: flushes and fences instead of fsync, PM file systems, and the PoWER and Chipmunk work.
 - [[Zonal Isolation and Cell-Based Architecture]] — Separate power domains so replicas don't fail together.
 - [[Durability Modeling]] — Planned: correlated failures and what they do to durability.
 - [[File Systems]] — Journaling, fsck and the OS side of crash consistency.

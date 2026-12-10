@@ -32,7 +32,7 @@ sources:
   - https://kernel.org/doc/html/latest/locking/robust-futex-ABI.html
   - https://www.cs.utexas.edu/~vijay/slides/pasha-slides.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -162,7 +162,7 @@ timeline
 ```
 
 - **RDMA came first.** FaRM ran transactions with one-sided RDMA and could not let a server check its own lease, so it relied on 10 ms leases plus precise membership committed in ZooKeeper (details in [[RDMA and Datacenter Transports]]). Fully disaggregated memory removed the server CPU entirely, and FUSEE (2023) and rTX (2023) had to recover *clients* that died mid-operation inside the memory pool.
-- **CXL brought it to loads and stores.** CXL-SHM (2023) was the first CXL system built around partial failure. The Xu et al. position paper framed CXL shared memory as "barely distributed and almost persistent": it fails like a distributed system and needs crash consistency like [[Write-Ahead Logging|persistent memory]] ([Xu et al.](https://arxiv.org/html/2405.19626v2)).
+- **CXL brought it to loads and stores.** CXL-SHM (2023) was the first CXL system built around partial failure. The Xu et al. position paper framed CXL shared memory as "barely distributed and almost persistent": it fails like a distributed system and needs crash consistency like [[Persistent Memory Crash Consistency|persistent memory]] ([Xu et al.](https://arxiv.org/html/2405.19626v2)).
 - **Then the pieces.** Lupin (2024) added recoverable locks and failure detection for a whole pod; 2026 added an allocator (cxlalloc), kernel help (AEP), a formal model (CXL0) and a hardware proposal (DIKTAMO).
 
 ## ***How It Works***
@@ -240,7 +240,7 @@ The cheapest recovery is none. Three ways to arrange that:
 
 A host crash destroys dirty cache lines that never reached memory. Two approaches:
 
-- **Software: flush before you call it done.** CXL0 gives this a formal shape. Stores differ in where they complete: an **LStore** at the local cache, an **RStore** at the owner's cache or memory, an **MStore** "only after reaching physical memory." **RFlush** "writes back a cache line to the corresponding main memory." Under partial crashes "a stored value may be lost due to a crash if it has not reached remote persistent memory," so a remote machine's crash can change what a local program observes, something single-machine persistence models never allow. The authors adapt the FliT transformation so any linearizable object becomes durably linearizable under CXL0 by using RFlush for every flush ([CXL0](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf)). Today's hosts can't issue RStore or LFlush ([CXL0 full version](https://arxiv.org/html/2407.16300v3)), so the strongest tools are not all available yet.
+- **Software: flush before you call it done.** CXL0 gives this a formal shape. Stores differ in where they complete: an **LStore** at the local cache, an **RStore** at the owner's cache or memory, an **MStore** "only after reaching physical memory." **RFlush** "writes back a cache line to the corresponding main memory." Under partial crashes "a stored value may be lost due to a crash if it has not reached remote persistent memory," so a remote machine's crash can change what a local program observes, something single-machine persistence models (see [[Persistent Memory Crash Consistency]]) never allow. The authors adapt the FliT transformation so any linearizable object becomes durably linearizable under CXL0 by using RFlush for every flush ([CXL0](https://www.cs.tau.ac.il/~orilahav/papers/asplos26.pdf)). Today's hosts can't issue RStore or LFlush ([CXL0 full version](https://arxiv.org/html/2407.16300v3)), so the strongest tools are not all available yet.
 - **Hardware: replicate the write.** DIKTAMO extends CXL's coherence protocol so each remote write also goes to a few replica nodes' hardware logging units; "the original write cannot commit until the Logging Units in all the replicas are updated." After a CPU crash, a software protocol pauses the cluster, removes the dead node from sharer lists and rebuilds the latest committed value of each line it owned. In simulation (16 compute nodes, 16 memory nodes) it runs about 30% slower than a non-resilient write-back baseline and 2.82x faster than write-through ([DIKTAMO](https://www.arxiv.org/pdf/2602.08271)). The authors note that "the CXL specification does not consider processor failures": CXL's reliability features isolate failed links, switches and devices, not crashed CPUs.
 
 ### Leases on the Load-Store Path
@@ -355,3 +355,4 @@ Numbers worth comparing:
 - [[Reference Counting and Reuse]] — Reference counting in language runtimes, the single-process cousin of CXL-SHM's crash-safe counts (Compilers).
 - [[CXL and Memory Tiering]] — CXL devices and memory tiering on one host (Operating Systems).
 - [[Shared Logs]] — Borges beside CORFU, Delos and Scalog, the designs it builds on.
+- [[Persistent Memory Crash Consistency]] — The single-machine case: flushes, fences, persistency models and PM bug finders.

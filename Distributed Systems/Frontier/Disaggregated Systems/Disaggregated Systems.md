@@ -42,7 +42,7 @@ sources:
   - https://arxiv.org/abs/2407.00079
   - https://developer.nvidia.com/blog/nvidia-dynamo-1-production-ready/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -496,3 +496,4 @@ Open problems worth tracking:
 - [[Serverless Databases]] — What the compute/storage split buys: in-place autoscaling, scale to zero and branching.
 - [[KV Cache Serving as a Distributed Cache]] — The pooled KV tier as a page server: Mooncake Store, tiers, and cache-aware routing across engines.
 - [[Learned Indexes]] — Client-side models that compute where a key lives in remote memory (XStore, ROLEX), saving RDMA round trips.
+- [[Persistent Memory Crash Consistency]] — Persistence for memory that sits outside the host: flush rules, CXL Global Persistent Flush and persistence domains that span switches.

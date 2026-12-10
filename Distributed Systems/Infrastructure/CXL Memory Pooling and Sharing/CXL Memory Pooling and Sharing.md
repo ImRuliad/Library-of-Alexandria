@@ -40,7 +40,7 @@ sources:
   - https://huilucs.github.io/pubs/aep.pdf
   - https://futurumgroup.com/insights/marvell-scales-ai-memory-to-48tb-behind-a-single-cxl-switch-at-fms-2026/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -380,3 +380,4 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 - [[GPU Cluster Infrastructure]] — Where CXL pools are pitched as a KV cache tier.
 - [[Shared Logs]] — Shared-log designs, including Borges on a CXL device.
 - [[Memory Hotplug and virtio-mem]] — How a Linux host onlines and offlines CXL capacity (Operating Systems).
+- [[Persistent Memory Crash Consistency]] — Persistence on CXL devices: Global Persistent Flush, dirty-shutdown counts and the flush rules from Optane.
