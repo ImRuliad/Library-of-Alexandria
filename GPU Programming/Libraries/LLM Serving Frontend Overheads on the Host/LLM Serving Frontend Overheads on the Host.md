@@ -9,7 +9,7 @@ tags:
   - vllm
   - sglang
   - dynamo
-status: draft
+status: complete
 sources:
   - https://vllm.ai/blog/2024-09-05-perf-update
   - https://vllm.ai/blog/2025-01-27-v1-alpha-release
@@ -23,6 +23,7 @@ sources:
   - https://docs.sglang.io/docs/advanced_features/server_arguments
   - https://nvidia.github.io/TensorRT-LLM/1.2.1/torch/features/overlap_scheduler.html
   - https://docs.rs/crate/dynamo-llm/1.0.0/source/README.md
+  - https://docs.rs/crate/dynamo-llm/1.0.2/source/src/tokenizers.rs
   - https://docs.nvidia.com/dynamo/latest/components/frontend
   - https://docs.nvidia.com/dynamo/components/frontend/tokenizer
   - https://docs.nvidia.com/dynamo/v1.1.0/user-guides/chat-processors
@@ -36,7 +37,7 @@ sources:
   - https://andyluo7.github.io/llm/amd/mi300x/vllm/lmcache/performance/2026/05/14/cpu-gpu-codesign-agentic-inference-mi300x/
   - https://deepsystems.substack.com/p/the-preprocessing-barrier-in-llms
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -291,9 +292,9 @@ The data structure around the hashes matters as much as the hash: vLLM V1 keeps 
 
 Turning generated IDs back into text looks trivial and isn't, because one token is not one character:
 
-- **Partial UTF-8.** Byte-level BPE can emit half of a multi-byte character; decoding it alone gives a replacement character `�`. Incremental detokenizers decode a small window of recent tokens and hold back output until the bytes form complete characters.
-- **Context-dependent spaces.** SentencePiece-style tokenizers attach a leading space marker that decodes differently at the start of a string, so the window must include some earlier tokens.
-- **Stop strings.** A user stop string like `"\n\nUser:"` can span several tokens, so text that might be the start of a stop string must be held back until it is confirmed or ruled out.
+- **Partial UTF-8.** Byte-level BPE can emit half of a multi-byte character; decoding it alone gives a replacement character `�`. Incremental detokenizers keep two offsets into the token list, decode the window from `prefix_offset` to `read_offset` and again to the end, and emit only the new suffix, holding it back while it still ends in `�`. Dynamo's Rust `DecodeStream` does exactly this and notes that decoders "must" convert lossily because the step "relies on the replacement character to detect incomplete" sequences ([dynamo-llm `tokenizers.rs`](https://docs.rs/crate/dynamo-llm/1.0.2/source/src/tokenizers.rs)).
+- **Context-dependent spaces.** SentencePiece-style tokenizers attach a leading space marker that decodes differently at the start of a string, so the window must include some earlier tokens; Dynamo starts `prefix_offset` a few tokens before the end of the prompt for this reason.
+- **Stop strings.** A user stop string like `"\n\nUser:"` can span several tokens, so text that might be the start of a stop string must be held back until it is confirmed or ruled out. Dynamo calls this a text "jail": matching text "is held until either a match or a divergence", a matched hidden stop string is dropped, and a divergence releases the held text.
 
 This runs per generated token per request, so its cost scales with output throughput, not with the GPU. vLLM V1 moved it out of the engine loop into the frontend process ([vLLM V1](https://vllm.ai/blog/2025-01-27-v1-alpha-release)), and SGLang runs a separate DetokenizerManager. Two measured edge costs:
 
@@ -395,7 +396,7 @@ Open problems:
 - [vLLM architecture overview](https://docs.vllm.ai/en/latest/design/arch_overview/), [prefix caching design](https://docs.vllm.ai/en/latest/design/prefix_caching/), [scheduler config](https://docs.vllm.ai/en/latest/api/vllm/config/scheduler/).
 - [SGLang v0.4](https://www.lmsys.org/blog/2024-12-04-sglang-v0-4): LMSYS, Dec 2024. Zero-overhead batch scheduler. [SGLang server arguments](https://docs.sglang.io/docs/advanced_features/server_arguments).
 - [TensorRT-LLM overlap scheduler](https://nvidia.github.io/TensorRT-LLM/1.2.1/torch/features/overlap_scheduler.html): NVIDIA.
-- [dynamo-llm README](https://docs.rs/crate/dynamo-llm/1.0.0/source/README.md), [Dynamo frontend](https://docs.nvidia.com/dynamo/latest/components/frontend), [tokenizer backends](https://docs.nvidia.com/dynamo/components/frontend/tokenizer), [chat processors](https://docs.nvidia.com/dynamo/v1.1.0/user-guides/chat-processors): NVIDIA.
+- [dynamo-llm README](https://docs.rs/crate/dynamo-llm/1.0.0/source/README.md), [dynamo-llm `tokenizers.rs`](https://docs.rs/crate/dynamo-llm/1.0.2/source/src/tokenizers.rs) (incremental detokenizer and stop-string jail), [Dynamo frontend](https://docs.nvidia.com/dynamo/latest/components/frontend), [tokenizer backends](https://docs.nvidia.com/dynamo/components/frontend/tokenizer), [chat processors](https://docs.nvidia.com/dynamo/v1.1.0/user-guides/chat-processors): NVIDIA.
 
 **Papers**
 - [Characterizing CPU-Induced Slowdowns in Multi-GPU LLM Inference](https://arxiv.org/html/2603.22774v3): Chung, Jia, Jezghani, Kim, Georgia Tech, 2026 (v3 Aug 2026).
