@@ -496,3 +496,4 @@ Barrière and Pit-Claudel (PLDI 2024) found that JavaScript's semantics for null
 - [[Program Synthesis]] — FlashFill-style string synthesis targets regex-like token languages.
 - [[Software Fault Isolation]] — Regex JITs compile untrusted input to machine code, the same threat model SFI addresses.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — A compiled regex is the interpreter specialized to one pattern.
+- [[Jump Threading]] — DFA jump threading, the compiler pass that turns switch-based state machines into direct jumps.

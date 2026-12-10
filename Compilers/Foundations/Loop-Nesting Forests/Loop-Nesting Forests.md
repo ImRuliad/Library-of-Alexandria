@@ -405,7 +405,7 @@ cycle B:        [1 .......... 3)   entries: B
 - [[GPU Kernel Compilers]] — GPU backends need every cycle, reducible or not, for divergence and structurization.
 - [[Control-Flow Structurization]] — Structurizers that consume cycle forests after irreducibility is fixed.
 - [[Control Dependence and Program Dependence Graphs]] — Planned: Steensgaard's loop definition came from sequentializing PDGs.
-- [[Jump Threading]] — Planned: the optimization that most often creates irreducible cycles.
+- [[Jump Threading]] — The optimization that most often creates irreducible cycles.
 - [[Sea of Nodes]] — Click's global code motion uses loop nesting depth to place nodes.
 - [[Translation Validation]] — Alive2 unrolls loops found by Tarjan-Havlak loop analysis.
 - [[Compiler Benchmarking Methodology]] — Hundt's Havlak benchmark as a cross-language performance test.

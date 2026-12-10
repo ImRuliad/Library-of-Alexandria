@@ -550,7 +550,7 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Instruction Selection]] — Where `select` becomes `cmov`/`csel` and switches become jump tables in SelectionDAG.
 - [[Microarchitectural Performance Models]] — Misprediction penalties and latencies that the cost models read.
 - [[Classic Optimizations]] — SimplifyCFG, which forms selects and turns switches into lookup tables.
-- [[Jump Threading]] — Planned: the other way to remove branches, by duplicating paths, including state-machine switches.
+- [[Jump Threading]] — The other way to remove branches, by duplicating paths, including state-machine switches.
 - [[SSA Form]] — Phi nodes and their data-flow twin, `select`.
 - [[Vectorization]] — Tree-level if-conversion exists to make conditional loops vectorizable.
 - [[Instruction Scheduling]] — Straight-line code after if-conversion gives the scheduler more freedom.

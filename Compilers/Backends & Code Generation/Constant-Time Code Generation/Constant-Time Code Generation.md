@@ -453,7 +453,7 @@ flowchart LR
 - [[Instruction Selection]] — Where per-target `ct.select` lowering and DIT/Zkt instruction subsets apply.
 - [[Classic Optimizations]] — InstCombine and SimplifyCFG, which turn masks into selects.
 - [[Loop Optimizations]] — Loop unswitching, one of the main culprits.
-- [[Jump Threading]] — Planned: GCC's jump threading and path splitting introduce secret-dependent paths.
+- [[Jump Threading]] — GCC's jump threading and path splitting introduce secret-dependent paths.
 - [[Vectorization]] — Sometimes has to be disabled for constant-time RSA.
 - [[Undefined Behavior and Compiler Semantics]] — Range facts that let the optimizer collapse a mask.
 - [[Verified Compilers]] — CompCert's constant-time-preserving variant.
