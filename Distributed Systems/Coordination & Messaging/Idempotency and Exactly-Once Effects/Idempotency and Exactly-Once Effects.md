@@ -203,7 +203,7 @@ timeline
 ```
 
 - **The principle (1984).** The end-to-end paper, first presented in 1981 and revised for *ACM TOCS* in November 1984, named duplicate suppression as something only the application can finish ([Saltzer, Reed, Clark](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt)).
-- **Naming it for services (2012 to 2013).** Pat Helland's essay "Idempotence Is Not a Medical Condition" ran in ACM Queue and *Communications of the ACM* in 2012; he returned to the theme in "The I's Have It", where "it's OK to do work more than once" rests on knowing "the identity of the operation" ([CIDR 2019](https://mail.vldb.org/cidrdb/papers/2019/cidr2019_161.pdf)). Ramalingam and Vaswani made it a correctness criterion: "Ensuring correctness in such an environment requires distributed services and applications to be idempotent", and proposed "a monad that automatically ensures failfree idempotence" ([POPL 2013](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/popl38-ramalingam.pdf)).
+- **Naming it for services (2012 to 2013).** Pat Helland's essay "Idempotence Is Not a Medical Condition" ran in ACM Queue (vol. 10, no. 4, April 2012) and was reprinted in *Communications of the ACM* in May 2012; he returned to the theme in "The I's Have It", where "it's OK to do work more than once" rests on knowing "the identity of the operation" ([CIDR 2019](https://mail.vldb.org/cidrdb/papers/2019/cidr2019_161.pdf)). Ramalingam and Vaswani made it a correctness criterion: "Ensuring correctness in such an environment requires distributed services and applications to be idempotent", and proposed "a monad that automatically ensures failfree idempotence" ([POPL 2013](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/popl38-ramalingam.pdf)).
 - **The delivery debate (2014 to 2015).** As brokers began advertising exactly-once, Brooker and Treat set out the distinction this note relies on: delivery is at-most-once or at-least-once, and exactly-once is achieved "by faking it" with idempotence ([Treat](https://bravenewgeek.com/you-cannot-have-exactly-once-delivery/); [Brooker](https://brooker.co.za/blog/2014/11/15/exactly-once/)).
 - **Payments make keys mainstream (2017).** Stripe's February 2017 post described the three failure cases and the `Idempotency-Key` header with backoff and jitter ([Leach, 2017](https://stripe.com/gb/blog/idempotency)); the October 2017 follow-up showed how to build Stripe-like keys on Postgres with atomic phases and recovery points ([Leach, 2017](https://brandur.org/idempotency-keys)). The same year Kafka added producer IDs with per-partition sequence numbers and transactions ([KIP-98](https://cwiki.apache.org/confluence/display/KAFKA/KIP-98+-+Exactly+Once+Delivery+and+Transactional+Messaging); [Mehta and Gustafson, 2017](https://www.confluent.io/blog/transactions-apache-kafka/)); see [[Logs and Streaming#Idempotent Producer and Transactions|Idempotent Producer and Transactions]].
 - **Standardizing (2020 onward).** An individual draft for an `Idempotency-Key` HTTP header appeared in November 2020 and became the HTTPAPI working group draft on July 1, 2021 ([datatracker history](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/history/)). Google Pub/Sub made exactly-once delivery generally available "within a cloud region" in December 2022 ([Google Cloud, Dec 2022](https://cloud.google.com/blog/products/data-analytics/cloud-pub-sub-exactly-once-delivery-feature-is-now-ga)).
@@ -262,13 +262,15 @@ Brandur Leach's Postgres design ([2017](https://brandur.org/idempotency-keys)):
 
 ```mermaid
 flowchart LR
-    S([started]) -->|"txn 1: create ride row"| R1[ride_created]
-    R1 -->|"foreign call: charge card, keyed by the ride"| R2[charge_created]
-    R2 -->|"txn 2: store charge id, stage follow-up job"| F([finished, response stored])
+    S([started]) -->|"txn: create ride + audit record"| R1[ride_created]
+    R1 -->|"foreign call: charge card; txn: store charge id"| R2[charge_created]
+    R2 -->|"txn: stage send_ride_receipt job, store response"| F([finished])
     R1 -.->|"crash here: retry resumes at ride_created"| R1
 ```
 
-The foreign call itself must be idempotent too: the charge is sent with its own key derived from the ride, so resuming at `ride_created` after a crash during the charge does not charge twice. Idempotency composes only if every hop carries a key.
+*The four recovery points of Brandur's Rocket Rides example ([Leach, 2017](https://brandur.org/idempotency-keys)).*
+
+The foreign call itself has to be idempotent too: if the charge request carries its own key (for example one derived from the ride), resuming at `ride_created` after a crash during the charge does not charge twice. Idempotency composes only if every hop carries a key.
 
 ### Uniqueness Constraints and Inbox Tables
 
@@ -358,6 +360,7 @@ Stripe also warns to "Avoid using sensitive data (for example, email addresses o
 *The principle (Saltzer, Helland), the HTTP and payments references (IETF draft, Stripe, AWS), and the broker docs that state each system's window.*
 
 **Foundations**
+- [Helland, "Idempotence Is Not a Medical Condition" (ACM Queue, April 2012; CACM, May 2012)](https://cacm.acm.org/magazines/2012/5/148570-idempotence-is-not-a-medical-condition/fulltext): the case that every receiver of at-least-once messages must be idempotent (not fetched for this note).
 - [Saltzer, Reed, Clark, "End-to-End Arguments in System Design" (TOCS 1984)](https://web.mit.edu/Saltzer/www/publications/endtoend/endtoend.txt): duplicate message suppression as an end-to-end function.
 - [Helland, "The I's Have It" (CIDR 2019)](https://mail.vldb.org/cidrdb/papers/2019/cidr2019_161.pdf): identity, immutability, idempotence and interchangeability; the bank-check window.
 - [Ramalingam and Vaswani, "Fault Tolerance via Idempotence" (POPL 2013)](https://microsoft.com/en-us/research/wp-content/uploads/2016/02/popl38-ramalingam.pdf): idempotence as a correctness criterion and a monad that enforces it.
