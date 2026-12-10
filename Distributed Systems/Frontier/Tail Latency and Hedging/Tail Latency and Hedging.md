@@ -381,7 +381,7 @@ Writes are harder but, as Dean and Barroso note, often more tail-tolerant alread
 
 - **Coordinated omission.** A load generator that waits for each response before sending the next stops sending during a stall, so the stall shows up as one slow sample instead of hundreds. Gil Tene named this in 2013 using a logging benchmark where calls that froze for about 536 ms each hid roughly 535 expected samples, making the published p99.99 far too low ([mechanical-sympathy](https://groups.google.com/g/mechanical-sympathy/c/icNZJejUHfE)). It is the measurement side of the open-versus-closed distinction in [[Queueing Theory for Systems#Open vs Closed Systems|Queueing Theory for Systems]].
 - **Measure end to end, for the calls users actually make.** Brooker's model (99% of calls at 10 ms, 1% at 100 ms) shows a 10-way fan-out hitting the slow mode about 10% of the time, and he recommends tracking high percentiles and end-to-end latency for common client paths rather than one summary statistic ([Brooker, 2021](https://brooker.co.za/blog/2021/04/19/latency/)).
-- **Merge distributions, not percentiles.** Per-host p99s can't be averaged into a fleet p99; keep histograms or quantile sketches (HdrHistogram, DDSketch) and merge those. See [[Probabilistic Sketches]]; planned: [[Load Testing and Benchmarking]].
+- **Merge distributions, not percentiles.** Per-host p99s can't be averaged into a fleet p99; keep histograms or quantile sketches (HdrHistogram, DDSketch) and merge those. See [[Probabilistic Sketches]] and [[Metrics Pipelines and Histograms]]; planned: [[Load Testing and Benchmarking]].
 
 ## ***Where It Is Now***
 ---
@@ -501,3 +501,4 @@ Open problems:
 - [[Asynchronous Consensus]] — QuePaxa applies hedging to consensus: backup proposers start after a delay instead of waiting on a timeout.
 - [[SSD Interference and Data Placement]] — Flash garbage collection as a tail-latency source, and how data placement reduces it.
 - [[Service Discovery]] — Client-side balancing, subsetting and the endpoint lists hedged requests choose from.
+- [[Metrics Pipelines and Histograms]] — Collecting mergeable latency histograms so fleet percentiles are correct.

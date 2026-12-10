@@ -273,7 +273,7 @@ Memory is the hard dimension here too. PostgreSQL can't resize shared buffers wi
 
 **The proxy.** One IP serves many tenants. The proxy reads the tenant from the PostgreSQL startup message, balances across the tenant's SQL nodes by least connections, wakes suspended tenants, and migrates idle sessions off draining nodes by serializing them and handing the new node a revival token, so clients don't re-authenticate ([Swenson et al., §4.2.2, §4.2.4](https://upenn.ferric.systems/dbscholar/sigmod_papers/2025/3722212.3724432.pdf)). Under 1% of proxied connections are migrated per day.
 
-**The autoscaler.** Metrics are scraped directly every 3 seconds, which replaced a Prometheus pipeline with 20 to 30 s reaction times ([§4.2.3](https://upenn.ferric.systems/dbscholar/sigmod_papers/2025/3722212.3724432.pdf)). The target is
+**The autoscaler.** Metrics are scraped directly every 3 seconds, which replaced a [[Metrics Pipelines and Histograms|Prometheus pipeline]] with 20 to 30 s reaction times ([§4.2.3](https://upenn.ferric.systems/dbscholar/sigmod_papers/2025/3722212.3724432.pdf)). The target is
 
 $$\text{target vCPU} = \max\big(4 \times \text{avg}_{5\text{min}},\ 1.33 \times \text{peak}_{5\text{min}}\big)$$
 

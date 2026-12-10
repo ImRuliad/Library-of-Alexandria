@@ -249,3 +249,4 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 - [[Gray and Fail-Slow Failures]] — Slow components that drag performance without failing.
 - [[Compiler Benchmarking Methodology]] — Noise control, instruction counts and change points in benchmark CI.
 - [[eBPF Whole-System Profilers]] and [[Sampling Profilers and Safepoint Bias]] — The profilers that produce per-function cost data.
+- [[Metrics Pipelines and Histograms]] — The pipelines that collect and store the time series these detectors read.

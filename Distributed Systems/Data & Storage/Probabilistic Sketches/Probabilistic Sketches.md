@@ -83,7 +83,7 @@ Three everyday questions look like simple aggregates but are not:
 | Requests for key `k` | A hash map from key to count | Memory grows with the number of distinct keys | Counts add, but you need every key on every node |
 | p99 latency | Keep every sample and sort | Memory grows with the number of requests | Two hosts' p99s cannot be averaged into the fleet's p99 |
 
-The cross-node column is the distributed-systems problem. A query engine scans [[Partitioning|partitions]] in parallel, a [[Stream Processing|stream processor]] aggregates per window and per worker, a metrics pipeline collects per-host data, and a [[Materialized Views and Derived Data|materialized view]] stores per-day results to be rolled up into per-week ones. Each of these computes partial results somewhere and combines them elsewhere. Sums and counts combine; distinct counts and percentiles do not.
+The cross-node column is the distributed-systems problem. A query engine scans [[Partitioning|partitions]] in parallel, a [[Stream Processing|stream processor]] aggregates per window and per worker, a [[Metrics Pipelines and Histograms|metrics pipeline]] collects per-host data, and a [[Materialized Views and Derived Data|materialized view]] stores per-day results to be rolled up into per-week ones. Each of these computes partial results somewhere and combines them elsewhere. Sums and counts combine; distinct counts and percentiles do not.
 
 Google's PowerDrill team described the cost of doing this exactly: some count-distinct queries "historically could not be computed" because they ran out of memory, and about 100 queries a day had answers above one billion ([Heule et al., EDBT 2013, via The Morning Paper](https://blog.acolyer.org/2016/03/17/hyperloglog-in-practice-algorithmic-engineering-of-a-state-of-the-art-cardinality-estimation-algorithm/)).
 
@@ -296,7 +296,7 @@ $$
 
 Both 100 ms and 101 ms come back as 100.49 ms, within 1% of each. Bucket boundaries depend only on $\gamma$, so two hosts' sketches merge by adding counts per bucket index. The paper reports that 2,048 buckets at $\alpha = 1\%$ cover 80 microseconds to one year, and merges take about 10 µs or less.
 
-**Exponential histograms in metrics.** Prometheus native histograms and OpenTelemetry exponential histograms use the same idea: bucket boundaries at powers of $2^{2^{-n}}$ for a schema (OpenTelemetry: scale) $n$ from $-4$ to $8$. Schema $n+1$ has twice the resolution of $n$, so two histograms with different schemas merge by coarsening the finer one to the common schema ([Prometheus spec](https://prometheus.io/docs/specs/native_histograms/)). This is the fix for the "average of p99s" error in [[Tail Latency and Hedging]].
+**Exponential histograms in metrics.** Prometheus native histograms and OpenTelemetry exponential histograms use the same idea: bucket boundaries at powers of $2^{2^{-n}}$ for a schema (OpenTelemetry: scale) $n$ from $-4$ to $8$. Schema $n+1$ has twice the resolution of $n$, so two histograms with different schemas merge by coarsening the finer one to the common schema ([Prometheus spec](https://prometheus.io/docs/specs/native_histograms/)). This is the fix for the "average of p99s" error in [[Tail Latency and Hedging]]; how these histograms are bounded, shipped and stored is in [[Metrics Pipelines and Histograms]].
 
 ### Shipping Sketches Between Nodes
 
@@ -414,3 +414,4 @@ The longer-running state of play:
 - [[Gossip and Membership]] — Idempotent merges survive duplicate gossip rounds.
 - [[Partitioning]] — Why every scan produces partial results that must be combined.
 - [[Performance Regression Detection]] — Comparing latency distributions across builds, where mergeable histograms help.
+- [[Metrics Pipelines and Histograms]] — Native and exponential histograms in Prometheus and OpenTelemetry pipelines.
