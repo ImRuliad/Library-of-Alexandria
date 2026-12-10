@@ -517,3 +517,4 @@ Open problems:
 - [[KV Cache]] — Long rollouts at 32K to 128K tokens make generation memory-bound.
 - [[Transformer]] — The policy network being optimized.
 - [[Deterministic and Batch-Invariant Kernels]] — Bitwise-identical sampler and trainer kernels, the kernel-level fix for the training-inference mismatch.
+- [[Reward Models and Process Supervision]] — Learned rewards where no verifier exists: process reward models, rubrics and LLM judges, and how they get hacked.

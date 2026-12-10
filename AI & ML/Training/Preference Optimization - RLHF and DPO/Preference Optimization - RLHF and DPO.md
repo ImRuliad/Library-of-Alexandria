@@ -265,7 +265,7 @@ Most preference labels are now AI feedback ("today much of it is AI feedback", [
 
 ### Reward Models Got Generative
 
-A Bradley-Terry reward model outputs one number with no explanation. The trend is toward **generative reward models**: an LLM that reads the prompt, the answers and often a rubric, reasons, then judges.
+A Bradley-Terry reward model outputs one number with no explanation (reward models in depth, including process and rubric rewards: [[Reward Models and Process Supervision]]). The trend is toward **generative reward models**: an LLM that reads the prompt, the answers and often a rubric, reasons, then judges.
 
 - **Kimi K2 (Jul 2025)** extends RL to non-verifiable tasks with a *self-critique rubric reward*: the model's own critic ranks its sampled answers pairwise against core rubrics (the assistant's values), prescriptive rubrics (meant to block reward hacking) and human-written task rubrics. The critic is retrained during RL on rollouts from prompts that *do* have verifiable rewards, so its judgments stay grounded ([Kimi team](https://arxiv.org/abs/2507.20534)).
 - **Data still beats architecture for reward models:** Skywork-Reward-V2 curated 26 million of a 40-million-pair set with humans and AI together and reports state-of-the-art results on seven reward benchmarks with models from 0.6B to 8B ([Skywork, Jul 2025](https://arxiv.org/abs/2507.01352)).
@@ -351,3 +351,4 @@ The clearest real-world case of a gamed preference signal: on April 25, 2025 Ope
 - [[Sparse Autoencoders and Interpretability]] — Tools for seeing what preference tuning changed inside the model.
 - [[Scaling Laws]] — Overoptimization as a scaling law in reward model size and KL distance.
 - [[LLM Evaluation and Benchmarks]] — LLM judges and arena-style preference evaluation.
+- [[Reward Models and Process Supervision]] — The reward model RLHF trains first: Bradley-Terry loss, process and generative reward models, overoptimization.

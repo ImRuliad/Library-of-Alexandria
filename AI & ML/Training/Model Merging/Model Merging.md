@@ -213,7 +213,7 @@ Practical upshot: a lab can keep training at constant learning rate, read off "a
 
 - **Llama 3 (Jul 2024):** "we average models obtained from experiments using various versions of data or hyperparameters at each RM, SFT, or DPO stage" ([Llama team](https://arxiv.org/abs/2407.21783)).
 - **Command A (Apr 2025):** Cohere describes "a decentralised training approach, including self-refinement algorithms and model merging techniques" to combine capabilities trained separately ([Cohere](https://arxiv.org/abs/2504.00698)).
-- **Reward models and RLHF:** WARM averages several reward models fine-tuned from one base to make the reward more robust to hacking, and WARP merges RLHF policies ([Ramé et al.](https://arxiv.org/abs/2401.12187); [Ramé et al.](https://arxiv.org/abs/2406.16768)); see [[Preference Optimization - RLHF and DPO]].
+- **[[Reward Models and Process Supervision|Reward models]] and RLHF:** WARM averages several reward models fine-tuned from one base to make the reward more robust to hacking, and WARP merges RLHF policies ([Ramé et al.](https://arxiv.org/abs/2401.12187); [Ramé et al.](https://arxiv.org/abs/2406.16768)); see [[Preference Optimization - RLHF and DPO]].
 - **Adapters:** LoRA adapters trained for different tasks are merged with the same arithmetic ([[Parameter-Efficient Fine-Tuning]]).
 
 ### Dialing Reasoning Length by Merging

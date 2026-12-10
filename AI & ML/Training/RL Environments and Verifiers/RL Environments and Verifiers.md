@@ -155,7 +155,7 @@ The words overlap in practice. This note uses them like this:
 - **Outcome reward:** score only the final result (answer correct, tests pass). Cheap and hard to argue with, but one bit at the end of a long attempt says little about which step mattered.
 - **Process reward:** score each intermediate step. OpenAI's "Let's Verify Step by Step" (May 2023) collected PRM800K, "800,000 step-level human feedback labels", and its process-supervised reward model picked solutions that solved 78% of a representative MATH test subset, beating outcome supervision ([Lightman et al., 2023](https://arxiv.org/abs/2305.20050)).
 
-Lightman et al. used their process reward model to rerank sampled solutions (best-of-N), not as an RL reward. DeepSeek-R1 then showed that plain outcome rewards were enough to train strong reasoning with RL, and avoided neural reward models because they invite hacking (see [[RL for Reasoning#Verifiable Rewards|Verifiable Rewards]]). For long agent rollouts, step-level scoring is coming back as **per-step rubrics** to fight sparse rewards ([SemiAnalysis, Jan 2026](https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science)).
+How process reward models are trained, labeled and hacked is covered in [[Reward Models and Process Supervision]]. Lightman et al. used their process reward model to rerank sampled solutions (best-of-N), not as an RL reward. DeepSeek-R1 then showed that plain outcome rewards were enough to train strong reasoning with RL, and avoided neural reward models because they invite hacking (see [[RL for Reasoning#Verifiable Rewards|Verifiable Rewards]]). For long agent rollouts, step-level scoring is coming back as **per-step rubrics** to fight sparse rewards ([SemiAnalysis, Jan 2026](https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science)).
 
 #### **A Verifier Is a Classifier**
 
@@ -367,7 +367,7 @@ These are reported and estimated figures from interviews and analysts, not lab d
 
 #### **Verifiers Become Models**
 
-Where no rule can check the answer, the verifier itself is trained, and verification gets its own scaling.
+Where no rule can check the answer, the verifier itself is trained, and verification gets its own scaling (the reward-model side of this is in [[Reward Models and Process Supervision]]).
 
 - **Generative verifiers** reason before judging and beat discriminative scorers and plain LLM judges for best-of-N ([Zhang et al., 2024](https://arxiv.org/abs/2408.15240v3)).
 - **Proof verifiers:** DeepSeekMath-V2 (Nov 2025) trains an LLM verifier for theorem proving, uses it as the generator's reward, and scales *verification* compute to label new hard proofs so the verifier keeps up with the generator. With scaled test-time compute it reports gold-level scores on IMO 2025 and CMO 2024 and 118/120 on Putnam 2024 ([DeepSeek-AI](https://arxiv.org/abs/2511.22570v1)).
@@ -475,3 +475,4 @@ Open problems:
 - [[Reward Hacking in Code Benchmarks]] — The compilers view: how kernel, peephole and proof optimizers exploit their checkers, and how to harden them.
 - [[LLM Evaluation and Benchmarks]] — Benchmarks built like environments, with the same grader bugs and the same leakage risk.
 - [[Computer-Use Agents]] — GUI agents trained in VM farms and app replicas, and OSWorld's checkers.
+- [[Reward Models and Process Supervision]] — Trained verifiers: outcome and process reward models, generative judges and rubric rewards.

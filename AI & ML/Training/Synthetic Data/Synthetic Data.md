@@ -42,7 +42,7 @@ sources:
   - https://microsoft.ai/news/frontier-pre-training-at-microsoft-ai/
   - https://www.preprints.org/manuscript/202611.1761
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -108,7 +108,7 @@ The catch is that a generator can only pass on what it has. Its mistakes become 
 |---|---|---|
 | Generator | The model that writes the data. Often larger than the student; for rephrasing, often small | GPT-4 for Persona Hub math; SmolLM2 1.7B for FinePhrase ([Niklaus et al., 2026](https://arxiv.org/html/2604.13977v1)) |
 | Seed | What each generation call is conditioned on, which sets topic and diversity | A web page to rewrite, a topic cluster, a persona, a code snippet, a math problem |
-| Filter or verifier | What decides which outputs to keep | Exact-answer match, unit tests, a reward model, an LLM judge, a fidelity check against the seed |
+| Filter or verifier | What decides which outputs to keep | Exact-answer match, unit tests, a [[Reward Models and Process Supervision\|reward model]], an LLM judge, a fidelity check against the seed |
 | Mix | How much of the training set is synthetic and how often it repeats | Phi-4: 40% synthetic seen 13.8 epochs, 15% web rewrites ([Microsoft, 2024](https://arxiv.org/html/2412.08905v1)) |
 
 Diversity comes almost entirely from the seed. The same prompt sent a million times returns near-copies; varying the seed (a different document, persona or audience each time) is what spreads the data out.

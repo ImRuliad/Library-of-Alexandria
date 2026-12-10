@@ -46,7 +46,7 @@ sources:
   - https://www.standardmedia.co.ke/business/article/2001553533/ai-catches-up-with-humans-to-score-100pc-at-top-maths-contest
   - https://lilianweng.github.io/posts/2025-05-01-thinking/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -130,7 +130,7 @@ A **verifier** is a model trained to judge whether a solution is correct. At tes
 | Training labels | Cheap: is the answer right? | Expensive: a human (or model) marks each step |
 | Strength | Simple, hard to game if the answer is checkable | Pinpoints where reasoning went wrong; guides search step by step |
 
-OpenAI found that "process supervision significantly outperforms outcome supervision": their PRM, used to rank samples, solved 78% of a representative subset of MATH, and they released PRM800K, about 800,000 step-level labels ([Lightman et al., May 2023](https://arxiv.org/abs/2305.20050)). Ironically, R1, the first open recipe for a reasoning model, leaned on **outcome** rewards from automatic checkers during RL, because those are cheap and hard to hack; PRMs survive mainly as search and reranking tools.
+OpenAI found that "process supervision significantly outperforms outcome supervision": their PRM, used to rank samples, solved 78% of a representative subset of MATH, and they released PRM800K, about 800,000 step-level labels ([Lightman et al., May 2023](https://arxiv.org/abs/2305.20050)). Ironically, R1, the first open recipe for a reasoning model, leaned on **outcome** rewards from automatic checkers during RL, because those are cheap and hard to hack; PRMs survive mainly as search and reranking tools (see [[Reward Models and Process Supervision]]).
 
 #### **Search Over Thoughts**
 
@@ -442,3 +442,4 @@ Sources for unlinked rows: [OpenAI o1](https://openai.com/index/learning-to-reas
 - [[LLM Evaluation and Benchmarks]] — How reasoning benchmarks saturate, leak and should be read.
 - [[Transformer]] — Fixed compute per token is the limitation that chain of thought works around.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — The decode-cost arithmetic behind the price of thinking tokens.
+- [[Reward Models and Process Supervision]] — Process reward models for best-of-N and tree search, and why R1-style training avoided them.
