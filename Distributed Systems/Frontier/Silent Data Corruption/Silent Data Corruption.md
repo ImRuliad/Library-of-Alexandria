@@ -41,7 +41,7 @@ sources:
   - https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/
   - https://jepsen.io/analyses/tigerbeetle-0.16.11
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -510,3 +510,4 @@ Open problems worth tracking:
 - [[Fleet Health and Hardware Screening]] — The wider screening and quarantine lifecycle: burn-in, health checks, lemon nodes, remediation.
 - [[End-to-End Data Integrity]] — The end-to-end argument, checksum placement and scrubbing designs behind the storage defenses here.
 - [[Checkpointing]] — How checkpoints are taken and tiered, and why they need verifying.
+- [[Crash Consistency]] — SSDs under power faults, and recovery that tells a torn tail from corruption.

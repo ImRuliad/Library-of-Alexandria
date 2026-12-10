@@ -39,7 +39,7 @@ sources:
   - https://encore.dev/articles/postgres-job-queue-skip-locked
   - https://dbos.dev/blog/making-postgres-queues-scale
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -472,3 +472,4 @@ On the producer side, the mirror problem (writing to the database and the queue 
 - [[Zonal Isolation and Cell-Based Architecture]] — Per-cell queues as an isolation boundary.
 - [[MVCC and Version Garbage Collection]] — Dead tuples, the xmin horizon and why long transactions starve a Postgres queue.
 - [[Durable Execution]] — Workflow engines that dispatch steps through task queues and journal each result so a crashed process resumes where it stopped.
+- [[Crash Consistency]] — Acknowledging before fsync, and why correlated power loss is the case it bets against.

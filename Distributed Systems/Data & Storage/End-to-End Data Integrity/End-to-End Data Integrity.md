@@ -33,7 +33,7 @@ sources:
   - https://aws.amazon.com/about-aws/whats-new/2026/04/s3-five-additional-checksum-algorithms/
   - https://blog.allegro.tech/2025/12/transactions-arent-enough.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -416,6 +416,6 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — Injecting corruption to test that checks fire.
 - [[Deterministic Simulation Testing]] — Simulated corruption, and the bit-flip granularity lesson from TigerBeetle.
 - [[4. Master Operation]] — GFS re-replication, the repair path after a checksum mismatch.
-- [[Crash Consistency]] — Planned: fsync semantics and torn writes, the ordering half of storage correctness.
+- [[Crash Consistency]] — fsync semantics, torn writes, protocol-aware recovery and crash testing: the ordering half of storage correctness.
 - [[Durability Modeling]] — Planned: how scrub intervals and repair windows set durability.
 - [[SSD Interference and Data Placement]] — SSD garbage collection, write amplification and FDP placement on drives shared by many tenants.

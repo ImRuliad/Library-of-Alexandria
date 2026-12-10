@@ -18,7 +18,7 @@ sources:
   - https://brink.dev/blog/2026/06/25/bedrock-deterministic-hypervisor/
   - https://s2.dev/blog/dst
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -232,3 +232,4 @@ Open problems:
 - [[Distributed Transactions]] — FoundationDB and TigerBeetle are transactional systems built around simulation
 - [[Reliability Patterns]] — retries and timeouts are the code paths simulation stresses most
 - [[Fault Injection and Chaos Engineering]] — fault injection on real clusters and in production, and targeted injectors like CrashTuner and Legolas
+- [[Crash Consistency]] — the crash states a simulated disk must be able to produce, and testers like ALICE, CrashMonkey and LazyFS

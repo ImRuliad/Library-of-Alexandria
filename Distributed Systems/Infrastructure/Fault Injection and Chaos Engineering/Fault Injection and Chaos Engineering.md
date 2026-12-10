@@ -507,7 +507,7 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[Zonal Isolation and Cell-Based Architecture]] — Zonal shift, autoshift practice runs and cells, the response chaos drills rehearse.
 - [[Change Risk and Deployment Analytics]] — Canary-versus-control judging and risk scoring for deployments.
 - [[Safe Configuration Rollout]] — Staged, health-gated config changes and last known good, the other half of failing small.
-- [[Crash Consistency]] — Planned: fsync semantics and crash-consistency testing.
+- [[Crash Consistency]] — fsync semantics, CORDS and protocol-aware recovery, and crash-consistency testers from ALICE to LazyFS.
 - [[Load Testing and Benchmarking]] — Planned: realistic load, which cascading-failure tests need.
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks and quarantine of faulty hardware.
 - [[Service Discovery]] — The empty and stale discovery results worth injecting.

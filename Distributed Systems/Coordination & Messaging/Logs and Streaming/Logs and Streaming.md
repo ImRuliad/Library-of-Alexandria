@@ -47,7 +47,7 @@ sources:
   - https://jack-vanlightly.com/blog/2023/4/24/why-apache-kafka-doesnt-need-fsync-to-be-safe
   - https://jack-vanlightly.com/blog/2023/8/17/kafka-kip-966-fixing-the-last-replica-standing-issue
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -529,3 +529,4 @@ Open problems worth tracking:
 - [[Caching and Invalidation]] — Caches kept fresh by tailing the database's log instead of dual writes.
 - [[Shared Logs]] — One totally ordered log shared by many services, with ordering split from storage.
 - [[Streams as Lakehouse Tables]] — Kafka topics also queryable as Iceberg or Delta tables, and the zero-copy argument.
+- [[Crash Consistency]] — fsync semantics, and when acknowledging before fsync is safe.

@@ -21,7 +21,7 @@ sources:
   - https://jepsen.io/analyses/redis-raft-1b3fbf6
   - https://muratbuffalo.blogspot.com/2026/09/jetpack-consensus-made-generally-fast.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -445,3 +445,4 @@ Open problems worth tracking:
 - [[Reconfiguration]] — Membership changes across Raft, Paxos variants and production systems.
 - [[Scaling Replicated State Machines]] — Batching, HovercRaft's multicast and reply offload, Multi-Raft overhead, and erasure-coded Raft.
 - [[Asynchronous Consensus]] — QuePaxa and RACS: hedged proposers or a randomized fallback instead of election timeouts.
+- [[Crash Consistency]] — Why log, currentTerm and votedFor must hit disk before replying, and how a forgotten vote makes two leaders.

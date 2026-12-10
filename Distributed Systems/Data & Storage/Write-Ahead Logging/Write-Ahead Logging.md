@@ -44,7 +44,7 @@ sources:
   - https://www.vldb.org/pvldb/vol19/p3786-zablotchi.pdf
   - https://arxiv.org/abs/2602.01873
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -355,7 +355,7 @@ MySQL 8.0 rebuilt InnoDB's redo along the same lines. The old design held `log_s
 
 - **fsyncgate (2018).** PostgreSQL assumed a successful `fsync()` meant all of a file's data was on disk. On some systems "buffers are marked clean after errors, so retrying fsync() can falsely report success". Linux 4.13 improved error reporting, but even later kernels report an error "only once", so retrying is unsafe. PostgreSQL now PANICs on fsync failure, back-patched to 9.4, and the wiki notes InnoDB and WiredTiger made similar changes ([PostgreSQL wiki](https://wiki.postgresql.org/wiki/Fsync_Errors)).
 - **Applications in general.** Rebello et al. (ATC 2020) tested PostgreSQL, LMDB, LevelDB, SQLite and Redis: their strategies for fsync failures vary but "none are sufficient", leading to data loss and corruption ([USENIX](https://www.usenix.org/conference/atc20/presentation/rebello)).
-- **The lesson for WAL design:** after a failed flush you don't know what's on disk. The only safe moves are to crash and recover from what *is* durable, or to rebuild from a replica. That is also why [[Silent Data Corruption]] and checksums matter: the log is the one file whose corruption is fatal.
+- **The lesson for WAL design:** after a failed flush you don't know what's on disk (the wider fsync contract, across kernels and devices, is in [[Crash Consistency]]). The only safe moves are to crash and recover from what *is* durable, or to rebuild from a replica. That is also why [[Silent Data Corruption]] and checksums matter: the log is the one file whose corruption is fatal.
 
 ### WAL in an LSM Tree
 
@@ -522,3 +522,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Cloud-Native Database Storage]] — Page servers and log tiers in depth: Aurora's consistency points, which LSN to request, and full-page writes turned off.
 - [[Databases on Object Storage]] — Commit-point designs on object storage, and logging to S3 Express One Zone.
 - [[Checkpointing]] — Checkpoint/restart for distributed jobs: consistent cuts, interval math and multi-tier saves.
+- [[Crash Consistency]] — What fsync and rename actually promise, untorn writes (RWF_ATOMIC), and testing recovery against every crash state.
