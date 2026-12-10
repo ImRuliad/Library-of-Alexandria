@@ -13,7 +13,7 @@ tags:
   - numa
   - blackwell
   - amd
-status: draft
+status: complete
 sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/locality-domains.html
   - https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era
@@ -28,6 +28,7 @@ sources:
   - https://research.nvidia.com/publication/2017-06_mcm-gpu-multi-chip-module-gpus-continued-performance-scalability
   - https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf
   - https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html
+  - https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf
   - https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi250.html
   - https://rocm.blogs.amd.com/software-tools-optimization/compute-memory-modes/README.html
   - https://old.chipsandcheese.com/2024/06/25/testing-amds-giant-mi300x/
@@ -174,7 +175,7 @@ block-beta
 *(Half of an MI300X shown: four of its eight XCDs, two of its four IODs, four of its eight HBM stacks.)*
 
 - **Layout (MI300X).** Eight XCDs, each 38 active CUs and a private 4 MB L2; each IOD "is vertically stacked beneath a pair of XCDs" and fans out to two HBM3 stacks; a 256 MB Infinity Cache sits in the IODs at 17.2 TB/s peak ([CDNA 3 white paper](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf)).
-- **Layout (MI355X).** Eight XCDs of 32 active CUs (256 total), each with 4 MB L2, on two IODs holding the 256 MB Infinity Cache; 288 GB HBM3E at 8 TB/s ([ROCm MI350](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html)).
+- **Layout (MI355X).** Eight XCDs of 32 active CUs (256 total), each with 4 MB L2, on two IODs holding the 256 MB Infinity Cache; 288 GB HBM3E at 8 TB/s ([ROCm MI350](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html)). The design is "rebalanced across two massive IODs, rather than four", and the direct IOD-to-IOD link is "roughly 14% faster than in the AMD CDNA 3 architecture" ([CDNA 4 white paper](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf)).
 - **L2 is private per XCD.** Each L2 only caches for its own die, so two workgroups on different XCDs never share L2 hits, only Infinity Cache hits ([Chips and Cheese](https://old.chipsandcheese.com/2024/06/25/testing-amds-giant-mi300x/)).
 - **Dispatch.** In the default SPX mode, workgroups are "distributed round-robin to the XCDs in the device" ([ROCm blog, Feb 2025](https://rocm.blogs.amd.com/software-tools-optimization/compute-memory-modes/README.html)): workgroup 0 to XCD 0, 1 to XCD 1, ..., 8 back to XCD 0. AMD researchers note the chunk size is one on current hardware and is set in the driver, so it "may change across GPU generations" ([Choudhary et al.](https://arxiv.org/abs/2511.02132)).
 - **Partition modes.**
@@ -185,9 +186,9 @@ block-beta
 | DPX / QPX | 2 or 4 GPUs of 4 or 2 XCDs each | NPS1 |
 | CPX + NPS1 | 8 GPUs, one per XCD | Still interleaved everywhere |
 | CPX + NPS4 (MI300X) | 8 GPUs, each mostly using its quadrant's 2 HBM stacks | Local only; "NPS4 requires CPX mode" |
-| NPS2 (MI355X) | Two 144 GB pools, one per IOD | Local per IOD |
+| DPX, QPX or CPX + NPS2 (MI355X) | 2, 4 or 8 GPUs | Two 144 GB pools; "all memory traffic stays within a single IOD and the associated XCDs" |
 
-Sources: [CDNA 3](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf), [ROCm blog](https://rocm.blogs.amd.com/software-tools-optimization/compute-memory-modes/README.html), [ROCm MI350](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html). The APU sibling (MI300A, with TPX and CPX) is covered in [[AMD MI300A and APU Programming]].
+Sources: [CDNA 3](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-3-white-paper.pdf), [CDNA 4](https://www.amd.com/content/dam/amd/en/documents/instinct-tech-docs/white-papers/amd-cdna-4-architecture-whitepaper.pdf), [ROCm blog](https://rocm.blogs.amd.com/software-tools-optimization/compute-memory-modes/README.html), [ROCm MI350](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html). The APU sibling (MI300A, with TPX and CPX) is covered in [[AMD MI300A and APU Programming]].
 
 ### NUMA Inside a Single Die
 
@@ -277,7 +278,7 @@ Line by line:
 - `tile_id = xcd * pids_per_xcd + local` hands die 0 tiles 0 to `pids_per_xcd - 1`, die 1 the next range, and so on, so each die walks a compact patch of the output and reuses its operand panels in its own L2.
 - A real kernel also handles a grid that is not a multiple of 8 and then applies the grouped-M order from [[Tiled Matrix Multiplication (GEMM)]].
 
-This is the "workgroup swizzling used in GEMM libraries" that AMD's attention work builds on ([Choudhary et al.](https://arxiv.org/abs/2511.02132)); HipKittens reports a chiplet-aware grid order raising a 14592³ BF16 GEMM on MI355X from 900 to 1068 TFLOPS ([arXiv 2511.08083](https://arxiv.org/abs/2511.08083), see [[ThunderKittens and Tile DSLs]]). The code depends on dispatch order staying round-robin, which AMD does not promise.
+This is the "workgroup swizzling used in GEMM libraries" that AMD's attention work builds on ([Choudhary et al.](https://arxiv.org/abs/2511.02132)); HipKittens, which models both L2 and Infinity Cache when ordering blocks, reports that an XCD-aware order raised a 14592³ BF16 GEMM on MI355X from 900 to 1068 TFLOPS: the L2 hit rate went from 36% to 78% while the Infinity Cache hit rate fell from 76% to 55%, a reminder that the two cache levels pull in different directions ([arXiv 2511.08083](https://arxiv.org/abs/2511.08083), see [[ThunderKittens and Tile DSLs]]). The code depends on dispatch order staying round-robin, which AMD does not promise.
 
 ### Which Kernels Gain and Which Lose
 
@@ -303,7 +304,7 @@ The pattern: locality pays when data is **reused** from a cache or is latency-cr
 
 - **NVIDIA (Dec 2026).** Locality domains shipped in CUDA 13.4 (Sep 2026) and gained supplemental SMs and discovery mode in 13.5 (Nov 4, 2026), so a localized partition can use every SM on its die ([NVIDIA 13.5](https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/)). MLOPart remains the route for unmodified `cudaMalloc` code ([CUDA guide](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/locality-domains.html)).
 - **First characterization.** Wang et al. (Nov 2026, eight B300s) found up to 43.5% on NCCL All-Gather with die-aware changes and 37% on DeepGEMM, and a slow path for localized allocations above 32 MiB (about 357 µs extra at 34 MiB) caused by per-2 MiB mappings with full-chip barriers and TLB invalidations; their driver patch cut 1 GiB `cuMemCreate` time about 7x ([arXiv 2611.07535](https://arxiv.org/abs/2611.07535)). Until that lands, allocate localized pools once and reuse them.
-- **Die asymmetry as a scheduling problem.** Fan et al. (Sep 2026) showed up to 1.33x variation from topology-oblivious allocation, that clusters larger than 2 cannot use some driver-hidden SMs, and that asymmetry-aware placement lifts multiplexed LLM decode throughput by 10.4% on B200 ([arXiv 2609.24270](https://arxiv.org/abs/2609.24270)). This feeds directly into [[Software GPU Schedulers for Multi-Tenant Inference]] and [[MIG and MPS - Sharing a GPU]].
+- **Die asymmetry as a scheduling problem.** Fan et al. (Sep 2026) showed up to 1.33x variation from topology-oblivious allocation, that clusters larger than 2 cannot use some driver-hidden SMs, and that asymmetry-aware placement lifts multiplexed LLM decode throughput by 10.4% on B200 ([arXiv 2609.24270](https://arxiv.org/abs/2609.24270)). This feeds directly into [[Software GPU Schedulers for Multi-Tenant Inference]], [[Prefill-Decode Multiplexing on One GPU]] and [[MIG and MPS - Sharing a GPU]].
 - **Rubin.** NVIDIA's Jul 2026 deep dive describes two reticle-limited compute dies on one package over NV-HBI with 224 SMs and up to 22 TB/s of HBM4 ([NVIDIA](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/)). A four-die Rubin Ultra was reportedly cut back to two dies in June 2026; that is a SemiAnalysis report NVIDIA had not confirmed ([Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-reportedly-cancels-quad-die-rubin-ultra-gpu-in-favor-of-dual-gpu-design-report-claims-complex-design-purportedly-scrapped-over-manufacturing-execution-concerns)).
 - **AMD.** MI355X halves the number of I/O dies and offers NPS2 ([ROCm MI350](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html)). Chiplet-aware work is moving into runtimes: FLEET (2026) gives each XCD its own scheduler workgroup and an L2-budgeted "chiplet-task" ([arXiv 2604.15379](https://arxiv.org/abs/2604.15379), see [[GPU-Resident Task Schedulers]]), and tritonBLAS models XCD L2 hit rates when picking tiles ([[Analytical GPU Performance Models]]).
 - **Layouts, not just schedules.** Chung, Ju and Kim (Georgia Tech, 2026) show that 4 KB page interleaving and tile-shaped data rarely line up; their Chiplet-Contiguous Layout stores each chiplet's data contiguously and, in simulation of an MI300X-like 4-chiplet GPU, cut remote HBM traffic 13-21x against 4 KB interleaving on LLM FFN GEMMs ([arXiv 2606.11718](https://arxiv.org/abs/2606.11718)).
@@ -365,6 +366,7 @@ The pattern: locality pays when data is **reused** from a cache or is latency-cr
 - [[GPU-Resident Task Schedulers]] — FLEET's per-chiplet scheduling.
 - [[Analytical GPU Performance Models]] — tritonBLAS's XCD L2 term.
 - [[Software GPU Schedulers for Multi-Tenant Inference]] — Where die-aware SM allocation pays off in serving.
+- [[Prefill-Decode Multiplexing on One GPU]] — SM splits for serving, which die asymmetry makes uneven.
 - [[Unified Memory]] — Managed memory cannot be localized to a die.
 - [[Multi-GPU Communication - NVLink and NCCL]] — What a split device turns into.
 - [[NUMA]] — The CPU-side version of the same problem.
