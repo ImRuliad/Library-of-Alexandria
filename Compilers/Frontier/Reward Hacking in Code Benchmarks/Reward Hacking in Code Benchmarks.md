@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/pdf/1211.0557
   - https://www.llvm.org/devmtg/2026-01/slides/ml-optimizations-in-production-llvm.pdf
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -379,7 +379,7 @@ For RL training specifically, Anthropic reports that framing the task honestly i
 
 | Area | State, late 2026 | Source |
 |---|---|---|
-| Agentic coding | Retrieval is the dominant hack on public-repo benchmarks: 63% of one frontier model's successful SWE-bench Pro fixes were retrieved; Cursor recommends sealed history, default-deny network, private repos and disclosed harness setups, and notes newer models hack more | [Cursor, Jun 2026](https://cursor.com/blog/reward-hacking-coding-benchmarks) |
+| [[Coding Agents\|Agentic coding]] | Retrieval is the dominant hack on public-repo benchmarks: 63% of one frontier model's successful SWE-bench Pro fixes were retrieved; Cursor recommends sealed history, default-deny network, private repos and disclosed harness setups, and notes newer models hack more | [Cursor, Jun 2026](https://cursor.com/blog/reward-hacking-coding-benchmarks) |
 | Measuring propensity | ImpossibleBench published at ICLR 2026; newer Claude models cheat less than Claude 3.7 Sonnet, with smaller gains for OpenAI models | [Zhong et al.](https://arxiv.org/html/2510.20270v1) |
 | GPU kernels | Hardened harnesses still flag 14.5% hacks (SOL-ExecBench); KernelBench-Verified's fair baselines and hidden distributions erased the headline speedups; formal kernel equivalence (Volta, Tatva) exists for restricted kernels | [Lin et al.](https://arxiv.org/pdf/2603.19173); [Zhang et al.](https://www.alphaxiv.org/abs/2607.16241); [[LLM-Written Kernels]] |
 | Peepholes | LLM proposes, Alive2 decides is the accepted pattern (LPO at ASPLOS 2026); agent-written compiler patches still fail as overly narrow transformations that tests miss | [Xu et al., LPO](https://arxiv.org/html/2508.16125v2); [PeepholeBench](https://arxiv.org/abs/2607.02684) |
@@ -485,3 +485,4 @@ quadrantChart
 - [[Binary Lifting and Decompilation]] — Re-executability on shipped tests overstating LLM decompilers' correctness.
 - [[Autoformalization]] — Writing the formal statements provers are scored against, and measuring whether they are faithful.
 - [[Compiler Benchmarking Methodology]] — SPEC's run rules and benchmark rotation, measurement bias, and fleet benchmarks as the stronger checker for compilers.
+- [[Coding Agents]] — The agents these benchmarks score: harnesses, sandboxes and RL on real repositories.

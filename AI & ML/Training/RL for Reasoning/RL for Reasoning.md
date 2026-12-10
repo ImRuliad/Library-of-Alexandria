@@ -383,7 +383,7 @@ xychart
 A September 2026 Hugging Face review of fifteen reports from thirteen labs (Oct 2025 to Sep 2026) found the standard pattern is **one sandbox per rollout**: each attempt gets a fresh container or microVM that is destroyed afterward ([HF, Sep 2026](https://huggingface.co/blog/sergiopaniego/rl-environments-2026)).
 
 - **Coding dominates**, with search, office-style tasks (spreadsheets, slides, mock email and chat apps) and, for Kimi K3, GPU kernel tasks.
-- **The harness is the environment.** Kimi K3 trains inside reconstructions of agent harnesses such as Claude Code and Codex; Liquid AI captures token-level trajectories from shipped harnesses.
+- **The harness is the environment.** Kimi K3 trains inside reconstructions of agent harnesses such as Claude Code and Codex (see [[Coding Agents]]); Liquid AI captures token-level trajectories from shipped harnesses.
 - **Scale:** GLM-5 built over 10k verifiable environments across 9 programming languages; Cursor reports "hundreds of thousands of concurrent sandboxed coding environments" for Composer; DeepSeek describes hundreds of thousands of sandboxes per cluster. DeepSeek-V3.2 synthesized 1,827 environments and about 85,000 agentic prompts ([DeepSeek-AI, Dec 2025](https://arxiv.org/html/2512.02556)).
 - **The bottleneck moved.** Zhipu: "much of the difficulty in scaling post-training moves from the model to the environment", and Nathan Lambert reports $10M+ spent on single environments at top labs (both as quoted in the HF review). How environments and their verifiers are built, validated and hacked is in [[RL Environments and Verifiers]].
 

@@ -376,7 +376,7 @@ What this says, read carefully:
 
 - **MRCR v2 8-needle and Graphwalks** are now standard rows in OpenAI, Google and Anthropic launch tables, typically reported at 128K/256K and 1M (cards above).
 - **Oolong** (COLM 2026; v2 Oct 5, 2026) tests chunk-level classification and counting aggregated across the whole input, on synthetic and real conversational splits ([Bertsch et al.](https://arxiv.org/abs/2511.02817)).
-- **Agentic long-context.** "Coding Agents are Effective Long-Context Processors" (Mar 2026) put corpora in a file system and let Codex (GPT-5) and Claude Code (Sonnet 4.5) search them with tools. On 200-example subsets: BrowseComp-Plus (about 750M tokens) 88.5 vs 20.0 for GPT-5 reading the full context; Oolong-Synthetic 71.75 vs 59.22; LongBench v2 about equal (61.5 vs 61.0); an average gain of 17.3% over prior state of the art ([Cao et al., 2026](https://arxiv.org/abs/2603.20432)). The eval question is shifting from "how long can it read" to "how well does the whole system handle a corpus".
+- **Agentic long-context.** "Coding Agents are Effective Long-Context Processors" (on the agents themselves, see [[Coding Agents]]) (Mar 2026) put corpora in a file system and let Codex (GPT-5) and Claude Code (Sonnet 4.5) search them with tools. On 200-example subsets: BrowseComp-Plus (about 750M tokens) 88.5 vs 20.0 for GPT-5 reading the full context; Oolong-Synthetic 71.75 vs 59.22; LongBench v2 about equal (61.5 vs 61.0); an average gain of 17.3% over prior state of the art ([Cao et al., 2026](https://arxiv.org/abs/2603.20432)). The eval question is shifting from "how long can it read" to "how well does the whole system handle a corpus".
 
 #### **Compaction and Memory in Agents**
 

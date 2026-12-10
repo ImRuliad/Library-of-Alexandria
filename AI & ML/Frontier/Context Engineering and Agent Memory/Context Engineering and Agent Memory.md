@@ -214,7 +214,7 @@ Almost every technique does one of four things:
 |---|---|---|---|
 | **Write** | Structured notes, memory files | Agent writes progress, decisions and lessons to files outside the window and reads them after a reset | Claude Plays Pokémon tracked goals across thousands of steps this way ([Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)) |
 | **Write** | Recitation | Rewrite a `todo.md` each step so the goal sits at the end of the context, where attention is strongest | Manus, ~50-call tasks ([Ji](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)) |
-| **Select** | Just-in-time retrieval | Hold lightweight references; fetch with tools (glob, grep, SQL, `head`) at run time. Claude Code loads `CLAUDE.md` up front and the rest on demand | [Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
+| **Select** | Just-in-time retrieval | Hold lightweight references; fetch with tools (glob, grep, SQL, `head`) at run time. [[Coding Agents\|Claude Code]] loads `CLAUDE.md` up front and the rest on demand | [Anthropic](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
 | **Select** | Tool search | Keep tool definitions out of the window; the model searches for the few it needs | ~77K to ~8.7K tokens of overhead; MCP eval accuracy 49% to 74% (Opus 4), 79.5% to 88.1% (Opus 4.5) ([Anthropic](https://www.anthropic.com/engineering/advanced-tool-use)) |
 | **Select** | Code execution over tools | Expose tools as code APIs; the agent filters data in a sandbox and returns only the result | One workflow: 150,000 to 2,000 tokens, 98.7% less ([Anthropic](https://www.anthropic.com/engineering/code-execution-with-mcp)); programmatic tool calling cut average research-task tokens 37% ([Anthropic](https://www.anthropic.com/engineering/advanced-tool-use)) |
 | **Compress** | Context editing | Clear stale tool calls and results as the window fills | Completed 100-turn web-search workflows that otherwise failed; 84% fewer tokens ([Anthropic](https://claude.com/resources/articles/context-management)) |
@@ -404,3 +404,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Computer-Use Agents]] — Agents whose context fills with screenshots over hundreds of steps.
 - [[Video Understanding and Visual Token Compression]] — Optical context compression and its critiques; agentic video as retrieval on demand.
 - [[Retrieval-Augmented Generation]] — Retrievers, embedding models, rerankers and chunking behind retrieval-based memory and just-in-time context.
+- [[Coding Agents]] — Repo context, instruction files, compaction and subagents in coding harnesses.

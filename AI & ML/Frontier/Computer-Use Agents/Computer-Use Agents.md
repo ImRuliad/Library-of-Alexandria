@@ -421,3 +421,4 @@ What the labs say about the end state: Anthropic, "No browser agent is immune to
 - [[MicroVMs and Sandboxing]] — The isolation layer under agent VMs and browsers.
 - [[Capability-Safe Code for AI Agents]] — Containing agents that act through code instead of clicks.
 - [[GUI Grounding]] — The perception step on its own: benchmarks, coordinate outputs, zoom search and RL with point-in-box rewards.
+- [[Coding Agents]] — The sibling agent that acts through code and a terminal instead of clicks.

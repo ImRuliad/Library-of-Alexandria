@@ -476,3 +476,4 @@ Open problems:
 - [[LLM Evaluation and Benchmarks]] — Benchmarks built like environments, with the same grader bugs and the same leakage risk.
 - [[Computer-Use Agents]] — GUI agents trained in VM farms and app replicas, and OSWorld's checkers.
 - [[Reward Models and Process Supervision]] — Trained verifiers: outcome and process reward models, generative judges and rubric rewards.
+- [[Coding Agents]] — What the coding environments train: harnesses, benchmarks and long-horizon software tasks.

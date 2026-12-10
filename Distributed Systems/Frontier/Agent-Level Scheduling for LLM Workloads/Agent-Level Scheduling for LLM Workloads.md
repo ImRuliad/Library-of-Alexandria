@@ -410,3 +410,4 @@ Dynamo's March 2026 agentic-inference post reports up to 63% lower p50 TTFT from
 - [[KV Cache Serving as a Distributed Cache]] — Planned: the KV pool as a cluster-wide cache for agent sessions.
 - [[Rate Limiting]] — Planned: per-tenant budgets, including for hints and priorities.
 - [[Resource Fairness]] — Max-min fairness and fair queuing behind the fairness side of agent scheduling.
+- [[Coding Agents]] — The long tool-call chains of coding harnesses, one of the main workloads being scheduled.

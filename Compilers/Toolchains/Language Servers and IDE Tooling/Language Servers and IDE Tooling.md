@@ -557,3 +557,4 @@ Open problems:
 - [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.
 - [[C++ Modules]] — Why clangd and IntelliSense still call C++20 modules experimental in 2026: BMIs must match the compiler and be built before the editor can see them.
 - [[Call Graph Construction]] — The analyses behind call hierarchy and reachability questions.
+- [[Coding Agents]] — The AI & ML side: how coding agents gather repo context with grep, repo maps and language-server tools.
