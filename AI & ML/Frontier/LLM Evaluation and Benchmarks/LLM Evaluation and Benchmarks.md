@@ -379,3 +379,4 @@ Headline numbers in launch posts are rarely comparable across labs. Questions to
 - [[Reward Hacking in Code Benchmarks]] — The compilers vault's account of gamed checkers.
 - [[Computer-Use Agents]] — OSWorld, OSWorld 2.0 partial and binary scores, and GUI grounding benchmarks.
 - [[Multimodal Models]] — Vision models that answer from language priors instead of the image.
+- [[Video Understanding and Visual Token Compression]] — Video benchmarks where about 30% of questions are answerable without the video.

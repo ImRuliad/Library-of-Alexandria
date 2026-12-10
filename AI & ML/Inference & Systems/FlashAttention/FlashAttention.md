@@ -361,3 +361,4 @@ Open problems:
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — The compute-bound vs memory-bound picture behind the whole idea.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill and decode costs that attention kernels serve.
 - [[Deterministic and Batch-Invariant Kernels]] — Deterministic backward and fixed-size split-KV for reproducible attention.
+- [[Video Understanding and Visual Token Compression]] — Why attention-score token pruning forces the non-fused attention path.

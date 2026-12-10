@@ -402,3 +402,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Tool Use and MCP]] — How tool calling and MCP work, tool search and programmatic calling in depth, and tool poisoning.
 - [[Capability-Safe Code for AI Agents]] — How code-execution agents are sandboxed: capability boundaries, capture checking and information-flow labels.
 - [[Computer-Use Agents]] — Agents whose context fills with screenshots over hundreds of steps.
+- [[Video Understanding and Visual Token Compression]] — Optical context compression and its critiques; agentic video as retrieval on demand.

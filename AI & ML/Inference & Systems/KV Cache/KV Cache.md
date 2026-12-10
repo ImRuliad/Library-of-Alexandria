@@ -360,3 +360,4 @@ Open problems:
 - [[Prefix Caching for Hybrid Models]] — Why recurrent layers make prefix reuse a question of state checkpoints, and how engines place and evict them.
 - [[Context Engineering and Agent Memory]] — Why agents keep prompts stable and append-only: cache hit rate as the main cost lever.
 - [[KV Cache Serving as a Distributed Cache]] — The cluster view: global prefix indexes, cache-aware routing, pooled tiers and metastable collapse under agent load.
+- [[Video Understanding and Visual Token Compression]] — Vision tokens dominate the cache for long video; streaming caches with sinks and vision windows.

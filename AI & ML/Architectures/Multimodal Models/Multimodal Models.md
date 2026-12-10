@@ -365,7 +365,7 @@ Images and video are the most expensive part of many multimodal prompts. Gemini'
 
 A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a frame that is 42,000 tokens, and at 280 it is 168,000 (illustrative arithmetic). This is why video models compress over time (Kimi's 4x temporal pooling, LFM3's paired frames) and why the [[KV Cache]] and [[LLM Serving]] notes matter for multimodal workloads.
 
-**Optical compression** turns the argument around: render long *text* as an image, because a page image can cost fewer tokens than its words. DeepSeek-OCR reported about 97% decoding precision below 10x compression and about 60% at 20x ([DeepSeek, Oct 2025](https://arxiv.org/abs/2510.18234)). A follow-up found its accuracy leans on language priors: on random text with nothing to guess from, precision fell to 19.84% in its smallest mode and 61.70% in its largest ([Liang et al., Jan 2026](https://arxiv.org/pdf/2601.03714)). Treat optical memory for agents ([[Context Engineering and Agent Memory]]) as unproven.
+**Optical compression** turns the argument around: render long *text* as an image, because a page image can cost fewer tokens than its words. DeepSeek-OCR reported about 97% decoding precision below 10x compression and about 60% at 20x ([DeepSeek, Oct 2025](https://arxiv.org/abs/2510.18234)). A follow-up found its accuracy leans on language priors: on random text with nothing to guess from, precision fell to 19.84% in its smallest mode and 61.70% in its largest ([Liang et al., Jan 2026](https://arxiv.org/pdf/2601.03714)). Treat optical memory for agents ([[Context Engineering and Agent Memory]]) as unproven; the later critiques and how these systems work are in [[Video Understanding and Visual Token Compression]].
 
 ### Seeing Is Still the Weak Link
 
@@ -389,7 +389,7 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 **Open problems:**
 
 - **Using what it sees.** Errors in counting and grids point to models that encode the visual evidence but drop it in later layers ([Le Dinh Anh et al.](https://arxiv.org/abs/2604.10039)). Probing methods from [[Sparse Autoencoders and Interpretability]] are one way to find where.
-- **Video token explosion and long-context memory,** listed by the 2026 roadmap alongside discretization loss and full-duplex streaming ([Tencent roadmap](https://arxiv.org/html/2605.25343v1)).
+- **Video token explosion and long-context memory** (see [[Video Understanding and Visual Token Compression]]), listed by the 2026 roadmap alongside discretization loss and full-duplex streaming ([Tencent roadmap](https://arxiv.org/html/2605.25343v1)).
 - **Comprehension vs generation in one backbone.** Models that both read and draw images still trail specialists at one or the other; the roadmap describes fully symmetric any-to-any models as still early.
 - **Does vision help text?** Chameleon, Qwen3-Omni and Kimi K2.5 all report no text loss or small gains, but all are self-reported and use different baselines ([Chameleon](https://arxiv.org/abs/2405.09818); [Qwen](https://arxiv.org/abs/2509.17765); [Moonshot](https://arxiv.org/html/2602.02276)).
 - **Training data.** Interleaved web pages, captions, video and audio bring their own filtering and licensing questions ([[Pretraining Data]]); synthetic captions are common ([[Synthetic Data]]).
@@ -462,3 +462,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[LLM Evaluation and Benchmarks]] — Benchmarks, and the language-prior shortcut multimodal tests suffer from.
 - [[Tool Use and MCP]] — Agents that act on what they see.
 - [[Computer-Use Agents]] — Screen-reading agents built on these models.
+- [[Video Understanding and Visual Token Compression]] — Frame sampling, token pruning and merging, streaming memory, and optical context compression in depth.

@@ -475,3 +475,4 @@ Open problems:
 - [[Context Engineering and Agent Memory]] — Managing what goes into the window instead of enlarging it: compaction, notes, sub-agents, memory.
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — The FLOPs and bandwidth arithmetic behind the worked example.
 - [[Multimodal Models]] — Video and many-image prompts, where vision tokens fill the window.
+- [[Video Understanding and Visual Token Compression]] — Hour-long video as a long-context workload, and the compression that keeps it in the window.
