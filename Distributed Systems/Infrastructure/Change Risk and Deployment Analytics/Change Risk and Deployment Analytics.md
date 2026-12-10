@@ -332,6 +332,7 @@ A risk gate should move change failure rate down without moving lead time up; a 
 - [[Safe Configuration Rollout]] — Staging, bake times, last known good and emergency paths; the mechanics this note's gates and judges plug into.
 - [[Feature Flag Systems]] — Flags as config changes that need their own risk scoring and staging.
 - [[Fault Injection and Chaos Engineering]] — Canary-versus-control experiments, Kayenta, and why small blast radius means little statistical power.
+- [[Trace Analysis and Root Cause Localization]] — Localizing the service or call behind an incident from traces, the step that precedes blaming a change.
 - [[Performance Regression Detection]] — Finding tiny, lasting CPU and latency shifts across the fleet and tying them to changes (FBDetect, change-point detection, sequential canaries).
 - [[Health Checking and Capacity Floors]] — The health signals rollouts are judged on, and how they report "healthy" too soon.
 - [[Gray and Fail-Slow Failures]] — Partial and slow failures that canaries and correlation miss.

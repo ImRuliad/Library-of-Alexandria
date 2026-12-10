@@ -240,6 +240,7 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 ---
 *Regression detection sits between change risk and fleet operations; these notes cover the change side, the measurement side and the failure modes that look like regressions.*
 
+- [[Trace Analysis and Root Cause Localization]] — Critical-path and root-cause ranking over request traces, the request-level counterpart to profile-based attribution.
 - [[Change Risk and Deployment Analytics]] — Scoring changes, canary judging and tying faults to changes; this note is its performance-cost counterpart.
 - [[Feature Flag Systems]] — Flag ramps as changes that can regress performance, and correlation with flag flips.
 - [[Safe Configuration Rollout]] — Staged rollouts that give detection time to act.

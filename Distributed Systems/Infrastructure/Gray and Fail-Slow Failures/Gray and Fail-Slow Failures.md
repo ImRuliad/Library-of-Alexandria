@@ -39,7 +39,7 @@ sources:
   - https://docs.aws.amazon.com/pdfs/whitepapers/latest/advanced-multi-az-resilience-patterns/advanced-multi-az-resilience-patterns.pdf
   - https://www.usenix.org/conference/srecon24americas/presentation/li
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -468,6 +468,7 @@ Open problems worth tracking:
 
 ## Related Notes
 
+- [[Trace Analysis and Root Cause Localization]] — Localizing which service or call caused a slowdown from traces; cause versus victim.
 - [[Failure Models]] — The crash, omission and Byzantine models that gray and fail-slow failures fall between.
 - [[Reliability Patterns]] — Timeouts, retries, circuit breakers and metastable failures; the reactions that turn slowness into outages.
 - [[Raft]] — Partial partitions, PreVote and CheckQuorum; a slow leader keeps its heartbeats and its job.

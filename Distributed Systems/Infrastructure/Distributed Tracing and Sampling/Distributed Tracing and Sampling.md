@@ -100,7 +100,7 @@ updated: 2026-12-10
 
 - **Span fields (Dapper).** Name, span ID, parent ID, trace ID, timestamped records (start, end, RPC timing) and zero or more annotations. IDs were probabilistically unique 64-bit integers. A span with no parent is the root ([Dapper](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)).
 - **Two-host spans.** An RPC span carries annotations from both the client and the server, so the common span covers two machines ([Dapper](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)).
-- **Trees vs DAGs.** Dapper models a tree. Canopy stores raw events as a DAG and builds a "modeled trace" afterwards, because fan-in work (one batch serving many requests) and asynchronous continuations do not fit a tree ([Canopy](https://cs.brown.edu/~jcmace/papers/kaldor2017canopy.pdf)).
+- **Trees vs DAGs.** Dapper models a tree. Canopy stores raw events as a DAG and builds a "modeled trace" afterwards (how analysis then uses that model is in [[Trace Analysis and Root Cause Localization]]), because fan-in work (one batch serving many requests) and asynchronous continuations do not fit a tree ([Canopy](https://cs.brown.edu/~jcmace/papers/kaldor2017canopy.pdf)).
 - **Clock skew.** Span timestamps come from different machines' clocks. Dapper bounds server-side timestamps using causality: the client sends before the server receives, and the server replies before the client receives ([Dapper](https://static.googleusercontent.com/media/research.google.com/en//archive/papers/dapper-2010-1.pdf)). See [[Clock Synchronization]] for how tight those clocks can be.
 
 $$
@@ -306,7 +306,7 @@ All numbers from the MicroBricks benchmark of 93 services with 1% edge cases ([H
 *Instead of rules written by hand, let a model decide how unusual a trace is and keep unusual ones more often, while still hitting an average rate.*
 
 - **Sifter (SoCC 2019)** trains a small model on every trace's event paths and samples in proportion to how badly it predicts them. On HDFS at a 1% target, rare writes were sampled at about 0.33 and common reads at about 0.008 ([Sifter](https://people.mpi-sws.org/~jcmace/papers/lascasas2019sifter.pdf)).
-- **Gleaner (arXiv, April 2026)** adds log events to each trace, gives more budget to API groups with active alarms, and picks a diverse sample; at 1% it improved root-cause-analysis accuracy 42 to 107% over the next best sampler, at about 0.74 ms per trace ([Gleaner](https://arxiv.org/pdf/2604.16810)).
+- **Gleaner (arXiv, April 2026)** adds log events to each trace (the root-cause methods it feeds are in [[Trace Analysis and Root Cause Localization]]), gives more budget to API groups with active alarms, and picks a diverse sample; at 1% it improved root-cause-analysis accuracy 42 to 107% over the next best sampler, at about 0.74 ms per trace ([Gleaner](https://arxiv.org/pdf/2604.16810)).
 - **Span-level sampling (2025).** Trace Sampling 2.0 keeps every trace but drops redundant spans found by static analysis of call sites, cutting trace size 81.2% while covering 98.1% of faulty spans ([Autoscope](https://arxiv.org/html/2509.13852v1)).
 - **Managed tail sampling.** Grafana's Adaptive Traces (Dec 2025) runs the upstream tail sampling processor as a service, creates temporary policies for traces above a predicted P90 latency or error rate, and reports typical volume reductions of 75 to 90% ([Grafana](https://grafana.com/blog/capture-high-value-traces-without-managing-a-pipeline-tail-sampling-with-adaptive-traces)).
 
@@ -392,6 +392,7 @@ All numbers from the MicroBricks benchmark of 93 services with 1% edge cases ([H
 - [[Probabilistic Sketches]] — Sampling, adjusted counts and mergeable summaries.
 - [[Tail Latency and Hedging]] — The slow requests traces are used to explain.
 - [[Gray and Fail-Slow Failures]] — Slow-but-successful failures that status-code sampling misses.
+- [[Trace Analysis and Root Cause Localization]] — What happens after collection: critical paths, service graphs, TraceQL metrics and root-cause ranking.
 - [[Performance Regression Detection]] and [[Change Risk and Deployment Analytics]] — Finding and attributing regressions that traces then explain.
 - [[Fault Injection and Chaos Engineering]] — Injected faults are verified by following them through traces.
 - [[Time and Clocks]] and [[Clock Synchronization]] — Causality and the clock skew between span timestamps.
