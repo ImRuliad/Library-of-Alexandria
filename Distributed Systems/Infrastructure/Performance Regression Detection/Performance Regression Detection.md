@@ -7,7 +7,7 @@ tags:
   - profiling
   - deployment
   - infrastructure
-status: draft
+status: complete
 sources:
   - https://tangchq74.github.io/FBDetect-SOSP24.pdf
   - https://usenix.org/system/files/osdi24-chow.pdf
@@ -19,6 +19,7 @@ sources:
   - https://chromium.googlesource.com/chromium/src/+/main/docs/speed/addressing_performance_regressions.md
   - https://web.eecs.umich.edu/~ryanph/paper/gandalf-nsdi20.pdf
   - https://arxiv.org/html/2605.30208
+  - https://arxiv.org/pdf/2610.09023
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -50,16 +51,16 @@ updated: 2026-12-10
 - **Why it matters:** Meta's FBDetect watches about 800,000 time series across hundreds of services on millions of servers and catches regressions as small as 0.005% of CPU; on Meta's serverless platform alone, the regressions it catches each year would otherwise have wasted more than half a million servers ([FBDetect, SOSP 2024](https://tangchq74.github.io/FBDetect-SOSP24.pdf)).
 - **The trick for sensitivity:** measure each subroutine's share of sampled stack traces instead of whole-service CPU. That cuts variance 100 to 10,000 times, so a real shift shows up in hours or days instead of weeks or years (ibid.).
 - **The trick for precision:** a change-point detector alone would be 99.7% false positives. Filters for shifts that go away, seasonality, duplicates and **cost shifts** (work that moved between functions without growing) cut what reaches a developer by three to four orders of magnitude (ibid.).
-- **Three places to catch it:** in benchmark CI with change-point detection (MongoDB, Apache Otava), in canaries with sequential tests (Netflix), and in production with fleet profiling (FBDetect). Meta pairs FBDetect with ServiceLab, which tests changes before production.
-- **Where it is now (Dec 2026):** change-point detection is an Apache incubator project (Otava); Meta's work continues in journal form; the shared limits are attribution with many concurrent changes, cost shifts, and regressions that grow slowly.
+- **Places to catch it:** in benchmark CI with change-point detection (MongoDB, Apache Otava), in pre-production A/B tests on replayed traffic (Meta's ServiceLab, down to 0.01% on its serverless platform), in canaries with sequential tests (Netflix), and in production with fleet profiling (FBDetect).
+- **Where it is now (Dec 2026):** change-point detection is an Apache incubator project (Otava), and an October 2026 benchmark of 12 methods on MongoDB, SAP HANA and GraalVM data found plain binary segmentation a safe default and argued for using detectors to rank alerts, not to act alone ([Costa et al.](https://arxiv.org/pdf/2610.09023)). The shared limits are attribution among concurrent changes, cost shifts, and slow creep.
 
 ## ***The Problem***
 ---
 *A big fleet pays for small regressions many times over, but the signal is tiny, the noise is large, the metrics are many, and the candidate causes number in the thousands each day.*
 
 - **Small effects, big bills.** On Meta's serverless platform, about 800 regressions a year are caught; about a tenth add only 0.005% to 0.01% CPU, which the paper says would still have wasted about 4,000 servers. The median confirmed regression is 0.048% ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)).
-- **Noise.** Whole-service CPU moves with traffic mix, time of day, hardware generation and co-located work. MongoDB's benchmark CI saw some tests swing 20% or more between runs on the same code ([Daly et al., ICPE 2020](https://arxiv.org/pdf/2003.00584)).
-- **Many metrics, many false alarms.** Testing hundreds of thousands of series means even a strict test fires constantly by chance. In FBDetect's setting, change-point detection by itself would give a 99.7% false-positive rate ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)). MongoDB's threshold alerts produced about 100 notifications per real issue ([Daly et al.](https://arxiv.org/pdf/2003.00584)).
+- **Noise.** Whole-service CPU moves with traffic mix, time of day, hardware generation and co-located work. Most of MongoDB's benchmarks vary by less than 10%, but "some sensitive tests can fluctuate as much as 20% or more" over a few runs ([Daly et al., ICPE 2020](https://arxiv.org/pdf/2003.00584)).
+- **Many metrics, many false alarms.** Testing hundreds of thousands of series means even a strict test fires constantly by chance. In FBDetect's setting, change-point detection by itself would give a 99.7% false-positive rate ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)). MongoDB's threshold alerts meant "looking at 100 things for each useful one" ([Daly et al.](https://arxiv.org/pdf/2003.00584)).
 - **Attribution.** Thousands of code and config changes land a day; a regression shows up on a dashboard hours later and must be pinned on one of them, a problem shared with [[Change Risk and Deployment Analytics]].
 
 ## ***Foundations***
@@ -71,7 +72,7 @@ updated: 2026-12-10
 | Where | Signal | Strength | Weakness | Examples |
 |---|---|---|---|---|
 | Benchmark CI | Fixed benchmarks per commit or batch | Cheap to bisect; exact commit range | Benchmarks miss production behavior | MongoDB, Chromium perf bots, [[Compiler Benchmarking Methodology]] |
-| Pre-production A/B | Old vs new build on matched machines | Catches before users see it | Mirroring production is hard | Meta ServiceLab |
+| Pre-production A/B | Old vs new build on matched machines, replayed traffic | Catches before users see it | Mirroring production is hard; machine-to-machine noise | Meta ServiceLab |
 | Canary | Canary vs control on live traffic | Real traffic | Small slice means low power for tiny effects | Netflix sequential tests, Kayenta |
 | In-production monitoring | Fleet-wide profiles over time | Full traffic, huge samples | Regression already shipped; attribution is harder | FBDetect, fleet profilers |
 
@@ -104,7 +105,7 @@ This is why FBDetect's subroutine-level metric matters: a 100x to 10,000x varian
 A **threshold** alert ("p50 latency up 5% versus last week") fires on noise and misses slow creep. A **change point** is a time where the distribution of a series shifts and stays shifted. Detectors look for the split that best separates "before" from "after":
 
 - **CUSUM** accumulates deviations from the expected mean and flags when the running sum drifts too far; FBDetect uses CUSUM and expectation maximization to propose candidates, then confirms each with a likelihood-ratio chi-squared test at significance 0.01 ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)).
-- **E-Divisive means** repeatedly splits a series where an energy distance between the two sides is largest and checks significance; MongoDB adopted it for benchmark CI ([Daly et al.](https://arxiv.org/pdf/2003.00584)), and it lives on in Hunter and Apache Otava ([Hunter](https://arxiv.org/pdf/2301.03034); [Otava](https://arxiv.org/abs/2505.06758)).
+- **E-Divisive means** repeatedly splits a series where a divergence statistic between the "before" and "after" samples is largest, and checks that the split is significant; MongoDB adopted it for benchmark CI ([Daly et al.](https://arxiv.org/pdf/2003.00584)), and it lives on in Hunter and Apache Otava ([Hunter](https://arxiv.org/pdf/2301.03034); [Otava](https://arxiv.org/abs/2505.06758)).
 - **Sequential tests** answer "is the canary worse yet?" after every new data point without inflating false alarms ([Lindon et al.](https://arxiv.org/pdf/2205.14762)).
 
 ## ***How We Got Here***
@@ -118,16 +119,17 @@ timeline
     2010s : Chromium perf dashboard, alerts and bisect bots
     2020 : MongoDB adopts E-Divisive change-point detection (ICPE) : Azure Gandalf ties faults to rollouts
     2022 : Netflix anytime-valid sequential canary tests
-    2023 : Hunter (DataStax) makes E-Divisive incremental
+    2023 : Hunter (DataStax) makes E-Divisive deterministic
     2024 : Meta ServiceLab (OSDI) and FBDetect (SOSP)
-    2025 : Apache Otava history paper
+    2025 : Apache Otava (incubating) - incremental change points
+    2026 : Twelve change-point methods compared on industrial data
 ```
 
-- **2010, profile the whole fleet.** Google-Wide Profiling sampled performance data continuously across Google's data centers at low overhead ([Ren et al., IEEE Micro 2010](https://research.google/pubs/pub36575/)), making "what does this function cost the fleet?" answerable. Modern eBPF profilers continue this; see [[eBPF Whole-System Profilers]].
-- **2010s, benchmark dashboards and bisection.** Chromium runs perf benchmarks continuously, files alerts on regressions and bisects suspect ranges to a commit with its Pinpoint service ([Chromium](https://chromium.googlesource.com/chromium/src/+/main/docs/speed/addressing_performance_regressions.md)).
-- **2020, change points in CI.** MongoDB replaced threshold alerts with E-Divisive means; a three-month window went from about 100 notifications per real issue to 9 notifications, 4 of them tracked issues, at the cost of alerts arriving 5 to 6 days after the commit ([Daly et al.](https://arxiv.org/pdf/2003.00584)). The same year, Azure's Gandalf tied faults to rollouts by time and location ([Gandalf](https://web.eecs.umich.edu/~ryanph/paper/gandalf-nsdi20.pdf)).
+- **2010, profile the whole fleet.** Google-Wide Profiling sampled performance data continuously across Google's data centers with "negligible overhead" ([Ren et al., IEEE Micro 2010](https://research.google/pubs/pub36575/)), making "what does this function cost the fleet?" answerable. Modern eBPF profilers continue this; see [[eBPF Whole-System Profilers]].
+- **2010s, benchmark dashboards and bisection.** Chromium's perf dashboard raises alerts on lab benchmarks across many bots; a bisect bot runs Pinpoint jobs over the commit range, picks a culprit change and assigns its author a bug. The rule: "If you make a change that regresses measured performance, you will be required to fix it or revert" ([Chromium](https://chromium.googlesource.com/chromium/src/+/main/docs/speed/addressing_performance_regressions.md)).
+- **2020, change points in CI.** MongoDB replaced threshold alerts with E-Divisive means: the paper reports "on average 100 tickets in the first project reduced down to 1 useful ticket in the second project", and in one evaluation window 9 notifications led to 6 worth following up and 4 tracked issues, at the cost of alerts that "typically" arrive 5 to 6 days after the commit ([Daly et al.](https://arxiv.org/pdf/2003.00584)). The same year, Azure's Gandalf tied faults to rollouts by time and location ([Gandalf](https://web.eecs.umich.edu/~ryanph/paper/gandalf-nsdi20.pdf)).
 - **2022, sequential canaries.** Netflix showed regressions caught in seconds to about a minute instead of 30+ minutes, with false alarms held down under continuous checking ([Lindon et al.](https://arxiv.org/pdf/2205.14762)).
-- **2023 to 2025, open-source change points.** DataStax's Hunter reworked E-Divisive for incremental use ([Hunter](https://arxiv.org/pdf/2301.03034)); it became Apache Otava (incubating), whose incremental version is reported 18,000x to 300,000x faster than the original ([Ingo, 2025](https://arxiv.org/abs/2505.06758)).
+- **2023 to 2025, open-source change points.** DataStax's Hunter replaced E-Divisive's randomized permutation test with a Student's t-test, so runs give the same answer every time (a revert was found in 30 of 30 runs instead of 15 of 30), and split long series into overlapping fixed windows so two nearby changes aren't dropped as one blip ([Hunter, ICPE 2023](https://arxiv.org/pdf/2301.03034)). The code became Apache Otava (incubating); an incremental version for points appended at the end takes the work from $O(n^3)$ to constant time, 18,000x to 300,000x faster than the original ([Ingo, 2025](https://arxiv.org/abs/2505.06758)).
 - **2024, tiny regressions at hyperscale.** Meta published ServiceLab (OSDI) for pre-production testing and FBDetect (SOSP) for in-production detection ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)).
 
 ## ***How It Works***
@@ -184,7 +186,7 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 ### Catching It Before Production
 
 - **Canaries with sequential tests.** Netflix compares whole distributions of canary and control and may check after every data point; in its case studies a play-start delay was flagged after about 65 seconds and a playback bug in about 11 seconds, where a fixed test would have needed 30+ minutes ([Lindon et al.](https://arxiv.org/pdf/2205.14762)). Details are in [[Change Risk and Deployment Analytics]].
-- **Pre-production A/B.** Meta's ServiceLab runs old and new builds side by side before release, which FBDetect's authors describe as the complement to in-production monitoring ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf); [ServiceLab, OSDI 2024](https://usenix.org/system/files/osdi24-chow.pdf)).
+- **Pre-production A/B.** Meta's ServiceLab tests code and config changes for about a thousand services and ML models before release. It mainly replays recorded production traffic, which "more accurately represents the production system", and runs old and new builds on "nearly identical machines" matched on server type, CPU architecture, kernel version and datacenter region, with turbo off ([ServiceLab, OSDI 2024](https://usenix.org/system/files/osdi24-chow.pdf)). Machines of the same type still differ (SSD wear, memory vendor, uncore frequency), which is why matching matters. On its serverless platform it flags regressions as small as 0.01% with 25 trials per experiment; the false-positive rate is about 21% of flagged diffs, which is 0.014% of all diffs, and the measured false-negative rate is 32% (ibid.). Over 54 days it tested 15,058 code changes for other services (ibid.). FBDetect and the staged deploy catch what ServiceLab misses, and some services skip ServiceLab and accept the "higher risk of catching issues in production" (ibid.).
 - **Testing the test machine.** MongoDB runs canary workloads that check the benchmark hosts themselves and reruns tests when a canary moves ([Daly et al.](https://arxiv.org/pdf/2003.00584)).
 
 ## ***Where It Is Now***
@@ -192,6 +194,7 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 *As of December 2026, the methods are settled in outline: low-variance metrics, change-point detection, heavy filtering and ranked attribution. The open edges are open-source tooling, new hardware like GPUs, and agents that write more changes than people can review.*
 
 - **Open-source change points.** Apache Otava (incubating) carries MongoDB's and DataStax's E-Divisive work forward ([Ingo, 2025](https://arxiv.org/abs/2505.06758)).
+- **Which detector?** Costa, Daly and others from SAP, Oracle and universities compared 12 change-point methods on 14,507 MongoDB series, SAP HANA and 253 GraalVM series, against labels from five annotators per series (arXiv, Oct 2026). With default settings average F1 was 0.70, rising to 0.90 with ideal tuning; binary segmentation (BINSEG) did best overall at 94% precision and 83% recall; MongoDB's E-Divisive variant was strong without tuning. They conclude detectors "are best positioned as tools for prioritization rather than full automation" and warn that aggressive outlier removal can erase real regressions ([Costa et al.](https://arxiv.org/pdf/2610.09023)).
 - **Meta's next steps.** FBDetect lists GPU training regressions, fewer cost-shift false positives and correlation with planned capacity changes as future work ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)).
 - **More changes per engineer.** AI-assisted coding at Meta raised diffs per developer per month by 51% year over year ([RADAR](https://arxiv.org/html/2605.30208)), so the stream of changes to attribute keeps growing; see [[Change Risk and Deployment Analytics]].
 
@@ -222,9 +225,10 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 - Yoon et al., [FBDetect: Catching Tiny Performance Regressions at Hyperscale through In-Production Monitoring](https://tangchq74.github.io/FBDetect-SOSP24.pdf) (SOSP 2024).
 - Chow et al., [ServiceLab: Preventing Tiny Performance Regressions at Hyperscale through Pre-Production Testing](https://usenix.org/system/files/osdi24-chow.pdf) (OSDI 2024).
 - Lindon, Sanden and Shirikian, [Rapid Regression Detection in Software Deployments through Sequential Testing](https://arxiv.org/pdf/2205.14762) (Netflix, arXiv 2022).
-- Daly et al., [Change Point Detection in Software Performance Testing](https://arxiv.org/pdf/2003.00584) (ICPE 2020).
-- Fleming et al., [Hunter: Using Change Point Detection to Hunt for Performance Regressions](https://arxiv.org/pdf/2301.03034) (ICPE 2023).
-- Ingo, [8 Years of Optimizing Apache Otava](https://arxiv.org/abs/2505.06758) (arXiv 2025).
+- Daly, Brown, Ingo, O'Leary and Bradford, [Change Point Detection in Software Performance Testing](https://arxiv.org/pdf/2003.00584) (ICPE 2020).
+- Fleming, Kołaczkowski et al., [Hunter: Using Change Point Detection to Hunt for Performance Regressions](https://arxiv.org/pdf/2301.03034) (ICPE 2023).
+- Ingo, [8 Years of Optimizing Apache Otava](https://arxiv.org/abs/2505.06758) (arXiv, May 2025).
+- Costa et al., [Evaluating Change Point Detection Methods for Software Performance Regression Analysis](https://arxiv.org/pdf/2610.09023) (arXiv, Oct 2026).
 - Ren et al., [Google-Wide Profiling](https://research.google/pubs/pub36575/) (IEEE Micro 2010).
 - Li et al., [Gandalf](https://web.eecs.umich.edu/~ryanph/paper/gandalf-nsdi20.pdf) (NSDI 2020).
 - Adams et al., [Automating Low-Risk Code Review at Meta: RADAR](https://arxiv.org/html/2605.30208) (arXiv 2026).
