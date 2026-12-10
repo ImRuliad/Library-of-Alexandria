@@ -516,3 +516,4 @@ Open problems:
 - [[Library Evolution and Resilient ABIs]] — Planned: shipping compiled generic libraries across Swift, .NET, Rust and C++.
 - [[Generic Variance and Reified Casts]] — Casts against generic types on the JVM and .NET.
 - [[Opaque Result Types and Type Erasure]] — `some P` versus `any P`: opaque type descriptors that keep a result's type hidden across the resilience boundary, and hand-written erasers like `AnyIterator`.
+- [[Existential Specialization]] — The SIL passes that turn an existential back into its concrete type and hand it to the generic specializer.

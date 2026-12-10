@@ -686,3 +686,4 @@ quadrantChart
 - [[Arena and Bump Allocators]] — The bump-pointer fast path that makes heap allocation cheap, and why Go's arenas blocked stack allocation.
 - [[Linear and Uniqueness Types]] — Ownership types state what escape analysis has to infer.
 - [[Data Layout Optimization]] — Struct splitting and peeling, which need the same proof that a type never escapes.
+- [[Existential Specialization]] — Removing an existential's box once its type is known; .NET 9 stack-allocated boxes and Rust `Box<dyn>` elision.

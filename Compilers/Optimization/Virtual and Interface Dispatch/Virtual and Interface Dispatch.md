@@ -556,3 +556,4 @@ Open problems:
 - [[Pattern Matching Compilation]] — The alternative to a virtual call: test the class case by case, as Java's pattern `switch` does.
 - [[Generic Variance and Reified Casts]] — Bridge methods for erased generics, and devirtualization inside .NET's shared generic code.
 - [[Opaque Result Types and Type Erasure]] — When a language hides a type statically (`impl Trait`, `some P`) versus erasing it behind a vtable (`dyn Trait`, `any P`), and dyn compatibility rules.
+- [[Existential Specialization]] — Devirtualization for existentials: Swift's concrete existential peephole and existential specializer, Rust `dyn` after inlining, `std::function`.

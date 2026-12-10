@@ -323,7 +323,7 @@ func use(_ w: any Widget) {
 
 `Box<T>` is invariant, so the last call is rejected (see [[Generic Variance and Reified Casts]] for why user generics are invariant). Before Swift 5.7, `Widget` couldn't be used as an existential at all; SE-0309 replaced that blanket ban with this per-member rule.
 
-Two SIL optimizations remove existentials when they can. The **concrete existential peephole** forwards a value that is erased and immediately opened, so `init_existential_addr` and `witness_method` vanish and a direct `function_ref` to `Circle.draw()` remains at `-O`. **Existential specialization** rewrites `func takesExistential(_ s: any Shape)` into a thunk that opens `s` and calls a generic `takesExistentialImpl(_ s: some Shape)`, so that after inlining the peephole can remove the box entirely.
+Two SIL optimizations remove existentials when they can. The **concrete existential peephole** forwards a value that is erased and immediately opened, so `init_existential_addr` and `witness_method` vanish and a direct `function_ref` to `Circle.draw()` remains at `-O`. **Existential specialization** rewrites `func takesExistential(_ s: any Shape)` into a thunk that opens `s` and calls a generic `takesExistentialImpl(_ s: some Shape)`, so that after inlining the peephole can remove the box entirely. Both passes, and their Rust, C++, Go and .NET counterparts, are covered in [[Existential Specialization]].
 
 ### Rust impl Trait
 
@@ -528,3 +528,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Subtype Checking]] — Dynamic casts out of an existential ask the runtime this question.
 - [[Calling Conventions and ABIs]] — How fat pointers and indirect results are passed.
 - [[Algebraic Data Type Representation]] — An enum of known cases is the closed-world alternative to a trait object.
+- [[Existential Specialization]] — How compilers recover the concrete type behind `any P`, `dyn Trait` and `std::function` and delete the box.

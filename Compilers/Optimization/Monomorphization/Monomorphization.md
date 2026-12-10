@@ -419,3 +419,4 @@ Open problems:
 - [[Swift Witness Tables and Resilience]] — Swift's runtime type passing in detail: metadata, value and protocol witness tables, existentials and resilience.
 - [[Generic Variance and Reified Casts]] — What erasure and shared reified code mean for casts and `instanceof T`, and Kotlin's per-call-site reification by inlining.
 - [[Opaque Result Types and Type Erasure]] — `impl Trait` and `some P` hide a type but still monomorphize; `dyn Trait`, `any P` and `std::function` erase it.
+- [[Existential Specialization]] — Cloning per concrete type for erased values: Swift's existential specializer and LLVM function specialization on a constant vtable.
