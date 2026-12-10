@@ -506,3 +506,4 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Capability-Safe Code for AI Agents]] — WASI's no-ambient-authority imports as one way to sandbox agent-written code.
 - [[Code Cache Management]] — V8's per-module Wasm code spaces, jump tables and code GC.
 - [[Spectre Mitigations in Compilers]] — Wasmtime's `select_spectre_guard`, Swivel, and the same-process threat model.
+- [[Mixed-Mode AOT Binaries]] — Profile-guided mixed interpreter and AOT builds for .NET on WebAssembly.

@@ -1,0 +1,398 @@
+---
+tags:
+  - compilers
+  - runtimes
+  - aot
+  - interpreter
+  - jit
+  - mixed-mode
+  - graalvm
+  - native-image
+  - crema
+  - dotnet
+  - mono
+  - coreclr
+  - code-size
+status: complete
+sources:
+  - https://conf.researchr.org/details/icfp-splash-2025/mplr-2025-papers/10/Fast-and-Compact-Reducing-Size-of-AOT-Compiled-Java-Code-Without-Sacrificing-Perform
+  - https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf
+  - https://ssw.jku.at/General/Staff/Pichler/VMIL2024.pdf
+  - https://github.com/oracle/graal/issues/11327
+  - https://raw.githubusercontent.com/oracle/graal/master/substratevm/CHANGELOG.md
+  - https://www.graalvm.org/release-notes/25.1/
+  - https://www.graalvm.org/dev/reference-manual/native-image/debugging-and-diagnostics/JDWP/
+  - https://www.graalvm.org/dev/graalvm-as-a-platform/language-implementation-framework/one-compilation-per-bytecode-handler/
+  - https://www.mono-project.com/news/2017/11/13/mono-interpreter/
+  - https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter
+  - https://learn.microsoft.com/dotnet/maui/deployment/runtimes-compilation
+  - https://devblogs.microsoft.com/dotnet/dotnet-maui-moves-to-coreclr-in-dotnet-11/
+  - https://devblogs.microsoft.com/dotnet/coreclr-progress-and-mono-timeline-dotnet-maui/
+  - https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime
+  - https://learn.microsoft.com/aspnet/core/blazor/webassembly-build-tools-and-aot
+  - https://platform.uno/docs/articles/external/uno.wasm.bootstrap/doc/runtime-execution-modes.html
+  - https://gcc.gnu.org/pipermail/java/2000-August/002990.html
+  - https://ftp.icm.edu.pl/packages/gcc/summit/2004/GCJ%20New%20ABI.pdf
+  - https://en.wikipedia.org/wiki/Excelsior_JET
+  - https://source.android.com/docs/core/runtime/jit-compiler
+created: 2026-12-09
+updated: 2026-12-09
+---
+
+## Table Of Contents
+
+- [[#TL;DR|TL;DR]]
+- [[#The Problem|The Problem]]
+- [[#Foundations|Foundations]]
+    - [[#Three Ways to Run a Method|Three Ways to Run a Method]]
+    - [[#Why Bytecode Is Smaller Than Machine Code|Why Bytecode Is Smaller Than Machine Code]]
+    - [[#The Boundary Between Modes|The Boundary Between Modes]]
+    - [[#Choosing What to Interpret|Choosing What to Interpret]]
+- [[#How We Got Here|How We Got Here]]
+- [[#How It Works|How It Works]]
+    - [[#Native Image - Interpreting Cold Code (Fast and Compact)|Native Image - Interpreting Cold Code (Fast and Compact)]]
+    - [[#Native Image - Static Heuristics (To Compile or Not)|Native Image - Static Heuristics (To Compile or Not)]]
+    - [[#Native Image - Crema and Run-Time Class Loading|Native Image - Crema and Run-Time Class Loading]]
+    - [[#Native Image - The Debugger Interpreter|Native Image - The Debugger Interpreter]]
+    - [[#.NET - Mono's Interpreter Beside Full AOT|.NET - Mono's Interpreter Beside Full AOT]]
+    - [[#.NET - CoreCLR on iOS - Partial ReadyToRun Plus Interpreter|.NET - CoreCLR on iOS - Partial ReadyToRun Plus Interpreter]]
+    - [[#.NET Native AOT - Staying Pure, Patching Dispatch|.NET Native AOT - Staying Pure, Patching Dispatch]]
+    - [[#WebAssembly - Profile-Guided Mixed AOT|WebAssembly - Profile-Guided Mixed AOT]]
+- [[#Where It Is Now|Where It Is Now]]
+- [[#Trade-offs & Open Problems|Trade-offs & Open Problems]]
+- [[#Resources|Resources]]
+- [[#Related Notes|Related Notes]]
+
+## ***TL;DR***
+---
+*A mixed-mode AOT binary is a native executable that still carries some of the program as bytecode plus an interpreter (and sometimes a JIT) to run it. Runtimes do this for two different reasons: to make the binary smaller by not compiling code that rarely runs, and to run code the AOT compiler never saw.*
+
+- **What it is.** Most of the program is compiled ahead of time to machine code, as in [[Closed-World AOT Compilation]]. A chosen slice stays as bytecode or IL, and a small interpreter compiled into the binary runs it. Calls cross between the two worlds through stubs or indirection tables.
+- **Reason 1: size.** Machine code is several times larger than the bytecode it came from (about 3.1× across DaCapo in GraalVM Native Image). Leaving cold methods as bytecode cut DaCapo executables by up to 36.9% in the MPLR 2025 *Fast and Compact* paper, with peak performance and startup "not significantly" affected ([Pichler et al., MPLR 2025](https://conf.researchr.org/details/icfp-splash-2025/mplr-2025-papers/10/Fast-and-Compact-Reducing-Size-of-AOT-Compiled-Java-Code-Without-Sacrificing-Perform)). A 2026 follow-up gets 20% smaller binaries for a 4% average slowdown using only static heuristics ([Pichler et al., MPLR 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)).
+- **Reason 2: the open world.** Code that appears only at run time (plugins, generated bytecode, `Reflection.Emit`, a debugger's breakpoints) has no machine code. GraalVM's Crema project adds an interpreter so a native image can "dynamically load classes, link them to AOT-compiled classes, and execute their bytecodes" ([oracle/graal#11327](https://github.com/oracle/graal/issues/11327)). On iOS, where no JIT is allowed, .NET has long paired AOT code with an interpreter for the same reason ([Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter)).
+- **The shape of a system.** AOT code for the hot and startup paths, an interpreter for the rest, and optionally a JIT that promotes interpreted code that turns out to be hot. It is [[Tiering Policies and Warm-up|tiering]] run backwards: the top tier is chosen at build time and the bottom tier is the fallback.
+- **Where it is now (December 2026).** GraalVM 25.x ships run-time class loading (`-H:+RuntimeClassLoading`, 25.1), an experimental JIT for run-time-loaded bytecode, and a tail-call-threaded interpreter (25.3) that now runs JDK tools such as `jstack` (25.5). .NET 11 (GA November 2026) moved MAUI on iOS to CoreCLR, which pairs partial ReadyToRun code with CoreCLR's interpreter because the device has no JIT. .NET Native AOT stays interpreter-free.
+
+## ***The Problem***
+---
+*Pure closed-world AOT forces two bad choices: compile everything, which makes binaries big, or forbid anything new at run time, which breaks plugins, code generators and debuggers. Mixed mode is the escape from both.*
+
+A closed-world AOT compiler compiles every method it finds reachable, whether it runs a million times or never. That has two costs.
+
+**Cost 1: binary size.** Machine code for a method is much bigger than its bytecode, and many reachable methods are cold: error paths, rarely used options, static initializers that run once. In the `fop` benchmark, static initializers were 842 of 88,955 compilation units but about 9% of the image size ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)). Size matters for container images, mobile app stores, browser downloads (a WebAssembly payload is the app's load time) and instruction-cache pressure.
+
+**Cost 2: nothing new can run.** A pure AOT binary has no way to execute code that wasn't compiled into it. That rules out:
+
+| Need | Example | What pure AOT does |
+|---|---|---|
+| Classes generated at run time | Bytecode-generating libraries, proxies | Must be declared or generated at build time, or fail |
+| Classes loaded from outside | Plugins, `javac` annotation processors, jshell | Unsupported |
+| IL emitted at run time | .NET `Reflection.Emit`, `dynamic` | Throws on iOS: "Attempting to JIT compile method while running in aot-only mode" ([Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter)) |
+| Debugging | Breakpoints and stepping | Hard: compiled code has no bytecode positions to stop at |
+| Fast edit-run loops | Hot reload, game scripting | Rebuild the whole executable ([de Icaza, 2017](https://www.mono-project.com/news/2017/11/13/mono-interpreter/)) |
+
+The obvious fix, shipping a JIT, is not always allowed or wanted. iOS and Mac Catalyst on ARM64 "can't use JIT compilation due to Apple's security restrictions on dynamically generated code" ([Microsoft Learn](https://learn.microsoft.com/dotnet/maui/deployment/runtimes-compilation)), and a JIT is large: the optional JIT in the Native Image hybrid system adds about 12.8 MB, against about 1.1 MB for the interpreter on x86-64 ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)). An interpreter writes no executable memory, so it works where a JIT cannot (see [[JIT Code Memory Protection]]).
+
+## ***Foundations***
+---
+*Four ideas carry the topic: the three ways a method can run, why bytecode is the compact form, what has to happen at the boundary between modes, and how a build decides which side each method lands on.*
+
+### Three Ways to Run a Method
+
+| Mode | Where the code comes from | Speed | Size cost in the binary | Works without writable executable memory |
+|---|---|---|---|---|
+| AOT machine code | Compiled at build time | Fast from the first call | Large | Yes |
+| Interpreted bytecode | Bytecode stored in the binary, run by an interpreter | Slow (often 10× or more, workload-dependent) | Small, plus one interpreter | Yes |
+| JIT machine code | Compiled at run time | Fast after compiling | JIT compiler itself | No |
+
+A normal JVM or CLR starts at the bottom (interpret), climbs to JIT code, and uses [[On-Stack Replacement]] and [[Deoptimization and Speculation|deoptimization]] to move between tiers (see [[JIT Compilation]]). A closed-world AOT binary uses only the first row. A mixed-mode AOT binary uses the first row for most code and the second (and sometimes third) for the rest.
+
+### Why Bytecode Is Smaller Than Machine Code
+
+Bytecode is a compact encoding for a stack machine: most instructions are one byte, operands are implicit on the stack, and constants live in a shared constant pool. Here is a small Java method and its bytecode:
+
+```java
+static int clamp(int v, int lo, int hi) {
+    if (v < lo) return lo;
+    if (v > hi) return hi;
+    return v;
+}
+```
+
+```text
+ 0: iload_0
+ 1: iload_1
+ 2: if_icmpge 7
+ 5: iload_1
+ 6: ireturn
+ 7: iload_0
+ 8: iload_2
+ 9: if_icmple 14
+12: iload_2
+13: ireturn
+14: iload_0
+15: ireturn
+```
+
+Sixteen bytes. The compiled version has to name registers explicitly, may have a prologue and epilogue, and comes with metadata the runtime needs to walk its frame (for garbage collection and stack traces). Across DaCapo, the AOT machine code in Native Image was about **3.1× the size of its bytecode** ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)). Inlining makes it worse: a compilation unit is a method plus copies of everything inlined into it.
+
+### The Boundary Between Modes
+
+AOT code and interpreted code use different calling conventions. Compiled code passes arguments in registers and keeps locals in a native frame; an interpreter keeps them in its own frame layout. Every call that crosses the boundary needs an adapter. In general terms (this is the common pattern, described in our own words, not one system's exact design):
+
+- **Compiled calls interpreted.** The call goes through an indirection, such as a table slot or a GOT entry, that points to an *entry stub* instead of compiled code. The stub copies the register arguments into an interpreter frame, finds the method's bytecode, and runs the interpreter. GraalVM's debugger uses exactly this kind of indirection: a "PLT/GOT feature" diverts execution to the interpreter ([GraalVM JDWP docs](https://www.graalvm.org/dev/reference-manual/native-image/debugging-and-diagnostics/JDWP/)).
+- **Interpreted calls compiled.** The interpreter looks up the callee's compiled entry point and calls it with the native convention, putting arguments back into registers.
+- **Promotion.** If a JIT is present, it compiles the hot method and repoints the indirection, so later calls skip the interpreter. This is the same trick as [[Inline Caches and Code Patching|patching a call site]].
+
+The indirection is the price everyone pays, interpreted or not: a call through a slot is slower than a direct call and blocks inlining across it. GCJ's binary-compatibility ABI in 2004 made the same trade, routing calls and even field accesses through per-class tables so classes could be linked at run time ([Tromey and Haley, 2004](https://ftp.icm.edu.pl/packages/gcc/summit/2004/GCJ%20New%20ABI.pdf)). It mirrors the PLT and GOT used by shared libraries (see [[Executable Loading and Dynamic Linking]]).
+
+The interpreter also needs data that a pure AOT binary throws away: bytecode, constant pools, method signatures and class layouts in a form it can read. GraalVM's debugger writes this to a separate `<image-name>.metadata` file "containing information required for runtime method interpretation" ([GraalVM JDWP docs](https://www.graalvm.org/dev/reference-manual/native-image/debugging-and-diagnostics/JDWP/)).
+
+### Choosing What to Interpret
+
+The build has to decide, per compilation unit, whether to keep machine code or bytecode. One way to frame it (our framing, not taken from a paper):
+
+$$
+\min_{I \subseteq U} \sum_{u \in I} c_u \cdot (k - 1) \quad \text{subject to} \quad \sum_{u \in I} \big(m_u - b_u\big) \ge \Delta S
+$$
+
+*In plain words:* pick a set $I$ of units to interpret so that the bytes saved (machine code size $m_u$ minus bytecode size $b_u$) reach the size target $\Delta S$, while the extra time is as small as possible. That extra time is how much time the unit would take compiled ($c_u$) times the interpreter's slowdown factor ($k$, minus 1 for the compiled time already counted).
+
+Nobody knows $c_u$ ahead of time, so systems estimate it:
+
+| Source of the estimate | Used by | Cost |
+|---|---|---|
+| A profiling run (which units ran, how often) | *Fast and Compact* (MPLR 2025), Uno/Mono profile-guided WebAssembly AOT, Android `speed-profile`, .NET partial ReadyToRun with MIBC profiles | Needs a representative training run (see [[Profile-Guided Optimization]]) |
+| Static features of the code | *To Compile or Not* (MPLR 2026) | No training run; less accurate |
+| A safety net at run time | JIT promotion of hot interpreted units | Ships a JIT |
+
+A wrong guess is asymmetric. Interpreting a cold method that turns hot can cost far more than the bytes saved, which is why the Native Image system adds a run-time escape hatch.
+
+## ***How We Got Here***
+---
+*Mixing compiled and interpreted code is older than JITs being common. Early Java AOT compilers needed an interpreter for classes that arrived at run time; mobile .NET needed one because iOS forbids a JIT; GraalVM is the first to use it mainly to shrink binaries.*
+
+```mermaid
+timeline
+    title Mixed-mode AOT binaries
+    2000 : GCJ's libgcj interprets classes loaded at run time beside natively compiled ones
+    2004 : GCJ binary-compatibility ABI routes calls through tables so classes can be linked at run time
+    2017 : Mono revives its interpreter with a mixed mode beside full static compilation
+    2018 : Excelsior JET's final release, an AOT JVM with a JIT for classes not precompiled
+    2024 : VMIL paper automates hybrid AOT and JIT execution of C code in GraalVM
+    2025 : MPLR Fast and Compact interprets cold methods in Native Image, up to 36.9% smaller
+    2026 : GraalVM 25.1 adds run-time class loading and an experimental JIT for loaded bytecode
+         : GraalVM 25.3 tail-call-threaded interpreter; 25.5 runs JDK tools on Crema
+         : MPLR To Compile or Not uses static heuristics, 20% smaller for 4% slower
+         : .NET 11 moves MAUI iOS to CoreCLR, partial ReadyToRun plus interpreter
+```
+
+- **GCJ (GNU Compiler for Java).** GCJ compiled Java to native code with GCC, and its runtime libgcj included an interpreter for `.class` files loaded at run time. Asked in 2000 why it interpreted such classes instead of compiling them, Bryce McKinlay answered that invoking the compiler per class would cost "minutes, rather than milliseconds", that the interpreter "makes a lot of sense in situations where you want to dynamically modify a program's behaviour", and that it "is not fast" ([GCC java list, 2000](https://gcc.gnu.org/pipermail/java/2000-August/002990.html)). Its 2004 binary-compatibility ABI moved calls and field accesses behind tables so compiled classes could link like the JVM does ([Tromey and Haley, 2004](https://ftp.icm.edu.pl/packages/gcc/summit/2004/GCJ%20New%20ABI.pdf)).
+- **Excelsior JET.** A commercial AOT compiler for Java whose runtime included a JIT for classes "not precompiled for whatever reason (e.g. third-party plugins or dynamic proxies)". Final release 15.3 in November 2018; discontinued in 2019 ([Wikipedia](https://en.wikipedia.org/wiki/Excelsior_JET)).
+- **Mono.** Mono began in 2001 with an interpreter (`mint`), dropped it when generics made two engines too costly, and revived it in 2017 "with a twist": it can now be mixed with statically compiled code, so on "iOS, PlayStation and Xbox, this means that you can precompile your core libraries or core application, and still support loading and executing code dynamically" ([de Icaza, 2017](https://www.mono-project.com/news/2017/11/13/mono-interpreter/)). That became the `UseInterpreter` option in Xamarin and .NET MAUI.
+- **Android ART.** ART runs a mix of ahead-of-time code from `dex2oat`, the interpreter and a JIT. With the `speed-profile` filter, only what a profile says is used gets compiled ahead of time; the rest runs through "JIT and the interpreter" ([Android source](https://source.android.com/docs/core/runtime/jit-compiler)). Here mixed mode is the normal case, not an add-on.
+- **GraalVM.** The Linz group behind *Fast and Compact* first studied mixing AOT and JIT code for C programs run on GraalVM's LLVM engine, patching the procedure linkage table so native callers reach managed versions ([Pichler et al., VMIL 2024](https://ssw.jku.at/General/Staff/Pichler/VMIL2024.pdf)). They then applied the idea to Java in Native Image to cut size (MPLR 2025). Separately, Oracle built a bytecode interpreter into Native Image for JDWP debugging and then for Crema's run-time class loading.
+
+## ***How It Works***
+---
+*Each system picks a different side of the same design: GraalVM interprets to shrink binaries and to open the closed world, Mono and CoreCLR interpret because iOS has no JIT, and .NET Native AOT refuses an interpreter but borrows JIT-style patching for dispatch.*
+
+### Native Image - Interpreting Cold Code (Fast and Compact)
+
+The MPLR 2025 paper keeps rarely or never-executed methods as bytecode instead of compiling them, runs them with "a lightweight interpreter" when called, and JIT-compiles any interpreted method that causes high overhead, after which it runs natively ([Pichler et al., 2025](https://conf.researchr.org/details/icfp-splash-2025/mplr-2025-papers/10/Fast-and-Compact-Reducing-Size-of-AOT-Compiled-Java-Code-Without-Sacrificing-Perform)). The decision comes from run-time profiles, and the result on DaCapo was executables up to 36.9% smaller.
+
+The build works per compilation unit (a method plus what was inlined into it):
+
+```mermaid
+flowchart LR
+    A[Reachability analysis] --> B[Compile every unit]
+    B --> C{Heuristic score\nfor this unit}
+    C -->|high| D[Keep machine code]
+    C -->|low| E[Keep bytecode only]
+    D --> F[Native executable\n+ image heap]
+    E --> F
+    F --> G[Run time]
+    G -->|interpreted unit called often| H[Compile it and\nreplace the bytecode]
+```
+
+Compiling first and deciding after means the heuristic can see the real machine-code size of each unit. At run time, a unit is replaced by compiled code if it is "called twice within 100ms"; in the authors' experiments only about 2% of interpreted units were ever replaced ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)). Core runtime pieces, including the interpreter itself, always stay compiled.
+
+```mermaid
+stateDiagram-v2
+    [*] --> AOT: heuristic keeps machine code
+    [*] --> Bytecode: heuristic drops machine code
+    Bytecode --> Interpreted: first call
+    Interpreted --> Interpreted: called rarely
+    Interpreted --> Compiled: called twice within 100 ms
+    AOT --> [*]
+    Compiled --> [*]
+```
+
+### Native Image - Static Heuristics (To Compile or Not)
+
+The MPLR 2026 follow-up asks whether you can skip the profiling run. It scores each unit with features any compiler can compute, multiplies the scores, and interprets the lowest-scoring units first until the size target is met ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)):
+
+| Feature | What it measures | Why it predicts "cheap to interpret" |
+|---|---|---|
+| `init` | 0 for static initializers, 1 otherwise | Initializers run once; a zero forces interpretation |
+| `pars` | Number of parameters plus one | Correlated with interpreted-versus-compiled cost (Spearman +0.41) |
+| `ecyc` | Log of estimated CPU cycles per compiled byte | Strongest single correlation (Spearman +0.64) |
+| `rtrn` | Ratio of farthest to nearest return | Early returns suggest quick exits (−0.33) |
+| `null` | Number of null checks plus one | Weak; judged unhelpful |
+
+Results on 5 DaCapo and 13 Renaissance benchmarks with GraalVM 25, no PGO:
+
+| Size reduction | Combined heuristic (`init`, `pars`, `rtrn`, `ecyc`) slowdown |
+|---|---|
+| 10% | about 2% |
+| 20% | about 4% average (3% to 10% across benchmarks) |
+| 30% | about 6% |
+| about 35% | median under 7%, worst benchmark under 20% |
+
+Random choice was the worst policy, which confirms the heuristics carry real signal. Static heuristics give smaller savings at a given slowdown than the profile-based 2025 system, but need no training run.
+
+### Native Image - Crema and Run-Time Class Loading
+
+Crema is the open-world side. Its stated goal is to "be able to dynamically load classes, link them to AOT-compiled classes, and execute their bytecodes", with class loaders created at run time and a configurable list of AOT classes that loaded code may link against ([oracle/graal#11327](https://github.com/oracle/graal/issues/11327)). Key design points from the proposal:
+
+- **The interpreter came from Espresso**, GraalVM's Java-on-Truffle, with the Truffle dependency removed for use in Native Image. Class-file parsing and resolution are shared through an `espresso-shared` module.
+- **It builds on Native Image Layers and the JDWP debugger work.**
+- **A JIT is planned**, code-named "ristretto", which would reuse the Graal compiler's bytecode front end without needing Truffle.
+- **It costs peak speed even for AOT code.** Open-world AOT code was "around ~5-10% lower" in peak performance than closed-world code, since the compiler can no longer assume it sees every subclass (see [[Virtual and Interface Dispatch]] and [[Call Graph Construction]]). Full closed-world AOT stays the recommended default for "the full performance predictability and the smaller image sizes".
+- **Use cases** named in the discussion: `javac` annotation processors, jshell, and faster development loops for frameworks such as Quarkus.
+
+The shipped pieces, by release:
+
+| Release | Change |
+|---|---|
+| 25.1 (June 30, 2026) | "An early version of dynamic class loading for libraries and tools that generate JVM bytecode at run time", enabled with `-H:+RuntimeClassLoading` ([25.1 notes](https://www.graalvm.org/release-notes/25.1/)); "experimental support for just-in-time compilation of Java bytecodes loaded at run-time" ([CHANGELOG](https://raw.githubusercontent.com/oracle/graal/master/substratevm/CHANGELOG.md)) |
+| 25.3 | Interpreter refactored for "tail-call threading among outlined bytecode handlers", "significantly improving interpreter performance" |
+| 25.5 | "JDK tools such as `jstack`, `jinfo`, `jps`, and `jstat` can run on Crema"; with run-time class loading enabled, configured libraries are made reachable |
+| 25.6 | `POPCNT` added to default run-time-checked CPU features on AMD64 "for faster Crema profile lookups", so Crema keeps profiles for its JIT |
+
+The tail-call threading comes from GraalVM's "one compilation per bytecode handler" work: each bytecode handler is its own compilation unit, interpreter state such as the stack pointer stays in registers across handlers, and each handler ends with a direct jump to the next handler instead of returning to a central `switch` loop ([GraalVM docs](https://www.graalvm.org/dev/graalvm-as-a-platform/language-implementation-framework/one-compilation-per-bytecode-handler/)). This is the threaded-dispatch idea covered in [[Quickening and Interpreter Specialization]], applied by the AOT compiler to the interpreter's own Java source.
+
+### Native Image - The Debugger Interpreter
+
+The first place the interpreter shipped was debugging. Building with `-H:+UnlockExperimentalVMOptions -H:+JDWP` produces the executable, a `.metadata` file and a `svmjdwp` server library; a Java debugger then talks standard JDWP to the native process ([GraalVM JDWP docs](https://www.graalvm.org/dev/reference-manual/native-image/debugging-and-diagnostics/JDWP/)). The interpreter, "adapted from Espresso", runs the methods the debugger needs to stop in, reached through the PLT/GOT redirection. Its limits show where the seams between modes are:
+
+- Breakpoints "cannot be set in non-interpretable methods", such as methods that call an intrinsic with no compiled entry point.
+- Breakpoints and stepping cannot hit compiled methods that are already running, and step-out works only for interpreter frames. There is no [[On-Stack Replacement|OSR]] or [[Deoptimization and Speculation|deoptimization]] to move a live compiled frame into the interpreter.
+- Dead code is interpreted only best-effort, and violating assumptions the compiler made "is considered undefined behavior and prone to crashes". The AOT code was optimized for a closed world, and the interpreter has to respect those assumptions.
+
+### .NET - Mono's Interpreter Beside Full AOT
+
+On iOS with Mono, everything is normally compiled ahead of time. Setting `UseInterpreter` lets the app "interpret some parts of your app at runtime, while AOT compiling the rest", and `MtouchInterpreter` picks per assembly ([Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter)):
+
+```xml
+<!-- Interpret everything except System.Xml.dll -->
+<MtouchInterpreter>all,-System.Xml</MtouchInterpreter>
+
+<!-- AOT everything; interpret only System.Numerics.dll -->
+<MtouchInterpreter>-all,System.Numerics</MtouchInterpreter>
+```
+
+Microsoft's guidance captures the trade-offs of the whole technique in four lines: the interpreter is on by default in debug builds; app size "usually shrinks significantly" but can grow; speed loss "can range from unmeasurable to unacceptable"; and native crash stack traces get worse because they show "generic frames from the interpreter". The interpreter "isn't compatible with Native AOT deployment". These are Mono settings for .NET 10 and earlier.
+
+### .NET - CoreCLR on iOS - Partial ReadyToRun Plus Interpreter
+
+In .NET 11, MAUI apps on iOS and Mac Catalyst run on CoreCLR instead of Mono; as of Preview 6, "CoreCLR is the only runtime for .NET MAUI mobile apps" ([Ortinau, July 2026](https://devblogs.microsoft.com/dotnet/coreclr-progress-and-mono-timeline-dotnet-maui/)). The design on an ARM64 device is a mixed-mode AOT binary by construction ([Microsoft Learn](https://learn.microsoft.com/dotnet/maui/deployment/runtimes-compilation)):
+
+> "composite partial ReadyToRun is used for both debug and release builds when using CoreCLR, because there's no JIT on these platforms — CoreCLR's interpreter handles any code that isn't R2R-compiled, and relying solely on the interpreter would be too slow."
+
+| Platform | Precompiled | Fallback for other code | Gets faster over time? |
+|---|---|---|---|
+| Android, CoreCLR | Partial ReadyToRun from MIBC profiles | JIT | Yes (tiering, Dynamic PGO) |
+| iOS / Mac Catalyst ARM64, CoreCLR | Partial ReadyToRun from MIBC profiles | Interpreter | No: interpreted code stays interpreted |
+| Native AOT | Everything | None | No |
+
+*Partial* means only methods named in profile data are precompiled, the same profile-driven split as *Fast and Compact*, but with no JIT to rescue a wrong guess. That makes the training profile carry more weight on iOS than anywhere else. .NET 11 also attacks the slow fallback paths: "cached interface dispatch on non-JIT platforms" gives "up to 200x improvements in interface-heavy code" on iOS, and ReadyToRun now precompiles specialized `Comparer<T>.Default` helpers that previously forced a fallback ([.NET 11 runtime](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime)).
+
+The Microsoft Learn page still describes CoreCLR on iOS as experimental with Mono as default, while the .NET team's July 2026 post says Mono is no longer offered for iOS from Preview 6. The post is newer; treat the Learn page's status line as out of date.
+
+### .NET Native AOT - Staying Pure, Patching Dispatch
+
+.NET Native AOT takes the other position: no JIT and no interpreter, ever. `Reflection.Emit` is ruled out ([Microsoft Learn](https://learn.microsoft.com/dotnet/maui/deployment/runtimes-compilation)). What it borrows from mixed-mode runtimes is run-time patching of dispatch. In .NET 11, interface calls go through "a shared helper that can be patched to the correct implementation after the call site warms up", which shrinks call sites and speeds up interface-heavy code; generic virtual methods use the same "shared dispatch-cell infrastructure" ([.NET 11 runtime](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime)). The patched cell holds a pointer to existing AOT code, not new code, so it fits iOS rules. It is an [[Inline Caches and Code Patching|inline cache]] without a JIT.
+
+### WebAssembly - Profile-Guided Mixed AOT
+
+On WebAssembly, .NET with Mono offers the clearest size-speed dial. Without AOT, apps run on an IL interpreter (with a partial JIT, the "Jiterpreter"); with AOT, most AOT-compiled apps "are about twice the size of their IL-compiled versions" ([Microsoft Learn](https://learn.microsoft.com/aspnet/core/blazor/webassembly-build-tools-and-aot)). Uno Platform's bootstrapper exposes the middle: record an `aot.profile` from an interpreted run, then compile only the recorded methods and interpret the rest. Its RayTracer sample shrank from 5.5 MB to 2.9 MB uncompressed ([Uno docs](https://platform.uno/docs/articles/external/uno.wasm.bootstrap/doc/runtime-execution-modes.html)). See [[WebAssembly]].
+
+## ***Where It Is Now***
+---
+*As of December 2026: GraalVM is the active research and product front, with interpreter-based size reduction published and run-time class loading shipping as experimental features; .NET made mixed mode the default on iOS by switching runtimes.*
+
+- **GraalVM.** Run-time class loading (25.1, June 2026) is opt-in and early. The interpreter got tail-call threading in 25.3, runs JDK diagnostic tools by 25.5, and has profile lookups tuned in 25.6, signs that the Crema JIT path is being built out ([CHANGELOG](https://raw.githubusercontent.com/oracle/graal/master/substratevm/CHANGELOG.md)). The cold-code interpreter of *Fast and Compact* is a research prototype; neither paper says it ships in a product release. JDWP debugging remains experimental.
+- **Research.** The 2026 MPLR paper shows static heuristics are enough for 20% smaller binaries at a 4% slowdown, without profiling runs or machine-learned models ([Pichler et al., 2026](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf)).
+- **.NET.** .NET 11 reached general availability in November 2026 with CoreCLR as the only MAUI mobile runtime; iOS apps run partial ReadyToRun code beside CoreCLR's interpreter ([Ortinau, July 2026](https://devblogs.microsoft.com/dotnet/coreclr-progress-and-mono-timeline-dotnet-maui/)). Blazor WebAssembly stays on Mono in .NET 11. Native AOT stays interpreter-free and gains patchable dispatch cells.
+- **Java mainstream.** OpenJDK's Project Leyden goes the other way: keep the JIT and the open world, and cache what training runs learn (see [[AOT Caches and Training Runs]]). Native Image's mixed mode and Leyden's caches are converging on the same middle from opposite ends.
+
+## ***Trade-offs & Open Problems***
+---
+*Mixed mode trades predictability for size and openness. The hard problems are guessing which code is cold, keeping the boundary cheap, and keeping closed-world optimizations correct once new code can arrive.*
+
+| Gain | Cost |
+|---|---|
+| Smaller binaries (up to about 37% in research) | Slow paths if a "cold" method turns out hot |
+| Runs generated or loaded code | AOT code loses some closed-world optimizations (5-10% peak in Crema's early numbers) |
+| Works without a JIT (iOS) | No way to speed up interpreted code without a JIT |
+| Debugging and tools on native images | Extra metadata and an interpreter in every binary |
+
+- **Wrong guesses.** A profile from one workload says little about another. With a JIT, a bad guess costs a compile; on iOS with CoreCLR, it costs interpreter speed forever.
+- **Boundary cost.** Every call that might reach the interpreter goes through an indirection that blocks inlining. Units chosen for interpretation should be ones called rarely from hot code, or the transitions dominate.
+- **Closed-world assumptions leaking.** An AOT compiler that assumed it saw every subclass may have devirtualized a call that new code now breaks. Crema limits which AOT classes loaded code may link to, and accepts the 5-10% peak loss. GraalVM's debugger treats violated assumptions as undefined behaviour. A full answer needs [[Deoptimization and Speculation|deoptimization]] in AOT code, which pure AOT systems avoid.
+- **Observability.** Native crash stacks show interpreter frames, not the method that was running ([Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter)). Profilers need interpreter-aware frame walking (see [[Sampling Profilers and Safepoint Bias]]); .NET 11 added "improved interpreter perf-map logging support".
+- **Security surface.** An interpreter in the binary can run bytecode that was never reviewed at build time. Run-time loading needs the same care as plugin loading in any program.
+- **Open question:** how to choose interpreted units across a whole fleet's workloads, and whether learned models (see [[ML-Guided Optimization]]) beat the simple static scores.
+
+## ***Resources***
+---
+*Start with the two Pichler papers for the size side, the Crema proposal and GraalVM changelog for the open-world side, and Microsoft's MAUI pages for the iOS side.*
+
+**Papers**
+- [Fast and Compact: Reducing Size of AOT-Compiled Java Code Without Sacrificing Performance](https://conf.researchr.org/details/icfp-splash-2025/mplr-2025-papers/10/Fast-and-Compact-Reducing-Size-of-AOT-Compiled-Java-Code-Without-Sacrificing-Perform) (Pichler, Urban-Forster, Li, Schatz, Mössenböck, MPLR 2025).
+- [To Compile or Not To Compile: Evaluating Static Heuristics to Reduce Binary Size of Hybrid Execution Systems](https://stefan-marr.de/downloads/mplr26-pichler-et-al-to-compile-or-not-to-compile-evaluating-static-heuristics-to-reduce-binary-size-of-hybrid-execution-systems.pdf) (Pichler, Urban-Forster, Li, Schatz, Marr, MPLR 2026).
+- [On Automating Hybrid Execution of Ahead-of-Time and Just-in-Time Compiled Code](https://ssw.jku.at/General/Staff/Pichler/VMIL2024.pdf) (Pichler, Li, Schatz, Mössenböck, VMIL 2024).
+- [The GCJ New ABI](https://ftp.icm.edu.pl/packages/gcc/summit/2004/GCJ%20New%20ABI.pdf) (Tromey and Haley, GCC Summit 2004).
+
+**GraalVM**
+- [Project Crema: Open the World for Native Image](https://github.com/oracle/graal/issues/11327) (oracle/graal issue 11327).
+- [Native Image CHANGELOG](https://raw.githubusercontent.com/oracle/graal/master/substratevm/CHANGELOG.md) and [GraalVM 25.1 release notes](https://www.graalvm.org/release-notes/25.1/).
+- [Java Debug Wire Protocol with Native Image](https://www.graalvm.org/dev/reference-manual/native-image/debugging-and-diagnostics/JDWP/).
+- [One Compilation per Bytecode Handler](https://www.graalvm.org/dev/graalvm-as-a-platform/language-implementation-framework/one-compilation-per-bytecode-handler/).
+
+**.NET and Mono**
+- [Mono's New .NET Interpreter](https://www.mono-project.com/news/2017/11/13/mono-interpreter/) (de Icaza, 2017).
+- [Mono interpreter on iOS and Mac Catalyst](https://learn.microsoft.com/en-us/dotnet/maui/macios/interpreter) and [Runtimes and compilation in .NET MAUI](https://learn.microsoft.com/dotnet/maui/deployment/runtimes-compilation) (Microsoft Learn).
+- [.NET MAUI moves to CoreCLR in .NET 11](https://devblogs.microsoft.com/dotnet/dotnet-maui-moves-to-coreclr-in-dotnet-11/) (May 2026) and [CoreCLR progress and the Mono timeline](https://devblogs.microsoft.com/dotnet/coreclr-progress-and-mono-timeline-dotnet-maui/) (July 2026).
+- [What's new in the .NET 11 runtime](https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-11/runtime).
+- [Blazor WebAssembly build tools and AOT](https://learn.microsoft.com/aspnet/core/blazor/webassembly-build-tools-and-aot) and [Uno WebAssembly runtime execution modes](https://platform.uno/docs/articles/external/uno.wasm.bootstrap/doc/runtime-execution-modes.html).
+
+**History**
+- [Why interpret dynamically loaded classes?](https://gcc.gnu.org/pipermail/java/2000-August/002990.html) (McKinlay, GCC java list, 2000).
+- [Excelsior JET](https://en.wikipedia.org/wiki/Excelsior_JET) (Wikipedia).
+- [Implement ART just-in-time compiler](https://source.android.com/docs/core/runtime/jit-compiler) (Android source).
+
+## ***Related Notes***
+---
+*Mixed-mode AOT sits between pure AOT and a full JIT runtime; these notes cover the pieces on either side and the interpreter in the middle.*
+
+- [[Closed-World AOT Compilation]] — The pure-AOT starting point that mixed mode relaxes.
+- [[AOT Caches and Training Runs]] — The opposite route to the same middle: keep the JIT and cache its work.
+- [[JIT Compilation]] — The AOT-versus-JIT spectrum and the JIT that mixed mode may ship.
+- [[Tiering Policies and Warm-up]] — Normal tiering, which mixed mode runs in reverse.
+- [[Quickening and Interpreter Specialization]] — The interpreter techniques behind a fast embedded interpreter, threaded dispatch included.
+- [[Partial Evaluation and Self-Specializing Interpreters]] — Espresso and Truffle, where Crema's interpreter came from.
+- [[Deoptimization and Speculation]] — What AOT code lacks when new code breaks its assumptions.
+- [[On-Stack Replacement]] — Moving live frames between modes, which the Native Image debugger cannot do.
+- [[Inline Caches and Code Patching]] — Patching call sites, used for JIT promotion and .NET dispatch cells.
+- [[Virtual and Interface Dispatch]] — Devirtualization that open-world loading weakens.
+- [[Call Graph Construction]] — Why closed-world call graphs become unsound once classes can load.
+- [[Profile-Guided Optimization]] — The profiles that decide what to precompile.
+- [[JIT Code Memory Protection]] — Why iOS forbids a JIT and an interpreter is still allowed.
+- [[Executable Loading and Dynamic Linking]] — PLT and GOT, the indirection reused to divert calls to the interpreter.
+- [[Linking and LTO]] — Dead-code stripping, the other main lever on binary size.
+- [[Code Layout]] — Hot and cold splitting, a gentler way to keep cold code out of the way.
+- [[WebAssembly]] — Where download size makes the size-speed dial matter most.
+- [[Sampling Profilers and Safepoint Bias]] — Profiling across interpreted and compiled frames.
+- [[Multi-Stage Programming]] — Generating code at run time, the kind of code a pure AOT binary cannot run.

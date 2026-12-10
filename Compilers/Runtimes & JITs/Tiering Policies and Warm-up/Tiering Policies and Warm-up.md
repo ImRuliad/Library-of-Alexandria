@@ -549,3 +549,4 @@ quadrantChart
 - [[Garbage Collection]] — GC pauses and heap growth that show up in warm-up curves.
 - [[Closed-World AOT Compilation]] — Skipping the tiers entirely by compiling the whole program ahead of time.
 - [[Checkpoint-Restore for Runtimes]] — Skipping warm-up by restoring a snapshot of an already-tiered process.
+- [[Mixed-Mode AOT Binaries]] — Tiering run in reverse: AOT code on top from the start, an interpreter as the fallback.

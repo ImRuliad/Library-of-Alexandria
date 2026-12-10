@@ -384,3 +384,4 @@ The general fix is the one [[Profile-Guided Optimization]] uses for static compi
 - [[Garbage Collection]] — Why heap-object caches had to change for ZGC's colored pointers.
 - [[Closed-World AOT Compilation]] — The other pole: no JIT, a whole-program analysis and reflection declared up front.
 - [[Checkpoint-Restore for Runtimes]] — Saving the whole warmed process instead of selected artifacts; faster, but tied to the machine shape.
+- [[Mixed-Mode AOT Binaries]] — The other road to the middle: start from closed-world AOT and add an interpreter for cold or newly loaded code.

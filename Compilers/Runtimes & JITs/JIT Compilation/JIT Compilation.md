@@ -132,7 +132,7 @@ Three facts make a JIT pay off:
 | Strategy | When code is generated | Knows | Start-up | Peak speed | Examples |
 |---|---|---|---|---|---|
 | Interpreter (tree or bytecode) | Never | Everything, but uses none of it | Instant | Slowest; dispatch per operation | CPython's default build, V8's Ignition, JSC's LLInt |
-| AOT compiler | Before shipping | Static types; maybe an old profile | Fast, no warm-up | Good for static languages, weak for dynamic ones | GCC, Clang, Go, Native AOT for .NET, GraalVM Native Image (see [[Closed-World AOT Compilation]]) |
+| AOT compiler | Before shipping | Static types; maybe an old profile | Fast, no warm-up | Good for static languages, weak for dynamic ones | GCC, Clang, Go, Native AOT for .NET, GraalVM Native Image (see [[Closed-World AOT Compilation]] and, for AOT binaries that keep an interpreter, [[Mixed-Mode AOT Binaries]]) |
 | Baseline JIT | First calls | Bytecode only; removes dispatch | Small delay | Faster; dispatch overhead gone | V8 Sparkplug, JSC Baseline, HotSpot C1 level 1 |
 | Optimizing JIT | Hot code | Live types, shapes, branch and call profiles | Long warm-up | Best for dynamic code | V8 TurboFan, JSC FTL, HotSpot C2, .NET RyuJIT tier 1 |
 
@@ -487,3 +487,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Spectre Mitigations in Compilers]] — V8's speculation poisoning, its cost, and why site isolation replaced it.
 - [[Closed-World AOT Compilation]] — Native Image and .NET Native AOT: dropping the JIT for startup, and what it costs at peak.
 - [[Checkpoint-Restore for Runtimes]] — CRaC, SnapStart and V8 snapshots: freezing a warm process, JIT code included, and restoring it on another CPU.
+- [[Mixed-Mode AOT Binaries]] — AOT executables that keep some code as bytecode with an embedded interpreter, and sometimes a JIT.
