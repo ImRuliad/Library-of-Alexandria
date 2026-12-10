@@ -32,6 +32,7 @@ sources:
   - https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-s3-verify-content-stored-datasets
   - https://aws.amazon.com/about-aws/whats-new/2026/04/s3-five-additional-checksum-algorithms/
   - https://blog.allegro.tech/2025/12/transactions-arent-enough.html
+  - https://www.phoronix.com/news/Linux-7.1-Revamps-T10-PI
 created: 2026-11-28
 updated: 2026-12-10
 ---
@@ -278,7 +279,7 @@ The T10 PI tuple per 512-byte sector ([Petersen, Oracle](https://oss.oracle.com/
 
 T10 PI (also called DIF) covers the controller-to-disk path; DIX extends it to the OS-to-controller path by passing the protection bytes through DMA beside the data. Together they cover the whole path from the OS, or an application that generates PI, through the HBA, an optional SAN switch, the array and the disk, each of which can verify before passing data on ([Petersen](https://oss.oracle.com/%7Emkp/docs/dix.pdf)). NVMe later defined larger formats, including a CRC64 guard with 48-bit reference tags (NVM Command Set 1.0b), supported in Linux from 2022 patches ([LWN](https://lwn.net/Articles/885809/)). S3's default checksum, CRC64NVME, is named after the NVMe CRC-64.
 
-*Worked example (misdirected write):* the host writes sector 5000 with reference tag 5000. A firmware bug lands it on sector 5001. A later read of 5001 expects tag 5001, sees 5000, and fails: misdirection detected. But a read of 5000 returns the *old* contents of 5000, whose guard and reference tag are both still valid. PI alone catches the wrong place but not the lost update, which is why file systems and databases also keep the expected checksum or version in a parent or index, as ZFS does.
+*Worked example (misdirected write):* the host writes sector 5000 with reference tag 5000. A firmware bug lands it on sector 5001. A later read of 5001 expects tag 5001, sees 5000, and fails: misdirection detected. But a read of 5000 returns the *old* contents of 5000, whose guard and reference tag are both still valid. PI alone catches the wrong place but not the lost update, which is why file systems and databases also keep the expected checksum or version in a parent or index, as ZFS does. The NVMe formats, the Linux plumbing and how applications and file systems now supply PI themselves are in [[Block-Layer Data Protection]].
 
 ### Carry the Checksum, Don't Recompute It
 
@@ -337,11 +338,12 @@ The same reasoning that says a reliable network doesn't make file transfer relia
 
 ## ***Where It Is Now***
 ---
-*As of November 28, 2026: end-to-end checksums are a default in cloud object storage, file systems keep refining scrubs, and engines are pushing checks into memory-resident data structures. The unsolved part is corruption in CPUs and memory before any checksum is computed.*
+*As of December 10, 2026: end-to-end checksums are a default in cloud object storage, file systems keep refining scrubs, and engines are pushing checks into memory-resident data structures. The unsolved part is corruption in CPUs and memory before any checksum is computed.*
 
 - **S3 integrity by default.** Since December 1, 2024, current SDKs, the CLI and the console compute a CRC on every upload and S3 validates it before writing to multiple devices; uploads without one get a server-computed checksum ([AWS blog](https://aws.amazon.com/blogs/aws/introducing-default-data-integrity-protections-for-new-objects-in-amazon-s3)). CRC64NVME is the default algorithm ([AWS docs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/checking-object-integrity.md)).
 - **S3 verifies stored data without downloading it.** The Batch Operations Compute checksum job (August 18, 2025) checksums any object in any storage class in place and produces an integrity report for audits ([AWS](https://aws.amazon.com/about-aws/whats-new/2025/08/amazon-s3-verify-content-stored-datasets)). On April 23, 2026, S3 added MD5, XXHash3, XXHash64, XXHash128 and SHA-512, for ten algorithms; checksums are preserved by S3 Replication and visible in S3 Inventory ([AWS](https://aws.amazon.com/about-aws/whats-new/2026/04/s3-five-additional-checksum-algorithms/)). Matching the algorithm to the one used elsewhere in a pipeline means a checksum can travel unchanged from source system to bucket ([[Object Storage]], [[Databases on Object Storage]]).
 - **OpenZFS 2.4 (December 18, 2025)** added `zpool scrub -S/-E` to scrub only blocks written in a date range, for example everything since the last clean scrub, and `-a` to scrub all pools ([release notes](https://github.com/openzfs/zfs/releases/tag/zfs-2.4.0)). The 2.4.x line continues (2.4.4 is in Debian unstable) ([man page](https://manpages.debian.org/unstable/zfsutils-linux/zpool-scrub.8.en.html)).
+- **Linux file systems generate PI themselves.** Linux 7.1 (April 2026) moved T10 PI generation and checking for XFS from the block layer into the file system, so XFS sees integrity errors directly, with up to 15% faster 4 KiB reads; applications have been able to send their own PI with direct I/O through io_uring since 6.14 ([Phoronix](https://www.phoronix.com/news/Linux-7.1-Revamps-T10-PI); [[Block-Layer Data Protection]]).
 - **Btrfs** scrubs can be interrupted by suspend, freezing or signals after kernel 6.19 and resumed from a position saved every 5 seconds ([Btrfs docs](https://btrfs.readthedocs.io/en/latest/Scrub.html)).
 - **Checks moving into memory.** RocksDB's per key-value protection and TigerBeetle's hash-chained, checksummed data are the pattern: carry integrity information through in-memory structures, not just on disk. Full coverage of flush, compaction and reads was still listed as future work in RocksDB's design post.
 - **The compute gap.** Checksums protect data that should not change. Bytes corrupted by a faulty core before the checksum is computed, or results of wrong arithmetic, sail through. That is the territory of fleet screening ([[Fleet Health and Hardware Screening]]) and checksummed computation ([[Algorithm-Based Fault Tolerance]]).
@@ -420,3 +422,4 @@ Open problems:
 - [[Crash Consistency]] — fsync semantics, torn writes, protocol-aware recovery and crash testing: the ordering half of storage correctness.
 - [[Durability Modeling]] — Planned: how scrub intervals and repair windows set durability.
 - [[SSD Interference and Data Placement]] — SSD garbage collection, write amplification and FDP placement on drives shared by many tenants.
+- [[Block-Layer Data Protection]] — T10 PI and NVMe guard formats in depth, Linux's integrity layer, io_uring PI and file-system-generated PI.

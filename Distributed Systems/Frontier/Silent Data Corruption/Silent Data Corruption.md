@@ -213,7 +213,7 @@ timeline
 
 *Store a checksum away from the data, verify it on every read, and periodically read everything. That turns silent storage corruption into a detected error you can repair from another copy.*
 
-The design side (the end-to-end argument, checksums in parent pointers, T10 PI and how ZFS, Btrfs, HDFS, Ceph and S3 scrub) is in [[End-to-End Data Integrity]]; this section keeps the field data.
+The design side (the end-to-end argument, checksums in parent pointers, T10 PI and how ZFS, Btrfs, HDFS, Ceph and S3 scrub) is in [[End-to-End Data Integrity]], with the block-level PI mechanics in [[Block-Layer Data Protection]]; this section keeps the field data.
 
 The NetApp studies are the reason storage systems checksum everything:
 - **Checksum mismatches** (the drive returned the wrong bytes): 0.66% of nearline disks and 0.06% of enterprise disks developed at least one in their first 17 months. Mismatches cluster: given one on a disk, the chance of more is about 0.6, and one nearline system had 92 disks with mismatches ([Bairavasundaram et al., FAST 2008](https://www.cs.utoronto.ca/~bianca/papers/fast08.pdf)).
@@ -511,3 +511,4 @@ Open problems worth tracking:
 - [[End-to-End Data Integrity]] — The end-to-end argument, checksum placement and scrubbing designs behind the storage defenses here.
 - [[Checkpointing]] — How checkpoints are taken and tiered, and why they need verifying.
 - [[Crash Consistency]] — SSDs under power faults, and recovery that tells a torn tail from corruption.
+- [[Block-Layer Data Protection]] — Per-block checksums and address tags carried from the application to the media, and why they miss lost writes.

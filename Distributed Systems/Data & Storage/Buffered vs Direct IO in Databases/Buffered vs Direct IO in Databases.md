@@ -315,3 +315,4 @@ Open problems:
 - [[NVMe and User-Space Storage]] — Device atomicity limits and bypassing the kernel entirely.
 - [[Virtual Memory and Paging]] — Page tables and TLB shootdowns behind mmap's costs.
 - [[File Systems]] — How ext4 and XFS implement direct and buffered paths.
+- [[Block-Layer Data Protection]] — Application-supplied T10 PI through io_uring, which works only with direct I/O.

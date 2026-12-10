@@ -313,4 +313,5 @@ Placement and QoS solve different halves of the problem and need each other ([[M
 - [[Object Storage]] — Chunking and rebalancing that scramble per-file lifetime hints.
 - [[Erasure Coding]] — Stripes that mix data from many writers before it reaches a drive.
 - [[End-to-End Data Integrity]] — The integrity side of the same drives: latent errors and scrub cost.
+- [[Block-Layer Data Protection]] — Per-block PI metadata on the same drives, and how keeping file system checksums there cut Btrfs device writes by half.
 - [[Resource Fairness]] — Fair sharing of the other resources tenants contend for.
