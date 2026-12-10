@@ -255,3 +255,4 @@ NPUs and AI accelerators that don't draw anything use **DRM accel** (`/dev/accel
 - [[Interrupts and Exceptions]] — Device faults and interrupts that drive the fault path.
 - [[Unified Memory]] — The CUDA programming model built on HMM and hardware coherence.
 - [[Virtualization and Hypervisors]] — GPU passthrough and vGPU.
+- [[Page Migration and Long-Term Pinning]] — `pin_user_pages(FOLL_LONGTERM)`, what pinning costs the rest of the system, and the migration core HMM builds on.

@@ -286,3 +286,4 @@ $$L = (1 - r)\,L_{local} + r\,L_{remote}$$
 - [[Virtualization and Hypervisors]] — Virtual NUMA topologies for guests.
 - [[Kernel Bypass Networking]] — Pinning NIC queues, threads and hugepages to one node.
 - [[Heterogeneous Memory and GPU Drivers]] — Device memory exposed as NUMA nodes.
+- [[Page Migration and Long-Term Pinning]] — How `migrate_pages()` moves a page between nodes, and why pinned pages can't move.

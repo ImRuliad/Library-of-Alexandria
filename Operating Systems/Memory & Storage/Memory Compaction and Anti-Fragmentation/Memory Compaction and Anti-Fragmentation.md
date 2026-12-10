@@ -368,7 +368,7 @@ sysctl vm.compaction_proactiveness vm.extfrag_threshold vm.watermark_boost_facto
 - **Which order to defend?** Compaction and the fragmentation score are built around order 9. mTHP wants small orders cheaply, 1 GiB THP wants order 18; one target can't serve both (the mTHP compaction RFC and the superpageblock RFC pull in opposite directions).
 - **Pageblock size with big base pages.** With 64 KiB pages a 512 MiB pageblock turns unmovable too easily and inflates reserves; shrinking it breaks the "pageblock = huge page" assumption.
 - **When to give up.** `defrag_mode` trades reclaim for contiguity, superpageblocks trade allocator speed for it, and Weiner wants it as a default. How much reclaim is fair to spend on a huge page that might only gain a few percent is still workload-dependent.
-- **Pinning.** Long-term DMA pins (RDMA, vfio, io_uring fixed buffers, GPUs) block migration exactly where compaction needs it.
+- **Pinning.** Long-term DMA pins (RDMA, vfio, io_uring fixed buffers, GPUs) block migration exactly where compaction needs it ([[Page Migration and Long-Term Pinning]]).
 
 ## ***Resources***
 ---
@@ -417,3 +417,4 @@ sysctl vm.compaction_proactiveness vm.extfrag_threshold vm.watermark_boost_facto
 - [[Virtualization and Hypervisors]]: balloon drivers and guest memory backed by huge pages.
 - [[PREEMPT_RT and Real-Time Linux]]: why mlocked pages are not compacted on RT kernels.
 - [[Kernel Observability and Tracing]]: compaction tracepoints and vmstat counters.
+- [[Page Migration and Long-Term Pinning]]: the migration engine compaction uses, and the long-term pins that defeat it.

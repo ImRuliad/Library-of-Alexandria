@@ -547,3 +547,4 @@ Open problems worth tracking:
 - [[PagedAttention]] — LLM serving's reuse of paging for the KV cache.
 - [[KV Cache]] — The memory PagedAttention pages.
 - [[Executable Loading and Dynamic Linking]] — How `execve` and `ld.so` turn ELF segments into mappings, and how PIE and ASLR pick their addresses.
+- [[Page Migration and Long-Term Pinning]] — Moving a page to a new frame through the reverse map, and DMA pins that prevent it.

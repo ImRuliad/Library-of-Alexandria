@@ -182,7 +182,7 @@ sequenceDiagram
 |---|---|---|
 | Kernel-side submission polling | `IORING_SETUP_SQPOLL` | The submit system call: a kernel thread watches the SQ, sleeping after `sq_thread_idle` ms and setting a wake-up flag |
 | Completion polling | `IORING_SETUP_IOPOLL` | Interrupts: the kernel polls the device, trading CPU for latency; NVMe and XFS files |
-| Registered buffers | `IORING_REGISTER_BUFFERS` | Pinning user pages on every I/O (about 100 ns) |
+| Registered buffers | `IORING_REGISTER_BUFFERS` | Pinning user pages on every I/O (about 100 ns); the buffers stay long-term pinned instead ([[Page Migration and Long-Term Pinning]]) |
 | Registered files | `IORING_REGISTER_FILES` | Atomic file reference counting per I/O |
 
 All from [Kernel Recipes 2019](https://archives.kernel-recipes.org/wp-content/uploads/2025/01/kernel-recipes-2019-axboe.pdf). Combining them, Axboe measured 2.58M IOPS per core at queue depth 128 and 290K at queue depth 1 (512-byte random `O_DIRECT` reads, Optane SSD, kernel 5.9-rc1, August 2020) ([Axboe](https://lore.kernel.org/io-uring/4af91b50-4a9c-8a16-9470-a51430bd7733@kernel.dk/)).
@@ -252,3 +252,4 @@ Open problems:
 - [[Kernel Security Hardening]]: why io_uring is often disabled.
 - [[Lock-Free Data Structures and Memory Ordering]]: the acquire/release protocol behind single-producer/single-consumer rings.
 - [[Linux Audit Subsystem]]: `URINGOP` records and which io_uring operations audit skips.
+- [[Page Migration and Long-Term Pinning]]: registered buffers as `FOLL_LONGTERM` pins, and what they cost compaction.
