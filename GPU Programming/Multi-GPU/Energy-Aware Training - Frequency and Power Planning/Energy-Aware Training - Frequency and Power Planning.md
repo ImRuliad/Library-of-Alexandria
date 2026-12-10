@@ -25,7 +25,7 @@ sources:
   - https://arxiv.org/html/2605.24461v2
   - https://arxiv.org/html/2609.24205v1
   - https://arxiv.org/html/2611.05748
-  - https://pith.science/paper/2609.11542
+  - https://arxiv.org/pdf/2609.11542
   - https://arxiv.org/abs/2608.11226
   - https://arxiv.org/html/2509.10371v1
   - https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlDeviceCommands.html
@@ -67,7 +67,7 @@ updated: 2026-12-10
 - **Single jobs have a sweet spot below maximum power.** Zeus (NSDI '23) jointly picks batch size and GPU power limit; on V100 it cut energy-to-accuracy by 15.3% to 75.8%, with power-limit tuning alone worth 3.0% to 31.5% ([You et al.](https://arxiv.org/pdf/2208.06102)).
 - **Whole clusters trade watts for GPU count.** Under a fixed site budget, Meta found GB200s at 1,000 W lose about 5% per-GPU performance for 16.7% less power, so more GPUs fit and cluster throughput rises 9% versus 1,200 W ([Meta](https://arxiv.org/html/2605.24461v2)).
 - **The knobs are plain NVML calls.** `nvmlDeviceSetPowerManagementLimit` (milliwatts) and `nvmlDeviceSetGpuLockedClocks` (MHz, Volta and newer) both need root and reset on reboot or driver reload ([NVML](https://docs.nvidia.com/deploy/nvml-api/api/group__nvmlDeviceCommands.html)).
-- **Now (Dec 2026):** Zeus ships both a power-limit optimizer and Perseus as a pipeline frequency optimizer ([PyTorch blog](https://pytorch.org/blog/zeus/)); NVIDIA's Max-Q training profiles report 1% slowdown for 5% datacenter power savings on B200 ([NVIDIA](https://developer.nvidia.com/blog/optimize-data-center-efficiency-for-ai-and-hpc-workloads-with-power-profiles/)); 2026 work extends per-phase clock control to data loading stalls, RL post-training on H100 and GB200, and power-flexible H200 clusters ([PAFT](https://arxiv.org/html/2609.24205v1), [EE-RL](https://arxiv.org/html/2611.05748), [PFI](https://pith.science/paper/2609.11542)).
+- **Now (Dec 2026):** Zeus ships both a power-limit optimizer and Perseus as a pipeline frequency optimizer ([PyTorch blog](https://pytorch.org/blog/zeus/)); NVIDIA's Max-Q training profiles report 1% slowdown for 5% datacenter power savings on B200 ([NVIDIA](https://developer.nvidia.com/blog/optimize-data-center-efficiency-for-ai-and-hpc-workloads-with-power-profiles/)); 2026 work extends per-phase clock control to data loading stalls, RL post-training on H100 and GB200, and power-flexible H200 clusters ([PAFT](https://arxiv.org/html/2609.24205v1), [EE-RL](https://arxiv.org/html/2611.05748), [PFI](https://arxiv.org/pdf/2609.11542)).
 
 ## ***The Problem***
 ---
@@ -115,7 +115,7 @@ $$
 | **Locked GPU clocks** | A min/max range for the SM (graphics) clock | Predictable speed, so a planner can reason about time | `nvmlDeviceSetGpuLockedClocks`, MHz, Volta and newer (same source) |
 | **Locked memory clocks** | A min/max range for the memory clock | Rarely helps training; lowering memory clocks can waste energy | `nvmlDeviceSetMemoryLockedClocks`, MHz, Ampere and newer (same source) |
 
-The two main knobs behave differently. On a DGX A100, Microsoft found both cut peak server power "by up to 20%", but power capping kept troughs high and was better at damping swings, while frequency locking lowered overall consumption and was better for reclaiming power on demand; frequency capping cut peak server power 22% for a 10% performance hit on Flan-T5 and GPT-NeoX ([Patel et al.](https://homes.cs.washington.edu/~patelp1/papers/llmpower-asplos24.pdf)). On H200, a power cap lowers the SM clock but leaves the memory clock alone, so memory-bound jobs lose less throughput under the same cap than compute-bound ones ([Colangelo et al.](https://pith.science/paper/2609.11542)).
+The two main knobs behave differently. On a DGX A100, Microsoft found both cut peak server power "by up to 20%", but power capping kept troughs high and was better at damping swings, while frequency locking lowered overall consumption and was better for reclaiming power on demand; frequency capping cut peak server power 22% for a 10% performance hit on Flan-T5 and GPT-NeoX ([Patel et al.](https://homes.cs.washington.edu/~patelp1/papers/llmpower-asplos24.pdf)). On H200, a power cap lowers the SM clock but leaves the memory clock alone, so memory-bound jobs lose less throughput under the same cap than compute-bound ones ([Colangelo et al.](https://arxiv.org/pdf/2609.11542)).
 
 Rule of thumb: **power limits** suit coarse, whole-job or whole-cluster budgets (Zeus, Meta); **locked clocks** suit fine-grained plans where a scheduler needs to know how long each piece of work will take (EnvPipe, Perseus, PAFT).
 
@@ -337,7 +337,7 @@ $$
 
 In practice Meta provisioned at 960 W (80% of TDP), a scenario its Table 4 sizes at 86K GPUs versus 74K at 1,200 W for "around 11% increase in the cluster throughput"; about 83K were deployed, and calibrated telemetry later let the operating limit rise to 1,020 W for 2% to 3% more performance. Its **Dimmer** system caps dynamically: when a power device nears 97% of its limit, averaged over seven seconds, it lowers GPU power gradually across every rack under that device, lowest-priority (smallest) jobs first, and holds the cap for a timer period (six extra minutes in one case) before restoring 1,020 W ([Meta](https://arxiv.org/html/2605.24461v2)).
 
-Jobs differ in how gracefully they take a cap. A 2026 study of 131 H200 training runs defined a Power Flexibility Index (fractional power cut over fractional throughput loss): median about 1.35, about 2.10 for MoE fine-tuning and 1.27 for dense pretraining, so a cluster under a power cut should squeeze the flexible jobs first ([Colangelo et al.](https://pith.science/paper/2609.11542)).
+Jobs differ in how gracefully they take a cap. A 2026 study of 131 H200 training runs defined a Power Flexibility Index (fractional power cut over fractional throughput loss): values ranged from 1.10 to 2.67, with group medians of 2.10 for MoE fine-tuning, 1.43 for MoE pretraining and 1.27 for dense jobs, so a cluster under a power cut should squeeze the flexible jobs first ([Colangelo et al.](https://arxiv.org/pdf/2609.11542)).
 
 ## ***Where It Is Now***
 ---
@@ -349,7 +349,7 @@ Jobs differ in how gracefully they take a cap. A 2026 study of 131 H200 training
 | **Pipeline** | Perseus available as Zeus's pipeline frequency optimizer; published evaluation on A100 and A40, emulation to 8,192 A100s; authors expect larger gains on H100 but did not test it | [Zeus repo](https://github.com/ml-energy/zeus), [Chung et al.](https://arxiv.org/html/2312.06902v3) |
 | **Vendor presets** | NVIDIA Max-Q training profiles: 1% slower for 5% datacenter power savings on B200, versus plain frequency scaling's 10% for 5%; set via Slurm `--power-profile`, `nvidia-smi`, DCGM or Redfish | [NVIDIA](https://developer.nvidia.com/blog/optimize-data-center-efficiency-for-ai-and-hpc-workloads-with-power-profiles/) |
 | **Phase-aware** | PAFT (A100) and EE-RL (H100, GB200) show 17% to 46% savings with single-digit overhead in their settings | [PAFT](https://arxiv.org/html/2609.24205v1), [EE-RL](https://arxiv.org/html/2611.05748) |
-| **Cluster** | Meta runs about 83K GB200s with a below-TDP operating point and Dimmer; job power elasticity is being measured on H200 for power-flexible sites | [Meta](https://arxiv.org/html/2605.24461v2), [Colangelo et al.](https://pith.science/paper/2609.11542) |
+| **Cluster** | Meta runs about 83K GB200s with a below-TDP operating point and Dimmer; job power elasticity is being measured on H200 for power-flexible sites | [Meta](https://arxiv.org/html/2605.24461v2), [Colangelo et al.](https://arxiv.org/pdf/2609.11542) |
 
 Two things have changed the framing since Perseus. First, Blackwell's firmware power smoothing and power floors deliberately *burn* energy to keep grid draw flat ([[GPU Power, Thermals and Power Smoothing]]), which works against slack-based savings during communication valleys. Second, operators increasingly care about throughput per megawatt rather than joules per job, so the same frequency curves feed provisioning decisions as much as per-job tuning.
 
@@ -371,7 +371,7 @@ Open problems:
 
 - **Newer parallelism shapes.** Published frontier algorithms cover pipeline DAGs (GPipe, 1F1B); for general DAGs "the maximum number of points on the frontier can be exponential" ([Chung et al.](https://arxiv.org/html/2312.06902v3)). Interleaved schedules, MoE expert parallelism and context parallelism are less studied.
 - **Thermal coupling.** Hot GPUs become stragglers; the MICRO '25 study argues for using cooler GPUs more aggressively rather than throttling everyone to the hottest ([Go et al.](https://arxiv.org/html/2509.10371v1)).
-- **Power-flexible scheduling.** Predicting a job's tolerance to caps from telemetry is still weak (out-of-sample $R^2 \approx 0.28$ for PFI) ([Colangelo et al.](https://pith.science/paper/2609.11542)).
+- **Power-flexible scheduling.** Predicting a job's tolerance to caps from telemetry is still weak: a linear model on DRAM copy activity reaches leave-one-out $R^2 = 0.52$ but only $0.25$ when a whole group of jobs is held out ([Colangelo et al.](https://arxiv.org/pdf/2609.11542)).
 - **Joint planning.** Frequency plans, power smoothing floors, batch size and parallelism layout are all tuned separately today.
 
 ## ***Resources***
@@ -386,7 +386,7 @@ Open problems:
 **Recent work (2025-2026)**
 - [A principled approach for energy-efficient training via phase-aware GPU frequency tuning (PAFT)](https://arxiv.org/html/2609.24205v1): Braga et al., 2026. Per-phase clocks and frequency-switching latency.
 - [Energy-Efficient Reinforcement Learning for Large Language Models](https://arxiv.org/html/2611.05748): Sharma, Vegesna and Zhang (NVIDIA), Nov 2026. Separate rollout and training clocks on H100 and GB200.
-- [Characterizing Job Power Elasticity for Power-Flexible AI Training](https://pith.science/paper/2609.11542): Colangelo et al., Sep 2026 (arXiv 2609.11542). The Power Flexibility Index on H200.
+- [Characterizing Job Power Elasticity for Power-Flexible AI Training](https://arxiv.org/pdf/2609.11542): Colangelo et al., Sep 2026. The Power Flexibility Index on H200.
 - [Cutting AI Datacenter Energy with Reinforcement Learning](https://arxiv.org/abs/2608.11226): Curcio, Jul 2026. Workload-side power control for GRPO.
 - [Characterizing the Efficiency of Distributed Training: A Power, Performance, and Thermal Perspective](https://arxiv.org/html/2509.10371v1): Go et al., MICRO '25. Parallelism, thermals and throttling on H100, H200 and MI250.
 
