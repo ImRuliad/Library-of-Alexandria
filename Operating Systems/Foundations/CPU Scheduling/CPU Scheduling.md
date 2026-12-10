@@ -57,7 +57,7 @@ sources:
   - https://phoronix.com/news/Linux-7.3-Released
   - https://phoronix.com/news/Linux-7.4
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -573,3 +573,4 @@ Open problems:
 - [[Timekeeping and Timers]] — The tick, HRTICK (on by default since 7.1) and `sched_clock()`.
 - [[Power Management]] — cpuidle, cpufreq/schedutil and the energy model behind EAS.
 - [[Restartable Sequences and Per-CPU Data in User Space]] — How preemption and migration abort user-space per-CPU critical sections; the rseq area that time-slice extension uses.
+- [[Futexes]] — How blocked user-space lock waiters sleep and wake, and PI futexes.

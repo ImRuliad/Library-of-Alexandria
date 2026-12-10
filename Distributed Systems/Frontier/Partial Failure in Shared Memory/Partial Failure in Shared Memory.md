@@ -349,6 +349,7 @@ Numbers worth comparing:
 - [[Fault Injection and Chaos Engineering]] — How CXL-SHM and others test recovery (100,000+ injected crashes).
 - [[Formal Methods in Practice]] — Models like CXL0 for reasoning about crashes in shared memory.
 - [[Locks and Synchronization]] — TATAS and MCS locks, and futexes, on one machine (Operating Systems).
+- [[Futexes]] — The full robust-futex mechanism and its 2026 unlock-race fix (Operating Systems).
 - [[Lock-Free Data Structures and Memory Ordering]] — Why a stalled thread can't block a lock-free structure (Operating Systems).
 - [[Memory Allocators]] — The single-machine allocators (mimalloc and others) cxlalloc is measured against (Operating Systems).
 - [[Reference Counting and Reuse]] — Reference counting in language runtimes, the single-process cousin of CXL-SHM's crash-safe counts (Compilers).

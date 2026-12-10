@@ -25,7 +25,7 @@ sources:
   - https://gts3.org/assets/papers/2019/kashyap:shfllock.pdf
   - https://lkml.iu.edu/hypermail/linux/kernel/2512.0/04980.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -251,7 +251,7 @@ All of these may only be taken where sleeping is allowed ([kernel locktypes](htt
 
 ### Futexes: Fast User-Space Locking
 
-A **futex** ("fast user-space mutex") is a 32-bit integer in user memory plus two kernel operations: `FUTEX_WAIT(addr, expected)` sleeps only if `*addr` still equals `expected`, and `FUTEX_WAKE(addr, n)` wakes up to `n` sleepers. The lock logic lives in user space; the kernel only keeps a wait queue, found by hashing the futex's physical identity (page plus offset), so processes sharing memory find the same queue ([Franke et al. 2002](https://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf)).
+A **futex** ("fast user-space mutex") is a 32-bit integer in user memory plus two kernel operations: `FUTEX_WAIT(addr, expected)` sleeps only if `*addr` still equals `expected`, and `FUTEX_WAKE(addr, n)` wakes up to `n` sleepers. The lock logic lives in user space; the kernel only keeps a wait queue, found by hashing a key for the futex: for shared futexes its physical identity (page plus offset), so processes sharing memory find the same queue, and for private ones the address space plus virtual address ([Franke et al. 2002](https://kernel.org/doc/ols/2002/ols2002-pages-479-495.pdf); [futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html)). The full story, from the hash table to PI, robust and NUMA futexes, is in [[Futexes]].
 
 A correct futex mutex (Ulrich Drepper's three-state design from [Futexes Are Tricky](https://www.ic.unicamp.br/~islene/2s2013-mo806/futex/futex-are-tricky.pdf)):
 
@@ -294,7 +294,7 @@ The 2002 paper measured the payoff: with one task, System V semaphores reached 2
 **Later futex features:**
 - **PI futexes** (`FUTEX_LOCK_PI`) store the owner's thread ID in the word, so the kernel can apply priority inheritance through an `rt_mutex`.
 - **`futex_waitv`** (Linux 5.16) waits on up to 128 futexes at once and wakes when any fires. Wine and Valve's Proton needed it to emulate Windows' wait-for-multiple-objects efficiently, replacing eventfd-based workarounds ([Collabora](https://www.collabora.com/news-and-blog/blog/2023/02/17/the-futex-waitv-syscall-gaming-on-linux/); [man page](https://man7.org/linux/man-pages/man2/futex_waitv.2.html)).
-- **Private hashes and NUMA (Linux 6.16):** a process can get its own futex hash table instead of the global one, resizable or made immutable, and `FUTEX2_NUMA` adds a node word so waiters are queued on the right NUMA node ([6.16 locking pull](https://lkml.indiana.edu/hypermail/linux/kernel/2505.3/00381.html)).
+- **Private hashes and NUMA (Linux 6.16):** a process can get its own futex hash table instead of the global one, resized automatically or set by `prctl(PR_FUTEX_HASH)` (an immutable option added in 6.16 was removed again in 6.17, [6.17 pull](https://lkml.indiana.edu/hypermail/linux/kernel/2507.3/05615.html)), and `FUTEX2_NUMA` adds a node word so waiters are queued on the right NUMA node ([6.16 locking pull](https://lkml.indiana.edu/hypermail/linux/kernel/2505.3/00381.html)).
 
 ### Linux's Lock Types and Contexts
 
@@ -436,6 +436,7 @@ Open problems worth tracking:
 - [[CPU Scheduling]] — Priority inheritance, proxy execution, and how the scheduler interacts with blocked tasks.
 - [[Interrupts and Exceptions]] — Why some locks must disable interrupts, and contexts that can't sleep.
 - [[System Calls and the User-Kernel Boundary]] — The cost futexes avoid on the fast path.
+- [[Futexes]] — The kernel side of futex locks: hash buckets, requeue, PI, robust lists, futex2 and NUMA futexes.
 - [[Memory Allocators]] — Per-CPU caches that exist largely to avoid lock contention.
 - [[Restartable Sequences and Per-CPU Data in User Space]] — Lock-free per-CPU updates in user space, per-CPU spinlocks, and time-slice extension for lock holders.
 - [[eBPF]] — BPF spinlocks and the resilient queued spinlock.

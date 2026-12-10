@@ -30,7 +30,7 @@ sources:
   - https://lwn.net/Articles/1084015/
   - https://docs.rs/crossbeam-epoch/latest/crossbeam_epoch/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -397,3 +397,4 @@ Open problems:
 - [[Transient Execution Attacks and Mitigations]] — Why hardware transactional memory faded.
 - [[Kernel Bypass Networking]] — Lock-free rings at line rate (DPDK `rte_ring`).
 - [[Consistency Models]] — The distributed-systems counterpart: linearizability and weaker models.
+- [[Futexes]] — Sleeping on an atomic word when spinning is not enough.

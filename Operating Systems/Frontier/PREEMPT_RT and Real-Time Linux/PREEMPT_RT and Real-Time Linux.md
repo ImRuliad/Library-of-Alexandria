@@ -22,7 +22,7 @@ sources:
   - https://www.osadl.org/Continuous-latency-monitoring.qa-farm-monitoring.0.html
   - https://www.thegoodpenguin.co.uk/blog/improving-real-time-performance-with-the-realtime-linux-analysis-tool-rtla/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -117,7 +117,7 @@ timeline
     2026 : 7.0 lazy preemption default; 7.1 adds 32-bit Arm RT
 ```
 
-- **Spin-off features.** Many things now in every kernel started in the RT tree: high-resolution timers, `rt_mutex` and PI futexes, threaded interrupts, preemptible RCU, lockdep improvements, `NO_HZ`, and the latency tracers that grew into ftrace ([Wikipedia](https://en.wikipedia.org/wiki/PREEMPT_RT), [SUSE](https://www.suse.com/c/suse-contributions-real-time-linux-kernel)).
+- **Spin-off features.** Many things now in every kernel started in the RT tree: high-resolution timers, `rt_mutex` and PI futexes ([[Futexes]]), threaded interrupts, preemptible RCU, lockdep improvements, `NO_HZ`, and the latency tracers that grew into ftrace ([Wikipedia](https://en.wikipedia.org/wiki/PREEMPT_RT), [SUSE](https://www.suse.com/c/suse-contributions-real-time-linux-kernel)).
 - **Funding.** For years the patch survived on a few maintainers, chiefly Thomas Gleixner. The Linux Foundation's Real-Time Linux collaborative project (2015) funded the final upstreaming.
 - **The core went in early.** The RT locking core, spinlocks and rwlocks rebuilt on `rt_mutex`, merged in Linux 5.15 (2021), leaving only the switch that turns it on out of tree ([heise](https://heise.de/-9935651)).
 - **The last blocker was printk.** Printing a kernel message to a slow serial console happened in whatever context called `printk()`, with locks held, which could stall a real-time task for milliseconds. The fix, *nbcon* consoles that print from their own threads or atomically on panic, took years, and a 2022 attempt was reverted; John Ogness and Thomas Gleixner finished it. Gleixner handed Linus a printed pull request at Linux Plumbers in Vienna, and Linus merged the switch that enables `PREEMPT_RT` for **6.12** in September 2024 ([Phoronix](https://phoronix.com/news/Linux-6.12-Does-Real-Time), [heise](https://heise.de/-9935651)).
@@ -273,3 +273,4 @@ System tuning does the rest: isolate CPUs for real-time work (`isolcpus`, cpuset
 - [[Virtualization and Hypervisors]] — Partitioning hypervisors that run an RTOS beside Linux.
 - [[Timekeeping and Timers]] — hrtimers, timer slack and `clock_nanosleep` on the clocks RT loops use.
 - [[Power Management]] — Idle-state exit latencies and the PM QoS limits real-time setups use.
+- [[Futexes]] — PI and robust futexes, and the private futex hashes that cut cross-process latency.

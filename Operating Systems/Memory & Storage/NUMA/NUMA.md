@@ -25,7 +25,7 @@ sources:
   - https://lwn.net/Articles/1079561/
   - https://lwn.net/Articles/1093236/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -223,7 +223,7 @@ $$L = (1 - r)\,L_{local} + r\,L_{remote}$$
 - **Scheduler.** Linux 7.2 added cache-aware scheduling that groups tasks sharing data within one last-level cache, a finer version of the same locality idea ([[CPU Scheduling]]). A June 2026 RFC from Hygon (Jianyong Wu) extends it to *topology-aware* scheduling across NUMA domains; on a Hygon server with six NUMA nodes per socket it reported up to 70% better MySQL point-select throughput ([RFC](https://lwn.net/Articles/1079561/)).
 - **Per-workload balancing.** Large fleets often switch automatic NUMA balancing off globally because of its overhead. A January 2026 RFC by Yafang Shao lets a BPF program turn it on and tune it per memory cgroup through a struct_ops hook ([RFC](https://lwn.net/Articles/1054030/)); compare [[sched_ext and Pluggable Scheduling]].
 - **Reclaim per node.** With more cores per node, one `kswapd` per node can fall behind. A September 2026 RFC from Intel (Ehab Ababneh) allows several per node; with eight threads, Cassandra throughput rose about 7% ([RFC](https://lwn.net/Articles/1093236/)).
-- **Locks.** NUMA-aware locking (CNA, HQ spinlock RFC) is still out of tree; futexes became NUMA-aware in 6.16 ([[Locks and Synchronization]]).
+- **Locks.** NUMA-aware locking (CNA, HQ spinlock RFC) is still out of tree; futexes became NUMA-aware in 6.16 ([[Futexes]]; [[Locks and Synchronization]]).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -287,3 +287,4 @@ $$L = (1 - r)\,L_{local} + r\,L_{remote}$$
 - [[Kernel Bypass Networking]] — Pinning NIC queues, threads and hugepages to one node.
 - [[Heterogeneous Memory and GPU Drivers]] — Device memory exposed as NUMA nodes.
 - [[Page Migration and Long-Term Pinning]] — How `migrate_pages()` moves a page between nodes, and why pinned pages can't move.
+- [[Futexes]] — `FUTEX2_NUMA`, `FUTEX2_MPOL` and per-node futex hash tables.

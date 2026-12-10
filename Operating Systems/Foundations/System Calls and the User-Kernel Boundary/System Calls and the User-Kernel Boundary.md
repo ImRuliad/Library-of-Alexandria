@@ -56,7 +56,7 @@ sources:
   - https://lwn.net/Articles/1037202/
   - https://phoronix.com/news/Linux-7.3-Released
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -565,3 +565,4 @@ Open problems worth tracking:
 - [[Executable Loading and Dynamic Linking]] — How the kernel maps the vDSO at `execve` and the loader binds to it.
 - [[Linux Audit Subsystem]] — Syscall auditing, the entry and exit work that adds per-call cost for audited tasks.
 - [[Restartable Sequences and Per-CPU Data in User Space]] — The rseq fix-up that runs on exit to user space and moves an interrupted thread to its abort handler.
+- [[Futexes]] — Locks that enter the kernel only to sleep or wake, and the 2026 vDSO robust-unlock helpers.

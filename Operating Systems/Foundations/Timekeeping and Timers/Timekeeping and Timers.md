@@ -33,7 +33,7 @@ sources:
   - https://lkml.iu.edu/2604.1/05732.html
   - https://lkml.iu.edu/2604.0/10420.html
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -419,3 +419,4 @@ Open problems:
 - [[Clock Synchronization]] — NTP and PTP, which steer the kernel's clocks.
 - [[Time in Virtual Machines]] — kvm-clock, TSC scaling and migration.
 - [[PTP in Practice]] — Hardware clocks that auxiliary clocks now track.
+- [[Futexes]] — Futex wait timeouts and `FUTEX_CLOCK_REALTIME`.

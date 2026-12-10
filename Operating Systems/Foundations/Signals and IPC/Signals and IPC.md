@@ -34,7 +34,7 @@ sources:
   - https://lkml.iu.edu/2603.3/04497.html
   - https://lwn.net/Articles/1059673/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -270,7 +270,7 @@ To share memory, both processes `mmap()` the same object with `MAP_SHARED`:
 - **POSIX shm:** `shm_open("/name")` creates a file in the `tmpfs` at `/dev/shm`; size it with `ftruncate()` and map it ([shm_overview(7)](https://man7.org/linux/man-pages/man7/shm_overview.7.html)).
 - **`memfd_create()`** makes an anonymous memory file with no name at all, shared by passing its fd over a Unix socket, so no global namespace and no leftover files. **Seals** (`F_SEAL_WRITE`, `F_SEAL_SHRINK`, `F_SEAL_GROW`) let the receiver verify the sender can no longer change or truncate it, removing the "peer modifies the data while I read it" problem ([memfd_create(2)](https://man7.org/linux/man-pages/man2/memfd_create.2.html)).
 
-Shared memory needs its own synchronisation. The standard tool is the **futex** ("fast user-space mutex"): an aligned 32-bit integer in shared memory. Processes update it with atomic instructions and only make a system call when they must sleep (`FUTEX_WAIT`: "sleep if the value is still X") or wake someone (`FUTEX_WAKE`). Uncontended locking never enters the kernel ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); details in [[Locks and Synchronization]]). Lock-free ring buffers in shared memory, with an `eventfd` or futex only to wake a sleeping consumer, are how high-rate systems (audio servers, trading systems, the io_uring rings themselves) move data ([[Lock-Free Data Structures and Memory Ordering]]).
+Shared memory needs its own synchronisation. The standard tool is the **futex** ("fast user-space mutex"): an aligned 32-bit integer in shared memory. Processes update it with atomic instructions and only make a system call when they must sleep (`FUTEX_WAIT`: "sleep if the value is still X") or wake someone (`FUTEX_WAKE`). Uncontended locking never enters the kernel ([futex(2)](https://man7.org/linux/man-pages/man2/futex.2.html); details in [[Futexes]] and [[Locks and Synchronization]]). Lock-free ring buffers in shared memory, with an `eventfd` or futex only to wake a sleeping consumer, are how high-rate systems (audio servers, trading systems, the io_uring rings themselves) move data ([[Lock-Free Data Structures and Memory Ordering]]).
 
 #### **Message Queues and System V IPC**
 
@@ -378,3 +378,4 @@ Open problems:
 - [[Boot Process]] — PID 1's special signal semantics and orphan reaping.
 - [[OOM Handling and Pressure Stall Information]] — Kernel and user-space OOM killers, `SIGKILL` and `process_mrelease()`.
 - [[Kernel Bypass Networking]] — Shared-memory rings taken to their extreme for network I/O.
+- [[Futexes]] — How futex wait and wake work in the kernel, including robust futexes for locks shared between processes.

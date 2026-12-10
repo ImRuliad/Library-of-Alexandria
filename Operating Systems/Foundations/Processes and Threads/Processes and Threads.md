@@ -49,7 +49,7 @@ sources:
   - https://lkml.iu.edu/2607.2/01230.html
   - https://kernsec.org/pipermail/linux-security-module-archive/2026-August/058921.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -337,7 +337,7 @@ Linux has no separate "thread" object. `clone()` creates a task and the flags sa
 | `CLONE_SIGHAND` | Share signal handlers (requires `CLONE_VM`) | threads |
 | `CLONE_THREAD` | Same thread group: same `tgid`, no `SIGCHLD` on exit, can't be waited on (requires `CLONE_SIGHAND`) | threads |
 | `CLONE_SETTLS` | Set the new thread pointer (TLS) | threads |
-| `CLONE_PARENT_SETTID`, `CLONE_CHILD_CLEARTID` | Kernel writes the TID; clears it and wakes a futex on exit | `pthread_create` / `pthread_join` |
+| `CLONE_PARENT_SETTID`, `CLONE_CHILD_CLEARTID` | Kernel writes the TID; clears it and wakes a futex on exit ([[Futexes]]) | `pthread_create` / `pthread_join` |
 | `CLONE_VFORK` | Suspend the parent until the child execs or exits | vfork, posix_spawn |
 | `CLONE_NEWNS`, `NEWPID`, `NEWNET`, `NEWUSER`, `NEWUTS`, `NEWIPC`, `NEWCGROUP`, `NEWTIME` | New namespaces | containers ([[Containers, Namespaces and cgroups]]) |
 | `CLONE_PIDFD` (5.2) | Return a pidfd for the child | modern process supervisors |
@@ -620,3 +620,4 @@ Open problems worth tracking:
 - [[Boot Process]] — How PID 1, the ancestor of every process, is started.
 - [[Signals and IPC]] — How processes notify and talk to each other: signals, pidfds, pipes, sockets, shared memory.
 - [[Executable Loading and Dynamic Linking]] — What `execve` does inside: format handlers, ELF segments, the auxiliary vector and `ld.so`.
+- [[Futexes]] — The futex calls behind NPTL mutexes, condition variables and `pthread_join`.
