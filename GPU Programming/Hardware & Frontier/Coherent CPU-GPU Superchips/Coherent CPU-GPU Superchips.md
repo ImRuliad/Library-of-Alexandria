@@ -392,3 +392,4 @@ Open problems:
 - [[Tiered Memory for LLM Serving - HBM, CPU and Remote Tiers]] — KV and weight offload over NVLink-C2C, including zero-copy attention over Grace memory.
 - [[GPU Data Compression]] — Blackwell's Decompression Engine decompresses host data in transit over NVLink-C2C.
 - [[Out-of-Core GPU Query Processing and Spilling]] — Query engines spilling to host memory, which NVLink-C2C makes about 7x cheaper than PCIe.
+- [[OpenMP Target Offload and Zero-Copy]] — Directive codes on Grace Hopper with unified memory, and why the same maps cost more on discrete GPUs.

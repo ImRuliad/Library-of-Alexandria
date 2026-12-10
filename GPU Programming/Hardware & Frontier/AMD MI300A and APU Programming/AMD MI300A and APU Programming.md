@@ -314,7 +314,7 @@ Line by line:
 
 ### OpenMP Zero-Copy
 
-Most El Capitan codes use OpenMP or a C++ portability layer rather than raw HIP. AMD's OpenMP runtime decides per run whether `map` clauses copy or alias ([ROCm OpenMP docs](https://rocm.docs.amd.com/projects/llvm-project/en/docs-7.2.4/conceptual/openmp.html)):
+Most El Capitan codes use OpenMP or a C++ portability layer rather than raw HIP (the full data-mapping model, discrete-GPU modes and costs are in [[OpenMP Target Offload and Zero-Copy]]). AMD's OpenMP runtime decides per run whether `map` clauses copy or alias ([ROCm OpenMP docs](https://rocm.docs.amd.com/projects/llvm-project/en/docs-7.2.4/conceptual/openmp.html)):
 
 | MI300A | `requires unified_shared_memory` absent | present |
 |---|---|---|
@@ -491,3 +491,4 @@ How MI300A compares with NVIDIA's coherent superchips (GH200 numbers from [[Cohe
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — The NVIDIA route to more GPU-reachable capacity.
 - [[GPU Cluster Infrastructure]] — Where APU nodes sit among cluster designs.
 - [[HPCG and HPG-MxP Optimization]] — How HPCG is tuned for GPUs, and why El Capitan and HPC7 land at about 1% of HPL.
+- [[OpenMP Target Offload and Zero-Copy]] — OpenMP map clauses, reference counts and the copy, USM, implicit zero-copy and eager-maps runtime modes.

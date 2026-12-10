@@ -364,3 +364,4 @@ Open problems:
 - [[Coherent CPU-GPU Superchips]] — The NVLink-C2C hardware, coherence protocol and driver modes behind the hardware-coherent tier.
 - [[AMD MI300A and APU Programming]] — AMD's unified physical memory: no migration at all, but allocator and page size still decide GPU bandwidth.
 - [[Out-of-Core GPU Query Processing and Spilling]] — Why query engines replace driver paging with their own spilling, and when they keep it as a fallback.
+- [[OpenMP Target Offload and Zero-Copy]] — How OpenMP's `requires unified_shared_memory` and zero-copy runtimes use unified memory from directives.
