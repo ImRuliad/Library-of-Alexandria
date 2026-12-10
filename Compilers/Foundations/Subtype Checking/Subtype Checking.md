@@ -528,5 +528,5 @@ Open problems:
 - [[Data Layout Optimization]] — False sharing, the root of HotSpot's secondary super cache problem.
 - [[Sampling Profilers and Safepoint Bias]] — Why the type-check slowdown was hard to see in profiles.
 - [[Value Types and Flattening]] — Value classes are final, so a test against one is a single class compare.
-- [[Swift Witness Tables and Resilience]] — Planned: Swift's protocol conformance tables and dynamic casts.
+- [[Swift Witness Tables and Resilience]] — Swift's protocol conformance records and how `as? P` searches them at run time.
 - [[Pattern Matching Compilation]] — Planned: lowering `switch` and `match` into decision trees of type tests.
