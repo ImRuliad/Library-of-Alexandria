@@ -34,6 +34,7 @@ sources:
   - https://materialize.com/docs/markdown-docs/reference/system-catalog/mz_internal/index.md
   - https://materialize.com/docs/serve-results/durable-subscriptions/
   - https://dev.materialize.com/api/rust/src/mz_compute_client/as_of_selection.rs.html
+  - https://github.com/pathwaycom/pathway
   - https://deepwiki.com/pathwaycom/pathway/2.1-dataflow-engine
   - https://www.vldb.org/pvldb/vol19/p4953-fernandez-moctezuma.pdf
 created: 2026-12-10
@@ -73,7 +74,7 @@ updated: 2026-12-10
 - **Partial orders and loops.** Timestamps carry an epoch plus one counter per enclosing loop. That lets epochs overlap and lets iterations of a loop finish one by one, which plain watermarks can't express.
 - **Distributed without a coordinator in the hot path.** Each worker broadcasts count *deltas* to all workers in FIFO order and computes its own frontier. The safety property is that "no local frontier ever moves ahead of the global frontier"; it was proved mechanically in TLA ([Abadi et al., FORTE 2013](https://www.microsoft.com/en-us/research/publication/formal-analysis-of-a-distributed-algorithm-for-tracking-progress/)) and later in Isabelle/HOL ([Brun et al., ITP 2021](https://www21.in.tum.de/~traytel/papers/itp21-progress_tracking/index.html)).
 - **Capabilities.** Timely dataflow (the Rust successor) hands operators *capabilities*, or *timestamp tokens*: objects that grant the right to send at a time. Holding one holds back everyone downstream; dropping or downgrading it lets the frontier advance ([Lattuada and McSherry, 2022](https://arxiv.org/pdf/2210.06113)).
-- **Now (Dec 2026).** Materialize exposes frontiers directly as `read_frontier` and `write_frontier` in its catalog and as progress rows in `SUBSCRIBE`; timely dataflow shipped four releases in 2026 (0.29 to 0.32) with progress-tracking performance work, including a March change that cut one benchmark's step from about 350 ms to about 4 ms ([McSherry, 2026](https://materialize.com/blog/speeding-up-timely-dataflow/)).
+- **Now (Dec 2026).** Materialize exposes frontiers directly as `read_frontier` and `write_frontier` in its catalog and as progress rows in `SUBSCRIBE`; timely dataflow shipped nine releases in 2026 (0.26.0 in February to 0.32.0 in November) with progress-tracking performance work, including a March change that cut one benchmark's step from about 350 ms to about 4 ms ([McSherry, 2026](https://materialize.com/blog/speeding-up-timely-dataflow/)).
 
 ## ***The Problem***
 ---
@@ -143,13 +144,13 @@ How this relates to the other "settled below here" markers:
 
 ## ***How We Got Here***
 ---
-*Progress tracking came out of one project, Naiad at Microsoft Research Silicon Valley in 2013, and has been refined since by the same group of people, through formal proofs, a Rust rewrite, a better operator API and a commercial database.*
+*Progress tracking came out of one project, Naiad at Microsoft Research in 2013, and has been refined since by the same group of people, through formal proofs, a Rust rewrite, a better operator API and a commercial database.*
 
 ```mermaid
 timeline
     title Progress tracking in dataflows
     2013 : Naiad (SOSP) pointstamps and frontiers : TLA proof of the distributed protocol (FORTE)
-    2015 : Falkirk Wheel, rollback recovery at frontiers (arXiv; SoCC 2021)
+    2015 : Falkirk Wheel, rollback recovery at frontiers (arXiv, later SoCC 2021)
     2016 : Timely dataflow CACM article
     2019 : Megaphone, state migration at frontier boundaries (PVLDB)
     2021 : Isabelle/HOL verification of timely's protocol (ITP)
@@ -167,7 +168,7 @@ timeline
 | 2021 | Brun, Decova, Lattuada, Traytel ([ITP](https://www21.in.tum.de/~traytel/papers/itp21-progress_tracking/index.html), [AFP entry](https://www.isa-afp.org/entries/Progress_Tracking.html)) | Timely's protocol modeled as "a combination of two independent transition systems" and its safety verified in Isabelle/HOL, with the program assumptions it relies on made explicit |
 | 2022 | Lattuada and McSherry, "Timestamp tokens" ([arXiv](https://arxiv.org/pdf/2210.06113)) | Argues that capabilities beat both Naiad notifications and Flink-style watermarks as the operator-facing primitive |
 
-The thread from Naiad runs through people: Naiad's authors went on to [timely dataflow](https://github.com/TimelyDataflow/timely-dataflow) and differential dataflow in Rust, and Frank McSherry is chief scientist at Materialize, which is built on both ([McSherry, 2026](https://materialize.com/blog/speeding-up-timely-dataflow/)).
+The thread from Naiad runs through people and code: the Naiad model was reimplemented in Rust as [timely dataflow](https://github.com/TimelyDataflow/timely-dataflow), with differential dataflow on top ([[Incremental Datalog and Differential Dataflow]]), and Naiad co-author Frank McSherry is chief scientist at Materialize, which is built on both ([McSherry, 2026](https://materialize.com/blog/speeding-up-timely-dataflow/)).
 
 ## ***How It Works***
 ---
@@ -322,10 +323,10 @@ Once a system knows exactly which times are settled, several hard problems becom
 ---
 *As of December 2026, frontier-based progress tracking runs in production inside Materialize and Pathway, and timely dataflow is actively tuned; watermark-based engines remain the majority, and the gap between the two models is about loops and partial orders, not about correctness on simple pipelines.*
 
-- **Timely and differential dataflow keep moving.** Timely shipped 0.28.0 (25 Mar 2026), 0.29.0 (13 Apr), 0.30.0 (29 May), 0.31.0 (14 Jul) and 0.32.0 (5 Nov); differential dataflow 0.26.1 followed on 22 Nov 2026 ([crates.io](https://crates.io/crates/timely)). The 0.31.0 notes say "the last `BTreeMap` and `HashMap` in progress tracking were removed" and cut clones from `Capability::drop` and frontier delivery ([release notes](https://github.com/TimelyDataflow/timely-dataflow/releases)).
+- **Timely and differential dataflow keep moving.** Timely published nine versions in 2026, from 0.26.0 (3 Feb) through 0.28.0 (25 Mar), 0.29.0 (13 Apr), 0.30.0 (29 May), 0.31.0 (14 Jul) and 0.32.0 (5 Nov); differential dataflow 0.26.1 followed on 22 Nov 2026 ([crates.io](https://crates.io/crates/timely)). The 0.31.0 notes record removing the last `BTreeMap` and `HashMap` from progress tracking and dropping clones from `Capability::drop`, notificator delivery and progress broadcast receipt ([release notes](https://github.com/TimelyDataflow/timely-dataflow/releases)).
 - **A third option for operators (March 2026).** Operators used to choose between "never" and "always" being scheduled when time advances; a new option schedules them only "if I hold a capability". On a benchmark of 1,000 dataflows of about 1,000 operators each on one worker, a step went from about 350 ms to "about ~4ms per iteration" ([McSherry, 20 Mar 2026](https://materialize.com/blog/speeding-up-timely-dataflow/)). The lesson: at a million operators, progress tracking's *scheduling* overhead, not its messages, dominated.
 - **Materialize.** Frontiers are first-class catalog data (`mz_frontiers`, `mz_materialization_lag`, hydration status), and the docs' caveat is that "we do not make any guarantees about the freshness of these numbers" ([Materialize docs](https://materialize.com/docs/markdown-docs/reference/system-catalog/mz_internal/index.md)).
-- **Pathway.** Its Rust engine "is built on top of the Timely Dataflow and Differential Dataflow frameworks" and uses frontiers to "track progress through the computation to ensure consistency" ([DeepWiki summary of the Pathway repo](https://deepwiki.com/pathwaycom/pathway/2.1-dataflow-engine)).
+- **Pathway.** Its README describes "a scalable Rust engine based on Differential Dataflow" ([Pathway repo](https://github.com/pathwaycom/pathway)), so it inherits timely's frontiers underneath; a repository walkthrough describes its engine as built on both Timely and Differential Dataflow ([DeepWiki](https://deepwiki.com/pathwaycom/pathway/2.1-dataflow-engine)).
 - **The watermark camp's own reckoning.** The 2026 Dataflow Model retrospective lists cycles among what it missed and moves toward declared freshness contracts rather than a richer watermark language ([Akidau et al., 2026](https://www.vldb.org/pvldb/vol19/p4953-fernandez-moctezuma.pdf)); see [[Watermarks and Late Data#Where It Is Now|Watermarks: Where It Is Now]].
 
 ## ***Trade-offs & Open Problems***
