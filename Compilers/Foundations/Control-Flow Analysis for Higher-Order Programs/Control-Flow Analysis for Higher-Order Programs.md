@@ -354,7 +354,7 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - **Types as an alternative.** Lambda sets put the set of possible λs into the type, making defunctionalization a by-product of type inference ([[Closure Conversion and Defunctionalization]]). How far type-based flow can replace analysis-based flow, and what it costs in code size, is open.
 - **The environment problem.** Knowing *which* λ is called is not enough to inline it; you must know its free variables are bound to the same values at the call site. Reflow analysis, ΓCFA counting and DoDCFA's must-alias reasoning each address it, and Shivers's 2003 complaint that the thread was abandoned is only now being answered.
 - **Parallel and incremental solving.** PTIME-completeness suggests CFA will not parallelize well in theory, and the Soufflé "anti-scalability" result agrees in practice ([Silverman et al.](https://arxiv.org/pdf/2107.12909)). Updating a CFA after an edit, for IDEs, is a [[Incremental Datalog and Differential Dataflow|differential dataflow]] question with little published practice.
-- **Dynamic languages.** For JavaScript and Python the hard part is not closures but reflection, `eval` and dynamic property access; analyses either go unsound or lose most precision. Approximate interpretation's dynamic hints are one hybrid answer ([Laursen, Xu, Møller](https://cs.au.dk/~amoeller/papers/approx)).
+- **Dynamic languages.** For JavaScript and Python the hard part is not closures but [[Reflection in Static Analysis|reflection]], `eval` and dynamic property access; analyses either go unsound or lose most precision. Approximate interpretation's dynamic hints are one hybrid answer ([Laursen, Xu, Møller](https://cs.au.dk/~amoeller/papers/approx)).
 - **New control features.** First-class continuations, effect handlers and async each need their own continuation abstraction; HMCFA's scalability beyond small benchmarks is stated future work ([Whiting and Germane](https://kimball.germane.net/whiting-2026-hmcfa.pdf)).
 
 ## ***Resources***
@@ -411,3 +411,4 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - [[Incremental Datalog and Differential Dataflow]] — Re-running Datalog-encoded analyses after an edit.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Bondorf adapted Sestoft's closure analysis for the Similix partial evaluator.
 - [[Call Graph Construction]] — The object-oriented side of the same problem: CHA, RTA, VTA, and recall studies of real tools.
+- [[Reflection in Static Analysis]] — Reflection, `eval` and string-named members, the dynamic features that break CFA soundness.

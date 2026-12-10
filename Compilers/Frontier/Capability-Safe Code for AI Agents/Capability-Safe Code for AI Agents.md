@@ -116,7 +116,7 @@ To make an existing language follow those rules you have to remove its ambient a
 | Hole in plain Java | Joe-E rule | Why |
 |---|---|---|
 | Native methods | banned | they can forge references and break memory safety |
-| Reflection | withheld | it bypasses encapsulation, so private capabilities leak |
+| [[Reflection in Static Analysis|Reflection]] | withheld | it bypasses encapsulation, so private capabilities leak |
 | Mutable static fields | statics must be transitively immutable | a global variable is a channel any code can reach |
 | `finalize()` | banned | runs code on objects in a broken state |
 | Mutable exceptions, catching `Error`, `finally` | exceptions immutable; no code after an `Error` | exceptions must not smuggle capabilities |

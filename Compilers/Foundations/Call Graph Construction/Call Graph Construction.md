@@ -369,7 +369,7 @@ Read these numbers carefully: recall is measured against recorded executions, wh
 
 **The main sources of missed edges:**
 
-- **Reflection and string-named classes** (`Class.forName(System.getProperty(...))`). Closed-world compilers ask for metadata instead (see [[Closed-World AOT Compilation]]).
+- **Reflection and string-named classes** (`Class.forName(System.getProperty(...))`). Closed-world compilers ask for metadata instead (see [[Closed-World AOT Compilation]]); the static, dynamic and declared approaches are in [[Reflection in Static Analysis]].
 - **Native code and the runtime itself** creating objects or calling back (JNI, finalizers, static initializers, thread starts).
 - **Framework entry points and callbacks**: Android lifecycle methods, dependency-injection containers, plugin systems. If the analysis does not know where execution starts, nothing downstream is reached.
 - **Dynamic loading**, which by definition adds code after the analysis ran.
@@ -487,3 +487,4 @@ Open problems:
 - [[Binary Lifting and Decompilation]] — Recovering call targets when there is no source.
 - [[Incremental Datalog and Differential Dataflow]] — Keeping analysis results current as code changes.
 - [[Incremental Computation]] — The general theory behind incremental analysis.
+- [[Reflection in Static Analysis]] — String-named classes and methods: the biggest open-world gap, and how analyses and compilers close it.
