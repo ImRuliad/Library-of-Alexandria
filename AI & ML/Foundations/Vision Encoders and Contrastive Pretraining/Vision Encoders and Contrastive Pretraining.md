@@ -47,6 +47,7 @@ sources:
   - https://arxiv.org/abs/2406.11832
   - https://arxiv.org/abs/2502.06788
   - https://arxiv.org/abs/2504.07951
+  - https://huggingface.co/HuggingFaceM4/siglip-so400m-14-384-flash-attn2/blob/refs%2Fpr%2F1/config.json
   - https://arxiv.org/abs/2511.21631
   - https://arxiv.org/html/2602.02276
   - https://huggingface.co/docs/transformers/model_doc/qwen3_5
@@ -138,7 +139,7 @@ ViT applies a standard Transformer encoder to "sequences of image patches" with 
 4. Optionally prepend a learned `[CLS]` token whose final state summarizes the image.
 5. Run $L$ layers of bidirectional self-[[Attention]] and MLP.
 
-The naming convention is **size/patch**: ViT-B/16 is the Base model (width 768, 12 layers, 86M parameters) with 16-pixel patches; ViT-L/14 is Large (width 1024, 24 layers, about 300M) with 14-pixel patches ([Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929)). "So400m" is a 400M-parameter "shape-optimized" ViT whose width, depth and MLP size were chosen by a compute-optimal search rather than scaled together ([Alabdulmohsin et al., 2023](https://arxiv.org/abs/2305.13035)); it became the default encoder shape for open VLMs.
+The naming convention is **size/patch**: ViT-B/16 is the Base model (width 768, 12 layers, 86M parameters) with 16-pixel patches; ViT-L/14 is Large (width 1024, 24 layers, about 300M) with 14-pixel patches ([Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929)). "So400m" is a 400M-parameter "shape-optimized" ViT whose width, depth and MLP size were chosen by a compute-optimal search rather than scaled together ([Alabdulmohsin et al., 2023](https://arxiv.org/abs/2305.13035)); it became the default encoder shape for open VLMs (width 1,152, 27 layers, MLP 4,304 in public configs, [Hugging Face](https://huggingface.co/HuggingFaceM4/siglip-so400m-14-384-flash-attn2/blob/refs%2Fpr%2F1/config.json)), and reached 90.3% fine-tuned ImageNet at under half ViT-G/14's inference cost.
 
 What a ViT gives up compared with a CNN is built-in locality and translation equivariance. The paper's finding was that with enough data that prior stops mattering: ViTs trailed ResNets when trained on ImageNet-1k alone and overtook them when pretrained on 14M to 300M images ([Dosovitskiy et al., 2020](https://arxiv.org/abs/2010.11929)).
 
@@ -174,7 +175,7 @@ timeline
         2019 : BiT - big ResNets transfer from JFT-300M (Dec)
         2020 : ViT - patches as tokens (Oct) : DeiT - ViT on ImageNet alone (Dec)
     section Language supervision
-        2021 : CLIP - 400M pairs (Feb) : ALIGN - 1.8B noisy pairs (Feb) : MAE (Nov) : LAION-400M (Nov)
+        2021 : CLIP - 400M pairs (Feb) : ALIGN - over 1B noisy pairs (Feb) : MAE (Nov) : LAION-400M (Nov)
         2022 : CoCa - contrastive plus captioning (May) : LAION-5B (Oct) : OpenCLIP scaling laws (Dec)
         2023 : SigLIP (Mar) : EVA-CLIP (Mar) : DINOv2 (Apr) : DataComp (Apr) : CapPa (Jun) : NaViT (Jul) : MetaCLIP (Sep) : ViT registers (Sep) : InternViT-6B (Dec)
     section Many objectives, native resolution
@@ -187,9 +188,9 @@ timeline
 |---|---|---|---|
 | BiT (Dec 2019) | Large ResNets pretrained on ImageNet-21k or JFT-300M, then fine-tuned with a simple recipe | Showed that scale of pretraining data, not clever tricks, drove transfer; set the baseline ViT had to beat | [Kolesnikov et al.](https://arxiv.org/abs/1912.11370) |
 | ViT (Oct 2020) | Pure Transformer on 16×16 patches; best model 88.55% ImageNet top-1 after JFT-300M pretraining | Matched or beat BiT with "substantially fewer computational resources to train" | [Dosovitskiy et al.](https://arxiv.org/abs/2010.11929) |
-| DeiT (Dec 2020) | ViT trained on ImageNet-1k only, in under 3 days on one 8-GPU machine, with heavy augmentation and a distillation token taught by a CNN | Removed the "needs 300M private images" objection; 83.1% top-1 with no external data | [Touvron et al.](https://arxiv.org/abs/2012.12877) |
+| DeiT (Dec 2020) | ViT trained on ImageNet-1k only, in under 3 days on a single computer, with heavy augmentation and a distillation token taught by a CNN | Removed the "needs 300M private images" objection; 83.1% top-1 with no external data, up to 85.2% with distillation | [Touvron et al.](https://arxiv.org/abs/2012.12877) |
 | CLIP (Feb 2021) | Image and text towers trained contrastively on WIT, 400M pairs | Open-vocabulary features and zero-shot transfer | [Radford et al.](https://arxiv.org/abs/2103.00020) |
-| ALIGN (Feb 2021) | Same idea on 1.8B alt-text pairs with almost no filtering | Showed scale can make up for noise | [Jia et al.](https://arxiv.org/abs/2102.05918) |
+| ALIGN (Feb 2021) | Same idea on over a billion noisy alt-text pairs, skipping the costly cleaning earlier caption datasets used | Showed scale can make up for noise | [Jia et al.](https://arxiv.org/abs/2102.05918) |
 | MAE (Nov 2021) | Mask 75% of patches, reconstruct pixels | Cheap, label-free pretraining that scales ViTs on ImageNet alone | [He et al.](https://arxiv.org/abs/2111.06377) |
 | CoCa (May 2022) | One model with a contrastive loss and a captioning loss | Global alignment plus a generative signal | [Yu et al.](https://arxiv.org/abs/2205.01917) |
 | LAION-5B (Oct 2022) | 5.85B CLIP-filtered pairs, openly released | Let anyone outside big labs train CLIP-scale models | [Schuhmann et al.](https://arxiv.org/abs/2210.08402) |
@@ -337,7 +338,7 @@ Two practical reasons captioning matters: it needs no large batch (each example 
 | Dataset | Year | Size | How it was built | Open? |
 |---|---|---|---|---|
 | WIT (CLIP) | 2021 | 400M pairs | 500,000 query terms, at most 20,000 pairs per query ([Radford et al.](https://arxiv.org/abs/2103.00020)) | No |
-| ALIGN | 2021 | 1.8B pairs | Raw alt-text, only frequency-based filtering ([Jia et al.](https://arxiv.org/abs/2102.05918)) | No |
+| ALIGN | 2021 | Over 1B pairs | Raw alt-text without the heavy cleaning of earlier caption sets; scale compensates for noise ([Jia et al.](https://arxiv.org/abs/2102.05918)) | No |
 | LAION-400M / LAION-5B | 2021 / 2022 | 400M / 5.85B pairs | Common Crawl filtered by CLIP similarity between image and alt-text ([Schuhmann et al., 2021](https://arxiv.org/abs/2111.02114); [2022](https://arxiv.org/abs/2210.08402)) | Yes |
 | WebLI | 2022 | 10B images, 12B alt-texts, 109 languages | Google web crawl, used for PaLI and SigLIP ([Chen et al., 2022](https://arxiv.org/abs/2209.06794); [Tschannen et al., 2025](https://arxiv.org/abs/2502.14786)) | No |
 | DataComp | 2023 | 12.8B-pair candidate pool | Fixed model and compute; participants compete on the filter. Best baseline, DataComp-1B, trains ViT-L/14 to 79.2% zero-shot, 3.7 points over OpenAI's CLIP at the same compute ([Gadre et al.](https://arxiv.org/abs/2304.14108)) | Yes |
@@ -350,7 +351,7 @@ $$P_{\text{keep}}(m) = \min\!\left(1,\; \frac{t}{c_m}\right)$$
 
 **In plain words:** rare concepts are kept whole; common ones are capped at about $t$ examples, so the dataset is flatter than the web ([Xu et al., 2023](https://arxiv.org/abs/2309.16671)).
 
-**Worked example (illustrative, using a cap of $t = 20{,}000$):** an entry like "photo" with 2,000,000 matches keeps each pair with probability 1%, so about 20,000 survive; an entry like "axolotl" with 5,000 matches keeps all 5,000. The web's head shrinks, the tail is untouched. On 400M pairs this beat CLIP's own data: ViT-B 70.8% vs 68.3% zero-shot ImageNet, and 80.5% for ViT-H at 1B pairs ([Xu et al., 2023](https://arxiv.org/abs/2309.16671)).
+**Worked example (illustrative cap $t = 20{,}000$):** an entry like "photo" with 2,000,000 matches keeps each pair with probability 1%, so about 20,000 survive; an entry like "axolotl" with 5,000 matches keeps all 5,000. The web's head shrinks, the tail is untouched. On 400M pairs this beat CLIP's own data: ViT-B 70.8% vs 68.3% zero-shot ImageNet, and 80.5% for ViT-H at 1B pairs ([Xu et al., 2023](https://arxiv.org/abs/2309.16671)).
 
 The other lever is the captions themselves: SigLIP 2's decoder and Kimi's MoonViT train on synthetic captions, OCR text and grounding boxes alongside alt-text ([Kimi Team, 2025](https://arxiv.org/abs/2504.07491)), the image-side version of the rephrasing covered in [[Synthetic Data]]. Licensing and safety problems with open web crawls are discussed in [[Pretraining Data]].
 
@@ -366,8 +367,8 @@ where $E$ is error on a downstream task and $C$ is training compute, for zero-sh
 
 | Model | Size | Trick | Result | Source |
 |---|---|---|---|---|
-| EVA-CLIP (Mar 2023) | Up to 4.4B (EVA-02-CLIP-E) | Initialize the image tower from a masked-image-modeling model (EVA), then train contrastively with the LAMB optimizer and random patch dropping | Fewer samples for the same zero-shot accuracy | [Sun et al.](https://arxiv.org/abs/2303.15389) |
-| EVA-CLIP-18B (Feb 2024) | 18B | Weak-to-strong scaling from smaller EVA models | 80.7% average zero-shot top-1 across 27 image classification benchmarks | [Sun et al.](https://arxiv.org/abs/2402.04252) |
+| EVA-CLIP (Mar 2023) | Up to 5.0B (EVA-02-CLIP-E/14+) | Initialize the image tower from a masked-image-modeling model (EVA), plus optimization and augmentation changes | 82.0% zero-shot ImageNet after 9B samples seen; the 430M L/14+ reaches 80.4% | [Sun et al.](https://arxiv.org/abs/2303.15389) |
+| EVA-CLIP-18B (Feb 2024) | 18B | Weak-to-strong scaling from smaller EVA models | 80.7% average zero-shot top-1 across 27 image classification benchmarks after 6B samples, on a fixed 2B open pairs (LAION-2B and COYO-700M) | [Sun et al.](https://arxiv.org/abs/2402.04252) |
 | InternViT-6B (Dec 2023) | 6B | Contrastive pretraining, then progressive alignment to a language model | Vision side sized to match the LLM; backbone of the InternVL series | [Chen et al.](https://arxiv.org/abs/2312.14238) |
 
 Most open VLMs did *not* follow the giant-encoder route. A 400M So400m encoder plus a large language model became the norm (see [[#Encoders Inside Late-2026 Open VLMs|the 2026 table]]), because encoder compute is paid on every image token at inference, while language-model capacity is shared across all tasks.
@@ -380,7 +381,7 @@ Most open VLMs did *not* follow the giant-encoder route. A 400M So400m encoder p
 |---|---|---|---|
 | **NaViT** (Jul 2023) | "Patch n' pack": patches from many images, each at its own resolution, are packed into one sequence; attention and pooling are masked per image; patches can be dropped at a per-image rate | Factorized learned $x$ and $y$ embeddings, summed | [Dehghani et al.](https://arxiv.org/abs/2307.06304) |
 | **Qwen2-VL ViT** (Sep 2024) | Native resolution, 14-px patches, 2×2 merge after the encoder | 2D RoPE inside the ViT, M-RoPE in the LLM | [Qwen](https://arxiv.org/abs/2409.12191) |
-| **Qwen2.5-VL ViT** (Feb 2025) | Same, but most layers use windowed attention and only a few use full attention, so cost grows roughly linearly with patches | 2D RoPE | [Qwen](https://arxiv.org/abs/2502.13923) |
+| **Qwen2.5-VL ViT** (Feb 2025) | Trained "from scratch" at native resolution, with window attention in most layers to cut compute | 2D RoPE | [Qwen](https://arxiv.org/abs/2502.13923) |
 | **SigLIP 2 NaFlex** (Feb 2025) | Resize to fit a token budget at native aspect ratio | Learned 16×16 grid, bilinearly resized | [Tschannen et al.](https://arxiv.org/abs/2502.14786) |
 | **MoonViT** (Apr 2025) | Initialized from SigLIP-SO-400M; NaViT packing with variable-length attention; pixel shuffle 2×2 then an MLP | Interpolated absolute embeddings *plus* 2D RoPE, because the absolute ones degrade at high resolution | [Kimi Team](https://arxiv.org/abs/2504.07491) |
 | **Gemma 4** (Apr 2026) | Pick a budget of 70, 140, 280, 560 or 1,120 tokens; the image is resized to give 9x that many 16-px patches; each 3×3 group is averaged into one token | Learned $x$ and $y$ tables plus 2D RoPE, per a secondary write-up | [Google docs](https://ai.google.dev/gemma/docs/capabilities/vision); [dev.to](https://dev.to/eteimz/gemma-4-soft-tokens-the-rise-and-fall-of-16x16-words-5a7c) |
@@ -405,8 +406,8 @@ Packing makes batches of such odd-shaped sequences efficient: NaViT reports that
 |---|---|---|---|---|
 | **MAE** (Nov 2021) | Hide 75% of patches; a light decoder reconstructs their pixels | ImageNet-1k only | Simple, cheap pretraining; strong after fine-tuning, weaker frozen | [He et al.](https://arxiv.org/abs/2111.06377) |
 | **DINOv2** (Apr 2023) | A student matches an EMA teacher's outputs across crops (DINO) and on masked patches (iBOT) | ViT-g (about 1.1B) on LVD-142M, a curated set | General frozen features that beat OpenCLIP on many image and pixel tasks | [Oquab et al.](https://arxiv.org/abs/2304.07193) |
-| **Web-SSL** (Apr 2025) | DINOv2-style training on web images (MC-2B) with no text | 1B to 7B parameters | Language-free encoders keep improving with size and data, and match CLIP on VQA, including OCR and charts when the data is filtered toward text-rich images | [Fan et al.](https://arxiv.org/abs/2504.01017) |
-| **Perception Encoder** (Apr 2025) | Contrastive image-text only (no extra losses), then "alignment" tuning to pull the best mid-network features to the output, one variant for language (PE-lang) and one for dense tasks (PE-spatial) | Up to about 2B (PE-core G) | "The best visual embeddings are not at the output of the network": general features exist inside contrastive models, just not at the last layer | [Bolya et al.](https://arxiv.org/abs/2504.13181) |
+| **Web-SSL** (Apr 2025) | DINOv2-style training ("Web-DINO") on MC-2B, 2 billion MetaCLIP images used without their text | 1B to 7B parameters | Visual SSL "does not saturate even after scaling up to 7B parameters" and reaches CLIP-level VQA. OCR and charts improve with text-rich data: keeping only the 1.3% of images that are charts, tables and documents, a 2B Web-DINO beat a full-data CLIP 2B on OCR and charts by 4.3 points | [Fan et al.](https://arxiv.org/abs/2504.01017) |
+| **Perception Encoder** (Apr 2025) | Contrastive image-text only (PE-core), then two alignment tunings that pull the best mid-network features to the output: PE-lang (layer 47 of 50 feeds an MLP into Llama 3.2 3B, trained on 70M samples with next-token loss) and PE-spatial (self-distillation to its own layer-41 features plus matching SAM 2.1's mask-similarity structure) | PE-core G: 1.88B vision tower; 85.4% zero-shot ImageNet | "The best visual embeddings are not at the output of the network": general features exist inside contrastive models, just not at the last layer | [Bolya et al.](https://arxiv.org/abs/2504.13181) |
 | **DINOv3** (Aug 2025) | DINOv2 objectives plus **Gram anchoring**; distilled into smaller ViTs and ConvNeXts | 7B on about 1.7B images | Self-reported as the first SSL model to beat weakly supervised (caption-trained) ones "across a wide range of tasks" | [Meta](https://ai.meta.com/blog/dinov3-self-supervised-vision-model/); [Siméoni et al.](https://arxiv.org/abs/2508.10104) |
 
 **Gram anchoring.** Long DINO-style runs improve global features while the patch features slowly lose their local structure. DINOv3's fix ([Siméoni et al., 2025](https://arxiv.org/abs/2508.10104)) constrains the student's patch-to-patch similarity matrix to stay close to that of an earlier checkpoint (the "Gram teacher"):
@@ -415,7 +416,7 @@ $$\mathcal{L}_{\text{Gram}} = \big\lVert X_S X_S^{\top} - X_G X_G^{\top} \big\rV
 
 where $X_S$ and $X_G$ are the L2-normalized patch features (one row per patch) from the student and the Gram teacher. **In plain words:** the features themselves may keep changing, but which patches look alike must stay as it was when dense quality was good. **Illustrative example:** if the Gram teacher says patches 1 and 2 (both sky) have cosine 0.9 and patch 3 (a tree) has 0.1 with both, a student that drifts to 0.5 between the sky patches pays $(0.9-0.5)^2 = 0.16$ for that cell twice (the matrix is symmetric).
 
-**Why the field cares.** CLIP-style encoders are "blind" to some visual differences: the MMVP study found image pairs that CLIP embeds almost identically despite clear visual differences, and showed VLMs built on CLIP fail questions about them; mixing in DINOv2 features helped ([Tong et al., 2024](https://arxiv.org/abs/2401.06209)). Self-supervised features fill that gap, and agglomerative models distill several teachers into one encoder: AM-RADIO combined CLIP, DINOv2 and SAM ([Ranzinger et al., 2023](https://arxiv.org/abs/2312.06709)), and Meta's 2026 EUPE does the same with PE and DINOv3 (see [[#New Encoders in 2026|New Encoders in 2026]] and [[Distillation]]).
+**Why the field cares.** CLIP-style encoders are "blind" to some visual differences: the MMVP study found image pairs that CLIP embeds almost identically despite clear visual differences, and showed VLMs built on CLIP fail questions about them; mixing in features from a vision-only self-supervised model helped ([Tong et al., 2024](https://arxiv.org/abs/2401.06209)). Self-supervised features fill that gap, and agglomerative models distill several teachers into one encoder: AM-RADIO combined CLIP, DINOv2 and SAM ([Ranzinger et al., 2023](https://arxiv.org/abs/2312.06709)), and Meta's 2026 EUPE does the same with PE and DINOv3 (see [[#New Encoders in 2026|New Encoders in 2026]] and [[Distillation]]).
 
 ### Plugging an Encoder Into a VLM, or Not
 
@@ -427,7 +428,7 @@ The wiring choices (projector, cross-attention, DeepStack) are in [[Multimodal M
 - **Compression before the LLM.** 2×2 patch merging or pixel shuffle (4x fewer tokens) is standard ([Kimi Team, 2025](https://arxiv.org/abs/2504.07491)); Gemma 4 averages 3×3 ([Google docs](https://ai.google.dev/gemma/docs/capabilities/vision)). More aggressive compression is the subject of [[Video Understanding and Visual Token Compression]].
 - **Frozen or trained.** Early recipes froze the encoder; current flagships train it jointly through multimodal pretraining, as Kimi K2.5 does with 15T vision-text tokens ([Moonshot, 2026](https://arxiv.org/html/2602.02276)).
 
-**Encoder-free models** feed raw patches into the language model. Fuyu-8B projected patches straight into the first decoder layer: "there is no image encoder" ([Adept, Oct 2023](https://www.adept.ai/blog/fuyu-8b)). EVE trained such a model with "35M publicly accessible data" and supervision from a vision encoder's features during training only ([Diao et al., 2024](https://arxiv.org/abs/2406.11832)); EVEv2 added modality-specific weights inside the decoder to reduce interference between vision and text ([Diao et al., 2025](https://arxiv.org/abs/2502.06788)). The scaling study of 457 native multimodal models found no inherent advantage for a pretrained encoder at scale ([Shukor et al., 2025](https://arxiv.org/abs/2504.07951)). In practice the separate encoder survives for cost reasons: a 400M ViT processes high-resolution patches far more cheaply than a 100B+ LLM would, and the merge step means the LLM only sees a quarter of them.
+**Encoder-free models** feed raw patches into the language model. Fuyu-8B projected patches straight into the first decoder layer: "there is no image encoder" ([Adept, Oct 2023](https://www.adept.ai/blog/fuyu-8b)). EVE trained such a model on 35M publicly available samples, with extra supervision to strengthen visual recognition, and reported results comparable to encoder-based VLMs of its size ([Diao et al., 2024](https://arxiv.org/abs/2406.11832)); EVEv2 decomposes vision and language inside the one decoder, which "reduces interference between modalities", with minimal visual layers trained from scratch ([Diao et al., 2025](https://arxiv.org/abs/2502.06788)). The scaling study of 457 native multimodal models found no inherent advantage for a pretrained encoder at scale ([Shukor et al., 2025](https://arxiv.org/abs/2504.07951)). In practice the separate encoder survives for cost reasons: a 400M ViT processes high-resolution patches far more cheaply than a 100B+ LLM would, and the merge step means the LLM only sees a quarter of them.
 
 ## ***Where It Is Now***
 ---
@@ -438,7 +439,7 @@ The wiring choices (projector, cross-attention, DeepStack) are in [[Multimodal M
 | Model | Date | Vision encoder | Source |
 |---|---|---|---|
 | Qwen3-VL | Nov 2025 | SigLIP2-SO400M (SigLIP2-Large for 2B and 4B); 2×2 merge; DeepStack | [Qwen](https://arxiv.org/abs/2511.21631) |
-| Qwen3.5 | Feb 2026 | Reuses the Qwen3-VL encoder: 27 layers, width 1,152, MLP 4,304, 16-px patches, 2×2 merge, 3D patch embedding for video (config defaults). These are the So400m dimensions | [Hugging Face docs](https://huggingface.co/docs/transformers/model_doc/qwen3_5); [Alabdulmohsin et al.](https://arxiv.org/abs/2305.13035) |
+| Qwen3.5 | Feb 2026 | Reuses the Qwen3-VL encoder: 27 layers, width 1,152, MLP 4,304, 16-px patches, 2×2 merge, 3D patch embedding for video (config defaults). Same depth and widths as public SigLIP So400m configs | [Hugging Face docs](https://huggingface.co/docs/transformers/model_doc/qwen3_5); [SigLIP So400m config](https://huggingface.co/HuggingFaceM4/siglip-so400m-14-384-flash-attn2/blob/refs%2Fpr%2F1/config.json) |
 | Kimi K2.5 | Feb 2026 | MoonViT-3D, initialized from SigLIP-SO-400M, NaViT packing, shared for images and video | [Moonshot](https://arxiv.org/html/2602.02276) |
 | Gemma 4 | Apr 2026 | ViT with 16-px patches, 3×3 pooling to 70 to 1,120 tokens, aspect ratio kept; official docs don't name the encoder | [Google docs](https://ai.google.dev/gemma/docs/capabilities/vision) |
 | Kimi K3 | Jul 27, 2026 | **MoonViT-V2, 401M, trained from scratch with next-token prediction, not contrastive pretraining**; Moonshot says it reaches the baseline of a SigLIP-initialized encoder with more stable optimization | [Kimi K3 repo](https://github.com/MoonshotAI/Kimi-K3); [Moonshot](https://www.kimi.com/news/kimi-k3-open-source) |
