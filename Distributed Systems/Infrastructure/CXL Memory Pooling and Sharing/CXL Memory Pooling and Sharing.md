@@ -379,3 +379,4 @@ famfs is worth knowing because it is the first mainstream-kernel answer to "Linu
 - [[Disaggregated Memory Indexes]] — B-trees and LSMs built for RDMA and CXL memory pools.
 - [[GPU Cluster Infrastructure]] — Where CXL pools are pitched as a KV cache tier.
 - [[Shared Logs]] — Shared-log designs, including Borges on a CXL device.
+- [[Memory Hotplug and virtio-mem]] — How a Linux host onlines and offlines CXL capacity (Operating Systems).

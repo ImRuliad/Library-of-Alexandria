@@ -94,7 +94,7 @@ The key point is CXL.mem: the CPU's memory controller treats device memory like 
 
 ### CXL Memory Is a NUMA Node Without CPUs
 
-Firmware describes CXL memory windows (ACPI CEDT) and their performance (HMAT for the host, CDAT read from the device). Linux's CXL driver builds a *region* out of one or more devices, then hands it to the memory-hotplug path, which onlines it as a new NUMA node with no CPUs. Administrators can online it into `ZONE_MOVABLE` (see [[Memory Compaction and Anti-Fragmentation]]) so the kernel never puts unmovable allocations there, which keeps it removable ([LWN, Sep 2026](https://lwn.net/Articles/1092001/), Gregory Price in comments).
+Firmware describes CXL memory windows (ACPI CEDT) and their performance (HMAT for the host, CDAT read from the device). Linux's CXL driver builds a *region* out of one or more devices, then hands it to the [[Memory Hotplug and virtio-mem|memory-hotplug]] path, which onlines it as a new NUMA node with no CPUs. Administrators can online it into `ZONE_MOVABLE` (see [[Memory Compaction and Anti-Fragmentation]]) so the kernel never puts unmovable allocations there, which keeps it removable ([LWN, Sep 2026](https://lwn.net/Articles/1092001/), Gregory Price in comments).
 
 That one decision (expose CXL as a NUMA node) is why tiering reuses NUMA machinery: page migration, memory policies, cpusets, NUMA hinting faults. Pond took the same idea into VMs as a **zero-core NUMA node** ("zNUMA"): the guest sees pool memory as a node with no vCPUs and naturally prefers its local node.
 
@@ -271,3 +271,4 @@ A **pool** is a CXL device (or switch-attached set) whose capacity is carved amo
 - [[Virtualization and Hypervisors]] — Pond's zNUMA nodes and pool memory for VMs.
 - [[Page Migration and Long-Term Pinning]] — The `migrate_pages()` engine behind promotion and demotion.
 - [[CXL Memory Pooling and Sharing]] — Multi-host pools and shared CXL memory: topologies, coherence and partial failure (Distributed Systems).
+- [[Memory Hotplug and virtio-mem]] — How `dax/kmem` hotplugs CXL memory, online policies and dynamic capacity.

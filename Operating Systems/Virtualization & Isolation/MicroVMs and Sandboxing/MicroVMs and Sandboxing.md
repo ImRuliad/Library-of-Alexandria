@@ -338,7 +338,7 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - **GPUs and accelerators.** Passing a GPU into a microVM reintroduces a huge driver and DMA attack surface; AI workloads want GPUs and isolation at once.
 - **Side channels.** A VM boundary doesn't stop cache or [[Transient Execution Attacks and Mitigations|speculative-execution]] leaks between tenants on the same core; hosts disable SMT or pin tenants to cores, losing density.
 - **Snapshot safety.** Cloned VMs must notice they were cloned before using randomness; guests and libraries are still catching up.
-- **Memory overcommit.** Idle microVMs hold guest memory that the host can't easily reclaim; balloon devices, free-page reporting and snapshots help but add complexity (see [[Page Cache and Memory Reclaim]]).
+- **Memory overcommit.** Idle microVMs hold guest memory that the host can't easily reclaim; balloon devices, virtio-mem, free-page reporting and snapshots help but add complexity (see [[Memory Hotplug and virtio-mem]] and [[Page Cache and Memory Reclaim]]).
 - **The boundary moves.** Every feature added for compatibility (PCI, GPUs, more syscalls) grows the attack surface these designs exist to shrink, as Firecracker's 2026 PCI bug showed.
 
 ## ***Resources***
@@ -380,3 +380,4 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - [[Transient Execution Attacks and Mitigations]] — Side channels that cross VM boundaries.
 - [[Page Cache and Memory Reclaim]] — Reclaiming memory from idle guests.
 - [[Kernel Bypass Networking]] — virtio and device paths microVMs use for I/O.
+- [[Memory Hotplug and virtio-mem]] — Growing and shrinking guests with balloons and virtio-mem.

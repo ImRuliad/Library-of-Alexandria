@@ -416,3 +416,4 @@ Recent changes:
 - [[Rust in the Linux Kernel]] — Rust is also the language of the newer VMMs.
 - [[Cluster Scheduling]] — Placing VMs and containers across a fleet.
 - [[GPU Cluster Infrastructure]] — GPUs passed through to VMs in AI clouds.
+- [[Memory Hotplug and virtio-mem]] — Resizing guest memory: balloons, DIMM hotplug and virtio-mem.

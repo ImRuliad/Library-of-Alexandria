@@ -431,3 +431,4 @@ Open problems worth tracking:
 - [[CXL and Memory Tiering]] — Slower, cheaper memory tiers below RAM.
 - [[CXL Memory Pooling and Sharing]] — Pooling memory across hosts, Pond's 1 GB slices and Octopus pods.
 - [[Serverless Databases]] — Aurora Serverless v2 and Neon resize live database VMs in place and reclaim guest memory.
+- [[Memory Hotplug and virtio-mem]] — Balloons, free page reporting and virtio-mem resizing VMs (Operating Systems).

@@ -293,7 +293,7 @@ Sorting by type is best effort. For a guarantee, the kernel can reserve memory t
 |---|---|---|
 | Set up by | `kernelcore=` / `movablecore=` at boot, or onlining hotplugged memory as movable (`movable_node`, `online_movable`) | `cma=` at boot, device tree reserved regions, `hugetlb_cma=` |
 | Who may allocate | Movable allocations only | Movable allocations borrow it; the owner reclaims it with `cma_alloc()` |
-| Main use | Memory hot-unplug, CXL and virtio-mem capacity, more room for THP | Camera, display and codec buffers on phones; 1 GiB hugetlb pages on servers |
+| Main use | [[Memory Hotplug and virtio-mem\|Memory hot-unplug]], CXL and virtio-mem capacity, more room for THP | Camera, display and codec buffers on phones; 1 GiB hugetlb pages on servers |
 | Risk | Kernel runs out of unmovable memory while movable memory is free; the docs say MOVABLE:KERNEL ratios "of up to 3:1 or even 4:1 are fine" | Unmovable allocations starve if CMA is large; `cma_alloc()` fails if a borrowed page is pinned |
 
 Source: [memory hotplug docs](https://kernel.org/doc/html/latest/admin-guide/mm/memory-hotplug.html). Pinned pages can't live in `ZONE_MOVABLE`, because pinning would make them unmovable, so long-term pins move the page out first. That is also why balloon drivers ([[Virtualization and Hypervisors]]) and GPU drivers that pin memory ([[Heterogeneous Memory and GPU Drivers]]) care about which zone their pages come from.
@@ -415,6 +415,7 @@ sysctl vm.compaction_proactiveness vm.extfrag_threshold vm.watermark_boost_facto
 - [[Heterogeneous Memory and GPU Drivers]]: pinned and device memory that blocks migration.
 - [[Linux Networking Stack]]: high-order and unmovable network buffers.
 - [[Virtualization and Hypervisors]]: balloon drivers and guest memory backed by huge pages.
+- [[Memory Hotplug and virtio-mem]]: onlining memory into `ZONE_MOVABLE` so it can be unplugged again.
 - [[PREEMPT_RT and Real-Time Linux]]: why mlocked pages are not compacted on RT kernels.
 - [[Kernel Observability and Tracing]]: compaction tracepoints and vmstat counters.
 - [[Page Migration and Long-Term Pinning]]: the migration engine compaction uses, and the long-term pins that defeat it.
