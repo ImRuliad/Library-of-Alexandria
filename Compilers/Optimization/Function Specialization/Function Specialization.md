@@ -10,7 +10,7 @@ tags:
   - llvm
   - gcc
   - rust
-status: draft
+status: complete
 sources:
   - https://llvm.org/docs/doxygen/FunctionSpecialization_8h_source.html
   - https://llvm.org/docs/doxygen/FunctionSpecialization_8cpp_source.html
