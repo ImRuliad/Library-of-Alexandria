@@ -381,3 +381,4 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 - [[Caching and Invalidation]] — Caches as unmanaged materialized views: look-aside races, CDC invalidation, markers and read-your-writes.
 - [[Incremental Computation]] — The general theory, including DBSP.
 - [[Incremental Datalog and Differential Dataflow]] — Recursive views: DRed, differential dataflow, DBSP.
+- [[Watermarks and Late Data]] — When a streaming view's window is final, and how late corrections reach it.

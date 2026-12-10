@@ -460,4 +460,5 @@ Open problems worth tracking:
 - [[Stream Processing]] — Event time versus processing time, watermarks, and Chandy-Lamport-style snapshots of running dataflows.
 - [[MVCC and Version Garbage Collection]] — Timestamps as version stamps, and why a time cap makes GC a local decision in Aurora DSQL.
 - [[Global ID Generation]] — Snowflake and UUIDv7 IDs that put wall-clock time in the key, and what a clock rollback does to them.
+- [[Watermarks and Late Data]] — Event-time progress in stream processors: how far event time has got, and what to do with records behind it.
 - [[Timekeeping and Timers]] — How one OS kernel implements `CLOCK_REALTIME`, `CLOCK_MONOTONIC` and timers.

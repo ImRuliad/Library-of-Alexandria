@@ -490,3 +490,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.
 - [[Caching and Invalidation]] — CDC as the invalidation source for caches: mcsqueal, TAO's replication stream, Uber's Flux and markers.
 - [[Drift Detection for Derived Data]] — Checking that CDC-fed copies still match the source: delayed rechecks, snapshot diffs, DMS validation.
+- [[Watermarks and Late Data]] — Event-time watermarks, the stream-processing cousin of DBLog watermarks and resolved timestamps.

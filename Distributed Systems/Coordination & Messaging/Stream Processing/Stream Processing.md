@@ -133,7 +133,7 @@ Sessions are the interesting case: their boundaries are not aligned to the clock
 
 ### Watermarks and Completeness
 
-*A watermark is the system's running claim that "no more events older than time $t$ are coming". It lets a window close and emit, but it is an estimate, and a good design says what happens when the estimate is wrong.*
+*A watermark is the system's running claim that "no more events older than time $t$ are coming". It lets a window close and emit, but it is an estimate, and a good design says what happens when the estimate is wrong. [[Watermarks and Late Data]] has the full treatment.*
 
 **Definition.** "A watermark represents the temporal completeness of an out-of-order data stream" ([Begoli et al., 2021](https://vldb.org/pvldb/vol14/p3135-begoli.pdf)). That paper lists three properties:
 
@@ -360,6 +360,8 @@ Two practical consequences follow. Output becomes visible only once per checkpoi
 
 *Engines differ in how watermarks travel and how they handle a source that runs far ahead. Both choices affect latency, and the second also affects how much state piles up.*
 
+This section is the short version; [[Watermarks and Late Data]] covers generators, idleness bugs, alignment, lateness policies and recovery in depth.
+
 **In-band vs out-of-band.** Flink sends watermarks in the data stream; each node takes the minimum over its inputs and does not persist them, so after a restart a node's watermark starts low until new ones arrive. Google Cloud Dataflow sends them out-of-band: workers report local watermarks to a central aggregator, which computes each stage's minimum and persists progress ([Begoli et al., 2021](https://vldb.org/pvldb/vol14/p3135-begoli.pdf)). In that paper's benchmark (Flink 1.12.1 vs Dataflow with Beam 2.27), Flink added about 100 ms of median latency per shuffle stage, against about 500 to 1,000 ms for Dataflow; Dataflow's latency did not grow with pipeline depth, while Flink's did.
 
 **Watermark alignment.** When one source runs ahead (say, reading a backlog), the operators downstream must buffer its events until the slow sources' watermarks catch up, and state grows. Alignment pauses sources whose watermark is more than a set drift ahead of the slowest ([Flink docs](https://ci.apache.org/projects/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/)). Flink 2.3 redesigned it with a buffer, because the old announcement delay effectively capped backlog processing: with a 30 s drift limit and about 1 s updates, a job could only advance about 30 event-time seconds per wall-clock second ([Flink 2.3 announcement](https://flink.apache.org/2026/06/25/apache-flink-2.3.0-release-announcement/)).
@@ -536,4 +538,4 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Checkpointing]] — Checkpoint intervals and costs in training clusters, the same trade-off.
 - [[Materialized Views and Derived Data]] — Incremental view maintenance across databases, warehouses and streaming engines; internal consistency of views.
 - [[Incremental Datalog and Differential Dataflow]] — DBSP and differential dataflow applied to recursive program analyses.
-- [[Watermarks and Late Data]] — Planned: watermark generation, idleness and lateness policies in depth.
+- [[Watermarks and Late Data]] — Watermark generation, propagation, idleness, alignment and lateness policies in depth.
