@@ -358,6 +358,7 @@ Open problems:
 
 - [[eBPF]] — The verifier, maps, BTF and program types that BPF tracing is built on.
 - [[CPU Scheduling]] — Scheduler tracepoints and run-queue latency.
+- [[Live Patching, kexec and Crash Dumps]] — Livepatch reuses ftrace's function-entry hooks to redirect calls; kdump captures memory for post-mortem analysis.
 - [[Interrupts and Exceptions]] — Breakpoint traps behind kprobes and uprobes; NMIs behind PMU sampling.
 - [[System Calls and the User-Kernel Boundary]] — Syscall tracepoints, `strace` versus `perf trace`.
 - [[Lock-Free Data Structures and Memory Ordering]] — The lock-free per-CPU ring buffer.

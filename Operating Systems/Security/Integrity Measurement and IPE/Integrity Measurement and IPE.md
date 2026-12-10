@@ -398,6 +398,7 @@ The agent never decides anything; it only forwards signed evidence. In a 2025 st
 - [[Boot Process]] — Secure Boot, UKIs and TPM measured boot, the chain this note extends into the running system.
 - [[Linux Security Modules and Landlock]] — The hook framework IMA, EVM and IPE are modules of.
 - [[Kernel Security Hardening]] — Lockdown and module signing, which pair with IPE's `KMODULE` and `KEXEC_IMAGE` rules.
+- [[Live Patching, kexec and Crash Dumps]] — kexec images and livepatch modules, which those rules govern.
 - [[Confidential Computing]] — Attestation of whole VMs, where measured boot and IMA feed the evidence.
 - [[Linux Audit Subsystem]] — Where IPE decisions and IMA audit records go.
 - [[eBPF]] — Signed BPF programs and IPE policies for them.

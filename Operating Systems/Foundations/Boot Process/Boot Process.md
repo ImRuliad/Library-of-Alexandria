@@ -307,7 +307,7 @@ The last row shows why the scheme works: a different chain, even with the same p
 
 #### **kexec - Booting Without the Firmware**
 
-`kexec` loads a new kernel from a running one and jumps to it, skipping firmware and boot loader entirely. It is used for crash dumps (`kdump` boots a small capture kernel into reserved memory) and fast reboots. Two newer pieces turn it into a live-update tool:
+`kexec` loads a new kernel from a running one and jumps to it, skipping firmware and boot loader entirely (in depth: [[Live Patching, kexec and Crash Dumps]]). It is used for crash dumps (`kdump` boots a small capture kernel into reserved memory) and fast reboots. Two newer pieces turn it into a live-update tool:
 
 - **Kexec HandOver (KHO)** lets the old kernel pass preserved memory regions and a description of them to the new one.
 - The **Live Update Orchestrator (LUO)**, merged for Linux 6.19 (released 8 Feb 2026), builds on KHO so user space can mark file descriptors (memfd, VFIO devices, iommufd) to survive the reboot. It is aimed at cloud hypervisors that want to upgrade the host kernel while guest VMs keep running and devices keep doing DMA ([LUO docs](https://docs.kernel.org/core-api/liveupdate.html), [Kernel Newbies 6.19](https://kernelnewbies.org/Linux_6.19)). Its flow is preserve → freeze (during the `reboot` syscall) → new kernel deserialises → user space retrieves by token → finish.
@@ -373,6 +373,7 @@ Open problems:
 *Notes that connect to Boot Process: what it builds on, what builds on it, and the alternatives.*
 
 - [[Linux/Misc/The Boot Process.md|The Boot Process]] — Nicholas's earlier step-by-step note on the legacy BIOS and real-mode path.
+- [[Live Patching, kexec and Crash Dumps]] — kexec, kdump, KHO and LUO in depth, plus livepatch.
 - [[Processes and Threads]] — PID 1 and `kthreadd`, the ancestors of every process and kernel thread.
 - [[Interrupts and Exceptions]] — The IDT and interrupt controllers that `trap_init()` and `init_IRQ()` set up.
 - [[Virtual Memory and Paging]] — Early page tables, identity mapping and the switch to the kernel's own tables.

@@ -311,7 +311,7 @@ A huge page is only possible if 512 (or 262,144) adjacent frames are free at onc
 
 **Mainline, 2026:**
 - **Linux 7.2** (summer 2026): **khugepaged can collapse to mTHP sizes**, not just 2 MiB. It records which PTEs in a PMD range are present and picks the best sizes; `max_ptes_none` is limited to 0 or 511 for mTHP to stop "creep" toward ever larger sizes; file and shmem collapse stay PMD-only ([LWN](https://lwn.net/Articles/1077208/), [7.2 docs](https://docs.kernel.org/7.2/admin-guide/mm/transhuge.html)). `MADV_COLLAPSE` still only builds PMD-sized pages.
-- **Linux 7.3** (released Oct 2026): kexec handover now allocates boot-time huge pages outside its scratch area, a prerequisite for keeping 1 GiB HugeTLB pages across a live kernel update; actual HugeTLB preservation is not there yet ([LWN, Aug 31](https://lwn.net/Articles/1089791/)).
+- **Linux 7.3** (released Oct 2026): kexec handover (see [[Live Patching, kexec and Crash Dumps]]) now allocates boot-time huge pages outside its scratch area, a prerequisite for keeping 1 GiB HugeTLB pages across a live kernel update; actual HugeTLB preservation is not there yet ([LWN, Aug 31](https://lwn.net/Articles/1089791/)).
 - **Linux 7.4** (merged Oct 2026, release candidates now): DAMON gains access monitoring for HugeTLB memory and an **auto-tuned huge-page collapse** mechanism, plus more page-to-folio conversions in swap I/O ([Phoronix, Oct 24](https://phoronix.com/news/Linux-7.4-MM)). ext4 adds an opt-in `buffered_iomap` mount option, moving its buffered I/O onto the iomap path the large-folio file systems share ([Phoronix, Oct 26](https://phoronix.com/news/Linux-7.4-EXT4)).
 
 **In review:**
@@ -404,3 +404,4 @@ A huge page is only possible if 512 (or 262,144) adjacent frames are free at onc
 - [[NVMe and User-Space Storage]]: pinned, hugepage-backed DMA buffers.
 - [[Processes and Threads]]: `fork()` and copy-on-write, where huge pages amplify copies.
 - [[OOM Handling and Pressure Stall Information]]: OOM kills and memory pressure that THP bloat can cause.
+- [[Live Patching, kexec and Crash Dumps]]: kexec handover and live update, which must preserve HugeTLB guest memory.
