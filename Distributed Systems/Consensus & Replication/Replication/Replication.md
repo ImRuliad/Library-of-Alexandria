@@ -26,7 +26,7 @@ sources:
   - https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking
   - https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -122,7 +122,7 @@ $$
 | Approach | Ordering | Typical consequence |
 |---|---|---|
 | **Single leader** (primary-backup, chain head, Raft leader) | The leader assigns each write a position in a log | Clean order; the leader is a bottleneck (see [[Scaling Replicated State Machines]]) and needs safe failover |
-| **Multi-leader** | Each leader orders its own writes; leaders exchange them | Conflicts between leaders must be detected and resolved |
+| **Multi-leader** | Each leader orders its own writes; leaders exchange them | Conflicts between leaders must be detected and resolved ([[Multi-Master Replication and Conflict Resolution]]) |
 | **Leaderless** | No one; each replica applies writes as they arrive | Concurrent writes produce conflicting versions, resolved by timestamps, version vectors or [[CRDTs]] |
 
 Resolution by timestamp is *last-writer-wins* (LWW): keep the write with the larger timestamp, discard the other. It's simple and loses data silently whenever clocks skew or writes really are concurrent ([[Time and Clocks]]). Version vectors detect concurrency instead of hiding it, and leave the merge to the application or to a CRDT.
@@ -404,3 +404,4 @@ Open problems worth tracking:
 - [[Parallel State Machine Replication]] — Executing the replicated log on many cores without replicas diverging.
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.
 - [[Caching and Invalidation]] — Caches refilled from lagging followers, and invalidation-based replication borrowed from cache coherence.
+- [[Multi-Master Replication and Conflict Resolution]] — How multi-leader databases detect, abort or resolve conflicting writes.

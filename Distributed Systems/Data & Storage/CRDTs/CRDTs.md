@@ -19,7 +19,7 @@ sources:
   - https://redis.io/docs/latest/operate/rs/databases/active-active/
   - https://redis.io/docs/latest/operate/rs/databases/active-active/develop/develop-for-aa/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -294,4 +294,5 @@ Open problems worth tracking:
 - [[Gossip and Membership]] — Anti-entropy and gossip, the usual way state-based CRDTs spread.
 - [[Set Reconciliation]] — Finding which changes a peer is missing: Bloom-filter hash-graph sync, negentropy, range-based reconciliation in iroh.
 - [[Distributed SQL]] — Multi-region databases that choose consensus instead.
+- [[Multi-Master Replication and Conflict Resolution]] — How multi-master databases resolve conflicts today, mostly by last-writer-wins, and where CRDT columns fit.
 - [[Byzantine Fault Tolerance]] — When peers may send malicious updates.

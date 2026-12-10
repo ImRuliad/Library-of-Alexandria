@@ -337,7 +337,7 @@ None of Instacart, Knock or GitLab gives a data size in these write-ups.
 
 ### Bidirectional and Multi-Master
 
-*Run logical replication both ways and you get multi-master writes, along with every conflict the one-way setup avoided. Origins stop loops; conflict rules decide winners.*
+*Run logical replication both ways and you get multi-master writes, along with every conflict the one-way setup avoided. Origins stop loops; conflict rules decide winners. [[Multi-Master Replication and Conflict Resolution]] covers this in depth.*
 
 A naive two-way setup loops forever: A sends a change to B, B sends it back to A. **Replication origins** tag each applied change with where it came from, and Postgres 16 began native support for bidirectional replication by letting a subscription skip changes from other origins ([PG16](https://www.postgresql.org/about/news/postgresql-16-released-2715/)). Core Postgres still stops on errors instead of resolving them. Postgres 19's `retain_dead_tuples` and `update_deleted` detection are groundwork for that ([19 notes](https://www.postgresql.org/docs/19/release-19.html)).
 
@@ -429,3 +429,4 @@ Open problems:
 - [[Database Branching and Zero-Copy Clones]] — Rehearsing an upgrade on a clone first.
 - [[Materialized Views and Derived Data]] — Views aren't replicated and must be rebuilt on the target.
 - [[Event Sourcing and CQRS]] — The other direction: tables derived from a log you own.
+- [[Multi-Master Replication and Conflict Resolution]] — Two-way replication, conflict detection and resolvers in depth.

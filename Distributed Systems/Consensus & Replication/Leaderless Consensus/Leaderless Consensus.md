@@ -37,7 +37,7 @@ sources:
   - https://cassandra.apache.org/_/download.html
   - https://www.instaclustr.com/blog/apache-cassandra-6-accord-transactions-what-you-need-to-know/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -531,4 +531,5 @@ Open problems worth tracking:
 - [[AI-Assisted Protocol Design]] — KCensus synthesis, the agent-designed A-GREEMENT and the Lean proofs that found bugs in EPaxos Revisited.
 - [[Flexible Quorums]] — Fast Flexible Paxos and the minimal overlaps between phase 1 and fast quorums.
 - [[Scaling Replicated State Machines]] — Keeping one leader but moving everything except ordering off it; ISS's multi-leader log.
+- [[Multi-Master Replication and Conflict Resolution]] — The non-consensus route to many writers: commit locally, resolve conflicts afterwards.
 - [[Asynchronous Consensus]] — Randomized leaderless protocols (Rabia, QuePaxa, DAG-Rider) that terminate without timeouts.
