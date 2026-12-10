@@ -377,5 +377,5 @@ Headline numbers in launch posts are rarely comparable across labs. Questions to
 - [[Model Merging]] — A change that can keep scores while losing untested behavior.
 - [[Diffusion Language Models]] — Needs quality and speed evaluated together.
 - [[Reward Hacking in Code Benchmarks]] — The compilers vault's account of gamed checkers.
-- [[Computer-Use Agents]] — (planned) OSWorld and GUI agent benchmarks.
+- [[Computer-Use Agents]] — OSWorld, OSWorld 2.0 partial and binary scores, and GUI grounding benchmarks.
 - [[Multimodal Models]] — Vision models that answer from language priors instead of the image.

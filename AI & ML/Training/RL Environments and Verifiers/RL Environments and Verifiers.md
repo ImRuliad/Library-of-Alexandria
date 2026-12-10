@@ -37,7 +37,7 @@ sources:
   - https://epoch.ai/gradient-updates/state-of-rl-envs
   - https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -361,7 +361,7 @@ Environments are now bought and sold. From Epoch AI's interviews with 18 people 
 - **Supply:** "more than 35 companies" build environments, many seed-stage with one to three customers; data vendors (Mercor, Surge, Handshake, Turing) sell them too, and in-house lab teams are growing. Prime Intellect is the notable open-source exception.
 - **Prices:** website replicas ("UI gyms") about $20k each; a high-fidelity Slack-grade replica around $300k per one interviewee; individual tasks mostly $200 to $2,000; exclusive deals about 4 to 5 times non-exclusive.
 - **Buyers:** Anthropic reportedly discussed spending over $1 billion on environments in a year (per Epoch) and works with "more than a dozen" vendors per SemiAnalysis; Nathan Lambert reports "$10M+ for single environments" at top labs (quoted in the HF review).
-- **Demand mix:** coding first, then enterprise workflows (expense reports, pivot tables, CRM updates, slide generation), computer use, and domain environments (chip design, tax, health records). RL demand is "perhaps 10-20x more" than benchmark demand, per one startup employee.
+- **Demand mix:** coding first, then enterprise workflows (expense reports, pivot tables, CRM updates, slide generation), [[Computer-Use Agents|computer use]], and domain environments (chip design, tax, health records). RL demand is "perhaps 10-20x more" than benchmark demand, per one startup employee.
 
 These are reported and estimated figures from interviews and analysts, not lab disclosures.
 
@@ -474,3 +474,4 @@ Open problems:
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Monitoring reasoning to catch reward hacking, and why the monitor must stay out of the reward.
 - [[Reward Hacking in Code Benchmarks]] — The compilers view: how kernel, peephole and proof optimizers exploit their checkers, and how to harden them.
 - [[LLM Evaluation and Benchmarks]] — Benchmarks built like environments, with the same grader bugs and the same leakage risk.
+- [[Computer-Use Agents]] — GUI agents trained in VM farms and app replicas, and OSWorld's checkers.

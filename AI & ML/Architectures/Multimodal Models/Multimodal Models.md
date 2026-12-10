@@ -350,7 +350,7 @@ Three patterns stand out:
 
 - **The encoder survived, the bolt-on didn't.** Despite the scaling result, every flagship above still has a vision encoder, but it is trained jointly with the language model on trillions of tokens rather than frozen. The roadmap describes the design space as still fragmented between late, mid and early fusion ([Tencent roadmap, 2026](https://arxiv.org/html/2605.25343v1)).
 - **Omni is going small and on-device.** Liquid's 2B-class omni model listens through a fully causal encoder so it can process live microphone input ([Liquid AI, Oct 2026](https://www.liquid.ai/blog/lfm3)), and Gemma 4 puts audio only on its smallest models ([Wikipedia](https://en.wikipedia.org/wiki/Gemma_(language_model))).
-- **Vision for agents.** Qwen3.5's headline is "native multimodal agents", and Kimi K2.5's paper title is "Visual Agentic Intelligence": reading screens and documents is now the main driver, which feeds [[Computer-Use Agents]] (planned) and [[Tool Use and MCP]].
+- **Vision for agents.** Qwen3.5's headline is "native multimodal agents", and Kimi K2.5's paper title is "Visual Agentic Intelligence": reading screens and documents is now the main driver, which feeds [[Computer-Use Agents]] and [[Tool Use and MCP]].
 
 ### What Vision Tokens Cost
 
@@ -461,4 +461,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[Sparse Autoencoders and Interpretability]] — Tools for finding where visual evidence gets lost inside the model.
 - [[LLM Evaluation and Benchmarks]] — Benchmarks, and the language-prior shortcut multimodal tests suffer from.
 - [[Tool Use and MCP]] — Agents that act on what they see.
-- [[Computer-Use Agents]] — (planned) Screen-reading agents built on these models.
+- [[Computer-Use Agents]] — Screen-reading agents built on these models.

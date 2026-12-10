@@ -352,5 +352,5 @@ The defenses that work are architectural rather than clever: treat descriptions 
 - [[Chain-of-Thought Faithfulness and Monitorability]] — Reading an agent's trace when its actions are tool calls or code.
 - [[Capability-Safe Code for AI Agents]] — Capability boundaries for agents that run code over tools.
 - [[MicroVMs and Sandboxing]] — The isolation layer under code execution and MCP servers.
-- [[Computer-Use Agents]] — (planned) Agents whose tool is the screen itself.
+- [[Computer-Use Agents]] — Agents whose tool is the screen itself: GUI grounding, OSWorld and browser prompt injection.
 - [[LLM Evaluation and Benchmarks]] — BFCL, τ-bench and agentic evaluation in context.

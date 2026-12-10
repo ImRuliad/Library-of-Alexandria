@@ -35,7 +35,7 @@ sources:
   - https://arxiv.org/abs/2611.09721
   - https://mem0.ai/blog/state-of-ai-agent-memory-2026
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -401,3 +401,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Transformer]] — Stateless per call: the reason agents need external memory at all.
 - [[Tool Use and MCP]] — How tool calling and MCP work, tool search and programmatic calling in depth, and tool poisoning.
 - [[Capability-Safe Code for AI Agents]] — How code-execution agents are sandboxed: capability boundaries, capture checking and information-flow labels.
+- [[Computer-Use Agents]] — Agents whose context fills with screenshots over hundreds of steps.
