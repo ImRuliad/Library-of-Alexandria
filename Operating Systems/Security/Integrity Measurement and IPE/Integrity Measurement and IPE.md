@@ -125,7 +125,7 @@ If root can add any key it likes, signatures stop meaning much, which is why sys
 timeline
     title Linux runtime integrity
     2009 : IMA measurement (2.6.30), from IBM Research
-    2011-2012 : EVM merged after 7 revisions, protects security xattrs
+    2011-2012 : EVM merged (posted 2010-2011, v7 in June 2011), protects security xattrs
     2012 : dm-verity (3.4), from Chromium OS verified boot : IMA appraisal and audit (3.7)
     2019 : fs-verity (5.4) for ext4 and f2fs
     2021 : fs-verity on Btrfs (5.15)
