@@ -537,3 +537,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Precise Hardware Sampling]] — The PMU side of sampled PGO: skid, PEBS, IBS, SPE and the branch-record buffers AutoFDO reads.
 - [[Closed-World AOT Compilation]] — PGO and learned static profiles as the only profile source for a binary with no JIT.
 - [[Virtual and Interface Dispatch]] — What indirect-call promotion removes: vtable and itable dispatch, and guards on vtables versus function pointers.
+- [[Inlining]] — How hot and cold call sites change LLVM's inline threshold, and the cost-benefit path an instrumentation profile enables.

@@ -573,3 +573,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Closed-World AOT Compilation]] — Whole-program dead-code removal for Java and .NET, down to classes, fields and virtual methods.
 - [[Virtual and Interface Dispatch]] — Vtable layouts and the devirtualization that LTO type metadata enables, with a worked single-implementation example.
 - [[Function Specialization]] — LLVM turns off its function specializer in the LTO compile step and runs it at link time, where more constant arguments are visible.
+- [[Inlining]] — What cross-module inlining decides once LTO makes callees from other files visible.

@@ -552,3 +552,4 @@ The failure mode is qualitative, not just statistical. Classical decompilers lea
 - [[Cross-Architecture Binaries and Emulation]] — Rosetta 2 and Arm64EC, production static and dynamic translation.
 - [[PTX and SASS]] — The NVIDIA ISA that NVLift and CuLifter lift.
 - [[CUDA Binary Compatibility and Fatbins]] — Where SASS lives inside a CUDA binary.
+- [[Inlining]] — How much code compilers inline at each optimization level, which decompilers and binary similarity tools must undo.

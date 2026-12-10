@@ -474,3 +474,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[JIT Code Memory Protection]] — The W^X schemes every patch goes through, why browsers dropped the mprotect flip, and JIT spraying.
 - [[Virtual and Interface Dispatch]] — The vtable and itable stubs a megamorphic call site falls back to, and .NET's stub-based interface dispatch.
 - [[Subtype Checking]] — Type tests outside calls, where Go reuses the per-site cache idea for interface assertions and type switches.
+- [[Inlining]] — Method inlining, which a JIT does using the receiver types its inline caches record (not the same as an inline cache).

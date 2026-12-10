@@ -536,3 +536,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Data Layout Optimization]] — The data side of the same idea: hot/cold fields, BOLT's reorder-data and LLVM's static data partitioning.
 - [[Compiler Benchmarking Methodology]] — Why link order and alignment bias benchmark results, and why SPEC's small code footprint undervalues layout work.
 - [[Precise Hardware Sampling]] — LBR, SPE and BRBE, the hardware that records the branch profiles BOLT and Propeller lay out from.
+- [[Inlining]] — Code growth from inlining, and the 2026 debate over whether layout or the inliner should fix it.

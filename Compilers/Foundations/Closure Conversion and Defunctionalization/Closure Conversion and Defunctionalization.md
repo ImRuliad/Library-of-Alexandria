@@ -532,3 +532,4 @@ Open problems:
 - [[Opaque Result Types and Type Erasure]] — Returning an unnameable closure type with `impl Fn` versus boxing it as `dyn Fn` or `std::function`.
 - [[Tail Recursion Modulo Cons]] — Defunctionalized continuations are one instance of the context laws; constructor contexts are the in-place one.
 - [[Normalization by Evaluation]] — NbE evaluators represent functions as closures (environment plus code), defunctionalized in verified checkers like McTT.
+- [[Inlining]] — Inlining once a closure call becomes direct, and online inlining in Chez Scheme.

@@ -500,3 +500,4 @@ func main() { println(local(3), Total(Sq{2})) }
 - [[Linking and LTO]] — Seeing across modules so the pack and the open can meet.
 - [[Function Specialization]] — The LLVM and GCC cloning passes in general, and why `scaled` falls under LLVM's 500-unit size gate.
 - [[Closed-World AOT Compilation]] — Whole-program assumptions that make single-implementor devirtualization safe.
+- [[Inlining]] — The inliner that usually finishes the job once a call through a witness table or vtable becomes direct.

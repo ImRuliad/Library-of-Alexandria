@@ -427,3 +427,4 @@ Open questions:
 - [[Linking and LTO]] — Whole-program visibility, and the link-time slot where LLVM runs the specializer.
 - [[Profile-Guided Optimization]] — Execution counts that steer GCC's cloning decisions.
 - [[Closure Conversion and Defunctionalization]] — Function values compiled to data; defunctionalization replaces calls through function values with a switch over a closed set, another way to remove the indirect call.
+- [[Inlining]] — The alternative to cloning: copying the callee into one caller, and how the two passes share call sites.

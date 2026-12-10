@@ -505,3 +505,4 @@ Open problems:
 - [[Call Graph Construction]] — How the call edges the inliner walks are resolved for virtual and indirect calls.
 - [[Virtual and Interface Dispatch]] — Vtables, itables and static and guarded devirtualization in depth.
 - [[Function Specialization]] — Cloning a callee per constant argument: LLVM's FunctionSpecialization inside IPSCCP and GCC's IPA-CP clones.
+- [[Inlining]] — The inliner's cost model in depth: LLVM's thresholds and bonuses, GCC's badness heap, and measured remarks.

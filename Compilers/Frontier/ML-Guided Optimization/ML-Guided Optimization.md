@@ -574,3 +574,4 @@ Open problems as of late 2026:
 - [[Reward Hacking in Code Benchmarks]] — What RL and evolved heuristics do with a weak reward, from SPEC special-casing to Sakana.
 - [[Compiler Benchmarking Methodology]] — How rewards and evaluations get measured: noise, layout bias, SPEC versus fleet benchmarks.
 - [[Closed-World AOT Compilation]] — GraalSP and GraalNN predict profiles for Native Image builds that have no training run.
+- [[Inlining]] — The hand-written inline cost model that MLGO and Magellan replace for code size.

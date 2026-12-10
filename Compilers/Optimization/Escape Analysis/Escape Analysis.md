@@ -687,3 +687,4 @@ quadrantChart
 - [[Linear and Uniqueness Types]] — Ownership types state what escape analysis has to infer.
 - [[Data Layout Optimization]] — Struct splitting and peeling, which need the same proof that a type never escapes.
 - [[Existential Specialization]] — Removing an existential's box once its type is known; .NET 9 stack-allocated boxes and Rust `Box<dyn>` elision.
+- [[Inlining]] — Why escape and SROA wins usually arrive only after the callee that took the address is inlined.

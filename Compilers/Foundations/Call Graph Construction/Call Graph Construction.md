@@ -489,3 +489,4 @@ Open problems:
 - [[Incremental Computation]] — The general theory behind incremental analysis.
 - [[Reflection in Static Analysis]] — String-named classes and methods: the biggest open-world gap, and how analyses and compilers close it.
 - [[Taint Analysis]] — The security analysis that most often consumes call graphs: source-to-sink paths across calls.
+- [[Inlining]] — The bottom-up SCC walk over this graph that LLVM's inliner performs.

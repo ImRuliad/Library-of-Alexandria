@@ -492,3 +492,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Mixed-Mode AOT Binaries]] — AOT executables that keep some code as bytecode with an embedded interpreter, and sometimes a JIT.
 - [[JIT Code Memory Protection]] — W^X schemes (permission flip, double mapping, per-thread keys, out-of-process JIT), JIT spraying and constant blinding.
 - [[Virtual and Interface Dispatch]] — Vtables, itables and the receiver-profile-guided inlining JIT tiers do.
+- [[Inlining]] — Ahead-of-time inline cost models next to a JIT's profile-driven inlining.
