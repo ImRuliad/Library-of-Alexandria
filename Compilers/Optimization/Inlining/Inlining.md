@@ -201,7 +201,7 @@ Theodoridis, Grosser and Su (ASPLOS 2022) made the exact search feasible by spli
 | `__attribute__((noinline))`, `#[inline(never)]` | Never inline this function. Interprocedural analysis still reads its body, so constants can still be propagated into it (see [[#noinline Is Not noipa]]). |
 | GCC `__attribute__((flatten))` | Inline every call *inside* this function, recursively, where possible. GCC skips the caller growth limits for it ([ipa-inline.cc](https://gnu.googlesource.com/gcc.git/+/refs/heads/trunk/gcc/ipa-inline.cc)). |
 | GCC `noipa`, LLVM `noipa` (23.1) | Treat the definition as opaque to interprocedural analysis. In LLVM 23.1 it "does *not* control inlining", so it is paired with `noinline` when both are wanted ([notes](https://releases.llvm.org/23.1.0/docs/ReleaseNotes.html)). |
-| `cold`, `__builtin_expect`, `[[unlikely]]` | Lower the budget at that call site or for that callee (45 in LLVM). |
+| `cold`, `__builtin_expect`, `[[unlikely]]` (see [[Static Branch Prediction]]) | Lower the budget at that call site or for that callee (45 in LLVM). |
 | Rust `#[inline]` | Mainly makes the function's body available to other crates (see [[#Rust - inline Means Available]]). |
 
 ---
@@ -601,3 +601,4 @@ Open problems:
 - [[Deoptimization and Speculation]] — How a JIT undoes a speculative inline.
 - [[JIT Compilation]] — Inlining in a compiler that runs while the program does.
 - [[Binary Lifting and Decompilation]] — Inlined code is what decompilers and binary similarity tools have to undo.
+- [[Static Branch Prediction]] — How hints and heuristics mark call sites cold when there is no profile.

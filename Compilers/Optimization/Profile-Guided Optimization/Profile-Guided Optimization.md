@@ -306,7 +306,7 @@ int parse_line(const char *s) {
 }
 ```
 
-Without a profile, LLVM's static heuristics see a byte comparison and have no strong opinion; both successors get similar weight, and both calls are judged by the default inline threshold. After training on a log with 98,765 data lines and 12 comment lines, `-fprofile-use` annotates the IR (metadata syntax from [BranchWeightMetadata](https://llvm.org/docs/BranchWeightMetadata.html)):
+Without a profile, LLVM's static heuristics (see [[Static Branch Prediction]]) see a byte comparison and have no strong opinion; both successors get similar weight, and both calls are judged by the default inline threshold. After training on a log with 98,765 data lines and 12 comment lines, `-fprofile-use` annotates the IR (metadata syntax from [BranchWeightMetadata](https://llvm.org/docs/BranchWeightMetadata.html)):
 
 ```llvm
 define i32 @parse_line(ptr %s) !prof !0 {
@@ -539,3 +539,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Virtual and Interface Dispatch]] — What indirect-call promotion removes: vtable and itable dispatch, and guards on vtables versus function pointers.
 - [[Inlining]] — How hot and cold call sites change LLVM's inline threshold, and the cost-benefit path an instrumentation profile enables.
 - [[Partial Inlining and Function Outlining]] — Profiles deciding which regions are cold enough to outline, and multi-region partial inlining.
+- [[Static Branch Prediction]] — The heuristics and programmer hints compilers fall back on when there is no profile.

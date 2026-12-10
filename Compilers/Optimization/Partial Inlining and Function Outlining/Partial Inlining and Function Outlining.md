@@ -153,7 +153,7 @@ GCC's `ipa-split` adds its own rules: it won't split `main`, `noreturn`, `malloc
 | Signal | Example | Used by |
 |---|---|---|
 | **Profile counts** | A block below the profile summary's cold threshold (see [[Profile-Guided Optimization]]) | LLVM HotColdSplitting and multi-region partial inlining; GCC |
-| **Branch weights from the programmer** | `__builtin_expect`, C++ `[[unlikely]]`, Rust `cold_path()` | Static branch probability, then both compilers |
+| **Branch weights from the programmer** | `__builtin_expect`, C++ `[[unlikely]]`, Rust `cold_path()` | [[Static Branch Prediction\|Static branch probability]], then both compilers |
 | **Calls to `cold` functions** | `__attribute__((cold))`, Rust `#[cold]` | LLVM marks the calling block cold, except sanitizer traps |
 | **Unreachable ends** | A block that ends in `unreachable`, for example after `abort()` | LLVM, unless the call before it is a `noreturn` call such as `longjmp` that may be warm |
 | **Exception handling** | Landing pads, `resume` | LLVM treats EH pads as unlikely executed |
@@ -632,3 +632,4 @@ Other current facts:
 - [[ML-Guided Optimization]] — Learned inlining decisions, made per call site.
 - [[Classic Optimizations]] — The scalar passes that lose sight of code once it moves into another function.
 - [[OpenMP Compilation]] — The OpenMPIRBuilder outlines parallel regions with this same CodeExtractor.
+- [[Static Branch Prediction]] — How compilers guess coldness without a profile, and how strong each hint is.

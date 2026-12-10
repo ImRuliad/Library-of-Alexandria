@@ -401,7 +401,7 @@ Google reported enabling the pass "for all instrPGO-optimized builds, including 
 
 ### Branch Probabilities - Hints, Profiles and Metadata
 
-*Every decision above reads a probability. In LLVM it travels as `branch_weights` metadata on branches, switches and selects, and comes from a profile, a programmer's hint, or static heuristics.*
+*Every decision above reads a probability. In LLVM it travels as `branch_weights` metadata on branches, switches and selects, and comes from a profile, a programmer's hint, or static heuristics (see [[Static Branch Prediction]]).*
 
 Clang 18 `-O2`, measured:
 
@@ -569,3 +569,4 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Precise Hardware Sampling]] — Precise mispredict samples and LBR mispredict bits, the data that says which branches deserve a cmov.
 - [[Control-Flow Structurization]] — GPU branches lowered to nested exec-mask regions.
 - [[Pattern Matching Compilation]] — Where many `switch` statements come from: `match` on tags lowers to one `switchInt` per tested field.
+- [[Static Branch Prediction]] — The heuristics behind unprofiled branch weights, and how GCC and Clang weigh the same hint differently.
