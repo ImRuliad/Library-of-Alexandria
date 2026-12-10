@@ -336,7 +336,7 @@ Three practical catches from AWS's guidance (ibid.):
 
 - **Pre-scale.** Shifts "don't wait for auto scaling to finish". Size for $Z/(Z-1)$ as above, and set auto-scaling minimums so the app survives an AZ loss.
 - **Long-lived connections.** Clients reusing connections keep hitting the shifted zone until they reconnect; lower ALB keep-alive (the example is 300 seconds) to fit the recovery goal.
-- **Fail-open.** If a load balancer's targets are all unhealthy, it is already failing open, and autoshift won't change it; if *all* zones fail open, there is nowhere to shift.
+- **Fail-open.** If a load balancer's targets are all unhealthy, it is already failing open (see [[Health Checking and Capacity Floors]]), and autoshift won't change it; if *all* zones fail open, there is nowhere to shift.
 
 **Who decides?** Detecting that a zone is sick is the hard part, because gray failures look different from different vantage points ([[Gray and Fail-Slow Failures]]). Slack chose to "let humans trigger a response" ([Slack](https://slack.engineering/slacks-migration-to-a-cellular-architecture/)); AWS's Advanced Multi-AZ guidance alarms per zone and tests for skewed errors before shifting (see the chi-squared example in [[Gray and Fail-Slow Failures#Industry Practice|Gray and Fail-Slow Failures]]). Automatic shifting needs a brake: in the October 2025 us-east-1 event, NLB health checks failed on healthy new instances, triggered automatic AZ DNS failover, and took capacity out of service; AWS is adding "a velocity control" on how much capacity a single NLB can remove ([AWS](https://aws.amazon.com/message/101925)).
 
@@ -461,3 +461,4 @@ The same pattern one level up: pre-provisioned capacity in other regions and a t
 - [[Region Recovery and Dependency Cycles]] — Planned: bringing a whole region back from zero.
 - [[Service Discovery]] — xDS, Kubernetes PreferSameZone routing and the discovery failures behind zonal outages.
 - [[Safe Configuration Rollout]] — Staged, health-gated config pushes, last known good, and the 2024 to 2025 config outages.
+- [[Health Checking and Capacity Floors]] — The health checks that trigger zone failover, and fail-open floors.

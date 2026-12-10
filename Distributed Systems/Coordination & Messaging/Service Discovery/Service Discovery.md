@@ -102,7 +102,7 @@ It differs from [[Cluster Metadata and Routing]] in granularity. That note cover
 
 - **Self-registration:** the instance announces itself, typically as an ephemeral node or a heartbeat-renewed record that disappears when the instance stops renewing it. Airbnb's Nerve created ephemeral ZooKeeper nodes and deleted them when a health check failed ([Airbnb](https://nerds.airbnb.com/smartstack-service-discovery-cloud/)). This is a [[Leases and Fencing|lease]] in all but name.
 - **Third-party registration:** the scheduler, which already knows where it placed each task, writes the record. Borg writes each task's hostname and port into a Chubby file under a stable "Borg name service" name, plus job size and task health "so load balancers can see where to route requests to" ([Verma et al., EuroSys 2015](https://research.google.com/pubs/archive/43438.pdf)). Kubernetes does the same with EndpointSlices.
-- **Health checking:** active probes from a local agent or the proxy, passive signals (errors, timeouts, outlier detection), or self-reported load. Health is a judgment, not a fact; see [[Failure Models]] and [[Gray and Fail-Slow Failures]] for why "up" is slippery.
+- **Health checking:** active probes from a local agent or the proxy, passive signals (errors, timeouts, outlier detection), or self-reported load (mechanisms, thresholds and floors in [[Health Checking and Capacity Floors]]). Health is a judgment, not a fact; see [[Failure Models]] and [[Gray and Fail-Slow Failures]] for why "up" is slippery.
 - **Lookup:** pull (DNS queries, polling a REST registry) or push (watches, xDS streams, gossip). Push gets changes to callers in seconds; pull is bounded by the poll interval or TTL.
 
 ### The Staleness Window
@@ -324,7 +324,7 @@ Both incidents share a shape with Eureka's self-preservation rule pointing the o
 
 **Open problems.**
 
-- **Bounding removals.** Health checks remove instances; flapping checks remove healthy ones. A safe minimum (never drop below X% of last known capacity without a human) conflicts with draining genuinely dead fleets quickly. How to set that floor per service is unsettled; see [[Gray and Fail-Slow Failures]] for why health is ambiguous.
+- **Bounding removals.** Health checks remove instances; flapping checks remove healthy ones. A safe minimum (never drop below X% of last known capacity without a human) conflicts with draining genuinely dead fleets quickly. How to set that floor per service is unsettled; see [[Health Checking and Capacity Floors]] for the floors that exist (Envoy's panic threshold, ELB and Route 53 fail open) and [[Gray and Fail-Slow Failures]] for why health is ambiguous.
 - **Discovery as the global dependency.** Every request depends on discovery data, so discovery wants the strictest [[Zonal Isolation and Cell-Based Architecture|cell isolation]] and [[Safe Configuration Rollout|staged rollout]], but its job is to give a global view. Slack's answer, per-AZ Consul clusters under an eventually consistent global xDS layer, is described in [[Zonal Isolation and Cell-Based Architecture]].
 - **Versioned writes to discovery state.** The AWS race was an old plan overwriting a new one. Conditioning each write on the version it was computed from is standard in storage ([[Leases and Fencing]]) and still not universal in discovery pipelines.
 - **Load the caller can't see.** Server-reported load (ORCA, Uber's headers, Prequal's probes) beats client-side guesses, but it adds metrics traffic and can oscillate if every client reacts to the same report. See [[Reconciliation and Control Loops]] on controllers that fight.
@@ -385,6 +385,7 @@ Both incidents share a shape with Eureka's self-preservation rule pointing the o
 - [[Auto-Sharding]] — Shard managers whose assignments ServiceRouter distributes.
 - [[Failure Models]] — What "healthy" can and can't mean.
 - [[Gray and Fail-Slow Failures]] — Instances that pass health checks and still hurt.
+- [[Health Checking and Capacity Floors]] — Active and passive checks, outlier ejection, panic thresholds and limits on removal.
 - [[CAP and PACELC]] — Eureka's availability-first choice versus consensus registries.
 - [[Anti-Entropy and Repair]] — Consul's agent-to-catalog sync.
 - [[Reconciliation and Control Loops]] — Controllers that publish endpoints and can fight.

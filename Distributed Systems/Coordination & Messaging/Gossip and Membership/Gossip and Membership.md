@@ -270,3 +270,4 @@ Open problems:
 - [[Reconfiguration]] — authoritative membership changes in consensus groups, as opposed to gossip's failure detection
 - [[Virtual Actors]] — how membership detection speed sets the window for duplicate actor activations (Orleans)
 - [[Service Discovery]] — Membership turned into routable instance sets: DNS, registries, xDS and client-side balancing.
+- [[Health Checking and Capacity Floors]] — The same false-positive problem in load balancers: outlier ejection, panic thresholds and fail open.

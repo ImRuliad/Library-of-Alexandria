@@ -233,7 +233,7 @@ A **look-aside cache** ([[Caching and Invalidation]]) can sustain one too: if ti
 | Short timeouts | Bounded waiting | False timeouts and retries under load |
 | Retries | Recover from blips | Amplify overload; the top sustaining effect ([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-lexiang.pdf)) |
 | Caches | Cheap common case | Cold cache can sustain overload ([OSDI 2022](https://www.usenix.org/system/files/osdi22-huang-lexiang.pdf)) |
-| Health-check failover | Routes around bad nodes | Can remove healthy capacity when checks flap ([AWS](https://aws.amazon.com/message/101925)) |
+| Health-check failover | Routes around bad nodes | Can remove healthy capacity when checks flap ([AWS](https://aws.amazon.com/message/101925)); floors and rate limits in [[Health Checking and Capacity Floors]] |
 | Circuit breakers | Stop hammering a dead dependency | Turn partial failures into total ones ([Brooker](https://brooker.co.za/blog/2022/02/16/circuit-breakers.html)) |
 | Load shedding | Protects goodput | Rejections cost something; metrics can mislead ([Google SRE](https://sre.google/sre-book/handling-overload/)) |
 
@@ -284,4 +284,5 @@ Open problems:
 - [[KV Cache Serving as a Distributed Cache]] — a metastable loop measured in LLM agent serving: evictions cause misses that keep sessions alive, and KV-budget admission gets out of it
 - [[Database Admission Control]] — load shedding inside the database: CPU slots, LSM write tokens, epoch-LIFO and replication flow control
 - [[Service Discovery]] — Health checks that remove capacity, stale endpoint caches, and the DynamoDB DNS record that went empty.
+- [[Health Checking and Capacity Floors]] — Panic thresholds, fail open and velocity limits that stop health checks from removing the whole fleet.
 - [[Safe Configuration Rollout]] — Staged config pushes, kill switches and fail-open defaults; the recovery herd after Google's 2025 Service Control crash.

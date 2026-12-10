@@ -332,7 +332,7 @@ $$
 
 **Convert fail-slow to fail-stop.** The FAST study's main design advice ([Gunawi et al.](https://www.usenix.org/system/files/conference/fast18/fast18-gunawi.pdf)), and what IASO does in production: by default it restarts the slow service instance and strips its leadership, and it can shut down the VM or host instead; it quarantines at most one instance at a time so it never drops the cluster below its fault-tolerance level, and it rolls back when the problem clears ([Panda et al.](https://www.usenix.org/system/files/atc19-panda_0.pdf)). At AWS the same idea operates at zone scale: when a gray failure is isolated to one Availability Zone, evacuate the zone (zonal shift) rather than chase the faulty component ([AWS whitepaper](https://docs.aws.amazon.com/pdfs/whitepapers/latest/advanced-multi-az-resilience-patterns/advanced-multi-az-resilience-patterns.pdf)).
 
-Eviction has its own risk: the [[Reliability Patterns]] note describes AWS's October 2025 outage, where flapping health checks failed over healthy capacity. A detector that removes capacity needs a rate limit.
+Eviction has its own risk: the [[Reliability Patterns]] note describes AWS's October 2025 outage, where flapping health checks failed over healthy capacity. A detector that removes capacity needs a rate limit; the caps and floors load balancers use for this are in [[Health Checking and Capacity Floors]].
 
 ### Slow Leaders in Consensus
 
@@ -490,6 +490,7 @@ Open problems worth tracking:
 - [[Zonal Isolation and Cell-Based Architecture]] — Siloing services by zone so a gray-failing AZ can be drained; zonal shift and autoshift.
 - [[Multi-Tenant Storage QoS]] — Schedulers that keep a noisy neighbor's IO from making a healthy device look slow.
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks, lemon nodes and the quarantine loop that eviction feeds.
+- [[Health Checking and Capacity Floors]] — Outlier ejection and its 10% cap, which misses failures that hit many hosts at once.
 - [[Collective Communication]] — How one slow or silent rank stalls a collective, and how tracing finds it.
 - [[Checkpointing]] — The last rung of the mitigation ladder: checkpoint and restart elsewhere.
 - [[SSD Interference and Data Placement]] — SSD garbage collection and shared spare space as a source of slow drives on shared storage.

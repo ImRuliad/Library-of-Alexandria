@@ -81,7 +81,7 @@ updated: 2026-11-28
 - **Check continuously.** Cheap health checks every few minutes (Meta runs them every five) drain or remove nodes on failure, tuned so fewer than 1% of successful jobs ever see a failed check ([Kokolis et al.](https://arxiv.org/html/2410.21680v2)).
 - **Test deeply, on a schedule.** Longer diagnostics (NVIDIA DCGM levels 3 and 4, Intel In-Field Scan, Meta's Fleetscanner and Ripple) find what short checks miss; see [[Silent Data Corruption]] for the corruption-specific screens.
 - **Use history.** A few "lemon" nodes cause a large share of failures and pass every check: Meta found 40 of them, 1.2 to 1.7% of nodes but 13% of daily jobs, and removing them cut large-job failures from 14% to 4% ([Kokolis et al.](https://arxiv.org/html/2410.21680v2)).
-- **Quarantine with brakes.** Every auto-remediation system caps how much capacity it can pull at once ([Meta, Dec 2020](https://engineering.fb.com/2020/12/09/data-center-engineering/how-facebook-keeps-its-large-scale-infrastructure-hardware-up-and-running/); [NVSentinel](https://docs.nvidia.com/nvsentinel/getting-started/overview/)), because a detector that removes healthy capacity is its own outage.
+- **Quarantine with brakes.** Every auto-remediation system caps how much capacity it can pull at once ([Meta, Dec 2020](https://engineering.fb.com/2020/12/09/data-center-engineering/how-facebook-keeps-its-large-scale-infrastructure-hardware-up-and-running/); [NVSentinel](https://docs.nvidia.com/nvsentinel/getting-started/overview/)), because a detector that removes healthy capacity is its own outage (the same lesson for load balancers is in [[Health Checking and Capacity Floors]]).
 - **Now (Nov 2026).** The loop ships as products: NVIDIA's open-source NVSentinel (stable, about 40,000 GPUs under it by March 2026), EKS and GKE node auto-repair, and SageMaker HyperPod deep health checks on demand (April and July 2026). Research has moved from predicting failures to ranking which nodes are fragile ([HeaRank, KDD 2026](https://arxiv.org/html/2607.15115)).
 
 ## ***The Problem***
@@ -433,3 +433,4 @@ Open problems worth tracking:
 - [[Erasure Coding]] — Redundancy that buys time between a disk failing and its replacement.
 - [[End-to-End Data Integrity]] — Checksums and scrubbing that catch what screening misses in stored data.
 - [[Checkpointing]] — What a job falls back to when a node fails screening mid-run.
+- [[Health Checking and Capacity Floors]] — Load-balancer health checks and their floors: caps on ejection, panic thresholds, fail open.

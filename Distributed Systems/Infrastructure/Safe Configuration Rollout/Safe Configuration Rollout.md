@@ -305,7 +305,7 @@ With thousands of changes a day, something has to connect a fault to its cause. 
 
 - **Content that must ship fast.** Security content and WAF rules exist to beat attackers, so a multi-day rollout is not an option. CrowdStrike's answer was deployment rings plus customer control over when content arrives ([CrowdStrike](https://crowdstrike.com/wp-content/uploads/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf)); AFD bakes WAF data over 12 hours. How short the bake can be depends on $T_d$, which is the open question.
 - **Failures that need time or rare input.** Asynchronous cleanup (AFD Oct 29), a code path that waits for a new data shape (Google), a file that only grows past a limit on some nodes (Cloudflare's ClickHouse cluster produced good and bad files depending on which node ran the query). A health gate only sees what happens during the bake.
-- **Health signals that lie.** Azure's Sep 2026 gateways were "marked healthy" too soon. Health checking is its own planned topic: [[Health Checking and Capacity Floors]].
+- **Health signals that lie.** Azure's Sep 2026 gateways were "marked healthy" too soon. Both this and AWS's 2025 NLB checks on instances whose network state had not propagated are covered in [[Health Checking and Capacity Floors]].
 - **The two-change problem.** Code canaries pass because the data isn't there yet; data canaries are judged on code that changed weeks ago. ctest-style testing of config against code, and flags defaulting off, attack this from both sides.
 - **Emergency changes.** Every postmortem here adds a rule that emergency paths go through stages, and every incident needs them to be fast. Cloudflare's split is to make the stages fast (Snapstone) rather than skippable.
 - **Global dependencies.** Some config has to be global (a policy, a certificate, a DNS map). Incremental propagation of replicated data, Google's commitment, conflicts with the consistency that made the data useful; see [[Consistency Models]].
@@ -348,4 +348,4 @@ With thousands of changes a day, something has to connect a fault to its cause. 
 - [[Drift Detection for Derived Data]] — Catching generated data, like a feature file, that has drifted from its source.
 - [[Online Schema Change]] — Staged, reversible change for database schemas.
 - [[Formal Methods in Practice]] — Checking the protocols behind config distribution.
-- [[Health Checking and Capacity Floors]] — Planned: active and passive health checks, and never publishing an empty set.
+- [[Health Checking and Capacity Floors]] — Active and passive health checks, outlier ejection, panic thresholds and fail-open floors.
