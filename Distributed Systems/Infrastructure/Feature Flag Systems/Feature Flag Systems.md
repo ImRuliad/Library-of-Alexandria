@@ -6,7 +6,7 @@ tags:
   - deployment
   - experimentation
   - infrastructure
-status: draft
+status: complete
 sources:
   - https://web.eecs.utk.edu/~qcao1/cs560/papers/holistic.pdf
   - https://www.martinfowler.com/articles/feature-toggles.html
@@ -267,7 +267,7 @@ Each live flag doubles the states the code can be in, which Hodgson calls "inven
 - PostHog, [Feature flags service outage](https://posthog.com/handbook/company/post-mortems/2025-09-29-flags-is-down.md) (Sep 29, 2025).
 - LaunchDarkly, [What happened, what we learned](https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/) (Oct 2025).
 - Google Cloud, [Service Control incident](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) (Jun 12, 2025).
-- SEC, [Knight Capital press release](https://www.sec.gov/news/press-release/2013-222) (Oct 16, 2013).
+- SEC, [Knight Capital press release](https://www.sec.gov/news/press-release/2013-222) (Release 2013-222, 2013).
 
 ## ***Related Notes***
 ---
