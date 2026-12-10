@@ -21,6 +21,7 @@ sources:
   - https://www.postgresql.org/about/news/pgbackrest-246-released-2655
   - https://www.postgresql.org/about/news/pgbackrest-2600-released-3416/
   - https://pgbackrest.org/
+  - https://pgbackrest.org/user-guide.html
   - https://cs.uwaterloo.ca/%7Edavid/cs448/aries-mohan.pdf
   - https://sigmodrecord.org/publications/sigmodRecord/1506/pdfs/07_vision_Graefe.pdf
   - https://docs.cockroachlabs.com/docs/stable/take-backups-with-revision-history-and-restore-from-a-point-in-time.md
@@ -152,7 +153,7 @@ A day of log costs twice as long as the whole snapshot. That ratio (about 68x fa
 | **Physical** | Data files or key-value SSTs as stored | Same engine and major version; fast | `pg_basebackup`, CockroachDB `BACKUP`, TiDB BR snapshot |
 | **Full** | Everything | On its own | — |
 | **Incremental** | Changes since the previous backup of any kind | Needs the whole chain back to a full | PostgreSQL 17 `--incremental`, Spanner incremental, pgBackRest block incremental |
-| **Differential** | Changes since the last *full* | Needs the full plus this one | pgBackRest `diff` |
+| **Differential** | Changes since the last *full* | Needs the full plus this one | pgBackRest `--type=diff` ([user guide](https://pgbackrest.org/user-guide.html)) |
 | **Continuous (log)** | Every change, as it happens | Any moment in the window | WAL archive, TiDB log backup, oplog |
 
 A logical dump alone gives one restore point per dump. PITR needs a continuous component.
@@ -370,7 +371,7 @@ Two details matter. DynamoDB charges by table size, and "changing the recovery w
 - **pgBackRest** 2.60.0 (Oct 18, 2026) made invalid page checksums fail restores by default; 2.60.1 (Nov 16, 2026) is the current stable release ([pgbackrest.org](https://pgbackrest.org/)).
 - **CockroachDB v26.2 (Apr 27, 2026)**: `RESTORE ... WITH EXPERIMENTAL COPY` in preview, "up to four times faster"; backup IDs and `NEWER THAN` / `OLDER THAN` filters; `incremental_location` removed (incrementals now live under the collection root, and backups made with it can't be restored in 26.2); a `STRICT` locality option; `revision_history` on schedules now applies only to incrementals ([release notes](https://docs.cockroachlabs.com/docs/releases/v26.2)). The faster restore needs backup compactions (`backup.compaction.threshold` set to 4), otherwise long chains fail with "too many incremental layers", and does not support encrypted backups ([restore docs](https://docs.cockroachlabs.com/docs/v26.3/restore.md)). Current docs are v26.4.
 - **TiDB v8.5.5** added compaction of log backups into SSTs, run offline with `tikv-ctl compact-log-backup`, to speed restores and allow longer gaps between full backups. It is manual for now, and the docs recommend waiting for TiDB Operator support in production ([docs](https://docs.pingcap.com/tidb/stable/br-compact-log-backup/)). This is the same idea as Graefe's sorted log archive.
-- **Spanner** offers incremental backups (chains of up to 14 backups, schedule-only, Enterprise editions), retention from 6 hours to 366 days, and a default daily full backup kept 7 days on new instances ([docs](https://docs.cloud.google.com/spanner/docs/backup), read Dec 2026).
+- **Spanner** offers incremental backups (chains of up to 14 backups, schedule-only, Enterprise editions), retention from 6 hours to 366 days, and instances can get a default full backup every 24 hours kept for 7 days ([docs](https://docs.cloud.google.com/spanner/docs/backup), read Dec 2026).
 - **AWS**: DynamoDB PITR windows from 1 to 35 days; AWS Backup logically air-gapped vaults with multi-party approval for recovery when the owning account is lost ([DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery_Howitworks.html), [AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html)).
 
 ## ***Trade-offs & Open Problems***
@@ -400,7 +401,7 @@ Open problems:
 *Start with the PostgreSQL continuous-archiving chapter for the recipe, GitLab's postmortem for why testing matters, and the TiDB log backup architecture for the distributed version. ARIES §8 and Graefe 2015 are the theory.*
 
 **Papers**
-- [ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging](https://cs.uwaterloo.ca/%7Edavid/cs448/aries-mohan.pdf): Mohan, Haderle, Lindsay, Pirahesh and Schwarz, ACM TODS 1992. Section 8: fuzzy image copies and media recovery.
+- [ARIES: A Transaction Recovery Method Supporting Fine-Granularity Locking and Partial Rollbacks Using Write-Ahead Logging](https://cs.uwaterloo.ca/%7Edavid/cs448/aries-mohan.pdf): Mohan, Haderle, Lindsay, Pirahesh and Schwarz, ACM TODS 17(1), March 1992. Section 8: fuzzy image copies and media recovery.
 - [Instant recovery for data center savings](https://sigmodrecord.org/publications/sigmodRecord/1506/pdfs/07_vision_Graefe.pdf): Goetz Graefe, SIGMOD Record 44(2), June 2015. Single-pass and instant restore.
 
 **Postmortems and guidance**
@@ -412,7 +413,7 @@ Open problems:
 - [Continuous Archiving and Point-in-Time Recovery](https://www.postgresql.org/docs/18/continuous-archiving.html): PostgreSQL 18 docs; incremental backups included.
 - [PostgreSQL 18.7 release notes](https://www.postgresql.org/docs/release/18.7.0/) and [the WAL summary merge-order fix](https://www.postgresql.org/message-id/E1xNXSs-00000001fhK-3w59%40gemulon.postgresql.org).
 - [PostgreSQL 19 release notes](https://www.postgresql.org/docs/19/release-19.html).
-- [pgBackRest](https://pgbackrest.org/), [2.46 (block incremental)](https://www.postgresql.org/about/news/pgbackrest-246-released-2655), [2.60.0](https://www.postgresql.org/about/news/pgbackrest-2600-released-3416/).
+- [pgBackRest](https://pgbackrest.org/) and its [user guide](https://pgbackrest.org/user-guide.html), [2.46 (block incremental)](https://www.postgresql.org/about/news/pgbackrest-246-released-2655), [2.60.0](https://www.postgresql.org/about/news/pgbackrest-2600-released-3416/).
 
 **Distributed databases**
 - CockroachDB: [revision history and PITR](https://docs.cockroachlabs.com/docs/stable/take-backups-with-revision-history-and-restore-from-a-point-in-time.md), [backup architecture](https://docs.cockroachlabs.com/docs/stable/backup-architecture.md), [full and incremental backups](https://docs.cockroachlabs.com/docs/v26.3/take-full-and-incremental-backups.md), [RESTORE](https://docs.cockroachlabs.com/docs/v26.3/restore.md), [v26.2 release notes](https://docs.cockroachlabs.com/docs/releases/v26.2).
