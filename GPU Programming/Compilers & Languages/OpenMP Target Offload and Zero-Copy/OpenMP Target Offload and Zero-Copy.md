@@ -475,7 +475,7 @@ Open problems:
 - **Atomics on shared memory.** AMD's fast FP atomics (`-munsafe-fp-atomics`) are unsafe on fine-grained memory, which is what XNACK-backed host memory is; such data should be mapped explicitly first ([ROCm OpenMP docs](https://rocm.docs.amd.com/projects/llvm-project/en/docs-7.2.4/conceptual/openmp.html)). See [[CUDA Memory Model and Atomics]].
 - **Compiler variance.** The same pragma can produce SPMD or generic kernels, no-loop or big-jump kernels, depending on clauses and compiler; performance across Clang versions is not monotonic ([Atif et al.](https://arxiv.org/pdf/2503.00408)). Codes pin compiler versions per machine.
 - **Libraries.** Calling cuBLAS or rocBLAS from OpenMP needs `use_device_ptr`/`use_device_addr` or `interop`; under unified memory, libraries that branch on "is this a device pointer?" may misbehave ([Sfiligoi](https://arxiv.org/pdf/2608.14554)).
-- **Portability layers compete.** Kokkos, RAJA and C++ standard parallelism solve the same problem from C++, with explicit memory spaces; see [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] (planned).
+- **Portability layers compete.** Kokkos, RAJA and C++ standard parallelism solve the same problem from C++, with explicit memory spaces; see [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]].
 
 ## ***Resources***
 
@@ -526,5 +526,5 @@ Open problems:
 - [[Profiling with Nsight Compute and Nsight Systems]] — Timelines for offloaded kernels.
 - [[Debugging with compute-sanitizer and cuda-gdb]] — Includes AddressSanitizer for OpenMP device code on ROCm.
 - [[GPU TLBs, Page Size and Huge Pages]] — Page-size effects on zero-copy.
-- [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — The C++ alternatives (planned).
+- [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — The C++ alternatives.
 - [[GPU Kernel Compilers]] — Wider survey of GPU compiler stacks.

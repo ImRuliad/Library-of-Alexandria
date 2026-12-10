@@ -333,3 +333,4 @@ The pattern: AMD's hardware is competitive on paper, especially in memory capaci
 - [[Multi-Die GPUs and Locality Domains]] — XCDs, round-robin dispatch, SPX/CPX and NPS modes.
 - [[AMD MI300A and APU Programming]] — Programming the MI300A APU: one HBM pool for CPU and GPU, XNACK, allocator choice and El Capitan practice.
 - [[OpenMP Target Offload and Zero-Copy]] — OpenMP offload on ROCm: amdflang, XNACK-driven zero-copy and the `OMPX_*` runtime modes.
+- [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos, RAJA and hipstdpar as portable C++ routes onto HIP.

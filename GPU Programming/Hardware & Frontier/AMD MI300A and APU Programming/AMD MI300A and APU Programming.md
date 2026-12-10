@@ -493,3 +493,4 @@ How MI300A compares with NVIDIA's coherent superchips (GH200 numbers from [[Cohe
 - [[HPCG and HPG-MxP Optimization]] — How HPCG is tuned for GPUs, and why El Capitan and HPC7 land at about 1% of HPL.
 - [[OpenMP Target Offload and Zero-Copy]] — OpenMP map clauses, reference counts and the copy, USM, implicit zero-copy and eager-maps runtime modes.
 - [[GPU TLBs, Page Size and Huge Pages]] — Fragments next to NVIDIA's large pages, measured TLB reach and host huge-page settings in general.
+- [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — hipstdpar, Kokkos `SharedSpace` and Umpire pools, which lean on the APU's unified memory.
