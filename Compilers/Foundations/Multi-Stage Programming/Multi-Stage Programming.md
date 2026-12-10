@@ -12,7 +12,7 @@ tags:
   - buildit
   - template-haskell
   - scala-3
-status: draft
+status: complete
 sources:
   - https://static.aminer.org/pdf/PDF/000/538/255/multi_stage_programming_with_explicit_annotations.pdf
   - https://www.springerprofessional.de/doi/10.1145/258993.259019
@@ -44,6 +44,9 @@ sources:
   - https://docs.rs/crate/stageleft/0.7.0/source/README.md
   - https://pldi25.sigplan.org/details/pldi-2025-papers/65/Multi-stage-Relational-Programming
   - https://arxiv.org/abs/2606.30854
+  - https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/template_haskell.html
+  - https://bibtex.github.io/GPCE-2018-StuckiBO.html
+  - https://www.cambridge.org/core/books/abs/twolevel-functional-languages/introduction/119F512D7169FE11D8FCF1921DA52203
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -188,10 +191,10 @@ timeline
     2026 : Rocq-mechanised semantics of run-time plus compile-time staging
 ```
 
-- **Two-level languages (late 1980s to early 1990s).** Partial evaluation research (Jones, Gomard, Sestoft; Nielson and Nielson) used two-level λ-calculi as the *output* of binding-time analysis: underlined operations are dynamic, plain ones static. MetaML's starting point was to "extend Nielsen and Nielsen's two-level notation to an arbitrary number of stages" and treat it as a language programmers write directly ([Taha and Sheard](https://static.aminer.org/pdf/PDF/000/538/255/multi_stage_programming_with_explicit_annotations.pdf)).
+- **Two-level languages (late 1980s to early 1990s).** Partial evaluation research (Jones, Gomard, Sestoft; Flemming Nielson and Hanne Riis Nielson's *Two-Level Functional Languages*, 1992 ([Cambridge](https://www.cambridge.org/core/books/abs/twolevel-functional-languages/introduction/119F512D7169FE11D8FCF1921DA52203))) used two-level λ-calculi as the *output* of binding-time analysis: underlined operations are dynamic, plain ones static. MetaML's starting point was to "extend Nielsen and Nielsen's two-level notation to an arbitrary number of stages" and treat it as a language programmers write directly ([Taha and Sheard](https://static.aminer.org/pdf/PDF/000/538/255/multi_stage_programming_with_explicit_annotations.pdf)).
 - **MetaML (1997).** Taha and Sheard (Oregon Graduate Institute) introduced the four annotations, cross-stage persistence, and a type system that checks the whole multi-stage program once, before the first stage, and so catches phase errors early ([PEPM 1997](https://www.springerprofessional.de/doi/10.1145/258993.259019)). Taha's 1999 thesis developed the semantics ([thesis](https://www.cs.tufts.edu/~nr/cs257/archive/walid-taha/thesis.pdf)).
 - **MetaOCaml and BER MetaOCaml (2000s to now).** MetaOCaml carried MetaML's design into OCaml. Oleg Kiselyov's BER ("Bracket, Escape, Run") reimplementation keeps it as a conservative extension of OCaml; since version N100 it checks generated code for scope extrusion, and it states that "A well-typed BER MetaOCaml program generates only well-typed programs" ([MetaOCaml page](https://docs.huihoo.com/okmij.org/ftp/ML/MetaOCaml.html); [FLOPS 2014](https://bibtex.github.io/FLOPS-2014-Kiselyov.html)). Kiselyov's 2018 monograph *Reconciling Abstraction with High Performance* is the long-form guide ([Foundations and Trends](https://nowpublishers.com/article/Details/PGL-038)).
-- **Template Haskell (2002).** Sheard and Peyton Jones proposed "compile-time meta-programming" for Haskell, for polytypic programs, macro-like expansion and user-directed optimization, implemented in GHC ([Haskell Workshop 2002](https://www.microsoft.com/en-us/research/publication/template-meta-programming-for-haskell/)). It began untyped (manipulating `Exp` syntax trees); Typed Template Haskell added `Code a` quotations later.
+- **Template Haskell (2002).** Sheard and Peyton Jones proposed "compile-time meta-programming" for Haskell, for polytypic programs, macro-like expansion and user-directed optimization, implemented in GHC ([Haskell Workshop 2002](https://www.microsoft.com/en-us/research/publication/template-meta-programming-for-haskell/)). It began untyped (manipulating `Exp` syntax trees); Typed Template Haskell added typed quotations `[|| e ||]` of type `Code m a`, spliced with `$$x` ([GHC user guide](https://ghc.gitlab.haskell.org/ghc/doc/users_guide/exts/template_haskell.html)).
 - **Lightweight Modular Staging (2010).** Rompf and Odersky (EPFL) staged Scala "using only types to distinguish the two stages": change `Double` to `Rep[Double]` and the operations on it build an IR instead of computing ([CACM 2012](https://infoscience.epfl.ch/record/178274/files/lms-cacm2012.pdf); [GPCE 2010 record](https://infoscience.epfl.ch/record/150347)). Delite, LegoBase, LB2 and Flare grew on it.
 - **Terra (2013).** DeVito et al. used Lua as the meta language to "stage the execution of a novel low-level language, Terra", which can run without Lua's runtime ([Terra publications](https://terralang.org/publications.html)).
 - **AnyDSL (2018).** Leißa et al. went the other way: an *online* partial evaluator over the Thorin CPS IR, steered by per-parameter filters, so removing the annotations leaves the same program running unspecialized ([OOPSLA 2018](https://www.compilers.cs.uni-saarland.de/papers/anydsl.pdf)).
