@@ -334,3 +334,4 @@ Open problems:
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Device graph launch modes, limits and GPU-resident scheduler loops, plus kernels launching kernels.
 - [[GPU-Resident Task Schedulers]] — Device-side DAG execution, and when it beats a captured graph.
 - [[Grammar-Constrained Decoding Kernels]] — Grammar mask work as a captured `cudaLaunchHostFunc` callback inside a one-model speculative-decoding graph.
+- [[LLM Serving Frontend Overheads on the Host]] — The rest of the per-step host work in LLM serving that graphs alone don't remove.

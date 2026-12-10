@@ -176,7 +176,7 @@ Each iteration of a continuous-batching engine (vLLM, SGLang, TensorRT-LLM) does
 4. **Preempt** if memory runs out: swap a request's blocks to CPU memory or drop them and recompute later (see [[PagedAttention#When Memory Runs Out|PagedAttention]]).
 5. **Run one forward pass** over this mixed batch, sample, stream tokens out, repeat.
 
-The CPU work in steps 1 to 4 is not free. SGLang has overlapped it with the GPU since v0.4 (December 2024), preparing step N+1 on the CPU while the GPU runs step N ([LMSYS, Oct 2026](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer)). At rack scale it matters more: vLLM found an unoptimized 32-GPU decode instance ran slower than a 16-GPU one (17.57 vs 13.84 ms per step) because of CPU overhead and straggling ranks ([vLLM, Oct 2026](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep)).
+The CPU work in steps 1 to 4 is not free (see [[LLM Serving Frontend Overheads on the Host]]). SGLang has overlapped it with the GPU since v0.4 (December 2024), preparing step N+1 on the CPU while the GPU runs step N ([LMSYS, Oct 2026](https://www.lmsys.org/blog/2026-10-24-dsv41-deepinfer)). At rack scale it matters more: vLLM found an unoptimized 32-GPU decode instance ran slower than a 16-GPU one (17.57 vs 13.84 ms per step) because of CPU overhead and straggling ranks ([vLLM, Oct 2026](https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep)).
 
 #### **The Decode Step Equation**
 For a batch of $B$ requests each holding about $S$ tokens of context:

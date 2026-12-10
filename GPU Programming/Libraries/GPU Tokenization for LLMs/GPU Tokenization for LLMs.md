@@ -377,3 +377,4 @@ $$\text{speedup} = \frac{1}{(1-f) + f/s} \;\le\; \frac{1}{1-f}$$
 - [[Coherent CPU-GPU Superchips]] — Shared CPU-GPU memory that could move the CPU/GPU crossover.
 - [[ROCm and HIP]] — hipDF's tokenizer APIs on AMD GPUs.
 - [[GPU Databases and Dataframes]] — libcudf, home of the nvtext tokenizers.
+- [[LLM Serving Frontend Overheads on the Host]] — The rest of the host path around tokenization: templating, hashing, scheduling, detokenization, and how engines overlap or remove it.

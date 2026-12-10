@@ -406,3 +406,4 @@ Open problems:
 - [[Thread Block Clusters and Distributed Shared Memory]] — Cluster Launch Control on Blackwell.
 - [[LLM Serving]] — Where GPU-resident decode loops use device graph launch.
 - [[GPU-Resident Task Schedulers]] — In-kernel task queues and dependency counters, the usual alternative to device-side launch for small tasks.
+- [[LLM Serving Frontend Overheads on the Host]] — Why serving systems want the host out of the decode loop at all.

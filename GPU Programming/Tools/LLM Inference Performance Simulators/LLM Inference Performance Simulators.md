@@ -423,3 +423,4 @@ Note that the large errors attributed to other tools in the table come from a co
 - [[Deterministic Simulation Testing]] — Real code on a simulated clock, in distributed systems.
 - [[Fair LLM Serving]] — Multi-tenant scheduling these simulators rarely model.
 - [[GPU Cluster Infrastructure]] — The clusters whose sizing these tools inform.
+- [[LLM Serving Frontend Overheads on the Host]] — The host stages (tokenization, scheduling, detokenization) that make TTFT hard to simulate.

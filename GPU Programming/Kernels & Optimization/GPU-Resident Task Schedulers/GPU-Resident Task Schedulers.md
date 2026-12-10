@@ -417,3 +417,4 @@ Open problems:
 - [[GPU Memory Model Testing and Verification]] — Testing the ordering these runtimes depend on.
 - [[Sparse Triangular Solve Kernels]] — Sync-free SpTRSV and its successors: the matrix as a task DAG.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring, one of the Atos workloads.
+- [[LLM Serving Frontend Overheads on the Host]] — The host-side serving work that GPU-resident schedulers such as Blink take off the CPU.
