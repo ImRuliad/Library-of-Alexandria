@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2611.13412
   - https://cse.hkust.edu.hk/~raywong/comp5331/References/EfficientComputationOfFrequentAndTop-kElementsInDataStreams.pdf
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -387,3 +387,4 @@ Open problems:
 - [[In-Network Computing]] — NetCache, OrbitCache and Pegasus: serving or steering hot keys from the top-of-rack switch.
 - [[Probabilistic Sketches]] — Count-Min and Space-Saving in depth: error bounds, sizing and merging across cache nodes.
 - [[KV Cache Serving as a Distributed Cache]] — Hot prefixes, cold-start herds and the metastable collapse of prefix caches in agent serving, in depth.
+- [[Adversarial Inputs to Data Structures]] — Crafted skew: attacker-chosen keys that collide in hash tables, shards and sketches.

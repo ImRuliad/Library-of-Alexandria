@@ -44,7 +44,7 @@ sources:
   - https://people.cs.umass.edu/%7Eramesh/Site/HOME_files/CCRpaper_1.pdf
   - https://bitcoinops.org/en/topics/compact-block-filters/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -408,7 +408,7 @@ A filter shipped to another node is a snapshot. Keys added at the source after i
 - **Robustness vs space.** Heuristic range filters have great average-case numbers and bad worst cases on correlated queries. Grafite and Aeris fix that, but the space each pays relative to the best heuristic on easy queries is still being argued.
 - **Memory bandwidth, not memory size.** On fast SSDs, probing a filter per level costs more than the I/O it saves (Chucky's argument). A single global filter conflicts with each file being self-contained and immutable, which is what makes LSM files easy to replicate and move.
 - **Filters on object storage.** Every extra filter fetch is a GET. Partitioned filters, filters cached on compute nodes, and filters kept in the table's metadata layer (see [[Lakehouse Table Formats]] and [[Databases on Object Storage]]) are competing answers.
-- **Adversaries and privacy.** A filter's false positives can be predicted by someone who knows the hash functions, and a filter you share reveals its set. Seeded or keyed hashes help the first; BIP 158's reversal shows the second is a protocol choice, not a data-structure fix.
+- **Adversaries and privacy.** A filter's false positives can be predicted by someone who knows the hash functions, and a filter you share reveals its set (adaptive adversaries and the cryptographic and adaptive constructions are in [[Adversarial Inputs to Data Structures]]). Seeded or keyed hashes help the first; BIP 158's reversal shows the second is a protocol choice, not a data-structure fix.
 - **Correctness of the implementation.** The TimescaleDB `int2` bug is a reminder that a filter's one hard guarantee (no false negatives) depends on hashing the same bytes at write and read time. Type coercion, collation and encoding changes break that silently; [[Deterministic Simulation Testing]] and differential testing are the tools that catch it.
 
 ## ***Resources***
@@ -473,3 +473,4 @@ A filter shipped to another node is a snapshot. Keys added at the source after i
 - [[Write-Ahead Logging]] — The other half of an LSM's storage layout.
 - [[Probabilistic Sketches]] — HyperLogLog, theta, Count-Min and quantile sketches: the counting and percentile members of the family, and how they merge across nodes.
 - [[Learned Indexes]] — RMI, PGM-index and ALEX: the learned range indexes that learned filters grew out of.
+- [[Adversarial Inputs to Data Structures]] — Repeated false positives, Naor and Yogev's adversarial model, and adaptive filters in the wider family of attacks.

@@ -35,7 +35,7 @@ sources:
   - https://www.scs.stanford.edu/26wi-cs244c/proj/dag_sched_agent.pdf
   - https://arxiv.org/abs/2602.11741
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -433,3 +433,4 @@ Open problems:
 - [[Reconciliation and Control Loops]] — Rate-limited workqueues and the oscillation risk of adaptive limits.
 - [[HTTP]] — Status codes, including 429.
 - [[LLM Serving]] — The serving systems behind token-based API limits.
+- [[Adversarial Inputs to Data Structures]] — Hash tables and sketches keyed by the clients they police, and how to keep them from being flooded.

@@ -53,7 +53,7 @@ sources:
   - https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder
   - https://arxiv.org/pdf/2512.23434
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -563,3 +563,4 @@ Open problems worth tracking:
 - [[Global ID Generation]] — Picking keys that don't pile onto the last range: UUIDv4, bit-reversed sequences, AUTO_RANDOM and cached sequences.
 - [[Online Schema Change]] — The same copy, catch up, cut over pattern applied to schema changes (gh-ost, Spirit, Vitess).
 - [[Service Discovery]] — How shard maps and instance lists reach clients, as in Meta's ServiceRouter.
+- [[Adversarial Inputs to Data Structures]] — Hash flooding, and why a public partitioning hash lets whoever picks keys pick shards.
