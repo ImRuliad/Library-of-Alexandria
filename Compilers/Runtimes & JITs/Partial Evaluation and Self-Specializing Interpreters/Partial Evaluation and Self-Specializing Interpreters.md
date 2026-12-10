@@ -232,7 +232,7 @@ stateDiagram-v2
     Generic --> Generic: any operands
 ```
 
-The specialized node *is* the profile. When the partial evaluator later treats the node object as a constant, it sees "this `+` adds ints" and emits an `add` with an overflow check, not a call to the generic addition routine. Bytecode interpreters do the same by rewriting opcodes in place ("quickening"), as CPython's specializing interpreter does with `LOAD_ATTR` (see [[Inline Caches and Code Patching]] and the planned [[Quickening and Interpreter Specialization]]).
+The specialized node *is* the profile. When the partial evaluator later treats the node object as a constant, it sees "this `+` adds ints" and emits an `add` with an overflow check, not a call to the generic addition routine. Bytecode interpreters do the same by rewriting opcodes in place ("quickening"), as CPython's specializing interpreter does with `LOAD_ATTR` (see [[Inline Caches and Code Patching]] and [[Quickening and Interpreter Specialization]]).
 
 ---
 
@@ -527,7 +527,7 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 - [[JIT Compilation]] — Method versus tracing JITs, meta-tracing in context, copy-and-patch.
 - [[Deoptimization and Speculation]] — What happens when a Truffle guard or assumption fails; deopt cycles.
 - [[Inline Caches and Code Patching]] — The per-site caches that self-specializing nodes implement with `@Specialization` limits.
-- [[Quickening and Interpreter Specialization]] — Planned: bytecode-level self-specialization (CPython PEP 659, SpiderMonkey PBL).
+- [[Quickening and Interpreter Specialization]] — Bytecode-level self-specialization: CPython PEP 659, SpiderMonkey PBL, superinstructions and dispatch.
 - [[Tiering Policies and Warm-up]] — Why PE-based runtimes warm up slowly and how thresholds are set.
 - [[On-Stack Replacement]] — Truffle's OSR targets are partially evaluated loops.
 - [[Sea of Nodes]] — Graal's graph IR, where partially evaluated Truffle code is optimized.

@@ -542,6 +542,7 @@ quadrantChart
 - [[AOT Caches and Training Runs]] — The Leyden cache, ReadyToRun and Baseline Profiles in depth, and training-production mismatch.
 - [[Persistent Compiler Caches]] — Caching compiler output across runs, the build-system cousin of AOT caches.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle's compilation thresholds for partially evaluated code.
+- [[Quickening and Interpreter Specialization]] — How fast the bottom tier is, and CPython's backoff counters that decide when to specialize and when to trace.
 - [[WebAssembly]] — Liftoff and dynamic tiering, a lower-speculation tiered pipeline.
 - [[ML-Guided Optimization]] — Learned heuristics, a candidate for replacing hand-tuned thresholds.
 - [[Compiler Testing and Fuzzing]] — Fuzzing modes that lower thresholds to reach rare tiers.

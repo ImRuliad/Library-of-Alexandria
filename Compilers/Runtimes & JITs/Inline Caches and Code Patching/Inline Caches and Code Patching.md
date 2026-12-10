@@ -290,7 +290,7 @@ def get_x(p): return p.x
   RETURN_VALUE
 ```
 
-The bytecode itself was rewritten (`LOAD_ATTR` became `LOAD_ATTR_INSTANCE_VALUE`), but it is bytecode in a data array, so no instruction cache or W^X rule is involved. The PEP estimated 10 to 60% speedups, mostly from attribute lookup, globals and calls ([PEP 659](https://peps.python.org/pep-0659/)). This line of work continues in [[Partial Evaluation and Self-Specializing Interpreters]].
+The bytecode itself was rewritten (`LOAD_ATTR` became `LOAD_ATTR_INSTANCE_VALUE`), but it is bytecode in a data array, so no instruction cache or W^X rule is involved. The PEP estimated 10 to 60% speedups, mostly from attribute lookup, globals and calls ([PEP 659](https://peps.python.org/pep-0659/)). This line of work continues in [[Quickening and Interpreter Specialization]] and [[Partial Evaluation and Self-Specializing Interpreters]].
 
 ### Reserving Room - LLVM patchpoint and B3 Patchpoint
 
@@ -462,6 +462,7 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Profile-Guided Optimization]] — Type feedback as online PGO; indirect-call promotion as the AOT cousin of an inline cache.
 - [[LLVM]] — Where `llvm.experimental.patchpoint` lives.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Self-specializing interpreters taken to their limit: Truffle, PyPy, weval and Deegen.
+- [[Quickening and Interpreter Specialization]] — Inline caches kept as data in the bytecode: CPython's instruction families and counters, SpiderMonkey PBL, the JVM's quick bytecodes.
 - [[Software Fault Isolation]] — Memory protection keys and isolation of JIT code.
 - [[WebAssembly]] — A target with no runtime code generation, which pushes ICs into interpreters.
 - [[Microarchitectural Performance Models]] — Why an extra predicted load often costs nothing.

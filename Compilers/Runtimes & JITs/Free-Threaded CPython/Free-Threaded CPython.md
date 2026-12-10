@@ -348,7 +348,7 @@ Threads are `ATTACHED` (running Python), `DETACHED` (blocked) or `GC` (paused). 
 
 *CPython's specializing interpreter rewrites bytecode in place, which is a data race if two threads run the same function. The shipped solution gives each thread its own copy of the bytecode to specialize.*
 
-PEP 659's specializer (planned note: [[Quickening and Interpreter Specialization]]) replaces generic instructions like `BINARY_OP` with specialized ones like `BINARY_OP_ADD_INT` and writes [[Inline Caches and Code Patching|inline caches]] next to them. PEP 703 proposed specializing each instruction only once under a mutex ([PEP 703](https://peps.python.org/pep-703/)). The design that shipped is *thread-local bytecode* (TLBC):
+PEP 659's specializer ([[Quickening and Interpreter Specialization]]) replaces generic instructions like `BINARY_OP` with specialized ones like `BINARY_OP_ADD_INT` and writes [[Inline Caches and Code Patching|inline caches]] next to them. PEP 703 proposed specializing each instruction only once under a mutex ([PEP 703](https://peps.python.org/pep-703/)). The design that shipped is *thread-local bytecode* (TLBC):
 
 - With `-X tlbc=1`, a new thread starts from unspecialized bytecode and specializes independently; CPython's tests check that the main thread's copy holds `BINARY_OP_ADD_INT` while another thread's copy of the same function holds `BINARY_OP_ADD_UNICODE`, and that copies are reused by later threads ([test_thread_local_bytecode.py](https://chromium.googlesource.com/external/github.com/python/cpython/+/6b9a6c6ec3bbc9795df67b87340e2ea58f42b3d4/Lib/test/test_thread_local_bytecode.py)).
 - With `-X tlbc=0`, all threads share one copy and no specialization happens at all.
@@ -443,7 +443,7 @@ Scaling work has moved into libraries. A July 2026 Quansight effort on NumPy's m
 - [[Garbage Collection]] — The stop-the-world, single-generation cyclic collector that reconciles deferred counts.
 - [[Safepoints and Stack Maps]] — The eval breaker as a cooperative safepoint; scanning stacks for deferred references.
 - [[Inline Caches and Code Patching]] — Why in-place bytecode rewriting is a race, and thread-local bytecode as the fix.
-- [[Quickening and Interpreter Specialization]] — Planned: PEP 659's specializing interpreter that TLBC makes thread-safe.
+- [[Quickening and Interpreter Specialization]] — PEP 659's specializing interpreter that TLBC makes thread-safe.
 - [[JIT Compilation]] — CPython's copy-and-patch JIT, which never supported this build.
 - [[Tiering Policies and Warm-up]] — With per-thread bytecode, each new thread warms up its own specialized copy.
 - [[Concurrency Memory Models]] — Atomics, relaxed counters and happens-before in the refcount and read paths.

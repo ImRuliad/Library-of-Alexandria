@@ -527,6 +527,7 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Monomorphization]] — Why an `i32` and an `f64` cannot share one compiled body: they travel in different registers.
 - [[Tail Recursion Modulo Cons]] — Guaranteed tail calls need matching signatures or conventions like `tailcc`.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Interpreter dispatch, where `preserve_none` and `musttail` matter.
+- [[Quickening and Interpreter Specialization]] — Switch, computed-goto and tail-call dispatch compared, and CPython's 3.15 Windows tail-calling build.
 - [[JIT Compilation]] — JITs choose conventions per call and generate adapters between tiers.
 - [[Inline Caches and Code Patching]] — Patched call sites must still respect the convention.
 - [[Code Layout]] — Split hot and cold fragments must still enter and leave with the ABI's stack state.

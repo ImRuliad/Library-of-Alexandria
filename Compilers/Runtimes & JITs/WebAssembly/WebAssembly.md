@@ -501,6 +501,7 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Tiering Policies and Warm-up]] — The tier-up policies that dynamic tiering borrows from JavaScript engines.
 - [[Irreducible Control Flow]] — Multi-entry loops, and the Relooper, stackifier and dispatch-block fixes producers use.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — weval specializes interpreters compiled to Wasm ahead of time, for platforms without runtime codegen.
+- [[Quickening and Interpreter Specialization]] — No-JIT interpreters: SpiderMonkey PBL's interpreted inline caches and Wizard's in-place Wasm interpreter.
 - [[Green Threads and Virtual Threads]] — The goroutine, virtual-thread and fiber runtimes that stack switching would let compile to Wasm.
 - [[Mechanized Language Specifications]] — SpecTec, the tool chain that produced the Wasm 3.0 standard, and the WasmCert mechanizations.
 - [[Capability-Safe Code for AI Agents]] — WASI's no-ambient-authority imports as one way to sandbox agent-written code.
