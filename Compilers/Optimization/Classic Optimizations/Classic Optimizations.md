@@ -379,7 +379,7 @@ caller:
 
 Godbolt calls inlining "the ultimate enabling optimisation": the gain is not the saved call but that the compiler gets "a fresh copy of code at the call site" to specialise ([Godbolt, Dec 2025](https://bbv.xania.org/202512/17-inlining-the-ultimate-optimisation)). Hence its folklore title, "mother of all optimizations".
 
-**The cost model.** LLVM's inliner runs bottom-up over the call graph SCCs ([LLVM Passes](https://llvm.org/docs/Passes.html)). For each call site it *simulates* the inlined body, estimating instructions after simplification with the actual arguments, and compares against a threshold:
+**The cost model.** LLVM's inliner runs bottom-up over the [[Call Graph Construction|call graph]] SCCs ([LLVM Passes](https://llvm.org/docs/Passes.html)). For each call site it *simulates* the inlined body, estimating instructions after simplification with the actual arguments, and compares against a threshold:
 
 $$
 \text{inline} \iff \mathrm{cost}(\text{callee} \mid \text{args}) - \text{bonuses} < \text{threshold}
@@ -501,3 +501,4 @@ Open problems:
 - [[Tail Recursion Modulo Cons]] — Extends tail call elimination to calls wrapped in a constructor, by passing a destination.
 - [[Branch Lowering and If-Conversion]] — What happens to the selects SimplifyCFG forms, and when the backend turns them back into branches.
 - [[Correctly Rounded Math Libraries]] — Constant folding of `exp` and `sin` calls: GCC folds with MPFR, Clang with the host libm, and why only correctly rounded results fold consistently.
+- [[Call Graph Construction]] — How the call edges the inliner walks are resolved for virtual and indirect calls.

@@ -112,7 +112,7 @@ The assumption is about *code*, not *data*. A closed-world program can still rea
 
 ### Reachability as a Fixed Point
 
-*Finding the reachable program is a monotone fixed-point computation, the same shape as a [[Dataflow Analysis|dataflow analysis]]. The precision of the call graph depends on how well the analysis knows what types reach each virtual call.*
+*Finding the reachable program is a monotone fixed-point computation, the same shape as a [[Dataflow Analysis|dataflow analysis]]. The precision of the [[Call Graph Construction|call graph]] depends on how well the analysis knows what types reach each virtual call.*
 
 Three classic levels of precision, from cheapest to most precise:
 
@@ -460,3 +460,4 @@ Open problems:
 - [[Garbage Collection]] — Serial versus G1 in native executables, and compressed references.
 - [[Reproducible Builds]] — Why build-time initialization can leak build-machine state.
 - [[Control-Flow Integrity and Shadow Stacks]] — The CFI options GraalVM 25.3 added to native executables.
+- [[Call Graph Construction]] — CHA, RTA, XTA, VTA and points-to call graphs in general, and how sound they are in practice.

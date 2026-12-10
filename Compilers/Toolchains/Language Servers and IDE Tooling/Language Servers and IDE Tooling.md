@@ -302,7 +302,7 @@ From the "since" tags in the 3.18 specification ([LSP 3.18](https://microsoft.gi
 | Version | Notable additions |
 |---|---|
 | **3.15** | `$/progress` for work done and partial results, `selectionRange`, diagnostic tags |
-| **3.16** | Semantic tokens, call hierarchy, monikers, linked editing ranges, annotated text edits, `codeDescription` |
+| **3.16** | Semantic tokens, call hierarchy ([[Call Graph Construction|call graphs]]), monikers, linked editing ranges, annotated text edits, `codeDescription` |
 | **3.17** | Position encodings, inlay hints, inline values, type hierarchy, pull diagnostics, notebook documents, `RelativePattern`, `ServerCancelled` error |
 | **3.18** | `inlineCompletion` (ghost-text completions), `workspace/textDocumentContent` (virtual documents), `SnippetTextEdit`, Markdown in diagnostic messages, `Command.tooltip`, a regex-engine capability, workspace edit metadata |
 
@@ -556,3 +556,4 @@ Open problems:
 - [[Incremental Datalog and Differential Dataflow]] — Updating whole-program Datalog analyses in milliseconds after an edit.
 - [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.
 - [[C++ Modules]] — Why clangd and IntelliSense still call C++20 modules experimental in 2026: BMIs must match the compiler and be built before the editor can see them.
+- [[Call Graph Construction]] — The analyses behind call hierarchy and reachability questions.

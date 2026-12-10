@@ -669,3 +669,4 @@ Open problems:
 - [[Control-Flow Analysis for Higher-Order Programs]] — The same problem for function values: which closures reach each call, and why k-CFA is exponential for closures but polynomial for objects.
 - [[Incremental Datalog and Differential Dataflow]] — Updating Doop-style points-to results after an edit instead of re-running them.
 - [[Closed-World AOT Compilation]] — GraalVM Native Image's type-based points-to analysis, saturation and SkipFlow, used to decide what code ships.
+- [[Call Graph Construction]] — CHA, RTA, XTA and VTA, the cheaper rungs below points-to, and on-the-fly call graphs.

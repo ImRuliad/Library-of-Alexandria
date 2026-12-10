@@ -82,7 +82,7 @@ updated: 2026-11-28
 
 ## ***The Problem***
 ---
-*In C, a direct call names its target, so the call graph falls out of the syntax. In a language with first-class functions, control flow depends on data flow and data flow depends on control flow, so neither can be computed first.*
+*In C, a direct call names its target, so the [[Call Graph Construction|call graph]] falls out of the syntax. In a language with first-class functions, control flow depends on data flow and data flow depends on control flow, so neither can be computed first.*
 
 Look at one line of ML or Scheme:
 
@@ -410,3 +410,4 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - [[Monomorphization]] — MLton's first step before 0CFA: one copy of every polymorphic function per type, so the program is simply typed.
 - [[Incremental Datalog and Differential Dataflow]] — Re-running Datalog-encoded analyses after an edit.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Bondorf adapted Sestoft's closure analysis for the Similix partial evaluator.
+- [[Call Graph Construction]] — The object-oriented side of the same problem: CHA, RTA, VTA, and recall studies of real tools.
