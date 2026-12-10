@@ -27,7 +27,7 @@ sources:
   - https://docs.nvidia.com/cuda/archive/11.6.0/cuda-samples/index.html
   - https://rocm.docs.amd.com/projects/HIP/en/docs-6.0.0/reference/kernel_language.html
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -289,7 +289,7 @@ Line by line:
 - `cudaGetCurrentGraphExec()` returns the scheduler's own graph; tail-launching it means the next iteration starts only after this iteration and the job it fired have finished. Only one self-relaunch may be pending, which this loop respects.
 - The host starts the loop once with `cudaGraphLaunch` on the scheduler's graph; after that the CPU is off the critical path.
 
-Because each iteration waits for the previous job, this loop is serial. Blink, a 2026 CPU-free LLM serving system from KTH, instead keeps a persistent scheduler graph that dispatches pre-captured inference graphs as fire-and-forget and polls output buffers for completion. When the 120 fire-and-forget limit is reached it issues one tail launch that replaces itself with a fresh instance, so fire-and-forget covers 120 of every 121 iterations at under 0.03 µs of overhead per decode step ([Blink, arXiv 2604.07609](https://arxiv.org/pdf/2604.07609)).
+Because each iteration waits for the previous job, this loop is serial. Blink, a 2026 CPU-free LLM serving system from KTH ([[GPU-Resident Control Loops]]), instead keeps a persistent scheduler graph that dispatches pre-captured inference graphs as fire-and-forget and polls output buffers for completion. When the 120 fire-and-forget limit is reached it issues one tail launch that replaces itself with a fresh instance, so fire-and-forget covers 120 of every 121 iterations at under 0.03 µs of overhead per decode step ([Blink, arXiv 2604.07609](https://arxiv.org/pdf/2604.07609)).
 
 ### When a Child Launch Pays Off
 
@@ -407,3 +407,4 @@ Open problems:
 - [[LLM Serving]] — Where GPU-resident decode loops use device graph launch.
 - [[GPU-Resident Task Schedulers]] — In-kernel task queues and dependency counters, the usual alternative to device-side launch for small tasks.
 - [[LLM Serving Frontend Overheads on the Host]] — Why serving systems want the host out of the decode loop at all.
+- [[GPU-Resident Control Loops]] — Whole serving and sensor loops kept on the GPU: WHILE nodes vs tail relaunch vs persistent schedulers, and Blink's 120 plus 1 trick.

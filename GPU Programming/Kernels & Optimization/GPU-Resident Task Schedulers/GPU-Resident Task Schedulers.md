@@ -418,3 +418,4 @@ Open problems:
 - [[Sparse Triangular Solve Kernels]] — Sync-free SpTRSV and its successors: the matrix as a task DAG.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring, one of the Atos workloads.
 - [[LLM Serving Frontend Overheads on the Host]] — The host-side serving work that GPU-resident schedulers such as Blink take off the CPU.
+- [[GPU-Resident Control Loops]] — The loop around the scheduler: noticing input, launching work and repeating without the host.

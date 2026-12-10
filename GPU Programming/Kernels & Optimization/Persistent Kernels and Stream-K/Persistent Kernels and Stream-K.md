@@ -449,3 +449,4 @@ Open problems and pitfalls:
 - [[Deterministic and Batch-Invariant Kernels]] — Why batch-invariant matmul gives up split-K and Stream-K, and what that costs.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — The launch-based alternative to pulling work inside a resident grid.
 - [[GPU Deep Packet Inspection]] — Persistent receive-and-match kernels polling a NIC or a DPDK gpudev ring.
+- [[GPU-Resident Control Loops]] — Persistent kernels as never-ending serving and sensor loops that poll for input.

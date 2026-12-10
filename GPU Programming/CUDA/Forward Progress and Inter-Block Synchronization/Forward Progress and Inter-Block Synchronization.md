@@ -461,3 +461,4 @@ Open problems:
 - [[CPU Scheduling]] — Fair schedulers, the model GPUs do not provide.
 - [[GPU Preemption and Time-Slicing]] — What inter-process preemption can and cannot rescue for spin-waits.
 - [[Sparse Triangular Solve Kernels]] — Sync-free solves that spin on other blocks' rows, and the ticket fix applied to them.
+- [[GPU-Resident Control Loops]] — Host-device polling loops, where the same progress caveats cross PCIe.

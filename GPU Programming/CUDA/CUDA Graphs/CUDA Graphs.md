@@ -335,3 +335,4 @@ Open problems:
 - [[GPU-Resident Task Schedulers]] — Device-side DAG execution, and when it beats a captured graph.
 - [[Grammar-Constrained Decoding Kernels]] — Grammar mask work as a captured `cudaLaunchHostFunc` callback inside a one-model speculative-decoding graph.
 - [[LLM Serving Frontend Overheads on the Host]] — The rest of the per-step host work in LLM serving that graphs alone don't remove.
+- [[GPU-Resident Control Loops]] — A WHILE node that never ends: graphs as CPU-free control loops.

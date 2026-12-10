@@ -466,3 +466,4 @@ Open problems:
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Launching work from the device with CDP2 or device graphs, and why queue-based schedulers beat it for fine-grained tasks.
 - [[GPU-Resident Task Schedulers]] — The scheduler half of a megakernel in general: count-down DAGs, ready queues, fork-join, Work Graphs, and when it beats CUDA Graphs.
 - [[NCCL Device API and GPU-Initiated Networking]] — Communication as callable device primitives inside NCCL.
+- [[GPU-Resident Control Loops]] — The serving loop around a megakernel when the host steps out entirely.
