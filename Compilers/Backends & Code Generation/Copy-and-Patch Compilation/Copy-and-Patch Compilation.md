@@ -359,7 +359,7 @@ CPython's modest numbers are a lesson in where speed comes from: the stencils ar
 Open problems:
 
 - **Register allocation across stencils** without giving up linear-time compilation. The paper notes a full Sethi-Ullman ordering is possible but unimplemented; mem2reg bought 10% for 3x compile time.
-- **Tooling integration.** Debuggers, profilers and unwinders need to understand JIT frames (see [[Stack Unwinding and Exception Tables]] and [[Debug Information and DWARF]]). The R work shows stencils can carry their own unwind information; CPython's Steering Council named debugger and profiler integration as a gap.
+- **Tooling integration.** Debuggers, profilers and unwinders need to understand JIT frames (see [[Stack Unwinding and Exception Tables]], [[Sampling Profilers and Safepoint Bias]] and [[Debug Information and DWARF]]). The R work shows stencils can carry their own unwind information; CPython's Steering Council named debugger and profiler integration as a gap.
 - **Security.** Stencils patched with attacker-influenced constants are subject to the same JIT-spraying concerns as any JIT, and the buffer must still obey W^X (see [[JIT Code Memory Protection#JIT Spraying and Constant Blinding|JIT Spraying and Constant Blinding]]). I found no published work on constant blinding inside copy-and-patch holes.
 - **Concurrency.** CPython's JIT never supported the free-threaded build (see [[Free-Threaded CPython]]); installing and patching code safely across threads is still open for stencil JITs.
 - **Toolchain portability.** Depending on one LLVM version is a packaging problem for every distributor, as PEP 774's 7.2 MB of checked-in stencils showed.
@@ -424,3 +424,6 @@ Open problems:
 - [[Free-Threaded CPython]] — The build CPython's JIT never supported.
 - [[Stack Unwinding and Exception Tables]] — Unwinding through JIT frames, a pain point for stencil JITs.
 - [[Debug Information and DWARF]] — (planned) Carrying debug info with stencils.
+- [[Sampling Profilers and Safepoint Bias]] — Naming JIT code for perf, which stencil JITs must do too.
+- [[Baseline Compilers]] — (planned) Sparkplug, Liftoff, Winch and other first tiers that copy-and-patch competes with.
+- [[Fast Compiler Back Ends]] — (planned) TPDE and other ways to let LLVM write templates while keeping register allocation.
