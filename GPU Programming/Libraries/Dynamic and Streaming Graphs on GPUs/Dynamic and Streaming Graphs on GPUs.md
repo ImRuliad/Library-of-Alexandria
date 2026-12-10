@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2509.16407
   - https://docs.nvidia.com/cugraph/26.10/api_docs/cugraph_cpp/graph_functions_cpp/
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -255,7 +255,7 @@ The price shows up in scans: an unsorted hash table cannot do merge-based set in
 
 ### Packed Memory Arrays: GPMA and LPMA
 
-A **packed memory array** keeps all edges in one sorted array with gaps, so the layout stays CSR-like and scans stay fast, while inserts usually land in a nearby gap ([Sha et al.](https://arxiv.org/pdf/1709.05061)).
+A **packed memory array** keeps all edges in one sorted array with gaps, so the layout stays CSR-like and scans stay fast, while inserts usually land in a nearby gap ([Sha et al.](https://arxiv.org/pdf/1709.05061)). [[Packed Memory Arrays on GPUs]] covers the structure, its density bounds and the GPU kernels in depth.
 
 - The array is split into leaf segments of $O(\log N)$ slots, and segments pair up into a binary tree of larger segments.
 - Each tree level has a density range $[\rho, \tau]$: in the paper's example, leaves of 4 slots allow 8–92% full, and 32-slot segments allow 40–80%.
@@ -407,6 +407,7 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — `atomicMin` seeding, lock-based GPMA and the concurrency questions.
 - [[Warp Divergence and Warp-Level Primitives]] — Warp-cooperative slab processing and its all-lanes-active rule.
 - [[Shared Memory and Bank Conflicts]] — Block-level segment rebalancing in GPMA+.
+- [[Packed Memory Arrays on GPUs]] — The PMA in depth: density bounds, GPMA+'s level-by-level kernels, LPMA's leveled growth.
 - [[Memory Coalescing]] — Why sorted, contiguous adjacency scans faster than hash slabs and pages.
 - [[Approximate Nearest Neighbor Search on GPUs]] — GrAND's streaming inserts and deletes on graph indexes.
 - [[Filtered and Streaming Vector Search on GPUs]] — GrAND and SVFusion in detail, next to cuVS extend, merge and tombstone filters.
