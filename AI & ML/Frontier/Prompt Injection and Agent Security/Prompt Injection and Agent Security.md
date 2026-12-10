@@ -257,7 +257,7 @@ timeline
 | **Tool descriptions (MCP)** | Server-supplied tool metadata the model reads in full | Hidden calls, credential theft, shadowing other tools | MCPTox: up to 72.8% ASR across 45 live servers and 353 tools ([Wang et al., Aug 2025](https://arxiv.org/abs/2508.14925)); depth in [[Tool Use and MCP]] |
 | **Code repos and CI** | READMEs, comments, issues, PR titles, config and "skill" files | Run commands, write hooks, leak CI secrets | Comment and Control, GitInject, 2026 CVEs (below); see [[Coding Agents]] |
 | **Memory** | Anything the agent saved earlier | Persist the instruction into future sessions | All five systems susceptible in MemoryDojo ([Yang et al., Nov 2026](https://arxiv.org/abs/2611.09721)); see [[Context Engineering and Agent Memory]] |
-| **Images, screenshots and audio** | Text rendered in images, adversarial pixels, spoken commands | Same goals via a modality text filters do not see | CrossInject: +30.1 points ASR over prior attacks ([Wang et al., Apr 2025](https://arxiv.org/abs/2504.14348)); see [[Multimodal Models]], [[Speech and Audio Models]] |
+| **Images, screenshots and audio** | Text rendered in images, adversarial pixels, spoken commands | Same goals via a modality text filters do not see | CrossInject: +30.1 points ASR over prior attacks ([Wang et al., Apr 2025](https://arxiv.org/abs/2504.14348)); see [[Multimodal Models]], [[Vision Encoders and Contrastive Pretraining]], [[Speech and Audio Models]] |
 
 Two properties make a surface dangerous: **trust** (configuration-like content such as tool descriptions, repo settings and memory is read with more authority than a web page) and **reach** (what the agent can do right after reading it). Coding agents score high on both.
 
@@ -538,5 +538,6 @@ The defensive lesson is old: these are sandbox-boundary and configuration-trust 
 - [[Multimodal Models]] — Images and screenshots as injection carriers.
 - [[Speech and Audio Models]] — Spoken commands as an injection channel for voice agents.
 - [[GUI Grounding]] — How agents map screen text to actions, the step injected on-screen text exploits.
+- [[Vision Encoders and Contrastive Pretraining]] — The encoders that turn screenshots and images into tokens, where adversarial pixels act.
 - [[Retrieval-Augmented Generation]] — Retrieved documents as the original indirect-injection surface.
 - [[Attention Sinks and Gated Attention]] — Gating machinery that architectural injection defenses build on.

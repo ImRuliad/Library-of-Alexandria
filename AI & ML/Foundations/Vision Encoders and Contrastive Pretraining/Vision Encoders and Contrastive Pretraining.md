@@ -464,7 +464,7 @@ I found no release called "SigLIP 3" or a successor to Perception Encoder as of 
 | **OneVision-Encoder** | Feb 2026 | Video patches chosen like a codec: all patches from key frames, only 3 to 25% of salient patches from others; trained by cluster discrimination against 1M+ concept centroids | Claims wins over SigLIP2 on 16 VLM benchmarks; its own table shows Qwen3-ViT ahead on some, and its stated margins over DINOv3 differ between abstract and table | [Tang et al.](https://arxiv.org/html/2602.08683v3) |
 | **EUPE** (Meta) | 2026 (arXiv 2603) | Distill PE-core, PE-lang and DINOv3 into a 1.9B proxy teacher, then into sub-100M edge encoders | EUPE-ViT-B: 79.7% zero-shot ImageNet, 52.4 ADE20k mIoU (above DINOv3-ViT-B's 51.8) | [Zhu et al.](https://arxiv.org/html/2603.22387v2) |
 | **TIPSv2** (Google DeepMind) | Apr 2026 | Contrastive image-text plus patch-level distillation, iBOT++ masked loss and multi-granularity synthetic captions | "Generally on par with or better than" recent encoders over 9 tasks and 20 datasets | [Cao et al.](https://arxiv.org/abs/2604.12012) |
-| **PE-AV** (Meta) | Dec 2025 | Perception Encoder extended to audio-video with ten pairwise contrastive objectives on about 100M captioned audio-video pairs | Claims state of the art on audio and video benchmarks | [Vyas et al.](https://ai.meta.com/research/publications/pushing-the-frontier-of-audiovisual-perception-with-large-scale-multimodal-correspondence-learning/) |
+| **PE-AV** (Meta) | Dec 2025 | Perception Encoder extended to audio-video (see [[Speech and Audio Models]]) with ten pairwise contrastive objectives on about 100M captioned audio-video pairs | Claims state of the art on audio and video benchmarks | [Vyas et al.](https://ai.meta.com/research/publications/pushing-the-frontier-of-audiovisual-perception-with-large-scale-multimodal-correspondence-learning/) |
 
 All five are single-group, self-reported results. The direction they share: the encoder should serve dense tasks, VLMs and sometimes generation at once (see [[Image and Video Generation]]), and smaller encoders are made by distilling several large ones.
 
@@ -590,5 +590,7 @@ Whole-VLM benchmarks and their contamination problems are covered in [[LLM Evalu
 - [[Video Understanding and Visual Token Compression]] — What happens to encoder tokens when there are too many of them.
 - [[Image and Video Generation]] — Encoders shared between understanding and generation, as in OpenVision 3.
 - [[GUI Grounding]] — Screen perception, where native resolution and fine detail matter most.
+- [[Speech and Audio Models]] — The audio-side encoders (Whisper, codecs) that omni models pair with a vision encoder.
+- [[Prompt Injection and Agent Security]] — Text and pixels in images that the encoder passes on as instructions.
 - [[Computer-Use Agents]] — Agents that depend on these encoders to read screens.
 - [[LLM Evaluation and Benchmarks]] — Benchmark design and contamination for whole-VLM tests.

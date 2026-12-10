@@ -509,3 +509,4 @@ By late 2026 the best-supported reading is narrow: rendered text is an efficient
 - [[LLM Evaluation and Benchmarks]] — Language-prior shortcuts that make video benchmarks easier than they look.
 - [[Computer-Use Agents]] — Screen recordings and screenshot histories as long visual context.
 - [[World Models]] — Models that must remember long video streams to predict what happens next.
+- [[Speech and Audio Models]] — The audio track, which video models tokenize alongside frames.
