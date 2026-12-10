@@ -41,7 +41,7 @@ sources:
   - https://devblogs.microsoft.com/aspire/aspire-dashboard-native-aot/
   - https://openjdk.org/jeps/8335368
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -463,3 +463,4 @@ Open problems:
 - [[Call Graph Construction]] — CHA, RTA, XTA, VTA and points-to call graphs in general, and how sound they are in practice.
 - [[Reflection in Static Analysis]] — The analysis side of reflection metadata: string inference, recorded runs and why the compiler cannot guess.
 - [[Mixed-Mode AOT Binaries]] — Putting an interpreter (and sometimes a JIT) back inside the executable, to shrink it or to run code loaded at run time.
+- [[Subtype Checking]] — A closed world lets type tests become preorder range checks on class ids, as in Dart AOT.

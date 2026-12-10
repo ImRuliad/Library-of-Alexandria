@@ -190,6 +190,8 @@ Interface `Comparable.compareTo` might be slot 7 in `String` and slot 3 in `Inte
 | Pass the table with the pointer | None at call time | Two words per reference | Rust `dyn Trait`, Go interface values |
 | Cache at the call site | Compare and jump, else shared cache | Stubs per site | .NET virtual stub dispatch |
 
+The same row-finding problem shows up without a call: `x instanceof Comparable` asks whether the row exists at all, which is the subject of [[Subtype Checking]].
+
 ### What a Dispatch Costs on Real Hardware
 
 *The instructions are few; what matters is the dependency chain through two loads into an indirect branch, and whether the branch predictor guesses the target.*
@@ -549,3 +551,4 @@ Open problems:
 - [[Reflection in Static Analysis]] — Why real hierarchies are rarely closed.
 - [[Quickening and Interpreter Specialization]] — Interpreters' version of caching the dispatch decision in the instruction stream.
 - [[Compiler Benchmarking Methodology]] — Why dispatch microbenchmarks mostly measure the branch predictor.
+- [[Subtype Checking]] — `instanceof` and casts: displays, HotSpot's primary and secondary supers, and the 2024 hashed table.

@@ -47,7 +47,7 @@ sources:
   - https://openjdk.org/jeps/519
   - https://www.oracle.com/java/technologies/javase/27-relnote-issues.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -362,7 +362,7 @@ A `.rodata` prototype showed a 0.3% throughput gain on a large internal benchmar
 
 *Packing data together is right for one thread and can be wrong for several. If two cores write different fields in the same line, the line bounces between their caches on every write.*
 
-Cache coherence works per line, so a write to one field invalidates the whole line in every other core's cache. Two independent counters in one line behave like one contended counter. Go's `fieldalignment` warns that its suggested compact order may in rare cases put "two variables each updated by its own goroutine" in "the same CPU cache line", causing "false sharing" ([fieldalignment.go](https://go.googlesource.com/tools/+/master/go/analysis/passes/fieldalignment/fieldalignment.go)). The fix is the opposite of compaction: pad or align write-heavy per-thread fields to their own line, as the kernel's read-mostly versus read-write groups do. The [[Lock-Free Data Structures and Memory Ordering]] and [[Concurrency Memory Models]] notes cover the coherence side.
+Cache coherence works per line, so a write to one field invalidates the whole line in every other core's cache. Two independent counters in one line behave like one contended counter. Go's `fieldalignment` warns that its suggested compact order may in rare cases put "two variables each updated by its own goroutine" in "the same CPU cache line", causing "false sharing" ([fieldalignment.go](https://go.googlesource.com/tools/+/master/go/analysis/passes/fieldalignment/fieldalignment.go)). The fix is the opposite of compaction: pad or align write-heavy per-thread fields to their own line, as the kernel's read-mostly versus read-write groups do. The [[Lock-Free Data Structures and Memory Ordering]] and [[Concurrency Memory Models]] notes cover the coherence side. A runtime's own metadata can suffer too: HotSpot's one-element `secondary_super_cache` shared a line with the array read on every interface check, and Netflix measured almost 3x the cycles per instruction on the affected nodes ([[Subtype Checking]]).
 
 Automatic layout passes generally do not model this, which is one more reason they restrict themselves to single-threaded hot loops or leave the decision to people. BOLT's `ReorderData.cpp` carries a TODO noting that writable data should avoid sharing cache lines unless it is used at the same time ([ReorderData.cpp](https://llvm.googlesource.com/llvm-project.git/+/refs/heads/main/bolt/lib/Passes/ReorderData.cpp)).
 
@@ -487,3 +487,4 @@ Open problems:
 - [[Software Prefetching]] — Planned: hiding latency when layout cannot remove it.
 - [[Pointer Compression]] — Planned: shrinking pointer fields, the runtime cousin of field compression.
 - [[LLVM]] — Where MemProf and static data partitioning live.
+- [[Subtype Checking]] — A false-sharing case study in runtime metadata: HotSpot's secondary super cache.

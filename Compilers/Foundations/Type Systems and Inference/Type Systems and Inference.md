@@ -51,7 +51,7 @@ sources:
   - https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048
   - https://www.infoq.com/news/2026/09/swift-6-4-released/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -486,3 +486,4 @@ Open problems:
 - [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.
 - [[Linear and Uniqueness Types]] — Substructural types: dropping contraction and weakening to track ownership, moves and in-place update.
 - [[Binary Lifting and Decompilation]] — Type inference run backwards on machine code: Retypd's subtyping constraints and learned type recovery.
+- [[Subtype Checking]] — The run-time side of nominal subtyping: how `instanceof` and casts are answered in a few instructions.

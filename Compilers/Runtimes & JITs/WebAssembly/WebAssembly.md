@@ -76,7 +76,7 @@ sources:
   - https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts
   - https://docs.rs/crate/wasmtime-cli/41.0.3/source/ADOPTERS.md
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -232,7 +232,7 @@ flowchart LR
 - **Binaryen** is a Wasm-to-Wasm optimizer and compiler infrastructure; `wasm-opt` runs size and speed passes (inlining, dead-code removal, local coalescing, GC-type refinement) and is used as the back end or post-pass of Emscripten, AssemblyScript, J2Wasm and other toolchains ([Binaryen README](https://chromium.googlesource.com/external/github.com/WebAssembly/binaryen/+show/refs/heads/docs/README.md)).
 - **Languages.** Rust has `wasm32-unknown-unknown`, `wasm32-wasip1` and `wasm32-wasip2` (tier 2 since November 2024) ([Rust Blog, 2024](https://blog.rust-lang.org/2024/11/26/wasip2-tier-2/)), and a tier 2 `wasm32-wasip3` target now appears in the rustc platform list ([rustc book](https://doc.rust-lang.org/rustc/platform-support/wasm32-wasip3.html)). Go added a `wasip1` port in Go 1.21 ([Go Blog, Sep 2023](https://go.dev/blog/wasi)) and `//go:wasmexport` in Go 1.24 ([Go Blog, 2025](https://go.dev/blog/wasmexport)); Go ships its own collector and uses its own compiler back end, not LLVM. Kotlin/Wasm ([Kotlin docs](https://kotlinlang.org/docs/wasm-overview.html)), Dart's `dart2wasm` ([Dart docs](https://dart.dev/web/wasm)) and Google's J2CL-based J2Wasm for Java target **Wasm GC**, so the browser's collector manages their objects.
 
-Targeting Wasm GC changes the compiler's job: instead of laying objects out in linear memory and shipping a collector, the compiler emits `struct` and `array` types with subtyping, and uses `ref.cast` and `br_on_cast` for downcasts. Google Sheets moved its calculation worker from JavaScript to WasmGC through J2Wasm and reported it ran about twice as fast as the JS version ([web.dev case study, 2024](https://web.dev/case-studies/google-sheets-wasmgc)). See [[Garbage Collection]].
+Targeting Wasm GC changes the compiler's job: instead of laying objects out in linear memory and shipping a collector, the compiler emits `struct` and `array` types with subtyping, and uses `ref.cast` and `br_on_cast` for downcasts ([[Subtype Checking]] covers how engines answer them with supertype vectors and why subtyping depth is capped at 63). Google Sheets moved its calculation worker from JavaScript to WasmGC through J2Wasm and reported it ran about twice as fast as the JS version ([web.dev case study, 2024](https://web.dev/case-studies/google-sheets-wasmgc)). See [[Garbage Collection]].
 
 ### Worked Example From C to Wasm to Machine Code
 
@@ -509,3 +509,4 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Spectre Mitigations in Compilers]] — Wasmtime's `select_spectre_guard`, Swivel, and the same-process threat model.
 - [[Mixed-Mode AOT Binaries]] — Profile-guided mixed interpreter and AOT builds for .NET on WebAssembly.
 - [[Control-Flow Structurization]] — The same CFG-to-structure problem for GPUs and SPIR-V.
+- [[Subtype Checking]] — Wasm GC's single-supertype rule, supertype vectors and the depth limit of 63.

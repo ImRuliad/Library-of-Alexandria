@@ -46,7 +46,7 @@ sources:
   - https://startdebugging.net/2026/09/what-is-the-w-xor-x-flag-in-dotnet-and-does-native-aot-need-it/
   - https://programming-journal.org/2025/10/6/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -473,3 +473,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Code Cache Management]] — The executable memory that patched code and IC stubs live in, and how it is freed.
 - [[JIT Code Memory Protection]] — The W^X schemes every patch goes through, why browsers dropped the mprotect flip, and JIT spraying.
 - [[Virtual and Interface Dispatch]] — The vtable and itable stubs a megamorphic call site falls back to, and .NET's stub-based interface dispatch.
+- [[Subtype Checking]] — Type tests outside calls, where Go reuses the per-site cache idea for interface assertions and type switches.
