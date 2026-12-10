@@ -412,3 +412,4 @@ Trends worth naming:
 - [[Low-Precision Formats - FP8, FP4 and MX]] — Low-precision feature storage.
 - [[Triton]] — Fusing elementwise and softmax work around SpMM.
 - [[ROCm and HIP]] — DGL and hipSPARSE on AMD GPUs.
+- [[Streaming Temporal GNN Serving]] — Temporal attention kernels run only on nodes affected by new edges.
