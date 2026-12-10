@@ -43,7 +43,7 @@ sources:
   - https://materialize.com/docs/reference/isolation-level/
   - https://scattered-thoughts.net/writing/internal-consistency-in-streaming-systems/
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -385,3 +385,4 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 - [[Incremental Datalog and Differential Dataflow]] — Recursive views: DRed, differential dataflow, DBSP.
 - [[Watermarks and Late Data]] — When a streaming view's window is final, and how late corrections reach it.
 - [[Probabilistic Sketches]] — Storing HLL, theta and KLL sketches as partial results so distinct counts and percentiles roll up.
+- [[HTAP and Workload Isolation]] — Columnar copies of operational tables, kept fresh from the log for analytics.

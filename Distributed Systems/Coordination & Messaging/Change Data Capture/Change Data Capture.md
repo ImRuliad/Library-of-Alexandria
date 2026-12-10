@@ -497,3 +497,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Drift Detection for Derived Data]] — Checking that CDC-fed copies still match the source: delayed rechecks, snapshot diffs, DMS validation.
 - [[Watermarks and Late Data]] — Event-time watermarks, the stream-processing cousin of DBLog watermarks and resolved timestamps.
 - [[Streams as Lakehouse Tables]] — Topic-to-table services and the exactly-once commit protocol behind them.
+- [[HTAP and Workload Isolation]] — CDC-fed analytical copies (F1 Lightning, zero-ETL) and why Neon moved away from CDC as the OLTP-to-OLAP bridge.

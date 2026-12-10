@@ -20,7 +20,7 @@ sources:
   - https://aws.amazon.com/blogs/aws/amazon-aurora-dsql-is-now-generally-available
   - https://www.scylladb.com/2026/06/24/raft-strong-consistency/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -184,7 +184,7 @@ From the [TiDB VLDB 2020 paper](https://www.cs.purdue.edu/homes/csjgwang/CloudNa
 - **TiKV** stores rows as key-value pairs in Regions (default up to 96 MB), each a Raft group.
 - **PD (Placement Driver)** places Regions (its region epochs and the TiDB region cache are in [[Cluster Metadata and Routing]]) and is the **timestamp oracle**, issuing strictly increasing timestamps that double as transaction IDs. One logical clock sidesteps the clock-skew problem, at the cost of a round trip to PD per transaction.
 - **Transactions** are Percolator-style 2PC with a primary key holding the transaction's status; snapshot isolation (repeatable read) over MVCC; optimistic or pessimistic locking.
-- **TiFlash** adds columnar replicas as Raft *learners*: they receive the log asynchronously and don't vote, giving analytics on fresh data without slowing writes. In the paper's CH-benCHmark tests, analytical load cut transactional throughput by at most about 10%, and about 99% of replication delays were under a second with light analytical load.
+- **TiFlash** adds columnar replicas as Raft *learners*: they receive the log asynchronously and don't vote, giving analytics on fresh data without slowing writes. In the paper's CH-benCHmark tests, analytical load cut transactional throughput by at most about 10%, and about 99% of replication delays were under a second with light analytical load. See [[HTAP and Workload Isolation]] for the learner read path and other HTAP designs.
 
 ### YugabyteDB: PostgreSQL on Raft Tablets
 
@@ -296,3 +296,4 @@ Open problems worth tracking:
 - [[Global ID Generation]] — Why these systems default to UUIDv4, unique_rowid(), bit-reversed sequences or AUTO_RANDOM instead of plain sequences.
 - [[Online Schema Change]] — How Spanner, CockroachDB and TiDB change schemas online with F1's intermediate states and schema leases.
 - [[Database Admission Control]] — How CockroachDB and TiDB keep a node from collapsing under overload: slots, tokens, epoch-LIFO, runaway queries.
+- [[HTAP and Workload Isolation]] — TiFlash learner reads, F1 Lightning, Spanner's columnar engine and other ways to run analytics beside transactions.

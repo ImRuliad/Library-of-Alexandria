@@ -34,7 +34,7 @@ sources:
   - https://support.huaweicloud.com/intl/en-us/productdesc-taurusdb/introduction.html
   - https://muratbuffalo.blogspot.com/2022/03/amazon-aurora-design-considerations-and.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -456,3 +456,4 @@ Open problems:
 - [[Serverless Databases]] — Scale to zero, in-place autoscaling and the cold-cache cost of waking up.
 - [[Database Branching and Zero-Copy Clones]] — Branches as LSN pointers into a versioned page store.
 - [[Backup and Point-in-Time Recovery]] — Continuous backup and PITR, which a log-as-database storage tier provides almost for free.
+- [[HTAP and Workload Isolation]] — Column indexes on read-only nodes (PolarDB-IMCI) and LTAP's Parquet-writing page server.

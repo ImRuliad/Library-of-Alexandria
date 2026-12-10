@@ -42,7 +42,7 @@ sources:
   - https://etcd.io/docs/v3.6/op-guide/maintenance/
   - https://rocksdb.org/blog/2026/06/22/range-tombstone-conversion.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -102,7 +102,7 @@ Three things make this hard:
 | Symptom | Cause | Example |
 |---|---|---|
 | Disk use keeps growing after deletes | Old versions and tombstones not yet collected, or collected but not yet compacted | CockroachDB "soft deletes" data, then needs compaction to free space ([FAQ](https://docs.cockroachlabs.com/docs/stable/operational-faqs.md)) |
-| Scans get slower over the day | Scans step over dead versions and tombstones | One open OLAP snapshot collapses TPC-C throughput within about 10 seconds ([Alhomssi and Leis](https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf)) |
+| Scans get slower over the day | Scans step over dead versions and tombstones | TPC-C throughput drops as soon as one OLAP snapshot opens (at 10 s in the paper's Fig. 1) and keeps degrading, even though the query only sleeps ([Alhomssi and Leis](https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf)); see [[HTAP and Workload Isolation]] |
 | "Snapshot too old" errors | Reader older than the retention window | YugabyteDB, MongoDB, FoundationDB (below) |
 | Database refuses writes | PostgreSQL XIDs about to wrap because old rows weren't frozen | [PostgreSQL docs](https://www.postgresql.org/docs/current/routine-vacuuming.html) |
 
@@ -151,7 +151,7 @@ T1 commits; now $h = 140$. Version 120 is $\le 140$, so version 90 is garbage. T
 Two refinements matter in practice:
 
 - **Middle versions.** If the only readers are at 100 and 155, version 120 is unreachable even though it's above the horizon: 100 reads 90, 155 reads 150. A horizon-only collector keeps it anyway. Steam's "eager pruning" removes such in-between versions too ([Böttcher et al.](https://db.cit.tum.de/~boettcher/p128-boettcher.pdf)).
-- **Separate horizons.** If short OLTP transactions and long OLAP queries are tracked separately, versions only an OLAP query could need can be moved out of OLTP's way instead of blocking all cleanup ([Alhomssi and Leis](https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf)).
+- **Separate horizons.** If short OLTP transactions and long OLAP queries are tracked separately, versions only an OLAP query could need can be moved out of OLTP's way instead of blocking all cleanup ([Alhomssi and Leis](https://www.vldb.org/pvldb/vol16/p1426-alhomssi.pdf)). Worked through in [[HTAP and Workload Isolation]].
 
 ### Deletes Are Versions Too
 
@@ -484,3 +484,4 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Database Branching and Zero-Copy Clones]] — Branches, clones and tags as extra roots that hold old versions alive.
 - [[Backup and Point-in-Time Recovery]] — Backups as of a timestamp, revision history and the PITR windows these GC settings bound.
 - [[Verified Database Isolation]] — vMVCC, an MVCC library proven strictly serializable, and an MVCC store proven to meet an SI spec.
+- [[HTAP and Workload Isolation]] — Running analytics beside transactions: column replicas, the graveyard index, and why analytics moved off the primary.

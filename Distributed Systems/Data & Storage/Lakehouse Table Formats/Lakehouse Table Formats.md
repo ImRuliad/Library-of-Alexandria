@@ -47,7 +47,7 @@ sources:
   - https://xtable.apache.org/blog/apache-xtable-0.4.0-release/
   - https://paimon.apache.org/docs/2.0/maintenance/dedicated-compaction
 created: 2026-11-27
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -437,3 +437,4 @@ Open problems:
 - [[Database Branching and Zero-Copy Clones]] — lakeFS, Nessie and table branches pinning files.
 - [[Materialized Views and Derived Data]] — Incremental views built on row tracking and change feeds (Databricks Enzyme), and Iceberg-stored views (Redshift).
 - [[Probabilistic Sketches]] — Theta sketches as Puffin column statistics, and other mergeable summaries engines store in tables.
+- [[HTAP and Workload Isolation]] — Databricks LTAP writing Postgres data straight into the lake.

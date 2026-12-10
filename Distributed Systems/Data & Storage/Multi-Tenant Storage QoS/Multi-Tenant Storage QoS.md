@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/html/2607.16578
   - https://arxiv.org/html/2610.02676v1
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -431,7 +431,7 @@ Open problems:
 - [[Block Layer and IO Schedulers]] — BFQ, mq-deadline, Kyber and the cgroup IO controllers on one Linux host.
 - [[Containers, Namespaces and cgroups]] — `io.weight`, `io.max` and `io.latency` as container settings.
 - [[Rate Limiting]] — Token buckets, GCRA and sliding windows in general, and how per-key limits are enforced across a fleet.
-- [[HTAP and Workload Isolation]] — Separating analytics from transactions on shared storage (planned).
+- [[HTAP and Workload Isolation]] — Separating analytics from transactions on shared storage.
 - [[Serverless Databases]] — CockroachDB's fair queues and per-tenant CPU token buckets in a shared KV layer.
 - [[Database Admission Control]] — CPU slots, LSM write tokens, epoch-LIFO, elastic CPU and replication flow control inside the database, with MongoDB, TiDB and Vitess.
 - [[SSD Interference and Data Placement]] — Interference inside the drive: garbage collection, shared spare space and NVMe Flexible Data Placement.
