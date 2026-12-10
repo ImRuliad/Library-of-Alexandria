@@ -21,6 +21,7 @@ sources:
   - https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi300-mi200-performance-counters.html
   - https://arch.cs.ucdavis.edu/gpu/memory/2014/02/15/gpummu.html
   - https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/Architectural-Support-for-Address-Translation-on/991031549979704646
+  - https://bibtex.github.io/ASPLOS-2014-PichaiHB.html
   - https://arxiv.org/abs/1804.11265
   - https://www.pdl.cmu.edu/PDL-FTP/PowerMgmt/mask-asplos18.pdf
   - https://zoon17.github.io/pdfs/CLAP_micro25.pdf
@@ -138,7 +139,7 @@ timeline
 ```
 
 - **Kepler and Maxwell.** Microbenchmarks found an L1 TLB covering about 2 MiB at 128 KiB granularity, an L2 TLB covering about 128 MiB and a third level covering about 2 GiB ([Jia et al.](https://arxiv.org/abs/1804.06826)).
-- **2014, GPUs on CPU page tables.** Power, Hill and Wood showed a GPU MMU for x86-64 page tables with "per-compute unit TLBs, a shared highly-threaded page table walker" and a page-walk cache. TLBs placed after the coalescer and scratchpad cut translation requests 6.8x, and the design cost "less than 2% over ideal address translation" with 4 KB pages ([HPCA 2014](https://arch.cs.ucdavis.edu/gpu/memory/2014/02/15/gpummu.html)). Pichai, Hsu and Bhattacharjee (ASPLOS 2014) showed that "modestly TLB-aware designs" bring overhead into the 5 to 15% range accepted on CPUs ([Rutgers report](https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/Architectural-Support-for-Address-Translation-on/991031549979704646)).
+- **2014, GPUs on CPU page tables.** Power, Hill and Wood showed a GPU MMU for x86-64 page tables with "per-compute unit TLBs, a shared highly-threaded page table walker" and a page-walk cache. TLBs placed after the coalescer and scratchpad cut translation requests 6.8x, and the design cost "less than 2% over ideal address translation" with 4 KB pages ([HPCA 2014](https://arch.cs.ucdavis.edu/gpu/memory/2014/02/15/gpummu.html)). Bharath Pichai, Lisa Hsu and Abhishek Bhattacharjee ([ASPLOS 2014, pp. 743-758](https://bibtex.github.io/ASPLOS-2014-PichaiHB.html)) showed that "modestly TLB-aware designs" bring overhead into the 5 to 15% range accepted on CPUs ([Rutgers report](https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/Architectural-Support-for-Address-Translation-on/991031549979704646)).
 - **2016, Pascal.** A new format with "Upto 49 Bits of VA", five levels, 4 KiB small, 64 KiB big and 2 MiB pages, and "Dropped support for 128KB Big Pages" ([Pascal MMU format](https://nvidia.github.io/open-gpu-doc/pascal/gp100-mmu-format.pdf)). Pascal also brought GPU page faulting, which made [[Unified Memory]] demand paging possible.
 - **2017-2018, page size as a research problem.** Mosaic (MICRO 2017) noted GPUs "face a trade-off on how the page size used for memory management affects address translation and demand paging", and kept base pages contiguous so they could be promoted to large pages without migration ([Ausavarungnirun et al.](https://arxiv.org/abs/1804.11265)). MASK (ASPLOS 2018) showed that applications sharing a GPU fight over the shared L2 TLB, and improved system throughput 57.8% over a baseline GPU TLB ([MASK](https://www.pdl.cmu.edu/PDL-FTP/PowerMgmt/mask-asplos18.pdf)).
 - **2018, Volta.** L1 TLB reach of 32 MiB with 2 MiB entries and L2 TLB reach of about 8 GiB, "larger than previous architectures" ([Jia et al.](https://arxiv.org/abs/1804.06826)).
@@ -349,7 +350,7 @@ On HIP, the MI300A answer is simpler: allocate with `hipMalloc`, which gets 2 MB
 - [Schieffer et al., Grace Hopper first look (2024)](https://arxiv.org/html/2407.07850v1): 4 KB vs 64 KB system pages.
 
 **Research**
-- [Power, Hill and Wood, HPCA 2014](https://arch.cs.ucdavis.edu/gpu/memory/2014/02/15/gpummu.html); [Pichai, Hsu and Bhattacharjee, ASPLOS 2014](https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/Architectural-Support-for-Address-Translation-on/991031549979704646).
+- [Power, Hill and Wood, HPCA 2014](https://arch.cs.ucdavis.edu/gpu/memory/2014/02/15/gpummu.html); [Pichai, Hsu and Bhattacharjee, ASPLOS 2014](https://bibtex.github.io/ASPLOS-2014-PichaiHB.html) ([abstract](https://scholarship.libraries.rutgers.edu/esploro/outputs/technicalDocumentation/Architectural-Support-for-Address-Translation-on/991031549979704646)).
 - [Mosaic, MICRO 2017](https://arxiv.org/abs/1804.11265); [MASK, ASPLOS 2018](https://www.pdl.cmu.edu/PDL-FTP/PowerMgmt/mask-asplos18.pdf).
 - [CLAP, MICRO 2025](https://zoon17.github.io/pdfs/CLAP_micro25.pdf); [LATPC, MICRO 2025](https://api.crossref.org/works/10.1145%2F3725843.3756069); [ShareMMU, MICRO 2026](https://research.nvidia.com/publication/2026-09_sharemmu-supporting-secure-address-translation-sharing-among-untrusted); [Dead-entry TLB misses (2026 preprint)](https://arxiv.org/html/2606.00486).
 
