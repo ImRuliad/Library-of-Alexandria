@@ -11,7 +11,7 @@ tags:
   - hugectr
   - hierarchicalkv
   - data-loading
-status: draft
+status: complete
 sources:
   - https://arxiv.org/abs/1906.00091
   - https://ar5iv.labs.arxiv.org/html/1906.00091
@@ -36,6 +36,8 @@ sources:
   - https://www.amd.com/en/blogs/2026/amd-advances-ai-training-across-more-workloads-in-mlperf-training.html
   - https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/
   - https://www.nvidia.com/en-us/data-center/h100/
+  - https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/
+  - https://pytorch.org/torchrec/torchrec.distributed.planner.html
 created: 2026-12-10
 updated: 2026-12-10
 ---
@@ -73,7 +75,7 @@ updated: 2026-12-10
 - **Why it is hard on GPUs.** Pooling does about one add per element read, so it sits hundreds of times below the [[Roofline Model and Arithmetic Intensity|roofline]] ridge. Tables are tens of GB to tens of TB, so they do not fit one GPU, and IDs are random, so reads are gathers.
 - **The GPU moves.** Fuse all of a GPU's table lookups and the sparse optimizer into a couple of kernels (**TBE**, table-batched embedding); **shard** tables across GPUs (table-, row-, column-wise) and exchange inputs and pooled vectors with **all-to-all**; put cold rows in host memory or SSD behind an HBM **cache**; and use **GPU hash tables with eviction** when the ID space is unbounded.
 - **The stack.** Meta's **TorchRec** + **FBGEMM-GPU** (the PyTorch path); NVIDIA Merlin's **HugeCTR** and its successor pieces **HierarchicalKV** (a GPU hash table with cache semantics) and **DynamicEmb** (a TorchRec backend built on it).
-- **Where it is now (Dec 2026).** The field is moving from DLRM-style click models to **generative recommenders** (HSTU, sequence models). MLPerf Training v6.1 (Nov 2026) lists **DLRMv4**, an HSTU ranker on the Yambda-5b dataset, as its recommendation benchmark, where v6.0 (Jun 2026) still ran DLRM-dcnv2. HugeCTR deprecated its inference parameter server and embedding cache in v25.03; NVIDIA's new work lands in DynamicEmb, nv-embedding-cache and recsys-examples ([NVIDIA, Aug 2026](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/)).
+- **Where it is now (Dec 2026).** The field is moving from DLRM-style click models to **generative recommenders** (HSTU, sequence models). MLPerf Training v6.1 (Nov 2026) retired DLRM-dcnv2 after seven rounds and replaced it with **DLRMv4**, an HSTU ranker on the Yambda-5b dataset ([MLCommons, Nov 2026](https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/)). HugeCTR deprecated its inference parameter server and embedding cache in v25.03; NVIDIA's new work lands in DynamicEmb, nv-embedding-cache and recsys-examples ([NVIDIA, Aug 2026](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/)).
 
 ## ***The Problem***
 ---
@@ -260,7 +262,7 @@ TorchRec names the options; HugeCTR and Neo use the same set under other names (
 
 A **planner** picks a scheme per table by weighing memory limits, estimated lookup compute, bandwidth and topology ([TorchRec concepts](https://docs.pytorch.org/torchrec/_sources/concepts.rst.txt)). Neo framed placement as a partitioning problem (balance communication and load across trainers) and found the largest-differencing (Karmarkar-Karp) heuristic generally beat greedy; sharding optimizations were worth about 20% QPS ([Mudigere et al.](https://ar5iv.labs.arxiv.org/html/2104.05158)). See [[Partitioning]] for the distributed-systems side of the same problem.
 
-A sketch of how that looks in TorchRec (illustrative; check names against your TorchRec version):
+A sketch of how that looks in TorchRec. `ParameterConstraints(sharding_types=..., compute_kernels=...)`, `Topology(world_size, compute_device)` and the planner's `constraints` argument are as in the [planner API](https://pytorch.org/torchrec/torchrec.distributed.planner.html); the compute-kernel enum names have changed across versions (older tutorials print `batched_fused`), so check `EmbeddingComputeKernel` in your install:
 
 ```python
 import torch, torchrec
@@ -345,7 +347,7 @@ Recommender data is wide (hundreds to thousands of features per sample) and huge
 ---
 *As of December 2026, the GPU embedding stack is mature for classic ranking models, and the frontier has moved to generative (sequence) recommenders whose tables are dynamic and whose dense part looks like a transformer.*
 
-- **Benchmarks changed.** MLPerf Training v6.0 (June 2026) still had DLRM-dcnv2; NVIDIA's best was 0.67 minutes on 64 GB300 GPUs ([NVIDIA, Jun 2026](https://developer.nvidia.com/blog/nvidia-blackwell-tops-mlperf-training-6-0-with-industry-leading-scale-and-performance)). In v6.1 (November 2026), NVIDIA lists seven benchmarks and the recommendation one is **DLRMv4**; DLRM-dcnv2 is not among them ([NVIDIA, Nov 2026](https://developer.nvidia.com/blog/?p=125323)). That suggests DLRMv4 replaced it, though I did not find MLCommons saying so directly. DLRMv4 is an HSTU ranker (3 layers, width 512) on Yambda-5b (4.76B events, 1M users, 9.39M items), AUC target 0.75, with 512-wide FP32 tables up to 100M rows ([AMD Primus docs](https://rocm.docs.amd.com/projects/primus/en/latest/04-technical-guides/recommendation/dlrm_v4/benchmark.html)). By my sum of the listed tables that is about 293M rows, roughly 600 GB in FP32, six times DLRMv2's FP32 size. Vera Rubin NVL72 ran it in 2.829 minutes on 128 GPUs, 1.4× GB300 NVL72's 3.871 minutes ([NVIDIA, Nov 2026](https://developer.nvidia.com/blog/?p=125323)); AMD submitted DLRMv4 for the first time ([AMD, Nov 2026](https://www.amd.com/en/blogs/2026/amd-advances-ai-training-across-more-workloads-in-mlperf-training.html)).
+- **Benchmarks changed.** MLPerf Training v6.0 (June 2026) still had DLRM-dcnv2; NVIDIA's best was 0.67 minutes on 64 GB300 GPUs ([NVIDIA, Jun 2026](https://developer.nvidia.com/blog/nvidia-blackwell-tops-mlperf-training-6-0-with-industry-leading-scale-and-performance)). In v6.1 (November 2026) MLCommons retired it: "DLRM-DCNv2 has been retired after 7 rounds (3 years), replaced by DLRMv4 (HSTU)" ([MLCommons, Nov 2026](https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/)). DLRMv4 is an HSTU ranker (3 layers, width 512) on Yambda-5b (4.76B events, 1M users, 9.39M items), AUC target 0.75, with 512-wide FP32 tables up to 100M rows ([AMD Primus docs](https://rocm.docs.amd.com/projects/primus/en/latest/04-technical-guides/recommendation/dlrm_v4/benchmark.html)). By my sum of the listed tables that is about 293M rows, roughly 600 GB in FP32, six times DLRMv2's FP32 size. Vera Rubin NVL72 ran it in 2.829 minutes on 128 GPUs, 1.4× GB300 NVL72's 3.871 minutes ([NVIDIA, Nov 2026](https://developer.nvidia.com/blog/?p=125323)); AMD submitted DLRMv4 for the first time ([AMD, Nov 2026](https://www.amd.com/en/blogs/2026/amd-advances-ai-training-across-more-workloads-in-mlperf-training.html)).
 - **Inference followed.** MLPerf Inference added DLRMv3 (generative, HSTU-based) in early 2026: about 1 TB of model versus DLRMv2's 50 GB and 260 GFLOP per candidate versus 40 MFLOP ([MLCommons, Feb 2026](https://mlcommons.org/?p=3663)). With nv-embedding-cache, NVIDIA reported 99,997 queries/s for DLRMv3 in the server scenario ([NVIDIA, Aug 2026](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/)).
 - **Dynamic tables are standard.** Collision-free hash tables with eviction (HKV/DynamicEmb on the NVIDIA side, ZCH/MPZCH in TorchRec) replace fixed-size hashed tables for user and item IDs in fresh, real-time models.
 - **NVIDIA's stack consolidated around TorchRec.** HugeCTR is in a slimmed state (inference parameter server and cache deprecated in v25.03); new components (DynamicEmb, nv-embedding-cache, HSTU ops) plug into TorchRec and Megatron-Core in recsys-examples.
@@ -388,7 +390,7 @@ Open problems:
 - [Multi-Probe Zero Collision Hash (MPZCH)](https://arxiv.org/html/2602.17050v1): Zhao, Xue et al., Meta, 2026.
 
 **Docs and code**
-- [TorchRec concepts](https://docs.pytorch.org/torchrec/_sources/concepts.rst.txt) and [torchrec.distributed](https://pytorch.org/torchrec/torchrec.distributed.html).
+- [TorchRec concepts](https://docs.pytorch.org/torchrec/_sources/concepts.rst.txt), [torchrec.distributed](https://pytorch.org/torchrec/torchrec.distributed.html) and the [planner API](https://pytorch.org/torchrec/torchrec.distributed.planner.html).
 - [FBGEMM-GPU TBE training ops](https://docs.pytorch.org/FBGEMM/_modules/fbgemm_gpu/split_table_batched_embeddings_ops_training.html).
 - [HierarchicalKV on GitHub](https://github.com/nvidia-merlin/hierarchicalkv).
 - [HugeCTR release notes](https://www.github.com/NVIDIA-Merlin/HugeCTR/blob/main/release_notes.md).
@@ -400,6 +402,7 @@ Open problems:
 - [How Generative Recommenders Are Redefining RecSys at Scale](https://developer.nvidia.com/blog/how-generative-recommenders-are-redefining-recsys-at-scale/): NVIDIA, Aug 2026 (DynamicEmb, nv-embedding-cache, HSTU).
 - [DLRMv3: Generative recommendation benchmark in MLPerf Inference](https://mlcommons.org/?p=3663): MLCommons, Feb 2026.
 - [NVIDIA Vera Rubin NVL72 in MLPerf Training v6.1](https://developer.nvidia.com/blog/?p=125323): NVIDIA, Nov 2026.
+- [MLPerf Training v6.1: Bigger Clusters, Broader Hardware](https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/): MLCommons, Nov 2026 (DLRM-DCNv2 retired, DLRMv4 added).
 
 ## ***Related Notes***
 ---
