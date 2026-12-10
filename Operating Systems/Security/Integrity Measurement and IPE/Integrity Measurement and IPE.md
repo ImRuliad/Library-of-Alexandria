@@ -198,7 +198,7 @@ dm-verity is a [[Block Layer and IO Schedulers|device-mapper]] target that sits 
 - **`check_at_most_once`** checks each data block only the first time, cheaper but only effective against offline tampering.
 - **Layout.** Hash blocks sit after a header, level by level from the root. The kernel never reads the header; `veritysetup` from cryptsetup builds and checks it.
 
-Because the device is read-only, updates replace the whole partition. That's why systems using dm-verity use A/B partitions or images: Chrome OS, Android, and Azure's container host, which mounts `/usr` from a 1 GB data partition with a 128 MB hash partition and a Microsoft-signed root hash ([Van Laere, Feb 2026](https://thomasvanlaere.com/posts/2026/02/azure-linux-os-guard-on-azure-kubernetes-service/)).
+Because the device is read-only, updates replace the whole partition. That's why systems using dm-verity use [[Image-Based and Immutable OS Updates|A/B partitions or images]]: Chrome OS, Android, and Azure's container host, which mounts `/usr` from a 1 GB data partition with a 128 MB hash partition and a Microsoft-signed root hash ([Van Laere, Feb 2026](https://thomasvanlaere.com/posts/2026/02/azure-linux-os-guard-on-azure-kubernetes-service/)).
 
 ### fs-verity — A Sealed File
 
@@ -358,7 +358,7 @@ The agent never decides anything; it only forwards signed evidence. In a 2025 st
 - **Interpreters and JITs.** Until interpreters call `AT_EXECVE_CHECK`, sealed storage doesn't stop scripts, and no file-based scheme covers JIT code.
 - **IMA's whole-file hash.** Appraising a large file hashes all of it before first use, and only once, so a malicious disk can swap data afterward. IMA can use fs-verity digests to fix both, but that requires fs-verity on the file system.
 - **The ever-growing list.** IMA's measurement list grows with every new file hash; deletion now exists but needs the verifier to keep the old records.
-- **Rollback.** IPE's version floor resets at reboot; dm-verity happily mounts an *older*, correctly signed image with known bugs unless something outside (A/B slot metadata, TPM counters) prevents it.
+- **Rollback.** IPE's version floor resets at reboot; dm-verity happily mounts an *older*, correctly signed image with known bugs unless something outside ([[Image-Based and Immutable OS Updates|A/B slot metadata]], TPM counters) prevents it.
 - **Key management is the real attack surface.** Each subsystem trusts a keyring; if root can add a key, everything above falls. Sealing keyrings (systemd 263) and post-quantum signatures (7.2) are the 2026 responses.
 - **Policy complexity.** IMA's policy language is powerful and easy to get subtly wrong; IPE kept its language deliberately small and readable for that reason.
 
@@ -409,3 +409,4 @@ The agent never decides anything; it only forwards signed evidence. In a 2025 st
 - [[Containers, Namespaces and cgroups]] — Container layers sealed with EROFS and dm-verity or composefs.
 - [[Executable Loading and Dynamic Linking]] — The exec and mmap paths that `BPRM_CHECK`, `MMAP_CHECK` and IPE's `EXECUTE` cover.
 - [[End-to-End Data Integrity]] — Checksums against corruption in distributed storage, the non-adversarial cousin of this note.
+- [[Image-Based and Immutable OS Updates]] — A/B, OSTree, composefs and bootc: the update schemes that produce the sealed images this note verifies.

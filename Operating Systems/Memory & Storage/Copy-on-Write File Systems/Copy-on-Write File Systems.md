@@ -286,3 +286,4 @@ Open problems:
 - [[Formally Verified OS Components]]: verified file systems.
 - [[Rust in the Linux Kernel]]: memory-safe file system code.
 - [[LSM Trees]]: the database world's take on log-structured, append-only storage.
+- [[Image-Based and Immutable OS Updates]]: snapshots and atomic root flips applied to whole OS versions.

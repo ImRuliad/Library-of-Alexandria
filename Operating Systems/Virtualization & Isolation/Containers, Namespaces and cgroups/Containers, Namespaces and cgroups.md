@@ -414,3 +414,4 @@ The common mitigation in every case: user namespaces, non-root container process
 - [[Time and Clocks]] — The clocks the time namespace virtualizes.
 - [[Timekeeping and Timers]] — How time namespaces offset `CLOCK_MONOTONIC` and `CLOCK_BOOTTIME`.
 - [[Executable Loading and Dynamic Linking]] — `binfmt_misc` in user namespaces and emulated multi-architecture images.
+- [[Image-Based and Immutable OS Updates]] — bootc ships the host OS itself as an OCI image, and composefs reuses overlayfs to seal it.

@@ -386,3 +386,4 @@ Open problems:
 - [[Signals and IPC]] — Why PID 1 reaps orphans and ignores default signal actions.
 - [[Linking and LTO]] — Linker scripts that place kernel sections like `.init.text`.
 - [[Integrity Measurement and IPE]] — IMA, dm-verity, fs-verity and IPE, which carry the boot chain's trust into the running system.
+- [[Image-Based and Immutable OS Updates]] — A/B slots, boot counting and sealed UKIs: how the boot loader picks between OS versions and rolls back.
