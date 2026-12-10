@@ -54,6 +54,7 @@ sources:
   - https://deepmind.google/models/veo
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/
   - https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/
+  - https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/
   - https://seed.bytedance.com/en/blog/seedance-2-0-official-launch
   - https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/
   - https://thenextweb.com/news/alibaba-wan3-video-model-after-share-sale
@@ -61,7 +62,6 @@ sources:
   - https://artificialanalysis.ai/video/leaderboard/text-to-video
   - https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image
   - https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true
-  - https://ai.google.dev/gemini-api/docs/pricing
   - https://blog.google/technology/ai/google-synthid-ai-content-detector/
   - https://cms.law/en/int/publication/artificial-intelligence-and-copyright-case-tracker/united-kingdom-getty-images-us-inc-ors-v-stability-ai-ltd
 created: 2026-12-09
@@ -199,7 +199,7 @@ $$\text{latent shape} = \frac{H}{f} \times \frac{W}{f} \times c$$
 | Stable Diffusion 1.x style, $f = 8$, $c = 4$ | 128×128×4 | 65,536 | 48x |
 | SD3 / FLUX style, $f = 8$, $c = 16$ | 128×128×16 | 262,144 | 12x |
 
-SD3's authors moved to 16 channels because a richer latent reconstructs fine detail (faces, small text) much better, at the cost of a harder generation problem that larger models can afford ([Esser et al., 2024](https://arxiv.org/abs/2403.03206)). The VAE caps final quality: anything it can't reconstruct, the generator can't produce.
+SD3's authors found that "increasing the number of latent channels d significantly boosts reconstruction performance": at $f = 8$, reconstruction FID fell from 2.41 ($d = 4$) to 1.56 ($d = 8$) to 1.06 ($d = 16$). Richer latents are harder to predict, but the 16-channel version scaled better in sample FID, so "we thus choose d=16" ([Esser et al., 2024](https://arxiv.org/abs/2403.03206)). The VAE caps final quality: anything it can't reconstruct, the generator can't produce.
 
 ### Classifier-Free Guidance
 
@@ -284,8 +284,8 @@ timeline
 | Parti | Jun 2022 | 20B autoregressive model over ViT-VQGAN tokens | [Yu et al.](https://arxiv.org/abs/2206.10789) |
 | DiT | Dec 2022 | Transformer over latent patches replaces the U-Net; FID 2.27 on ImageNet 256; "higher Gflops consistently have lower FID" | [Peebles and Xie](https://arxiv.org/abs/2212.09748) |
 | SD3 | Mar 2024 | MMDiT plus rectified flow with logit-normal timesteps, up to 8B; the template for FLUX and most later models | [Esser et al.](https://arxiv.org/abs/2403.03206) |
-| FLUX.1 | Aug 2024 | 12B rectified-flow transformer from Black Forest Labs, founded by the SD3 authors | [Black Forest Labs](https://bfl.ai/announcing-black-forest-labs/) |
-| GPT-4o images | Mar 2025 | Image generation native to the language model: text rendering, multi-turn editing, world knowledge | [OpenAI](https://openai.com/index/introducing-4o-image-generation/) |
+| FLUX.1 | Aug 1, 2024 | 12B flow-matching transformer with "a hybrid architecture of multimodal and parallel diffusion transformer blocks", from a team behind VQGAN, Latent Diffusion and Stable Diffusion; [schnell] variant under Apache 2.0 | [Black Forest Labs](https://bfl.ai/announcing-black-forest-labs/) |
+| GPT-4o images | Mar 25, 2025 | Image generation built "into GPT‑4o", trained "on the joint distribution of online images and text": strong text rendering and multi-turn refinement in chat | [OpenAI](https://openai.com/index/introducing-4o-image-generation/) |
 
 ### Video Models
 
@@ -305,14 +305,14 @@ A parallel line treated images as sequences to predict, which lets one Transform
 
 | Model | Date | Idea | Source |
 |---|---|---|---|
-| VAR | Apr 2024 | **Next-scale prediction**: generate a 1×1 token map, then 2×2, then 4×4 and so on, each scale in parallel, instead of raster order; first GPT-style model to beat diffusion transformers on ImageNet 256 | [Tian et al.](https://arxiv.org/abs/2404.02905) |
-| LlamaGen | Jun 2024 | A plain Llama architecture over VQ image tokens, no image-specific tricks, competitive on ImageNet | [Sun et al.](https://arxiv.org/abs/2406.06525) |
+| VAR | Apr 2024 | **Next-scale prediction**: generate a 1×1 token map, then 2×2, then 4×4 and so on, each scale in parallel, instead of raster order; ImageNet 256 FID from 18.65 (AR baseline) to 1.73 with "around 20x faster inference"; claims GPT-style models "surpass diffusion transformers" | [Tian et al.](https://arxiv.org/abs/2404.02905) |
+| LlamaGen | Jun 2024 | Plain Llama "without inductive biases on visual signals" over 16x-downsampled VQ tokens; 111M to 3.1B; 2.18 FID on ImageNet 256, beating LDM and DiT | [Sun et al.](https://arxiv.org/abs/2406.06525) |
 | Transfusion | Aug 2024 | One Transformer, next-token loss for text and diffusion loss for continuous image patches | [Zhou et al.](https://arxiv.org/abs/2408.11039) |
 | Show-o | Aug 2024 | One Transformer, autoregressive for text and masked discrete diffusion for image tokens | [Xie et al.](https://arxiv.org/abs/2408.12528) |
 | Emu3 | Sep 2024 | Next-token prediction alone for text, images and video | [BAAI](https://arxiv.org/abs/2409.18869) |
 | Janus | Oct 2024 | Decouples vision: one encoder for understanding (semantic), a different tokenizer for generation (pixel-level), one Transformer | [DeepSeek](https://arxiv.org/abs/2410.13848) |
-| BAGEL | May 2025 | "Unified, decoder-only", pretrained on "trillions of tokens" of interleaved text, image, video and web data; reports emergent free-form editing and future-frame prediction | [ByteDance Seed](https://arxiv.org/abs/2505.14683) |
-| HunyuanImage 3.0 | Sep 2025 | Open unified autoregressive MoE image model | [Tencent](https://arxiv.org/abs/2509.23951) |
+| BAGEL | May 2025 | "Unified, decoder-only" Mixture-of-Transformers: an understanding expert (SigLIP2 ViT inputs) and a generation expert (rectified flow on FLUX VAE latents) share self-attention in every layer; 7B active, 14B total; "trillions of tokens" of interleaved data; reports emergent free-form editing and future-frame prediction | [ByteDance Seed](https://arxiv.org/abs/2505.14683) |
+| HunyuanImage 3.0 | Sep 2025 | Unifies understanding and generation "within an autoregressive framework"; MoE with over 80B total and 13B active parameters; open weights, "the largest and most powerful open-source image generative model to date" (self-reported) | [Tencent](https://arxiv.org/abs/2509.23951) |
 | Emu3.5 | Oct 2025 | Next-token pretraining on "over 10 trillion tokens" of interleaved vision-language data, mostly video frames and transcripts, then RL; **DiDA** converts decoding to parallel bidirectional prediction, "about 20x" faster per image; image quality claimed "comparable to Gemini 2.5 Flash Image (Nano Banana)" (self-reported) | [BAAI](https://arxiv.org/abs/2510.26583) |
 
 ## ***How It Works***
@@ -419,8 +419,8 @@ Closed systems describe the result but not the architecture: Veo 3 "generat[es] 
 | Method | Date | Idea | Reported result | Source |
 |---|---|---|---|---|
 | Consistency models | Mar 2023 | Train a function that maps any point on a probability-flow ODE trajectory straight to the trajectory's start; by distillation from a diffusion model or trained standalone | One-step FID 3.55 on CIFAR-10 and 6.20 on ImageNet 64×64, then state of the art for one step | [Song et al.](https://arxiv.org/abs/2303.01469) |
-| Adversarial Diffusion Distillation (ADD) | Nov 2023 | Score distillation from a teacher plus an adversarial loss from a discriminator built on pretrained image features | SDXL Turbo: 1 to 4 steps | [Sauer et al.](https://arxiv.org/abs/2311.17042) |
-| Distribution Matching Distillation (DMD) | Nov 2023 | Train a one-step generator so its output distribution matches the teacher's; the KL gradient is the difference between two score functions, one for real data (the teacher) and one for fake data (a second diffusion model trained on the student's samples) | One-step generation at about 20 fps (authors' claim) | [Yin et al.](https://arxiv.org/abs/2311.18828) |
+| Adversarial Diffusion Distillation (ADD) | Nov 2023 | Score distillation from a teacher plus an adversarial loss from a discriminator built on pretrained image features | SDXL Turbo, 1 to 4 steps: "clearly outperforms" GANs and Latent Consistency Models in one step and "reaches the performance of" SDXL in four | [Sauer et al.](https://arxiv.org/abs/2311.17042) |
+| Distribution Matching Distillation (DMD) | Nov 2023 | Train a one-step generator so its output distribution matches the teacher's; the KL gradient is the difference between two score functions, one for real data (the teacher) and one for fake data (a second diffusion model trained on the student's samples) | One step: FID 2.62 on ImageNet 64×64, 11.49 zero-shot on COCO-30k; "20 FPS on modern hardware" in FP16 | [Yin et al.](https://arxiv.org/abs/2311.18828) |
 
 The core DMD update, in plain words: for a student sample $x$, noise it to level $t$, ask the teacher "which way to real images?" ($s_{\text{real}}$) and the fake-score model "which way to the student's own images?" ($s_{\text{fake}}$), and move the student's output along $s_{\text{real}} - s_{\text{fake}}$, the direction that makes it more like real data and less like its own habits ([Yin et al.](https://arxiv.org/abs/2311.18828)).
 
@@ -441,7 +441,7 @@ A straighter (rectified-flow) teacher is easier to distill. The cost is some div
 
 **Worked example of why order matters (illustrative):** a 256×256 image as 16×16 = 256 VQ tokens takes 256 sequential steps in raster order. VAR's scales of 1, 2, 3, 4, 5, 6, 8, 10, 13 and 16 per side contain about 680 tokens in total but take only 10 sequential steps, each predicting a whole scale in parallel ([Tian et al., 2024](https://arxiv.org/abs/2404.02905)). Emu3.5's DiDA makes the same move inside a native multimodal model and reports "about 20x" faster images ([BAAI, 2025](https://arxiv.org/abs/2510.26583)).
 
-Production models say little about their internals. BFL says FLUX 3 is "jointly trained across those modalities rather than assembling separate image, video and audio models", building on its Self-Flow method ([VentureBeat, Jul 2026](https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/); [BFL, Mar 2026](https://arxiv.org/abs/2603.06507)); Google doesn't say whether Gemini Omni is one network ([Google, May 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/)). The understanding side is in [[Multimodal Models]].
+Production models say little about their internals. BFL says FLUX 3 is "jointly trained across those modalities rather than assembling separate image, video and audio models", building on Self-Flow, a flow-matching method that learns representations inside the generator ([VentureBeat, Jul 2026](https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/); [BFL, Mar 2026](https://arxiv.org/abs/2603.06507)); Google doesn't say whether Gemini Omni is one network ([Google, May 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/)). The understanding side is in [[Multimodal Models]].
 
 ## ***Where It Is Now***
 ---
@@ -484,14 +484,16 @@ The image board has a clear leader, 50 points above the best non-OpenAI model; t
 |---|---|---|---|
 | Jan 2026 | LTX-2 (Lightricks) | Open joint audio-video model, up to 20 s | [Lightricks](https://arxiv.org/html/2601.03233) |
 | Feb 26, 2026 | Nano Banana 2 (Gemini 3.1 Flash Image) | Pro-level image quality at Flash speed | [Google](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/) |
-| Feb 2026 | Seedance 2.0 (ByteDance) | Audio-video generation from mixed references | [ByteDance Seed](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch) |
-| Apr 21, 2026 | GPT Image 2 (OpenAI) | Image model that reasons before drawing | [OpenAI forum](https://community.openai.com/t/introducing-gpt-image-2-available-today-in-the-api-and-codex/1379479) |
+| Feb 12, 2026 | Seedance 2.0 (ByteDance) | "Unified multimodal audio-video joint generation architecture"; text plus up to 9 images, 3 videos and 3 audio clips; 15 s multi-shot output | [ByteDance Seed](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch) |
+| Mar 6, 2026 | Self-Flow (Esser, Rombach et al.) | Self-supervised flow matching: different noise levels on different tokens force the generator to learn semantic representations itself; claims better image, video and audio generation; BFL's basis for FLUX 3 per VentureBeat | [arXiv](https://arxiv.org/abs/2603.06507) |
+| Apr 21, 2026 | gpt-image-2 / ChatGPT Images 2.0 (OpenAI) | A "thinking mode" with reasoning models that can research, transform inputs and check its own work; up to 2K; better multilingual text | [OpenAI forum](https://community.openai.com/t/introducing-gpt-image-2-available-today-in-the-api-and-codex/1379479) |
 | Apr 26, 2026 | Sora app closed | "The Sora web and app experiences were discontinued on April 26, 2026"; API on Sep 24; no reason given | [OpenAI Help](https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation) |
 | May 19, 2026 | Gemini Omni (Google) | "Anything from any input — starting with video"; multi-turn editing; SynthID on every video | [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/) |
 | Jul 23, 2026 | FLUX 3 (BFL) | One jointly trained model for images, 20 s video with audio, and robot actions; open Dev version promised | [VentureBeat](https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/) |
 | Aug 3, 2026 | MiniMax H3 weights | 33B base; 4 to 15 s up to 2K, 24 fps, 32 kHz stereo audio (secondary report) | [NYU RITS](https://rits.shanghai.nyu.edu/ai/minimax-ships-h3-weights-with-the-us-and-eu-excluded/) |
 | Aug 24, 2026 | Wan 3.0 (Alibaba) | 30 s at up to 1080p from text, image, audio, video or documents; closed weights (secondary report) | [TNW](https://thenextweb.com/news/alibaba-wan3-video-model-after-share-sale) |
 | Nov 4, 2026 | Images 2.6 (OpenAI) | Sunburst and Flare models, about 50% faster, animated GIFs, a `complexity` setting for layout planning; "about 4 billion images a week" (self-reported) | [OpenAI](https://openai.com/ja-JP/index/introducing-images-2-6/) |
+| Nov 5, 2026 | Gemini Omni 1.2 Flash (Google) | 3 to 15 s clips, better lip-sync and multi-speaker dialogue, $0.07 per second at 720p (30% below 1.1) | [Google](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/) |
 
 The patterns:
 
@@ -521,7 +523,7 @@ The strongest open video models are Wan 2.1 and 2.2 (Alibaba, 2025), HunyuanVide
 
 $$\text{cost per second} = \frac{\text{price per minute}}{60}$$
 
-**Worked example (Dec 2026 list prices from [Artificial Analysis](https://artificialanalysis.ai/video/leaderboard/text-to-video), our arithmetic):** MiniMax H3 at $4.80 a minute is $0.08 a second, so a 10-second clip costs $0.80; Seedance 2.5 at $34.12 a minute is about $0.57 a second, $5.69 for the same clip. A 30-second ad with 10 takes per shot at the higher price would be about $170 in generation alone. Compare images: GPT Image 2.6 at $210.72 per 1,000 is about $0.21 an image, FLUX 3.1 Fast $0.015.
+**Worked example (Dec 2026 list prices from [Artificial Analysis](https://artificialanalysis.ai/video/leaderboard/text-to-video), our arithmetic):** MiniMax H3 at $4.80 a minute is $0.08 a second, so a 10-second clip costs $0.80; Seedance 2.5 at $34.12 a minute is about $0.57 a second, $5.69 for the same clip. A 30-second ad with 10 takes per shot at the higher price would be about $170 in generation alone. Google lists Gemini Omni 1.2 Flash at $0.07 a second for 720p ([Google, Nov 2026](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/)). Compare images: GPT Image 2.6 at $210.72 per 1,000 is about $0.21 an image, FLUX 3.1 Fast $0.015.
 
 Underneath, the cost comes from token count times steps: the [[#Video - Temporal Compression and Spacetime Patches|720p example]] has 75,600 tokens per step. The levers are better compression in the VAE, fewer steps ([[#Distillation to a Few Steps|distillation]]), cheaper attention ([[Sparse Attention]], [[Low-Precision Attention]], [[FlashAttention]]), cascades that generate small and upscale, and serving tricks such as caching features across adjacent steps. The hardware side is in [[AI Accelerators]].
 
@@ -530,7 +532,7 @@ Underneath, the cost comes from token count times steps: the [[#Video - Temporal
 The hardest visible failure is drift: a character's face or clothing changes between shots, objects appear or vanish, physics breaks. Sora's report already listed failures to "model the physics of many basic interactions, like glass shattering" and "incoherence in long videos" ([OpenAI, Feb 2024](https://openai.com/index/video-generation-models-as-world-simulators/)); Sora 2's own example of progress was a basketball that rebounds instead of teleporting into the hoop ([OpenAI, Sep 2025](https://openai.com/index/sora-2/)). Current mitigations:
 
 - **Longer single-pass windows** (Wan 3.0: 30 s, reported by [TNW](https://thenextweb.com/news/alibaba-wan3-video-model-after-share-sale); FLUX 3: 20 s), so fewer seams.
-- **Reference conditioning:** "ingredients to video" and character IDs that pin an identity across clips ([Google DeepMind](https://deepmind.google/models/veo)).
+- **Reference conditioning:** Veo 3.1's "ingredients to video", first-and-last-frame control and scene extension condition a clip on supplied images or earlier footage ([Google DeepMind](https://deepmind.google/models/veo)).
 - **Conversational editing** that keeps "characters, physics, and scene continuity" across edits ([Google, Gemini Omni](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/)).
 
 Minute-long, multi-shot consistency is still not solved; BFL's claim of several-minute sequences by chaining clips came with no evidence in the launch coverage ([VentureBeat](https://venturebeat.com/ai/black-forest-labs-launches-flux-3-capable-of-generating-images-and-20-second-video-with-audio-but-in-limited-release-to-start/)).
@@ -555,8 +557,8 @@ Arenas have become the reference because FID and CLIP score stopped separating s
 
 Two complementary mechanisms are now standard at large vendors:
 
-- **Invisible watermarks** embedded in the pixels or audio. Google marks every Veo and Gemini Omni video with SynthID ("All videos created with Omni include our imperceptible SynthID digital watermark") and lets users check content in the Gemini app, Chrome and Search ([Google, May 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/); [Google DeepMind](https://deepmind.google/models/veo)). Google's SynthID Detector portal checks for the mark ([Google](https://blog.google/technology/ai/google-synthid-ai-content-detector/)).
-- **Signed metadata (C2PA Content Credentials)**: a cryptographically signed manifest saying which tool made or edited the file. It is easy to strip by re-encoding or screenshotting, which is why vendors pair it with watermarks.
+- **Invisible watermarks** embedded in the pixels or audio. Google marks every Veo and Gemini Omni video with SynthID ("All videos created with Omni include our imperceptible SynthID digital watermark") and lets users check content in the Gemini app, Chrome and Search ([Google, May 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/); [Google DeepMind](https://deepmind.google/models/veo)). Google's SynthID Detector portal (May 2025) checks uploaded images, audio, video and text; by then "over 10 billion pieces of content" had been watermarked ([Google](https://blog.google/technology/ai/google-synthid-ai-content-detector/)).
+- **Signed metadata (C2PA Content Credentials)**: a cryptographically signed manifest saying which tool made or edited the file. OpenAI attaches C2PA metadata to all GPT-4o images ([OpenAI, Mar 2025](https://openai.com/index/introducing-4o-image-generation/)), and Google pairs SynthID with C2PA for Nano Banana 2, noting its SynthID check in the Gemini app had been used over 20 million times ([Google, Feb 2026](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/)). Metadata is easy to strip by re-encoding or screenshotting, which is why vendors pair it with watermarks.
 
 Limits: a watermark only identifies content from vendors that embed it, open-weights models can be run without one, and detectors give probabilities, not proof. Video avatars of real people raise the stakes: Sora 2's "characters" feature required a recorded verification and let people revoke use of their likeness ([OpenAI](https://openai.com/index/sora-2/)).
 
@@ -564,7 +566,7 @@ Limits: a watermark only identifies content from vendors that embed it, open-wei
 
 Only what courts or official sources have stated:
 
-- **UK, Getty Images v Stability AI (judgment Nov 2025):** Getty dropped its primary training claim because training happened outside the UK; the court rejected the secondary-infringement claim, holding that Stable Diffusion's weights are not an "infringing copy" because they do not store the training images, and found trademark infringement only narrowly, for Getty watermarks appearing in outputs of early model versions ([CMS case tracker](https://cms.law/en/int/publication/artificial-intelligence-and-copyright-case-tracker/united-kingdom-getty-images-us-inc-ors-v-stability-ai-ltd)).
+- **UK, Getty Images v Stability AI (judgment Nov 4, 2025):** Getty abandoned its primary training claim late in the trial, citing "evidential weaknesses and jurisdictional hurdles", so the court made no ruling on where training happened. The secondary-infringement claim failed: a model "may in principle constitute an 'article'", but Stable Diffusion "did not embody any infringing copies of Getty works". Getty won narrow trademark findings for watermarks in outputs of v1.x and v2.1 models, none for later models. Stability was granted leave to appeal the secondary-infringement point on Dec 17, 2025 ([CMS case tracker](https://cms.law/en/int/publication/artificial-intelligence-and-copyright-case-tracker/united-kingdom-getty-images-us-inc-ors-v-stability-ai-ltd)).
 - **Memorization checks:** Google says Veo outputs "undergo safety evaluations and checks for memorized content" ([Google DeepMind](https://deepmind.google/models/veo)), an acknowledgment that diffusion models can reproduce training images.
 
 ### Open Problems
@@ -602,6 +604,7 @@ Only what courts or official sources have stated:
 - [Scalable Diffusion Models with Transformers (DiT)](https://arxiv.org/abs/2212.09748): Peebles and Xie, Dec 2022.
 - [Scaling Rectified Flow Transformers for High-Resolution Image Synthesis (SD3)](https://arxiv.org/abs/2403.03206): Esser et al., Mar 2024.
 - [Introducing 4o Image Generation](https://openai.com/index/introducing-4o-image-generation/): OpenAI, Mar 2025.
+- [Announcing Black Forest Labs (FLUX.1)](https://bfl.ai/announcing-black-forest-labs/): Black Forest Labs, Aug 2024.
 
 **Video**
 - [Video generation models as world simulators (Sora)](https://openai.com/index/video-generation-models-as-world-simulators/): OpenAI, Feb 2024.
@@ -627,11 +630,13 @@ Only what courts or official sources have stated:
 - [Emerging Properties in Unified Multimodal Pretraining (BAGEL)](https://arxiv.org/abs/2505.14683): ByteDance Seed, May 2025.
 - [HunyuanImage 3.0 Technical Report](https://arxiv.org/abs/2509.23951): Tencent, Sep 2025.
 - [Emu3.5: Native Multimodal Models are World Learners](https://arxiv.org/abs/2510.26583): BAAI, Oct 2025.
-- [Self-Flow](https://arxiv.org/abs/2603.06507): Black Forest Labs, Mar 2026.
+- [Self-Flow](https://arxiv.org/abs/2603.06507): Chefer, Esser, Rombach et al., Mar 2026 (BFL's method per VentureBeat).
 
 **Where it is now**
 - [Artificial Analysis text-to-video arena](https://artificialanalysis.ai/video/leaderboard/text-to-video) and [text-to-image arena](https://artificialanalysis.ai/embed/text-to-image-leaderboard/leaderboard/text-to-image) ([open weights view](https://artificialanalysis.ai/image/leaderboard/text-to-image?open-weights=true)): read Dec 9, 2026.
 - [Introducing Gemini Omni](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-omni/): Google, May 2026.
+- [Gemini Omni 1.2 Flash](https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/): Google, Nov 2026.
+- [Introducing gpt-image-2](https://community.openai.com/t/introducing-gpt-image-2-available-today-in-the-api-and-codex/1379479): OpenAI developer forum, Apr 2026.
 - [Nano Banana 2](https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/): Google, Feb 2026.
 - [Seedance 2.0 Official Launch](https://seed.bytedance.com/en/blog/seedance-2-0-official-launch): ByteDance Seed, Feb 2026.
 - [Introducing Images 2.6](https://openai.com/ja-JP/index/introducing-images-2-6/): OpenAI, Nov 2026 (Japanese page).
@@ -643,7 +648,7 @@ Only what courts or official sources have stated:
 **Evaluation and provenance**
 - [GANs Trained by a Two Time-Scale Update Rule (FID)](https://arxiv.org/abs/1706.08500): Heusel et al., Jun 2017.
 - [CLIPScore](https://arxiv.org/abs/2104.08718): Hessel et al., Apr 2021.
-- [SynthID Detector](https://blog.google/technology/ai/google-synthid-ai-content-detector/): Google, 2025.
+- [SynthID Detector](https://blog.google/technology/ai/google-synthid-ai-content-detector/): Google, May 2025.
 - [Getty Images v Stability AI case tracker](https://cms.law/en/int/publication/artificial-intelligence-and-copyright-case-tracker/united-kingdom-getty-images-us-inc-ors-v-stability-ai-ltd): CMS law firm (secondary).
 
 ## ***Related Notes***
