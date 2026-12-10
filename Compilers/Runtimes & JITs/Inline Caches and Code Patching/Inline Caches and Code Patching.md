@@ -355,7 +355,7 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 
 ### Writing Code Under W^X
 
-*Every patch is a write to code. Runtimes use one of three tricks to write without ever having a page that is writable and executable to the same thread at the same time.*
+*Every patch is a write to code. Runtimes use one of three tricks to write without ever having a page that is writable and executable to the same thread at the same time. The full comparison, with the threat model and JIT spraying, is in [[JIT Code Memory Protection]].*
 
 | Approach | How it works | Cost | Used by |
 |---|---|---|---|
@@ -470,3 +470,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Monomorphization]] — The ahead-of-time cousin of a monomorphic site: one compiled copy per concrete type, decided at compile time.
 - [[Free-Threaded CPython]] — Thread-local bytecode: each thread specializes its own copy so no thread runs a half-written cache.
 - [[Code Cache Management]] — The executable memory that patched code and IC stubs live in, and how it is freed.
+- [[JIT Code Memory Protection]] — The W^X schemes every patch goes through, why browsers dropped the mprotect flip, and JIT spraying.

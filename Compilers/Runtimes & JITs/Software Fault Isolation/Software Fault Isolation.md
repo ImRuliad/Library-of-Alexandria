@@ -569,3 +569,4 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Capture Checking and Capabilities]] — Least authority by types instead of by sandbox: object capabilities and Scala's safe mode for agent-written code.
 - [[Capability-Safe Code for AI Agents]] — The same least-authority idea at the API level: isolates and bindings for agent-written code.
 - [[Spectre Mitigations in Compilers]] — Index masking, speculative load hardening and retpolines as compilers emit them, and why browsers moved to process isolation.
+- [[JIT Code Memory Protection]] — Per-thread write windows into JIT code and V8's validation of what goes through them.
