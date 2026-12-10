@@ -19,7 +19,7 @@ sources:
   - https://developer.nvidia.com/docs/drive/drive-os/7.2.5/public/drive-os-migration-guide/cudart_changes.html
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -59,7 +59,7 @@ updated: 2026-11-29
 ---
 *A GPU can finish a small kernel faster than the CPU can launch the next one. When a workload is a long chain of small kernels, the CPU's launch path becomes the bottleneck and the GPU sits idle between kernels.*
 
-Each kernel launch goes through the CUDA runtime and driver on the CPU: validate arguments, build a launch descriptor, write it into a command queue the GPU reads, and possibly synchronize. That costs a few microseconds per launch. NVIDIA's deep-learning CUDA Graph guide assumes 1 to 5 µs saved per kernel ([NVIDIA DL CUDA Graph guide](https://docs.nvidia.com/dl-cuda-graph/cuda-graph-basics/quantitative-benefits.html)).
+Each kernel launch goes through the CUDA runtime and driver on the CPU: validate arguments, build a launch descriptor, write it into a command queue the GPU reads, and possibly synchronize. That costs a few microseconds per launch ([[Kernel Launch Internals and Launch Overhead]] follows each step). NVIDIA's deep-learning CUDA Graph guide assumes 1 to 5 µs saved per kernel ([NVIDIA DL CUDA Graph guide](https://docs.nvidia.com/dl-cuda-graph/cuda-graph-basics/quantitative-benefits.html)).
 
 That is negligible for a 10 ms GEMM. It is not negligible when:
 
@@ -336,3 +336,4 @@ Open problems:
 - [[Grammar-Constrained Decoding Kernels]] — Grammar mask work as a captured `cudaLaunchHostFunc` callback inside a one-model speculative-decoding graph.
 - [[LLM Serving Frontend Overheads on the Host]] — The rest of the per-step host work in LLM serving that graphs alone don't remove.
 - [[GPU-Resident Control Loops]] — A WHILE node that never ends: graphs as CPU-free control loops.
+- [[Kernel Launch Internals and Launch Overhead]] — The per-launch driver and GPU work that graphs pay once.

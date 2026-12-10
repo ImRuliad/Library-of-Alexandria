@@ -247,7 +247,7 @@ The reading: about 10% faster than global memory when the warp agrees on an addr
 
 ### Kernel Parameters Live in Constant Banks
 
-When you launch `kernel<<<grid, block>>>(a, b, c, n)`, the arguments do not travel in registers. The driver writes them into **constant bank 0**, alongside launch geometry such as `blockDim`, and records the bank's address in the launch descriptor (the QMD) it hands to the GPU ([Doubleword, Jun 2026](https://blog.doubleword.ai/what-happens-when-you-run-a-cuda-kernel)). In that post's `sm_89` (RTX 4090) disassembly, `blockDim.x` sits at `c[0x0][0x0]` and the four arguments at `c[0x0][0x160]` through `c[0x0][0x178]`. The exact offsets are an ABI detail that changes between architectures.
+When you launch `kernel<<<grid, block>>>(a, b, c, n)`, the arguments do not travel in registers. The driver writes them into **constant bank 0**, alongside launch geometry such as `blockDim`, and records the bank's address in the launch descriptor (the QMD) it hands to the GPU ([Doubleword, Jun 2026](https://blog.doubleword.ai/what-happens-when-you-run-a-cuda-kernel)). In that post's `sm_89` (RTX 4090) disassembly, `blockDim.x` sits at `c[0x0][0x0]` and the four arguments at `c[0x0][0x160]` through `c[0x0][0x178]`. The exact offsets are an ABI detail that changes between architectures. The rest of what the driver writes per launch, and what parameter size does to launch latency, is in [[Kernel Launch Internals and Launch Overhead]].
 
 Two consequences:
 
@@ -380,3 +380,4 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — Why read-only-per-kernel data needs no coherence.
 - [[Read-Only Data Cache and Load Cache Hints]] — The other read-only path, for per-thread indices, and cache hints.
 - [[Uniform Registers and the Uniform Datapath]] — Where `ULDC` and Blackwell's `LDCU` put warp-uniform constants.
+- [[Kernel Launch Internals and Launch Overhead]] — How arguments reach constant bank 0 on each launch, and what parameter size costs.

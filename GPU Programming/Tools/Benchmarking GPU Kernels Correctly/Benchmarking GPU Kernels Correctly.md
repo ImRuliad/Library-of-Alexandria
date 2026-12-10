@@ -445,3 +445,4 @@ None of these is exotic, and single rows already move results by double digits: 
 - [[GPU Microbenchmarking]] — Measuring the hardware itself (latencies, cache geometry, instruction rates) rather than a kernel.
 - [[Correctness Checking for Generated Kernels]] — Tolerances, hidden inputs, isolation and physics floors for the correctness gate in front of every timing.
 - [[HPCG and HPG-MxP Optimization]] — A system benchmark whose rules (counted setup time, iteration penalty, validation tests) show how to keep optimizations honest.
+- [[Kernel Launch Internals and Launch Overhead]] — Measuring launch overhead itself, and lazy loading's first-call cost.

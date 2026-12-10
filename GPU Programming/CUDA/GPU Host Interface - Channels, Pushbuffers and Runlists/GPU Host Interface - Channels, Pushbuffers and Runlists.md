@@ -35,7 +35,7 @@ sources:
   - https://learn.microsoft.com/windows-hardware/drivers/display/user-mode-work-submission
   - https://arxiv.org/pdf/2611.25091
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -100,7 +100,7 @@ When those rules and your mental model disagree you get surprises:
 
 The host interface is the GPU's equivalent of a NIC's or an NVMe drive's submission queues ([[Kernel Bypass Networking]], [[NVMe and User-Space Storage]], [[io_uring]]): memory-mapped rings, a doorbell write, and a device that pulls work by DMA. It decides:
 
-- **Launch overhead.** Because submission is a few memory writes plus a doorbell, it needs no system call; the rest of the cost is in the CUDA driver building commands ([[CUDA Graphs]] exist to cut that).
+- **Launch overhead.** Because submission is a few memory writes plus a doorbell, it needs no system call; the rest of the cost is in the CUDA driver building commands ([[CUDA Graphs]] exist to cut that; [[Kernel Launch Internals and Launch Overhead]] breaks the cost down).
 - **Concurrency.** Streams can only overlap if their work sits in different channels and the scheduler is looking at them.
 - **Isolation and sharing.** Time-slicing, MPS and [[MIG and MPS - Sharing a GPU|MIG]] are all statements about channels, TSGs and runlists.
 - **Real-time behaviour.** Every published real-time GPU scheduler either edits the runlist or works around it ([[Software GPU Schedulers for Multi-Tenant Inference]]).
@@ -283,7 +283,7 @@ Semaphore acquires are how cross-stream dependencies are enforced in hardware: a
 
 ### How a Kernel Launch Becomes Methods
 
-For a compute launch the driver does not pack the grid into the pushbuffer directly. It writes a descriptor to memory, which Bakita and Anderson call the **TMD** (task metadata descriptor; open-source code calls it the QMD), and pushes methods to the compute class that point the engine at it. The TMD holds the grid and block shape, shared-memory size, entry point and "a field that specifies which TPCs the hardware may run the kernel on" ([ECRTS 2025](https://www.cs.unc.edu/~jbakita/ecrts25.pdf)). Editing that field just before upload is how libsmctrl partitions SMs without driver changes, the same lever [[Green Contexts and SM Partitioning|green contexts]] now expose officially.
+For a compute launch the driver does not pack the grid into the pushbuffer directly. It writes a descriptor to memory, which Bakita and Anderson call the **TMD** (task metadata descriptor; open-source code calls it the QMD), and pushes methods to the compute class that point the engine at it. The TMD holds the grid and block shape, shared-memory size, entry point and "a field that specifies which TPCs the hardware may run the kernel on" ([ECRTS 2025](https://www.cs.unc.edu/~jbakita/ecrts25.pdf)). Editing that field just before upload is how libsmctrl partitions SMs without driver changes, the same lever [[Green Contexts and SM Partitioning|green contexts]] now expose officially. [[Kernel Launch Internals and Launch Overhead]] walks one launch through the descriptor's fields and the constant bank that holds its arguments.
 
 ```c
 // What submission looks like from user space, simplified.
@@ -524,3 +524,4 @@ AMD's kernel docs name the problem NVIDIA hides: when queues outnumber hardware 
 - [[io_uring]] — Shared rings between user space and the kernel.
 - [[Rust in the Linux Kernel]] — Where Nova fits.
 - [[CPU Scheduling]] — Time slices and round-robin on the CPU side.
+- [[Kernel Launch Internals and Launch Overhead]] — What one launch writes into the channel: the QMD, constant bank 0, and what each costs.

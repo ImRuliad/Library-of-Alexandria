@@ -18,7 +18,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
   - https://docs.pytorch.org/devlogs/eager/2026-09-29-cross-stream-memory-without-record-stream/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -380,3 +380,4 @@ Open problems:
 - [[Benchmarking GPU Kernels Correctly]] — What event timing brackets, and cold caches, clocks and launch gaps.
 - [[Green Contexts and SM Partitioning]] — Streams bound to a fixed set of SMs, beyond what priorities can do.
 - [[GPU Preemption and Time-Slicing]] — Preemption between contexts, which priorities do not give you.
+- [[Kernel Launch Internals and Launch Overhead]] — What a launch into a stream costs, the launch queue and `CUDA_DEVICE_MAX_CONNECTIONS`.

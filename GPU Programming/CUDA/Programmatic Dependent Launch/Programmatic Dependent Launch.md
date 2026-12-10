@@ -30,7 +30,7 @@ sources:
   - https://github.com/NVIDIA/cccl/releases
   - https://developer.nvidia.com/blog/constant-time-launch-for-straight-line-cuda-graphs-and-other-performance-enhancements
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -394,3 +394,4 @@ Open problems:
 - [[LLM Serving]] — The decode loop where PDL matters most.
 - [[Green Contexts and SM Partitioning]] — Reserving SMs for latency-critical kernels instead of overlapping them.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Taking the CPU off the launch path entirely, at microseconds per device launch.
+- [[Kernel Launch Internals and Launch Overhead]] — The launch path PDL shortens, and `cudaLaunchKernelEx` attributes.

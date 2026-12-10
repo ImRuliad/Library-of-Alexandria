@@ -90,7 +90,7 @@ flowchart LR
 
 ### Launch Overhead
 
-Every kernel launch also costs CPU and driver time. Hazy Research measured about 2.1 µs to launch a dummy kernel on an H100 from a CUDA stream, and about 1.3 µs with [[CUDA Graphs]] ([Hazy Research, May 2025](https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles)). That is negligible for a large matmul but dominant for a small tensor: a Llama-1B forward pass is "a hundred separate kernels", and at batch size 1 each one moves very little data. Horace He's diagnostic: "if you double your batch size but your runtime only increases by 10%, you're likely overhead bound" ([He, 2022](https://horace.io/brrr_intro.html)).
+Every kernel launch also costs CPU and driver time. Hazy Research measured about 2.1 µs to launch a dummy kernel on an H100 from a CUDA stream, and about 1.3 µs with [[CUDA Graphs]] ([Hazy Research, May 2025](https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles)); [[Kernel Launch Internals and Launch Overhead]] covers where that time goes. That is negligible for a large matmul but dominant for a small tensor: a Llama-1B forward pass is "a hundred separate kernels", and at batch size 1 each one moves very little data. Horace He's diagnostic: "if you double your batch size but your runtime only increases by 10%, you're likely overhead bound" ([He, 2022](https://horace.io/brrr_intro.html)).
 
 ## ***Foundations***
 ---
@@ -355,3 +355,4 @@ Open problems:
 - [[Krylov Solvers on GPUs]] — Fusing vector updates with reductions in conjugate gradient, from six-plus kernels per iteration to two.
 - [[Query Compilation and JIT on GPUs]] — Fusion decided per SQL query at runtime, and what the compile costs.
 - [[GNN Message-Passing Kernels]] — Fusing message and reduce so per-edge GNN messages never reach HBM, and SDDMM-softmax-SpMM in one kernel.
+- [[Kernel Launch Internals and Launch Overhead]] — The fixed per-launch cost that fusion removes.
