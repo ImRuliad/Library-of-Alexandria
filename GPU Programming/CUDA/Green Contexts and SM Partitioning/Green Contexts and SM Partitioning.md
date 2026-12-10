@@ -29,7 +29,7 @@ sources:
   - https://docs.nvidia.com/holoscan/archive/4.2.0/api/cpp/classholoscan_1_1cudagreencontextpool.html
   - https://arxiv.org/abs/2412.19437
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -347,7 +347,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 - **CUDA 13.5 (Nov 4, 2026).** Localized partitions previously used only the guaranteed SM count per domain, leaving extra SMs outside; the new supplemental-SMs flag adds them, and discovery mode reports each partition's size so the application can split work unevenly. MPS SM partitions can now lend idle SMs (`--shareable=true`) and borrow beyond their base (`--max-chunks`) ([NVIDIA](https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/)).
 - **Multi-die is the new frontier.** The Scitix B300 study (Nov 2026) is the first public characterization of locality domains: big wins for GEMMs on resident weights and SM-issued collectives, losses for bandwidth-bound streaming, and an allocation-overhead bug they patched for about 7x faster 1 GiB `cuMemCreate` ([arXiv 2611.07535](https://arxiv.org/abs/2611.07535)).
 - **MoE overlap.** GC-MoE (Alibaba, Nov 2026) puts expert-parallel dispatch and FP8xFP4 grouped GEMM in two green contexts inside one CUDA Graph and beats DeepGEMM's Mega MoE at all 54 measured points on H20 and B300 (mean 1.19x on H20, 1.11x on B300) ([arXiv 2611.04222](https://arxiv.org/abs/2611.04222)). See [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]], [[Grouped GEMM and Ragged Batches]] and [[Megakernels]].
-- **Prefill/decode on one GPU.** SGLang ships PD-Multiplexing behind `--enable-pdmux` with a YAML file of `[prefill_sm, decode_sm, decode_bs_threshold]` splits that must sum to the GPU's SM count (the example targets a 132-SM H200) ([SGLang docs](https://docs.sglang.ai/advanced_features/pd_multiplexing.html)). The original work reported up to 3.06x goodput over chunked prefill on 8x A100 ([LMSYS](https://lmsys.org/blog/2025-09-28-pdmux)). Nexus (2025) pre-creates every partition layout at startup and switches between them with hysteresis, reporting up to 2.2x throughput over vLLM on L20 GPUs ([arXiv 2507.06608](https://arxiv.org/abs/2507.06608)). See [[LLM Serving]].
+- **Prefill/decode on one GPU.** SGLang ships PD-Multiplexing behind `--enable-pdmux` with a YAML file of `[prefill_sm, decode_sm, decode_bs_threshold]` splits that must sum to the GPU's SM count (the example targets a 132-SM H200) ([SGLang docs](https://docs.sglang.ai/advanced_features/pd_multiplexing.html)). The original work reported up to 3.06x goodput over chunked prefill on 8x A100 ([LMSYS](https://lmsys.org/blog/2025-09-28-pdmux)). Nexus (2025) pre-creates every partition layout at startup and switches between them with hysteresis, reporting up to 2.2x throughput over vLLM on L20 GPUs ([arXiv 2507.06608](https://arxiv.org/abs/2507.06608)). PD-Multiplexing was published at ASPLOS 2026 under the name MuxWise ([arXiv 2504.14489v3](https://arxiv.org/html/2504.14489v3)). See [[Prefill-Decode Multiplexing on One GPU]] and [[LLM Serving]].
 - **Libraries and frameworks.** FlashInfer ships a `green_ctx` module with `split_device_green_ctx` and `split_device_green_ctx_by_sm_count` for splitting a device from Python ([FlashInfer docs](https://docs.flashinfer.ai/api/green_ctx.html)); NVIDIA Holoscan has a `CudaGreenContextPool` resource with `sms_per_partition` and a default partition for sensor-processing operators ([Holoscan 4.2](https://docs.nvidia.com/holoscan/archive/4.2.0/api/cpp/classholoscan_1_1cudagreencontextpool.html)); and cuda.core 1.1 (CUDA 13.4) expanded green-context work-queue configuration from Python ([NVIDIA](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/); [[Numba and CuPy]]).
 
 ## ***Trade-offs & Open Problems***
@@ -403,6 +403,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 - [[Multi-GPU Communication - NVLink and NCCL]] — Communication kernels that benefit from reserved, die-local SMs.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Verifying which partition each kernel ran in.
 - [[Numba and CuPy]] — Python access through cuda.core.
+- [[Prefill-Decode Multiplexing on One GPU]] — The serving design built on green contexts: latency models, contention margins, layer-wise prefill.
 - [[LLM Serving]] — Prefill/decode multiplexing on one GPU.
 - [[Mixture of Experts]] — The models behind dispatch/GEMM overlap.
 - [[GPU Preemption and Time-Slicing]] — Preempting instead of reserving SMs.

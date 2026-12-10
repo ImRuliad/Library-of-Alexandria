@@ -287,3 +287,4 @@ Open problems:
 - [[Quantization]] — FP8 and FP4 caches shrink what must cross the network.
 - [[Hybrid Attention]] — Recurrent state changes what a transfer and a prefix match mean.
 - [[AI Accelerators]] — NVLink, RDMA and rack-scale domains decide whether the transfer is cheap.
+- [[Prefill-Decode Multiplexing on One GPU]] — Splitting one GPU's SMs between the phases instead of separate pools.

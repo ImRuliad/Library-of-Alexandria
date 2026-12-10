@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/pdf/2611.25091
   - https://gitee.com/openeuler/xsched
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -314,7 +314,7 @@ LLM inference changes the problem in three ways ([[LLM Serving]], [[KV Cache]]):
 - **Memory, not compute, runs out first.** Weights plus KV cache fill HBM, so co-located models compete for bytes before SMs. Demand paging through [[Unified Memory]] thrashes (MSched's 78x slowdown); MSched instead predicts each kernel's working set from its launch arguments and migrates pages at the context switch, approximating Belady's optimal eviction ([MSched](https://arxiv.org/html/2512.24637v2); [[Virtual Memory and Paging]]).
 - **Many models, bursty demand.** Prism's production traces show groups of models becoming active together. Its kvcached driver reserves a large virtual address space per engine and maps physical pages on demand at 2 MB granularity through the CUDA virtual memory APIs, so idle models give memory back and hot ones grow; that single mechanism covers both temporal sharing (swap weights in) and spatial sharing (shrink KV reservations). Model activation takes 0.7 s for 1B to 8B models and 1.5 s for over 70B ([Prism](https://arxiv.org/html/2505.04021v3); [[PagedAttention]]).
 
-SM-level sharing between the prefill and decode phases of one model (MuxServe, PD-Multiplexing with green contexts) is covered in [[MIG and MPS - Sharing a GPU]] and [[Green Contexts and SM Partitioning]].
+SM-level sharing between the prefill and decode phases of one model (MuxServe, PD-Multiplexing with green contexts) is covered in [[Prefill-Decode Multiplexing on One GPU]], [[MIG and MPS - Sharing a GPU]] and [[Green Contexts and SM Partitioning]].
 
 ### What Defeats Slicing
 
@@ -381,6 +381,7 @@ LithOS lists "cooperative and persistent kernels can't be sliced" as a limitatio
 - [[GPU Preemption and Time-Slicing]] — The hardware time-slicer, context-switch costs and the first comparison of software preemption.
 - [[MIG and MPS - Sharing a GPU]] — The sharing modes these schedulers sit on top of.
 - [[Green Contexts and SM Partitioning]] — Static SM reservation inside one process.
+- [[Prefill-Decode Multiplexing on One GPU]] — SM sharing between one model's prefill and decode phases.
 - [[GPU-Resident Task Schedulers]] — Scheduling inside one kernel, rather than between tenants.
 - [[Streams, Events and Async Execution]] — Stream priorities, which never preempt.
 - [[Persistent Kernels and Stream-K]] — Persistent grids and Cluster Launch Control as cooperative yield.

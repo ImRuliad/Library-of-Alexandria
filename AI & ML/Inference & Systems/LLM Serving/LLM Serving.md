@@ -397,3 +397,4 @@ Open problems:
 - [[Context Engineering and Agent Memory]] — The client side of prefix caching: how agents lay out prompts to hit the cache.
 - [[Agent-Level Scheduling for LLM Workloads]] — Scheduling and caching whole agent programs across tool calls instead of single requests.
 - [[KV Cache Serving as a Distributed Cache]] — Prefix caches as a distributed cache: index consistency, routing cost functions, pool design and admission.
+- [[Prefill-Decode Multiplexing on One GPU]] — Running prefill and decode at once on separate SM groups of one GPU.
