@@ -393,3 +393,4 @@ Trends worth naming:
 - [[Roofline Model and Arithmetic Intensity]] — Why a GNN step is bandwidth-bound.
 - [[Dynamic and Streaming Graphs on GPUs]] — Graphs that change between batches; streaming temporal GNN serving recomputes only nodes near new edges.
 - [[GNN Message-Passing Kernels]] — The SpMM and SDDMM kernels that consume each sampled mini-batch.
+- [[Embedding Tables and Recommender Data Loading on GPUs]] — The dense-ID cousin: sharded recommender embedding tables, HBM caches and GPU hash tables.

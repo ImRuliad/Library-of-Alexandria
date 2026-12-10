@@ -485,3 +485,4 @@ Open problems:
 - [[GPU String Processing]] — Sorting and grouping on string keys: dictionary codes and prefix extraction.
 - [[Distributed GPU Shuffles]] — Hash and radix partitioning across GPUs before a distributed join.
 - [[Dynamic and Streaming Graphs on GPUs]] — One slab hash per vertex as a dynamic adjacency list, and radix-sorted update batches.
+- [[Embedding Tables and Recommender Data Loading on GPUs]] — HierarchicalKV and zero-collision hash tables as recommender embedding storage; deduplicating IDs before sparse updates.

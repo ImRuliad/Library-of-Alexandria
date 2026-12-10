@@ -470,3 +470,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Sparse Triangular Solve Kernels]] — SpTRSV in depth: level sets, sync-free counters, blocking, supernodes, SpSM and multi-GPU.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Coloring and independent sets on the sparsity graph, for parallel smoothers and AMG coarsening.
 - [[GNN Message-Passing Kernels]] — GNN aggregation as generalized SpMM and edge scores as SDDMM on power-law graphs, fused attention and relational layers.
+- [[Embedding Tables and Recommender Data Loading on GPUs]] — An embedding-bag lookup is a sparse-times-dense product done as a gather and sum.
