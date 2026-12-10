@@ -21,6 +21,7 @@ sources:
   - https://arxiv.org/pdf/1604.03226
   - http://www.vldb.org/pvldb/vol10/p2025-qin.pdf
   - https://arxiv.org/pdf/2010.06760
+  - https://15721.courses.cs.cmu.edu/spring2018/notes/12-logging.pdf
   - https://docs.voltactivedata.com/UsingVoltDB/ChapCmdLog.php
   - https://docs.voltactivedata.com/UsingVoltDB/CmdLogConfig.php
   - https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
@@ -133,7 +134,7 @@ timeline
 
 - **1984.** DeWitt, Katz, Olken, Shapiro, Stonebraker and Wood laid out group commit, pre-committed transactions, background checkpoints, and a battery-backed "stable portion" of memory for the log tail, where "transactions commit as soon as they write their commit records into the in-memory log" ([DeWitt et al.](https://15721.courses.cs.cmu.edu/spring2019/papers/01-inmemory/p1-dewitt.pdf)).
 - **2011, HyPer.** Kemper and Neumann used `fork()` to take transaction-consistent copy-on-write snapshots (7 ms to 344 ms to fork 0.4 GB to 41 GB databases) and paired them with "logical redo logging" of stored-procedure parameters ([HyPer](https://cs.uwaterloo.ca/~david/cs848/papers/HyPer:%20A%20Hybrid%20OLTP%20and%20OLAP%20Main%20Memory%20Database%20System%20Based%20on%20Virtual%20Memory%20Snapshots.pdf)).
-- **2012, the VoltDB study.** Nirmesh Malviya's MIT thesis, advised by Samuel Madden and Michael Stonebraker, measured command logging against ARIES-style logging inside VoltDB and argued that slower recovery matters less because failures are rare and replication hides single-node failures ([thesis](https://dspace.mit.edu/handle/1721.1/75716)). The work was later published as "Rethinking Main Memory OLTP Recovery" (ICDE 2014).
+- **2012, the VoltDB study.** Nirmesh Malviya's MIT thesis, advised by Samuel Madden and Michael Stonebraker, measured command logging against ARIES-style logging inside VoltDB and argued that slower recovery matters less because failures are rare and replication hides single-node failures ([thesis](https://dspace.mit.edu/handle/1721.1/75716)). The work was published as "Rethinking Main Memory OLTP Recovery" by Malviya, Weisberg, Madden and Stonebraker at ICDE 2014 ([CMU 15-721 notes](https://15721.courses.cs.cmu.edu/spring2018/notes/12-logging.pdf)).
 - **2013, Hekaton and Silo.** SQL Server's in-memory engine logged one redo record per transaction at commit and cut log output by 57% in an update test ([Hekaton](https://web.eecs.umich.edu/~mozafari/fall2015/eecs584/papers/hekaton.pdf)). Silo introduced 40 ms epochs as the unit of durability and spread value logging over several logger threads ([Silo, SOSP 2013](https://people.csail.mit.edu/stephentu/papers/silo.pdf)).
 - **2014, SiloR.** Added fuzzy checkpoints and parallel recovery, at about 1.06 to 1.08 seconds of recovery per gigabyte of database ([SiloR](https://faculty.cc.gatech.edu/~jarulraj/courses/4420-s19/papers/12-logging/zheng-osdi14.pdf)).
 - **2016 and 2017, fixing command-log recovery.** Adaptive logging chose per transaction between command and value records to speed up cluster recovery ([Yao et al., SIGMOD 2016](https://www.comp.nus.edu.sg/~ooibc/alogging-sigmod16.pdf)); PACMAN parallelized command-log replay ([Wu et al., SIGMOD 2017](https://arxiv.org/pdf/1604.03226)); Qin, Brown and Goel replayed shipped transaction inputs concurrently on backups ([PVLDB 10](http://www.vldb.org/pvldb/vol10/p2025-qin.pdf)).
@@ -153,7 +154,7 @@ Three requirements follow ([Malviya](https://dspace.mit.edu/bitstream/handle/172
 
 1. **A transaction-consistent starting point.** Replay must begin from a snapshot with no uncommitted data, because re-running a command on top of half of another transaction's effects would produce something that never existed.
 2. **The original order.** Replaying the log in serial order must reproduce the pre-crash commit order. The thesis assumes strict two-phase locking for this, and notes that under snapshot isolation the commit order need not match the equivalent serial order, which it leaves open.
-3. **Equivalent re-execution.** Each command must produce the same writes again. This is the same property [[Deterministic Transactions]] rely on to replicate only inputs.
+3. **Equivalent re-execution.** Each command must produce the same writes again. CMU's 15-721 notes put it as: "Command logging also only works if the DBMS uses a deterministic concurrency control scheme" ([CMU 15-721](https://15721.courses.cs.cmu.edu/spring2018/notes/12-logging.pdf)). This is the same property [[Deterministic Transactions]] rely on to replicate only inputs.
 
 Costs and benefits measured by Malviya, with the same group-commit interval for both schemes:
 
@@ -316,6 +317,9 @@ Open problems:
 - [Fast Failure Recovery for Main-Memory DBMSs on Multicores](https://arxiv.org/pdf/1604.03226): Wu, Guo, Chan and Tan, SIGMOD 2017 (PACMAN).
 - [Scalable Replay-Based Replication for Fast Databases](http://www.vldb.org/pvldb/vol10/p2025-qin.pdf): Qin, Brown and Goel, PVLDB 10, 2017.
 - [Taurus: Lightweight Parallel Logging for In-Memory Database Management Systems](https://arxiv.org/pdf/2010.06760): Xia, Yu, Pavlo and Devadas, PVLDB 14 (extended version).
+
+**Courses**
+- [CMU 15-721 Logging and Recovery notes](https://15721.courses.cs.cmu.edu/spring2018/notes/12-logging.pdf): Andy Pavlo's advanced database course, spring 2018. Physical, logical and command logging; SiloR.
 
 **Systems documentation**
 - [Volt Active Data: Command Logging and Recovery](https://docs.voltactivedata.com/UsingVoltDB/ChapCmdLog.php) and [Configuring Command Logging for Optimal Performance](https://docs.voltactivedata.com/UsingVoltDB/CmdLogConfig.php).
