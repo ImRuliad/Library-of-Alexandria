@@ -445,3 +445,4 @@ Open problems:
 - [[Online Schema Change]] — The full F1 protocol for index builds and other DDL, plus MySQL and Postgres online DDL tools.
 - [[Drift Detection for Derived Data]] — Checking an index against its table in both directions: missing entries and orphans.
 - [[Actor-Oriented Databases]] — Indexing actors by their state in Orleans, kept consistent by an idempotent workflow instead of transactions.
+- [[Learned Indexes]] — Replacing B-tree structure with models of the key distribution, and why updates are where that breaks.

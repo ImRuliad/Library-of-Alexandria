@@ -243,7 +243,7 @@ flowchart TD
 
 - **Key range check:** each file's smallest and largest key are kept in memory, so files that can't hold the key are skipped ([SlateDB design overview](https://slatedb.io/docs/design/overview/)). In leveled compaction, at most one file per level past L0 qualifies.
 - **[[Bloom and Range Filters|Bloom filters]]:** a compact bitmap per file (or per block) that answers "definitely not here" or "maybe here." Bigtable added them so that "most lookups for non-existent rows or columns do not need to touch disk" ([Bigtable, §6](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf)).
-- **Fence pointers:** the in-memory index of each file's blocks, storing the first key of each block, so a lookup reads exactly one block per file it checks ([Dayan et al., SIGMOD 2017](https://cs-people.bu.edu/mathan/publications/sigmod17-dayan.pdf)).
+- **Fence pointers:** the in-memory index of each file's blocks, storing the first key of each block, so a lookup reads exactly one block per file it checks ([Dayan et al., SIGMOD 2017](https://cs-people.bu.edu/mathan/publications/sigmod17-dayan.pdf)). Because files are immutable, a small learned model can replace this table; see [[Learned Indexes]] (Bourbon, Bigtable, a 2026 RocksDB study).
 - **Block cache:** recently read blocks stay in memory. Bigtable had both a block cache of SSTable blocks and a higher-level cache of key-value pairs ([Bigtable, §6](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf)).
 - **Range scans** can't use Bloom filters (range filters like SuRF and Rosetta can; see [[Bloom and Range Filters]]). They open an iterator on every level and merge them, so scan cost grows with the number of sorted runs.
 
@@ -538,3 +538,4 @@ Open problems worth tracking:
 - [[Databases on Object Storage]] — SlateDB, turbopuffer and Lakebase compared: commit points, caches and GC on object storage.
 - [[Multi-Tenant Storage QoS]] — Charging tenants for the flush and compaction IO their writes cause (Libra), and CockroachDB's write tokens from L0 health.
 - [[Database Admission Control]] — Admitting writes at the rate level 0 can be compacted, and the other admission queues around it.
+- [[Learned Indexes]] — Per-file learned models in place of fence pointers, and which files live long enough to be worth learning.

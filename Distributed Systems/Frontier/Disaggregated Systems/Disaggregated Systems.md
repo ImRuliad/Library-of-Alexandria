@@ -495,3 +495,4 @@ Open problems worth tracking:
 - [[RDMA and Datacenter Transports]] — One-sided versus RPC designs (FaRM, FaSST, eRPC, Mu) and the lossy multipath transports under them.
 - [[Serverless Databases]] — What the compute/storage split buys: in-place autoscaling, scale to zero and branching.
 - [[KV Cache Serving as a Distributed Cache]] — The pooled KV tier as a page server: Mooncake Store, tiers, and cache-aware routing across engines.
+- [[Learned Indexes]] — Client-side models that compute where a key lives in remote memory (XStore, ROLEX), saving RDMA round trips.

@@ -423,3 +423,4 @@ Two loose ends follow from the example:
 - [[Erasure Coding]] — Terark-DS stores value files with 4:2 erasure coding.
 - [[Lakehouse Table Formats]] — Paimon, Iceberg and Delta compaction jobs, and why they race with writers.
 - [[Cloud-Native Database Storage]] — Page servers that do background merge work near the data, and pushdown into page stores.
+- [[Learned Indexes]] — Learned per-file indexes in LSMs and learned key-value stores on disaggregated memory (ROLEX).
