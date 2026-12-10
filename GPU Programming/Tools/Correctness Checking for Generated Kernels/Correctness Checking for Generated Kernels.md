@@ -140,7 +140,7 @@ This worst case grows with $n$ and is very pessimistic. Higham and Mary showed t
 
 $$|\hat{s} - s| \le \tilde{\gamma}_n(\lambda) \sum_i |x_i y_i|, \qquad \tilde{\gamma}_n(\lambda) \approx \lambda \sqrt{n}\, u$$
 
-In words: typical error grows with the square root of the length, not the length itself, scaled by the gauge. $\lambda$ is a confidence knob; Shi's oracle uses $\lambda = 9$ for intermediates.
+In words: typical error grows with the square root of the length, not the length itself, scaled by the gauge. $\lambda$ is a confidence knob; Shi's oracle uses $\lambda = 9$ for intermediates. The derivations, and where these bounds break, are in [[Rounding-Error Analysis for GPU Kernels]].
 
 #### **Strength Versus Validity**
 
@@ -447,3 +447,4 @@ Open problems:
 - [[Translation Validation]] — The formal alternative to testing, not yet practical for CUDA.
 - [[GPU Memory Model Testing and Verification]] — Testing the hardware's ordering guarantees rather than a kernel's output.
 - [[Floating-Point Error Analysis Tools]] — Tools that compute rounding-error bounds and tolerances automatically (FPTaylor, Satire, Herbie).
+- [[Rounding-Error Analysis for GPU Kernels]] — Where the gamma_n and probabilistic bounds come from, with split-K, FP8 and cancellation worked.

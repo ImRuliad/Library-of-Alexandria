@@ -299,3 +299,4 @@ The OCP published **MX spec v1.1** on Oct 9, 2026 ([OCP v1.1](https://www.openco
 - [[Random Number Generation on GPUs]] — The random bits behind stochastic rounding and Blackwell's `.rs` convert instructions.
 - [[Stochastic Rounding on GPUs]] — Blackwell's `.rs` converts to FP8/FP6/FP4, which tensors get SR, and emulation on older GPUs.
 - [[Lossless Compression of LLM Weights and Activations]] — Why BF16 compresses losslessly to about 70% of its size while FP8 gains little and FP4 nothing.
+- [[Rounding-Error Analysis for GPU Kernels]] — Unit roundoffs per format and what they mean for long sums.

@@ -511,3 +511,4 @@ Open problems:
 - [[Floating-Point Semantics]] — Language rules on reassociation and contraction, and fast-math deleting Kahan.
 - [[Correctly Rounded Math Libraries]] — Correct rounding as the other half of cross-platform reproducibility.
 - [[Collective Communication]] — All-reduce algorithms, where binned operators would ride.
+- [[Rounding-Error Analysis for GPU Kernels]] — The error bounds behind each summation order, derived and applied to GEMMs.

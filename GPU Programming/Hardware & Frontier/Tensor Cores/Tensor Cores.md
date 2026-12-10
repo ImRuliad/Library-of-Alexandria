@@ -401,3 +401,4 @@ Open problems:
 - [[Floating-Point Emulation on Tensor Cores]] — Getting FP64 and FP32 matrix products out of INT8, FP8 and BF16 Tensor Cores.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP64-accurate linear solves from a low-precision Tensor Core LU plus FP64 refinement, and HPL-MxP.
 - [[Stochastic Rounding on GPUs]] — How gradients are rounded into the FP4 and FP8 operands Tensor Cores consume.
+- [[Rounding-Error Analysis for GPU Kernels]] — Error bounds for mixed-precision MMA, input rounding vs accumulation, and FP8 promotion worked.

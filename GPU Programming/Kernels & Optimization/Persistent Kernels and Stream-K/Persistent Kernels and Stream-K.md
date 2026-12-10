@@ -450,3 +450,4 @@ Open problems and pitfalls:
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — The launch-based alternative to pulling work inside a resident grid.
 - [[GPU Deep Packet Inspection]] — Persistent receive-and-match kernels polling a NIC or a DPDK gpudev ring.
 - [[GPU-Resident Control Loops]] — Persistent kernels as never-ending serving and sensor loops that poll for input.
+- [[Rounding-Error Analysis for GPU Kernels]] — How split-K changes each dot product's error bound (it tightens it).
