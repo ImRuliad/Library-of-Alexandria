@@ -250,7 +250,7 @@ A **fast path** on a streaming store decides in about 5 minutes using faults wit
 When an incident is already open, the task is ranking candidates for responders:
 
 - **MagmaScope (ByteDance).** Filters thousands of candidate changes by timing, dependency and text similarity, then has an LLM agent reason over the top candidates. It mines the incident response chat for context and uses an LLM to rewrite inconsistent change descriptions into a standard form ("Change Object Rewrite"). On 55 real emergency incidents it put the root-cause change in the top 5 for 74.7% and the top 10 for 89.8%; it has run in production for over a year ([ICSE 2026](https://conf.researchr.org/details/icse-2026/icse-2026-software-engineering-in-practice/47/MagmaScope-Identifying-Root-Cause-Changes-for-Emergency-Incident-in-Large-Scale-Clou)).
-- **FBDetect (Meta).** For performance regressions too small for any canary, it measures CPU per subroutine from stack samples, which cuts variance 100 to 10,000 times, and attributes a regression by combining recent changes to the regressed code or its callees, text similarity with change descriptions, and correlated metrics. Over one month it suggested root causes for 75 of 217 regressions, 71 of them correct in its top three ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)). Most of its work is filtering: a "went-away" detector alone discards 99.7% of change points.
+- **FBDetect (Meta).** For performance regressions too small for any canary (the full pipeline is in [[Performance Regression Detection]]), it measures CPU per subroutine from stack samples, which cuts variance 100 to 10,000 times, and attributes a regression by combining recent changes to the regressed code or its callees, text similarity with change descriptions, and correlated metrics. Over one month it suggested root causes for 75 of 217 regressions, 71 of them correct in its top three ([FBDetect](https://tangchq74.github.io/FBDetect-SOSP24.pdf)). Most of its work is filtering: a "went-away" detector alone discards 99.7% of change points.
 
 ### Measuring the Whole Loop
 
@@ -332,6 +332,7 @@ A risk gate should move change failure rate down without moving lead time up; a 
 - [[Safe Configuration Rollout]] — Staging, bake times, last known good and emergency paths; the mechanics this note's gates and judges plug into.
 - [[Feature Flag Systems]] — Flags as config changes that need their own risk scoring and staging.
 - [[Fault Injection and Chaos Engineering]] — Canary-versus-control experiments, Kayenta, and why small blast radius means little statistical power.
+- [[Performance Regression Detection]] — Finding tiny, lasting CPU and latency shifts across the fleet and tying them to changes (FBDetect, change-point detection, sequential canaries).
 - [[Health Checking and Capacity Floors]] — The health signals rollouts are judged on, and how they report "healthy" too soon.
 - [[Gray and Fail-Slow Failures]] — Partial and slow failures that canaries and correlation miss.
 - [[Zonal Isolation and Cell-Based Architecture]] — The cells and zones that rollout waves move through.
