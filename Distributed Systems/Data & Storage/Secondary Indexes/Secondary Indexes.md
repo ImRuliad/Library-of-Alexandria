@@ -444,3 +444,4 @@ Open problems:
 - [[Global ID Generation]] — Primary-key choice (sequential, Snowflake, UUIDv4, UUIDv7) and how it shapes index locality and hotspots.
 - [[Online Schema Change]] — The full F1 protocol for index builds and other DDL, plus MySQL and Postgres online DDL tools.
 - [[Drift Detection for Derived Data]] — Checking an index against its table in both directions: missing entries and orphans.
+- [[Actor-Oriented Databases]] — Indexing actors by their state in Orleans, kept consistent by an idempotent workflow instead of transactions.

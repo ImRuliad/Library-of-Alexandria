@@ -327,3 +327,4 @@ Open problems worth tracking:
 - [[Lakehouse Table Formats]] — Optimistic single-table commits on object storage, and why multi-table transactions are still a catalog feature.
 - [[RDMA and Datacenter Transports]] — FaRM's optimistic commit built from one-sided RDMA writes, and FaSST's RPC-based alternative.
 - [[Durable Execution]] — Runtimes that run sagas as ordinary code and guarantee the compensations run after a crash.
+- [[Actor-Oriented Databases]] — 2PL and 2PC adapted to actor state on cloud storage, with early lock release to beat 20 ms storage writes.

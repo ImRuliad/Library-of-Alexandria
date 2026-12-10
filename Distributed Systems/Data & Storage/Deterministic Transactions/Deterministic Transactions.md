@@ -429,3 +429,4 @@ Open problems worth tracking:
 - [[AI-Assisted Protocol Design]] — AI-formalized proof of Accord's safety.
 - [[Deterministic Simulation Testing]] — A different use of determinism: replaying whole systems under test.
 - [[Parallel State Machine Replication]] — The same idea inside one replica: running an agreed log on many cores.
+- [[Actor-Oriented Databases]] — Snapper brings pre-declared, abort-free deterministic transactions to Orleans actors.
