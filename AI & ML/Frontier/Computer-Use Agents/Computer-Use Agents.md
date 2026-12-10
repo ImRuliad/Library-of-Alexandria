@@ -322,7 +322,7 @@ Computer-use agents are slow:
 
 *An agent that reads the web and acts with the user's logins turns every page into a possible attacker. Labs now publish attack success rates, and the numbers have fallen sharply, but every vendor says the problem is not solved.*
 
-**The threat.** Text or images on a page, in an email or in a document can carry instructions. OpenAI's example from its automated red teaming: an email planted in the user's inbox told the agent to send a resignation letter to the user's CEO; when the user later asked for an out-of-office reply, the agent read the email and followed it ([OpenAI, Dec 2025](https://openai.com/index/hardening-atlas-against-prompt-injection/)). This is the screen-level version of tool poisoning in [[Tool Use and MCP]].
+**The threat.** Text or images on a page, in an email or in a document can carry instructions. OpenAI's example from its automated red teaming: an email planted in the user's inbox told the agent to send a resignation letter to the user's CEO; when the user later asked for an out-of-office reply, the agent read the email and followed it ([OpenAI, Dec 2025](https://openai.com/index/hardening-atlas-against-prompt-injection/)). This is the screen-level version of tool poisoning in [[Tool Use and MCP]]; attack classes, defense layers and cross-surface evidence are covered in [[Prompt Injection and Agent Security]].
 
 **Measured attack success, as published:**
 
@@ -422,3 +422,4 @@ What the labs say about the end state: Anthropic, "No browser agent is immune to
 - [[Capability-Safe Code for AI Agents]] — Containing agents that act through code instead of clicks.
 - [[GUI Grounding]] — The perception step on its own: benchmarks, coordinate outputs, zoom search and RL with point-in-box rewards.
 - [[Coding Agents]] — The sibling agent that acts through code and a terminal instead of clicks.
+- [[Prompt Injection and Agent Security]] — The full threat model behind the browser numbers here: attack surfaces, defense layers, adaptive attackers and why robustness differs by surface.

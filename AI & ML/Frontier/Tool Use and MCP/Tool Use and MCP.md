@@ -296,7 +296,7 @@ The defenses that work are architectural rather than clever: treat descriptions 
 | Reliability | pass@1 looks good | pass^k is what users feel | Consistency, not peak skill, limits deployment ([τ-bench](https://arxiv.org/abs/2406.12045)) |
 
 **Open problems:**
-- **Prompt injection through tools** has no general solution. Detectors either miss attacks or flag benign text (one flagged 85.53% of benign descriptions) ([Hu et al.](https://arxiv.org/abs/2610.36108)).
+- **[[Prompt Injection and Agent Security|Prompt injection]] through tools** has no general solution. Detectors either miss attacks or flag benign text (one flagged 85.53% of benign descriptions) ([Hu et al.](https://arxiv.org/abs/2610.36108)).
 - **Tool retrieval quality**: the best published retriever still misses a needed tool in the top ten for more than half of ToolRet queries ([Sattanathan](https://aaif.io/blog/how-to-give-an-agent-8-000-tools-without-loading-8-000-tools)).
 - **Training for tool use** at scale needs realistic environments with real side effects, which are scarce and hard to sandbox; most labs simulate tools ([[RL Environments and Verifiers]]).
 - **Evaluation**: BFCL, τ-bench and successors measure different things; agentic benchmarks age quickly ([[LLM Evaluation and Benchmarks]]).
@@ -356,3 +356,4 @@ The defenses that work are architectural rather than clever: treat descriptions 
 - [[LLM Evaluation and Benchmarks]] — BFCL, τ-bench and agentic evaluation in context.
 - [[Retrieval-Augmented Generation]] — Search as a tool: BM25, embeddings and rerankers behind tool search and agentic retrieval.
 - [[Coding Agents]] — The most deployed tool-using agents: bash, file edits and search in a sandbox.
+- [[Prompt Injection and Agent Security]] — Injection across all agent surfaces, including evidence that tool descriptions and tool outputs need separate testing.

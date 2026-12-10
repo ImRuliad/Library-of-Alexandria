@@ -332,7 +332,7 @@ Vendor leaderboards are not comparable. Mem0 reports 92.5 on LoCoMo and 94.4 on 
 
 #### **Memory as an Attack Surface**
 
-Anything an agent reads can end up in memory, and memory is read back in later sessions with the authority of the agent's own notes. MemoryDojo (Nov 2026) traces poisoned information through 155 multi-session trajectories across five memory systems and finds all five susceptible, with large differences in downstream effect ([Yang et al.](https://arxiv.org/abs/2611.09721)). The practical defences are the boring ones: treat stored text as data rather than instructions, record provenance, validate memory-tool paths so `../` cannot escape the store, and cap and expire entries ([Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)). Codex lets users keep chats that used MCP tools or web search out of memory generation for the same reason ([OpenAI docs](https://learn.chatgpt.com/docs/customization/memories?surface=app)).
+Anything an agent reads can end up in memory, and memory is read back in later sessions with the authority of the agent's own notes. MemoryDojo (Nov 2026) traces poisoned information through 155 multi-session trajectories across five memory systems and finds all five susceptible, with large differences in downstream effect ([Yang et al.](https://arxiv.org/abs/2611.09721)). This is a persistent form of [[Prompt Injection and Agent Security|indirect prompt injection]]. The practical defences are the boring ones: treat stored text as data rather than instructions, record provenance, validate memory-tool paths so `../` cannot escape the store, and cap and expire entries ([Claude docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)). Codex lets users keep chats that used MCP tools or web search out of memory generation for the same reason ([OpenAI docs](https://learn.chatgpt.com/docs/customization/memories?surface=app)).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -405,3 +405,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Video Understanding and Visual Token Compression]] — Optical context compression and its critiques; agentic video as retrieval on demand.
 - [[Retrieval-Augmented Generation]] — Retrievers, embedding models, rerankers and chunking behind retrieval-based memory and just-in-time context.
 - [[Coding Agents]] — Repo context, instruction files, compaction and subagents in coding harnesses.
+- [[Prompt Injection and Agent Security]] — Why anything in the context, memory included, can carry instructions, and the defenses against it.

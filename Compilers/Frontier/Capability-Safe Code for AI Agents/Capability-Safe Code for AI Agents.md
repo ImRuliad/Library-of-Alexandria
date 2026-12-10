@@ -419,5 +419,6 @@ Three trends stand out. First, the boundary approach won on cost: isolates and i
 - [[Linux Security Modules and Landlock]] — Landlock, the unprivileged OS sandbox agents can apply to themselves.
 - [[Hardware Memory Safety]] — CHERI: capabilities enforced by the CPU.
 - [[Tool Use and MCP]] — The tool-calling and MCP layer that code mode replaces, and the 2026 tool-poisoning attacks.
+- [[Prompt Injection and Agent Security]] — The threat model these capability designs answer: attack surfaces, trained and detection defenses, and adaptive attackers.
 - [[Context Engineering and Agent Memory]] — Code mode's other motive: keeping tool results out of the context window.
 - [[RL Environments and Verifiers]] — The sandboxed tool environments agents are trained in.

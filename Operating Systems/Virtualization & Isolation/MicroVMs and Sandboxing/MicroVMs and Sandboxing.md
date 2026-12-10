@@ -382,3 +382,4 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - [[Kernel Bypass Networking]] — virtio and device paths microVMs use for I/O.
 - [[Memory Hotplug and virtio-mem]] — Growing and shrinking guests with balloons and virtio-mem.
 - [[userfaultfd and Post-Copy Live Migration]] — Lazy snapshot restore through a user-space page-fault handler.
+- [[Prompt Injection and Agent Security]] — Why AI agents need these sandboxes: a hijacked agent acts with whatever the sandbox lets it reach.

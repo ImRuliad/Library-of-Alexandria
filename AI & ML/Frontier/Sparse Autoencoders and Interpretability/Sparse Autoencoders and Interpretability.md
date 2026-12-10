@@ -262,3 +262,4 @@ The authors said the graphs gave "satisfying insight for about a quarter of the 
 - [[Model Merging]] — What a merge keeps or drops inside, still mostly unstudied.
 - [[Distillation]] — Another pair of related models whose internals could be compared.
 - [[LLM Evaluation and Benchmarks]] — Eval awareness, which activation decoders help detect.
+- [[Prompt Injection and Agent Security]] — Linear probes on activations used to detect when an injection hijacks an agent's task.
