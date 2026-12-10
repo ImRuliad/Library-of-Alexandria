@@ -35,6 +35,7 @@ sources:
   - https://vercel.com/blog/a-new-programming-model-for-durable-execution
   - https://www.cs.princeton.edu/research/techreps/598
   - https://docs.temporal.io/temporal-service/temporal-server
+  - https://docs.temporal.io/temporal-service/persistence
   - https://docs.temporal.io/encyclopedia/architecture/temporal-architecture
   - https://docs.temporal.io/develop/go/workflows/versioning
 created: 2026-12-09
