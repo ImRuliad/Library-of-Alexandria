@@ -115,7 +115,7 @@ World of Bits (Shi, Karpathy et al., ICML 2017) set this up first for the web: a
 - **ScreenSpot-Pro** (Apr 2025) made it harder: high-resolution screenshots from 23 professional applications across five industries and three operating systems, where targets are tiny. Best model at release: 18.9%. A cascaded visual search (zoom into likely regions, then pick) reached 48.1% without retraining ([Li et al.](https://arxiv.org/abs/2504.07981)).
 - **Pixel counting.** Anthropic's account of training Claude for computer use: "Training Claude to count pixels accurately was critical." The model reads the screenshot and outputs how far to move the cursor ([Anthropic, Oct 2024](https://anthropic.com/news/developing-computer-use)).
 
-By Sep 2026 OpenAI reports GPT-6 Astra at 92.7% on ScreenSpot-Pro without tools and Claude Fable 5 at 87.3% ([OpenAI](https://openai.com/index/gpt-6-astra/)): grounding on static screenshots is close to solved for frontier models, and the hard part has moved to long tasks.
+By Sep 2026 OpenAI reports GPT-6 Astra at 92.7% on ScreenSpot-Pro without tools and Claude Fable 5 at 87.3% ([OpenAI](https://openai.com/index/gpt-6-astra/)): grounding on static screenshots is close to solved for frontier models, and the hard part has moved to long tasks. The deeper story (benchmarks, output heads, zoom search and RL for grounding) is in [[GUI Grounding]].
 
 ### Screenshots, Accessibility Trees and Marks
 
@@ -420,3 +420,4 @@ What the labs say about the end state: Anthropic, "No browser agent is immune to
 - [[KV Cache]] — Why long, image-heavy trajectories are expensive and how caching helps.
 - [[MicroVMs and Sandboxing]] — The isolation layer under agent VMs and browsers.
 - [[Capability-Safe Code for AI Agents]] — Containing agents that act through code instead of clicks.
+- [[GUI Grounding]] — The perception step on its own: benchmarks, coordinate outputs, zoom search and RL with point-in-box rewards.

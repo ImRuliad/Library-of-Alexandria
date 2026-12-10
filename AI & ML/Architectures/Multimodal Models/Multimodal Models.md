@@ -371,6 +371,7 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 
 - **Same content, different modality, different answer.** Asked to transcribe 15×15 grids, three frontier assistants scored about 63 to 84% F1 when cells were text characters but about 29 to 39% when the same cells were drawn as filled squares; the author concludes their spatial reasoning seems "mediated by text recognition". Single trials through web interfaces, so treat as indicative ([Levental, Feb 2026](https://arxiv.org/html/2602.15950)).
 - **Counting.** "Counting to Four is still a Chore for VLMs": count evidence is strongest at the projection stage and fades in later language layers, where models lean on text priors ([Le Dinh Anh et al., Apr 2026](https://arxiv.org/abs/2604.10039)).
+- **Small targets.** Finding a 20-pixel icon on a high-resolution screen was the main failure of early computer-use agents; how resolution, zoom search and RL closed most of that gap is in [[GUI Grounding]].
 - **Measuring it.** Many multimodal benchmarks can be partly answered from the question alone, the same problem of language priors; see [[LLM Evaluation and Benchmarks]].
 
 ## ***Trade-offs & Open Problems***
@@ -463,3 +464,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[Tool Use and MCP]] — Agents that act on what they see.
 - [[Computer-Use Agents]] — Screen-reading agents built on these models.
 - [[Video Understanding and Visual Token Compression]] — Frame sampling, token pruning and merging, streaming memory, and optical context compression in depth.
+- [[GUI Grounding]] — Locating tiny screen elements, a stress test of how much detail a vision encoder keeps.

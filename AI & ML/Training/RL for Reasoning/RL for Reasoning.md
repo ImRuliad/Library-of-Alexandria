@@ -51,7 +51,7 @@ sources:
   - https://lilianweng.github.io/posts/2024-11-28-reward-hacking/
   - https://rlhfbook.com/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -389,7 +389,7 @@ A September 2026 Hugging Face review of fifteen reports from thirteen labs (Oct 
 
 #### **Rewards Beyond Verifiers**
 
-Most valuable tasks (writing, medical advice, research) have no unit test. The 2025 to 2026 answer is **rubrics**: a per-prompt checklist of criteria, scored by an LLM judge, used as the reward. Rubrics as Rewards (RaR) beat Likert-score LLM-judge rewards by up to 31% relative on HealthBench and 7% on GPQA-Diamond ([Gunjal et al., Jul 2025](https://arxiv.org/abs/2507.17746v2), ICLR 2026). An LLM judge is a learned reward again, so it reopens the overoptimization problem that verifiable rewards had closed.
+Most valuable tasks (writing, medical advice, research) have no unit test. The 2025 to 2026 answer is **rubrics**: a per-prompt checklist of criteria, scored by an LLM judge, used as the reward. Rubrics as Rewards (RaR) beat Likert-score LLM-judge rewards by up to 31% relative on HealthBench and 7% on GPQA-Diamond ([Gunjal et al., Jul 2025](https://arxiv.org/abs/2507.17746v2), ICLR 2026). An LLM judge is a learned reward again, so it reopens the overoptimization problem that verifiable rewards had closed. Perception tasks found their own checkable rewards: a predicted click either lands inside the target's box or not, which is how RL trained the screen grounders in [[GUI Grounding]].
 
 #### **Reward Hacking**
 

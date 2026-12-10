@@ -378,5 +378,6 @@ Headline numbers in launch posts are rarely comparable across labs. Questions to
 - [[Diffusion Language Models]] — Needs quality and speed evaluated together.
 - [[Reward Hacking in Code Benchmarks]] — The compilers vault's account of gamed checkers.
 - [[Computer-Use Agents]] — OSWorld, OSWorld 2.0 partial and binary scores, and GUI grounding benchmarks.
+- [[GUI Grounding]] — ScreenSpot to ScreenSpot-Pro and the late-2026 diagnostic sets, a case study in benchmark saturation.
 - [[Multimodal Models]] — Vision models that answer from language priors instead of the image.
 - [[Video Understanding and Visual Token Compression]] — Video benchmarks where about 30% of questions are answerable without the video.
