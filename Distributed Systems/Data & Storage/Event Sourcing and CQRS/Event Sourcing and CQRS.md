@@ -413,3 +413,4 @@ Open problems:
 - [[Drift Detection for Derived Data]] — Checking that read models still match the log.
 - [[Logical Replication and Online Migrations]] — Copy-and-transform migrations for databases, the same move as rebuilding an event store.
 - [[Virtual Actors]] — Orleans grains can keep event-sourced state through `JournaledGrain`.
+- [[Logging in Main-Memory Databases]] — Command versus value logging inside a database, the same split as commands versus events.

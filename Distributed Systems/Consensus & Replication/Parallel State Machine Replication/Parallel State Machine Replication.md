@@ -579,3 +579,4 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Testing for hidden nondeterminism.
 - [[Lock-Free Data Structures and Memory Ordering]] — The techniques behind the lock-free dependency graph.
 - [[Locks and Synchronization]] — Why thread interleavings are nondeterministic.
+- [[Logging in Main-Memory Databases]] — Parallel replay of value and command logs (SiloR, PACMAN, Taurus) when recovering an in-memory database.

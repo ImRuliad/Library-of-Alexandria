@@ -130,7 +130,7 @@ His argument: "if you can eliminate category (2) aborts, the commit protocol can
 
 *If execution is deterministic, replicas only need to agree on the input log. Each replays it and reaches the same state.*
 
-This is state machine replication applied to a whole database: agree on a log of transaction requests with [[Paxos]] or [[Raft]], then let every replica execute it ([[Replication]]). Calvin replicates transaction inputs rather than their effects. The consensus round happens *before* any lock is taken, so it adds latency but not contention ([Calvin](https://www.cs.princeton.edu/courses/archive/fall19/cos418/papers/calvin.pdf)). Aria goes further: replicas never talk to each other and need no undo or redo logging, because recovery is replaying the inputs ([Aria](https://www2.cs.arizona.edu/~caolei/papers/Aria.pdf)). Contrast [[Write-Ahead Logging]], which logs effects so they can be redone.
+This is state machine replication applied to a whole database: agree on a log of transaction requests with [[Paxos]] or [[Raft]], then let every replica execute it ([[Replication]]). Calvin replicates transaction inputs rather than their effects. The consensus round happens *before* any lock is taken, so it adds latency but not contention ([Calvin](https://www.cs.princeton.edu/courses/archive/fall19/cos418/papers/calvin.pdf)). Aria goes further: replicas never talk to each other and need no undo or redo logging, because recovery is replaying the inputs ([Aria](https://www2.cs.arizona.edu/~caolei/papers/Aria.pdf)). Contrast [[Write-Ahead Logging]], which logs effects so they can be redone. Single-node main-memory engines such as VoltDB make the same bet for durability and call it command logging; see [[Logging in Main-Memory Databases]].
 
 ### The Price, Knowing Your Keys First
 
@@ -430,3 +430,4 @@ Open problems worth tracking:
 - [[Deterministic Simulation Testing]] — A different use of determinism: replaying whole systems under test.
 - [[Parallel State Machine Replication]] — The same idea inside one replica: running an agreed log on many cores.
 - [[Actor-Oriented Databases]] — Snapper brings pre-declared, abort-free deterministic transactions to Orleans actors.
+- [[Logging in Main-Memory Databases]] — Command logging: recovering a single in-memory database by replaying transaction inputs, and its cost at replay time.

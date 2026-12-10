@@ -426,7 +426,7 @@ Open problems:
 - [[CXL and Memory Tiering]] — Optane's afterlife as a memory tier in Linux.
 - [[Disaggregated Systems]] — Memory and storage split from compute.
 - [[Write-Ahead Logging]] — Redo and undo logging, the block-storage originals.
-- [[Logging in Main-Memory Databases]] — Planned: logging when data lives in memory.
+- [[Logging in Main-Memory Databases]] — Logging when data lives in volatile memory: command vs value logs, epochs and parallel recovery.
 - [[End-to-End Data Integrity]] — Checksums that PoWER updates atomically.
 - [[Silent Data Corruption]] — When media returns the wrong bytes.
 - [[Failure Models]] — Full-system crash versus partial crash.
