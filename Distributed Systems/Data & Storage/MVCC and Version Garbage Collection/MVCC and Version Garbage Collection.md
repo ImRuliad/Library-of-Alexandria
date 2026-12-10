@@ -482,4 +482,5 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Bloom and Range Filters]] — Skipping files full of dead versions.
 - [[Lakehouse Table Formats]] — Snapshots, time travel and vacuum at the granularity of files.
 - [[Database Branching and Zero-Copy Clones]] — Branches, clones and tags as extra roots that hold old versions alive.
+- [[Backup and Point-in-Time Recovery]] — Backups as of a timestamp, revision history and the PITR windows these GC settings bound.
 - [[Verified Database Isolation]] — vMVCC, an MVCC library proven strictly serializable, and an MVCC store proven to meet an SI spec.

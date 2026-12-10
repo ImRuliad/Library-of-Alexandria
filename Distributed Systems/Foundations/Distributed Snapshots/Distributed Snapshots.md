@@ -374,6 +374,7 @@ The price of the timestamp approach is that the data must be versioned (old vers
 - [[MVCC and Version Garbage Collection]] — Snapshots by timestamp and what they hold back.
 - [[Distributed Transactions]] — Snapshot reads across shards; two-phase commit sinks.
 - [[Database Branching and Zero-Copy Clones]] — Storage-level snapshots and branches.
+- [[Backup and Point-in-Time Recovery]] — Database backups as of one timestamp, and why restoring several systems to one moment is still hard.
 - [[Clock Synchronization]] — Why physical clocks alone don't give consistent cuts.
 - [[Failure Models]] — The crash-recovery model snapshots are built for.
 - [[Raft]] — Local snapshots for log compaction, a different use of the word.

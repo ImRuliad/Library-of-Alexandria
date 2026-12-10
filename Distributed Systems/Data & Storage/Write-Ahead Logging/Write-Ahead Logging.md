@@ -461,7 +461,7 @@ The common thread: durability is decided at the log, and everything downstream o
 - **Write amplification across layers.** A replicated LSM can write the same bytes to a consensus log, an engine WAL, SSTables and compaction output. Merging the logs (Raft log as WAL) or removing a layer (Tidehunter) are partial answers ([[LSM Trees]]).
 - **Trusting the flush.** fsync semantics still differ across kernels and file systems, and Rebello et al. found no application handles failures correctly ([USENIX](https://www.usenix.org/conference/atc20/presentation/rebello)). Cloud block devices hide even more.
 - **Corruption in replicated logs.** Protocol-aware recovery shows the fix, but most production consensus libraries still crash or truncate on a bad entry ([FAST 2018](https://www.usenix.org/conference/fast18/presentation/alagappan); [[Silent Data Corruption]]).
-- **Retention coupling.** Anything that reads the log (replicas, CDC slots, archives) pins it. A stuck consumer fills the disk; a cap forces a re-snapshot. PostgreSQL 18's idle slot timeout is a policy, not a solution ([[Change Data Capture]]).
+- **Retention coupling.** Anything that reads the log (replicas, CDC slots, [[Backup and Point-in-Time Recovery|archives]]) pins it. A stuck consumer fills the disk; a cap forces a re-snapshot. PostgreSQL 18's idle slot timeout is a policy, not a solution ([[Change Data Capture]]).
 - **Order mismatches.** The WAL order, the lock order and the visibility order can differ, and replicas expose that (the RDS Long Fork finding).
 - **Latency floor on object storage.** Every object-store WAL is a bet on how long you can batch. Zone-local tiers are faster but single-zone, so durability needs a quorum again one layer down ([[Diskless Streaming]]).
 
@@ -527,3 +527,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Persistent Memory Crash Consistency]] — Undo, redo and log-structured commits on byte-addressable memory, where a cache-line flush and a fence replace fsync.
 - [[Time-Series Storage Engines]] — Prometheus's head block, its 128 MB WAL segments, checkpoints and the separate log for out-of-order samples.
 - [[Logging in Main-Memory Databases]] — Redo-only logs for engines that keep all data in memory: command vs value logging, epochs, parallel recovery.
+- [[Backup and Point-in-Time Recovery]] — WAL archiving, ARIES media recovery and replaying the log to a chosen moment.

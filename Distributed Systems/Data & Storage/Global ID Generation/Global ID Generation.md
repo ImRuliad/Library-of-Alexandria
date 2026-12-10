@@ -394,7 +394,7 @@ A common production pattern is two IDs: an internal key chosen for the storage e
 
 - **Clocks are a correctness input for Snowflake.** A worker that restarts with its clock behind its last-issued timestamp can repeat IDs, and refusing to serve during a rollback turns clock trouble into an outage. VM snapshots and restores make it worse: a restored guest can come back with an old clock and an already-used worker ID ([[Time in Virtual Machines]]). Time-ordered UUIDs only degrade ordering in that case, since their random tail still keeps them unique.
 - **Generator identity is a lease problem.** A worker ID is a resource that two processes must never hold at once; container rescheduling and network partitions make that hard without [[Leases and Fencing|leases]] and a gap before reuse.
-- **Copies break partition-the-space schemes.** Restoring a backup, branching a database or cloning a VM copies the sequence position or worker state, so both copies mint the same IDs ([[Database Branching and Zero-Copy Clones]]). Random IDs survive copying; counters don't.
+- **Copies break partition-the-space schemes.** Restoring a backup ([[Backup and Point-in-Time Recovery]]), branching a database or cloning a VM copies the sequence position or worker state, so both copies mint the same IDs ([[Database Branching and Zero-Copy Clones]]). Random IDs survive copying; counters don't.
 - **Time leaks.** RFC 9562 calls embedded timestamps "a very small attack surface," but they do reveal when a record was made and, with a counter, creation order (§8). Sequential integers leak more: row counts and growth rate. Exposing UUIDv4 externally and keeping an ordered key internally is the usual answer.
 - **"Ordered" rarely means ordered.** Snowflake IDs are ordered by millisecond and worker, cached sequences per node, UUIDv7 per process. None gives commit order across a cluster; X's docs say only "roughly time-ordered." Anything needing real order (pagination cursors that must not skip rows, change feeds) should order by commit timestamp or log position instead ([[Time and Clocks]], [[Change Data Capture]]).
 - **Gapless numbering is a different problem.** Invoices and legal sequences need a transactional counter (a row updated in the same transaction), which serializes every insert. Sequences, by design, never promise it.
@@ -443,6 +443,7 @@ A common production pattern is two IDs: an internal key chosen for the storage e
 - [[Coordination Services]] — ZooKeeper and etcd as registries for worker IDs.
 - [[Leases and Fencing]] — Holding a worker ID safely, and not reusing it too soon.
 - [[Database Branching and Zero-Copy Clones]] — Why copied sequences collide across branches.
+- [[Backup and Point-in-Time Recovery]] — Restored sequences reissue IDs; GitLab's 2017 bump of every sequence by 100,000.
 - [[Write-Ahead Logging]] — Where random-key inserts show up as extra log volume.
 - [[Change Data Capture]] — Event UUIDs for deduplication, and ordering by log position instead of ID.
 - [[Auto-Sharding]] — Shard Manager's and Slicer's choice of app keys vs UUID keys.

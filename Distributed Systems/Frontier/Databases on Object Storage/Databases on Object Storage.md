@@ -397,6 +397,6 @@ Open problems:
 - [[Disaggregated LSMs and Compaction Offload]] — Compaction as a service: remote workers, scheduling, zombie results.
 - [[Serverless Databases]] — Scale to zero, autoscaling and branching for agent-created databases.
 - [[Database Branching and Zero-Copy Clones]] — Clones, checkpoints and branches in depth, and the GC that has to honour them.
-- [[Backup and Point-in-Time Recovery]] — Planned: PITR as a pointer to an older LSN.
+- [[Backup and Point-in-Time Recovery]] — PITR as a pointer to an older LSN, and backup in general.
 - [[Tail Latency and Hedging]] — Hedged GETs against object-store tails.
 - [[Time-Series Storage Engines]] — InfluxDB 3 and QuestDB keeping cold time-series partitions as Parquet on object storage.

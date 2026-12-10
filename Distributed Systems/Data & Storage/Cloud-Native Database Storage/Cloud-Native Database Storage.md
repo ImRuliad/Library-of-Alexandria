@@ -455,3 +455,4 @@ Open problems:
 - [[Hot Keys and Cache Stampedes]] — Cache hit rate as the lever on average latency.
 - [[Serverless Databases]] — Scale to zero, in-place autoscaling and the cold-cache cost of waking up.
 - [[Database Branching and Zero-Copy Clones]] — Branches as LSN pointers into a versioned page store.
+- [[Backup and Point-in-Time Recovery]] — Continuous backup and PITR, which a log-as-database storage tier provides almost for free.
