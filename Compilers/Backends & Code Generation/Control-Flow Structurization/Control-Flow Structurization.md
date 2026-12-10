@@ -301,7 +301,7 @@ What changed:
 
 - `else` is no longer a sibling of `then`; it is *after* `then`, guarded by a condition carried in a φ. The original header says "The condition for the optional Else region is carried by a PHI node" ([König](https://ara-mdk.googlesource.com/platform/external/llvm/+/6b7d99d47321ebb478b22afd2e317fe89d2149db%5E%21/lib/Target/R600/AMDGPUStructurizeCFG.cpp)).
 - Every branch now has a single nested join: `entry`'s branch rejoins at `Flow`, `Flow`'s at `end`. That is exactly the stack discipline exec masks need: turn off `!c` lanes, run `then`, at `Flow` flip the mask to the other lanes, run `else`, at `end` restore all lanes.
-- The `poison` in `%a.in` is a value that only matters on lanes that never reach `end` from that path. Getting those placeholders right is where many bugs live: a 2026 PR addresses "Flow's poison value" leaking into a merge block's value ([PR #239541](https://github.com/llvm/llvm-project/pull/239541)), and the "zero-cost Else" hoisting that replaced such values was split into a checked follow-up pass ([PR #244111](https://github.com/llvm/llvm-project/pull/244111)).
+- The `poison` in `%a.in` is a value that only matters on lanes that never reach `end` from that path. Getting those placeholders right is where many bugs live: in Nov 2026 a bug where poison from Flow φs leaked into a merge block's result, when the Else block has several predecessors, was first patched in place ([PR #239541](https://github.com/llvm/llvm-project/pull/239541), closed unmerged) and then fixed by splitting the "zero-cost Else" hoisting that replaced such values into a checked follow-up pass ([PR #244111](https://github.com/llvm/llvm-project/pull/244111)).
 
 The early-exit `goto out` from [[#The Problem|The Problem]] works the same way: `out` gets a predicate "reached `then` and `b`, or fell through from `k(x)`", and the code between becomes guarded by Flow blocks rather than jumped over.
 
@@ -366,7 +366,7 @@ Markus Böck's `cfg_to_scf` driver (exposed as `--lift-cf-to-scf`, [EuroLLVM 202
 2. Walk regions from the entry. Turn each cycle into a do-while (`scf.while`). Multiple entries or exits are routed through a `cf.switch` on a "destination" value, which becomes `scf.index_switch`.
 3. Once the rest is acyclic, turn each conditional branch into an `scf.if` whose results flow through `yield`.
 
-It claims "No code duplication", "Arbitrary control flow" and "Dialect agnostic" (dialects plug in through `CFGToSCFInterface`). The algorithm follows Bahmann, Reissmann, Jahre and Meyer's *Perfect Reconstructability of Control Flow from Demand Dependence Graphs* (TACO 2015, [Google Research](https://research.google/pubs/perfect-reconstructability-of-control-flow-from-demand-dependence-graphs/)). See [[MLIR]].
+It claims "No code duplication", "Arbitrary control flow" and "Dialect agnostic" (dialects plug in through `CFGToSCFInterface`). The algorithm follows Bahmann, Reissmann, Jahre and Meyer's *Perfect Reconstructability of Control Flow from Demand Dependence Graphs* (TACO 2015, [Google Research](https://research.google/pubs/perfect-reconstructability-of-control-flow-from-demand-dependence-graphs/)), which the source file's header names as the algorithm it implements ([CFGToSCF.cpp](https://mlir.llvm.org/doxygen/CFGToSCF_8cpp_source.html)). See [[MLIR]].
 
 ### Alternatives - Linearize Less, or Do Not Structurize
 
@@ -419,7 +419,7 @@ Open problems:
 - [Convergent Operation Semantics](https://llvm.org/docs/ConvergentOperations.html) and [Convergence And Uniformity](https://llvm.org/docs/ConvergenceAndUniformity.html).
 - [Uniformity Analysis for Irreducible Control Flow](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20221219/1108932.html): 2022.
 - [Add SPIR-V structurizer, #107408](https://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20240916/622667.html): Gauër, 2024.
-- 2026 PRs: [#239541](https://github.com/llvm/llvm-project/pull/239541) (Flow poison value), [#244111](https://github.com/llvm/llvm-project/pull/244111) (HoistZeroCostConditionalValues), [#201675](https://github.com/llvm/llvm-project/pull/201675) (islands), [#238291](https://github.com/llvm/llvm-project/pull/238291) (shared loop headers); 2025: [#149308](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250811/1704114.html) (callbr in FixIrreducible and UnifyLoopExits).
+- 2026 PRs: [#239541](https://github.com/llvm/llvm-project/pull/239541) (Flow poison leak, closed in favor of #244111), [#244111](https://github.com/llvm/llvm-project/pull/244111) (HoistZeroCostConditionalValues), [#201675](https://github.com/llvm/llvm-project/pull/201675) (islands), [#238291](https://github.com/llvm/llvm-project/pull/238291) (shared loop headers); 2025: [#149308](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250811/1704114.html) (callbr in FixIrreducible and UnifyLoopExits).
 
 **MLIR**
 - [Lifting CFGs to SCF](https://llvm.org/devmtg/2024-04/slides/TechnicalTalks/Bock-LiftingCFGs.pdf): Böck, EuroLLVM 2024; [CFGToSCF.cpp](https://mlir.llvm.org/doxygen/CFGToSCF_8cpp_source.html).
