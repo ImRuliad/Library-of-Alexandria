@@ -441,3 +441,4 @@ Those numbers are from 2014; entry code has changed a lot since (see [[System Ca
 - [[Linux Networking Stack]] — Netfilter, the source of `NETFILTER_PKT` records.
 - [[Boot Process]] — `audit=1` and `audit=0` on the kernel command line.
 - [[Kernel Bypass Networking]] — Measured syscall costs with SELinux and auditing on.
+- [[Integrity Measurement and IPE]] — IPE's access and policy records (types 1420 to 1422) and IMA's audit mode.

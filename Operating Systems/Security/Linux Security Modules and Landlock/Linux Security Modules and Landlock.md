@@ -244,7 +244,7 @@ From the [kernel docs](https://docs.kernel.org/admin-guide/LSM/index.html):
 | LoadPin | Minor | Kernel modules and firmware only from one file system |
 | SafeSetID | Minor | Allow-lists UID/GID transitions |
 | Lockdown | Minor | Stops even root changing the running kernel (see [[Boot Process]]) |
-| IPE | Minor | Run code only from integrity-protected storage (dm-verity) |
+| [[Integrity Measurement and IPE|IPE]] | Minor | Run code only from integrity-protected storage (dm-verity) |
 | BPF | Minor | Runs [[eBPF]] programs on hooks |
 | Landlock | Minor | Unprivileged self-sandboxing |
 
@@ -491,3 +491,4 @@ The 2002 SELinux number reflects early code on old hardware; the modern figure s
 - [[Microkernels and seL4]] — Capability-based access control as the alternative design.
 - [[Capability-Safe Code for AI Agents]] — Least privilege at the language level for agent code.
 - [[Linux Audit Subsystem]] — Where SELinux AVC and Landlock denial records go, and how Landlock's logging flags shape them.
+- [[Integrity Measurement and IPE]] — IMA, EVM and IPE, the integrity modules in the stack, in depth.

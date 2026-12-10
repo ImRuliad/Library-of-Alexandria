@@ -297,7 +297,7 @@ Worked example, computed with real SHA-256 (the measurement here is the hash of 
 | Extend with `grubx64.efi` | `e63a20b1e0365125…` | `bcc99d8a9537dc3d…` |
 | Same two, opposite order | | `b3fa9e02c06f9c5a…` |
 
-The last row shows why the scheme works: a different chain, even with the same pieces, gives a different value, and there is no way to "un-extend". A disk-encryption key **sealed** to PCR 7 (Secure Boot policy) and PCR 11 (UKI contents, used by `systemd-stub`) is released by the TPM only when those values match, so a tampered boot chain cannot unlock the disk without the passphrase.
+The last row shows why the scheme works: a different chain, even with the same pieces, gives a different value, and there is no way to "un-extend". A disk-encryption key **sealed** to PCR 7 (Secure Boot policy) and PCR 11 (UKI contents, used by `systemd-stub`) is released by the TPM only when those values match, so a tampered boot chain cannot unlock the disk without the passphrase. After boot, the kernel's IMA keeps extending PCR 10 with every program it runs; see [[Integrity Measurement and IPE]].
 
 #### **Arm and RISC-V - Device Trees, U-Boot and OpenSBI**
 
@@ -385,3 +385,4 @@ Open problems:
 - [[Microkernels and seL4]] — A formally verified kernel still depends on an unverified boot chain.
 - [[Signals and IPC]] — Why PID 1 reaps orphans and ignores default signal actions.
 - [[Linking and LTO]] — Linker scripts that place kernel sections like `.init.text`.
+- [[Integrity Measurement and IPE]] — IMA, dm-verity, fs-verity and IPE, which carry the boot chain's trust into the running system.

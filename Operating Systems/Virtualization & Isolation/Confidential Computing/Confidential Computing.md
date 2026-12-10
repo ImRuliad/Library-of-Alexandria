@@ -357,3 +357,4 @@ Intel's response to DDRop was "out of scope, but not out of mind," with no CVE; 
 - [[Device Drivers and the Driver Model]] — Drivers that must now distrust their devices.
 - [[Boot Process]] — Measured boot, the start of the attestation chain.
 - [[Cryptography]] — AES-XTS, ECDSA signatures and post-quantum quotes.
+- [[Integrity Measurement and IPE]] — IMA's runtime measurement list and Keylime, the attestation evidence after boot.

@@ -345,3 +345,4 @@ Open problems worth tracking:
 - [[Kernel Observability and Tracing]] — The tracepoints, kprobes, perf events and ring buffers that BPF tracing programs attach to, and when to use ftrace or perf instead.
 - [[eBPF Whole-System Profilers]] — BPF profilers that unwind native, Java, Python, JavaScript and .NET stacks for every process on a host.
 - [[Linux Audit Subsystem]] — The older kernel audit trail that BPF-based security monitors often replace or complement.
+- [[Integrity Measurement and IPE]] — IPE, the LSM that signed-BPF verdicts are exposed to.
