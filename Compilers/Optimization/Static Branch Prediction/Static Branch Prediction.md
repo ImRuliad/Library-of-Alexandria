@@ -8,7 +8,7 @@ tags:
   - llvm
   - gcc
   - rust
-status: draft
+status: complete
 sources:
   - https://infoscience.epfl.ch/items/c4096de3-8684-4012-9f20-4e2884766bc1
   - https://minds.wisc.edu/items/0a3a187b-6f8b-4c60-a485-851bdf1df2c1/full
