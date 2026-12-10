@@ -165,7 +165,7 @@ timeline
 | 2023 | LLaMA: pre-norm RMSNorm, SwiGLU, RoPE. | The recipe nearly every open model copied. | [Touvron et al.](https://arxiv.org/abs/2302.13971) |
 | 2024 to 2026 | MoE FFNs, GQA/MLA/sparse attention, QK-norm, new residual wiring, looping. | Cheaper serving and more capacity per FLOP (see [[#Where It Is Now\|Where It Is Now]]). | [Raschka](https://magazine.sebastianraschka.com/p/the-big-llm-architecture-comparison) |
 
-Why decoder-only won for language models: one stack, one objective (predict the next token), every token in every document is a training signal, and the same model can both read a prompt and write a continuation. Encoders still win where you need a fixed embedding of a whole input (search, classification), and encoder-decoders survive in translation and some speech and multimodal systems.
+Why decoder-only won for language models: one stack, one objective (predict the next token), every token in every document is a training signal, and the same model can both read a prompt and write a continuation. Encoders still win where you need a fixed embedding of a whole input (search, classification), and encoder-decoders survive in translation and some [[Speech and Audio Models|speech]] and multimodal systems.
 
 ## ***How It Works***
 ---
@@ -413,3 +413,4 @@ Open problems worth tracking:
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why Transformer decoding is memory-bound.
 - [[Multimodal Models]] — One Transformer over text, image patches and audio codec tokens.
 - [[Vision Encoders and Contrastive Pretraining]] — ViT, the Transformer encoder over image patches, and how it is pretrained.
+- [[Speech and Audio Models]] — Encoder-decoder recognizers like Whisper and decoder-only models over codec tokens.

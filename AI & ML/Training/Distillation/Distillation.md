@@ -404,3 +404,4 @@ These are accusations by one party; the legal status of distillation beyond cont
 - [[Speculative Decoding]] — Draft models are small models whose job is to agree with a big one, the same goal distillation trains for.
 - [[Pruning]] — The first half of prune-and-distill: how the child is cut from the parent before it is distilled.
 - [[Image and Video Generation]] — Consistency, adversarial and distribution-matching distillation cut diffusion samplers from 50 steps to 1 to 4.
+- [[Speech and Audio Models]] — Speech uses distillation too: Mimi distills WavLM into its first codebook.

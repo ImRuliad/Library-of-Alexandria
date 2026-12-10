@@ -273,7 +273,7 @@ Qwen3-VL found that giving each axis its own contiguous block of dimensions "ind
 
 ### Audio In and Audio Out
 
-*Listening is the easy half: an encoder turns sound into vectors, like images. Speaking means generating many codec tokens per second fast enough for conversation, which drove the two-level designs below.*
+*Listening is the easy half: an encoder turns sound into vectors, like images. Speaking means generating many codec tokens per second fast enough for conversation, which drove the two-level designs below. [[Speech and Audio Models]] covers codecs, recognition, synthesis and full-duplex dialogue in depth.*
 
 **Codec arithmetic (Mimi, [Kyutai, 2024](https://arxiv.org/abs/2410.00037)):**
 
@@ -467,3 +467,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[Video Understanding and Visual Token Compression]] — Frame sampling, token pruning and merging, streaming memory, and optical context compression in depth.
 - [[GUI Grounding]] — Locating tiny screen elements, a stress test of how much detail a vision encoder keeps.
 - [[Image and Video Generation]] — The generation side: diffusion transformers, flow matching, video and unified generators.
+- [[Speech and Audio Models]] — The audio side in depth: codecs, ASR, TTS, Moshi, Thinker-Talker and 2026 realtime voice models.
