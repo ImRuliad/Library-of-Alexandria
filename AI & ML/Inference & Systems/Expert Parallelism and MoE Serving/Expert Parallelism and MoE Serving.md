@@ -354,3 +354,4 @@ Open problems:
 - [[Pruning]] — Expert pruning shrinks the weights each EP group must hold; active compute stays the same.
 - [[GPU-Initiated Communication with NVSHMEM]] — The NVSHMEM/IBGDA layer DeepEP V1 was built on, and how it compares with NCCL GIN.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Kernel-level view of MegaMoE, Comet, Mixture-of-Kittens and other fused dispatch-GEMM-combine designs.
+- [[NCCL Device API and GPU-Initiated Networking]] — The NCCL device API and GIN that NCCL EP and DeepEP V2 run on.

@@ -357,3 +357,4 @@ Open problems:
 - [[RL for Reasoning]] — The trainer-vs-rollout mismatch that TP invariance removes.
 - [[LLM Serving]] — Dynamic batching, the source of batch-dependent message sizes.
 - [[Distributed Training]] — Tensor, data and pipeline parallelism, and where each all-reduce comes from.
+- [[NCCL Device API and GPU-Initiated Networking]] — LSA and multimem calls for writing custom all-reduce kernels.
