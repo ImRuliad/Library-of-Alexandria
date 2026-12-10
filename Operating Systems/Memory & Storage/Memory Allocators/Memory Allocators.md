@@ -181,7 +181,7 @@ The 6.18 pull described this as combining SLAB's simpler, lower-overhead per-CPU
 |---|---|---|
 | **glibc malloc** | Multiple arenas (up to 8x cores on 64-bit) so threads rarely share a lock; since 2017 a lock-free per-thread cache (tcache); requests above `M_MMAP_THRESHOLD` go straight to `mmap()` | [Red Hat](https://developers.redhat.com/blog/2017/03/02/malloc-internals-and-you) |
 | **jemalloc** | Size-class arenas with per-thread caches; Meta's main allocator, now adding a hugepage allocator (HPA) for transparent huge pages | [Meta](https://engineering.fb.com/2026/03/02/data-infrastructure/investing-in-infrastructure-metas-renewed-commitment-to-jemalloc/) |
-| **tcmalloc** | Per-CPU caches; Temeraire pageheap packs allocations into intact hugepages | [Temeraire design](https://google.github.io/tcmalloc/temeraire.html) |
+| **tcmalloc** | Per-CPU caches (built on [[Restartable Sequences and Per-CPU Data in User Space|restartable sequences]]); Temeraire pageheap packs allocations into intact hugepages | [Temeraire design](https://google.github.io/tcmalloc/temeraire.html) |
 | **mimalloc** | Free list sharding: three free lists per small page for locality and a predictable "temporal cadence" for deferred work | [MSR 2019](https://www.microsoft.com/en-us/research/publication/mimalloc-free-list-sharding-in-action) |
 
 The user-space allocator only manages virtual memory. It asks the kernel for more with `brk()` or `mmap()` and returns it with `munmap()` or `madvise()`; physical pages appear on first touch (see [[Page Cache and Memory Reclaim]] for what the kernel does when memory runs low).
@@ -245,6 +245,7 @@ Open problems:
 - [[CXL and Memory Tiering]]: allocation across memory tiers.
 - [[eBPF]]: a heavy user of `kmalloc_nolock()`.
 - [[Processes and Threads]]: per-thread caches in user-space allocators.
+- [[Restartable Sequences and Per-CPU Data in User Space]]: how tcmalloc's per-CPU caches update without locks or atomics.
 - [[Thread-Local Storage]]: how allocators reach their per-thread caches, and what that costs in a `dlopen`ed library.
 - [[Hardware Memory Safety]]: allocators that set MTE tags and retag freed memory.
 - [[Hardened Allocators and Type Isolation]]: hardened and type-segregated allocators (Scudo, PartitionAlloc, xzone malloc, typed kmalloc partitions).

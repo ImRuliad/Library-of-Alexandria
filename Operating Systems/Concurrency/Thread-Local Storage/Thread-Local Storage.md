@@ -133,7 +133,7 @@ Every thread has one register whose value is unique to it and which the kernel s
 
 ([Fuchsia TLS doc](https://fuchsia.googlesource.com/fuchsia/+/b0ba8b34057f8cc0dd6819ccf0510c4690d82bfc/zircon/docs/tls.md); [MaskRay](https://maskray.me/blog/all-about-thread-local-storage)). The thread pointer points at or near the **TCB** (thread control block), libc's own per-thread structure. In glibc on x86-64, `struct pthread` sits at `%fs:0` and the DTV pointer at `%fs:8`.
 
-The thread library sets the register when it creates a thread (on Linux, the `CLONE_SETTLS` flag of `clone()`), and the kernel keeps it per task. The same register also anchors other per-thread data: since glibc 2.35, the **rseq** area that the kernel updates with the current CPU lives in the TCB, at `__rseq_offset` bytes from the thread pointer ([LWN, Jan 2022](https://lwn.net/Articles/883104)).
+The thread library sets the register when it creates a thread (on Linux, the `CLONE_SETTLS` flag of `clone()`), and the kernel keeps it per task. The same register also anchors other per-thread data: since glibc 2.35, the **rseq** area ([[Restartable Sequences and Per-CPU Data in User Space|restartable sequences]]) that the kernel updates with the current CPU lives in the TCB, at `__rseq_offset` bytes from the thread pointer ([LWN, Jan 2022](https://lwn.net/Articles/883104)).
 
 #### **Modules, the Static TLS Block and the DTV**
 
@@ -422,7 +422,7 @@ Open problems:
 - **Inline TLS sequences.** Florian Weimer listed inline TLS access sequences as the long-term fix for x86-64 dynamic TLS, but called them "vaporware" for now ([gcc list, Jul 2025](https://gcc.gnu.org/pipermail/gcc/2025-July/246291.html)).
 - **Destructors and exit.** C++ and Rust thread-local destructors run in a fragile window: during thread exit, after other TLS may be gone, and sometimes not at all (main thread, Windows process exit) ([LocalKey docs](https://doc.rust-lang.org/std/thread/struct.LocalKey.html)).
 - **Per-thread vs per-task.** For M:N runtimes, OS TLS is per carrier thread, not per logical task, so caches keyed by thread silently misbehave ([[Processes and Threads]]; [JEP 506](https://openjdk.org/jeps/506)).
-- **Per-thread vs per-CPU.** Per-thread caches scale memory with thread count; per-CPU caches (rseq-based in user space, per-CPU variables in the kernel) scale with cores but need restartable sequences to be safe against preemption ([LWN, Jan 2022](https://lwn.net/Articles/883104); [[CPU Scheduling]]).
+- **Per-thread vs per-CPU.** Per-thread caches scale memory with thread count; per-CPU caches ([[Restartable Sequences and Per-CPU Data in User Space|rseq]]-based in user space, per-CPU variables in the kernel) scale with cores but need restartable sequences to be safe against preemption ([LWN, Jan 2022](https://lwn.net/Articles/883104); [[CPU Scheduling]]).
 
 ## ***Resources***
 ---
@@ -471,6 +471,7 @@ Open problems:
 - [[Lock-Free Data Structures and Memory Ordering]] — Per-thread state in hazard pointers and epoch schemes.
 - [[Read-Copy-Update (RCU)]] — Per-CPU rather than per-thread state in the kernel.
 - [[CPU Scheduling]] — rseq, whose area lives in the TCB next to TLS.
+- [[Restartable Sequences and Per-CPU Data in User Space]] — The rseq area at `__rseq_offset` from the thread pointer, and per-CPU caches as the alternative to per-thread ones.
 - [[System Calls and the User-Kernel Boundary]] — `arch_prctl` and the entry path that swaps GS.
 - [[Kernel Security Hardening]] — The stack-protector canary, once at a fixed `%gs` offset.
 - [[Linking and LTO]] — The static linker's TLS relocations and relaxations.

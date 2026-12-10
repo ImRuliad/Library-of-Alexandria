@@ -385,6 +385,7 @@ Open problems:
 
 - [[Locks and Synchronization]] — Atomic instructions, spinlocks, futexes; the blocking alternative.
 - [[Read-Copy-Update (RCU)]] — The kernel's main reclamation scheme for read-mostly data.
+- [[Restartable Sequences and Per-CPU Data in User Space]] — Per-CPU updates with plain stores instead of atomics, restarted on preemption.
 - [[Signals and IPC]] — Shared-memory rings between processes, and measured wake-up costs.
 - [[io_uring]] — SPSC rings shared between user space and the kernel.
 - [[Device Drivers and the Driver Model]] — Descriptor rings and MMIO barriers between CPU and device.

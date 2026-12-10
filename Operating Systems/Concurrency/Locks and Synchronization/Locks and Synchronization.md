@@ -437,6 +437,7 @@ Open problems worth tracking:
 - [[Interrupts and Exceptions]] — Why some locks must disable interrupts, and contexts that can't sleep.
 - [[System Calls and the User-Kernel Boundary]] — The cost futexes avoid on the fast path.
 - [[Memory Allocators]] — Per-CPU caches that exist largely to avoid lock contention.
+- [[Restartable Sequences and Per-CPU Data in User Space]] — Lock-free per-CPU updates in user space, per-CPU spinlocks, and time-slice extension for lock holders.
 - [[eBPF]] — BPF spinlocks and the resilient queued spinlock.
 - [[sched_ext and Pluggable Scheduling]] — BPF schedulers and their clash with proxy execution.
 - [[Microkernels and seL4]] — Scheduling contexts and lock-free rings instead of shared locks.
