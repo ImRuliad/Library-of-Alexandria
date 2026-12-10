@@ -439,7 +439,7 @@ Soundness does not depend on the annotations: a wrong context just degrades to t
 
 *Deegen is not a partial evaluator in the textbook sense, but it chases the same goal: write the semantics once and get the fast tiers mechanically. It is the strongest 2026 evidence that a generated baseline JIT can rival a hand-built one.*
 
-Users write each bytecode's semantics as a C++ function. Deegen produces a register-pinned interpreter in which each bytecode handler tail-calls the next, with inline caching and optional quickening, and a baseline JIT that stitches together pre-compiled machine-code stencils ("copy-and-patch") with polymorphic inline caches and hot-cold splitting, plus profiling, tier-up and OSR entry ([arXiv 2411.11469](https://arxiv.org/html/2411.11469v2)). On 44 benchmarks, LuaJIT Remake's interpreter averaged 2.79x faster than PUC Lua and 1.31x faster than LuaJIT's interpreter; its baseline JIT averaged 4.60x faster than PUC Lua and about 33% slower than LuaJIT's optimizing tracing JIT, while beating it on 13 benchmarks ([OOPSLA 2026](https://2026.splashcon.org/details/oopsla-2026/46/Deegen-A-JIT-Capable-VM-Generator-for-Dynamic-Languages)). An optimizing tier is designed but deferred to future work ([arXiv](https://arxiv.org/html/2411.11469v2)). See [[JIT Compilation]] for copy-and-patch and [[Tiering Policies and Warm-up]] for why a strong baseline tier matters.
+Users write each bytecode's semantics as a C++ function. Deegen produces a register-pinned interpreter in which each bytecode handler tail-calls the next, with inline caching and optional quickening, and a baseline JIT that stitches together pre-compiled machine-code stencils ("[[Copy-and-Patch Compilation|copy-and-patch]]") with polymorphic inline caches and hot-cold splitting, plus profiling, tier-up and OSR entry ([arXiv 2411.11469](https://arxiv.org/html/2411.11469v2)). On 44 benchmarks, LuaJIT Remake's interpreter averaged 2.79x faster than PUC Lua and 1.31x faster than LuaJIT's interpreter; its baseline JIT averaged 4.60x faster than PUC Lua and about 33% slower than LuaJIT's optimizing tracing JIT, while beating it on 13 benchmarks ([OOPSLA 2026](https://2026.splashcon.org/details/oopsla-2026/46/Deegen-A-JIT-Capable-VM-Generator-for-Dynamic-Languages)). An optimizing tier is designed but deferred to future work ([arXiv](https://arxiv.org/html/2411.11469v2)). See [[JIT Compilation]] for copy-and-patch and [[Tiering Policies and Warm-up]] for why a strong baseline tier matters.
 
 ### One Idea, Four Spellings
 
@@ -525,6 +525,7 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 *Partial evaluation sits between the interpreter and the JIT: these notes cover what it feeds, what it relies on, and its cousins.*
 
 - [[JIT Compilation]] — Method versus tracing JITs, meta-tracing in context, copy-and-patch.
+- [[Copy-and-Patch Compilation]] — How Deegen's baseline JIT builds code from compiled stencils.
 - [[Deoptimization and Speculation]] — What happens when a Truffle guard or assumption fails; deopt cycles.
 - [[Inline Caches and Code Patching]] — The per-site caches that self-specializing nodes implement with `@Specialization` limits.
 - [[Quickening and Interpreter Specialization]] — Bytecode-level self-specialization: CPython PEP 659, SpiderMonkey PBL, superinstructions and dispatch.

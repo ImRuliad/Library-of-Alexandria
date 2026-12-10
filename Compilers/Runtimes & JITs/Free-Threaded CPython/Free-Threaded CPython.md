@@ -356,7 +356,7 @@ PEP 659's specializer ([[Quickening and Interpreter Specialization]]) replaces g
 
 The 3.14 release enabled specialization in free-threaded mode family by family behind an `ENABLE_SPECIALIZATION_FT` gate ([What's New in 3.14](https://docs.python.org/3/whatsnew/3.14.html)). In January 2026 Sam Gross removed that gate because "the specializing interpreter now works with free threading", so specialization is unconditional in the 3.15 free-threaded build ([commit 6ea3f8c](https://chromium.googlesource.com/external/github.com/python/cpython/+/6ea3f8cd7ff4ff9769ae276dabc0753e09dca998%5E%21)).
 
-The copy-and-patch JIT ([[JIT Compilation]]) is a different story: free-threaded builds were never supported. PEP 836 said the JIT "must be made free-threading safe as soon as possible", expected a naive fix to cost 1 to 2% geomean, and set a target of at least 20% speedup for JIT plus free threading over the free-threaded interpreter, rejecting "optimizations that rely solely on the GIL build" ([PEP 836](https://peps.python.org/pep-0836/)). The PEP was withdrawn on 19 October 2026 before any of that happened.
+The [[Copy-and-Patch Compilation|copy-and-patch]] JIT ([[JIT Compilation]]) is a different story: free-threaded builds were never supported. PEP 836 said the JIT "must be made free-threading safe as soon as possible", expected a naive fix to cost 1 to 2% geomean, and set a target of at least 20% speedup for JIT plus free threading over the free-threaded interpreter, rejecting "optimizations that rely solely on the GIL build" ([PEP 836](https://peps.python.org/pep-0836/)). The PEP was withdrawn on 19 October 2026 before any of that happened.
 
 ### What Changes for C Extensions
 

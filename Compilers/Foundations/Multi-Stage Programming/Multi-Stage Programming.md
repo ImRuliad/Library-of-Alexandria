@@ -431,6 +431,7 @@ Open problems:
 - [[Monomorphization]] — Compile-time specialization of generics, the most widespread staging-like transformation.
 - [[Classic Optimizations]] — Constant folding and inlining, the work the present stage does by construction.
 - [[JIT Compilation]] — Run-time code generation driven by profiles instead of programmer annotations.
+- [[Copy-and-Patch Compilation]] — Code templates compiled ahead of time and instantiated by patching, a very cheap second stage.
 - [[CPS and ANF]] — CPS for binding-time engineering; ANF-style symbols in LMS's IR.
 - [[Effect Handlers and Delimited Continuations]] — Shift/reset as the classic implementation of let-insertion.
 - [[Effect Types]] — Let-insertion tracked as an effect in recent semantics-preservation proofs.

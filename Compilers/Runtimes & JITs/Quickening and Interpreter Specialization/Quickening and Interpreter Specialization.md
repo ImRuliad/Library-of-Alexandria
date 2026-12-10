@@ -445,6 +445,7 @@ Open problems:
 - [[Inline Caches and Code Patching]] — The same caching idea in compiled code, where the cache lives in patched machine code or shared stubs.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Self-specializing interpreters taken to their limit: Truffle node rewriting, PyPy, weval and Deegen.
 - [[JIT Compilation]] — The tier that turns specialized bytecode into machine code; copy-and-patch and CPython's JIT.
+- [[Copy-and-Patch Compilation]] — How CPython's JIT turned each micro-op into a compiled stencil.
 - [[Tiering Policies and Warm-up]] — When to stay in the interpreter and when to tier up, and why counters use backoff.
 - [[Deoptimization and Speculation]] — Guards and fallbacks in compiled code, the big cousin of `EXIT_IF` and de-specialization.
 - [[Free-Threaded CPython]] — Thread-local bytecode so specialization stays safe without the GIL.

@@ -100,7 +100,7 @@ updated: 2026-12-09
 - **Why it wins for dynamic languages.** In `a.x + b`, JavaScript or Python can't know until run time whether `a.x` is an integer, a string or a getter. An AOT compiler must emit the slow general case; a JIT emits the fast case for what it saw, plus a cheap *guard* that checks the assumption.
 - **The four core mechanisms.** *Tiering* (interpreter → baseline → optimizing), *inline caches* keyed on *hidden classes* (shapes), *speculation with guards* driven by type feedback, and *deoptimization*: when a guard fails, rebuild the interpreter's frame and continue there. Deoptimization goes back to Self in 1992 ([Hölzle, Chambers and Ungar, PLDI 1992](https://bibliography.selflanguage.org/dynamic-deoptimization.html)).
 - **Two shapes of JIT.** *Method JITs* compile whole functions (HotSpot, V8, JavaScriptCore, .NET). *Tracing JITs* record one hot path through a loop and compile it as a straight line (Dynamo, TraceMonkey, LuaJIT, PyPy).
-- **Cheap compilers matter now.** *Copy-and-patch* builds machine code by gluing precompiled templates and filling holes ([Xu and Kjolstad, OOPSLA 2021](https://arxiv.org/abs/2011.13127)); CPython's experimental JIT used it.
+- **Cheap compilers matter now.** *[[Copy-and-Patch Compilation|Copy-and-patch]]* builds machine code by gluing precompiled templates and filling holes ([Xu and Kjolstad, OOPSLA 2021](https://arxiv.org/abs/2011.13127)); CPython's experimental JIT used it.
 - **As of November 2026.** V8 runs four tiers (Ignition, Sparkplug, Maglev, TurboFan) and has moved its optimizing back end to the CFG-based Turboshaft ([V8, 2025](https://v8.dev/blog/leaving-the-sea-of-nodes)). CPython's experimental JIT reached 4 to 12% over the interpreter in 3.15, but the Steering Council froze new JIT development on CPython's main branch in June 2026 pending a PEP, and PEP 836, that PEP, was withdrawn on 19 October, so mainline work has stopped ([PEP 836](https://peps.python.org/pep-0836/); [InfoWorld, Oct 2026](https://www.infoworld.com/article/4241003/python-jettisons-the-native-jit-at-least-for-now.html)). The JVM is attacking warm-up with Project Leyden's AOT cache ([JEP 515](https://openjdk.org/jeps/515)), and Ruby 4.0 shipped a second JIT, ZJIT ([Ruby 4.0.0](https://www.ruby-lang.org/en/news/2025/12/25/ruby-4-0-0-released/)).
 
 ## ***The Problem***
@@ -338,7 +338,7 @@ Tracing lost in JavaScript (TraceMonkey was removed from Firefox in favor of met
 
 ### Copy-and-Patch Compilation
 
-*Build machine code by copying precompiled snippets and patching their holes, so a baseline compiler gets close to optimized-template quality at almost memcpy speed.*
+*Build machine code by copying precompiled snippets and patching their holes, so a baseline compiler gets close to optimized-template quality at almost memcpy speed. The full story, with a real stencil and its relocations, is in [[Copy-and-Patch Compilation]].*
 
 Xu and Kjolstad's idea: write each operation's implementation in C, with placeholders for constants, jump targets and operands; compile those *stencils* ahead of time with Clang/LLVM at full optimization; extract the bytes and the relocation records that mark the holes. At run time, compiling a sequence of operations is just copying stencils into a buffer and writing values into the holes ([Xu and Kjolstad, OOPSLA 2021](https://arxiv.org/abs/2011.13127)).
 
@@ -461,6 +461,7 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Loop Optimizations]] — Guard hoisting and OSR entry at loop headers.
 - [[Register Allocation]] — Linear scan in baseline tiers, heavier allocators at the top.
 - [[Instruction Selection]] — What the optimizing tier and copy-and-patch stencils emit.
+- [[Copy-and-Patch Compilation]] — Stencil-based baseline JITs: holes as relocations, CPython's back end, Deegen.
 - [[Type Systems and Inference]] — The static alternative to type feedback.
 - [[Garbage Collection]] — Shares object layouts, [[Safepoints and Stack Maps|safepoints and stack maps]] with the JIT.
 - [[WebAssembly]] — Baseline and optimizing Wasm compilers (Liftoff, Winch, Cranelift).

@@ -409,7 +409,7 @@ No block owns `Add s + i`, so value numbering, folding and hoisting need no code
 | HotSpot | JVM bytecode → C2 sea of nodes | Graal: its own floating-node graph |
 | V8 | Ignition bytecode → Maglev / Turbofan → Turboshaft | CFG-based since the 2025 transition |
 | Wasmtime | Wasm → CLIF → machine code | Block parameters, aegraph mid-end |
-| CPython JIT | Bytecode → micro-ops → copy-and-patch | "The uops themselves also form the intermediate representation" ([PEP 836](https://peps.python.org/pep-0836/)) |
+| CPython JIT | Bytecode → micro-ops → [[Copy-and-Patch Compilation\|copy-and-patch]] | "The uops themselves also form the intermediate representation" ([PEP 836](https://peps.python.org/pep-0836/)) |
 
 V8 shows IRs tracking execution temperature: Ignition and Sparkplug run bytecode, Maglev builds a CFG SSA graph and compiles about 10 times faster than TurboFan, and TurboFan is the top tier ([V8, 2023](https://v8.dev/blog/maglev)). See [[JIT Compilation]].
 
