@@ -21,6 +21,7 @@ sources:
   - https://www.usenix.org/conference/fast16/technical-sessions/presentation/xu
   - https://blog.acolyer.org/2016/05/06/nova-a-log-structured-file-system-for-hybrid-volatilenon-volatile-main-memories/
   - https://pdl.cmu.edu/PDL-FTP/NVM/wine-sosp21_abs.shtml
+  - https://www.cs.utexas.edu/~rak/papers/sosp19-splitfs-slides.pdf
   - https://www.usenix.org/conference/osdi24/presentation/leblanc
   - https://arxiv.org/html/2406.09649v1
   - https://www.usenix.org/conference/osdi25/presentation/pan
@@ -285,7 +286,7 @@ PM file systems map files with DAX, so applications can `mmap` PM and skip the p
 | **BPFS** | 2009 | First byte-addressable FS | Short-circuit shadow paging |
 | **PMFS** | 2014 | Intel's research FS | Atomic in-place + undo journal + CoW data |
 | **NOVA** | 2016 | Per-inode logs, DRAM indexes | Log append + atomic tail; lightweight journal across inodes |
-| **SplitFS** | 2019 | Split between user space and kernel | Tested by Chipmunk, which found 5 bugs ([Chipmunk](https://www.cs.utexas.edu/~isil/chipmunk.pdf)) |
+| **SplitFS** | 2019 | Data operations in a user-space library, metadata in ext4-DAX in the kernel ([SOSP 2019 slides](https://www.cs.utexas.edu/~rak/papers/sosp19-splitfs-slides.pdf)) | Relies on ext4-DAX for metadata; Chipmunk found 5 bugs ([Chipmunk](https://www.cs.utexas.edu/~isil/chipmunk.pdf)) |
 | **WineFS** | 2021 | Keeps 2 MB huge pages usable after aging; 2x NOVA's LMDB write throughput when aged ([SOSP 2021](https://pdl.cmu.edu/PDL-FTP/NVM/wine-sosp21_abs.shtml)) | "Fragmentation-avoiding approaches to consistency"; see [[Huge Pages and Folios]] |
 | **SquirrelFS** | 2024 | Rust typestate checks persist order at compile time | Synchronous soft updates |
 | **WOFS** | 2025 | One metadata package per operation | Single ordering point per operation |
