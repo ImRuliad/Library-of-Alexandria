@@ -36,8 +36,8 @@ sources:
   - https://docs.confluent.io/cloud/current/flink/concepts/timely-stream-processing.html
   - https://docs.risingwave.com/processing/watermarks
   - https://www.confluent.io/ko-kr/blog/kafka-streams-take-on-watermarks-and-triggers/
-created: 2026-12-09
-updated: 2026-12-09
+created: 2026-12-10
+updated: 2026-12-10
 ---
 
 ## Table Of Contents

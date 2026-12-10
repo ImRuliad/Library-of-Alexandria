@@ -169,7 +169,7 @@ The source operator's watermark is the minimum, **09:00:06.999**. A tumbling win
 
 ### Consistent Snapshots
 
-*To recover a running dataflow you need a snapshot of every operator's state that corresponds to one cut through the stream: every record is either fully reflected before the cut or fully after it. Chandy and Lamport solved this for message-passing systems in 1985; stream processors adapted it.*
+*To recover a running dataflow you need a snapshot of every operator's state that corresponds to one cut through the stream: every record is either fully reflected before the cut or fully after it. Chandy and Lamport solved this for message-passing systems in 1985; stream processors adapted it. [[Distributed Snapshots]] has the general algorithm and its theory.*
 
 **The idea.** Inject a marker into every input. When an operator has seen the marker on an input, everything before it belongs to the snapshot and everything after it doesn't. Chandy-Lamport records operator state *and* in-flight messages on each channel. Flink's **Asynchronous Barrier Snapshotting** (ABS) noticed that for acyclic dataflows the in-flight records don't need saving: if each operator waits until the marker has arrived on all inputs (**alignment**) before snapshotting, no record is "in the channel" at the cut. ABS "persists only operator state" for acyclic graphs and keeps "a minimal record log" only for cycles ([Carbone et al., 2015](https://arxiv.org/abs/1506.08603)).
 
@@ -539,3 +539,4 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Materialized Views and Derived Data]] — Incremental view maintenance across databases, warehouses and streaming engines; internal consistency of views.
 - [[Incremental Datalog and Differential Dataflow]] — DBSP and differential dataflow applied to recursive program analyses.
 - [[Watermarks and Late Data]] — Watermark generation, propagation, idleness, alignment and lateness policies in depth.
+- [[Distributed Snapshots]] — Chandy-Lamport, consistent cuts and why barrier alignment removes channel state.

@@ -105,7 +105,7 @@ $$
 
 *Worked example (3 processes).* P1 checkpoints at its event 5, then sends $m$ to P2. P2 receives $m$ at event 7, then checkpoints at event 8. P3 checkpoints at event 4. The cut $\{P1@5, P2@8, P3@4\}$ is inconsistent: P2's save contains $m$'s receipt, P1's does not contain the send. Rolling back to it, P1 will send $m$ again and P2 will see it twice. To fix it, either P2 falls back to a checkpoint before event 7, or P1 takes a new one after the send. If P2's earlier checkpoint is itself inconsistent with someone else, the rollback cascades: the survey's *domino effect*, which can roll the system "back to the beginning of the computation".
 
-Chandy and Lamport's algorithm builds a consistent cut on the fly over FIFO channels: a process records its state, then sends a marker on every outgoing channel "before p sends further messages along c"; a process that receives a marker for the first time records its state, and each channel's state is the messages that arrive between a process's own record and that channel's marker ([Chandy and Lamport, ACM TOCS, 1985](https://www.cs.princeton.edu/courses/archive/fall17/cos418/papers/chandy_lamport.pdf)). Their image is a group of photographers piecing together a panoramic scene of migrating birds without disturbing them. The algorithm and its descendants get their own note in [[Distributed Snapshots]] (planned); [[Time and Clocks]] has the happens-before relation it rests on, and [[Stream Processing#Checkpoints: Aligned and Unaligned|Stream Processing]] shows the barrier version Flink runs today.
+Chandy and Lamport's algorithm builds a consistent cut on the fly over FIFO channels: a process records its state, then sends a marker on every outgoing channel "before p sends further messages along c"; a process that receives a marker for the first time records its state, and each channel's state is the messages that arrive between a process's own record and that channel's marker ([Chandy and Lamport, ACM TOCS, 1985](https://www.cs.princeton.edu/courses/archive/fall17/cos418/papers/chandy_lamport.pdf)). Their image is a group of photographers piecing together a panoramic scene of migrating birds without disturbing them. The algorithm and its descendants get their own note in [[Distributed Snapshots]]; [[Time and Clocks]] has the happens-before relation it rests on, and [[Stream Processing#Checkpoints: Aligned and Unaligned|Stream Processing]] shows the barrier version Flink runs today.
 
 ### Four Ways to Get a Consistent Restart
 
@@ -348,7 +348,7 @@ Open problems:
 - [[GPU Fault Tolerance in Production]] — Per-GPU failure rates that set $M$.
 - [[Distributed Training]] — Parallelism strategies that decide how state is sharded.
 - [[Collective Communication]] — Shrink-and-continue recovery that avoids rollbacks.
-- [[Distributed Snapshots]] — Planned: Chandy-Lamport and its descendants in depth.
+- [[Distributed Snapshots]] — Chandy-Lamport and its descendants in depth: the reachability guarantee, non-FIFO algorithms, the lattice of consistent states, timestamp snapshots.
 - [[Stream Processing]] — Barrier checkpoints in dataflow engines.
 - [[Write-Ahead Logging]] — Fuzzy checkpoints and bounded log replay in databases.
 - [[Raft]] — Snapshots for log compaction.
