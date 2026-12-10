@@ -62,7 +62,7 @@ updated: 2026-12-10
 - **The gaps are large.** On an H100, an L1 hit takes about 30 to 40 cycles, an L2 hit about 270 and an HBM access about 660 ([Jarmusch et al., 2025](https://arxiv.org/html/2507.10789v2)). Shared memory latency is "roughly 100x lower than uncached global memory" ([Harris, 2013](https://developer.nvidia.com/blog/using-shared-memory-cuda-cc)).
 - **The fast levels are tiny.** Per H100 SM: 256 KB of registers and 256 KB of L1/shared memory, against 50 MB of L2 and 80 GB of HBM at 3.35 TB/s for the whole chip ([Hopper in depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/), [H100 page](https://www.nvidia.com/en-us/data-center/h100/)).
 - **Unlike a CPU, the programmer manages much of it.** Shared memory is an explicit scratchpad you load and sync yourself; registers are assigned by the compiler but bounded by your code.
-- **Where it is now (Nov 2026):** Blackwell added a sixth on-chip store, tensor memory (256 KB per SM) for [[Tensor Cores]] accumulators, and grew L2 to 126 MB on GB200. HBM bandwidth went from 3.35 TB/s (H100) to 8 TB/s (B200) to about 22 TB/s (Rubin, HBM4), but compute grew faster still.
+- **Where it is now (Nov 2026):** Blackwell added a sixth on-chip store, tensor memory (256 KB per SM) for [[Tensor Cores]] accumulators, and grew L2 to 126 MB on GB200. HBM bandwidth went from 3.35 TB/s (H100) to 8 TB/s (B200) to 19.2 TB/s (Rubin, HBM4; 22 TB/s was the preliminary figure), but compute grew faster still.
 
 ## ***The Problem***
 ---
@@ -115,7 +115,7 @@ Adapted from the device memory spaces table in the [CUDA C++ Best Practices Guid
 | 2020 | A100 (Ampere) | Up to 164 KB shared memory per SM (192 KB unified); programmable L2 persistence (CC 8.0+) | [Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html), [L2 Cache Control](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html) |
 | 2022 | H100 (Hopper) | 256 KB unified L1/shared (228 KB shared), 50 MB L2, HBM3, distributed shared memory across a cluster, TMA copy engine | [Hopper in depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/) |
 | 2024–25 | B200 (Blackwell) | 256 KB tensor memory per SM, 8 TB/s HBM3e; GB200 L2 to 126 MB | [Jarmusch & Chandrasekaran](https://arxiv.org/html/2512.02189v3), [Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide) |
-| 2026 | Rubin | HBM4, 288 GB at about 22 TB/s per GPU | [Tech Times, Jun 2026](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm) |
+| 2026 | Rubin | HBM4, 288 GB at 19.2 TB/s per GPU (revised in Sep 2026 from a preliminary 22 TB/s; see [[Vera Rubin Architecture]]) | [Tech Times, Jun 2026](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm) |
 
 ## ***How It Works***
 ---
@@ -202,7 +202,7 @@ Multiply two $N \times N$ FP32 matrices with $N = 4096$.
 | Compute units | 132 SMs | 148 SMs | 256 CUs | Not detailed publicly |
 | On-chip per SM/CU | 256 KB regs, 256 KB L1/shared | Same, plus 256 KB TMEM | 160 KB LDS, 32 KB L1 | — |
 | Last-level cache | 50 MB L2 | GB200: 126 MB L2 | 4 MB L2 per XCD + 256 MB Infinity Cache | — |
-| HBM | 80 GB HBM3, 3.35 TB/s | ~180 GB HBM3e, 8 TB/s | 288 GB HBM3E, 8 TB/s | 288 GB HBM4, ~22 TB/s |
+| HBM | 80 GB HBM3, 3.35 TB/s | ~180 GB HBM3e, 8 TB/s | 288 GB HBM3E, 8 TB/s | 288 GB HBM4, 19.2 TB/s (shipping) |
 
 Sources: [Hopper in depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/), [H100 page](https://www.nvidia.com/en-us/data-center/h100/), [Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide), [Lockwood, B200](https://glennklockwood.com/garden/processors/b200), [Jarmusch & Chandrasekaran](https://arxiv.org/html/2512.02189v3), [AMD ROCm docs](https://rocm.docs.amd.com/en/docs-10.0.0/reference/gpu-arch/mi350.html), [Tech Times](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm).
 
@@ -225,7 +225,7 @@ Sources: [Hopper in depth](https://developer.nvidia.com/blog/nvidia-hopper-archi
 
 Open problems:
 
-- **The memory wall keeps rising.** From H100 to B200, dense BF16 tensor throughput rose about 2.3 to 2.5x (989 to 2,250–2,500 TFLOPS) while HBM bandwidth rose about 2.4x; FP4 rose much more. Rubin's ~22 TB/s helps, but low-precision math keeps outrunning it, so more kernels land on the memory side of the roofline.
+- **The memory wall keeps rising.** From H100 to B200, dense BF16 tensor throughput rose about 2.3 to 2.5x (989 to 2,250–2,500 TFLOPS) while HBM bandwidth rose about 2.4x; FP4 rose much more. Rubin's 19.2 TB/s helps, but low-precision math keeps outrunning it, so more kernels land on the memory side of the roofline.
 - **HBM is scarce and expensive.** Capacity and bandwidth per GPU now depend as much on HBM supply as on GPU design (see [[AI Accelerators]]).
 - **Portability of on-chip tricks.** TMEM, distributed shared memory and L2 partitions differ by vendor and generation; code that exploits them is hard to keep portable, which is part of the case for tile languages like [[Triton]] and [[CUTLASS and CuTe|CuTe]].
 

@@ -29,7 +29,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/boosting-matrix-multiplication-speed-and-flexibility-with-nvidia-cublas-12-9
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -213,9 +213,9 @@ In plain words: going from BF16 to 4-bit nearly quadruples the ceiling, and the 
 |---|---|---|---|
 | H100 SXM | ~0.99 PF | ~1.98 PF | — |
 | MI355X | 2.5 PF | 5.0 PF | 10 PF (MXFP4/MXFP6) |
-| Rubin (R200) | — | ~4 PF | 50 PF NVFP4 inference (likely with sparsity), 35 PF dense |
+| Rubin (R200) | 4 PF | 17.5 PF | 35 PF NVFP4 dense (50 PF sparse) |
 
-Sources: [H100](https://www.nvidia.com/en-us/data-center/h100/), [MI350 docs](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html), [Rubin](https://glennklockwood.com/garden/processors/R200).
+Sources: [H100](https://www.nvidia.com/en-us/data-center/h100/), [MI350 docs](https://rocm.docs.amd.com/en/latest/reference/gpu-arch/mi350.html), Rubin from [NVIDIA's HGX page](https://www.nvidia.com/en-us/data-center/hgx/) and [NVL72 page](https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/) (Lockwood's R200 page lists 4 PF for FP8, which disagrees with NVIDIA's 17.5 PF dense). Rubin's UE5M3 scale type is covered in [[Vera Rubin Architecture]].
 
 ## ***Where It Is Now***
 ---

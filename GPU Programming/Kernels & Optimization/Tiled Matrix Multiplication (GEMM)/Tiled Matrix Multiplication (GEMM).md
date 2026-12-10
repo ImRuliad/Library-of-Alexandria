@@ -34,7 +34,7 @@ sources:
   - https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era
   - https://triton-lang.org/main/getting-started/tutorials/03-matrix-multiplication.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -280,7 +280,7 @@ Also from the guide: Tensor Cores are used most efficiently when $M$, $N$ and $K
 |---|---|---|---|
 | H100 SXM | ~989 TFLOPS | 3.35 TB/s | ~295 |
 | B200 (HGX) | ~2.25 PFLOPS | ~8 TB/s | ~281 |
-| Rubin (HGX) | ~4 PFLOPS | ~22 TB/s (288 GB HBM4) | ~182 |
+| Rubin | ~4 PFLOPS | 19.2 TB/s (288 GB HBM4; 22 TB/s preliminary) | ~208 |
 
 Figures from NVIDIA's [Hopper](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/), [HGX](https://www.nvidia.com/en-us/data-center/hgx/) and [DGX B200](https://www.nvidia.com/en-gb/data-center/dgx-b200.md) pages; B200 numbers vary a little by SKU and power setting, and NVIDIA often quotes sparse figures twice as high. Rubin's large bandwidth increase lowers the ridge, so mid-sized GEMMs become compute-bound more easily. Lower precisions raise it again: Blackwell Ultra quotes 15 PFLOPS dense NVFP4 ([NVIDIA blog, Aug 2025](https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era)).
 

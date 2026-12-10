@@ -25,7 +25,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/
   - https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -60,7 +60,7 @@ updated: 2026-11-26
 - **The unit of execution is the warp.** Threads run in groups of 32 called *warps*. A warp issues one instruction at a time for all its threads, a model NVIDIA calls SIMT (single instruction, multiple threads) ([CUDA Programming Guide](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)).
 - **Latency is hidden, not avoided.** An H100 SM can hold 64 warps (2,048 threads) at once and its four warp schedulers can switch warps in one cycle, so a warp waiting hundreds of cycles for memory costs nothing if another warp is ready ([Modal GPU Glossary](https://modal.com/gpu-glossary/device-hardware/streaming-multiprocessor)).
 - **Most of the silicon is math, not control.** No branch prediction, no speculative execution, no out-of-order engine per thread. The area goes to arithmetic units, a huge register file (256 KB per SM) and [[Tensor Cores]].
-- **Where it is now (Nov 2026):** Blackwell (B200/B300) is the deployed workhorse, Rubin entered full production in June 2026 with cloud shipments this fall, and NVIDIA's programming model is adding a tile layer (CUDA Tile, in Python since CUDA 13.1 and C++ since 13.3) on top of SIMT rather than replacing it.
+- **Where it is now (Nov 2026):** Blackwell (B200/B300) is the deployed workhorse, Rubin was declared "ramping into full production" on May 31, 2026 and has shipped to the large clouds ([[Vera Rubin Architecture]]), and NVIDIA's programming model is adding a tile layer (CUDA Tile, in Python since CUDA 13.1 and C++ since 13.3) on top of SIMT rather than replacing it.
 
 ## ***The Problem***
 ---
@@ -128,7 +128,7 @@ timeline
     2022 : Hopper H100 : Clusters, distributed shared memory, TMA
     2024-25 : Blackwell B200 : Tensor memory, FP4
     2025 : CUDA Tile (CUDA 13.1) : Tile layer above SIMT
-    2026 : Rubin in production : HBM4, ~22 TB/s per GPU
+    2026 : Rubin in production : HBM4, 19.2 TB/s per GPU
 ```
 
 | Year | Step | Why it mattered | Source |
@@ -237,12 +237,12 @@ Source: [Modal GPU Glossary](https://modal.com/gpu-glossary/device-hardware/stre
 | H100 SXM | Widely deployed | 132 | 80 GB HBM3, 3.35 TB/s | ~989 TFLOPS (1,979 with sparsity) | [NVIDIA](https://www.nvidia.com/en-us/data-center/h100/) |
 | B200 | Main training and inference part | 148 | ~180 GB HBM3e, 8 TB/s | 2,250 (HGX) to 2,500 (GB200) TFLOPS | [Lockwood](https://glennklockwood.com/garden/processors/b200), [Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide) |
 | AMD MI355X | Shipping since H2 2025 | 256 CUs | 288 GB HBM3E, 8 TB/s | 2.5 PFLOPS FP16 | [AMD ROCm docs](https://rocm.docs.amd.com/en/docs-10.0.0/reference/gpu-arch/mi350.html) |
-| Rubin | Full production since Jun 1, 2026; cloud shipments starting fall 2026 | Not published in detail | 288 GB HBM4, ~22 TB/s | 50 PFLOPS NVFP4 inference (headline) | [Tech Times, Jun 2026](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm) |
+| Rubin | "Ramping into full production" (May 31, 2026); shipped to the large clouds by Q4 2026 | 224 | 288 GB HBM4, 19.2 TB/s (22 TB/s preliminary) | 50 PFLOPS NVFP4 inference (headline) | [Tech Times, Jun 2026](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm) |
 
 Three trends that matter for programmers:
 
 - **The SM is becoming an orchestrator.** On Blackwell, tensor core instructions (`tcgen05.mma`) issue with about 11 cycles of latency versus 32 to 128 for Hopper's `wgmma`, and results land in a dedicated 256 KB-per-SM tensor memory instead of registers ([Jarmusch & Chandrasekaran, 2026](https://arxiv.org/html/2512.02189v3)). Fast kernels now spend their thread-level effort feeding these units, which is the idea behind [[Warp Specialization]].
-- **Bandwidth is the scarce resource.** Rubin's ~22 TB/s is nearly 3x Blackwell's 8 TB/s, but measured STREAM bandwidth on B200 reached only about 52% of its 8 TB/s peak in one microbenchmark study ([Jarmusch & Chandrasekaran](https://arxiv.org/html/2512.02189v3)), a reminder that peak numbers assume perfectly [[Memory Coalescing|coalesced]], deep-in-flight access.
+- **Bandwidth is the scarce resource.** Rubin's 19.2 TB/s is 2.4x Blackwell's 8 TB/s, but measured STREAM bandwidth on B200 reached only about 52% of its 8 TB/s peak in one microbenchmark study ([Jarmusch & Chandrasekaran](https://arxiv.org/html/2512.02189v3)), a reminder that peak numbers assume perfectly [[Memory Coalescing|coalesced]], deep-in-flight access.
 - **A tile layer above SIMT.** CUDA 13.1 (Dec 2025) added CUDA Tile, a tile-based model with its own virtual ISA (Tile IR) and a Python DSL (cuTile) that "abstracts away the details of using specialized hardware such as tensor cores" ([NVIDIA, Dec 2025](https://developer.nvidia.com/blog/nvidia-cuda-13-1-powers-next-gen-gpu-programming-with-nvidia-cuda-tile-and-performance-gains/)). CUDA 13.3 (May 2026) brought it to C++ and to Hopper ([NVIDIA, May 2026](https://developer.nvidia.com/blog/nvidia-cuda-13-3-enhances-gpu-development-with-tile-programming-in-c-compiler-autotuning-and-python-updates/)). NVIDIA's own guide is explicit that "Tile programming does not replace SIMT programming" ([CUDA Programming Guide v13.5](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/programming-model.html)); it is the same bet [[Triton]] made in 2019.
 
 ## ***Trade-offs & Open Problems***

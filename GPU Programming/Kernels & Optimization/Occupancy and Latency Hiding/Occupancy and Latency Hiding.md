@@ -44,7 +44,7 @@ sources:
   - https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -304,7 +304,7 @@ From the CUDA 13 Programming Guide's tables, with products from NVIDIA's GPU lis
 | 11.0 | Jetson T5000 / T4000 | 48 | 1,536 | 24 | 228 KB |
 | 12.x | RTX 50, RTX PRO Blackwell, GB10 | 48 | 1,536 | 24 | 100 KB |
 
-- **Compute capability 10.7** halves the warp and thread limits while raising shared memory to 328 KB, which fits the direction above: fewer, fatter blocks. NVIDIA's GPU list doesn't name a product for it; CUTLASS 4.8 associates SM107 with Rubin ([CUTLASS overview](https://docs.nvidia.com/cutlass/latest/overview.html)).
+- **Compute capability 10.7** halves the warp and thread limits while raising shared memory to 328 KB, which fits the direction above: fewer, fatter blocks. CUTLASS 4.8 associates SM107 with Rubin ([CUTLASS overview](https://docs.nvidia.com/cutlass/latest/overview.html)), and the cuBLAS 13.4 release notes name "the NVIDIA Rubin (compute capability 10.7) GPU architecture" ([CUDA 13.4 release notes](https://docs.nvidia.com/cuda/archive/13.4.1/cuda-toolkit-release-notes/index.html)); see [[Vera Rubin Architecture]].
 - **Docs disagree on 12.0.** The Blackwell Tuning Guide says max blocks per SM is "32 for devices of compute capability 10.0 and 12.0", while the Programming Guide's table shows 24 for 12.x ([Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide)). Query `cudaDeviceProp::maxBlocksPerMultiProcessor` rather than hard-coding it.
 - **Volta is gone from CUDA 13.** CUDA 13.0 removed offline compilation for Maxwell, Pascal and Volta ([NVIDIA blog](https://developer.nvidia.com/blog/navigating-gpu-architecture-support-a-guide-for-nvidia-cuda-developers)).
 - **Register spills got cheaper.** CUDA 13.0 lets registers spill to shared memory, "approximately 10x lower latency than spilling to L2", which softens the cost of capping registers for occupancy ([CUDA 13.0 release notes](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html)).
@@ -379,3 +379,4 @@ Open problems:
 - [[Persistent Kernels and Stream-K]] — Launching exactly one wave of resident blocks.
 - [[GEMM Autotuning and Kernel Selection]] — Searching block and tile sizes when occupancy models fall short.
 - [[Analytical GPU Performance Models]] — MWP-CWP and other models built on Little's Law.
+- [[Vera Rubin Architecture]] — Compute capability 10.7: 32 warps and 16 blocks per SM, 328 KB shared memory.

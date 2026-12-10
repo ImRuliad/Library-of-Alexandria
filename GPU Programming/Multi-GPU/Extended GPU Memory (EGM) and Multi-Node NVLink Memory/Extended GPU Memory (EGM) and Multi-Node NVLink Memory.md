@@ -44,7 +44,7 @@ sources:
   - https://pretalx.com/kvm-forum-2025/talk/XVV8JS
   - https://arxiv.org/pdf/2609.27040
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -347,7 +347,7 @@ Bare-metal EGM lets the host OS own the CPU memory. To give EGM to virtual machi
 - **CUDA 13.5** (guide updated Oct 31, 2026) documents fabric handles, IMEX channels and multi-node multicast in the VMM chapter; EGM and CFT have their own chapters ([VMM chapter](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/virtual-memory-management.html)). CUDA 13.4's release notes add `CU_DEVICE_ATTRIBUTE_LOGICAL_ENDPOINT_SUPPORTED_HANDLE_TYPES` and list `CU_DEVICE_ATTRIBUTE_HOST_NUMA_MULTINODE_IPC_SUPPORTED` in a known issue, a sign that cross-node host-NUMA sharing has become a first-class capability flag ([13.4 release notes](https://docs.nvidia.com/cuda/archive/13.4.1/cuda-toolkit-release-notes/index.html)).
 - **CDMM is the default** on hardware-coherent platforms since CUDA 13.4: "the driver now defaults to Coherent Driver-based Memory Management (CDMM) instead of NUMA", with NUMA mode still available through a module parameter ([NVIDIA, Sep 2026](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)); see [[Coherent CPU-GPU Superchips]] for what that changes.
 - **Libraries do it for you.** NCCL detects NVLink domains on MNNVL systems and picks algorithms automatically; `NCCL_MNNVL_ENABLE=0` falls back to InfiniBand or RoCE ([NCCL tuning](https://docs.nvidia.com/multi-node-nvlink-systems/multi-node-tuning-guide/nccl.html)). NVSHMEM can route symmetric-heap traffic through CFT handles (off by default; CUDA 13.3+ for bulk operations, 13.4+ for atomics, SM100+), but "EGM and static or non-VMM memory are not supported for logical endpoints", and CFT handles in NVSHMEM "do not provide fabric error reporting or recovery" ([NVSHMEM CFT](https://docs.nvidia.com/nvshmem/api/latest/cft.html); see [[GPU-Initiated Communication with NVSHMEM]]).
-- **Hardware.** Vera Rubin NVL72 began volume shipments in Q4 2026 (see [[Coherent CPU-GPU Superchips]]), with 54 TB of LPDDR5X behind 1.8 TB/s NVLink-C2C per superchip and 3.6 TB/s NVLink 6 per GPU, figures NVIDIA still labels "preliminary" ([Vera Rubin NVL72](https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/)). The EGM pool is now 2.6x the rack's HBM, up from 1.3x on GB200.
+- **Hardware.** Vera Rubin NVL72 began volume shipments in Q4 2026 (see [[Coherent CPU-GPU Superchips]]), with 54 TB of LPDDR5X behind 1.8 TB/s NVLink-C2C per superchip and 3 TB/s NVLink 6 per GPU, NVIDIA's revised shipping figures (3.6 TB/s was preliminary) ([Vera Rubin NVL72](https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/); see [[Vera Rubin Architecture]]). The EGM pool is now 2.6x the rack's HBM, up from 1.3x on GB200.
 - **Virtual machines.** EGM passthrough remains an RFC under review (v2, Feb 2026), not upstream.
 - **Research.** Most memory-pooling work still targets peer HBM rather than CPU memory: Berkeley's EMA lets NVLink-connected GPUs lend and reclaim HBM slices for vLLM and reports up to 52% higher throughput than static partitioning, measured on A100 servers rather than NVL72 ([Xu, Xia and Stoica, 2026](https://arxiv.org/pdf/2609.27040)). Published measurements of EGM itself on GB200 remain scarce; the best public numbers are still GH200 studies.
 

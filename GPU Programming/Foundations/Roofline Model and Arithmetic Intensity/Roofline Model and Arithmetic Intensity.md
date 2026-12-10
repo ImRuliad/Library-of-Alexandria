@@ -22,7 +22,7 @@ sources:
   - https://arxiv.org/abs/2603.05451
   - https://gwern.net/doc/www/siboehm.com/d4b3e9d6de0655f490fe6369f4d004936248a833.html
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -184,7 +184,7 @@ In NVIDIA's own HPC example, optimizing a kernel moved it from an AI of 7.39 to 
 | B200 (HGX) | 2,250 TFLOP/s BF16 | 8 TB/s | ~281 | [Lockwood](https://glennklockwood.com/garden/processors/b200) |
 | B200 (HGX) | 9,000 TFLOP/s FP4 | 8 TB/s | ~1,125 | [Lockwood](https://glennklockwood.com/garden/processors/b200) |
 | AMD MI355X | 2.5 PFLOP/s FP16 | 8 TB/s | ~312 | [AMD](https://rocm.docs.amd.com/en/docs-10.0.0/reference/gpu-arch/mi350.html) |
-| Rubin | 50 PFLOP/s NVFP4 (headline inference figure) | ~22 TB/s | ~2,270 | [Tech Times, Jun 2026](https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm) |
+| Rubin | 35 PFLOP/s NVFP4 dense (50 is the sparse headline) | 19.2 TB/s (shipping; 22 preliminary) | ~1,823 | [NVIDIA](https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/); see [[Vera Rubin Architecture]] |
 
 What this means in late 2026:
 
