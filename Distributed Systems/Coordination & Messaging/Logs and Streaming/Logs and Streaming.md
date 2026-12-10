@@ -117,7 +117,7 @@ Kreps' definition: a log "is an append-only, totally-ordered sequence of records
 
 Two consequences matter:
 
-- **Tables and streams are duals.** A table is the current state; the log is the history of changes that produced it. "Tables support data at rest and logs capture change." Replay the changelog and you rebuild the table; publish a table's changelog and anyone can maintain a copy ([Kreps, 2013](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)). [[Change Data Capture]], event sourcing and Kafka Streams' state stores ([[Stream Processing]]) all use this.
+- **Tables and streams are duals.** A table is the current state; the log is the history of changes that produced it. "Tables support data at rest and logs capture change." Replay the changelog and you rebuild the table; publish a table's changelog and anyone can maintain a copy ([Kreps, 2013](https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying)). [[Change Data Capture]], [[Event Sourcing and CQRS|event sourcing]] and Kafka Streams' state stores ([[Stream Processing]]) all use this.
 - **Readers are decoupled.** Because readers track their own position, a slow warehouse load and a real-time service can read the same log at different speeds, and a new reader can start from the beginning.
 
 ### Logs and State Machine Replication
@@ -499,6 +499,7 @@ Open problems worth tracking:
 ---
 *The log sits on replication and consensus, feeds stream processors and databases, and is moving onto object storage.*
 
+- [[Event Sourcing and CQRS]] — The log as the system of record, and why an event store needs more than an ordered topic.
 - [[Replication]] — ISR, ELR and how Kafka's scheme compares with primary-backup, chain and quorum replication.
 - [[Raft]] — KRaft's controller quorum and Redpanda's per-partition groups.
 - [[Paxos]] — State machine replication, the log underneath consensus.

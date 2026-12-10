@@ -362,6 +362,8 @@ If the transaction aborts, neither the order nor the event exists. If it commits
 
 *In event sourcing the event log is the database: current state is a fold over the events, and tables are disposable projections. It gives full history and replay, and pushes the hard problems into replay and schema evolution.*
 
+The full treatment (event stores, projections, snapshots, upcasting, Dynamic Consistency Boundaries) is in [[Event Sourcing and CQRS]]; this section keeps only the contrast with CDC.
+
 Fowler's 2005 write-up lists what you gain ([Fowler, 2005](https://martinfowler.com/eaaDev/EventSourcing.html)):
 
 - **Complete rebuild:** "We can discard the application state completely and rebuild it by re-running the events."
@@ -490,5 +492,6 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Online Schema Change]] — Binlog-tailing copy tools (gh-ost, Spirit, VReplication) and schema changes that consumers must tolerate.
 - [[Caching and Invalidation]] — CDC as the invalidation source for caches: mcsqueal, TAO's replication stream, Uber's Flux and markers.
 - [[Logical Replication and Online Migrations]] — The same slots feeding built-in subscriptions: initial sync, conflicts, sequences and zero-downtime upgrades.
+- [[Event Sourcing and CQRS]] — The log-first design: event stores, projections, snapshots and event schema evolution.
 - [[Drift Detection for Derived Data]] — Checking that CDC-fed copies still match the source: delayed rechecks, snapshot diffs, DMS validation.
 - [[Watermarks and Late Data]] — Event-time watermarks, the stream-processing cousin of DBLog watermarks and resolved timestamps.

@@ -365,6 +365,7 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 ---
 *Where views meet change streams, indexes, repair and the incremental-computation theory in the Compilers area.*
 
+- [[Event Sourcing and CQRS]] — Projections in event sourcing are materialized views over the event log, rebuilt by replay.
 - [[Change Data Capture]] — Deriving views outside the database from a change stream; the table/log duality.
 - [[Stream Processing]] — Streaming engines as view maintainers; declared freshness.
 - [[Secondary Indexes]] — A global index is the simplest view; same async-drift problem.

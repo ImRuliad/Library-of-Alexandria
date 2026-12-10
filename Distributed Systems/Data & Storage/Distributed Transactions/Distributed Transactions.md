@@ -300,8 +300,11 @@ Open problems worth tracking:
 - [DSQL Vignette: Transactions and Durability](https://brooker.co.za/blog/2024/12/05/inside-dsql-writes/): Marc Brooker, Dec 2024.
 - [Apache Cassandra 6 Accord transactions](https://www.instaclustr.com/blog/apache-cassandra-6-accord-transactions-what-you-need-to-know/): Instaclustr, Apr 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Where transactions meet consensus, clocks, isolation and the patterns that avoid them.*
 
+- [[Event Sourcing and CQRS]] — Process managers and Dynamic Consistency Boundaries for rules that span event streams.
 - [[Paxos]] — Paxos Commit, and the replicated groups 2PC now runs over.
 - [[Raft]] — The replication under CockroachDB, TiKV and MongoDB shards.
 - [[Distributed SQL]] — The databases that put these protocols together.
