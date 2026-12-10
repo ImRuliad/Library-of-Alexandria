@@ -42,7 +42,7 @@ sources:
   - https://jax-ml.github.io/scaling-book/inference/
   - https://inferencex.semianalysis.com/compare-spec-decode/glm-5-2-b300-fp4-mtp-vs-none
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -328,7 +328,7 @@ Trees raise the accepted length but spend more verify tokens per step, so they h
 | Feature-level drafter | One small layer fed target hidden states | Drafter only | High acceptance, low $c$ | EAGLE, EAGLE-2, EAGLE-3, EAGLE 3.1 |
 | Built-in MTP layers | Extra prediction modules trained with the model (see [[Multi-Token Prediction]]) | Part of pretraining | Closely matched to target, free with the checkpoint | DeepSeek-V3/V4, Qwen3-Next, GLM-4.5, MiMo |
 | Self-speculative | Early exit or skipped layers of the target | Optional (LayerSkip) | No extra memory | Draft & Verify, LayerSkip |
-| Retrieval / n-gram | Copy from prompt, history or a suffix tree | None | Huge wins on repetitive text (code edits, RAG, agents) | Prompt lookup, SuffixDecoding |
+| Retrieval / n-gram | Copy from prompt, history or a suffix tree | None | Huge wins on repetitive text (code edits, [[Retrieval-Augmented Generation\|RAG]], agents) | Prompt lookup, SuffixDecoding |
 | Jacobi / lookahead | Target refines parallel guesses inside its own pass | None | No draft at all | Lookahead decoding |
 | Parallel block drafter | Whole block in one pass (diffusion or mask tokens) | Drafter only | $c$ nearly independent of $\gamma$ | DFlash, PARD, DSpark |
 

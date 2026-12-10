@@ -32,7 +32,7 @@ sources:
   - https://developer.nvidia.com/blog/optimizing-vector-search-for-indexing-and-real-time-retrieval-with-nvidia-cuvs/
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -84,7 +84,7 @@ The base problem and the three index families (flat, IVF, graph) are covered in 
 | Query | Predicate type | Example |
 |---|---|---|
 | "Similar products, in stock, in the shoe category" | Label equality (one or many labels) | `category = shoes AND in_stock` |
-| "Similar documents from tenant 42" | Label equality, very selective | multi-tenant RAG |
+| "Similar documents from tenant 42" | Label equality, very selective | multi-tenant [[Retrieval-Augmented Generation\|RAG]] |
 | "Similar papers from 2020 to 2023" | Numeric range | `2020 <= year <= 2023` |
 | "Similar images, price under $50, rating at least 4" | Multi-attribute range | two ranges at once |
 | "Anything my user may see" | Arbitrary predicate | an access-control list |

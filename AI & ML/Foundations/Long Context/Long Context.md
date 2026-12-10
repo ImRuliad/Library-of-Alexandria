@@ -45,7 +45,7 @@ sources:
   - https://huggingface.co/blog/deepseekv4
   - https://huggingface.co/blog/llama4-release
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -398,7 +398,7 @@ Anthropic frames the reason as an "attention budget": with $n^2$ pairwise relati
 | Choice | Gains | Costs |
 |---|---|---|
 | Put everything in context | Simple; no retrieval errors; model sees cross-document links | Quadratic prefill, linear cache, decay with length, distractor sensitivity |
-| Retrieval (RAG) | Cheap; scales to any corpus | Misses what the retriever misses; no global view |
+| [[Retrieval-Augmented Generation\|Retrieval (RAG)]] | Cheap; scales to any corpus | Misses what the retriever misses; no global view |
 | Agentic search / compaction | Unbounded effective input; beats full-context reading on some tasks | Summaries lose detail irrecoverably; more latency and tool calls |
 | Efficient attention ([[Sparse Attention]], [[Hybrid Attention]], [[State Space Models]]) | 1M affordable (DeepSeek-V4: ~10% of V3.2's cache) | Recurrent state and compression can drop exact recall; hard to evaluate fairly |
 | Long-heavy training mixture | Better long scores | Short-task regression unless short data is mixed and gated |
@@ -476,3 +476,4 @@ Open problems:
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — The FLOPs and bandwidth arithmetic behind the worked example.
 - [[Multimodal Models]] — Video and many-image prompts, where vision tokens fill the window.
 - [[Video Understanding and Visual Token Compression]] — Hour-long video as a long-context workload, and the compression that keeps it in the window.
+- [[Retrieval-Augmented Generation]] — The alternative to a long window: fetch only the passages that matter, and when each approach wins.

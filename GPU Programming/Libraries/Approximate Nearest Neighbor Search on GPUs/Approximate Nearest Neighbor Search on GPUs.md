@@ -36,7 +36,7 @@ sources:
   - https://rocm.docs.amd.com/projects/hipVS/en/latest
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -70,7 +70,7 @@ updated: 2026-11-29
 ---
 *Approximate nearest neighbor (ANN) search finds the vectors closest to a query without comparing against all of them. On GPUs it splits into three designs: brute force as a matrix multiply, inverted-file indexes with compressed codes, and fixed-degree graphs built for thousands of threads.*
 
-- **The job.** Given $n$ vectors of dimension $d$ (embeddings from a model) and a query, return the $k$ closest. Exact search costs $O(nd)$ per query; ANN trades a little **recall** (the fraction of the true top-$k$ you return) for orders of magnitude less work. It is the retrieval step behind RAG, recommendation and semantic search.
+- **The job.** Given $n$ vectors of dimension $d$ (embeddings from a model) and a query, return the $k$ closest. Exact search costs $O(nd)$ per query; ANN trades a little **recall** (the fraction of the true top-$k$ you return) for orders of magnitude less work. It is the retrieval step behind [[Retrieval-Augmented Generation|RAG]], recommendation and semantic search.
 - **Brute force is a GEMM plus a top-k.** Squared L2 expands to $\|x\|^2 + \|y\|^2 - 2\langle x, y\rangle$, so a batch of queries against a dataset is one [[Tiled Matrix Multiplication (GEMM)|matrix multiply]] followed by a row-wise [[Top-k and Sampling Kernels|top-k]]. Faiss built its 2017 GPU engine on exactly this ([Johnson, Douze & Jégou](https://arxiv.org/pdf/1702.08734)).
 - **IVF-PQ compresses and prunes.** k-means splits the data into lists; a query scans only the nearest few lists, and product quantization stores each vector as a few bytes whose distances come from a small lookup table kept in [[Shared Memory and Bank Conflicts|shared memory]]. A 1B x 96 fp32 dataset (360 GiB) fits in a typical 54 GiB IVF-PQ index ([NVIDIA, Jul 2024](https://developer.nvidia.com/blog/accelerating-vector-search-nvidia-cuvs-ivf-pq-deep-dive-part-1/)).
 - **CAGRA is the graph index designed for GPUs.** CPU graph indexes like HNSW are sequential and hierarchical. CAGRA (NVIDIA, ICDE 2024) uses one flat, fixed-degree graph, expands many nodes per step, and splits a warp into small teams that each compute one distance. On an A100 it built graphs 2.2 to 27x faster than CPU HNSW and searched large batches 33 to 77x faster at 90 to 95% recall ([CAGRA](https://arxiv.org/html/2308.15136v2)).

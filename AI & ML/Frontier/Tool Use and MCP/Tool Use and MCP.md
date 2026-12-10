@@ -354,3 +354,4 @@ The defenses that work are architectural rather than clever: treat descriptions 
 - [[MicroVMs and Sandboxing]] — The isolation layer under code execution and MCP servers.
 - [[Computer-Use Agents]] — Agents whose tool is the screen itself: GUI grounding, OSWorld and browser prompt injection.
 - [[LLM Evaluation and Benchmarks]] — BFCL, τ-bench and agentic evaluation in context.
+- [[Retrieval-Augmented Generation]] — Search as a tool: BM25, embeddings and rerankers behind tool search and agentic retrieval.

@@ -26,7 +26,7 @@ sources:
   - https://arxiv.org/abs/2610.15755
   - https://newsletter.semianalysis.com/p/kimi-k3-the-manos-the-mythos-the
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-09
 ---
 
 ## Table Of Contents
@@ -218,7 +218,7 @@ Three 2026 lines of work cut the checkpoint bill instead of placing checkpoints 
 
 - **Compress the checkpoint (DASC).** Different heads (Gated DeltaNet) or channels (KDA) forget at different rates, and the rate can be read from the model's decay parameters. DASC stores only long-memory units in persistent checkpoints and zero-fills the rest on reuse (or replays a short suffix to refresh them). On Kimi-Linear-48B-A3B in SGLang: 2.63x smaller checkpoints with quality close to full caching, 42.6% lower mean TTFT and 68.4% higher input throughput at a fixed state budget ([Yu et al., Aug 2026](https://arxiv.org/abs/2608.30386)).
 - **Rebuild the state from a tail (Tail-Replay).** Cache the full-attention KV and full-attention output hidden states per token, then on a hit start each recurrent group from a zero state and run it over only the last 5% to 10% of the matched prefix. Because gated updates fade old inputs, the approximate state is close: Qwen3.6-27B kept 96% to 99.9% of full-prefill scores on LongBench and RULER, with 14.3x lower TTFT at a 32K match; OLMo-Hybrid-7B lost more (about 93%). Reuse can land on any token, with no checkpoints at all ([Liu et al., Aug 2026](https://arxiv.org/abs/2608.30310)). The cost is that the result is no longer exact.
-- **Position-independent reuse (LinearKV).** For retrieved chunks reused at different positions (RAG), the same group showed that initializing each recurrent layer from one cached chunk state and repairing a few tokens works as well as composing exact states on Gated DeltaNet models and much better on Mamba-2 ([Liu et al., Jul 2026](https://arxiv.org/abs/2608.11231)).
+- **Position-independent reuse (LinearKV).** For retrieved chunks reused at different positions ([[Retrieval-Augmented Generation|RAG]]), the same group showed that initializing each recurrent layer from one cached chunk state and repairing a few tokens works as well as composing exact states on Gated DeltaNet models and much better on Mamba-2 ([Liu et al., Jul 2026](https://arxiv.org/abs/2608.11231)).
 
 ## ***Where It Is Now***
 ---

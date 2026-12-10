@@ -108,7 +108,7 @@ Accuracy falls as input grows, even on easy tasks. Chroma tested 18 models and f
 
 #### **Retrieval as External Memory**
 
-Retrieval-augmented generation (RAG) paired a seq2seq model's parametric memory with a non-parametric one, a dense vector index of Wikipedia searched by a neural retriever, and set the state of the art on three open-domain QA tasks ([Lewis et al., May 2020](https://arxiv.org/abs/2005.11401)). Embeddings ([[Tokenization and Embeddings]]) turn text into vectors; nearest-neighbour search finds the closest chunks; those chunks go into the prompt. Most agent memory systems are still retrieval underneath. The difference is that the agent itself decides what to write and when to search.
+[[Retrieval-Augmented Generation]] (RAG) paired a seq2seq model's parametric memory with a non-parametric one, a dense vector index of Wikipedia searched by a neural retriever, and set the state of the art on three open-domain QA tasks ([Lewis et al., May 2020](https://arxiv.org/abs/2005.11401)). Embeddings ([[Tokenization and Embeddings]]) turn text into vectors; nearest-neighbour search finds the closest chunks; those chunks go into the prompt. Most agent memory systems are still retrieval underneath. The difference is that the agent itself decides what to write and when to search.
 
 #### **Memory Streams, Reflection and Verbal Learning**
 
@@ -403,3 +403,4 @@ Anything an agent reads can end up in memory, and memory is read back in later s
 - [[Capability-Safe Code for AI Agents]] — How code-execution agents are sandboxed: capability boundaries, capture checking and information-flow labels.
 - [[Computer-Use Agents]] — Agents whose context fills with screenshots over hundreds of steps.
 - [[Video Understanding and Visual Token Compression]] — Optical context compression and its critiques; agentic video as retrieval on demand.
+- [[Retrieval-Augmented Generation]] — Retrievers, embedding models, rerankers and chunking behind retrieval-based memory and just-in-time context.
