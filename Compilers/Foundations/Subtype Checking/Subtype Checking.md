@@ -470,7 +470,7 @@ Jalapeño's optimizing compiler resolved a check at compile time when the object
 Open problems:
 
 - **Writes on the read path.** Any cache that a type check writes is shared mutable state. HotSpot moved away from it; Go limits writes by sampling; .NET versions entries. Whether a check may write at all is a design decision with multi-core consequences ([Netflix](https://noise.getoto.net/2022/11/10/seeing-through-hardware-counters-a-journey-to-threefold-performance-increase/), [Red Hat](https://redhatperf.github.io/post/type-check-scalability-issue)).
-- **Pattern matching shifts the mix.** A `switch` over sealed types tests case after case, so most tests fail; schemes tuned for hits (one-element caches) do worst there, which Haley cited against the old cache ([RFR](https://mail.openjdk.org/pipermail/hotspot-dev/2024-March/085895.html)).
+- **[[Pattern Matching Compilation|Pattern matching]] shifts the mix.** A `switch` over sealed types tests case after case, so most tests fail; schemes tuned for hits (one-element caches) do worst there, which Haley cited against the old cache ([RFR](https://mail.openjdk.org/pipermail/hotspot-dev/2024-March/085895.html)).
 - **Interfaces in closed-world targets.** Wasm GC's single-supertype rule means every producer reinvents interface tests in user code; Wasm-level support for multiple supertypes would need a new encoding with the same predictable cost.
 - **Profiling blind spots.** Red Hat found Java Flight Recorder gave no useful stacks and async-profiler produced broken ones inside type-check stubs, which hid the problem ([Red Hat](https://redhatperf.github.io/post/type-check-scalability-issue)); see [[Sampling Profilers and Safepoint Bias]].
 - **Generic variance.** Covariant arrays and variant generic interfaces in .NET make "is A a subtype of B" depend on type arguments, which is why the general .NET path is a cache rather than an encoding.
@@ -529,4 +529,4 @@ Open problems:
 - [[Sampling Profilers and Safepoint Bias]] — Why the type-check slowdown was hard to see in profiles.
 - [[Value Types and Flattening]] — Value classes are final, so a test against one is a single class compare.
 - [[Swift Witness Tables and Resilience]] — Swift's protocol conformance records and how `as? P` searches them at run time.
-- [[Pattern Matching Compilation]] — Planned: lowering `switch` and `match` into decision trees of type tests.
+- [[Pattern Matching Compilation]] — How `switch` and `match` become ordered chains of these tests, and why Java's `typeSwitch` is a linear `instanceof` run.

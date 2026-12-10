@@ -406,3 +406,4 @@ The clang pair is the clean comparison (same compiler, one flag). The GCC row sh
 - [[Binary Lifting and Decompilation]] — SAILR undoes jump threading to recover gotos-free code.
 - [[WebAssembly]] — A structured target that must undo irreducibility.
 - [[LLVM]] — The pass manager and pipelines where both threaders run.
+- [[Pattern Matching Compilation]] — rustc's backtracking match lowering leaves redundant re-tests that later MIR passes remove.

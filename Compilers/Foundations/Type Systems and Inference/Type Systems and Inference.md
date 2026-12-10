@@ -488,3 +488,4 @@ Open problems:
 - [[Binary Lifting and Decompilation]] — Type inference run backwards on machine code: Retypd's subtyping constraints and learned type recovery.
 - [[Subtype Checking]] — The run-time side of nominal subtyping: how `instanceof` and casts are answered in a few instructions.
 - [[Swift Witness Tables and Resilience]] — Dictionary passing extended to layout: how Swift compiles protocols and associated types without specializing.
+- [[Pattern Matching Compilation]] — Compiling matches on algebraic data types and sealed hierarchies, and checking them for exhaustiveness.
