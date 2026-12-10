@@ -303,7 +303,7 @@ The **Thinker-Talker** split, used by Qwen's omni models, keeps reasoning and sp
 | **Discrete tokens** | A VQ tokenizer maps image patches to codebook IDs; the LLM predicts them like words | One loss, one sampler for everything | Quantization loses fine detail | Chameleon ([2024](https://arxiv.org/abs/2405.09818)) |
 | **Hybrid (Transfusion)** | Next-token loss on text, diffusion loss on continuous image patches, one Transformer | Scaled better than discrete image tokens in its tests; an image can be as few as 16 patches | Two objectives and two samplers to balance | Transfusion ([2024](https://arxiv.org/abs/2408.11039)) |
 
-The 2026 roadmap says comprehension-first models mostly keep continuous vision inputs to limit information lost to quantization, while fully discrete unified models still lose fine-grained perception ([Tencent roadmap, 2026](https://arxiv.org/html/2605.25343v1)). Diffusion over text itself is covered in [[Diffusion Language Models]].
+The 2026 roadmap says comprehension-first models mostly keep continuous vision inputs to limit information lost to quantization, while fully discrete unified models still lose fine-grained perception ([Tencent roadmap, 2026](https://arxiv.org/html/2605.25343v1)). Diffusion over text itself is covered in [[Diffusion Language Models]], and dedicated image and video generators (diffusion transformers, flow matching, and unified models such as BAGEL) in [[Image and Video Generation]].
 
 ### Training Recipes - Bolt-On or Native
 
@@ -466,3 +466,4 @@ A 10-minute video sampled at 1 frame per second is 600 frames; at 70 tokens a fr
 - [[Computer-Use Agents]] — Screen-reading agents built on these models.
 - [[Video Understanding and Visual Token Compression]] — Frame sampling, token pruning and merging, streaming memory, and optical context compression in depth.
 - [[GUI Grounding]] — Locating tiny screen elements, a stress test of how much detail a vision encoder keeps.
+- [[Image and Video Generation]] — The generation side: diffusion transformers, flow matching, video and unified generators.

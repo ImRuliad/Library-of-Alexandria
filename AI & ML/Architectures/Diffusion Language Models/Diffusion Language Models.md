@@ -79,7 +79,7 @@ Other fixes for the first problem keep autoregression: [[Speculative Decoding]] 
 
 ### Diffusion in One Paragraph
 
-A diffusion model defines a **forward process** that gradually destroys data (adding noise over $T$ steps until nothing is left) and trains a network to run the **reverse process**: given a corrupted sample and the noise level, predict a cleaner one. Generation starts from pure noise and applies the learned reverse step repeatedly. For images this works with continuous Gaussian noise, and it is what powers modern image and video generators.
+A diffusion model defines a **forward process** that gradually destroys data (adding noise over $T$ steps until nothing is left) and trains a network to run the **reverse process**: given a corrupted sample and the noise level, predict a cleaner one. Generation starts from pure noise and applies the learned reverse step repeatedly. For images this works with continuous Gaussian noise, and it is what powers modern [[Image and Video Generation|image and video generators]].
 
 ### Why Text Needs Discrete Diffusion
 
@@ -288,3 +288,4 @@ The quality gap matters less when diffusion only *proposes* tokens. Block-diffus
 - [[Tokenization and Embeddings]] — Diffusion over bytes and patches in byte-level models.
 - [[LLM Evaluation and Benchmarks]] — Comparing quality and speed together.
 - [[Multimodal Models]] — Transfusion: diffusion for images and next-token prediction for text in one model.
+- [[Image and Video Generation]] — Continuous Gaussian diffusion and flow matching for pixels, where the idea started.

@@ -287,7 +287,7 @@ Earlier evidence was more cautious: SageBwd's 8-bit training attention was lossl
 
 #### **FP4 Attention Is Still Mostly Research**
 
-- **Video and image diffusion** is where 4-bit and 8-bit attention landed first, because clips are long, non-causal and tolerant of small errors. SageAttention is a plug-in replacement for diffusion models; on CogVideoX1.5-5B on an H20, generation took 25'34" with FlashAttention-2, 12'14" with FlashAttention-3 FP8 and 12'07" with SageAttention ([SageAttention README](https://raw.githubusercontent.com/thu-ml/SageAttention/main/README.md)). NVIDIA reports SageAttention3 at about 2.4 to 3x end to end on video diffusion ([NVIDIA Research, Jun 2026](https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/)).
+- **Video and image diffusion** ([[Image and Video Generation]]) is where 4-bit and 8-bit attention landed first, because clips are long, non-causal and tolerant of small errors. SageAttention is a plug-in replacement for diffusion models; on CogVideoX1.5-5B on an H20, generation took 25'34" with FlashAttention-2, 12'14" with FlashAttention-3 FP8 and 12'07" with SageAttention ([SageAttention README](https://raw.githubusercontent.com/thu-ml/SageAttention/main/README.md)). NVIDIA reports SageAttention3 at about 2.4 to 3x end to end on video diffusion ([NVIDIA Research, Jun 2026](https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/)).
 - **Hybrid widths beat all-FP4.** MpFA (Sep 2026) keeps $QK^\top$ in NVFP4 and $PV$ in FP8 on data-center Blackwell (SM100): 1.31x BF16 FA4 and 1.17x FP8 FlashInfer for 16K to 128K prefill. Its fully NVFP4 version ran at only 0.87x BF16 FA4 at 64K, because quantizing $P$ adds work to the already saturated softmax path ([Deng et al.](https://arxiv.org/abs/2609.33135)). FLAMIA's default 4-bit path makes the same split.
 - **NVIDIA's own caveat:** FP4 attention "still carries more accuracy risk than FP4 GEMMs" ([NVIDIA Research, Jun 2026](https://research.nvidia.com/labs/eai/blogs/pushing-intelligence-to-4-bit/)).
 
@@ -366,3 +366,4 @@ Open problems:
 - [[Sparse Attention]] — The other way to cut attention cost; DeepSeek-V3.2 combines both.
 - [[Low-Precision Training]] — The FP8 and FP4 recipes for the linear layers around attention.
 - [[1 - All About Rooflines (NOT DONE)|1 - All About Rooflines (NOT DONE)]] — Why a faster matmul shifts the bottleneck to the softmax.
+- [[Image and Video Generation]] — Video diffusion transformers, where 4-bit and 8-bit attention landed first.
