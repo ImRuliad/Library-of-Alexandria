@@ -48,7 +48,7 @@ sources:
   - https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/common/comm_gemm_overlap/comm_gemm_overlap.cpp
   - https://docs.nvidia.com/nemo/megatron-bridge/0.5.0/apidocs/bridge/bridge.training.comm_overlap.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -278,7 +278,7 @@ Other knobs: `cga_size`, `set_sm_margin` (shrink the GEMM's SM count to leave ro
 PyTorch's async TP is decomposition with three fixes from the problems above ([post, Sep 2024](https://discuss.pytorch.org/t/distributed-w-torchtitan-introducing-async-tensor-parallelism-in-pytorch/209487); [SymmetricMemory post, Feb 2025](https://dev-discuss.pytorch.org/t/pytorch-symmetricmemory-harnessing-nvlink-programmability-with-ease/2798)):
 
 1. **Copy-engine transfers** through CUDA P2P instead of NCCL send/recv, so no SM is taken from the matmul and there is no two-way handshake.
-2. **SymmetricMemory**: buffers allocated at the same size on every rank, with each rank able to view its peers' buffers and a signal pad for barriers.
+2. **SymmetricMemory** ([[Symmetric Memory Programming in PyTorch]]): buffers allocated at the same size on every rank, with each rank able to view its peers' buffers and a signal pad for barriers.
 3. **Alternating streams** to absorb partial waves.
 
 Turning it on with `torch.compile`:
@@ -486,3 +486,4 @@ Bars: GEMM intensity from the worked example. Line: H100 dense BF16 peak divided
 - [[Collective Communication]] — All-gather, reduce-scatter and all-reduce algorithms.
 - [[LLM Serving]] — Decode-time TP, where the all-reduce is latency-bound.
 - [[GPU Cluster Infrastructure]] — NVLink domains vs scale-out networks.
+- [[Symmetric Memory Programming in PyTorch]] — The allocator, rendezvous handle and signal pads that async TP runs on.

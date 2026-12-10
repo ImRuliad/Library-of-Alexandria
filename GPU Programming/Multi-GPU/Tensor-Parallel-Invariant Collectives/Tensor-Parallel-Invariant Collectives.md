@@ -38,7 +38,7 @@ sources:
   - https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
   - https://proceedings.mlr.press/v306/zhang26ag.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -178,7 +178,7 @@ NVIDIA's own tuning guidance warns that `NCCL_ALGO` and `NCCL_PROTO` are process
 
 ### Fixed Rank-Order All-Reduce
 
-Within one NVSwitch node every GPU can read every other GPU's memory directly (CUDA IPC or symmetric memory, see [[GPU-Initiated Communication with NVSHMEM]]). That lets a kernel choose the order itself. vLLM's custom all-reduce is the clearest public example:
+Within one NVSwitch node every GPU can read every other GPU's memory directly (CUDA IPC or symmetric memory, see [[GPU-Initiated Communication with NVSHMEM]] and [[Symmetric Memory Programming in PyTorch]]). That lets a kernel choose the order itself. vLLM's custom all-reduce is the clearest public example:
 
 ```cuda
 // Simplified from vllm/csrc/custom_all_reduce.cuh and custom_collective_common.cuh

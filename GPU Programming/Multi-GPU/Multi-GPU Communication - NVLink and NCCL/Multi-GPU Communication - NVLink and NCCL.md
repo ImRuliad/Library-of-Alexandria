@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/abs/2510.20171v4
   - https://arxiv.org/html/2504.09014v3
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -280,7 +280,7 @@ ncclCommDestroy(comm);
 - **Symmetric memory (NCCL 2.27, Jul 2025).** When buffers sit at "identical virtual addresses across all ranks", NCCL uses kernels that write straight into peers' memory: "up to 9x reduction in latency for small message sizes" for all-reduce on NVL72, up to 2.5x on 8-GPU nodes. The same release added SHARP for all-gather and reduce-scatter and `ncclCommShrink` to drop failed ranks ([NCCL 2.27](https://developer.nvidia.com/blog/enabling-fast-inference-and-resilient-training-with-nccl-2-27)).
 - **Device API (NCCL 2.28, Nov 2025).** CUDA kernels initiate communication themselves through three transports: **LSA** (load/store over NVLink P2P), **Multimem** (NVLink SHARP multicast) and **GIN** (GPU-initiated networking over the NIC). **Copy-engine collectives** move all-gather and all-to-all onto the DMA engines for "zero-SM operation"; on 8 Blackwell GPUs CE multicast all-gather reached about 780 GB/s against about 620 GB/s for the SM path ([NCCL 2.28](https://developer.nvidia.com/blog/fusing-communication-and-compute-with-new-device-api-and-copy-engine-collectives-in-nvidia-nccl-2-28/)).
 - **2.29 to 2.32 (2026).** `ncclCommSuspend`/`ncclCommResume` to release communicator memory, TMA in some symmetric kernels, IB port recovery, hierarchical zero-SM collectives, up to 2 ranks per GPU with MPS (experimental), per-collective config APIs, and in 2.32.3 "initial Rubin platform support" ([release notes](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2323/pdf/NCCL-Release-Notes.pdf)). The archive lists 2.32.6 as newest, last updated November 12, 2026 ([NCCL archives](https://docs.nvidia.com/deeplearning/nccl/archives/index.html)).
-- **Alternatives and layers.** NVSHMEM gives OpenSHMEM-style symmetric memory where "CUDA kernel threads can call device-side APIs" ([NVSHMEM docs](https://docs.nvidia.com/nvshmem/api/latest/introduction.html)). PyTorch's `torch.distributed._symmetric_memory` (alpha) exposes `multimem_all_reduce_`, one-shot and two-shot all-reduce, with NVSHMEM, CUDA or NCCL backends ([PyTorch docs](https://docs.pytorch.org/docs/2.10/symmetric_memory.html)). Meta's NCCLX targets "clusters exceeding 100,000 GPUs" ([arXiv 2510.20171](https://arxiv.org/abs/2510.20171v4)); Microsoft's MSCCL++ reports up to 5.4x faster collectives than NCCL/RCCL in its tests and is used in Azure AI services ([arXiv 2504.09014](https://arxiv.org/html/2504.09014v3)).
+- **Alternatives and layers.** NVSHMEM gives OpenSHMEM-style symmetric memory where "CUDA kernel threads can call device-side APIs" ([NVSHMEM docs](https://docs.nvidia.com/nvshmem/api/latest/introduction.html)). PyTorch's `torch.distributed._symmetric_memory` (alpha; see [[Symmetric Memory Programming in PyTorch]]) exposes `multimem_all_reduce_`, one-shot and two-shot all-reduce, with NVSHMEM, CUDA or NCCL backends ([PyTorch docs](https://docs.pytorch.org/docs/2.10/symmetric_memory.html)). Meta's NCCLX targets "clusters exceeding 100,000 GPUs" ([arXiv 2510.20171](https://arxiv.org/abs/2510.20171v4)); Microsoft's MSCCL++ reports up to 5.4x faster collectives than NCCL/RCCL in its tests and is used in Azure AI services ([arXiv 2504.09014](https://arxiv.org/html/2504.09014v3)).
 - **Competitors to NVLink.** AMD connects MI300-class GPUs point to point with Infinity Fabric (no switch inside an 8-GPU node) and uses RCCL; the open UALink consortium published its 200G 1.0 spec in April 2025 for up to 1,024 accelerators. Neither has shipped a rack-scale switched domain matching NVL72 at the time of writing.
 
 ## ***Trade-offs & Open Problems***
@@ -349,3 +349,4 @@ ncclCommDestroy(comm);
 - [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Hiding tensor-parallel all-gathers and reduce-scatters under the GEMMs that depend on them.
 - [[UCX and UCXX for GPU Communication]] — Point-to-point messaging with tags and active messages over NVLink, RDMA or TCP; why query engines and KV-cache transfer use it instead of NCCL.
+- [[Symmetric Memory Programming in PyTorch]] — PyTorch's symmetric tensors: one-shot, two-shot and multimem all-reduce, NCCL window registration and copy-engine collectives.

@@ -38,7 +38,7 @@ sources:
   - https://rocm.docs.amd.com/projects/rocSHMEM/en/latest/build.html
   - https://arxiv.org/pdf/2607.08006
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -290,7 +290,7 @@ NVIDIA's No. 1 Graph500 BFS (31st list, Nov 2025) used 8,192 H100 GPUs on just o
 *Expert parallelism sends each token to the GPUs holding its chosen experts (dispatch) and brings the outputs back (combine). Counts are known only on the device, which makes it the perfect NVSHMEM workload.*
 
 - **DeepEP** (DeepSeek, 2025) built its kernels on NVSHMEM with IBGDA. Its high-throughput path runs eight world teams, one per local GPU slot: RDMA only between same-index GPUs across nodes, then NVLink forwarding inside the node (which hard-codes eight GPUs per node). Its low-latency path uses one global team; each warp group serves one expert, with one IBGDA put per payload and one atomic per final count ([Ma et al., 2026](https://arxiv.org/html/2606.05951v1); [NCCL EP paper](https://arxiv.org/html/2603.13606v3)).
-- **PyTorch symmetric memory** has an NVSHMEM backend (integration "available in PyTorch 2.8"; [forum](https://dev-discuss.pytorch.org/t/pytorch-symmetricmemory-harnessing-nvlink-programmability-with-ease/2798)) with `all_to_all_vdev`, "an all-to-all-v operation using NVSHMEM, with split information provided on device", and 2D variants that reorder rank-major data to expert-major for dispatch and back for combine. Triton kernels can call NVSHMEM device functions such as `nvshmem.put(...)` under `@requires_nvshmem` ([PyTorch docs](https://docs.pytorch.org/docs/main/symmetric_memory.html)).
+- **PyTorch symmetric memory** ([[Symmetric Memory Programming in PyTorch]]) has an NVSHMEM backend (integration "available in PyTorch 2.8"; [forum](https://dev-discuss.pytorch.org/t/pytorch-symmetricmemory-harnessing-nvlink-programmability-with-ease/2798)) with `all_to_all_vdev`, "an all-to-all-v operation using NVSHMEM, with split information provided on device", and 2D variants that reorder rank-major data to expert-major for dispatch and back for combine. Triton kernels can call NVSHMEM device functions such as `nvshmem.put(...)` under `@requires_nvshmem` ([PyTorch docs](https://docs.pytorch.org/docs/main/symmetric_memory.html)).
 - **Triton-distributed** (ByteDance Seed, 2025) added OpenSHMEM primitives (`putmem_signal`, `signal_wait_until`, ...) to [[Triton]], lowered through NVSHMEM's bitcode library (rocSHMEM on AMD), with tile loads waiting on per-tile signals. It reported 1.09x to 44.97x over NCCL/RCCL baselines and 1.18x (dispatch) and 1.44x (combine) over DeepEP, though DeepEP won at 64 GPUs; at the time the bitcode library lacked IBGDA, so inter-node traffic used IBRC ([Zheng et al.](https://arxiv.org/pdf/2504.19442)).
 
 The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism and MoE Serving]]. How these feed expert GEMMs is in [[Grouped GEMM and Ragged Batches]]; fusing the two is in [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]].
@@ -362,6 +362,7 @@ The serving-side picture (EP layouts, load balancing) is in [[Expert Parallelism
 - [[Cooperative Groups]] — Cooperative launch, and why multi-device groups were removed in CUDA 13.
 - [[TMA and Asynchronous Copies]] — The engine behind NVSHMEM 3.7's TMA-backed NVLink puts.
 - [[Triton]] — Kernels that call NVSHMEM device functions through Triton-distributed and PyTorch.
+- [[Symmetric Memory Programming in PyTorch]] — PyTorch's multi-backend wrapper over NVSHMEM, CUDA and NCCL symmetric buffers.
 - [[ROCm and HIP]] — AMD's stack, home of rocSHMEM.
 - [[FFT on GPUs]] — cuFFTMp, a library user of NVSHMEM.
 - [[Coherent CPU-GPU Superchips]] — Grace platforms, where IBGDA support has been experimental.
