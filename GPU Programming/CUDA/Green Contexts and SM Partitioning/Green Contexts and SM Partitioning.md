@@ -288,7 +288,7 @@ Groups are evaluated from index 0 upward, so put the group that must get exact S
 
 ### Locality Domains - Pinning Compute Next to Memory
 
-A B200 or B300 is two compute dies joined by a die-to-die link, each with its own L2 slices and memory controllers. CUDA normally hides this: `cudaMalloc` stripes memory across both dies and the block scheduler uses SMs on both ([[Blackwell Architecture]]). CUDA 13.4 exposed the dies as **locality domains**: "a portion of a GPU that contains streaming multiprocessors (SMs) and device memory" ([NVIDIA, Sep 2026](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)).
+A B200 or B300 is two compute dies joined by a die-to-die link, each with its own L2 slices and memory controllers. CUDA normally hides this: `cudaMalloc` stripes memory across both dies and the block scheduler uses SMs on both ([[Blackwell Architecture]]; the hardware side, AMD's XCD equivalent and the cost of crossing are in [[Multi-Die GPUs and Locality Domains]]). CUDA 13.4 exposed the dies as **locality domains**: "a portion of a GPU that contains streaming multiprocessors (SMs) and device memory" ([NVIDIA, Sep 2026](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)).
 
 | Step | API ([CUDA Programming Guide 4.8](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/locality-domains.html)) |
 |---|---|
@@ -404,6 +404,7 @@ of the SMs. In decode the GEMM is bandwidth-bound, so its $T(s)$ hardly changes,
 - [[Profiling with Nsight Compute and Nsight Systems]] — Verifying which partition each kernel ran in.
 - [[Numba and CuPy]] — Python access through cuda.core.
 - [[Prefill-Decode Multiplexing on One GPU]] — The serving design built on green contexts: latency models, contention margins, layer-wise prefill.
+- [[Multi-Die GPUs and Locality Domains]] — Why the dies differ, what crossing costs on B300 and MI300X, and AMD's alternatives.
 - [[LLM Serving]] — Prefill/decode multiplexing on one GPU.
 - [[Mixture of Experts]] — The models behind dispatch/GEMM overlap.
 - [[GPU Preemption and Time-Slicing]] — Preempting instead of reserving SMs.

@@ -342,5 +342,6 @@ Sources: [GPU Operator sharing](https://docs.nvidia.com/datacenter/cloud-native/
 - [[Virtualization and Hypervisors]] — vGPU and VMs on MIG slices.
 - [[GPU Fault Tolerance in Production]] — How Xid responses differ with MIG on, and DCGM in production.
 - [[Green Contexts and SM Partitioning]] — In-process SM partitions, work queues and per-die locality domains.
+- [[Multi-Die GPUs and Locality Domains]] — MLOPart and AMD CPX/NPS4 as per-die partitions.
 - [[GPU Preemption and Time-Slicing]] — Time-slicing and compute preemption in depth.
 - [[Prefill-Decode Multiplexing on One GPU]] — Splitting one GPU's SMs between an LLM's prefill and decode phases.

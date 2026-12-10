@@ -243,7 +243,7 @@ Hazy Research's HipKittens work (MLSys 2026) lists what differs from Hopper and 
 - **No asynchronous matrix engine.** AMD "lacks asynchronous matrix multiplication instructions that operate on inputs in shared or tensor memory," and has no `mbarrier` primitives or register reallocation. Matrix instructions take operands from registers.
 - **Bigger register file.** About twice B200's per processor, statically split across waves, which is why producer/consumer [[Warp Specialization|wave specialization]] wastes registers. HipKittens instead uses an 8-wave "ping-pong" schedule and a 4-wave interleave.
 - **Direct global-to-LDS loads** (`buffer_load_dword ... lds`) that skip registers, AMD's nearest equivalent to `cp.async` (see [[TMA and Asynchronous Copies]]).
-- **Chiplets matter.** Blocks are assigned to the 8 XCDs round-robin and each XCD has a private L2. Reordering the grid so neighbouring tiles land on the same XCD raised a 14592³ BF16 GEMM from 900 to 1068 TFLOPS.
+- **Chiplets matter.** Blocks are assigned to the 8 XCDs round-robin and each XCD has a private L2. Reordering the grid so neighbouring tiles land on the same XCD raised a 14592³ BF16 GEMM from 900 to 1068 TFLOPS (see [[Multi-Die GPUs and Locality Domains]] for the remapping code and partition modes).
 - **Compiler limits.** The authors write that "even the HIPCC compiler imposes severe limitations" on register use, "no wonder AMD uses raw assembly." Their BF16 GEMM reached 1605 TFLOPS on MI355X.
 
 ## ***Where It Is Now***
@@ -330,4 +330,5 @@ The pattern: AMD's hardware is competitive on paper, especially in memory capaci
 - [[Roofline Model and Arithmetic Intensity]] — The ridge-point arithmetic above.
 - [[AI Accelerators]] — The wider accelerator landscape.
 - [[Analytical GPU Performance Models]] — Origami and tritonBLAS, AMD's GEMM performance models.
+- [[Multi-Die GPUs and Locality Domains]] — XCDs, round-robin dispatch, SPX/CPX and NPS modes.
 - [[AMD MI300A and APU Programming]] — Programming the MI300A APU: one HBM pool for CPU and GPU, XNACK, allocator choice and El Capitan practice.

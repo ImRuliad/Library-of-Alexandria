@@ -170,7 +170,7 @@ block-beta
 
 - The two dies are joined by NV-HBI, which "provides 10 TB/s of bandwidth", and the pair is programmed as one CUDA GPU ([NVIDIA Ultra blog](https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era)).
 - The full design has 160 SMs, 80 per die; B200 enables 148 ([Lockwood](https://glennklockwood.com/garden/processors/b200)). A benchmark paper reports "148 SMs spread across eight GPCs" and "four L2 cache partitions (double those in Hopper)" ([arXiv 2512.02189](https://arxiv.org/html/2512.02189v3)).
-- "One GPU" is not quite free: SemiAnalysis measured a die-to-die penalty of "roughly 300 cycles" for memory on the far die ([SemiAnalysis, Mar 2026](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)).
+- "One GPU" is not quite free: SemiAnalysis measured a die-to-die penalty of "roughly 300 cycles" for memory on the far die ([SemiAnalysis, Mar 2026](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)). What crossing costs, and how to avoid it, is in [[Multi-Die GPUs and Locality Domains]].
 
 ### Inside the SM
 
@@ -326,4 +326,5 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[Coherent CPU-GPU Superchips]] — Grace, NVLink-C2C and coherence in GB200, GB300 and Vera Rubin.
 - [[GPU Data Compression]] — The Decompression Engine (LZ4, Snappy, Deflate) and how nvCOMP uses it.
 - [[Green Contexts and SM Partitioning]] — Locality domains: pinning SMs and memory to one of the two dies.
+- [[Multi-Die GPUs and Locality Domains]] — Near and far die costs, and which kernels gain from locality.
 - [[Stochastic Rounding on GPUs]] — The `cvt .rs` stochastic-rounding converts added on sm_100a and sm_103a.

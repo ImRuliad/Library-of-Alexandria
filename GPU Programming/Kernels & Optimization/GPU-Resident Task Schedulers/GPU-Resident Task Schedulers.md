@@ -287,7 +287,7 @@ A compiler cannot hand-write counters for every task, so Event Tensor (CMU, NVID
 
 ### Hierarchical Scheduling on Multi-Die GPUs
 
-On a multi-die GPU, the scheduler's counters cross dies. FLEET (AMD Research, 2026) adds a task level per hardware scope on the MI350: wavefront-tasks, CU-tasks, **chiplet-tasks** with an explicit L2 budget, and device-tasks that coordinate one chiplet-task per XCD ([arXiv 2604.15379](https://arxiv.org/pdf/2604.15379)):
+On a multi-die GPU ([[Multi-Die GPUs and Locality Domains]]), the scheduler's counters cross dies. FLEET (AMD Research, 2026) adds a task level per hardware scope on the MI350: wavefront-tasks, CU-tasks, **chiplet-tasks** with an explicit L2 budget, and device-tasks that coordinate one chiplet-task per XCD ([arXiv 2604.15379](https://arxiv.org/pdf/2604.15379)):
 
 - One workgroup per chiplet is the scheduler, the rest are workers. A chiplet-task is broadcast to all workers on that XCD so they reuse weight tiles in its L2.
 - **Two-level completion.** Workers increment an L2-local counter without fences; "only the last worker to complete on each XCD issues a single threadfence" and updates the GPU-scope counter that schedulers poll. That turns one cross-die signal per worker into one per chiplet.

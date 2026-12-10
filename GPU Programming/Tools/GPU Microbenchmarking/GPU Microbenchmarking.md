@@ -413,7 +413,7 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 
 - **Isolation versus interaction.** One thread chasing pointers measures an idle machine. Real kernels load L2 from 148 SMs at once, and latency under load can be double the unloaded figure ([Chen & Patel](https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor)). van Stigt et al. found contention on Turing and Ampere with as few as two blocks ([ICPE '22](https://research.spec.org/icpe_proceedings/2022/proceedings/p77.pdf)).
 - **Async units resist simple definitions.** `wgmma`, TMA and `tcgen05` are issued once and complete later through barriers. "Latency" depends on what you wait for (issue, commit, mbarrier arrival), so studies disagree for reasons of definition, not hardware.
-- **Multi-die and NUMA.** B200 has two dies; DGNA shows NUMA even inside a single H100 die. A latency without "from which SM, to which data, first touched by whom" is incomplete ([Liu et al., 2026](https://arxiv.org/abs/2607.19922)).
+- **Multi-die and NUMA.** B200 has two dies; DGNA shows NUMA even inside a single H100 die. A latency without "from which SM, to which data, first touched by whom" is incomplete ([Liu et al., 2026](https://arxiv.org/abs/2607.19922)). The published B200/B300 die-crossing numbers, and why they disagree, are collected in [[Multi-Die GPUs and Locality Domains]].
 - **Reproducibility.** Several 2025-2026 papers withheld code during double-blind review, and some contain inconsistent tables. Open suites (SemiAnalysis, RRZE) and raw-data releases are what let others check.
 - **Every generation starts from zero.** Undocumented structure has to be rediscovered for each architecture, and simulators lack machine descriptions for new GPUs until someone does ([[GPU Architecture Simulators]]).
 - **Clocks and power.** Cycle counts are stable across clocks, wall time is not, and tensor throughput depends on input data through power ([Luo et al., 2025](https://arxiv.org/abs/2501.12084); [[GPU Power, Thermals and Power Smoothing]]).
@@ -479,3 +479,4 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 - [[GPU Power, Thermals and Power Smoothing]] — Why cycles and seconds diverge.
 - [[GPU Memory Model Testing and Verification]] — A different kind of hardware probing: litmus tests for ordering, not speed.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart, where measured instruction tables drive compiler cost models.
+- [[Multi-Die GPUs and Locality Domains]] — Near and far latencies on multi-die GPUs, and why the studies disagree.
