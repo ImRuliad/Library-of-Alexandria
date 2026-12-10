@@ -394,7 +394,7 @@ This note found no Jepsen analysis of a diskless system since Bufstream 0.1.0 (N
 - **Orphans and garbage.** Failed commits leave objects nobody references; logical deletion leaves objects partly dead. Both need background scanners with grace periods, which is a classic place for leaks.
 - **Ordering versus upload order.** Commit order defines partition order; a slow upload can be overtaken. That is correct but surprising to anyone reasoning from producer send times, and LazyLog-style designs can even give a later record a lower offset than an earlier acknowledged one ([[Consistency Models]]).
 - **Read amplification on catch-up.** Cold reads from mixed objects need many `GET`s until compaction runs; Ursa's test still saw p99.9 spikes during catch-up reads ([Ursa](https://www.vldb.org/pvldb/vol18/p5184-guo.pdf)).
-- **Streams as tables.** Ursa and Lakestream fold the log into [[Lakehouse Table Formats|lakehouse]] tables that [[Stream Processing|stream processors]] and SQL engines both read; whether Kafka itself grows table-native storage is open.
+- **Streams as tables.** Ursa and Lakestream fold the log into [[Lakehouse Table Formats|lakehouse]] tables that [[Stream Processing|stream processors]] and SQL engines both read; whether Kafka itself grows table-native storage is open ([[Streams as Lakehouse Tables]]).
 
 ## ***Resources***
 ---
@@ -454,3 +454,4 @@ This note found no Jepsen analysis of a diskless system since Bufstream 0.1.0 (N
 - [[Write-Ahead Logging]] — WAL tiers in front of object storage, and WAL-on-object-storage designs like SlateDB.
 - [[Databases on Object Storage]] — Commit-point versus sequencer designs for object-native engines.
 - [[Shared Logs]] — CORFU, Delos, Scalog, LazyLog and Borges: the research lineage diskless designs reuse.
+- [[Streams as Lakehouse Tables]] — Topic-to-table designs: materialization, shared tiering and table-native streams.

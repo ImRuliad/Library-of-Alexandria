@@ -433,6 +433,6 @@ Open problems:
 - [[Replication]] — What a catalog on the commit path needs to stay available.
 - [[CRDTs]] — Merge-later semantics, the idea behind Hudi's non-blocking writers.
 - [[Time and Clocks]] — Monotonic commit timestamps for Hudi's TrueTime-style ordering.
-- [[Streams as Lakehouse Tables]] — Planned: Ursa, Lakestream and Iceberg-native topics in depth.
+- [[Streams as Lakehouse Tables]] — Topics as tables: Tableflow, Iceberg Topics, Ursa and Lakestream, and the commit-interval trade-off.
 - [[Database Branching and Zero-Copy Clones]] — lakeFS, Nessie and table branches pinning files.
 - [[Materialized Views and Derived Data]] — Incremental views built on row tracking and change feeds (Databricks Enzyme), and Iceberg-stored views (Redshift).

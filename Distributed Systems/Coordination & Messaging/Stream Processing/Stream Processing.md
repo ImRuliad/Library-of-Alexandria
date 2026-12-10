@@ -447,7 +447,7 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 
 *Two more shifts: state and streams moving onto object storage, and stream processors being pitched as the runtime for AI agents.*
 
-- **Apache Fluss** ("Flink Unified Streaming Storage"), a columnar streaming store with primary-key tables that tiers into Paimon and Iceberg, entered the Apache Incubator in June 2025 and graduated to a top-level project on August 6, 2026 ([Fluss blog](https://fluss.apache.org/blog/apache-fluss-graduates-to-top-level-project/)). Flink's delta joins can read from it.
+- **Apache Fluss** ("Flink Unified Streaming Storage"), a columnar streaming store with primary-key tables that tiers into Paimon and Iceberg ([[Streams as Lakehouse Tables#Streaming Storage With Lake Tiering - Fluss|union reads]]), entered the Apache Incubator in June 2025 and graduated to a top-level project on August 6, 2026 ([Fluss blog](https://fluss.apache.org/blog/apache-fluss-graduates-to-top-level-project/)). Flink's delta joins can read from it.
 - **Arroyo**, a Rust SQL stream processor with an object-storage-native state backend, was bought by Cloudflare in April 2025 to power Cloudflare Pipelines, which ingests into R2 and Iceberg ([Cloudflare, 2025](https://blog.cloudflare.com/cloudflare-acquires-arroyo-pipelines-streaming-ingestion-beta/)).
 - **Flink Agents**, a framework for event-driven AI agents on Flink, released 0.1.0 in October 2025 and 0.3.0 in June 2026 ([0.1.0](https://flink.apache.org/2025/10/15/apache-flink-agents-0.1.0-release-announcement/); [0.3.0](https://flink.apache.org/2026/06/19/apache-flink-agents-0.3.0-release-announcement/)). The pitch is that an agent reacting to events needs the same durable state, replay and exactly-once a stream job has.
 
@@ -540,3 +540,4 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Incremental Datalog and Differential Dataflow]] — DBSP and differential dataflow applied to recursive program analyses.
 - [[Watermarks and Late Data]] — Watermark generation, propagation, idleness, alignment and lateness policies in depth.
 - [[Distributed Snapshots]] — Chandy-Lamport, consistent cuts and why barrier alignment removes channel state.
+- [[Streams as Lakehouse Tables]] — Fluss lake tiering and other ways a stream becomes a table.

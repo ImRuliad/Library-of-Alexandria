@@ -528,3 +528,4 @@ Open problems worth tracking:
 - [[Materialized Views and Derived Data]] — Tables and views rebuilt from the log; the derived-data view of the world.
 - [[Caching and Invalidation]] — Caches kept fresh by tailing the database's log instead of dual writes.
 - [[Shared Logs]] — One totally ordered log shared by many services, with ordering split from storage.
+- [[Streams as Lakehouse Tables]] — Kafka topics also queryable as Iceberg or Delta tables, and the zero-copy argument.
