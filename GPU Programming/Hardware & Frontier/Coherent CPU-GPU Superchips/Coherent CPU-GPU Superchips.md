@@ -390,3 +390,4 @@ Open problems:
 - [[GPU Power, Thermals and Power Smoothing]] — Module-scope power limits shared by the CPU and GPU.
 - [[KV Cache]] — The inference memory pressure that drives CPU-memory spill.
 - [[GPU Data Compression]] — Blackwell's Decompression Engine decompresses host data in transit over NVLink-C2C.
+- [[Out-of-Core GPU Query Processing and Spilling]] — Query engines spilling to host memory, which NVLink-C2C makes about 7x cheaper than PCIe.

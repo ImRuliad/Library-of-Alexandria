@@ -301,7 +301,7 @@ Optimizing existing hash-based group-by gave **up to 19.4×**, and their new par
 
 ### Bigger Than VRAM: Streaming, Spilling and Multi-GPU
 
-A GPU has tens to a couple hundred GB; tables are often terabytes. The engines differ most here:
+A GPU has tens to a couple hundred GB; tables are often terabytes. The engines differ most here (the spill machinery itself is in [[Out-of-Core GPU Query Processing and Spilling]]):
 
 - **Chunked streaming with spill.** Polars' streaming backend (cudf-polars 26.06, built on **RapidsMPF**) splits data into chunks that flow through the plan as actors linked by bounded channels; chunks not being processed spill to host memory under pressure, so one GPU handles datasets many times its VRAM ([Polars, Aug 2026](https://pola.rs/posts/gpu-streaming-backend)).
 - **Asynchronous executors.** Theseus runs separate compute, memory (spill GPU → host → storage), pre-loading and networking executors so transfers overlap compute; network compression, page-locked host buffers and GPUDirect RDMA together halved a TPC-H SF30K run from 1024.8 s to 528.5 s on 24 A100s ([Aramburú et al.](https://arxiv.org/html/2508.05029v1)).
@@ -417,3 +417,4 @@ Results come back as GPU-resident columns; other GPU libraries ([[Numba and CuPy
 - [[GPU Parquet and File Decoding]] — How the scan itself works: libcudf's page decoding, chunked and hybrid-scan readers, GPU-friendly file layout.
 - [[Query Compilation and JIT on GPUs]] — Compiling pipelines and expressions per query: HeavyDB, DogQC, cuDF JIT, compile cost and caches.
 - [[UCX and UCXX for GPU Communication]] — How Dask, Spark RAPIDS, Presto and RapidsMPF move GPU data between workers.
+- [[Out-of-Core GPU Query Processing and Spilling]] — How engines run past VRAM: spill tiers, reservations, RapidsMPF and Theseus spill managers, partitioned joins.
