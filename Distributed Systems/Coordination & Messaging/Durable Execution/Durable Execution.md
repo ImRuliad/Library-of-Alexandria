@@ -38,7 +38,7 @@ sources:
   - https://docs.temporal.io/encyclopedia/architecture/temporal-architecture
   - https://docs.temporal.io/develop/go/workflows/versioning
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -208,13 +208,13 @@ timeline
 
 ### Architecture 1: History Server (Temporal, Cadence)
 
-The Temporal Service is a cluster of services (frontend, history, matching) over a persistence store; the diagram follows the [Temporal Server docs](https://docs.temporal.io/temporal-service/temporal-server) and [architecture overview](https://docs.temporal.io/encyclopedia/architecture/temporal-architecture).
+The Temporal Service is a cluster of independently scaled services over a persistence store: a stateless Frontend gateway, History (each workflow's mutable state, timers and internal queues, split into a fixed number of shards chosen by hashing the Workflow Id and Namespace), Matching (the task queues Workers poll) and an internal Worker service for system workflows ([Temporal Server docs](https://docs.temporal.io/temporal-service/temporal-server)). Production persistence is Cassandra, PostgreSQL or MySQL, with SQLite for development only ([persistence docs](https://docs.temporal.io/temporal-service/persistence)).
 
 ```mermaid
 flowchart LR
     Client -->|start / signal| FE[Frontend]
-    FE --> H[History service<br/>shard per workflow ID]
-    H --> DB[(Persistence:<br/>Cassandra / SQL)]
+    FE --> H[History service<br/>fixed shards, hashed by workflow ID]
+    H --> DB[(Persistence:<br/>Cassandra / Postgres / MySQL)]
     H --> M[Matching service<br/>task queues]
     M -->|long poll| W1[Worker 1]
     M -->|long poll| W2[Worker 2]
@@ -280,7 +280,7 @@ This is the durable-execution version of [[Online Schema Change]]: old data (jou
 
 | System | Journal lives in | Who dispatches | Single owner per workflow via | Step commit cost | Notes |
 |---|---|---|---|---|---|
-| Temporal / Cadence | History service + Cassandra or SQL | Matching service task queues | History shard per workflow ID | Worker to service round trip plus persistence write | 51,200-event cap; Continue-As-New |
+| Temporal / Cadence | History service + Cassandra, PostgreSQL or MySQL | Matching service task queues | Fixed history shards, hashed by workflow ID | Worker to service round trip plus persistence write | 51,200-event cap; Continue-As-New |
 | DBOS | Your Postgres (`operation_outputs`) | Workers poll Postgres | Row locks and unique `(workflow_uuid, function_id)` | One Postgres write | Transactional steps are once-and-only-once |
 | Restate | Bifrost replicated log, snapshots to object store | Partition processor leaders | Partition leader epochs | One log quorum write | Virtual Objects, suspension on FaaS |
 | Dapr Workflow | Actor state store | Actor reminders via Scheduler | Workflow actor single activation | State-store write plus reminder | Not for latency-sensitive work |
