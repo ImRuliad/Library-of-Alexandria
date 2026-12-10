@@ -399,6 +399,7 @@ Open problems:
 - [[Debug Information and DWARF]] — Planned: the formats whose paths `-ffile-prefix-map` rewrites.
 - [[Verified Compilers]] — CakeML's bootstrap inside a proof assistant, a different answer to trusting the compiler.
 - [[Compiler Testing and Fuzzing]] — Differential testing across compilers, the same "diverse implementations" idea as DDC.
+- [[Vulnerability Reachability Analysis]] — The other supply-chain question: whether shipped code can reach a known-vulnerable dependency function.
 - [[Floating-Point Semantics]] — Reproducible *program results*, a neighbouring problem with different causes.
 - [[Incremental Computation]] — Early cutoff depends on unchanged inputs producing unchanged outputs.
 - [[LLVM]] — Reverse-iteration builds and ordered containers for deterministic codegen.

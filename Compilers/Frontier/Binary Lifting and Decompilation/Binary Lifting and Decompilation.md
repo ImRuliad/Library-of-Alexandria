@@ -541,6 +541,7 @@ The failure mode is qualitative, not just statistical. Classical decompilers lea
 - [[Intermediate Representations]] — LLVM IR, p-code and the other IRs lifters target.
 - [[LLVM]] — Remill, McSema, llvm-mctoll and CuLifter all emit LLVM IR.
 - [[Pointer and Alias Analysis]] — Resolving indirect calls and jumps in binaries.
+- [[Vulnerability Reachability Analysis]] — Binary call graphs used to check whether a patched library function is reachable.
 - [[Calling Conventions and ABIs]] — What a lifter must assume at every call and return.
 - [[Stack Unwinding and Exception Tables]] — Metadata that survives stripping and helps find functions.
 - [[Mechanized Language Specifications]] — Sail and ASL ISA models that spec-derived lifters are built from.

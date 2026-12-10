@@ -94,7 +94,7 @@ Which `area` runs? The declared type of `shape` says only "some `Shape`." The re
 - **Inline** the call, so every optimization that inlining enables ([[Classic Optimizations]]) stops at the call boundary.
 - **Remove dead code** at the level of whole methods and classes, the key size win in [[Closed-World AOT Compilation]] and [[Linking and LTO]].
 - **Run interprocedural analyses** like [[Escape Analysis]], interprocedural constant propagation or taint analysis, which all walk call edges.
-- **Answer developer questions** like "who calls this?" or "is this vulnerable library function reachable from my `main`?"
+- **Answer developer questions** like "who calls this?" or "is this vulnerable library function reachable from my `main`?" (the subject of [[Vulnerability Reachability Analysis]])
 
 The same problem shows up in every language with indirect calls: function pointers in C, closures in ML and JavaScript (the subject of [[Control-Flow Analysis for Higher-Order Programs]]), interface values in Go, and trait objects in Rust. This note focuses on the object-oriented and practical-tooling side; the higher-order-function side is covered there.
 
@@ -396,7 +396,7 @@ Read these numbers carefully: recall is measured against recorded executions, wh
 
 *Outside compilers, call graphs answer human questions: who calls this, is this reachable, what breaks if I change it. Those tools pick speed and recall over precision.*
 
-- **Vulnerability reachability.** Go's `govulncheck` builds `cha.CallGraph(prog)`, slices it forward from the entry functions, refines with `vta.CallGraph`, then repeats once more "using the produced VTA call graph as the base graph" ([vulncheck/utils.go, v1.7.0](https://go.googlesource.com/vuln/+/v1.7.0/internal/vulncheck/utils.go)). A vulnerable library function is reported only if reachable, which cuts false alarms from merely importing a package. Jelly offers the same "vulnerability exposure analysis" for Node.js ([Jelly README](https://www.github.com/cs-au-dk/jelly)).
+- **Vulnerability reachability.** Go's `govulncheck` builds `cha.CallGraph(prog)`, slices it forward from the entry functions, refines with `vta.CallGraph`, then repeats once more "using the produced VTA call graph as the base graph" ([vulncheck/utils.go, v1.7.0](https://go.googlesource.com/vuln/+/v1.7.0/internal/vulncheck/utils.go)). A vulnerable library function is reported only if reachable, which cuts false alarms from merely importing a package. Jelly offers the same "vulnerability exposure analysis" for Node.js ([Jelly README](https://www.github.com/cs-au-dk/jelly)). See [[Vulnerability Reachability Analysis]] for the full pipeline, verdict formats and false-negative sources.
 - **Call hierarchy in editors.** LSP 3.16 added call hierarchy (see [[Language Servers and IDE Tooling]]); gopls, for example, implements `PrepareCallHierarchy`, `IncomingCalls` and `OutgoingCalls` ([call_hierarchy.go](https://go.googlesource.com/tools/+/bf70295789942e4b20ca70a8cd2fe1f3ca2a70bd/gopls/internal/server/call_hierarchy.go)).
 - **Taint and security analysis, impact analysis, binary analysis.** Each needs call edges first; for binaries, recovering targets of indirect jumps is part of [[Binary Lifting and Decompilation]].
 
@@ -483,6 +483,7 @@ Open problems:
 - [[Code Layout]] — Weighted call graphs for function ordering.
 - [[Monomorphization]] — The reachability walk over generic instances, a close cousin of RTA.
 - [[Language Servers and IDE Tooling]] — Call hierarchy in editors.
+- [[Vulnerability Reachability Analysis]] — Call graphs aimed at "can my program reach this vulnerable dependency function?"
 - [[Binary Lifting and Decompilation]] — Recovering call targets when there is no source.
 - [[Incremental Datalog and Differential Dataflow]] — Keeping analysis results current as code changes.
 - [[Incremental Computation]] — The general theory behind incremental analysis.
