@@ -425,3 +425,4 @@ Bare-metal EGM lets the host OS own the CPU memory. To give EGM to virtual machi
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — The recommender tables that rack-scale memory was pitched at.
 - [[NCCL Device API and GPU-Initiated Networking]] — NCCL's CFT device helpers built on CUDA logical endpoints.
 - [[Compute Fabric Transport and Logical Endpoints]] — CUDA's handle-based fabric transport with per-operation error status.
+- [[GPU TLBs, Page Size and Huge Pages]] — TLB reach and page sizes behind EGM's 2 MB mappings.

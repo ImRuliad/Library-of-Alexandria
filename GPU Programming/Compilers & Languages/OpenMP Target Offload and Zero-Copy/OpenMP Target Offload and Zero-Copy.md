@@ -525,6 +525,6 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — Atomics and coherence on shared memory.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Timelines for offloaded kernels.
 - [[Debugging with compute-sanitizer and cuda-gdb]] — Includes AddressSanitizer for OpenMP device code on ROCm.
-- [[GPU TLBs, Page Size and Huge Pages]] — Page-size effects on zero-copy (planned).
+- [[GPU TLBs, Page Size and Huge Pages]] — Page-size effects on zero-copy.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — The C++ alternatives (planned).
 - [[GPU Kernel Compilers]] — Wider survey of GPU compiler stacks.

@@ -393,3 +393,4 @@ Open problems:
 - [[GPU Data Compression]] — Blackwell's Decompression Engine decompresses host data in transit over NVLink-C2C.
 - [[Out-of-Core GPU Query Processing and Spilling]] — Query engines spilling to host memory, which NVLink-C2C makes about 7x cheaper than PCIe.
 - [[OpenMP Target Offload and Zero-Copy]] — Directive codes on Grace Hopper with unified memory, and why the same maps cost more on discrete GPUs.
+- [[GPU TLBs, Page Size and Huge Pages]] — Why small CPU pages cause GPU TLB misses on a shared page table, and the 64K and mTHP settings for Grace.

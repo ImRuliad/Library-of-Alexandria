@@ -112,7 +112,7 @@ Page size matters a lot ([Unified Memory guide](https://docs.nvidia.com/cuda/arc
 | `cudaMalloc`, `cudaMallocManaged` when GPU-resident | 2 MiB |
 | NVIDIA GPU preference | 2 MiB or larger |
 
-GPU TLB misses are far more expensive than CPU ones, so random GPU access across small pages is especially slow. Bigger pages mean fewer misses but costlier migrations.
+GPU TLB misses are far more expensive than CPU ones, so random GPU access across small pages is especially slow ([[GPU TLBs, Page Size and Huge Pages]]). Bigger pages mean fewer misses but costlier migrations.
 
 #### **Software vs Hardware Coherence**
 *Coherence* means every processor sees the latest value of a memory location. CUDA unified memory reaches it two ways ([CUDA Programming Guide 2.6](https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/understanding-memory.html)):
@@ -365,3 +365,4 @@ Open problems:
 - [[AMD MI300A and APU Programming]] — AMD's unified physical memory: no migration at all, but allocator and page size still decide GPU bandwidth.
 - [[Out-of-Core GPU Query Processing and Spilling]] — Why query engines replace driver paging with their own spilling, and when they keep it as a fallback.
 - [[OpenMP Target Offload and Zero-Copy]] — How OpenMP's `requires unified_shared_memory` and zero-copy runtimes use unified memory from directives.
+- [[GPU TLBs, Page Size and Huge Pages]] — GPU page sizes and TLB reach, and huge pages for memory the CPU allocated.

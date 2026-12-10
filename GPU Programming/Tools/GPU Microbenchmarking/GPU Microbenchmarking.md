@@ -481,3 +481,4 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 - [[GPU Memory Model Testing and Verification]] — A different kind of hardware probing: litmus tests for ordering, not speed.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart, where measured instruction tables drive compiler cost models.
 - [[Multi-Die GPUs and Locality Domains]] — Near and far latencies on multi-die GPUs, and why the studies disagree.
+- [[GPU TLBs, Page Size and Huge Pages]] — What the TLB sweeps found, Kepler to Volta and MI300X, and what the numbers mean for kernels.

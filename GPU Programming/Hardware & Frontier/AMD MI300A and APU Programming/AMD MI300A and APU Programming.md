@@ -36,7 +36,7 @@ sources:
   - https://lists.llvm.org/pipermail/openmp-commits/2024-January/027394.html
   - https://fs.hlrs.de/projects/par/events/2025/GPU-AMD/day1/02.APU_Programming_Model.pdf
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -139,7 +139,7 @@ The ROCm blog's table says the same thing in access terms: `hipMalloc` memory is
 
 GPU translation caches are small, so large mappings matter. On AMD GPUs "each PTE has a 5-bit fragment field", and "the amdgpu driver sets the fragment field opportunistically by scanning for maximal contiguous page ranges"; "the GPU L1 TLB can store a single entry for a whole fragment, greatly increasing its reach" ([Wahlgren et al.](https://arxiv.org/html/2508.12743v1)). In plain English: if the driver finds 512 physically contiguous 4 KiB pages, the GPU can cover all 2 MiB with one TLB entry instead of 512.
 
-`hipMalloc` "already requests 2MB huge pages regardless if these mechanisms are enabled" ([LLNL huge-pages guide, Oct 2025](https://hpc.llnl.gov/sites/default/files/2025-10/MI300A_HugePages.pdf)), so its memory is contiguous and fragment-friendly. `malloc` memory comes from the CPU's default 4 KB pages, which LLNL says "can cause a 15% performance overhead on the GPU (due to the GPU TLB size)" ([LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management)). See [[Virtual Memory and Paging]] for TLBs and huge pages in general.
+`hipMalloc` "already requests 2MB huge pages regardless if these mechanisms are enabled" ([LLNL huge-pages guide, Oct 2025](https://hpc.llnl.gov/sites/default/files/2025-10/MI300A_HugePages.pdf)), so its memory is contiguous and fragment-friendly. `malloc` memory comes from the CPU's default 4 KB pages, which LLNL says "can cause a 15% performance overhead on the GPU (due to the GPU TLB size)" ([LLNL memory guide](https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/using-el-capitan-systems-memory-management)). See [[Virtual Memory and Paging]] for TLBs and huge pages in general, and [[GPU TLBs, Page Size and Huge Pages]] for how fragments compare with NVIDIA's large pages.
 
 A rough sense of scale for a 64 GB array:
 
@@ -492,3 +492,4 @@ How MI300A compares with NVIDIA's coherent superchips (GH200 numbers from [[Cohe
 - [[GPU Cluster Infrastructure]] — Where APU nodes sit among cluster designs.
 - [[HPCG and HPG-MxP Optimization]] — How HPCG is tuned for GPUs, and why El Capitan and HPC7 land at about 1% of HPL.
 - [[OpenMP Target Offload and Zero-Copy]] — OpenMP map clauses, reference counts and the copy, USM, implicit zero-copy and eager-maps runtime modes.
+- [[GPU TLBs, Page Size and Huge Pages]] — Fragments next to NVIDIA's large pages, measured TLB reach and host huge-page settings in general.

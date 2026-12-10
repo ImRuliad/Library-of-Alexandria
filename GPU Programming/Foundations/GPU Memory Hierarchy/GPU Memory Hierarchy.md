@@ -275,3 +275,4 @@ Open problems:
 - [[Constant Memory and the Constant Caches]] — The constant caches in detail, the broadcast rule and kernel parameters.
 - [[GPU Microbenchmarking]] — How the latencies, cache sizes and TLB reach in this note are measured.
 - [[Read-Only Data Cache and Load Cache Hints]] — `__ldg`, cache operators and L1/L2 eviction priorities.
+- [[GPU TLBs, Page Size and Huge Pages]] — Address translation, the hidden level between L1 and L2, and how page size sets TLB reach.
