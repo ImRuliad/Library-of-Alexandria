@@ -217,7 +217,7 @@ A config diff is often a one-line value change, so code features say little abou
 - A unified LightGBM model trained on Meta-wide data had 25.95% better recall at 10% gating.
 - A third version adds richer service features and weights training by SEV severity: 22% better recall at 15% gating.
 
-This is the scoring counterpart of the config pipelines in [[Safe Configuration Rollout]], and of the planned [[Feature Flag Systems]] note, since flag flips are config changes.
+This is the scoring counterpart of the config pipelines in [[Safe Configuration Rollout]], and of [[Feature Flag Systems]], since flag flips are config changes.
 
 ### Judging a Change While It Rolls Out
 
@@ -330,7 +330,7 @@ A risk gate should move change failure rate down without moving lead time up; a 
 *Change risk analytics decides which changes get scrutiny; these notes cover how changes are staged, how failures are detected and contained, and the statistics shared with chaos experiments.*
 
 - [[Safe Configuration Rollout]] — Staging, bake times, last known good and emergency paths; the mechanics this note's gates and judges plug into.
-- [[Feature Flag Systems]] — Flags as config changes that need their own risk scoring and staging (planned).
+- [[Feature Flag Systems]] — Flags as config changes that need their own risk scoring and staging.
 - [[Fault Injection and Chaos Engineering]] — Canary-versus-control experiments, Kayenta, and why small blast radius means little statistical power.
 - [[Health Checking and Capacity Floors]] — The health signals rollouts are judged on, and how they report "healthy" too soon.
 - [[Gray and Fail-Slow Failures]] — Partial and slow failures that canaries and correlation miss.
