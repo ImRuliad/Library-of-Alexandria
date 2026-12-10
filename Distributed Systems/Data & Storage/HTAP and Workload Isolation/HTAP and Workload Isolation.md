@@ -358,3 +358,5 @@ Open problems:
 - [[Online Schema Change]] — Schema changes that must reach both formats.
 - [[Columnar File Formats]] — Parquet and friends (planned).
 - [[Workload Management in Analytic Databases]] — Queues and memory admission for analytics (planned).
+- [[Snapshots in In-Memory Stores]] — fork and copy-on-write snapshots like HyPer's, and forkless alternatives (planned).
+- [[Column Store Updates]] — Delta stores, journals and delete vectors in more depth (planned).
