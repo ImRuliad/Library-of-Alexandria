@@ -291,7 +291,7 @@ Later backends: **EFA GDA** for AWS Elastic Fabric Adapter (2.31, contributed by
 
 *CFT is the device API's door to CUDA's Compute Fabric Transport, where peers are named logical endpoints rather than mapped memory, so a fabric error can be reported instead of killing the context.*
 
-Added in 2.31 for Blackwell and newer with CUDA 13.3+. The kernel queries an endpoint id and offset for a peer (`ncclGetCftLeInfo`), then issues `put`, `get`, reductions and multicast through an `ncclCft` object, with `submit` and `flush`, and synchronizes with `ncclCftBarrierSession`. 2.32.3 added *counted* writes (`putCounted`, `waitCounted`), where a user-managed counter in symmetric memory replaces the data-then-fence-then-flag pattern. Operands must be 16-byte aligned and sized in multiples of 16 bytes ([CFT usage](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/cft.html)). The CUDA side of CFT, IMEX and rack-scale NVLink is in [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]].
+Added in 2.31 for Blackwell and newer with CUDA 13.3+. The kernel queries an endpoint id and offset for a peer (`ncclGetCftLeInfo`), then issues `put`, `get`, reductions and multicast through an `ncclCft` object, with `submit` and `flush`, and synchronizes with `ncclCftBarrierSession`. 2.32.3 added *counted* writes (`putCounted`, `waitCounted`), where a user-managed counter in symmetric memory replaces the data-then-fence-then-flag pattern. Operands must be 16-byte aligned and sized in multiples of 16 bytes ([CFT usage](https://docs.nvidia.com/deeplearning/nccl/archives/nccl_2326/user-guide/docs/usage/cft.html)). The CUDA side of CFT (logical endpoints, `fabric.try_*`, error decoding, proxy fences) is in [[Compute Fabric Transport and Logical Endpoints]], and IMEX and rack-scale NVLink in [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]].
 
 ### Messages in Flight: A Worked Example
 
@@ -408,6 +408,7 @@ In plain words: the old buffer grows with the number of experts, the new one wit
 - [[Mixture of Experts]] — The models whose routing drives this traffic.
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Fused GEMM plus collective kernels, cuBLASMp on NCCL symmetric memory.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Rack-scale NVLink, IMEX and CUDA's Compute Fabric Transport.
+- [[Compute Fabric Transport and Logical Endpoints]] — The CUDA logical-endpoint API and fabric instructions under NCCL's CFT module.
 - [[Megakernels]] — Persistent kernels that need communication as a callable primitive.
 - [[CUDA Memory Model and Atomics]] — Scopes and memory orders behind barrier `sync` and signal waits.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spin-waiting on signals needs co-resident CTAs.

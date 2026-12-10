@@ -42,7 +42,7 @@ sources:
   - https://os.itec.kit.edu/65_4068.php
   - https://docs.pytorch.org/docs/main/notes/randomness.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -409,7 +409,7 @@ Open problems:
 
 - **Forward progress between blocks.** The model says what a reader sees, not whether the writer ever runs. Spin-waiting across blocks depends on residency, which plain launches do not promise.
 - **Hard-to-read spec.** Two bugs were found in the official PTX and Vulkan models as late as 2024, and the Lean work still treats some passages conservatively, for example semantic dependencies in No Thin Air.
-- **Mixed proxies.** TMA, tensor memory and fabric paths add proxies, and every new path adds fence rules that kernel authors must get right by hand; the Lean formalization does not yet cover `tcgen05`, distributed shared memory or cluster launch control.
+- **Mixed proxies.** TMA, tensor memory and fabric paths (see [[Compute Fabric Transport and Logical Endpoints]]) add proxies, and every new path adds fence rules that kernel authors must get right by hand; the Lean formalization does not yet cover `tcgen05`, distributed shared memory or cluster launch control.
 - **Tooling for performance.** Over-synchronization can leave "up to 54%" of performance unused, but removing a fence safely needs both a formal check and stress testing ([SIGARCH](https://www.sigarch.org/gpu-memory-consistency-specifications-testing-and-opportunities-for-performance-tooling/)).
 
 ## ***Resources***
@@ -457,3 +457,4 @@ Open problems:
 - [[Coherent CPU-GPU Superchips]] — Where system-scope atomics and release/acquire cross a real CPU-GPU link.
 - [[Deterministic and Batch-Invariant Kernels]] — Replacing float atomics with fixed trees or reproducible accumulators.
 - [[GPU-Initiated Communication with NVSHMEM]] — fence, quiet and put-with-signal: the memory model extended across GPUs.
+- [[Compute Fabric Transport and Logical Endpoints]] — The fabric proxy and the generic-fabric fences for NVLink transfers.

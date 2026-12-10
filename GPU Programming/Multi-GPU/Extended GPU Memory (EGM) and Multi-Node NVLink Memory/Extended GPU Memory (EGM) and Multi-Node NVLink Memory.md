@@ -316,7 +316,7 @@ The CUDA 13.4 guide names two limits of the VMM model: "Virtual addresses provid
 
 Device code issues `fabric_try_put`, `fabric_try_get`, `fabric_try_red`, `fabric_try_pullred` and `fabric_try_atom` through `cuda::ptx`. Puts, gets and reductions "move data in 16-byte units", completion is tracked on a shared-memory `mbarrier` (as with [[TMA and Asynchronous Copies]]), and fabric operations "allow applications to handle errors at the program thread level". Fabric writes go through a separate fabric proxy, so reading the destination through a normal pointer needs `cuda::ptx::fence_proxy_generic_fabric_alias` with release/acquire semantics (see [[CUDA Memory Model and Atomics]]).
 
-Sharing still rides on IMEX: exporting endpoints across processes or nodes requires "the NVIDIA IMEX daemon to be running and IMEX channels to be configured". The guide calls CFT "primarily intended for developers writing such communication libraries", meaning NCCL and NVSHMEM, and "CFT is only available through the CUDA Driver API" ([NVIDIA, Sep 2026](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)); application code should normally call those libraries.
+Sharing still rides on IMEX: exporting endpoints across processes or nodes requires "the NVIDIA IMEX daemon to be running and IMEX channels to be configured". The guide calls CFT "primarily intended for developers writing such communication libraries", meaning NCCL and NVSHMEM, and "CFT is only available through the CUDA Driver API" ([NVIDIA, Sep 2026](https://developer.nvidia.com/blog/cuda-toolkit-13-4-adds-windows-on-arm-support-and-greater-control-over-shared-gpus/)); application code should normally call those libraries. The full API, error model and fence rules are in [[Compute Fabric Transport and Logical Endpoints]].
 
 ### Setting Up IMEX Channels
 
@@ -423,3 +423,4 @@ Bare-metal EGM lets the host OS own the CPU memory. To give EGM to virtual machi
 - [[Disaggregated Systems]] — The broader idea of memory as a rack-level resource.
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — The recommender tables that rack-scale memory was pitched at.
 - [[NCCL Device API and GPU-Initiated Networking]] — NCCL's CFT device helpers built on CUDA logical endpoints.
+- [[Compute Fabric Transport and Logical Endpoints]] — CUDA's handle-based fabric transport with per-operation error status.

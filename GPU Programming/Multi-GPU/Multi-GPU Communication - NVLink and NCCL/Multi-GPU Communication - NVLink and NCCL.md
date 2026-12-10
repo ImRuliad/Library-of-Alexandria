@@ -327,6 +327,7 @@ ncclCommDestroy(comm);
 - [[Tensor-Parallel-Invariant Collectives]] — How each algorithm orders the sum, and fixed-order all-reduces for bitwise reproducibility.
 - [[GPUDirect RDMA and Storage]] — How NCCL's network transport reaches the NIC without host copies.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Fabric handles, IMEX and CPU memory across a multi-node NVLink rack.
+- [[Compute Fabric Transport and Logical Endpoints]] — Handle-based NVLink transfers with error status, the alternative to peer pointers.
 - [[MIG and MPS - Sharing a GPU]] — The opposite problem: many jobs on one GPU (NCCL can now run 2 ranks per GPU under MPS).
 - [[Blackwell Architecture]] — NVLink 5, NVL72 and the GPUs on the end of the links.
 - [[Distributed Training]] — Data, tensor, pipeline and expert parallelism and the traffic each creates.

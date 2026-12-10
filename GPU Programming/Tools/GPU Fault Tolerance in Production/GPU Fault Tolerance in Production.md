@@ -35,7 +35,7 @@ sources:
   - https://arxiv.org/html/2509.16293v4
   - https://arxiv.org/abs/2602.00277v1
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -381,6 +381,7 @@ Open problems: letting multi-GPU jobs survive an uncorrectable memory error with
 - [[MIG and MPS - Sharing a GPU]] — Fault isolation between partitions changes the reset playbook.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink Xids, NCCL timeouts and communicator shrink.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — The IMEX service DCGM watches, and why fabric faults kill contexts.
+- [[Compute Fabric Transport and Logical Endpoints]] — CUDA's fabric transport that reports transfer errors per thread instead of faulting.
 - [[GPU Memory Hierarchy]] — The HBM, L2 and SRAM structures that ECC protects.
 - [[GPU Architecture Basics]] — Where GSP, the MMU and the memory controllers sit.
 - [[ROCm and HIP]] — AMD's stack and its RAS tooling.

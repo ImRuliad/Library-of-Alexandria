@@ -34,7 +34,7 @@ sources:
   - https://hazyresearch.stanford.edu/blog/2024-05-12-tk
   - https://newsletter.semianalysis.com/p/dissecting-nvidia-blackwell-tensor
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -395,3 +395,4 @@ Open problems:
 - [[Kernel Fusion]] — Fused kernels lean on async pipelines to overlap their memory and math.
 - [[Thread Block Clusters and Distributed Shared Memory]] — Clusters, TMA multicast and remote shared-memory stores.
 - [[Constant Memory and the Constant Caches]] — `__grid_constant__` parameters and the 32 KB parameter limit.
+- [[Compute Fabric Transport and Logical Endpoints]] — Fabric puts and gets that complete on the same `mbarrier` transaction counts.
