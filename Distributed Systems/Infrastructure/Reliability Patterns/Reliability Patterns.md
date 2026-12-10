@@ -284,3 +284,4 @@ Open problems:
 - [[KV Cache Serving as a Distributed Cache]] — a metastable loop measured in LLM agent serving: evictions cause misses that keep sessions alive, and KV-budget admission gets out of it
 - [[Database Admission Control]] — load shedding inside the database: CPU slots, LSM write tokens, epoch-LIFO and replication flow control
 - [[Service Discovery]] — Health checks that remove capacity, stale endpoint caches, and the DynamoDB DNS record that went empty.
+- [[Safe Configuration Rollout]] — Staged config pushes, kill switches and fail-open defaults; the recovery herd after Google's 2025 Service Control crash.

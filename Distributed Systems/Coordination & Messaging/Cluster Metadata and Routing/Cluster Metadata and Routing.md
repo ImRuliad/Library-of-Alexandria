@@ -381,7 +381,7 @@ My reading, not AWS's wording: this is the epoch rule failing at the front door.
 
 **Google Cloud, Jun 12, 2025.** Service Control, the regional binary that checks API policy and quota, reads policy metadata from regional Spanner tables. A policy change with "unintended blank fields" was written, "this metadata was replicated globally within seconds", and a code path added on May 29 without error handling or a feature flag hit a null pointer, putting every regional deployment into a crash loop. The red-button rollout finished within about 40 minutes, but restarting tasks created "a herd effect" on the Spanner table in us-central1, which lacked randomized exponential backoff, stretching recovery there to about 2 h 40 min ([Google incident report](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)).
 
-The lesson both write-ups point toward: the fast, global propagation that makes a metadata system good at routing also makes it good at spreading a bad entry. Staged rollout of metadata (by cell or region), validation before acceptance, and backoff on cold-start reads are now treated as part of the routing design, not ops hygiene. See [[Reliability Patterns]] for the metastable-failure side and [[Gray and Fail-Slow Failures]] for slow-propagation cousins.
+The lesson both write-ups point toward: the fast, global propagation that makes a metadata system good at routing also makes it good at spreading a bad entry. Staged rollout of metadata (by cell or region), validation before acceptance, and backoff on cold-start reads are now treated as part of the routing design, not ops hygiene; [[Safe Configuration Rollout]] covers that pipeline. See [[Reliability Patterns]] for the metastable-failure side and [[Gray and Fail-Slow Failures]] for slow-propagation cousins.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -468,3 +468,4 @@ The lesson both write-ups point toward: the fast, global propagation that makes 
 - [[Virtual Actors]] — Per-object routing maps: Orleans' directory cache and Dapr's sidecar hash tables.
 - [[Online Schema Change]] — Schema as versioned metadata: F1's schema leases and the two-version rule.
 - [[Service Discovery]] — The fleet-wide counterpart: which instances of a service exist, DNS versus registries versus xDS, and client-side balancing.
+- [[Safe Configuration Rollout]] — Staging, validating and falling back when a metadata or config push is bad.

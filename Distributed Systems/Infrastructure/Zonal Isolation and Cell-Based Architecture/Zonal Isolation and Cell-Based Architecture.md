@@ -89,7 +89,7 @@ Three failure shapes keep recurring, and each defeats plain redundancy:
 |---|---|---|
 | **One zone, everyone's errors** | A fault confined to one zone shows up as errors in every zone, because services spread their calls across zones. | Slack, June 30, 2021: a flaky link to one AZ caused user-visible errors everywhere, even though the fault itself was confined to that AZ ([Slack](https://slack.engineering/slacks-migration-to-a-cellular-architecture/)). |
 | **Shared control plane** | A regional component used by all zones fills up with work for the sick zone and fails the healthy ones too. | EBS, April 21, 2011: slow calls from one AZ exhausted a "regional pool of available threads", and the control plane "began to fail API requests for other Availability Zones" ([AWS](https://aws.amazon.com/message/65648/)). |
-| **Global change** | A configuration or code change reaches every server at once. | Cloudflare, Nov 18, 2025: a feature file regenerated every five minutes and pushed network-wide doubled in size, crossed a 200-feature limit, and the proxy panicked for about 5.5 hours ([Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/)). |
+| **Global change** | A configuration or code change reaches every server at once. | Cloudflare, Nov 18, 2025: a feature file regenerated every five minutes and pushed network-wide doubled in size, crossed a 200-feature limit, and the proxy panicked; core traffic failed from 11:20 to about 14:30 UTC and all systems were normal again at 17:06 ([Cloudflare](https://blog.cloudflare.com/18-november-2025-outage/)). |
 
 The fix for all three is the same idea at different grains: **partition the system into units that share as little as possible, and make it cheap to stop sending traffic to one unit**. The unit can be a zone, a region, or a cell of customers.
 
@@ -275,7 +275,7 @@ Cells are also deployment units. Changes go out "in waves, cell by cell or set o
 
 If a bad change is caught after the first wave of $k$ cells out of $n$, the share of customers it touched is $k/n$. *Example:* 20 cells, waves of 1, 2, 4, 13; a bug caught after wave 1 hit 5% of customers, after wave 2, 15%. Without waves, 100%.
 
-The lesson of 2025 is that **configuration and metadata need waves too**. Cloudflare's November 2025 feature file and the AWS and Google 2025 metadata incidents all spread globally in seconds or minutes ([[Cluster Metadata and Routing#Metadata Is the Blast Radius|Cluster Metadata and Routing]]). Cloudflare's Snapstone now "bundles configuration change into a package" and rolls it out with health checks and automatic rollback, the way code already was ([Cloudflare](https://blog.cloudflare.com/code-orange-fail-small-complete/)).
+The lesson of 2025 is that **configuration and metadata need waves too** (the full pipeline is in [[Safe Configuration Rollout]]). Cloudflare's November 2025 feature file and the AWS and Google 2025 metadata incidents all spread globally in seconds or minutes ([[Cluster Metadata and Routing#Metadata Is the Blast Radius|Cluster Metadata and Routing]]). Cloudflare's Snapstone now "bundles configuration change into a package" and rolls it out with health checks and automatic rollback, the way code already was ([Cloudflare](https://blog.cloudflare.com/code-orange-fail-small-complete/)).
 
 ### Siloing Services by Zone
 
@@ -460,3 +460,4 @@ The same pattern one level up: pre-provisioned capacity in other regions and a t
 - [[Databases on Object Storage]] — Single-zone storage tiers and the cross-zone replication they reintroduce.
 - [[Region Recovery and Dependency Cycles]] — Planned: bringing a whole region back from zero.
 - [[Service Discovery]] — xDS, Kubernetes PreferSameZone routing and the discovery failures behind zonal outages.
+- [[Safe Configuration Rollout]] — Staged, health-gated config pushes, last known good, and the 2024 to 2025 config outages.
