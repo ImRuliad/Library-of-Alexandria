@@ -464,6 +464,7 @@ Open problems:
 ---
 *The vault notes nearest to Type Systems and Inference: the ideas it builds on and the ones that build on it.*
 
+- [[Algebraic Data Type Representation]] — How sum types are laid out in memory once type checking is done.
 - [[Compiler Pipeline]] — Where type checking sits between parsing and lowering.
 - [[Lexing and Parsing]] — Produces the AST the checker walks.
 - [[Intermediate Representations]] — Typed IRs and what types survive lowering.

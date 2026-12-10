@@ -545,6 +545,7 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 ---
 *Where the probabilities come from, the passes that form and consume selects, the hardware models behind the cost, and the security uses of branch-free code.*
 
+- [[Algebraic Data Type Representation]] — What a tag `switch` first has to decode: a load, a low-bit test or niche arithmetic.
 - [[Code Layout]] — Uses the same branch probabilities to order blocks; fall-throughs versus taken branches.
 - [[Profile-Guided Optimization]] — Where real branch weights come from, and how stale profiles mislead these decisions.
 - [[Instruction Selection]] — Where `select` becomes `cmov`/`csel` and switches become jump tables in SelectionDAG.

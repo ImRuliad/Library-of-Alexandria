@@ -502,6 +502,7 @@ Open problems:
 
 *Where witness tables meet dispatch, generics strategies, layout and the ABI.*
 
+- [[Algebraic Data Type Representation]] — Swift's frozen enum layout rules: extra inhabitants, spare bits and added tag bits.
 - [[Virtual and Interface Dispatch]] — Vtables, itables, Go itabs and Rust trait objects; witness tables are Swift's version kept beside the value.
 - [[Monomorphization]] — The opposite strategy, and Swift's selective specialization and `@specialized`.
 - [[Value Types and Flattening]] — Value witness tables, compact value witnesses and the existential inline buffer as a boxing boundary.

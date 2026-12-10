@@ -79,7 +79,7 @@ updated: 2026-12-10
 - **Two output shapes.** A **decision tree** never tests the same part of the value twice but can blow up in size; a **backtracking automaton** stays linear in code size but may re-test after a case fails. OCaml uses an optimized backtracking scheme (Le Fessant and Maranget, ICFP 2001); Maranget's 2008 paper showed decision trees with sharing and a good column heuristic match or beat it.
 - **One matrix algorithm.** Both shapes work on a **clause matrix** (rows are cases, columns are sub-values) using two operations: **specialize** the matrix for a constructor, or keep only the wildcard rows (the **default matrix**).
 - **Usefulness drives warnings.** A case is redundant if it is not useful after the cases above it; a match is exhaustive exactly when a wildcard `_` would not be useful. The problem is NP-complete in general, yet Maranget's 2007 algorithm and its descendants (OCaml, Rust's `rustc_pattern_analysis`, Swift) are fast in practice.
-- **Types are not tags.** ML and Rust variants carry a small integer tag, so one `switch` dispatches. Java, Scala and C# patterns test types in a hierarchy where one value can match several cases, so they lower to an **ordered chain of type tests**; Java does this at link time through `SwitchBootstraps.typeSwitch`, which now spins a hidden class of `instanceof` tests.
+- **Types are not tags.** ML and Rust variants carry a small integer tag ([[Algebraic Data Type Representation]]), so one `switch` dispatches. Java, Scala and C# patterns test types in a hierarchy where one value can match several cases, so they lower to an **ordered chain of type tests**; Java does this at link time through `SwitchBootstraps.typeSwitch`, which now spins a hidden class of `instanceof` tests.
 - **Late 2026.** JDK 27 (15 September 2026) carries primitive patterns as a fifth preview (JEP 532); Rust's deref patterns remain unstable; OCaml 5.5 (June 2026) left the match compiler alone apart from a soundness fix in counterexample checking; research has moved to pattern algebras (ECOOP 2025) and backtracking-free recursive patterns (OOPSLA 2026).
 
 ---
@@ -531,6 +531,7 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 
 *Where match compilation meets type tests, branch lowering, IR design and the type checker.*
 
+- [[Algebraic Data Type Representation]] — How the tag the match switches on is stored: OCaml blocks, Rust niches, Swift spare bits, GHC pointer tags.
 - [[Subtype Checking]] — Each `instanceof` in a Java or Scala pattern chain is one of these checks; why failing checks dominate.
 - [[Virtual and Interface Dispatch]] — The other way to pick code by class: one indirect call instead of a chain of tests.
 - [[Branch Lowering and If-Conversion]] — How the `switch` on a tag becomes a jump table, bit test or compare tree.

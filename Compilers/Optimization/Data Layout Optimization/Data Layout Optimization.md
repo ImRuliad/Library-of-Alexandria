@@ -235,7 +235,7 @@ Rust does this for every struct with the default representation. In `rustc_abi`'
 )
 ```
 
-Two details matter. First, an unsized tail field stays last, so that `&Foo<T>` can be converted to `&Foo<dyn Trait>`. Second, the compiler tries placing the biggest *niche* (an invalid bit pattern, such as zero in a reference) at the start and at the end, and keeps whichever leaves more room for an enclosing `Option` or enum to store its tag. The [[Value Types and Flattening]] note covers niches in more detail.
+Two details matter. First, an unsized tail field stays last, so that `&Foo<T>` can be converted to `&Foo<dyn Trait>`. Second, the compiler tries placing the biggest *niche* (an invalid bit pattern, such as zero in a reference) at the start and at the end, and keeps whichever leaves more room for an enclosing `Option` or enum to store its tag. The [[Value Types and Flattening]] note covers niches in more detail, and [[Algebraic Data Type Representation]] shows how the enum layout uses them.
 
 Where the language forbids reordering, tools do it to the source instead: `clang-reorder-fields` rewrites a struct and all its initializers (`clang-reorder-fields -record-name Foo -fields-order z,w,y,x example.c --`, [docs](https://clang.llvm.org/extra/clang-reorder-fields.html)), and Go's `fieldalignment` reports structs that would be smaller sorted. It also reports *pointer bytes*, the prefix of an object the garbage collector must scan: `struct { uint32; string }` has 16 pointer bytes, `struct { string; uint32 }` only 8 ([fieldalignment.go](https://go.googlesource.com/tools/+/master/go/analysis/passes/fieldalignment/fieldalignment.go)).
 
@@ -464,6 +464,7 @@ Open problems:
 ---
 *The code-side twin of this note, the analyses that decide legality, the runtimes that move objects, and the hardware that sets the cost.*
 
+- [[Algebraic Data Type Representation]] — How rustc uses the niche that field ordering exposes to store enum tags.
 - [[Code Layout]] — The same hot/cold and ordering ideas applied to code; BOLT and Propeller.
 - [[Profile-Guided Optimization]] — Where the hotness of fields, globals and allocations comes from.
 - [[Linking and LTO]] — Whole-program visibility, the precondition for any automatic struct transformation.

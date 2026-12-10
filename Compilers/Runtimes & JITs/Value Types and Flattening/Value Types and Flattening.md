@@ -299,7 +299,7 @@ struct Mixed { a: u8, b: u32, c: u8 }
 | `MixedC` (`repr(C)`) | 12 | Declaration order: 1 + 3 pad + 4 + 1 + 3 pad |
 | `[MixedC; 4]` | 48 | Arrays are dense: four 12-byte elements inline |
 
-The niche is the same idea as Valhalla's null marker, done for free when the payload has spare bit patterns. Julia does a similar thing for unions of plain-data types in arrays, adding "one byte per element" of type tag after the data ([Julia devdocs](https://docs.julialang.org/en/v1/devdocs/isbitsunionarrays/)).
+The niche is the same idea as Valhalla's null marker, done for free when the payload has spare bit patterns. How rustc chooses between a niche and a separate tag, and how Swift, OCaml and GHC store tags, is in [[Algebraic Data Type Representation]]. Julia does a similar thing for unions of plain-data types in arrays, adding "one byte per element" of type tag after the data ([Julia devdocs](https://docs.julialang.org/en/v1/devdocs/isbitsunionarrays/)).
 
 ### HotSpot Valhalla - Four Flat Layouts
 
@@ -446,6 +446,7 @@ sequenceDiagram
 ---
 *The analyses that recover value semantics without language help, the runtimes that pay for boxes, and the type-system ideas that make representation explicit.*
 
+- [[Algebraic Data Type Representation]] — The sum-type side of unboxing: where enum tags go, niche filling, unboxed sums.
 - [[Escape Analysis]] — Scalar replacement for objects that might have identity; value types make the same result a language guarantee.
 - [[Garbage Collection]] — What flattening saves: headers, pointers to trace, allocation rate.
 - [[Reference Counting and Reuse]] — Swift's copy-on-write relies on the uniqueness check; values without identity need no count.
