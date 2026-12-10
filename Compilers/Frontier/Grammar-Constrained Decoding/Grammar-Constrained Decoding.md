@@ -564,6 +564,7 @@ Results reported: compile around 10 ms vs over 1,000 ms for XGrammar on tool cal
 *The vault notes nearest to Grammar-Constrained Decoding: the ideas it builds on and the ones that build on it.*
 
 - [[Lexing and Parsing]] — The foundation: DFAs, pushdown automata, Earley; this note runs that machinery once per generated token.
+- [[Grammar-Constrained Decoding Kernels]] — The GPU side: the token bitmask, the apply kernel, CPU-GPU overlap, masks for speculative decoding.
 - [[Tokenization and Embeddings]] — Why BPE tokens straddle grammar terminals, the root of the hard part.
 - [[LLM Serving]] — Where the mask is computed and applied in the scheduler loop.
 - [[Speculative Decoding]] — Draft trees must also be grammar-checked; persistent stacks make rollback cheap.

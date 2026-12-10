@@ -439,7 +439,8 @@ for $I$ instructions. With $N = 10^6$ bytes (BitGen's input size) and $I \approx
 - [[Regular Expression Engines]] — Thompson, Glushkov, backtracking and DFA engines on the CPU; the theory under this note.
 - [[SIMD Text Search]] — The CPU SIMD techniques (shift-or filters, Teddy-style matchers) GPU engines compete with.
 - [[Lexing and Parsing]] — Regular expressions and finite automata from the compiler side.
-- [[Grammar-Constrained Decoding]] — Automata over tokens that mask LLM outputs on the GPU.
+- [[Grammar-Constrained Decoding]] — Automata over tokens that mask LLM outputs; the masks are computed on the CPU.
+- [[Grammar-Constrained Decoding Kernels]] — How those masks reach and are applied on the GPU, and token DFAs that run on the GPU itself.
 - [[Query Compilation and JIT on GPUs]] — The JIT route that rewrote a regex into simple string ops.
 - [[GPU Databases and Dataframes]] — Where production GPU regex runs today.
 - [[GPU Parquet and File Decoding]] — ParPaRaw's DFA-plus-scan trick for CSV and JSON.

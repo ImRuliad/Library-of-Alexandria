@@ -421,3 +421,4 @@ Open questions worth watching: whether GPU readers adopt cuJSON-style full valid
 - [[SIMD Text Search]] — CPU byte classification and simdjson's bitmaps.
 - [[Lexing and Parsing]] — Automata, pushdown parsers and tokenizers in compilers.
 - [[Grammar-Constrained Decoding]] — Pushdown automata over tokens, the LLM-sampling cousin.
+- [[Grammar-Constrained Decoding Kernels]] — The GPU side of constrained decoding: token bitmasks, the apply kernel and CPU-GPU overlap.
