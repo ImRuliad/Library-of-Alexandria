@@ -604,3 +604,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Typestate and Session Types]] — Clang's consumed analysis, a forward dataflow problem over unconsumed, consumed and unknown states.
 - [[Loop-Nesting Forests]] — The loop structure that decides iteration order and how fast a solver converges.
 - [[Taint Analysis]] — Sources, sinks and sanitizers as a gen/kill problem, and IFDS as its standard interprocedural solver.
+- [[Dominator Tree Algorithms]] — Dominators as a dataflow problem, and the faster non-iterative algorithms compilers use instead.

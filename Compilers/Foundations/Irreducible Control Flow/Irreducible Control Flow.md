@@ -457,3 +457,4 @@ flowchart LR
 - [[Compiler Testing and Fuzzing]] — Irreducible-loop crashes found with fuzzed bytecode.
 - [[Binary Lifting and Decompilation]] — Recovering structure from machine code full of irreducible loops.
 - [[Regular Expression Engines]] — DFAs and state machines, the code shape DFA jump threading targets.
+- [[Dominator Tree Algorithms]] — Dominators are defined on any CFG, even when the loops derived from them are not.

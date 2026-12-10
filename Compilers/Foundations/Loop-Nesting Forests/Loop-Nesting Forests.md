@@ -410,3 +410,4 @@ cycle B:        [1 .......... 3)   entries: B
 - [[Translation Validation]] — Alive2 unrolls loops found by Tarjan-Havlak loop analysis.
 - [[Compiler Benchmarking Methodology]] — Hundt's Havlak benchmark as a cross-language performance test.
 - [[Compiler Testing and Fuzzing]] — Generated and fuzzed CFGs are where worst-case loop-finding behavior shows up.
+- [[Dominator Tree Algorithms]] — The dominator tree natural loops are found from; Ramalingam's forests reduce dominators to acyclic graphs.

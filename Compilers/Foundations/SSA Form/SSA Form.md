@@ -157,7 +157,7 @@ $$
 \mathrm{Dom}(n) = \{n\} \;\cup \bigcap_{p \,\in\, \mathrm{pred}(n)} \mathrm{Dom}(p)
 $$
 
-**In plain English:** a block's dominators are itself plus whatever dominates *all* of its predecessors. Iterate until nothing changes. Cooper, Harvey and Kennedy's "simple, fast" algorithm solves this iteratively over a dominator-tree array with very little code ([Cooper, Harvey and Kennedy](https://www.cs.tufts.edu/comp/150FP/archive/keith-cooper/dom14.pdf)).
+**In plain English:** a block's dominators are itself plus whatever dominates *all* of its predecessors. Iterate until nothing changes. Cooper, Harvey and Kennedy's "simple, fast" algorithm solves this iteratively over a dominator-tree array with very little code ([Cooper, Harvey and Kennedy](https://www.cs.tufts.edu/comp/150FP/archive/keith-cooper/dom14.pdf)). See [[Dominator Tree Algorithms]] for this and the faster semidominator-based algorithms.
 
 ### Dominance Frontiers
 
@@ -614,3 +614,4 @@ The biggest recent representation change was V8's. In March 2025 the V8 team des
 - [[Pointer and Alias Analysis]] — Which pointers may refer to the same memory, and how optimizers use it.
 - [[CPS and ANF]] — The functional-compiler cousins of SSA.
 - [[Irreducible Control Flow]] — Multi-entry loops, where dominance-based reasoning and minimal SSA get harder.
+- [[Dominator Tree Algorithms]] — How the dominator tree is built (iterative, Lengauer-Tarjan, Semi-NCA) and kept up to date.

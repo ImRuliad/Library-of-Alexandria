@@ -503,3 +503,4 @@ Status per that post: Turbofan's whole JavaScript backend and the whole Wasm pip
 - [[CPS and ANF]] — Planned: functional-compiler IRs, join points and contification.
 - [[Flow-Sensitive Borrow Checking]] — The analysis MIR was built to make possible.
 - [[Irreducible Control Flow]] — Why structured IRs need multi-entry loops rewritten first.
+- [[Dominator Tree Algorithms]] — Building, querying and updating the dominator tree over a CFG.

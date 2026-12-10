@@ -279,7 +279,7 @@ The payoff example from chapter 9: `arg = arg + step + 1` in a loop where `step 
 
 *GCM turns the floating graph back into a CFG: compute the earliest and latest legal block for each node, then pick the block in between that runs least often.*
 
-Click's PLDI'95 algorithm runs on a CFG built from the control nodes plus its dominator tree and loop nesting depths ([Click, PLDI'95](https://bernsteinbear.com/assets/img/click-gvn.pdf)):
+Click's PLDI'95 algorithm runs on a CFG built from the control nodes plus its [[Dominator Tree Algorithms|dominator tree]] and loop nesting depths ([Click, PLDI'95](https://bernsteinbear.com/assets/img/click-gvn.pdf)):
 
 1. **Pin.** `Phi`, branches and returns stay in their blocks; faulting operations cannot rise above their control input.
 2. **Schedule early.** Walk from the pinned nodes up through inputs (post-order DFS). Each node goes to the deepest block, in dominator-tree terms, among the blocks of its inputs: the first point where all inputs are available. Taken alone this gives maximally speculative code with long live ranges.
@@ -528,3 +528,4 @@ Open problems:
 - [[Lexing and Parsing]] — Sea of nodes is built directly by the parser with peepholes applied.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — How Truffle turns an AST interpreter into Graal IR by partial evaluation.
 - [[Arena and Bump Allocators]] — Why graph IRs live in arenas and V8's zones.
+- [[Dominator Tree Algorithms]] — The tree that global code motion schedules against.
