@@ -355,8 +355,8 @@ Where systems put this:
 The longer-running state of play:
 
 - **Redis 8** (GA May 1, 2025) ships Bloom, cuckoo, Count-Min, top-k and t-digest in the open-source server alongside HyperLogLog ([Redis](https://redis.io/blog/redis-8-ga/)).
-- **Space keeps shrinking.** UltraLogLog (PVLDB 2024) and ExaLogLog are drop-in HLL alternatives with 24 to 43% less space for the same error ([UltraLogLog](https://arxiv.org/abs/2308.16862v4), [ExaLogLog](https://arxiv.org/abs/2402.13726v2)). Engines have not switched their stored formats, because a new register layout breaks merge compatibility with years of stored sketches.
-- **Two HLL formats coexist.** Google's HLL++ (BigQuery, ZetaSketch, Dataflow) and DataSketches' HLL (Spark's `hll_sketch_*`, Druid, Snowflake) are separate binary families. Inside each family sketches move freely; between them they do not.
+- **Space keeps shrinking.** UltraLogLog (PVLDB 2024) and ExaLogLog are drop-in HLL alternatives with 24 to 43% less space for the same error ([UltraLogLog](https://arxiv.org/abs/2308.16862v4), [ExaLogLog](https://arxiv.org/abs/2402.13726v2)). None of the engine docs read for this note (Spark, BigQuery, Druid, Redis) offer them yet; switching would mean a new register layout that cannot merge with years of stored HLL sketches.
+- **Two HLL formats coexist.** Google's HLL++ (BigQuery, ZetaSketch, Dataflow) and DataSketches' HLL (Spark's `hll_sketch_*`, Druid, Snowflake) are separate binary families. Inside each family sketches move between engines; the docs read for this note describe no conversion between the two.
 
 ## ***Trade-offs & Open Problems***
 ---
