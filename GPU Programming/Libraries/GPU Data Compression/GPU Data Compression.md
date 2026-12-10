@@ -43,7 +43,7 @@ sources:
   - https://arxiv.org/pdf/2602.17335
   - https://www.nvidia.com/en-eu/data-center/technologies/rubin/
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -472,6 +472,7 @@ Part of [[Device-Side Math Libraries (MathDx)]]: block- and warp-level LZ4 and A
 - [[GPUDirect RDMA and Storage]] — The storage and network paths compressed data travels on.
 - [[GPU Databases and Dataframes]] — Compressed Parquet/ORC columns decoded by libcudf through nvCOMP.
 - [[GPU Parquet and File Decoding]] — The libcudf reader pipeline, and when to skip compressing Parquet pages.
+- [[GPU-Native Columnar Encodings]] — Lightweight encodings (FastLanes, G-ALP, FSST/FastPair) that decode faster than general codecs, and beat the Decompression Engine on strings.
 - [[Blackwell Architecture]] — The chip that added the Decompression Engine.
 - [[Coherent CPU-GPU Superchips]] — NVLink-C2C, where the DE decompresses host data in transit.
 - [[Multi-GPU Communication - NVLink and NCCL]] — The collectives ZipCCL and UCCL-Zip compress.

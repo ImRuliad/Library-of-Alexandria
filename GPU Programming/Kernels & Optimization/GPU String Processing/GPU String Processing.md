@@ -34,7 +34,7 @@ sources:
   - https://arxiv.org/html/2507.11941v1
   - https://rocm.docs.amd.com/projects/hipDF/en/docs-26.03/reference/pylibhipdf/strings/findall.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -462,6 +462,7 @@ versus about 21 if every warp had uniform work, roughly 8× slower than the band
 - [[Warp Divergence and Warp-Level Primitives]] — Why uneven string lengths idle lanes, and the warp votes used in warp-per-string kernels.
 - [[Memory Coalescing]] — Why warp-per-string reads long strings efficiently and thread-per-string does not.
 - [[Parallel Reduction and Scan]] — The exclusive scan that turns output sizes into offsets.
+- [[GPU-Native Columnar Encodings]] — FSST, OnPair and FastPair: compressed string columns decoded at over 1 TB/s.
 - [[Kernel Fusion]] — Why the two-pass kernel and JIT transforms beat chained API calls.
 - [[Sorting and Hashing on GPUs]] — Comparison sorts and hash tables for string keys.
 - [[Work Stealing and Dynamic Load Balancing]] — Binning uneven work, the idea behind length-split dispatch.

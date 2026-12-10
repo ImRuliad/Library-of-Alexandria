@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/pdf/2609.15034
   - https://arxiv.org/pdf/1905.13415
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -77,7 +77,7 @@ updated: 2026-11-28
 - **The GPU reader (libcudf) works page by page.** It reads the footer, picks row groups, fetches column chunks, decompresses pages (nvCOMP or internal kernels), sizes the output, then decodes each page with type-specific kernels ([[GPU Databases and Dataframes]], [[GPU Data Compression]]).
 - **Pages are the parallelism.** cuDF maps pages to the kernel grid, so a file with one page per column chunk leaves most SMs idle. Rewriting standard Parquet with about 100 pages per chunk, 10M-row row groups, the smallest valid encoding and no low-value compression reached up to **125 GB/s** effective scan bandwidth on one A100 with GPUDirect Storage.
 - **Reader design matters as much as file layout.** A blocking reader idles the GPU during I/O; an overlapped reader that pipelines row groups is needed to see the gains.
-- **Late 2026:** cuDF 26.12 ships a chunked reader (default in the Polars GPU engine since 24.12), an experimental two-pass **hybrid scan** that prunes with statistics, bloom filters, dictionaries and the page index before decoding, KvikIO for parallel S3 reads, and Blackwell hardware decompression. GPU-native encodings (FastLanes, G-ALP, FastPair) decode at hundreds to over 1,000 GB/s but are not Parquet.
+- **Late 2026:** cuDF 26.12 ships a chunked reader (default in the Polars GPU engine since 24.12), an experimental two-pass **hybrid scan** that prunes with statistics, bloom filters, dictionaries and the page index before decoding, KvikIO for parallel S3 reads, and Blackwell hardware decompression. GPU-native encodings (FastLanes, G-ALP, FastPair) decode at hundreds to over 1,000 GB/s but are not Parquet ([[GPU-Native Columnar Encodings]]).
 
 ## ***The Problem***
 
@@ -384,7 +384,7 @@ Numbers worth knowing:
 
 - **125 GB/s** effective Parquet scan on one A100 with GDS from local SSDs, standard files rewritten for GPUs (DaMoN '26, May 2026).
 - **95% of theoretical** read throughput with a simple Arrow-like one-file-per-column format in the IBM/NVIDIA GPU Presto work, reading SF1000 lineitem (about 400 GB) at 22 GB/s from GPFS, versus a cuDF 25.04 Parquet reader about 10x below the I/O limit ([ADMS '26](https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/ADMS/ADMS26_1.pdf)). The authors do not propose it as a Parquet replacement.
-- **GPU-native encodings.** G-ALP decodes doubles at 324.7 GB/s on a V100 vs 209.9 GB/s for nvCOMP Bitcomp and 16.5 GB/s for nvCOMP Zstd, and reaches 856.8 GB/s when fused into a filter scan ([Hepkema et al., DaMoN '25](https://ir.cwi.nl/pub/35205/35205.pdf)). FastPair (Sep 2026) decodes FSST-family string columns at 814 to 1,620 GB/s on a B300, 2.4 to 4.2x faster than the decompression engine ([Isaacs et al.](https://arxiv.org/pdf/2609.15034)). DaMoN '26 cites in-GPU decoding up to 5,700 GB/s for such schemes, and notes this helps little when storage delivers tens of GB/s.
+- **GPU-native encodings** ([[GPU-Native Columnar Encodings]]). G-ALP decodes doubles at 324.7 GB/s on a V100 vs 209.9 GB/s for nvCOMP Bitcomp and 16.5 GB/s for nvCOMP Zstd, and reaches 856.8 GB/s when fused into a filter scan ([Hepkema et al., DaMoN '25](https://ir.cwi.nl/pub/35205/35205.pdf)). FastPair (Sep 2026) decodes FSST-family string columns at 814 to 1,620 GB/s on a B300, 2.4 to 4.2x faster than the decompression engine ([Isaacs et al.](https://arxiv.org/pdf/2609.15034)). DaMoN '26 cites in-GPU decoding up to 5,700 GB/s for such schemes, and notes this helps little when storage delivers tens of GB/s.
 - **New formats** (FastLanes, Vortex, Lance) aim at data-parallel decoding; the FastLanes project lists its CUDA reader as "coming soon" ([FastLanes](https://github.com/cwida/FastLanes)).
 
 ## ***Trade-offs & Open Problems***
@@ -439,6 +439,7 @@ Numbers worth knowing:
 
 - [[GPU Databases and Dataframes]] — The engines (cuDF, Polars GPU, Spark RAPIDS, Velox) whose scans this reader serves.
 - [[GPU Data Compression]] — nvCOMP, the Blackwell decompression engine and when compression pays.
+- [[GPU-Native Columnar Encodings]] — FastLanes, G-ALP and FastPair: encodings laid out for GPU decoding, and when they pay off.
 - [[GPUDirect RDMA and Storage]] — GDS and KvikIO, the path from NVMe to GPU memory.
 - [[Distributed GPU Shuffles]] — What happens to the columns after the scan in a distributed query.
 - [[GPU String Processing]] — String layouts, dictionary and delta string pages, FSST.

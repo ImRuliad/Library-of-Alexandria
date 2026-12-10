@@ -41,7 +41,7 @@ sources:
   - https://nvidianews.nvidia.com/news/nvidia-accelerates-apache-spark-worlds-leading-data-analytics-platform
   - https://www.globenewswire.com/fr/news-release/2024/03/18/2848009/0/en/Voltron-Data-Advances-Theseus-Making-It-the-First-Petabyte-Scale-Query-Engine-for-Large-Scale-Data-Processing.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -397,6 +397,7 @@ Results come back as GPU-resident columns; other GPU libraries ([[Numba and CuPy
 - [[Sorting and Hashing on GPUs]] — Radix sort, cuCollections hash tables and the primitives every join and group-by uses.
 - [[Parallel Reduction and Scan]] — Stream compaction, segmented reductions and prefix sums behind filters and aggregates.
 - [[Memory Coalescing]] — Why column scans are fast and gathers are slow.
+- [[GPU-Native Columnar Encodings]] — Compressed columns decoded inside tile-based scans (GPU-FOR, FastLanes in Crystal, G-ALP).
 - [[GPU Memory Hierarchy]] — L2 size sets the hash-join cliff.
 - [[Shared Memory and Bank Conflicts]] — Tiles and per-block pre-aggregation live there.
 - [[CUDA Memory Model and Atomics]] — CAS for hash inserts and atomic aggregation.
