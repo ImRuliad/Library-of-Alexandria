@@ -55,7 +55,7 @@ sources:
   - https://www.fma.gv.at/en/dora-digital-operational-resilience/
   - https://aws.amazon.com/blogs/industries/dora-scenario-testing-with-aws-fault-injection-service/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -307,7 +307,7 @@ where $\hat p_c, \hat p_e$ are the success rates in control and experiment, $n_c
 | 10,000 | $\sqrt{0.005964 \times 2/10^4} = 0.00109$ | 1.83 | Not significant: the regression slips through |
 | 100,000 | $\sqrt{0.005964 \times 2/10^5} = 0.000345$ | 5.79 | Clearly significant |
 
-To detect this drop with 80% power you need roughly $n \approx 2\bar p(1-\bar p)(1.96 + 0.84)^2 / 0.002^2 \approx 23{,}000$ attempts per group. That is the tension at the heart of production chaos: a small blast radius means less data, so either run longer or accept that small regressions are invisible. Netflix reports the practical version of this: error counts were noisy enough that the automatic-stop threshold for errors had to be raised substantially, and failures in small device sub-populations were hard to see in aggregate success counts ([Basiri et al., 2019](https://arxiv.org/pdf/1905.04648)). Kayenta, Netflix's canary analysis service, does the statistical comparison; the kill switch uses a cruder threshold because it has to act within seconds.
+To detect this drop with 80% power you need roughly $n \approx 2\bar p(1-\bar p)(1.96 + 0.84)^2 / 0.002^2 \approx 23{,}000$ attempts per group. That is the tension at the heart of production chaos: a small blast radius means less data, so either run longer or accept that small regressions are invisible. Netflix reports the practical version of this: error counts were noisy enough that the automatic-stop threshold for errors had to be raised substantially, and failures in small device sub-populations were hard to see in aggregate success counts ([Basiri et al., 2019](https://arxiv.org/pdf/1905.04648)). Kayenta, Netflix's canary analysis service, does the statistical comparison; the kill switch uses a cruder threshold because it has to act within seconds. Canary judging for deployments, including sequential tests that can be checked continuously, is covered in [[Change Risk and Deployment Analytics#Judging a Change While It Rolls Out|Change Risk and Deployment Analytics]].
 
 ### Searching the Fault Space Instead of Sampling It
 
@@ -505,6 +505,7 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[Distributed Training]] — Where one faulty GPU or link stalls a whole job.
 - [[AI-Assisted Protocol Design]] — Agents in the systems testing loop.
 - [[Zonal Isolation and Cell-Based Architecture]] — Zonal shift, autoshift practice runs and cells, the response chaos drills rehearse.
+- [[Change Risk and Deployment Analytics]] — Canary-versus-control judging and risk scoring for deployments.
 - [[Safe Configuration Rollout]] — Staged, health-gated config changes and last known good, the other half of failing small.
 - [[Crash Consistency]] — Planned: fsync semantics and crash-consistency testing.
 - [[Load Testing and Benchmarking]] — Planned: realistic load, which cascading-failure tests need.
