@@ -8,10 +8,12 @@ tags:
 status: draft
 sources:
   - https://pubmed.ncbi.nlm.nih.gov/19553212/
+  - https://www.nationalgeographic.com/science/phenomena/2009/06/19/pregnant-pauses-and-rapid-fire-how-do-different-cultures-take-turns-to-talk/
   - https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf
   - https://mediatum.ub.tum.de/doc/1292048/341531.pdf
   - https://distill.pub/2017/ctc
   - https://arxiv.org/abs/1412.5567
+  - https://arxiv.org/abs/2005.08100
   - https://arxiv.org/abs/2006.11477
   - https://arxiv.org/abs/2106.07447
   - https://arxiv.org/abs/2107.03312
@@ -30,12 +32,13 @@ sources:
   - https://sesame.com/research
   - https://arxiv.org/abs/2503.04721
   - https://arxiv.org/abs/2503.20215
-  - https://kyutai.org/blog/2025-05-22-unmute/
+  - https://kyutai.org/unmute/
   - https://arxiv.org/abs/2509.17765
   - https://kyutai.org/codec-explainer/
   - https://huggingface.co/blog/open-asr-leaderboard
   - https://arxiv.org/abs/2510.06961
   - https://kyutai.org/blog/2026-01-13-pocket-tts/
+  - https://github.com/kyutai-labs/pocket-tts
   - https://kyutai.org/blog/2026-02-12-hibiki-zero/
   - https://cohere.com/blog/transcribe
   - https://arxiv.org/abs/2604.14604
@@ -109,7 +112,7 @@ Three numbers make audio hard:
 |---|---|---|
 | **Sample rate** | 16 kHz for recognition (Whisper, Qwen's AuT encoder); 24 kHz for speech codecs (Mimi); 44.1 to 48 kHz for music (DAC, EnCodec stereo) | One second of 16 kHz audio is 16,000 numbers, "although it corresponds to just a few words." A 2,048-token context of raw 16 kHz samples covers 128 ms, "not even the length of one word" ([Kyutai codec explainer, Oct 2025](https://kyutai.org/codec-explainer/)) |
 | **Tokens per second** | Text of speech: about 3 to 4 tokens a second (illustrative: about 150 spoken words a minute). Codec tokens: 100 a second for Mimi (12.5 × 8), 150 for LiquidCodec (12 per 80 ms) | A model that speaks through codec tokens generates 25 to 50 times more tokens than one that writes the same words, which fills the [[KV Cache]] and the [[Long Context|context window]] |
-| **Latency budget** | Across ten languages, conversational turn gaps cluster around 0 to 200 ms ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)) | Anything much slower feels like a walkie-talkie. GPT-4o's single model answered in 232 to 320 ms where the earlier chained voice mode took 2.8 to 5.4 s ([OpenAI, May 2024](https://openai.com/index/hello-gpt-4o/)) |
+| **Latency budget** | Across ten languages, average gaps between turns ran from about 7 ms (Japanese) to about half a second (Danish), within roughly a quarter second of the cross-language average ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/), figures as reported by [National Geographic](https://www.nationalgeographic.com/science/phenomena/2009/06/19/pregnant-pauses-and-rapid-fire-how-do-different-cultures-take-turns-to-talk/)) | Anything much slower feels like a walkie-talkie. GPT-4o's single model answered in 232 to 320 ms where the earlier chained voice mode took 2.8 to 5.4 s ([OpenAI, May 2024](https://openai.com/index/hello-gpt-4o/)) |
 
 On top of size and speed, speech carries more than words: who is talking, their tone, overlaps, laughter, background noise. A pipeline that transcribes first and reasons over text "can't directly observe tone, multiple speakers, or background noises, and it can't output laughter, singing, or express emotion" ([OpenAI, May 2024](https://openai.com/index/hello-gpt-4o/)). The tension that runs through the whole field:
 
@@ -136,7 +139,7 @@ $$m(f) = 2595 \log_{10}\!\left(1 + \frac{f}{700}\right)$$
 | Window length | 25 ms × 16,000 samples/s | 400 samples |
 | Hop (stride) | 10 ms × 16,000 | 160 samples, so 100 frames a second |
 | One 30 s chunk | 30 × 100 frames × 80 mel bins | 3,000 × 80 = 240,000 numbers, from 480,000 raw samples |
-| After the encoder's stride-2 convolution | 3,000 / 2 | 1,500 encoder positions, 50 a second |
+| After the encoder's two-convolution stem (the second has stride 2) | 3,000 / 2 | 1,500 encoder positions, 50 a second (our arithmetic) |
 
 So the mel front end halves the raw count and, more importantly, puts the signal in a form where a phoneme is a visible shape. The encoder's downsampling then gets the sequence to a length a Transformer can attend over.
 
@@ -163,7 +166,7 @@ Transcribed speech is scarce for most languages; untranscribed audio is everywhe
 | Model | What it predicts at masked frames | Key result |
 |---|---|---|
 | **wav2vec 2.0** (Jun 2020) | The right *quantized* latent among distractors, a contrastive task over "jointly learned" discrete units | Pretrained on 53K hours of unlabeled audio, then fine-tuned on **10 minutes** of labeled speech: 4.8 / 8.2 WER on LibriSpeech clean / other ([Baevski et al.](https://arxiv.org/abs/2006.11477)) |
-| **HuBERT** (Jun 2021) | Cluster IDs from an *offline* k-means step (first on MFCC features with 100 clusters, then re-clustered on HuBERT's own features) | Matches or beats wav2vec 2.0 from 10 minutes to 960 hours of fine-tuning; it "relies primarily on the consistency of the unsupervised clustering step" ([Hsu et al.](https://arxiv.org/abs/2106.07447)) |
+| **HuBERT** (Jun 2021) | Cluster IDs from an *offline* k-means step: 100 clusters on MFCC features first, then 500 clusters on a layer of the first HuBERT model | Matches or beats wav2vec 2.0 from 10 minutes to 960 hours of fine-tuning; it "relies primarily on the consistency of the unsupervised clustering step" ([Hsu et al.](https://arxiv.org/abs/2106.07447)) |
 
 These models matter twice over. Their features are good encoders for recognition when labels are scarce, and their discrete units (k-means clusters of HuBERT or WavLM features) became the first **semantic speech tokens**: units that track phonetic content rather than voice. That is the starting point for AudioLM, SpeechGPT and Mimi's first codebook below.
 
@@ -183,7 +186,7 @@ $$\text{bitrate} = f_{\text{frame}} \times Q \times \log_2 N$$
 
 **Worked example 1, Mimi ([Kyutai, 2024](https://arxiv.org/abs/2410.00037)):** 12.5 frames/s × 8 codebooks × $\log_2 2048 = 11$ bits = **1,100 bits/s**. Raw 24 kHz, 16-bit mono PCM is 24,000 × 16 = 384,000 bits/s, so Mimi compresses about 350 times (our arithmetic). As a token stream: 12.5 × 8 = 100 tokens a second, so 10 seconds of speech is 1,000 tokens.
 
-**Worked example 2, EnCodec at 24 kHz ([Défossez et al., 2022](https://arxiv.org/abs/2210.13438)):** 75 frames/s with 1,024-entry codebooks (10 bits). At 8 codebooks: 75 × 8 × 10 = **6,000 bits/s** (6 kbps) and 600 tokens a second, six times Mimi's token rate. Using 32 codebooks gives 24 kbps.
+**Worked example 2, EnCodec at 24 kHz ([Défossez et al., 2022](https://arxiv.org/abs/2210.13438)):** "75 latent steps per second" with 1,024-entry codebooks (10 bits). At 8 codebooks: 75 × 8 × 10 = **6,000 bits/s** (6 kbps) and 600 tokens a second, six times Mimi's token rate; 32 codebooks would give the top 24 kbps setting (our arithmetic; the paper lists the bandwidths, not codebook counts per bandwidth).
 
 | Codec | Date | Sample rate | Frame rate | Bitrate | Notable |
 |---|---|---|---|---|---|
@@ -234,9 +237,9 @@ timeline
 
 | Step | What changed | Why it was needed | Source |
 |---|---|---|---|
-| HMM-GMM (1980s to 2000s) | Hidden Markov models handle timing; Gaussian mixtures score how well each audio frame fits each HMM state | The standard recognizer for decades | [Hinton et al., 2012](https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf) |
+| HMM-GMM (to about 2012) | HMMs "deal with the temporal variability of speech"; Gaussian mixtures score "how well each state of each HMM fits a frame" | The standard recognizer for decades | [Hinton et al., 2012](https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf) |
 | CTC (2006) | A loss that marginalizes over alignments, so an RNN can be trained on unsegmented transcripts | Removed the need for frame-level labels | [Graves et al.](https://mediatum.ub.tum.de/doc/1292048/341531.pdf) |
-| DNN acoustic models (2012) | Deep networks replace the GMMs inside the HMM pipeline; four labs reported large gains | First big deep-learning win in speech | [Hinton et al.](https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf) |
+| DNN acoustic models (2012) | Deep networks "outperform GMMs" inside the HMM pipeline; the shared view of four research groups | First big deep-learning win in speech | [Hinton et al.](https://www.cs.toronto.edu/~hinton/absps/DNN-2012-proof.pdf) |
 | Deep Speech (Dec 2014) | One RNN from spectrogram to characters: "We do not need a phoneme dictionary, nor even the concept of a 'phoneme'"; 16.0% error on Switchboard Hub5'00 | Hand-built pipeline stages were the bottleneck | [Hannun et al.](https://arxiv.org/abs/1412.5567) |
 | AudioLM (Sep 2022) | Language modeling over semantic then acoustic tokens | Coherent long speech without text | [Borsos et al.](https://arxiv.org/abs/2209.03143) |
 | Whisper (Dec 2022) | Encoder-decoder trained on 680,000 hours of weakly supervised, multilingual, multitask web audio | Robust zero-shot recognition "without the need for any fine-tuning" | [Radford et al.](https://arxiv.org/abs/2212.04356) |
@@ -245,7 +248,7 @@ timeline
 | GPT-4o voice (May 2024) | One end-to-end model across text, vision and audio; 232 to 320 ms replies | The three-model pipeline lost tone and took seconds | [OpenAI](https://openai.com/index/hello-gpt-4o/) |
 | CosyVoice, F5-TTS (2024) | Flow matching for the token-to-sound step (CosyVoice) or the whole TTS (F5-TTS) | Faster, more stable non-autoregressive synthesis | [Du et al.](https://arxiv.org/abs/2407.05407); [Chen et al.](https://arxiv.org/abs/2410.06885) |
 | Moshi (Sep 2024) | Open full-duplex speech model: two audio streams plus a text inner monologue over Mimi tokens | Overlapping, interruptible conversation | [Kyutai](https://arxiv.org/abs/2410.00037) |
-| Sesame CSM (early 2025) | Llama-style backbone predicts the zeroth Mimi codebook, a small decoder the rest; trained on about 1 million hours | Conversational prosody; time to first audio | [Sesame](https://sesame.com/research) |
+| Sesame CSM (early 2025; press coverage from Mar 2025) | Llama-style backbone predicts the zeroth Mimi codebook, a small decoder the rest; trained on about 1 million hours | Conversational prosody; time to first audio | [Sesame](https://sesame.com/research) |
 | Qwen2.5-Omni, Qwen3-Omni (Mar, Sep 2025) | Thinker-Talker split; streaming encoders; MoE in Qwen3-Omni | Omni input with streaming speech output | [Qwen](https://arxiv.org/abs/2503.20215); [Qwen](https://arxiv.org/abs/2509.17765) |
 
 wav2vec 2.0, HuBERT and the codecs are covered in [[#Foundations|Foundations]]; the 2026 releases in [[#Where It Is Now|Where It Is Now]].
@@ -272,10 +275,9 @@ flowchart TB
 
 | | Cascaded | End-to-end |
 |---|---|---|
-| **Pieces** | ASR, any text LLM, TTS | One model, or one model plus a codec |
 | **Strengths** | Swap in the best text LLM; inspect and filter text between stages; tools and reasoning are just the LLM's | Hears tone, speakers, noise; can laugh, whisper, overlap; fewer hand-offs, lower latency |
 | **Weaknesses** | Loses paralinguistics; latency adds up across stages; turn-taking depends on a silence detector | Harder to train; speech reasoning often trails the same model's text reasoning; harder to filter |
-| **Example** | Kyutai's Unmute wraps any text LLM with streaming speech input and output ([Kyutai, May 2025](https://kyutai.org/blog/2025-05-22-unmute/)) | GPT-4o, Moshi, Qwen-Omni |
+| **Example** | Kyutai's Unmute: "works with any LLM you like", semantic voice-activity detection, speaks before the reply is fully generated, under a second end to end ([Kyutai](https://kyutai.org/unmute/)) | GPT-4o, Moshi, Qwen-Omni |
 
 The line has blurred in 2026: production systems pair a duplex speech front end with a separately chosen reasoning back end (see [[#Duplex Front Ends, Thinking Back Ends|Duplex Front Ends, Thinking Back Ends]]).
 
@@ -316,7 +318,7 @@ The leaderboard's other axis is **RTFx**, total audio duration divided by proces
 | Whisper Large v3 | Transformer encoder-decoder | 7.44 | 146 |
 | NVIDIA FastConformer CTC Large | CTC | 8.96 | 6,400 |
 
-Among models with Transformer or LLM decoders, Conformer-based encoders averaged RTFx 758 against 201 for Whisper-based ones; the best CTC model ranked only 34th on accuracy ([Open ASR Leaderboard paper](https://arxiv.org/abs/2510.06961)). The **Conformer** adds convolution blocks to the Transformer encoder to capture local acoustic patterns; most leaders use a variant of it.
+Among models with Transformer or LLM decoders, Conformer-based encoders averaged RTFx 758 against 201 for Whisper-based ones; the best CTC model ranked only 34th on accuracy ([Open ASR Leaderboard paper](https://arxiv.org/abs/2510.06961)). The **Conformer** adds convolution modules to the Transformer encoder, so attention handles global context and convolution handles local acoustic patterns ([Gulati et al., 2020](https://arxiv.org/abs/2005.08100)); most leaders use a variant of it.
 
 **Streaming ASR** cannot wait for a 30-second chunk. Streaming models use causal or chunked attention over short windows (Qwen3-Omni's AuT encoder uses attention windows of 1 to 8 seconds, [Qwen, Sep 2025](https://arxiv.org/abs/2509.17765); LFM3's LiveASR processes about 0.96 s chunks, [Liquid AI](https://huggingface.co/LiquidAI/LFM3-Audio-2B)). Smaller chunks mean lower latency but less right-context, so streaming WER is usually higher than offline WER: Google reports 4.0% streaming versus 2.6% non-streaming for Gemini 3.5 Transcribe (self-reported, benchmark not named in the post) ([Google, Sep 2026](https://blog.google/innovation-and-ai/technology/developers-tools/build-real-time-voice-applications-gemini-audio/)).
 
@@ -380,12 +382,12 @@ flowchart LR
 
 Four ideas make it work ([Kyutai, 2024](https://arxiv.org/abs/2410.00037)):
 
-1. **Mimi at 12.5 Hz.** One frame every 80 ms, 8 codebooks, semantic first. The big model only steps 12.5 times a second.
-2. **Temporal plus Depth Transformer.** A large Temporal Transformer (initialized from the Helium text LLM) runs once per frame over everything so far; a small Depth Transformer generates that frame's codes in sequence. This is the "big step, small inner loop" pattern above.
+1. **Mimi at 12.5 Hz.** One frame every 80 ms, 8 codebooks. The semantic one comes from a plain VQ distilled from WavLM, run in parallel with a 7-level RVQ for acoustics, and the two outputs are summed. The big model only steps 12.5 times a second.
+2. **Temporal plus Depth Transformer.** A large Temporal Transformer (32 layers, width 4,096, built on Kyutai's 7B Helium text LLM) runs once per frame over everything so far; a small Depth Transformer generates that frame's codes in sequence. This is the "big step, small inner loop" pattern above.
 3. **Two streams.** The user's codes and Moshi's codes are both in every frame, so the model "always listens and always generates sound, either speech or silence." Overlaps, backchannels ("mm-hm") and interruptions are just patterns in the data, not special events.
-4. **Inner monologue.** Before its own audio codes, Moshi predicts time-aligned text tokens of what it is saying. Text is a denser signal, so this keeps speech coherent and on topic; Kyutai suggests most of the reasoning effectively happens in this text stream ([Kyutai codec explainer](https://kyutai.org/codec-explainer/)).
+4. **Inner monologue.** Moshi predicts "time-aligned text tokens as a prefix to audio tokens": the words it is saying, just before the sound of them. Text is a denser signal, so this keeps speech coherent and on topic; Kyutai suggests most of the reasoning effectively happens in this text stream ([Kyutai codec explainer](https://kyutai.org/codec-explainer/)).
 
-**Latency math:** theoretical latency is one Mimi frame (80 ms) plus an 80 ms acoustic delay between semantic and acoustic tokens, **160 ms**; about 200 ms in practice on an L4 GPU ([Kyutai, 2024](https://arxiv.org/abs/2410.00037)). Compare the 0 to 200 ms gaps in human turn-taking ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)).
+**Latency math:** theoretical latency is **160 ms**, about 200 ms in practice. The floor comes from Mimi's 80 ms frame (the model can't react to audio it hasn't received) plus a small delay of acoustic tokens behind semantic ones, which the paper's settings put at 2 steps ([Kyutai, 2024](https://arxiv.org/abs/2410.00037)). That sits inside the range of human turn gaps, which average from a few milliseconds to half a second depending on the language ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)).
 
 The cost of full duplex is judgment about *when* to talk. Full-Duplex-Bench found end-to-end models "tend to interrupt more often": Moshi took the turn during 98.5% of synthetic mid-sentence pauses and in 100% of cases where the user only backchanneled, though it answered fast (about 0.26 s) ([Lin et al., 2025](https://arxiv.org/abs/2503.04721)). Kyutai's 2026 work post-trains Moshi-style models with reinforcement learning for interactivity, and MoshiRAG lets Moshi fetch knowledge from a text LLM asynchronously ([Kyutai blog index](https://kyutai.org/blog/)).
 
@@ -409,7 +411,7 @@ flowchart LR
 
 | | Qwen2.5-Omni (Mar 2025) | Qwen3-Omni (Sep 2025) | Qwen3.5-Omni (Apr 2026) |
 |---|---|---|---|
-| Thinker | Dense LLM | MoE, 30B-A3B | Hybrid Attention MoE, "hundreds of billions of parameters", 256K context |
+| Thinker | LLM | MoE, 30B-A3B | Hybrid Attention MoE, "hundreds of billions of parameters", 256K context |
 | Talker | Dual-track autoregressive model | MoE, 3B-A0.3B, plus 80M MTP module | Hybrid Attention MoE |
 | Audio encoder | Block-wise streaming | AuT, about 0.6B, trained from scratch on 20 million hours, 12.5 Hz tokens | AuT at 6.25 Hz (160 ms a token) |
 | Speech decoder | Sliding-window DiT (limits look-ahead to cut first-packet delay) | Code2Wav, a 200M causal ConvNet | RVQ codes via MTP |
@@ -458,7 +460,7 @@ Levers on each term:
 | Encode | Smaller chunks, causal encoders, incremental prefill | LFM3-Audio's causal encoder: time to first token "as low as 50 ms" (vendor) ([Liquid AI](https://huggingface.co/LiquidAI/LFM3-Audio-2B)) |
 | TTFT | Smaller or faster reasoning model, adjustable effort, [[Prefix Caching for Hybrid Models\|caching]] | OpenAI cut p95 latency of its realtime models "by at least 25%... through improved caching" ([OpenAI, Jul 2026](https://community.openai.com/t/new-realtime-models-on-the-api-gpt-realtime-2-1-and-gpt-realtime-2-1-mini/1385896)) |
 | Speech head | Low frame rate, small per-frame model | Mimi 12.5 Hz; Qwen3.5-Omni AuT 6.25 Hz |
-| Decode | Causal ConvNet or streaming codec decoder | Code2Wav streams "from the first codec frame" ([Qwen](https://arxiv.org/abs/2509.17765)) |
+| Decode | Causal ConvNet or streaming codec decoder | Code2Wav can stream from the first codec frame ([Qwen](https://arxiv.org/abs/2509.17765)) |
 
 Chunk size sets a floor: a system can't react to audio it hasn't received, so 80 ms frames allow sub-100 ms reaction while 2-second chunks (Qwen2.5-Omni) don't, unless the model works on partial chunks. Serving is an [[LLM Serving]] problem with a hard deadline per frame, so [[KV Cache]] management and batching across concurrent calls decide cost.
 
@@ -470,15 +472,14 @@ Chunk size sets a floor: a system can't react to audio it hasn't received, so 80
 
 | Model | Date | What's new | Source |
 |---|---|---|---|
-| Pocket TTS (Kyutai) | Jan 13, 2026 | Small open TTS with voice cloning that runs on CPU; shrunk to 1.9M parameters in Oct 2026 | [Kyutai](https://kyutai.org/blog/2026-01-13-pocket-tts/) |
-| Hibiki-Zero (Kyutai) | Feb 12, 2026 | Real-time speech-to-speech translation for four languages, trained without word-aligned data (RL with GRPO, per press coverage) | [Kyutai](https://kyutai.org/blog/2026-02-12-hibiki-zero/) |
-| Cohere Transcribe | Mar 26, 2026 | 2B Conformer encoder-decoder, 14 languages, Apache 2.0; #1 on the Open ASR Leaderboard at 5.42% WER | [Cohere](https://cohere.com/blog/transcribe) |
+| Pocket TTS (Kyutai) | Jan 13, 2026 | 100M-parameter TTS with voice cloning from a WAV sample; about 6× real time on 2 cores of a laptop CPU, about 200 ms to first audio; English variants down to 1.9M parameters by Oct 2026 | [Kyutai](https://kyutai.org/blog/2026-01-13-pocket-tts/); [GitHub](https://github.com/kyutai-labs/pocket-tts) |
+| Hibiki-Zero (Kyutai) | Feb 12, 2026 | Real-time speech-to-speech translation for four languages, trained without aligned data | [Kyutai](https://kyutai.org/blog/2026-02-12-hibiki-zero/) |
 | Qwen3.5-Omni | Apr 2026 | Hybrid Attention MoE Thinker and Talker; over 10 hours of audio input; speech out in 10 languages; trained on over 100 million hours of audio-visual content | [Qwen](https://arxiv.org/abs/2604.15804) |
 | GPT-Realtime-2 | May 7, 2026 | "First voice model with GPT-5-class reasoning"; effort levels minimal to xhigh (low default); context 32K to 128K; parallel tool calls; 15.2% higher than GPT-Realtime-1.5 on Big Bench Audio (relative). With it: GPT-Realtime-Translate (70+ input to 13 output languages) and GPT-Realtime-Whisper (streaming ASR) | [OpenAI](https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/) |
 | gpt-realtime-2.1 and -mini | Jul 2026 | Better alphanumerics, noise and silence handling, interruption behavior; p95 latency down at least 25% | [OpenAI](https://community.openai.com/t/new-realtime-models-on-the-api-gpt-realtime-2-1-and-gpt-realtime-2-1-mini/1385896) |
 | GPT-Live-1 | Sep 10, 2026 | "Capable of listening and speaking at the same time" (full duplex) in one model; native turn detection; +30 points over GPT-Realtime-2.1 on Full Duplex Bench (vendor); priced as a $0.05/min "front-end voice layer" with the back-end model chosen separately | [OpenAI](https://openai.com/index/introducing-gpt-live-1-in-the-api/) |
 | Gemini 3.8 Live, 3.5 Transcribe | Sep 15, 2026 | Native speech-to-speech with asynchronous function calling (tools run while audio keeps streaming), visual context, 97+ languages; Transcribe: 4.0% / 2.6% WER streaming / offline, 85+ languages, custom vocabulary up to 1,000 terms | [Google](https://blog.google/innovation-and-ai/technology/developers-tools/build-real-time-voice-applications-gemini-audio/) |
-| Qwen3.8-Omni-Flash | Sep 2026 | 1M-token omni context; over 26% average gain across 30 evaluations versus Qwen3.5-Omni-Plus (vendor, reported second-hand) | [Alibaba Cloud](https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580) |
+| Qwen3.8-Omni-Flash | Sep 2026 | API only; 1M-token omni context; reasoning effort low to xhigh (xhigh default); ASR in 74 languages, speech out in 29; a Realtime variant over WebSocket and WebRTC; average score "improves by more than 25%" over 29 evaluations versus Qwen3.5-Omni-Plus (vendor) | [Alibaba Cloud](https://www.alibabacloud.com/blog/qwen3-8-omni-flash-omni-senses--agentic-delivery-_603580) |
 | LFM3-Audio-2B | Oct to Dec 2026 | 2B open-weight end-to-end audio model; LiquidCodec (12 tokens per 80 ms); parallel prediction of audio tokens; interleaved text-and-speech mode; VoiceBench 73.13 (vendor table) | [Liquid AI](https://huggingface.co/LiquidAI/LFM3-Audio-2B) |
 | Gemini 4 Live, 4 Live Translate | Dec 2, 2026 | 0.39 s initial latency, down from over a second; Tau Voice v2 79.6% (from 65.1%); 2,000+ preset voices; proactive video ("speak up when the scene changes"); SynthID on every audio stream; voice replication gated behind verbal consent checks | [Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/) |
 
@@ -524,7 +525,7 @@ Three readings:
 
 ### Open ASR and TTS
 
-- **Recognition:** the Open ASR Leaderboard grew from 60+ models from 18 organizations in Nov 2025 ([Hugging Face](https://huggingface.co/blog/open-asr-leaderboard)) to 86 from 26 in its Mar 2026 paper. Open English leaders are 1B to 8B Conformer-plus-decoder models; NVIDIA's Parakeet transducers own the speed end. Closed models still lead multilingual (ElevenLabs Scribe v2, 2.67 average WER; best open, Voxtral Small 24B, 3.70) and long-form ([Open ASR Leaderboard paper](https://arxiv.org/abs/2510.06961)). Whisper Large v3 remains the broad multilingual baseline (99 languages) but no longer leads anything.
+- **Recognition:** Cohere Transcribe (Mar 26, 2026; 2B, 14 languages, Apache 2.0) took first place at 5.42% WER ([Cohere](https://cohere.com/blog/transcribe)). The Open ASR Leaderboard grew from 60+ models from 18 organizations in Nov 2025 ([Hugging Face](https://huggingface.co/blog/open-asr-leaderboard)) to 86 from 26 in its Mar 2026 paper. Open English leaders are 1B to 8B Conformer-plus-decoder models; NVIDIA's Parakeet transducers own the speed end. Closed models still lead multilingual (ElevenLabs Scribe v2, 2.67 average WER; best open, Voxtral Small 24B, 3.70) and long-form ([Open ASR Leaderboard paper](https://arxiv.org/abs/2510.06961)). Whisper Large v3 remains the broad multilingual baseline (99 languages) but no longer leads anything.
 - **Synthesis:** open TTS is now small. Kyutai's Pocket TTS runs on CPU with voice cloning ([Kyutai, Jan 2026](https://kyutai.org/blog/2026-01-13-pocket-tts/)); LFM3-Audio-2B reports the best English TTS naturalness (UTMOSv2 3.83) in its own comparison table ([Liquid AI](https://huggingface.co/LiquidAI/LFM3-Audio-2B)). Sesame found naturalness scores saturated: listeners could not tell CSM from human recordings without context, but "consistently favor the original recordings" given the previous 90 seconds of conversation, so the remaining gap is conversational prosody ([Sesame](https://sesame.com/research)).
 
 ### Duplex Front Ends, Thinking Back Ends
@@ -557,15 +558,15 @@ Reasoning costs time, and in voice the user hears every millisecond. The leaderb
 
 ### Turn-Taking
 
-Knowing when to talk is the hardest part of conversation to benchmark and train. Full-Duplex-Bench measures four behaviors (pause handling, backchanneling, smooth turn-taking, handling interruptions) and found a clean split in 2025 models: end-to-end Moshi barged in on 98.5% of pauses, while Gemini Live took over on 25.5% but sometimes failed to take the turn at all when the user had finished (65.5% on real dialogue) ([Lin et al., 2025](https://arxiv.org/abs/2503.04721)). The 2026 answer is post-training for interactivity (Kyutai's RL work; OpenAI's claim of almost 80% fewer interruptions during thinking pauses, vendor-reported) and native turn-intent recognition (Qwen3.5-Omni). Norms also differ: the ten-language turn-gap study found shared structure but different average gaps by language ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)).
+Knowing when to talk is the hardest part of conversation to benchmark and train. Full-Duplex-Bench measures four behaviors (pause handling, backchanneling, smooth turn-taking, handling interruptions) and found a clean split in 2025 models: end-to-end Moshi barged in on 98.5% of pauses, while Gemini Live took over on 25.5% but sometimes failed to take the turn at all when the user had finished (65.5% on real dialogue) ([Lin et al., 2025](https://arxiv.org/abs/2503.04721)). The 2026 answer is post-training for interactivity (Kyutai's RL work; OpenAI's claim of almost 80% fewer interruptions during thinking pauses, vendor-reported) and native turn-intent recognition (Qwen3.5-Omni). Norms also differ by language: average turn gaps range from about 7 ms in Japanese to about 500 ms in Danish ([Stivers et al., 2009](https://pubmed.ncbi.nlm.nih.gov/19553212/)), so one turn-taking policy may not suit every user.
 
 ### Voice Cloning, Misuse and Watermarking
 
 Zero-shot cloning went from a research result (VALL-E's 3-second prompt, [Wang et al., 2023](https://arxiv.org/abs/2301.02111)) to software that runs on a laptop CPU (Pocket TTS, [Kyutai, Jan 2026](https://kyutai.org/blog/2026-01-13-pocket-tts/)). Responses so far:
 
 - **Law:** the US FCC ruled unanimously in Feb 2024 that AI-generated voices are "artificial" under the Telephone Consumer Protection Act, putting AI-voice robocalls under its consent rules ([FCC](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal)).
-- **Gating:** Google limits Gemini 4 Live Translate's voice replication to vetted projects "backed by verbal consent verification" ([Google, Dec 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)); OpenAI requires developers to make clear to users when they are talking to an AI ([OpenAI, May 2026](https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/)). Kyutai also publishes a Pocket TTS checkpoint without voice cloning.
-- **Watermarking:** Google marks every Gemini 4 Live audio stream with an imperceptible SynthID watermark ([Google, Dec 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)). Meta's AudioSeal (Jan 2024) detects watermarks "up to the sample level", so it can flag the edited part of a clip, and runs "up to two orders of magnitude faster" than earlier detectors ([San Roman et al.](https://arxiv.org/abs/2401.17264)). The open problem: a watermark only marks audio from cooperating providers; open-weight models can be run without one, so detection of unmarked synthetic speech remains a separate, harder problem.
+- **Gating:** Google limits Gemini 4 Live Translate's voice replication to vetted projects "backed by verbal consent verification" ([Google, Dec 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)); OpenAI requires developers to make clear to users when they are talking to an AI ([OpenAI, May 2026](https://openai.com/index/advancing-voice-intelligence-with-new-models-in-the-api/)). Pocket TTS's README prohibits cloning a voice "without explicit and lawful consent", a policy rather than a technical block ([Kyutai](https://github.com/kyutai-labs/pocket-tts)).
+- **Watermarking:** Google marks every Gemini 4 Live audio stream with an imperceptible SynthID watermark ([Google, Dec 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/)). AudioSeal (Jan 2024) detects watermarks "up to the sample level", so it can flag the edited part of a clip, and runs "up to two orders of magnitude faster" than earlier detectors ([San Roman et al.](https://arxiv.org/abs/2401.17264)). The open problem: a watermark only marks audio from cooperating providers; open-weight models can be run without one, so detection of unmarked synthetic speech remains a separate, harder problem.
 
 ### Evaluation
 
@@ -589,7 +590,7 @@ A model that acts on what it hears can be instructed by anything audible: a vide
 *Papers and posts behind this note, grouped by what they explain. Lab and vendor posts are self-reported results; Artificial Analysis is third-party.*
 
 **Foundations**
-- [Universals and cultural variation in turn-taking in conversation](https://pubmed.ncbi.nlm.nih.gov/19553212/): Stivers et al., PNAS 2009. The human latency budget.
+- [Universals and cultural variation in turn-taking in conversation](https://pubmed.ncbi.nlm.nih.gov/19553212/): Stivers et al., PNAS 2009. The human latency budget; figures via [National Geographic's report](https://www.nationalgeographic.com/science/phenomena/2009/06/19/pregnant-pauses-and-rapid-fire-how-do-different-cultures-take-turns-to-talk/) (secondary).
 - [Mel scale](https://en.wikipedia.org/wiki/Mel_scale): Wikipedia (secondary), for the mel formula.
 - [Connectionist Temporal Classification](https://mediatum.ub.tum.de/doc/1292048/341531.pdf): Graves et al., ICML 2006.
 - [Sequence Modeling With CTC](https://distill.pub/2017/ctc): Awni Hannun, Distill 2017. Best explainer of CTC.
@@ -600,6 +601,7 @@ A model that acts on what it hears can be instructed by anything audible: a vide
 
 **Recognition**
 - [Deep Speech](https://arxiv.org/abs/1412.5567): Hannun et al., Dec 2014.
+- [Conformer](https://arxiv.org/abs/2005.08100): Gulati et al., May 2020.
 - [Robust Speech Recognition via Large-Scale Weak Supervision (Whisper)](https://arxiv.org/abs/2212.04356): Radford et al., Dec 2022.
 - [Open ASR Leaderboard: Trends and Insights](https://huggingface.co/blog/open-asr-leaderboard): Hugging Face, Nov 2025.
 - [Open ASR Leaderboard paper (v4)](https://arxiv.org/abs/2510.06961): Mar 2026 snapshot of 86 systems.
@@ -615,13 +617,13 @@ A model that acts on what it hears can be instructed by anything audible: a vide
 - [CosyVoice](https://arxiv.org/abs/2407.05407): Du et al., Jul 2024.
 - [F5-TTS](https://arxiv.org/abs/2410.06885): Chen et al., Oct 2024.
 - [Crossing the uncanny valley of conversational voice (CSM)](https://sesame.com/research): Sesame, 2025.
-- [Pocket TTS](https://kyutai.org/blog/2026-01-13-pocket-tts/): Kyutai, Jan 2026.
+- [Pocket TTS](https://kyutai.org/blog/2026-01-13-pocket-tts/): Kyutai, Jan 2026; details from its [GitHub README](https://github.com/kyutai-labs/pocket-tts).
 
 **Conversational and omni models**
 - [Hello GPT-4o](https://openai.com/index/hello-gpt-4o/): OpenAI, May 2024.
 - [Moshi: a speech-text foundation model for real-time dialogue](https://arxiv.org/abs/2410.00037): Kyutai, Sep 2024.
 - [Qwen2.5-Omni Technical Report](https://arxiv.org/abs/2503.20215): Qwen, Mar 2025.
-- [Unmute](https://kyutai.org/blog/2025-05-22-unmute/): Kyutai, May 2025. A modern cascaded system.
+- [Unmute](https://kyutai.org/unmute/): Kyutai, May 2025. A modern cascaded system.
 - [Qwen3-Omni Technical Report](https://arxiv.org/abs/2509.17765): Qwen, Sep 2025.
 - [Hibiki-Zero](https://kyutai.org/blog/2026-02-12-hibiki-zero/): Kyutai, Feb 2026.
 - [Qwen3.5-Omni Technical Report](https://arxiv.org/abs/2604.15804): Qwen, Apr 2026.
@@ -639,8 +641,8 @@ A model that acts on what it hears can be instructed by anything audible: a vide
 - [Speech to Speech leaderboard](https://artificialanalysis.ai/speech-to-speech): Artificial Analysis, read Dec 9, 2026.
 
 **Trade-offs**
-- [Full-Duplex-Bench](https://arxiv.org/abs/2503.04721): Lin et al., Mar 2025 (v3 Aug 2025).
-- [AudioSeal: Proactive Detection of Voice Cloning with Localized Watermarking](https://arxiv.org/abs/2401.17264): San Roman et al. (Meta), Jan 2024.
+- [Full-Duplex-Bench](https://arxiv.org/abs/2503.04721): Lin et al. (Lin, Lian, Li, Wang, Anumanchipalli, Liu, Lee), Mar 2025 (v3 Aug 2025).
+- [Proactive Detection of Voice Cloning with Localized Watermarking (AudioSeal)](https://arxiv.org/abs/2401.17264): San Roman et al., Jan 2024.
 - [FCC makes AI-generated voices in robocalls illegal](https://www.fcc.gov/document/fcc-makes-ai-generated-voices-robocalls-illegal): FCC, Feb 2024.
 - [Hijacking Large Audio-Language Models via Auditory Prompt Injection (AudioHijack)](https://arxiv.org/abs/2604.14604): Chen et al., Apr 2026 (single group).
 
