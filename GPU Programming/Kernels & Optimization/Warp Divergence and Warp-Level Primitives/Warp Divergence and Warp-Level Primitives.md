@@ -361,3 +361,4 @@ Open problems:
 - [[Forward Progress and Inter-Block Synchronization]] — Intra-warp locks before and after independent thread scheduling, and the block-level picture.
 - [[GPU String Processing]] — Variable-length strings as a divergence case study: thread vs warp per string.
 - [[GPU Memory Model Testing and Verification]] — WarpDRF, the precise race-free contract for warp primitives, and the ITS races iGUARD finds.
+- [[Control-Flow Structurization]] — How compilers reshape divergent CFGs into nested regions for exec masks and SPIR-V.

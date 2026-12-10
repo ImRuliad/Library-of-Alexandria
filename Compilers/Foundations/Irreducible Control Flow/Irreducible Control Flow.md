@@ -176,7 +176,7 @@ How common is it in source code? Stanier and Watson surveyed open-source C and m
 - **Loop optimizations.** LICM, unrolling, induction-variable analysis and vectorization in [[Loop Optimizations]] all hang off a preheader and a header. LLVM's `LoopInfo` only models natural loops; irreducible cycles live in a separate `CycleInfo` analysis.
 - **SSA construction.** Braun et al.'s on-the-fly construction is minimal only for reducible CFGs; irreducible ones can leave redundant φ cycles that need a clean-up pass (see [[SSA Form]]).
 - **Dataflow cost.** Iterating in reverse postorder converges quickly for "well behaved (reducible)" CFGs ([CS 6120](https://www.cs.cornell.edu/courses/cs6120/2023fa/lesson/5/)); irreducible cycles need extra passes.
-- **Structured targets.** Wasm, MLIR's `scf`, and GPU structurizers need single-entry loops by construction ([[Intermediate Representations]], [[MLIR]]).
+- **Structured targets.** Wasm, MLIR's `scf`, and GPU [[Control-Flow Structurization|structurizers]] need single-entry loops by construction ([[Intermediate Representations]], [[MLIR]]).
 - **Runtime machinery.** OSR entry, loop-based profiling counters and interpreter loop reconstruction all key on headers ([[On-Stack Replacement]], [[Tiering Policies and Warm-up]]).
 
 ## ***How We Got Here***
@@ -448,7 +448,7 @@ flowchart LR
 - [[Classic Optimizations]] — CFG simplification, where jump threading lives.
 - [[Jump Threading]] — Planned: the pass family that most often creates irreducible loops, including DFA jump threading.
 - [[Loop-Nesting Forests]] — Havlak, DJ-graphs, Ramalingam, Wei et al. and LLVM LoopInfo versus CycleInfo in depth.
-- [[Control-Flow Structurization]] — Planned: GPU structurizers that need reducible input.
+- [[Control-Flow Structurization]] — GPU structurizers (StructurizeCFG, SPIR-V, MLIR lift-cf-to-scf) that need reducible input.
 - [[GPU Kernel Compilers]] — GPU backends structurize control flow and must fix irreducibility first.
 - [[Sea of Nodes]] — C2's region nodes and how irreducible loops appear in its graph.
 - [[Tiering Policies and Warm-up]] — Back-edge counters that key on loop headers.

@@ -566,3 +566,4 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Warp Divergence and Warp-Level Primitives]] — Predication per GPU lane.
 - [[LLVM]] — All the LLVM passes described here.
 - [[Precise Hardware Sampling]] — Precise mispredict samples and LBR mispredict bits, the data that says which branches deserve a cmov.
+- [[Control-Flow Structurization]] — GPU branches lowered to nested exec-mask regions.

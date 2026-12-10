@@ -472,3 +472,4 @@ ClangIR (`-fclangir`) puts a `cir` dialect between Clang's AST and LLVM IR; upst
 - [[E-Graphs and Equality Saturation]] — An alternative to greedy rewriting.
 - [[Verified Compilers]] — Giving dialects formal semantics.
 - [[AI Accelerators]] — The hardware behind many downstream dialects.
+- [[Control-Flow Structurization]] — Lifting `cf` back to `scf` with lift-cf-to-scf.

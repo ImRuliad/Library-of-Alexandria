@@ -514,3 +514,4 @@ The second round of area-team elections (members serve one-year terms) closed on
 - [[Binary Lifting and Decompilation]] — Remill, McSema, llvm-mctoll and CuLifter lift machine code into LLVM IR.
 - [[Compiler Benchmarking Methodology]] — Instruction-count tracking, CTMark, SPEC and fleet benchmarks for judging LLVM changes.
 - [[Call Graph Construction]] — LazyCallGraph's call and reference edges, and call graph algorithms in general.
+- [[Control-Flow Structurization]] — StructurizeCFG and the AMDGPU and SPIR-V structurizers.

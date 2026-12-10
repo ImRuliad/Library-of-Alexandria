@@ -86,7 +86,7 @@ Source languages have `for` and `while`, but by the time code reaches an optimiz
 
 For structured code the classic textbook answer works: find edges whose target dominates their source and collect each such edge's *natural loop*. But natural loops only see single-entry cycles. A cycle that can be entered at two different blocks (see [[Irreducible Control Flow]]) has no dominating header, so a natural-loop analysis simply does not report it. LLVM's own docs warn: "A cycle in the CFG does not imply there is a loop," and `LoopInfo` "does not contain information about non-loop cycles" ([LLVM Loop Terminology](https://llvm.org/docs/LoopTerminology.html)).
 
-Any client that must see *every* cycle, such as a GPU divergence analysis deciding where threads reconverge, a structurizer emitting `loop` scopes, a fixpoint engine choosing where to widen, or a decompiler choosing where to print `while`, needs a forest that also covers irreducible cycles. That raises a second problem: once there is no dominating header, *there is no canonical choice*, and different reasonable definitions give different forests.
+Any client that must see *every* cycle, such as a GPU divergence analysis deciding where threads reconverge, a [[Control-Flow Structurization|structurizer]] emitting `loop` scopes, a fixpoint engine choosing where to widen, or a decompiler choosing where to print `while`, needs a forest that also covers irreducible cycles. That raises a second problem: once there is no dominating header, *there is no canonical choice*, and different reasonable definitions give different forests.
 
 ## ***Foundations***
 ---
@@ -403,7 +403,7 @@ cycle B:        [1 .......... 3)   entries: B
 - [[Binary Lifting and Decompilation]] — Where Wei et al.'s algorithm came from, and where loops must be recovered from raw jumps.
 - [[LLVM]] — `LoopInfo`, `CycleInfo` and the passes that consume them.
 - [[GPU Kernel Compilers]] — GPU backends need every cycle, reducible or not, for divergence and structurization.
-- [[Control-Flow Structurization]] — Planned: structurizers that consume cycle forests and fix irreducibility.
+- [[Control-Flow Structurization]] — Structurizers that consume cycle forests after irreducibility is fixed.
 - [[Control Dependence and Program Dependence Graphs]] — Planned: Steensgaard's loop definition came from sequentializing PDGs.
 - [[Jump Threading]] — Planned: the optimization that most often creates irreducible cycles.
 - [[Sea of Nodes]] — Click's global code motion uses loop nesting depth to place nodes.

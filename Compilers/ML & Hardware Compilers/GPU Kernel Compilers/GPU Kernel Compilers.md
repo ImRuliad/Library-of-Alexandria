@@ -484,3 +484,4 @@ KernelBench (Ouyang et al., Stanford, Feb 2025) has 250 PyTorch workloads in thr
 - [[LLM-Written Kernels]] — Agents writing GPU kernels, and how their speedups get audited.
 - [[Determinism in ML Compilers]] — Why autotuned tile configs and FMA contraction change results, and how to pin them.
 - [[Multi-Stage Programming]] — The general technique behind building a kernel from a host-language program before compiling it.
+- [[Control-Flow Structurization]] — How GPU backends turn divergent branches into nested, exec-masked regions.
