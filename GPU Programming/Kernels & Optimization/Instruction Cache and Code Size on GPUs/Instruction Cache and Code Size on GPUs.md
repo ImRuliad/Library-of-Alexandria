@@ -34,7 +34,7 @@ sources:
   - https://github.com/pytorch/pytorch/pull/146265
   - https://arxiv.org/html/2501.01005v2
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -244,7 +244,7 @@ Meta's rule for the GB300 megakernels is a good default for big kernels: keep a 
 
 When a kernel is unavoidably larger than the SM's cache, the next best thing is to make sure every miss hits L2 instead of HBM. Meta's GB300 kernels do this on every launch ([LMSYS, Nov 2026](https://lmsys.org/blog/2026-11-05-muse-spark-open-ultrafast/)):
 
-- One warp in a handful of blocks reads one word from every 128-byte line of the kernel's own code as ordinary data, with an evict-last cache hint, pulling the whole kernel into L2 and asking L2 to keep it. In their [[Warp Specialization]] table this is a dedicated role: "instruction-cache warm".
+- One warp in a handful of blocks reads one word from every 128-byte line of the kernel's own code as ordinary data, with an evict-last cache hint ([[Read-Only Data Cache and Load Cache Hints]]), pulling the whole kernel into L2 and asking L2 to keep it. In their [[Warp Specialization]] table this is a dedicated role: "instruction-cache warm".
 - Spreading the reads over more warps was slower, because GB300's two dies "each keep their own copy in L2" ([[Blackwell Architecture]]).
 - They do it every launch because "the code does not survive even one step in L2".
 - For latency-critical loops, they run the loop twice: a **dry pass** with the same instructions and loads but no waits or writes, which "touches exactly the lines the real pass will run", then the real pass from a warm instruction cache. This saved 0.5 to 1 µs per operation in a handful of cases.

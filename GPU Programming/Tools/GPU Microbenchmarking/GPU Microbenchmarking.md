@@ -226,7 +226,7 @@ Two knobs shape what the chain measures:
 - **Array size** chooses the level. An array that fits in L1 measures L1; one bigger than L2 measures DRAM.
 - **Stride and order** choose what the hardware can guess. A fixed stride lets prefetchers help and gives line-size information; a random permutation defeats prefetching but scatters accesses across pages, adding TLB misses. Chips and Cheese used a 4 KB stride on MI300X and noted it did not fill L1 and L2 because of conflict misses ([Chips and Cheese, 2024](https://old.chipsandcheese.com/2024/06/25/testing-amds-giant-mi300x/)).
 
-Cache operators pick the path on NVIDIA: `ld.ca` caches in L1, `ld.cg` caches only in L2, `ld.cv` bypasses caches; Abdelkhalik et al. used exactly these to isolate L1, L2 and DRAM on Ampere ([arXiv 2208.11174](https://arxiv.org/abs/2208.11174)). They are not foolproof: the DGNA authors argue intrinsics such as `__ldcg` can mislead on A100 and instead warm L2 from one SM and measure from another, since each SM's L1 is private ([Liu et al., 2026](https://arxiv.org/abs/2607.19922)).
+Cache operators pick the path on NVIDIA: `ld.ca` caches in L1, `ld.cg` caches only in L2, `ld.cv` bypasses caches ([[Read-Only Data Cache and Load Cache Hints]]); Abdelkhalik et al. used exactly these to isolate L1, L2 and DRAM on Ampere ([arXiv 2208.11174](https://arxiv.org/abs/2208.11174)). They are not foolproof: the DGNA authors argue intrinsics such as `__ldcg` can mislead on A100 and instead warm L2 from one SM and measure from another, since each SM's L1 is private ([Liu et al., 2026](https://arxiv.org/abs/2607.19922)).
 
 #### **Reading the Latency Curve**
 

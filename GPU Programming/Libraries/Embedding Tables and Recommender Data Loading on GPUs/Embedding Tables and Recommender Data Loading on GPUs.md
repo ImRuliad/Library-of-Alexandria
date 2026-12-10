@@ -433,3 +433,4 @@ Open problems:
 - [[Tokenization and Embeddings]] — The small LLM-side embedding table.
 - [[KV Cache]] — Generative recommenders bring transformer KV caches into ranking.
 - [[Partitioning]] — The distributed-systems view of how to split tables.
+- [[Read-Only Data Cache and Load Cache Hints]] — `const __restrict__` table reads and keeping hot rows in L2.

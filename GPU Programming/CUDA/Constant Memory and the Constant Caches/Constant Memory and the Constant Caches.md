@@ -30,7 +30,7 @@ sources:
   - https://rocm.docs.amd.com/projects/HIP/en/docs-6.1.2/reference/kernel_language.html
   - https://rocm.docs.amd.com/en/develop/reference/glossary/device-hardware.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -243,7 +243,7 @@ xychart-beta
   bar [0.89, 0.87, 1.71, 8.10]
 ```
 
-The reading: about 10% faster than global memory when the warp agrees on an address, 1.7x slower when each thread reads its own word, 8x slower for random reads. For Case 2, put the table in shared memory ([[Shared Memory and Bank Conflicts]]) or read it through the read-only data path with `__ldg` / `const __restrict__` ([[GPU Memory Hierarchy]]).
+The reading: about 10% faster than global memory when the warp agrees on an address, 1.7x slower when each thread reads its own word, 8x slower for random reads. For Case 2, put the table in shared memory ([[Shared Memory and Bank Conflicts]]) or read it through the read-only data path with `__ldg` / `const __restrict__` ([[Read-Only Data Cache and Load Cache Hints]]).
 
 ### Kernel Parameters Live in Constant Banks
 
@@ -298,7 +298,7 @@ A 2025 forum thread found that compiler-generated SASS uses constant-bank operan
 | Compile-time constant (template parameter, `constexpr`) | Values known when compiling | No memory traffic; one kernel variant per value ([[Instruction Cache and Code Size on GPUs]]) |
 | Kernel parameter | Per-launch scalars, pointers, small structs, descriptors | 32,764 bytes on Volta+ (4 KB before CUDA 12.1); uniform reads only |
 | `__constant__` | Coefficients and tables read uniformly, shared by many launches | 64 KB per device; host-written; serializes on divergent reads |
-| Read-only data cache (`__ldg`, `const __restrict__`) | Large read-only arrays with per-thread indices | Goes through L1 with data; wants coalesced access ([[Memory Coalescing]]) |
+| Read-only data cache (`__ldg`, `const __restrict__`) | Large read-only arrays with per-thread indices | Goes through L1 with data; wants coalesced access ([[Memory Coalescing]], [[Read-Only Data Cache and Load Cache Hints]]) |
 | Shared memory | Per-thread or random lookups into a small table | Copy-in per block; bank conflicts ([[Shared Memory and Bank Conflicts]]) |
 | Registers | A handful of values every thread uses constantly | Register pressure ([[Register Pressure and Spilling]]) |
 
@@ -378,3 +378,4 @@ Open problems:
 - [[Profiling with Nsight Compute and Nsight Systems]] — The GCC unit and stall reasons.
 - [[ROCm and HIP]] — `__constant__` on AMD and the scalar data cache.
 - [[CUDA Memory Model and Atomics]] — Why read-only-per-kernel data needs no coherence.
+- [[Read-Only Data Cache and Load Cache Hints]] — The other read-only path, for per-thread indices, and cache hints.

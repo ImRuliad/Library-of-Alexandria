@@ -31,7 +31,7 @@ sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/programmatic-dependent-launch.html
   - https://docs.nvidia.com/cuda/archive/13.4.1/cuda-programming-guide/04-special-topics/cooperative-groups.html
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -335,7 +335,7 @@ MPK (Mirage Persistent Kernel), from CMU with Tsinghua, NVIDIA and others, is "t
 **Muse Spark Open on GB300 (Nov 2026).** Pranjal Shankhdhar's post on the LMSYS blog describes Meta's kernels for this 62-layer MoE model, served TP8 on eight GB300s with speculative decoding ([LMSYS, Nov 2026](https://lmsys.org/blog/2026-11-05-muse-spark-open-ultrafast/); code at `facebookresearch/sgl-muse-mega`). It is a **per-layer** megakernel: one launch covers one layer's attention through the next layer's QKV projection, with 12-warp blocks on 144 SMs in clusters of four ([[Thread Block Clusters and Distributed Shared Memory]]).
 
 - The decode step went from about 1,450 kernels (12.9 ms) to 97 (5.9 ms): 517 to 1,109 tokens/s at batch 1, 2.1x.
-- Warp 0 prefetches the next operation's weights into a shared-memory ring; other weights go to L2 with an evict-first hint.
+- Warp 0 prefetches the next operation's weights into a shared-memory ring; other weights go to L2 with an evict-first hint ([[Read-Only Data Cache and Load Cache Hints]]).
 - Cross-GPU handoffs are fence-free: receive buffers are pre-filled with a sentinel value (all bits set) and the consumer polls until real data replaces it.
 - The roughly 128 KB per-SM instruction cache became a bottleneck, so the authors shrank code and warmed L2 with the kernel's own code ([[Instruction Cache and Code Size on GPUs]]).
 - Profiling uses `globaltimer` timestamps written by each block, because a profiler sees one long kernel ([[Profiling with Nsight Compute and Nsight Systems]]).

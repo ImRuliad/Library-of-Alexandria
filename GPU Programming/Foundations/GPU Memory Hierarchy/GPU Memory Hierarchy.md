@@ -26,7 +26,7 @@ sources:
   - https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm
   - https://arxiv.org/abs/2205.14135
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -172,7 +172,7 @@ On Hopper and later, blocks in the same [[CUDA Programming Model#Thread Block Cl
 #### **L2 Cache**
 - Shared by all SMs, it is the point where every global memory access meets. H100 has 50 MB ([Hopper in depth](https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/)); GB200 has 126 MB ([Blackwell Tuning Guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide)).
 - H100's L2 is split into two partitions joined by a link. Any SM can reach all 50 MB, but the far half takes "nearly twice as long", so it "feels like a two-level setup rather than a single level of cache" ([Chips and Cheese, 2023](https://chipsandcheese.com/p/nvidias-h100-funny-l2-and-tons-of-bandwidth)).
-- Since CC 8.0 you can mark a window of global memory as *persisting* in a set-aside part of L2, with `cudaLimitPersistingL2CacheSize` and an access policy window (`base_ptr`, `num_bytes`, `hitRatio`, `hitProp`, `missProp`) attached to a stream ([L2 Cache Control](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html)). Useful when a small, hot buffer (a lookup table, a KV block) would otherwise be evicted by a large streaming one.
+- Since CC 8.0 you can mark a window of global memory as *persisting* in a set-aside part of L2, with `cudaLimitPersistingL2CacheSize` and an access policy window (`base_ptr`, `num_bytes`, `hitRatio`, `hitProp`, `missProp`) attached to a stream ([L2 Cache Control](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/l2-cache-control.html)). Useful when a small, hot buffer (a lookup table, a KV block) would otherwise be evicted by a large streaming one. Per-instruction eviction priorities (`createpolicy`, `.L2::cache_hint`) do the same per load; see [[Read-Only Data Cache and Load Cache Hints]].
 - Because L2 is now tens of MB, whole working sets of small models or of one layer can fit, which changes the [[Roofline Model and Arithmetic Intensity|roofline]] for those workloads.
 
 #### **Global Memory (HBM)**
@@ -274,3 +274,4 @@ Open problems:
 - [[Coherent CPU-GPU Superchips]] — Host memory reached over NVLink-C2C instead of PCIe.
 - [[Constant Memory and the Constant Caches]] — The constant caches in detail, the broadcast rule and kernel parameters.
 - [[GPU Microbenchmarking]] — How the latencies, cache sizes and TLB reach in this note are measured.
+- [[Read-Only Data Cache and Load Cache Hints]] — `__ldg`, cache operators and L1/L2 eviction priorities.
