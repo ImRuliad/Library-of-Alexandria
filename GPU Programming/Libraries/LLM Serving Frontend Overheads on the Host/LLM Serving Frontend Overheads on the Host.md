@@ -246,7 +246,7 @@ Line by line:
 - `prev_ready.synchronize()` waits for the *previous* step's tokens. By then the GPU is already running the current step, so the CPU's output processing overlaps it.
 - The price is visible in the last line of the loop: a request that sampled its end token at step $N$ was already scheduled into step $N+1$. TensorRT-LLM documents that overlap "introduces one extra decoding step"; the extra token is computed and discarded.
 
-Anything that needs the sampled token *on the CPU* before the next step breaks the overlap: grammar masks for structured output computed on the host, speculative decoding acceptance decided on the host, or logits processors written in Python. Each needs its own path (GPU-side masks, GPU-side acceptance) to stay overlapped; see [[Grammar-Constrained Decoding]] and [[Top-k and Sampling Kernels]].
+Anything that needs the sampled token *on the CPU* before the next step breaks the overlap: grammar masks for structured output computed on the host, speculative decoding acceptance decided on the host, or logits processors written in Python. Each needs its own path (GPU-side masks, GPU-side acceptance) to stay overlapped; see [[Grammar-Constrained Decoding]], [[Grammar-Constrained Decoding Kernels]] and [[Top-k and Sampling Kernels]].
 
 ### Moving Bookkeeping Onto the GPU
 
@@ -430,6 +430,7 @@ Open problems:
 - [[GPUDirect RDMA and Storage]] — NIC-to-GPU transfers that let a SmartNIC bypass host memory.
 - [[Top-k and Sampling Kernels]] — GPU-side sampling that keeps tokens off the host.
 - [[Grammar-Constrained Decoding]] — Token masks that break overlap if computed on the host.
+- [[Grammar-Constrained Decoding Kernels]] — Computing those masks on the GPU so the schedule stays overlapped.
 - [[Software GPU Schedulers for Multi-Tenant Inference]] — Host-side GPU scheduling for several models.
 - [[Multi-GPU Communication - NVLink and NCCL]] — The collectives that stall when one rank's host thread is late.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Seeing host gaps on a timeline.
