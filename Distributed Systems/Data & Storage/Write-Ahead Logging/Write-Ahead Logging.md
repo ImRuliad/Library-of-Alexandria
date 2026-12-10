@@ -525,3 +525,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Crash Consistency]] — What fsync and rename actually promise, untorn writes (RWF_ATOMIC), and testing recovery against every crash state.
 - [[Buffered vs Direct IO in Databases]] — Page cache or O_DIRECT for data files, double buffering, and why full-page writes persist under buffered I/O.
 - [[Persistent Memory Crash Consistency]] — Undo, redo and log-structured commits on byte-addressable memory, where a cache-line flush and a fence replace fsync.
+- [[Time-Series Storage Engines]] — Prometheus's head block, its 128 MB WAL segments, checkpoints and the separate log for out-of-order samples.

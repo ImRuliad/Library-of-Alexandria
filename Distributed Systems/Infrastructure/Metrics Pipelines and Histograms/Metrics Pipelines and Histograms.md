@@ -262,7 +262,7 @@ The OTel guide's sizing rules: with cumulative temporality the SDK keeps every c
 
 ### Storing Samples: Compression and Blocks
 
-*Points compress to about a byte each because consecutive timestamps are evenly spaced and consecutive values are usually equal or close.*
+*Points compress to about a byte each because consecutive timestamps are evenly spaced and consecutive values are usually equal or close.* The full encoding tables, Prometheus's block and index layout, and newer codecs (Chimp, ALP, XOR2) are in [[Time-Series Storage Engines]].
 
 Gorilla's encoding ([Gorilla](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf); [Colyer's summary](https://blog.acolyer.org/2016/05/03/gorilla-a-fast-scalable-in-memory-time-series-database/)):
 
@@ -270,7 +270,7 @@ Gorilla's encoding ([Gorilla](https://www.vldb.org/pvldb/vol8/p1816-teller.pdf);
 - **Values:** XOR each float with the previous one and store only the meaningful bits; an identical value costs one bit, which happened for about 51% of values.
 - **Blocks:** two-hour blocks, after which compression gains flatten; result 1.37 bytes per point instead of 16.
 
-Prometheus's TSDB uses the same family: an in-memory head block protected by a [[Write-Ahead Logging|WAL]], two-hour blocks, float chunks of at most 1,024 bytes, and varbit delta encodings for native histograms ([spec](https://prometheus.io/docs/specs/native_histograms/)). Mimir's ingesters cut blocks every two hours and upload them to [[Object Storage]] ([Mimir](https://grafana.com/docs/mimir/latest/get-started/about-grafana-mimir-architecture/about-ingest-storage-architecture/)), the pattern of [[Databases on Object Storage]].
+Prometheus's [[Time-Series Storage Engines|TSDB]] uses the same family: an in-memory head block protected by a [[Write-Ahead Logging|WAL]], two-hour blocks, float chunks of at most 1,024 bytes, and varbit delta encodings for native histograms ([spec](https://prometheus.io/docs/specs/native_histograms/)). Mimir's ingesters cut blocks every two hours and upload them to [[Object Storage]] ([Mimir](https://grafana.com/docs/mimir/latest/get-started/about-grafana-mimir-architecture/about-ingest-storage-architecture/)), the pattern of [[Databases on Object Storage]].
 
 ### Downsampling and Retention
 
@@ -347,6 +347,7 @@ Downsampled data is a [[Materialized Views and Derived Data|derived view]] of th
 - [[Watermarks and Late Data]] — Late samples and admission windows.
 - [[Partitioning]] and [[Auto-Sharding]] — Sharding series by key, as Monarch does.
 - [[Rate Limiting]] and [[Multi-Tenant Storage QoS]] — Per-tenant ingest limits.
+- [[Time-Series Storage Engines]] — Inside the TSDB: Gorilla and XOR2 encodings, head and blocks, inverted index, compaction, columnar engines.
 - [[Write-Ahead Logging]], [[Object Storage]] and [[Databases on Object Storage]] — How TSDBs persist blocks.
 - [[Materialized Views and Derived Data]] — Recording rules and downsampled data as derived views.
 - [[Time and Clocks]] and [[Clock Synchronization]] — TrueTime bounds in Monarch's admission window.

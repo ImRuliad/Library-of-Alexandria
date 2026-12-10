@@ -41,7 +41,7 @@ sources:
   - https://iceberg.apache.org/spec/
   - https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -399,3 +399,4 @@ Open problems:
 - [[Database Branching and Zero-Copy Clones]] — Clones, checkpoints and branches in depth, and the GC that has to honour them.
 - [[Backup and Point-in-Time Recovery]] — Planned: PITR as a pointer to an older LSN.
 - [[Tail Latency and Hedging]] — Hedged GETs against object-store tails.
+- [[Time-Series Storage Engines]] — InfluxDB 3 and QuestDB keeping cold time-series partitions as Parquet on object storage.
