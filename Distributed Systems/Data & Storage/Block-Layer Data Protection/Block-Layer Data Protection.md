@@ -236,7 +236,7 @@ The 6.14 io_uring pull added "Support for PI meta data read/write via io_uring, 
 - `IO_INTEGRITY_CHK_GUARD`, `_REFTAG` and `_APPTAG` choose which checks the device performs. Support is advertised by `IORING_FEAT_RW_ATTR`.
 - It works only with direct I/O; buffered files return `-EOPNOTSUPP`. The FAST 2026 paper gives page-cache writeback and mmap as the reasons ([Gupta et al.](https://www.usenix.org/system/files/fast26-gupta.pdf)). See [[Buffered vs Direct IO in Databases]].
 
-An application learns the device's layout with the `FS_IOC_GETLBMD_CAP` ioctl, merged for 6.17. It returns the protection interval, metadata size, PI size and offset, guard type, and app, reference and storage tag sizes; all fields are zero if the device has no metadata ([Gupta, 2025](https://lists.infradead.org/pipermail/linux-nvme/2025-June/057177.html); [6.17 pull](https://lkml.indiana.edu/hypermail/linux/kernel/2507.3/02222.html)).
+An application learns the device's layout with the `FS_IOC_GETLBMD_CAP` ioctl, merged for 6.17. It returns the protection interval, metadata size, PI size and offset, guard type, and app, reference and storage tag sizes; all fields are zero if the device has no metadata, and at merge it worked only on block devices ([Gupta, 2025](https://lists.infradead.org/pipermail/linux-nvme/2025-June/057177.html); [6.17 pull](https://lkml.indiana.edu/hypermail/linux/kernel/2507.3/02222.html)).
 
 ### File System Protection Information
 
