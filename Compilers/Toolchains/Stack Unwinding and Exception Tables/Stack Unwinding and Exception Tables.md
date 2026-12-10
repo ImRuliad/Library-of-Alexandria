@@ -531,3 +531,4 @@ Open problems:
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: hardware return-address stacks as a future source of stack traces.
 - [[Precise Hardware Sampling]] — LBR, BRBE and LBR call-stack mode, and why branch records are shallow.
 - [[eBPF Whole-System Profilers]] — `.eh_frame` compiled into BPF-searchable stack-delta tables, plus runtime-specific walkers.
+- [[Partial Inlining and Function Outlining]] — IR-level outlining, which creates new functions that each need their own unwind entry.

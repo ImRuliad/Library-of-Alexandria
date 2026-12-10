@@ -320,6 +320,8 @@ A loop this small fits in the L1 cache either way, so no speedup should be expec
 | **Cost** | Call overhead, argument passing, possible spills | Only the jumps that already existed | Only jumps |
 | **Flag** | `-mllvm -hot-cold-split` (off by default; verified with Clang 18) | `-fsplit-machine-functions` | `-freorder-blocks-and-partition` (enabled at -O2 in GCC 13; splits when blocks are known cold, e.g. from a profile) |
 
+The IR pass's cost model, and the partial inliner that uses the same extraction step to make functions inlinable, are covered in [[Partial Inlining and Function Outlining]].
+
 Kumar's MFS RFC argues for the late approach because outlining cold regions into functions can add spills, fills and setup and teardown code, while with MFS "No additional instructions are added to the function for setup/teardown". Cold blocks form one cluster per function in `.text.unlikely`. Results reported in the RFC: Clang bootstrap ran 2.33% faster with iTLB misses down from 1.28 to 0.87 per thousand instructions (31.7%); Google Search throughput improved 0.8 to 1.2% with 16 to 35% fewer iTLB misses on Skylake; SPEC CPU 2017 int rate gained 1.6% geomean on four benchmarks and lost 0.6% on the other four ([Kumar, 2020](https://lists.llvm.org/pipermail/llvm-dev/2020-August/144012.html)). With instrumented profiles, a block counts as cold if it falls below the profile summary's 99.995th percentile by default ([MachineFunctionSplitter.cpp](https://llvm.org/doxygen/MachineFunctionSplitter_8cpp_source.html)).
 
 Splitting a function has costs beyond the jump. The cold fragment needs its own unwind information so exceptions and stack traces still work (see [[Stack Unwinding and Exception Tables]]); a fragment far away may need longer branch encodings or linker thunks on AArch64 and RISC-V; and debuggers and profilers must understand that one function now has two address ranges.
@@ -537,3 +539,4 @@ A [[JIT Compilation|JIT]] lays out blocks within a compiled method like an ahead
 - [[Compiler Benchmarking Methodology]] — Why link order and alignment bias benchmark results, and why SPEC's small code footprint undervalues layout work.
 - [[Precise Hardware Sampling]] — LBR, SPE and BRBE, the hardware that records the branch profiles BOLT and Propeller lay out from.
 - [[Inlining]] — Code growth from inlining, and the 2026 debate over whether layout or the inliner should fix it.
+- [[Partial Inlining and Function Outlining]] — IR-level outlining: LLVM HotColdSplitting's cost model, GCC ipa-split and partial inlining.

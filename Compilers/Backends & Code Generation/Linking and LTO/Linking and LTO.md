@@ -435,7 +435,7 @@ This is unsound if code outside the LTO unit (a shared library, a plugin) can ad
 
 *Static heuristics guess which branches are hot; a profile tells the compiler.*
 
-PGO (also called FDO) feeds measured counts back into inlining, block layout, function splitting into hot and cold parts, register allocation spill placement, and indirect-call promotion (turning a hot indirect call into `if (p == likely) likely(); else (*p)();`).
+PGO (also called FDO) feeds measured counts back into inlining, block layout, [[Partial Inlining and Function Outlining|function splitting into hot and cold parts]], register allocation spill placement, and indirect-call promotion (turning a hot indirect call into `if (p == likely) likely(); else (*p)();`).
 
 | Method | How the profile is collected | Accuracy | Deployment cost |
 |---|---|---|---|
@@ -574,3 +574,4 @@ The gains stack because each layer works with information the earlier ones lacke
 - [[Virtual and Interface Dispatch]] — Vtable layouts and the devirtualization that LTO type metadata enables, with a worked single-implementation example.
 - [[Function Specialization]] — LLVM turns off its function specializer in the LTO compile step and runs it at link time, where more constant arguments are visible.
 - [[Inlining]] — What cross-module inlining decides once LTO makes callees from other files visible.
+- [[Partial Inlining and Function Outlining]] — Partial inlining and hot/cold splitting, which LLVM runs in the full-LTO post-link pipeline.

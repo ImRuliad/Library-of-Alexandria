@@ -584,6 +584,7 @@ Open problems:
 
 - [[Classic Optimizations]] — The scalar passes inlining feeds, an introductory inlining example, and phase ordering.
 - [[Function Specialization]] — Cloning a callee per constant argument; the alternative when inlining is too big.
+- [[Partial Inlining and Function Outlining]] — Inlining only a function's cheap guard and outlining the rest, for callees too big to inline whole.
 - [[Virtual and Interface Dispatch]] — Devirtualization, which turns indirect calls into inlinable direct ones.
 - [[Existential Specialization]] — Specializing code that calls through a vtable or witness table.
 - [[Monomorphization]] — Why generic code is always available for inlining in Rust and C++.
