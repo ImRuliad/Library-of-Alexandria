@@ -379,6 +379,7 @@ A practical setup usually combines two: an exact diff at a few moments that matt
 ---
 *Drift detection sits between the notes that create derived data and the notes that repair replicas; these are the closest neighbours.*
 
+- [[Logical Replication and Online Migrations]] — Verifying a logically replicated copy before and after an upgrade cut-over.
 - [[Anti-Entropy and Repair]] — Merkle-tree repair between same-key replicas, the machinery this note builds on.
 - [[Materialized Views and Derived Data]] — Where asynchronous views drift and the CEP-48 repair debate.
 - [[Secondary Indexes]] — Global indexes, Phoenix's verified/unverified rows and Vitess lookup orphans.

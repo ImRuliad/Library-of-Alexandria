@@ -441,4 +441,5 @@ Open problems:
 - [[LSM Trees]] — Why ingesting pre-sorted SSTs is the fast path for index backfills.
 - [[Lakehouse Table Formats]] — Schema evolution in table formats downstream.
 - [[Materialized Views and Derived Data]] — Backfilling views, and why changing a view's query usually means a rebuild.
+- [[Logical Replication and Online Migrations]] — Copy, catch up and cut over between clusters, for major-version upgrades and re-shards; DDL must be applied to both sides.
 - [[Drift Detection for Derived Data]] — Verifying a copy before cut-over: VDiff, Ghostferry's verifiers, pt-table-checksum.

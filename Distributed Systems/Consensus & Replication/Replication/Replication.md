@@ -368,7 +368,9 @@ Open problems worth tracking:
 - [CEP-45: Mutation Tracking](https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking): Cassandra proposal, 2025.
 - [IMDEA on Accord in Cassandra 6.0](https://software.imdea.org/news/2026/10-28-accord/): Oct 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Where replication meets consensus, consistency, clocks and the tools that move data between copies.*
 
 - [[Raft]] — Leader-based replication with elections built in; the default replicated log.
 - [[Paxos]] — Multi-Paxos and Viewstamped Replication, primary-backup with safe view changes.
@@ -378,6 +380,7 @@ Open problems worth tracking:
 - [[Time and Clocks]] — Last-writer-wins, version vectors and clock skew.
 - [[CRDTs]] — Merging concurrent writes in multi-leader and leaderless systems without loss.
 - [[Leases and Fencing]] — Keeping exactly one primary during failover.
+- [[Logical Replication and Online Migrations]] — Row-level replication across major versions and layouts, and the cut-over steps for upgrades.
 - [[Locality-Aware Data Placement]] — Placing each replica set, row or µ-shard in the region that uses it, instead of replicating everywhere.
 - [[Coordination Services]] — The outside arbiter primary-backup and chain replication rely on.
 - [[Gossip and Membership]] — How Dynamo-style rings learn membership, and why Cassandra is moving metadata to a log.

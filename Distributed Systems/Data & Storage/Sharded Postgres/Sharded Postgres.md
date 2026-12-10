@@ -301,7 +301,7 @@ How each step is done differs:
 | System | Copy and catch up | Cutover |
 |---|---|---|
 | Citus (11.1+) | Shard splits, moves, rebalancing and even distributing a table are "built on top of logical replication" so writes continue during the copy ([Citus, Sep 2022](https://www.citusdata.com/blog/2022/09/19/citus-11-1-shards-postgres-tables-without-interruption/)) | "a brief blip in latency at the end" while the metadata switches |
-| Notion (2023) | Postgres logical replication to the new databases, then verification with dark reads, reaching "near 100% equivalence" ([Notion](https://www.notion.com/blog/the-great-re-shard)) | Pause traffic, confirm replication caught up, update the PgBouncer shard map, resume; no perceived user downtime |
+| Notion (2023) | Postgres [[Logical Replication and Online Migrations|logical replication]] to the new databases, then verification with dark reads, reaching "near 100% equivalence" ([Notion](https://www.notion.com/blog/the-great-re-shard)) | Pause traffic, confirm replication caught up, update the PgBouncer shard map, resume; no perceived user downtime |
 | Neki | A Replicator copies rows, then keeps them current by decoding a Postgres logical replication stream ([PlanetScale](https://planetscale.com/blog/the-architecture-of-neki)) | Flip the shard layout in etcd; the router buffers queries during the switch and then releases them |
 | Vitess (MySQL) | VReplication streams changes into new shards while old ones serve | Flip the serving map in the topology server; seconds of read-only ([[Partitioning]]) |
 | Aurora Limitless | Managed shard split | Managed by AWS ([AWS docs](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless-architecture.html)) |
@@ -377,8 +377,11 @@ Open problems:
 - [Introducing Neki](https://planetscale.com/blog/introducing-neki) and [The architecture of Neki](https://planetscale.com/blog/the-architecture-of-neki): PlanetScale, 2026.
 - [Multigres: Vitess for Postgres](https://supabase.com/blog/multigres-vitess-for-postgres) and [Multigres v0.1 alpha](https://supabase.com/blog/multigres-v0-1-alpha): Supabase, 2025 and 2026.
 
-## Related Notes
+## ***Related Notes***
+---
+*Where sharding Postgres meets routing, transactions, schema changes and data movement.*
 
+- [[Logical Replication and Online Migrations]] — The copy, catch-up and cut-over steps behind re-shards like Notion's.
 - [[Partitioning]] — Hash vs range sharding and the copy, catch up, cut over pattern resharding follows.
 - [[Auto-Sharding]] — Control planes that move shards automatically, which sharded Postgres mostly does by hand.
 - [[Distributed SQL]] — The rebuild-the-engine alternative, including YugabyteDB's Postgres-compatible layer.
