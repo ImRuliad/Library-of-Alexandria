@@ -40,9 +40,14 @@ sources:
   - https://arxiv.org/abs/2603.11846
   - https://arxiv.org/abs/2604.05015
   - https://arxiv.org/abs/2611.30130
-  - https://ai.google.dev/gemini-api/docs/generate-content/video-understanding
+  - https://aistudio.google.com/docs/video-understanding
   - https://ai.google.dev/gemini-api/docs/media-resolution
   - https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/
+  - https://rits.shanghai.nyu.edu/ai/gemini-agentic-video-understanding/
+  - https://arxiv.org/abs/2602.13191
+  - https://arxiv.org/abs/2604.08120
+  - https://arxiv.org/abs/2604.14149
+  - https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json
 created: 2026-12-09
 updated: 2026-12-09
 ---
@@ -109,7 +114,7 @@ The same hour under other designs (illustrative arithmetic from each source's pe
 | Raw CLIP ViT-L/14 at 336 px, no pooling | 576 | 1 fps | 34,560 | 345,600 | 2,073,600 |
 | 2×2 pooled, as in LongVA ([Zhang et al., 2024](https://arxiv.org/abs/2406.16852)) | 144 | 1 fps | 8,640 | 86,400 | 518,400 |
 | Qwen2.5-VL-style tubelet + merge (above) | 128 | 2 fps | 15,360 | 153,600 | 921,600 |
-| Gemini API, video frame at 258 tokens + 32 audio tokens per second ([Google docs](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding)) | 258 (+ audio) | 1 fps | about 17,400 | about 174,000 | about 1.04M |
+| Gemini API, standard (non-low) resolution: 258 tokens per frame + 32 audio tokens per second ([Google docs](https://aistudio.google.com/docs/video-understanding)) | 258 (+ audio) | 1 fps | about 17,400 | about 174,000 | about 1.04M |
 | Gemini 3 default, 70 tokens per frame, video only ([Google docs](https://ai.google.dev/gemini-api/docs/media-resolution)) | 70 | 1 fps | 4,200 | 42,000 | 252,000 |
 | LLaMA-VID, 2 tokens per frame ([Li et al., 2023](https://arxiv.org/abs/2311.17043)) | 2 | 1 fps | 120 | 1,200 | 7,200 |
 
@@ -130,8 +135,9 @@ And three things the compression must not destroy: **fine detail** (text on a wh
 The first and cheapest compression is not looking. Video arrives at 24 to 60 frames per second, and nearly every model samples far fewer:
 
 - **Uniform N frames.** Early video LLMs took a fixed small number of frames per clip regardless of length; LLaVA-NeXT-Video found 16 frames at 12×12 tokens each the best fit for a 4,096-token model ([LLaVA team, Apr 2024](https://llava-vl.github.io/blog/2024-04-30-llava-next-video)). A fixed N means a 10-second clip and a 1-hour film get the same budget, so the film's frames are minutes apart.
-- **Fixed rate.** Sample at a constant frames per second (fps), so tokens grow with duration. Gemini samples 1 fps by default ([Google docs](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding)); Gemini 1.5's long-video tests used 1 fps over 10.5 hours ([Gemini Team, 2024](https://arxiv.org/abs/2403.05530)).
-- **Dynamic rate.** Qwen2.5-VL samples a variable fps during training so the model learns to handle any rate, and ties time positions to real seconds ([Qwen, Feb 2025](https://arxiv.org/abs/2502.13923)). The Gemini API lets the caller set `fps`, suggesting below 1 for static lectures and higher for fast action ([Google docs](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding)).
+- **Fixed rate.** Sample at a constant frames per second (fps), so tokens grow with duration. Gemini samples 1 fps by default ([Google docs](https://aistudio.google.com/docs/video-understanding)); Gemini 1.5's long-video tests used 1 fps over 10.5 hours ([Gemini Team, 2024](https://arxiv.org/abs/2403.05530)).
+- **Fixed rate with a token cap.** Qwen2-VL sampled each video "at two frames per second" and limited a video to 16,384 tokens, shrinking each frame's resolution to fit, which let it handle videos "over 20 minutes" ([Qwen, 2024](https://arxiv.org/abs/2409.12191)).
+- **Dynamic rate.** Qwen2.5-VL samples a variable fps during training so the model learns to handle any rate, and ties time positions to real seconds ([Qwen, Feb 2025](https://arxiv.org/abs/2502.13923)). The Gemini API lets the caller set `fps`, suggesting below 1 for static lectures and higher for fast action ([Google docs](https://aistudio.google.com/docs/video-understanding)).
 - **Content-aware selection.** Drop frames that look like their neighbors (LongVU uses DINOv2 feature similarity and keeps about 45.9% of frames on average, [Shen et al., Oct 2024](https://arxiv.org/abs/2410.17434)), or choose frames relevant to the question (see [[#Query-Aware or Query-Agnostic|Query-aware]]).
 
 Sampling is lossy in a way no later step can repair: an event shorter than the sampling gap can vanish entirely. At 1 fps, a two-frame flash or a fast hand movement may land between samples.
@@ -150,7 +156,7 @@ Pooling throws away within-block detail; concatenation keeps all of it in a wide
 
 ### Tubelets - Patches That Span Time
 
-A 2D patch covers $p \times p$ pixels of one frame. A **3D patch** or **tubelet** covers $t \times p \times p$: the same square across $t$ consecutive frames, embedded by one learned projection (a 3D convolution). With $t = 2$, two frames cost the patches of one. Qwen2.5-VL groups "two consecutive frames" this way ([Qwen, Feb 2025](https://arxiv.org/abs/2502.13923)), as did Qwen2-VL before it ([Qwen, 2024](https://arxiv.org/abs/2409.12191)). The bet is that adjacent frames are nearly identical, so their difference fits in one embedding. The cost is temporal resolution: anything that happens between the two frames of a tubelet is blended into one token.
+A 2D patch covers $p \times p$ pixels of one frame. A **3D patch** or **tubelet** covers $t \times p \times p$: the same square across $t$ consecutive frames, embedded by one learned projection (a 3D convolution). With $t = 2$, two frames cost the patches of one. Qwen2.5-VL groups "two consecutive frames" this way ([Qwen, Feb 2025](https://arxiv.org/abs/2502.13923)), as did Qwen2-VL before it with "3D convolutions with a depth of two" ([Qwen, 2024](https://arxiv.org/abs/2409.12191)). The bet is that adjacent frames are nearly identical, so their difference fits in one embedding. The cost is temporal resolution: anything that happens between the two frames of a tubelet is blended into one token.
 
 Temporal pooling after the encoder does the same job later in the pipeline: Kimi K2.5's MoonViT-3D processes 4 frames per chunk with 4x temporal pooling ([Moonshot, 2026](https://arxiv.org/html/2602.02276)).
 
@@ -171,7 +177,7 @@ $$M_{\text{KV}} = 2 \cdot L \cdot h_{kv} \cdot d_h \cdot b \cdot N$$
 
 **In plain words:** cache bytes = 2 (keys and values) × layers × KV heads × head width × bytes per number × tokens.
 
-**Worked example (illustrative):** a 7B model shaped like Qwen2.5-7B (28 layers, 4 KV heads, head width 128, BF16) stores $2 \times 28 \times 4 \times 128 \times 2 = 57{,}344$ bytes, about 56 KiB, per token. Ten minutes of video at the 256-tokens-per-second rate above (153,600 tokens) is about **8.8 GB**; one hour (921,600 tokens) is about **53 GB**, more than the model's own weights. Every later step of decoding reads all of it, so long video turns decoding from compute-bound to memory-bandwidth-bound (see [[LLM Serving]]).
+**Worked example (illustrative):** a 7B model shaped like Qwen2.5-7B (28 layers, 4 KV heads, head width 3,584 / 28 = 128, BF16, per its [config](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/config.json)) stores $2 \times 28 \times 4 \times 128 \times 2 = 57{,}344$ bytes, about 56 KiB, per token. Ten minutes of video at the 256-tokens-per-second rate above (153,600 tokens) is about **8.8 GB**; one hour (921,600 tokens) is about **53 GB**, more than the model's own weights. Every later step of decoding reads all of it, so long video turns decoding from compute-bound to memory-bandwidth-bound (see [[LLM Serving]]).
 
 This is why compression done *before* the language model (fewer tokens ever enter) saves both prefill and cache, while compression done *inside* it (drop tokens after layer K) saves the cache only for the layers after K.
 
@@ -203,7 +209,7 @@ timeline
 | LLaVA-NeXT-Video (Apr 2024) | An image model applied zero-shot to video by laying frames out as image tiles; pooled to 12×12 per frame; RoPE scaling for more frames | Reuse strong image models for video cheaply | [LLaVA team](https://llava-vl.github.io/blog/2024-04-30-llava-next-video) |
 | LongVA (Jun 2024) | Extend the text model to 224K tokens, then align vision on images only; 2,000 frames or over 200K visual tokens; introduced V-NIAH, a visual needle-in-a-haystack test | Long-video training data is scarce; long text data is not | [Zhang et al.](https://arxiv.org/abs/2406.16852) |
 | VideoLLM-online (Jun 2024) | Trained to decide, frame by frame, whether to speak in a live stream; over 10 fps on an A100 for 5-minute clips | Offline models answer only after the whole video arrives | [Chen et al.](https://arxiv.org/abs/2406.11816) |
-| Qwen2-VL (Sep 2024) | Dynamic resolution, 3D patches over two frames, M-RoPE time axis | Native-resolution frames and a time coordinate | [Qwen](https://arxiv.org/abs/2409.12191) |
+| Qwen2-VL (Sep 2024) | Dynamic resolution, 3D patches over two frames, M-RoPE time axis; 2 fps with a 16,384-token cap per video | Native-resolution frames and a time coordinate | [Qwen](https://arxiv.org/abs/2409.12191) |
 | SparseVLM, PyramidDrop, LongVU (Oct 2024) | Text-guided pruning across layers; staged dropping in a pyramid; frame dedup plus question-guided and spatial reduction for hour-long video | Fixed one-layer pruning is too blunt; long video needs reduction in time and space | [Zhang et al.](https://arxiv.org/abs/2410.04417); [Xing et al.](https://arxiv.org/abs/2410.17247); [Shen et al.](https://arxiv.org/abs/2410.17434) |
 | VisionZip (Dec 2024) | Choose tokens inside the vision encoder by its own attention, merge the rest; 8x faster prefill claimed on LLaVA-NeXT 7B | Select before the LLM, so FlashAttention still works and prefill shrinks | [Yang et al.](https://arxiv.org/abs/2412.04467) |
 | Pruning reality check (Feb 2025) | Random dropping and pooling match or beat FastV and SparseVLM on common benchmarks; FLOPs do not predict latency | Exposed weak baselines and measurement in the pruning literature | [Wen et al.](https://arxiv.org/abs/2502.11501) |
@@ -322,7 +328,7 @@ Live video (a camera, a game, a meeting) has no end, so the KV cache cannot keep
 
 - **Learn when to speak.** VideoLLM-online's LIVE framework trains the model on streaming dialogue converted from timestamped annotations, so it decides at each frame whether to respond; over 10 fps on an A100 for 5-minute clips ([Chen et al., Jun 2024](https://arxiv.org/abs/2406.11816)).
 - **Bounded cache with sinks and windows.** StreamingVLM keeps 512 attention-sink tokens, a 512-token window of recent text and a short vision window covering 16 seconds, reuses the cache across steps, and keeps RoPE positions contiguous so they never grow without bound; fine-tuned from Qwen2.5-VL-7B, it runs real-time commentary "at 8 FPS on a single NVIDIA H100" and won 66.18% of judged comparisons against GPT-4o mini on a 2-hour sports-commentary test ([Xu et al., Oct 2025](https://arxiv.org/abs/2510.09608)). The sink idea comes from StreamingLLM; see [[KV Cache]] and [[Attention Sinks and Gated Attention]].
-- **Memory banks.** MovieChat, after the Atkinson-Shiffrin model of human memory, uses Transformer tokens "as the carriers of memory": recent frames in a short-term store, consolidated into a long-term store as the video plays ([Song et al., Jul 2023](https://arxiv.org/abs/2307.16449)).
+- **Memory banks.** MovieChat, after the Atkinson-Shiffrin model of human memory, uses Transformer tokens "as the carriers of memory": a fixed-length short-term buffer of recent frame tokens, and a long-term store built by "merging the most similar tokens in the adjacent frames" (ToMe-style weighted averaging) as the buffer fills. It claims videos of over 10K frames on a 24 GB GPU ([Song et al., Jul 2023](https://arxiv.org/abs/2307.16449)).
 
 The shared risk is that the model must decide what to forget before it knows the question.
 
@@ -332,18 +338,18 @@ The shared risk is that the model must decide what to forget before it knows the
 
 The premise: a page of text rendered as an image can be encoded in fewer vision tokens than the page has text tokens, so long context (old conversation, documents) could be stored "optically" and decoded on demand.
 
-**DeepSeek-OCR (Oct 2025).** A DeepEncoder that runs a windowed-attention stage on high-resolution input, compresses its tokens 16x with convolution, then applies global attention, feeding a small MoE decoder. DeepSeek reported about 97% OCR precision when text tokens are under 10x the vision tokens and about 60% at 20x, and framed lower-resolution re-encoding of old context as a model of gradual forgetting ([DeepSeek, Oct 2025](https://arxiv.org/abs/2510.18234)).
+**DeepSeek-OCR (Oct 2025).** The DeepEncoder (about 380M parameters) chains a SAM-base stage (about 80M, mostly window attention, cheap at high resolution), a two-layer convolution that cuts tokens 16x, and a CLIP-large stage (about 300M) with global attention; a 1024×1024 page goes from 4,096 patches to 256 tokens. Modes run from Tiny (512×512, 64 tokens) through Small (100), Base (256) and Large (1280×1280, 400), plus tiled "Gundam" modes, into a DeepSeek3B-MoE-A570M decoder. DeepSeek reported about 97% OCR precision when text tokens are within 10x the vision tokens and about 60% at 20x; on OmniDocBench it beat GOT-OCR2.0 (256 tokens per page) with 100 tokens and MinerU2.0 (over 6,000) with under 800; and it suggested the approach for historical long-context compression and "memory forgetting mechanisms" ([DeepSeek, Oct 2025](https://arxiv.org/abs/2510.18234)).
 
 **Glyph (Oct 2025).** Zhipu and Tsinghua continued pretraining GLM-4.1V-9B-Base on rendered long text, used an LLM-driven genetic search to choose rendering settings (font, resolution, layout), then fine-tuned with SFT, RL and an auxiliary OCR task. They report "3–4× token compression" at accuracy comparable to Qwen3-8B (3.3x on LongBench), up to 4.8x faster prefill and 4.4x faster decoding, and that at 8x compression a 128K-context model handled 1M-token MRCR tasks ([Cheng et al., Oct 2025](https://arxiv.org/abs/2510.17800)).
 
-**DeepSeek-OCR 2 (Jan 2026).** DeepEncoder V2 replaces fixed raster-order processing with an encoder that can "dynamically reorder visual tokens upon image semantics", reading a page in a learned order through two cascaded 1D causal structures ([Wei, Sun and Li, Jan 2026](https://arxiv.org/abs/2601.20552)). It is an OCR model first; its relevance to compression is that reading order is part of what the decoder must reconstruct.
+**DeepSeek-OCR 2 (Jan 2026).** DeepEncoder V2 replaces the CLIP stage with a small LLM-style encoder (Qwen2-0.5B) so it can "dynamically reorder visual tokens upon image semantics": learnable "causal flow" queries, as many as there are visual tokens, are appended after them with causal attention, and only the queries' outputs go to the decoder, so the page reaches the language model in a learned reading order rather than raster order. A page costs 256 to 1,120 tokens; OmniDocBench v1.5 rose from 87.36 to 91.09 and reading-order edit distance fell from 0.085 to 0.057 ([Wei, Sun and Li, Jan 2026](https://arxiv.org/abs/2601.20552)). It is an OCR model first, and its token counts are higher than DeepSeek-OCR's smallest modes, a hint that reading reliably costs tokens.
 
 **The critiques, in order:**
 
 | Paper | Test | Finding |
 |---|---|---|
 | [Lee, Yang and Berg-Kirkpatrick, Dec 2025](https://arxiv.org/abs/2512.03643) | Same decoder, three compressors: DeepSeek-OCR's vision encoder, parameter-free mean pooling of text embeddings, a small learned hierarchical encoder; reconstruction then language modeling on Wikipedia | Mean pooling matched vision at about 4x; the hierarchical encoder beat it; at about 8.6x vision (perplexity 5.18) did not beat simply truncating old context (5.13). "Strong reconstruction does not translate to language modeling utility." |
-| [Liang et al., Jan 2026](https://arxiv.org/abs/2601.03714) | Perturb the text DeepSeek-OCR must read so language priors cannot help | Precision on random text fell to 19.84% in the smallest mode and 61.70% in the largest (detail in [[Multimodal Models#What Vision Tokens Cost|Multimodal Models]]) |
+| [Liang et al., Jan 2026](https://arxiv.org/abs/2601.03714) | Perturb the text DeepSeek-OCR must read so language priors cannot help | On 112 Fox pages, precision on random text fell to 19.84% in Tiny mode (61.70% in the largest, see [[Multimodal Models#What Vision Tokens Cost|Multimodal Models]]); document VQA near chance (about 20% on four options); all modes collapsed by about 8,500 to 10,500 tokens of text, "a hard ceiling around 10,000 tokens" |
 | [Gao et al. (ZeroSense), Mar 2026](https://arxiv.org/abs/2603.11846) | Benchmark with low semantic correlation between samples, so downstream accuracy cannot hide reading errors | "VTC quality and downstream task accuracy diverge significantly" |
 | [Ge, Nov 2026](https://arxiv.org/abs/2611.30130) | Full cost including decoding, five reasoning VLMs, list prices | Reasoning models decode 1.5 to 3.5x longer on rendered text (Glyph only 1.13x); at a 5:1 output-to-input price ratio images cost 17 to 55% *more* than text for two of five models; end-to-end latency about 2.2x text |
 
@@ -355,10 +361,10 @@ The thread through all four: optical compression looks good when measured by OCR
 |---|---|---|---|---|---|
 | EgoSchema | Aug 2023 | Over 5,000 five-way questions on 3-minute Ego4D clips | 3 min | Long "temporal certificate": 5.7x the next dataset; humans about 76%, models then under 33% | [Mangalam et al.](https://arxiv.org/abs/2308.09126) |
 | Video-MME | May 2024 | 900 videos (254 h), 2,700 questions, 6 domains, with subtitles and audio | 11 s to 1 h | Broad perception and reasoning across short, medium and long | [Fu et al.](https://arxiv.org/abs/2405.21075) |
-| MLVU | Jun 2024 | Multi-task long-video suite | Minutes to hours | Holistic, single-detail and multi-detail tasks | [Zhou et al.](https://arxiv.org/abs/2406.04264) |
+| MLVU | Jun 2024 | Multi-task long-video suite, 23 models evaluated | Long, extendable | Diverse tasks; models "degrade severely" as videos get longer | [Zhou et al.](https://arxiv.org/abs/2406.04264) |
 | V-NIAH | Jun 2024 | Synthetic: a question-answer "needle" frame inserted into hours of video at 1 fps | Up to about 3,000 frames | Pure retrieval over length | [Zhang et al.](https://arxiv.org/abs/2406.16852) |
 | LongVideoBench | Jul 2024 | 3,763 videos, 6,678 questions | Up to 1 h | "Referring reasoning": find the referred moment, then answer | [Wu et al.](https://arxiv.org/abs/2407.15754) |
-| Video-MME-v2 | Apr 2026 | Successor to Video-MME | | Designed against benchmark gaming | [Video-MME team](https://arxiv.org/abs/2604.05015) |
+| Video-MME-v2 | Apr 2026 | 800 videos, 3,200 eight-option questions in groups of 4 | Average 10.4 min, 99% under 20 min | Consistency and multi-step coherence, scored non-linearly so lucky single answers count little; text-only filter; over 80% of videos from 2025 or later | [Video-MME Team](https://arxiv.org/abs/2604.05015) |
 
 **The shortcut problem.** An Apple study sorted questions by what is needed to answer them. On Video-MME, 31.15% were answerable by a text-only model with no video at all, and a further 30.00% were still answerable after shuffling the frames (so they need what is in the video but not when); only 13.74% strictly needed frame order. MLVU, LongVideoBench and EgoSchema had 27 to 29% text-answerable questions; LVBench had 9.04%. Text-only GPT-4o reached up to 50% on Video-MME ([Feng et al., 2025](https://arxiv.org/abs/2505.14321)). Two consequences for compression research: a method that destroys temporal order can lose little on these benchmarks, and a method that drops nearly all visual tokens can still look respectable. LongVideoBench also found open models stopped improving beyond about 16 frames while GPT-4o and Gemini 1.5 Pro kept gaining with more, so "more frames" helps only models that can use them ([Wu et al., 2024](https://arxiv.org/abs/2407.15754)). The general version of this problem is in [[LLM Evaluation and Benchmarks]].
 
@@ -368,14 +374,14 @@ The thread through all four: optical compression looks good when measured by OCR
 
 ### What the APIs Charge per Frame
 
-Google's video documentation (last updated Oct 13, 2026) describes the classic static mode: 1 frame per second by default, 258 tokens per frame (66 at low media resolution) plus 32 audio tokens per second, about 300 tokens per second of video at default resolution and about 100 at low; a 1M-token window holds about 1 hour at default or 3 hours at low ([Google docs](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding)). The newer media-resolution page lists Gemini 3 at **70 tokens per video frame** for default, low and medium, and 280 at high ([Google docs](https://ai.google.dev/gemini-api/docs/media-resolution)); the same page notes counts "vary significantly between Gemini 3 and earlier Gemini models", so check which table applies to the model in use.
+Google's video documentation (read Dec 2026) describes the classic static mode: 1 frame per second by default, 66 tokens per frame at low media resolution and 258 otherwise, plus 32 audio tokens per second. It now calls low the default, about 100 tokens per second of video, so a 1M-token window holds "videos up to 3 hours long by default"; an October 2026 copy of the page gave about 300 tokens per second and about 1 hour at high resolution ([Google docs](https://aistudio.google.com/docs/video-understanding)). The newer media-resolution page lists Gemini 3 at **70 tokens per video frame** for default, low and medium, and 280 at high ([Google docs](https://ai.google.dev/gemini-api/docs/media-resolution)); the same page notes counts "vary significantly between Gemini 3 and earlier Gemini models", so check which table applies to the model in use.
 
 | Setting (Gemini API) | Tokens per frame | 1 hour at 1 fps, frames only |
 |---|---|---|
 | Gemini 3, default / low / medium | 70 | 252,000 |
 | Gemini 3, high | 280 | 1,008,000 |
-| Video-understanding page, default | 258 | 928,800 |
-| Video-understanding page, low | 66 | 237,600 |
+| Video-understanding page, standard resolution | 258 | 928,800 |
+| Video-understanding page, low (now the default) | 66 | 237,600 |
 
 (Hour totals are our arithmetic; audio adds 25 to 32 tokens per second depending on the page.)
 
@@ -383,7 +389,7 @@ Open models expose the same knobs as preprocessing limits rather than prices: ma
 
 ### From Compressing to Looking - Agentic Video
 
-On Sep 1, 2026 Google launched **agentic video understanding** in the Gemini API. Instead of sampling the whole file at a fixed rate, the model runs a think-act-observe loop and fetches only what it needs, by modality and time range: the transcript, frames at a chosen rate, or audio ([Google, Sep 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/)). It is enabled with one setting, documented for Gemini 3.5 Flash-Lite, 3.6 Flash, 3.7 Flash and 3.8 Flash and the newer Gemini 4 Argon, and custom fps and clipping remain static-mode features ([Google docs](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding)).
+On Sep 1, 2026 Google launched **agentic video understanding** in the Gemini API. Instead of sampling the whole file at a fixed rate, the model runs a think-act-observe loop and fetches only what it needs, by modality and time range: the transcript, frames at a chosen rate, or audio ([Google, Sep 2026](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/)). It is enabled with one setting; the blog names Gemini 3.7 Flash, 3.6 Flash and 3.5 Flash-Lite, and the docs (read Dec 2026) list the Gemini 4 Carbon, Argon, Neon and Hydrogen models and 3.8, 3.6 and 3.5 Flash-class models. Custom fps and clipping remain static-mode features ([Google docs](https://aistudio.google.com/docs/video-understanding)).
 
 Google's headline numbers are "up to" figures: up to 88% fewer tokens, up to 66% lower cost, up to 7% better quality ([Google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/)). A secondary write-up reports Google's per-benchmark figures for Gemini 3.7 Flash, for example LVBench from about 300K to 36K tokens per query with accuracy from 85.1% to 88.6%, and notes the 66% cost figure does not match the 88% token figure without explanation ([NYU Shanghai RITS, Sep 2026](https://rits.shanghai.nyu.edu/ai/gemini-agentic-video-understanding/)). These are vendor-reported and not independently reproduced.
 
@@ -392,8 +398,9 @@ This is the video version of what [[Tool Use and MCP]] and [[Context Engineering
 ### Open Models and New Compression Papers
 
 - **Qwen3-VL (Nov 2025)** made text timestamps the time signal and supports 256K interleaved context ([Qwen, Nov 2025](https://arxiv.org/abs/2511.21631)); Kimi K2.5 (Feb 2026) pools 4 frames into one chunk inside its 3D encoder ([Moonshot, 2026](https://arxiv.org/html/2602.02276)); Qwen3.5-Omni (Apr 2026) handles about 400 s of 720p video at 1 fps alongside over 10 hours of audio ([Qwen, Apr 2026](https://arxiv.org/abs/2604.15804)). The model table is in [[Multimodal Models#What Shipped in 2025 and 2026|Multimodal Models]].
+- **Learned compressors replaced hand rules in 2026 papers.** CoPE-VideoLM (Stanford, Microsoft, ETH; Feb 2026) skips re-encoding most frames: it keeps codec I-frames as image tokens and turns P-frames' motion vectors and residuals into compact "Δ-tokens", reporting up to 93% fewer tokens and up to 86% lower time-to-first-token than its LLaVA-Video-7B base ([Sarkar et al., Feb 2026](https://arxiv.org/abs/2602.13191)). Tempo (Meta, KAUST; Apr 2026) has a 2B VLM compress each segment into query-conditioned memory tokens for a 4B LLM, averaging about 3 tokens per frame and scoring 52.3 on the 4,101-second LVBench under an 8K visual-token budget ([Fei et al., Apr 2026](https://arxiv.org/abs/2604.08120)). XComp (UIUC, Amazon; 2026) trains the LLM layers to compress progressively from 16 tokens per frame to one at the last layer, with small gains over its 2B base (+3.3 on LVBench, under +1 on Video-MME long and MLVU, single runs) ([Zhang et al., 2026](https://arxiv.org/abs/2604.14149)). All self-reported.
 - **Pruning research turned self-critical.** After the 2025 reality check, papers now report latency and compare against random and pooling baselines; the "information horizon" study recommends keeping clever pruning in shallow layers and dropping randomly in deep ones ([Wang et al., 2025, v2 Mar 2026](https://arxiv.org/abs/2512.07580)).
-- **Benchmarks moved against shortcuts.** Video-MME-v2 (Apr 2026) is the original team's successor ([arXiv](https://arxiv.org/abs/2604.05015)), and the Apple decomposition gives a recipe for filtering text-answerable questions ([Feng et al.](https://arxiv.org/abs/2505.14321)).
+- **Benchmarks moved against shortcuts, and scores fell.** On Video-MME-v2 (Apr 2026), whose grouped questions punish lucky guesses, the best model, Gemini-3-Pro with subtitles and audio, scored 49.4 on the non-linear score (66.1% plain accuracy) against 90.7 for human experts, and the best open thinking model, Qwen3.5-397B-A17B with 512 frames, scored 39.1 ([Video-MME Team, Apr 2026](https://arxiv.org/abs/2604.05015)); and the Apple decomposition gives a recipe for filtering text-answerable questions ([Feng et al.](https://arxiv.org/abs/2505.14321)).
 
 ### Optical Compression After the Critiques
 
@@ -453,6 +460,11 @@ By late 2026 the best-supported reading is narrow: rendered text is an efficient
 - [VideoLLM-online](https://arxiv.org/abs/2406.11816): Chen et al. (NUS Show Lab), Jun 2024.
 - [StreamingVLM](https://arxiv.org/abs/2510.09608): Xu et al. (MIT, NVIDIA), Oct 2025.
 
+**2026 video compression**
+- [CoPE-VideoLM: Codec Primitives for Efficient Video Language Models](https://arxiv.org/abs/2602.13191): Sarkar et al., Feb 2026.
+- [Small Vision-Language Models are Smart Compressors for Long Video Understanding (Tempo)](https://arxiv.org/abs/2604.08120): Fei et al. (Meta, KAUST), Apr 2026.
+- [One Token per Highly Selective Frame (XComp)](https://arxiv.org/abs/2604.14149): Zhang et al. (UIUC, Amazon), 2026.
+
 **Optical context compression and critiques**
 - [DeepSeek-OCR: Contexts Optical Compression](https://arxiv.org/abs/2510.18234): DeepSeek, Oct 2025.
 - [Glyph: Scaling Context Windows via Visual-Text Compression](https://arxiv.org/abs/2510.17800): Cheng et al. (Zhipu, Tsinghua), Oct 2025.
@@ -468,10 +480,10 @@ By late 2026 the best-supported reading is narrow: rendered text is an efficient
 - [MLVU](https://arxiv.org/abs/2406.04264): Zhou et al., Jun 2024.
 - [LongVideoBench](https://arxiv.org/abs/2407.15754): Wu et al., Jul 2024.
 - [Breaking Down Video LLM Benchmarks](https://arxiv.org/abs/2505.14321): Feng et al. (Apple), 2025. How much is answerable without the video.
-- [Video-MME-v2](https://arxiv.org/abs/2604.05015): Video-MME team, Apr 2026.
+- [Video-MME-v2](https://arxiv.org/abs/2604.05015): Video-MME Team, Apr 2026. Group-based, non-linear scoring; best model 49.4 vs human 90.7.
 
 **Where it is now**
-- [Gemini API: Video understanding](https://ai.google.dev/gemini-api/docs/generate-content/video-understanding): Google, updated Oct 13, 2026.
+- [Gemini API: Video understanding](https://aistudio.google.com/docs/video-understanding): Google, read Dec 2026 (static and agentic modes, per-frame tokens).
 - [Gemini API: Media resolution](https://ai.google.dev/gemini-api/docs/media-resolution): Google, read Dec 2026.
 - [Introducing agentic video understanding with Gemini](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-agentic-video-in-gemini/): Google, Sep 1, 2026.
 - [Gemini Adds Agentic Video Understanding](https://rits.shanghai.nyu.edu/ai/gemini-agentic-video-understanding/): NYU Shanghai RITS, Sep 3, 2026 (secondary; per-benchmark figures).
