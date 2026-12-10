@@ -548,3 +548,4 @@ Open problems worth tracking:
 - [[KV Cache]] — The memory PagedAttention pages.
 - [[Executable Loading and Dynamic Linking]] — How `execve` and `ld.so` turn ELF segments into mappings, and how PIE and ASLR pick their addresses.
 - [[Page Migration and Long-Term Pinning]] — Moving a page to a new frame through the reverse map, and DMA pins that prevent it.
+- [[Swap, zswap and zram]] — Swap entries in non-present PTEs, the swap cache and compressed swap.

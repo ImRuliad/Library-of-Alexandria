@@ -405,3 +405,4 @@ A huge page is only possible if 512 (or 262,144) adjacent frames are free at onc
 - [[Processes and Threads]]: `fork()` and copy-on-write, where huge pages amplify copies.
 - [[OOM Handling and Pressure Stall Information]]: OOM kills and memory pressure that THP bloat can cause.
 - [[Live Patching, kexec and Crash Dumps]]: kexec handover and live update, which must preserve HugeTLB guest memory.
+- [[Swap, zswap and zram]]: mTHP swap-out and swap-in, PMD swap entries and large folios in zswap.

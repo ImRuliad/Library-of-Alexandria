@@ -189,7 +189,7 @@ Offlining is where hotplug earns its reputation:
 What makes step 2 fail ([kernel docs](https://kernel.org/doc/html/latest/admin-guide/mm/memory-hotplug.html)):
 
 - Unmovable allocations: memmap, page tables, `kmalloc()` memory, KASAN metadata.
-- Long-term pinned pages (RDMA, VFIO, mdev). Linux migrates pages out of `ZONE_MOVABLE` *before* pinning them, so this mostly bites blocks in kernel zones.
+- Long-term pinned pages (RDMA, VFIO, mdev; see [[Page Migration and Long-Term Pinning]]). Linux migrates pages out of `ZONE_MOVABLE` *before* pinning them, so this mostly bites blocks in kernel zones.
 - Gigantic (1 GiB) pages, unless `movable_gigantic_pages` is set and a destination exists; huge pages on architectures that can't migrate them.
 - Boot memory with holes, blocks that span zones or nodes, CMA overlaps, and special ranges (arm64 boot memory, the s390 crash kernel area).
 - Running out of memory while dissolving huge pages, especially with HugeTLB vmemmap optimization (HVO), which must re-allocate the vmemmap it had freed.
@@ -383,6 +383,7 @@ Open problems:
 - [[Confidential Computing]]: accepting hotplugged memory in TDX and SEV-SNP guests.
 - [[Memory Allocators]]: the buddy allocator that onlined pages join.
 - [[Virtual Memory and Paging]]: the direct map, page tables and migration.
+- [[Page Migration and Long-Term Pinning]]: how offlining moves pages, and the pins that stop it.
 - [[NUMA]]: hot-added nodes and per-node ratios.
 - [[Huge Pages and Folios]]: gigantic pages and HVO that can block offlining.
 - [[Page Cache and Memory Reclaim]]: what balloons and free page reporting compete with.

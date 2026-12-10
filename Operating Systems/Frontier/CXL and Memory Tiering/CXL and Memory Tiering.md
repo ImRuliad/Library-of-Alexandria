@@ -158,7 +158,7 @@ Normally, reclaim evicts cold pages to swap or drops clean file pages (see [[Pag
 Two details from the docs matter in practice:
 
 - In 6.15 and earlier, demotion ignored `cpuset.mems`, so a container's pages could leave its allowed nodes. Later kernels try to respect it, but shared pages first touched by another cgroup (libc, for example) can still be demoted.
-- With both zswap and demotion enabled, zswap prefers storing compressed pages in the slowest CXL tier until it fills.
+- With both [[Swap, zswap and zram|zswap]] and demotion enabled, zswap prefers storing compressed pages in the slowest CXL tier until it fills.
 
 ### Promotion of Hot Pages
 
@@ -272,3 +272,4 @@ A **pool** is a CXL device (or switch-attached set) whose capacity is carved amo
 - [[Page Migration and Long-Term Pinning]] — The `migrate_pages()` engine behind promotion and demotion.
 - [[CXL Memory Pooling and Sharing]] — Multi-host pools and shared CXL memory: topologies, coherence and partial failure (Distributed Systems).
 - [[Memory Hotplug and virtio-mem]] — How `dax/kmem` hotplugs CXL memory, online policies and dynamic capacity.
+- [[Swap, zswap and zram]] — Swap and compressed swap, the last stop below the slowest tier.

@@ -173,7 +173,7 @@ stateDiagram-v2
 
 ### Swap
 
-Anonymous pages leave RAM by being written to a swap device or file, or compressed into RAM by zswap. Until 6.17, swap state lived in per-64 MB `address_space` XArrays on top of separate ~2 MB swap clusters, two overlapping clustering schemes. Linux 6.18's **swap table** gives each cluster a roughly one-page array of slot states, which Kairui Song measured at "up to ~5-20% performance gain in throughput, RPS or build time" ([LWN](https://lwn.net/Articles/1056405/)).
+Anonymous pages leave RAM by being written to a swap device or file, or compressed into RAM by zswap (details in [[Swap, zswap and zram]]). Until 6.17, swap state lived in per-64 MB `address_space` XArrays on top of separate ~2 MB swap clusters, two overlapping clustering schemes. Linux 6.18's **swap table** gives each cluster a roughly one-page array of slot states, which Kairui Song measured at "up to ~5-20% performance gain in throughput, RPS or build time" ([LWN](https://lwn.net/Articles/1056405/)).
 
 ## ***Where It Is Now***
 
@@ -235,3 +235,4 @@ Open problems:
 - [[OOM Handling and Pressure Stall Information]]: what happens when reclaim fails, and PSI's measure of reclaim stalls.
 - [[CXL and Memory Tiering]]: demotion instead of eviction.
 - [[Read-Copy-Update (RCU)]]: lockless page-cache lookups.
+- [[Swap, zswap and zram]]: where anonymous pages go: swap entries, the swap table, zswap and zram.
