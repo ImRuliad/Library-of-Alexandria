@@ -363,3 +363,4 @@ Open problems:
 - [[GPU Memory Model Testing and Verification]] — WarpDRF, the precise race-free contract for warp primitives, and the ITS races iGUARD finds.
 - [[Control-Flow Structurization]] — How compilers reshape divergent CFGs into nested regions for exec masks and SPIR-V.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Warp-shared stacks, votes and input sorting for divergent tree traversals.
+- [[Uniform Registers and the Uniform Datapath]] — What the compiler does with values it proves uniform across the warp.

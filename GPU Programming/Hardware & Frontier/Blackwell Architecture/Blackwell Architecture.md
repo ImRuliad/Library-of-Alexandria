@@ -38,7 +38,7 @@ sources:
   - https://mlc.ai/modern-gpu-programming-for-mlsys/chapter_tmem/index.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -328,3 +328,4 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[Green Contexts and SM Partitioning]] — Locality domains: pinning SMs and memory to one of the two dies.
 - [[Multi-Die GPUs and Locality Domains]] — Near and far die costs, and which kernels gain from locality.
 - [[Stochastic Rounding on GPUs]] — The `cvt .rs` stochastic-rounding converts added on sm_100a and sm_103a.
+- [[Uniform Registers and the Uniform Datapath]] — Uniform FP32 math, `LDCU` and `tcgen05` issued as `UTC*` uniform instructions.

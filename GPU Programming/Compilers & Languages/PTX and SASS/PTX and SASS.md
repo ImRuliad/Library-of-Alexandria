@@ -23,7 +23,7 @@ sources:
   - https://github.com/deepseek-ai/DeepEP
   - https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseeks-ai-breakthrough-bypasses-industry-standard-cuda-uses-assembly-like-ptx-programming-instead
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -155,7 +155,7 @@ EXIT ;
 - `FADD R9, R2, R5` adds two floats in physical registers.
 - `STG.E ...` is "store global"; `EXIT` ends the thread.
 
-The opcodes are new (`LDG`, `STG`, `FADD` instead of `ld.global`, `st.global`, `add.f32`), the registers are real (`R2`, `R9`), and there is a second, uniform register file (`UR4`) that PTX never mentions.
+The opcodes are new (`LDG`, `STG`, `FADD` instead of `ld.global`, `st.global`, `add.f32`), the registers are real (`R2`, `R9`), and there is a second, uniform register file (`UR4`) that PTX never mentions ([[Uniform Registers and the Uniform Datapath]]).
 
 ## ***How We Got Here***
 ---
@@ -317,7 +317,7 @@ The newest features are where PTX and SASS look least alike, and where reading S
 | PTX instruction | SASS opcode | What it does | Notes |
 |---|---|---|---|
 | `cp.async` | `LDGSTS` | Copy global to shared without going through registers (Ampere+) | [[TMA and Asynchronous Copies]] |
-| `cp.async.bulk.tensor` | `UTMALDG` | [[TMA and Asynchronous Copies|TMA]] tensor load, global to shared (Hopper+) | Issued from the uniform datapath |
+| `cp.async.bulk.tensor` | `UTMALDG` | [[TMA and Asynchronous Copies|TMA]] tensor load, global to shared (Hopper+) | `U` prefix: takes [[Uniform Registers and the Uniform Datapath\|uniform-register]] operands; NVIDIA files it under Tensor Memory Access instructions |
 | `cp.async.bulk` | `UBLKCP` | Bulk copy, e.g. into another SM's shared memory | |
 | `wgmma.mma_async` | `HGMMA`, `QGMMA` (FP8), `IGMMA` | "Matrix multiply and accumulate across a warpgroup" (Hopper) | 4 warps issue one MMA together |
 | `mma.sync` | `HMMA`, `IMMA`, `DMMA` | Per-warp [[Tensor Cores|Tensor Core]] MMA | Since Volta |
@@ -425,3 +425,4 @@ Open problems:
 - [[CUDA Binary Compatibility and Fatbins]] — What a fatbin holds, how the driver picks an image, JIT caching and driver/toolkit compatibility.
 - [[GPU Microbenchmarking]] — Timing single PTX and SASS instructions, and why studies check the disassembly.
 - [[Binary Lifting and Decompilation]] — NVLift and CuLifter lift SASS back to LLVM IR, recovering types from the untyped register file.
+- [[Uniform Registers and the Uniform Datapath]] — The `UR` registers and `U` opcodes in SASS that PTX never names.

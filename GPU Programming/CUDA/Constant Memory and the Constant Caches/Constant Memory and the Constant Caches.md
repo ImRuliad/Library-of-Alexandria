@@ -286,7 +286,7 @@ Constant operands appear as `c[bank][offset]` ([[PTX and SASS]]). There are thre
 | Form | Example | When | Path (Wang et al. 2026, H20) |
 |---|---|---|---|
 | Operand folded into an ALU instruction | `FFMA R2, R2, c[0x3][0x1010], R3` | Address known at compile time | L0, about 2 cycles |
-| Uniform load into a uniform register | `ULDC UR4, c[0x0][...]` | Warp-uniform value reused by many instructions | L0, about 15 cycles |
+| Uniform load into a [[Uniform Registers and the Uniform Datapath\|uniform register]] | `ULDC UR4, c[0x0][...]` (`LDCU` on Blackwell) | Warp-uniform value reused by many instructions | L0, about 15 cycles |
 | Explicit load into a regular register | `LDC R16, c[0x0][0x210]` | Dynamic index, or the compiler's choice | L1 constant cache, about 25 cycles |
 
 A 2025 forum thread found that compiler-generated SASS uses constant-bank operands inside arithmetic instructions "up to and including sm_89", but loads them with `LDC` first on sm_90 and later ([njuffa, NVIDIA forums, Jul 2025](https://forums.developer.nvidia.com/t/does-every-access-to-constant-memory-require-an-ldc/339212)). The replies treat it as a compiler or design choice, not a documented change; one suggests the separate load works as a prefetch that can issue without stalling. Either way, counting `LDC` instructions in `cuobjdump -sass` output is a quick way to see how much constant traffic a kernel has.
@@ -379,3 +379,4 @@ Open problems:
 - [[ROCm and HIP]] — `__constant__` on AMD and the scalar data cache.
 - [[CUDA Memory Model and Atomics]] — Why read-only-per-kernel data needs no coherence.
 - [[Read-Only Data Cache and Load Cache Hints]] — The other read-only path, for per-thread indices, and cache hints.
+- [[Uniform Registers and the Uniform Datapath]] — Where `ULDC` and Blackwell's `LDCU` put warp-uniform constants.
