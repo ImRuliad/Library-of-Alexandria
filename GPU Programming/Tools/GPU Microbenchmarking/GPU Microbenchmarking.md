@@ -34,7 +34,7 @@ sources:
   - https://rocm.docs.amd.com/projects/HIP/en/latest/understand/hardware_implementation.html
   - https://src.rcs.uwaterloo.ca/xref/llvm-project/libc/benchmarks/gpu/timing/amdgpu/timing.h
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -477,6 +477,7 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 - [[ROCm and HIP]] — Porting microbenchmarks to AMD.
 - [[AMD MI300A and APU Programming]] — Measured AMD cache and memory behavior.
 - [[GPU Power, Thermals and Power Smoothing]] — Why cycles and seconds diverge.
+- [[GPU Energy Measurement and Telemetry]] — Power and energy as measured quantities, and why on-board sensors are too slow for single kernels.
 - [[GPU Memory Model Testing and Verification]] — A different kind of hardware probing: litmus tests for ordering, not speed.
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart, where measured instruction tables drive compiler cost models.
 - [[Multi-Die GPUs and Locality Domains]] — Near and far latencies on multi-die GPUs, and why the studies disagree.

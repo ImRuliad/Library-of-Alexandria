@@ -38,7 +38,7 @@ sources:
   - https://www.thonking.ai/p/strangely-matrix-multiplications
   - https://rocm.docs.amd.com/projects/amdsmi/en/latest/conceptual/gpu-violations.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -137,7 +137,7 @@ The software reasons (SW Power Cap, SW Thermal) are gentle and continuous. The h
 | **TMP** | Total Module Power: the whole module's draw, the quantity power smoothing regulates |
 | **EDPp** | A multiplier on the electrical design point peak, "meant for system administrators and cannot be configured via NVML or nvidia-smi" |
 
-**Sampling matters as much as the limit.** On A100 and H100, the default `nvidia-smi` power reading averages the last 25 ms every 100 ms, so "75% of the information is not being captured"; on GH200 the GPU reading covers 20 ms of each 100 ms. Readings were off by about ±5% (about ±30 W on a 700 W GPU), and naive single-run energy measurements erred "up to 70%" ([Yang, Adámek & Armour](https://arxiv.org/html/2312.02741v3)). Newer GPUs report both an instantaneous and a one-second average board power ([nvidia-smi docs](https://docs.nvidia.com/deploy/nvidia-smi)). Fleet operators see the same bias at rack scale: Meta found PSU readings "systematically overestimate true rack power consumption" and calibrated to the 70th percentile of PSU samples per minute ([Meta](https://arxiv.org/html/2605.24461)).
+**Sampling matters as much as the limit.** On A100 the `nvidia-smi` power reading averages the last 25 ms every 100 ms, so "75% of the information is not being captured"; on H100 the *instant* reading does the same, while the default and *average* readings are a 1 s running average; on GH200 the GPU reading covers 20 ms of each 100 ms. Readings were off by about ±5% (about ±30 W on a 700 W GPU), and naive single-run energy measurements erred "up to 70%" ([Yang, Adámek & Armour](https://arxiv.org/html/2312.02741v3)). [[GPU Energy Measurement and Telemetry]] covers how to measure energy despite this. Newer GPUs report both an instantaneous and a one-second average board power ([nvidia-smi docs](https://docs.nvidia.com/deploy/nvidia-smi)). Fleet operators see the same bias at rack scale: Meta found PSU readings "systematically overestimate true rack power consumption" and calibrated to the 70th percentile of PSU samples per minute ([Meta](https://arxiv.org/html/2605.24461)).
 
 ### Thermal Limits
 
@@ -382,7 +382,7 @@ Each comes as an accumulating counter, an active flag and a percentage of the sa
 | **Burn vs store** | Floors and burners waste energy; storage costs money and space | 10.5% energy overhead from a high floor ([arXiv 2508.14318](https://arxiv.org/html/2508.14318v1)) vs about $0.35/W for rack batteries ([EasyRider](https://arxiv.org/pdf/2604.15522)) |
 | **Smoothing wears out** | Hardware smoothing has a lifetime counter | Xid 164/165: when it runs out, swings return ([Xid Catalog](https://docs.nvidia.com/deploy/xid-errors/analyzing-xid-catalog.html)) |
 | **Repeatable vs realistic benchmarks** | Locked clocks give stable numbers; product power limits give real ones | Data values alone moved an A100 matmul 15% ([Horace He](https://www.thonking.ai/p/strangely-matrix-multiplications)); see [[Benchmarking GPU Kernels Correctly]] |
-| **Telemetry fidelity** | Cheap on-board sensors undersample and mis-scale | 25 ms of every 100 ms on A100/H100; ±5% error ([Yang et al.](https://arxiv.org/html/2312.02741v3)); PSU readings overestimate ([Meta](https://arxiv.org/html/2605.24461)) |
+| **Telemetry fidelity** | Cheap on-board sensors undersample and mis-scale | 25 ms of every 100 ms on A100 and on H100's instant reading; ±5% error ([Yang et al.](https://arxiv.org/html/2312.02741v3)); PSU readings overestimate ([Meta](https://arxiv.org/html/2605.24461)) |
 | **Provision for peak vs average** | Peak provisioning strands power; average provisioning needs smoothing and fast capping | Breakers trip on sustained overdraw within a minute at 40% ([Meta](https://arxiv.org/html/2605.24461)) |
 | **Thermal stragglers** | Hot GPUs clock lower and gate synchronous jobs | Diurnal 1% to 2% throughput swings on Llama 3 405B ([Llama 3](https://arxiv.org/pdf/2407.21783)) |
 | **Coordination across layers** | GPU, rack storage and site must share state of charge | No interoperable standard yet; the paper calls on OCP to build one ([arXiv 2508.14318](https://arxiv.org/html/2508.14318v1)) |
@@ -430,6 +430,7 @@ Open problems: training algorithms that are less synchronous so swings shrink at
 - [[Low-Precision Formats - FP8, FP4 and MX]] — Fewer bits per operation is also fewer watts per operation.
 - [[Roofline Model and Arithmetic Intensity]] — The model assumes a fixed clock; power limits move the compute roof.
 - [[Benchmarking GPU Kernels Correctly]] — Fixed frequency vs fixed power, and data-dependent power.
+- [[GPU Energy Measurement and Telemetry]] — Sensor windows, energy counters, boundaries and joules per token.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Nsight Compute locks clocks by default; Nsight Systems can sample GPU metrics over a run.
 - [[GPU Fault Tolerance in Production]] — Xids, DCGM watches and diagnostics, including the pulse test.
 - [[MIG and MPS - Sharing a GPU]] — MPS is how Firefly runs filler work beside a training job.
