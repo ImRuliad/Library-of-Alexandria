@@ -423,7 +423,7 @@ Three standard approaches:
 - **Context strings.** Analyze a callee separately for each of its last $k$ call sites (call-string sensitivity) or receiver objects (object sensitivity). Doop's benchmarks are exactly these variants: 1-call-site, 1-object, 2-call+1H and so on ([Bravenboer and Smaragdakis, OOPSLA 2009](https://inst.eecs.berkeley.edu/~cs294-260/sp24/papers/doop.pdf)).
 - **IFDS and IDE.** For problems whose fact set $D$ is finite and whose transfer functions distribute over union or intersection, Reps, Horwitz and Sagiv turn analysis into reachability on an *exploded supergraph*: one node per (program point, fact) pair, with call and return edges matched like parentheses so only *realizable* paths count. It covers reaching definitions, available expressions, live variables, and non-separable problems like possibly-uninitialized variables, "precisely in polynomial time" ([Wisconsin abstract](https://research.cs.wisc.edu/wpis/abstracts/popl95.abs.html)). Its successor IDE carries *environment transformers* on the edges, which handles problems like linear constant propagation ([Sagiv, Reps and Horwitz](https://core.ac.uk/display/102714518)).
 
-A path that enters `g` from one call site and leaves to another is not realizable; IFDS's matched-parenthesis reachability excludes it, which is where its precision over "merge all callers" comes from.
+A path that enters `g` from one call site and leaves to another is not realizable; IFDS's matched-parenthesis reachability excludes it, which is where its precision over "merge all callers" comes from. Its best-known application is security [[Taint Analysis]], where the facts are tainted access paths (FlowDroid, for example).
 
 ### Points-To and Alias Analysis
 
@@ -603,3 +603,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Control-Flow Analysis for Higher-Order Programs]] — Interprocedural analysis when call targets are themselves data: 0CFA as set constraints, pushdown call/return matching.
 - [[Typestate and Session Types]] — Clang's consumed analysis, a forward dataflow problem over unconsumed, consumed and unknown states.
 - [[Loop-Nesting Forests]] — The loop structure that decides iteration order and how fast a solver converges.
+- [[Taint Analysis]] — Sources, sinks and sanitizers as a gen/kill problem, and IFDS as its standard interprocedural solver.

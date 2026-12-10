@@ -401,7 +401,7 @@ The Linux kernel offers all three designs side by side as KASAN modes ([kernel d
 
 *MSan shadows every bit of memory and every SSA value with a "this bit is uninitialized" bit, propagates it through arithmetic and copies, and reports only when an uninitialized bit could change the program's behavior.*
 
-Copying uninitialized memory is legal and very common (struct padding, partially filled buffers), so reporting on every read would drown in false positives. MSan instead *propagates* the shadow, like a taint analysis, and checks only at a few sinks: a conditional branch, a pointer dereference, a call argument or return value (the default since `-fsanitize-memory-param-retval` became on by default), and data passed to some libc calls ([MSan docs](https://clang.llvm.org/docs/MemorySanitizer.html)).
+Copying uninitialized memory is legal and very common (struct padding, partially filled buffers), so reporting on every read would drown in false positives. MSan instead *propagates* the shadow, like a [[Taint Analysis|taint analysis]], and checks only at a few sinks: a conditional branch, a pointer dereference, a call argument or return value (the default since `-fsanitize-memory-param-retval` became on by default), and data passed to some libc calls ([MSan docs](https://clang.llvm.org/docs/MemorySanitizer.html)).
 
 Clang 18 IR for two small functions (`clang-18 -O1 -fsanitize=memory -S -emit-llvm`, metadata trimmed):
 

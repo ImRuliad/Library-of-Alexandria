@@ -405,6 +405,7 @@ Three trends stand out. First, the boundary approach won on cost: isolates and i
 - [[Closure Conversion and Defunctionalization]] — The free-variable analysis behind inferring what a closure captures.
 - [[Dataflow Analysis]] — Taint tracking is a dataflow problem; CaMeL does it dynamically.
 - [[Abstract Interpretation]] — The theory behind label lattices and static taint analysis.
+- [[Taint Analysis]] — Static source-to-sink tracking, including TaintP2X's treatment of LLM output as a taint source.
 - [[Software Fault Isolation]] — Isolation at the level of memory addresses; capability boundaries do the same for APIs.
 - [[WebAssembly]] — WASI's capability imports and the Component Model.
 - [[JIT Compilation]] — V8, the engine whose isolates Code Mode runs in.

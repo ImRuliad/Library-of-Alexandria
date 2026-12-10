@@ -69,7 +69,7 @@ updated: 2026-11-28
 
 ## ***TL;DR***
 ---
-*Whole-program analyses written in Datalog (points-to, call graphs, taint) take seconds to minutes from scratch, but an edit changes a handful of facts. Incremental Datalog keeps the derived facts and updates them after an edit; differential dataflow and DBSP are the two general engines that make this work even through recursion and deletion.*
+*Whole-program analyses written in Datalog (points-to, call graphs, [[Taint Analysis|taint]]) take seconds to minutes from scratch, but an edit changes a handful of facts. Incremental Datalog keeps the derived facts and updates them after an edit; differential dataflow and DBSP are the two general engines that make this work even through recursion and deletion.*
 
 - **Datalog is the natural input.** Many analyses are recursive set equations, and [[Dataflow Analysis]] and [[Pointer and Alias Analysis]] show them as Datalog rules (Doop, Soufflé). An edit to the program becomes an edit to the input relations (add or remove `Calls(f, g)`, `Assign(x, y)`), so "re-analyze after an edit" becomes "maintain a recursive view under insertions and deletions".
 - **Insertions are the easy half.** Semi-naive evaluation already derives only from *new* facts, so an inserted fact just restarts the fixed-point loop from that fact. **Deletions are the hard half,** because a fact may have other derivations, and in recursive rules a cycle of facts can appear to support itself.
@@ -433,3 +433,4 @@ Open problems:
 - [[Stream Processing]] — Streams, tables and DBSP from the streaming-systems side.
 - [[Materialized Views and Derived Data|Incremental View Maintenance]] — Planned in Distributed Systems: DBSP, differential dataflow and streaming databases.
 - [[Compiler Testing and Fuzzing]] — Differential testing, the natural check for incremental-versus-batch consistency.
+- [[Taint Analysis]] — The security analysis CodeQL's incremental pull-request scans keep current.
