@@ -286,3 +286,4 @@ Open problems:
 - [[Service Discovery]] — Health checks that remove capacity, stale endpoint caches, and the DynamoDB DNS record that went empty.
 - [[Health Checking and Capacity Floors]] — Panic thresholds, fail open and velocity limits that stop health checks from removing the whole fleet.
 - [[Safe Configuration Rollout]] — Staged config pushes, kill switches and fail-open defaults; the recovery herd after Google's 2025 Service Control crash.
+- [[Durable Execution]] — Retries and idempotency keys built into a workflow runtime, with every step's result journaled.

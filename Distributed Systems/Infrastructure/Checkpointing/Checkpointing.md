@@ -280,7 +280,7 @@ The numbers show what transparency costs. Llama 3.1 8B on one H100 (54 GB of GPU
 | Consensus logs | How long the replicated log grows; a snapshot replaces the prefix, and laggards get `InstallSnapshot` | [[Raft#Log Compaction and Snapshots|Raft]] |
 | Stream processing | How far sources rewind; barriers carry a consistent cut through the dataflow | [[Stream Processing#Checkpoints: Aligned and Unaligned|Stream Processing]] |
 | Table formats | How many commit files a reader replays; a Parquet checkpoint folds the log | [[Lakehouse Table Formats]] |
-| Durable workflows | Where a workflow resumes; each step's result is persisted | [[Durable Execution]] (planned) |
+| Durable workflows | Where a workflow resumes; each step's result is persisted | [[Durable Execution]] |
 
 ## ***Where It Is Now***
 ---

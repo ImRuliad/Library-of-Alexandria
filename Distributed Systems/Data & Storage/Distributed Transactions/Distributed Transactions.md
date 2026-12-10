@@ -323,3 +323,4 @@ Open problems worth tracking:
 - [[MVCC and Version Garbage Collection]] — Keeping snapshot versions, resolving stale locks before GC, and snapshot-too-old.
 - [[Lakehouse Table Formats]] — Optimistic single-table commits on object storage, and why multi-table transactions are still a catalog feature.
 - [[RDMA and Datacenter Transports]] — FaRM's optimistic commit built from one-sided RDMA writes, and FaSST's RPC-based alternative.
+- [[Durable Execution]] — Runtimes that run sagas as ordinary code and guarantee the compensations run after a crash.

@@ -471,3 +471,4 @@ On the producer side, the mirror problem (writing to the database and the queue 
 - [[Diskless Streaming]] — Logs built on object storage.
 - [[Zonal Isolation and Cell-Based Architecture]] — Per-cell queues as an isolation boundary.
 - [[MVCC and Version Garbage Collection]] — Dead tuples, the xmin horizon and why long transactions starve a Postgres queue.
+- [[Durable Execution]] — Workflow engines that dispatch steps through task queues and journal each result so a crashed process resumes where it stopped.

@@ -273,7 +273,7 @@ The price is availability: while a quorum of followers is unreachable, the objec
 - **Dapr.** Dapr 1.19 was released on October 22, 2026, with patch 1.19.2 on November 19 ([endoflife.ai](https://endoflife.ai/dapr/1.19)); the docs show v1.20 in preview. 1.19 fixed duplicate timer firing after an actor moves ([Dapr docs](https://docs.dapr.io/developing-applications/building-blocks/actors/_print/)). A Placement service that restarts or is briefly unreachable now "keeps the placement authority" when the Scheduler is in use ([placement docs](https://docs.dapr.io/concepts/dapr-services/placement/)).
 - **Durable Objects.** SQLite-backed objects are GA (April 2025) with 10 GB per object and point-in-time recovery over 30 days; SQLite storage billing began January 2026; since July 9, 2026 accounts without existing key-value-backed classes cannot create them, as Cloudflare moves to SQLite as the single backend ([release notes](https://developers.cloudflare.com/durable-objects/release-notes/index.md); [changelog](https://developers.cloudflare.com/changelog/post/2026-07-09-restrict-new-kv-backed-namespaces/)). Objects still do not move after creation ([[Locality-Aware Data Placement#Where It Is Now|Locality-Aware Data Placement]]).
 - **Akka.** Akka remains under BSL; the open-source line continues as Apache Pekko ([Pekko docs](https://pekko.apache.org/docs/pekko/1.1/typed/index-cluster.html)).
-- **Pattern spread.** "Virtual object" keyed single-writer state is now a feature of durable-execution engines (Restate) and workflow engines built on actors (Dapr Workflow), so many teams meet virtual actors without choosing an actor framework.
+- **Pattern spread.** "Virtual object" keyed single-writer state is now a feature of [[Durable Execution|durable-execution]] engines (Restate) and workflow engines built on actors (Dapr Workflow), so many teams meet virtual actors without choosing an actor framework.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -327,3 +327,4 @@ The price is availability: while a quorum of followers is unreachable, the objec
 - [[CAP and PACELC]] — Orleans' availability-first choice versus Durable Objects' consistency-first one.
 - [[Gray and Fail-Slow Failures]] — Slow silos that look dead and trigger duplicates.
 - [[Deterministic Simulation Testing]] — Finding handoff and duplicate-activation bugs before production.
+- [[Durable Execution]] — Restate Virtual Objects and Dapr Workflow combine keyed single-writer actors with a durable journal.
