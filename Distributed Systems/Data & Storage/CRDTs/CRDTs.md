@@ -296,3 +296,4 @@ Open problems worth tracking:
 - [[Distributed SQL]] — Multi-region databases that choose consensus instead.
 - [[Multi-Master Replication and Conflict Resolution]] — How multi-master databases resolve conflicts today, mostly by last-writer-wins, and where CRDT columns fit.
 - [[Byzantine Fault Tolerance]] — When peers may send malicious updates.
+- [[Probabilistic Sketches]] — HyperLogLog and theta merges are semilattice joins too; additive sketches like Count-Min are not idempotent.

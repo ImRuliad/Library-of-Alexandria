@@ -436,3 +436,4 @@ Open problems:
 - [[Streams as Lakehouse Tables]] — Topics as tables: Tableflow, Iceberg Topics, Ursa and Lakestream, and the commit-interval trade-off.
 - [[Database Branching and Zero-Copy Clones]] — lakeFS, Nessie and table branches pinning files.
 - [[Materialized Views and Derived Data]] — Incremental views built on row tracking and change feeds (Databricks Enzyme), and Iceberg-stored views (Redshift).
+- [[Probabilistic Sketches]] — Theta sketches as Puffin column statistics, and other mergeable summaries engines store in tables.

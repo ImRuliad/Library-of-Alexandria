@@ -384,3 +384,4 @@ The cause is that a join or aggregate receives the debit and the credit of one t
 - [[Incremental Computation]] — The general theory, including DBSP.
 - [[Incremental Datalog and Differential Dataflow]] — Recursive views: DRed, differential dataflow, DBSP.
 - [[Watermarks and Late Data]] — When a streaming view's window is final, and how late corrections reach it.
+- [[Probabilistic Sketches]] — Storing HLL, theta and KLL sketches as partial results so distinct counts and percentiles roll up.

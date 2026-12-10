@@ -471,4 +471,4 @@ A filter shipped to another node is a snapshot. Keys added at the source after i
 - [[Lakehouse Table Formats]] — Parquet and Iceberg file-level statistics and Bloom filters.
 - [[Databases on Object Storage]] — Where filter placement decides GET counts.
 - [[Write-Ahead Logging]] — The other half of an LSM's storage layout.
-- [[Probabilistic Sketches]] — Planned: HyperLogLog, Count-Min and other approximate summaries.
+- [[Probabilistic Sketches]] — HyperLogLog, theta, Count-Min and quantile sketches: the counting and percentile members of the family, and how they merge across nodes.

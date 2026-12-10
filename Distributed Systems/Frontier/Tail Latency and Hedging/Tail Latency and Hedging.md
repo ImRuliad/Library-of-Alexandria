@@ -381,7 +381,7 @@ Writes are harder but, as Dean and Barroso note, often more tail-tolerant alread
 
 - **Coordinated omission.** A load generator that waits for each response before sending the next stops sending during a stall, so the stall shows up as one slow sample instead of hundreds. Gil Tene named this in 2013 using a logging benchmark where calls that froze for about 536 ms each hid roughly 535 expected samples, making the published p99.99 far too low ([mechanical-sympathy](https://groups.google.com/g/mechanical-sympathy/c/icNZJejUHfE)). It is the measurement side of the open-versus-closed distinction in [[Queueing Theory for Systems#Open vs Closed Systems|Queueing Theory for Systems]].
 - **Measure end to end, for the calls users actually make.** Brooker's model (99% of calls at 10 ms, 1% at 100 ms) shows a 10-way fan-out hitting the slow mode about 10% of the time, and he recommends tracking high percentiles and end-to-end latency for common client paths rather than one summary statistic ([Brooker, 2021](https://brooker.co.za/blog/2021/04/19/latency/)).
-- **Merge distributions, not percentiles.** Per-host p99s can't be averaged into a fleet p99; keep histograms or quantile sketches (HdrHistogram, DDSketch) and merge those. Planned: [[Load Testing and Benchmarking]], [[Probabilistic Sketches]].
+- **Merge distributions, not percentiles.** Per-host p99s can't be averaged into a fleet p99; keep histograms or quantile sketches (HdrHistogram, DDSketch) and merge those. See [[Probabilistic Sketches]]; planned: [[Load Testing and Benchmarking]].
 
 ## ***Where It Is Now***
 ---
@@ -493,7 +493,7 @@ Open problems:
 - [[LLM Serving]] — The newest place where tails dominate.
 - [[Performance Isolation and Colocation]] — Planned: interference-driven tails.
 - [[Load Testing and Benchmarking]] — Planned: open-loop load and coordinated omission.
-- [[Probabilistic Sketches]] — Planned: quantile sketches for mergeable percentiles.
+- [[Probabilistic Sketches]] — Quantile sketches (KLL, t-digest, DDSketch, exponential histograms) for mergeable percentiles.
 - [[RDMA and Datacenter Transports]] — Microsecond fabrics and their tails; Homa's SRPT scheduling for short messages.
 - [[Fair LLM Serving]] — Per-token latency bounds for tenants sharing a batched LLM server.
 - [[Fault Injection and Chaos Engineering]] — Injecting slowness to test tail tolerance; FIS gray-failure scenarios and Xinda.

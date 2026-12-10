@@ -259,7 +259,7 @@ $$\text{goalCU} = \text{clamp}\big(\max(\text{cpuGoal},\ \text{memGoal},\ \text{
 
 - **CPU:** every 5 s, keep the one-minute load average at or below 90% of CPU capacity.
 - **Memory:** the vm-monitor checks PostgreSQL memory every 100 ms and aims to stay below 75% of RAM.
-- **Working set:** every 20 s, estimate the working set over windows of 1 to 60 minutes with a timestamped HyperLogLog, project it forward one interval, and size the cache to hold it within 75% of RAM.
+- **Working set:** every 20 s, estimate the working set over windows of 1 to 60 minutes with a timestamped HyperLogLog ([[Probabilistic Sketches]]), project it forward one interval, and size the cache to hold it within 75% of RAM.
 
 *Worked example.* A compute at 4 CU has a load average of 3.9 over the last minute (97% of 4), memory at 60% and a working set that fits. cpuGoal asks for about $3.9 / 0.9 \approx 4.3$, rounded up to the next allowed size; memGoal and cacheGoal are lower; the max picks CPU, and the agent asks the scheduler to grow the VM. Lakebase's own example shows a live resize from 4 to 8 CU (ibid.). The average production database on Neon changes size 32,016 times a month, about once every 81 seconds.
 
@@ -444,3 +444,4 @@ CockroachDB's switch is instructive: customers found RUs "opaque," so it moved t
 - [[MicroVMs and Sandboxing]] — VM-grade isolation for per-tenant compute (Operating Systems area).
 - [[Online Schema Change]] — Applying a schema change to production online once it has been tried on a branch.
 - [[Database Admission Control]] — How CockroachDB's per-node admission queues order tenants, priorities and background work.
+- [[Probabilistic Sketches]] — HyperLogLog and the other mergeable summaries behind working-set estimates.

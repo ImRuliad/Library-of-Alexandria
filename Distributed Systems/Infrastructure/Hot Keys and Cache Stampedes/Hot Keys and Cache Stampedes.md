@@ -175,7 +175,7 @@ timeline
 
 *You can't fix what you can't name, and counting every key exactly is too expensive. Systems use sampled, bounded-memory top-k counters.*
 
-- **Streaming top-k.** Space-Saving keeps a fixed number of counters and, when a new key arrives with no free counter, replaces the smallest counter's key and inherits its count. It finds the frequent keys with bounded error in fixed memory ([Metwally, Agrawal and El Abbadi, ICDT 2005](https://cse.hkust.edu.hk/~raywong/comp5331/References/EfficientComputationOfFrequentAndTop-kElementsInDataStreams.pdf)).
+- **Streaming top-k.** Space-Saving keeps a fixed number of counters and, when a new key arrives with no free counter, replaces the smallest counter's key and inherits its count. It finds the frequent keys with bounded error in fixed memory, and two summaries merge by adding counters (see [[Probabilistic Sketches]]) ([Metwally, Agrawal and El Abbadi, ICDT 2005](https://cse.hkust.edu.hk/~raywong/comp5331/References/EfficientComputationOfFrequentAndTop-kElementsInDataStreams.pdf)).
 - **Redis `HOTKEYS` (8.6, Feb 2026).** `HOTKEYS START METRICS 2 CPU NET COUNT 10` tracks, for a time window, the keys taking the largest share of CPU time and of network bytes. Metrics go into "a probabilistic data structure" from which you fetch the top K; `SAMPLE` lowers overhead at some cost in accuracy, `SLOTS` limits tracking to chosen hash slots, and only one tracking session runs at a time ([Redis docs](https://redis.io/docs/latest/commands/hotkeys/); [Redis, Feb 10 2026](https://redis.io/blog/announcing-redis-86-performance-improvements-streams/)). Measuring CPU and bytes, not just request counts, catches a key that's hot because it's huge.
 - **Inside storage engines.** DynamoDB detects "single-hot-item and sequentially accessed key ranges" and declines to split for them, since a split wouldn't help ([Elhemali et al., ATC 2022](https://usenix.org/system/files/atc22-elhemali.pdf)). Auto-sharders such as Dicer detect hot keys from per-key load reports ([[Auto-Sharding]]).
 
@@ -385,4 +385,5 @@ Open problems:
 - [[Global ID Generation]] — Sequential primary keys as a built-in hot range, and the key schemes that scatter them.
 - [[Caching and Invalidation]] — The freshness side: look-aside vs write-through, stale sets, invalidation markers, TAO and read-your-writes.
 - [[In-Network Computing]] — NetCache, OrbitCache and Pegasus: serving or steering hot keys from the top-of-rack switch.
+- [[Probabilistic Sketches]] — Count-Min and Space-Saving in depth: error bounds, sizing and merging across cache nodes.
 - [[KV Cache Serving as a Distributed Cache]] — Hot prefixes, cold-start herds and the metastable collapse of prefix caches in agent serving, in depth.

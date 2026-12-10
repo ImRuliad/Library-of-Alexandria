@@ -202,7 +202,7 @@ NetCache (Jin et al., SOSP 2017) is the reference design ([paper](https://www.cs
 | Count-Min sketch | 4 arrays x 64K 16-bit counters | Estimate how often uncached keys are asked for |
 | Bloom filter | 3 arrays x 256K bits | Report each newly hot key once, not on every packet |
 
-The sketch and filter are the same structures explained in [[Bloom and Range Filters]] and the planned [[Probabilistic Sketches]].
+The sketch and filter are the same structures explained in [[Bloom and Range Filters]] and [[Probabilistic Sketches]].
 
 **Coherence.** NetCache is write-through with invalidation. A `Put` to a cached key marks the switch copy invalid and goes to the server; the server writes, then pushes the new value back into the switch and blocks further writes to that key until the switch confirms. Reads never see a value older than the last acknowledged write. See [[Caching and Invalidation]] for how this compares with software caches.
 
@@ -401,7 +401,7 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — NCCL's use of NVLink SHARP.
 - [[Distributed Training]] — Why all-reduce bandwidth matters for training.
 - [[Bloom and Range Filters]] — The Bloom filter in NetCache's hot-key detector.
-- [[Probabilistic Sketches]] — Planned: Count-Min and friends, used by NetCache.
+- [[Probabilistic Sketches]] — Count-Min and heavy-hitter summaries, as used by NetCache.
 - [[Multi-Tenant Storage QoS]] — Gimbal, a SmartNIC storage switch, and per-tenant fairness.
 - [[Resource Fairness]] — Sharing scarce switch slots between tenants.
 - [[Gray and Fail-Slow Failures]] — Failures switch designs that assume fail-stop don't model.

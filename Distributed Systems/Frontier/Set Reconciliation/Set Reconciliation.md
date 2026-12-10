@@ -433,6 +433,6 @@ Meyer's requirement is that the fingerprint of a set is $f(x_1) \oplus f(x_2) \o
 - [[LSM Trees]] — Storage where tombstones and compaction complicate sketch-based repair.
 - [[Byzantine Fault Tolerance]] — Adversarial peers, the setting where fingerprint security matters.
 - [[Content-Addressed Storage]] — Planned: prolly trees and Merkle search trees.
-- [[Probabilistic Sketches]] — Planned: other mergeable summaries shipped between nodes.
+- [[Probabilistic Sketches]] — Other mergeable summaries shipped between nodes: HyperLogLog, theta, Count-Min, KLL, DDSketch.
 - [[Erasure-Coded Block Propagation]] — Planned: the other approach to fast block dissemination.
 - [[Tamper-Evident Logs and Auditing]] — Planned: Merkle logs used for verification rather than sync.
