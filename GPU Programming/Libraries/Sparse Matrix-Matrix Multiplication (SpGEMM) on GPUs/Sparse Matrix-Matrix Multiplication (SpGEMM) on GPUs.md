@@ -42,7 +42,7 @@ sources:
   - https://rocm.docs.amd.com/projects/hipfort/en/develop/doxygen/html/interfacehipfort__rocsparse_1_1rocsparse__spgemm.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -466,3 +466,4 @@ Read these speedups with care: each paper picks its own matrix set, GPU and base
 - [[Deterministic and Batch-Invariant Kernels]] — Atomic accumulation vs bit-stable results.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Links that hierarchy-aware distributed SpGEMM exploits.
 - [[ROCm and HIP]] — rocSPARSE on AMD GPUs.
+- [[GNN Message-Passing Kernels]] — SpMM and SDDMM as GNN aggregation and edge-score kernels.

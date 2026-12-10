@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/abs/2512.21967v1
   - https://arxiv.org/abs/2606.05081
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -403,3 +403,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling as a bounded frontier expansion, plus GPU feature stores (cuGraph-PyG, WholeGraph).
 - [[Dynamic and Streaming Graphs on GPUs]] — Hornet, faimGraph, slab-hash and packed-memory-array adjacency, plus incremental BFS, SSSP and PageRank.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — MIS, coloring and matching kernels, built on the same frontier and load-balancing machinery.
+- [[GNN Message-Passing Kernels]] — GNN aggregation and edge-score kernels, with the same degree-skew load balancing.

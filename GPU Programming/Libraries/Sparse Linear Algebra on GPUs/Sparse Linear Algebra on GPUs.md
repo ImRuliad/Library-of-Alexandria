@@ -39,7 +39,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -148,9 +148,9 @@ Three things to read off the table:
 | Operation | Definition | Typical use | Bound by |
 |---|---|---|---|
 | **SpMV** | $y = \alpha A x + \beta y$, $A$ sparse | [[Krylov Solvers on GPUs\|Krylov solvers]] (CG, GMRES), PageRank, power iteration | Bandwidth |
-| **SpMM** | $C = \alpha A B + \beta C$, $A$ sparse, $B$ dense (many columns) | GNN aggregation, block Krylov, pruned-weight layers | Bandwidth, rising toward compute as $B$ widens (each nonzero reused $n$ times) |
+| **SpMM** | $C = \alpha A B + \beta C$, $A$ sparse, $B$ dense (many columns) | [[GNN Message-Passing Kernels\|GNN aggregation]], block Krylov, pruned-weight layers | Bandwidth, rising toward compute as $B$ widens (each nonzero reused $n$ times) |
 | **SpGEMM** | $C = A B$, both sparse, output sparse | [[Algebraic Multigrid on GPUs\|Algebraic multigrid]] setup, graph algorithms (triangle counting, BFS frontiers; see [[Graph Analytics on GPUs]]) | Memory and output-size management |
-| **SDDMM** | $C = (A B^\top) \odot S$: compute dense dot products only where $S$ is nonzero | GNN edge scores, attention with a sparse mask | Like SpMM |
+| **SDDMM** | $C = (A B^\top) \odot S$: compute dense dot products only where $S$ is nonzero | [[GNN Message-Passing Kernels\|GNN edge scores]], attention with a sparse mask | Like SpMM |
 | **SpTRSV / SpSM** | Solve $L x = b$ with $L$ sparse triangular | Preconditioners (ILU, IC), direct-solver solve phase | Dependencies (latency) |
 
 ## ***How We Got Here***
@@ -469,3 +469,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Graph Neural Network Data Loading on GPUs]] — Neighbor sampling over CSR and the feature gathers that feed GNN SpMM.
 - [[Sparse Triangular Solve Kernels]] — SpTRSV in depth: level sets, sync-free counters, blocking, supernodes, SpSM and multi-GPU.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Coloring and independent sets on the sparsity graph, for parallel smoothers and AMG coarsening.
+- [[GNN Message-Passing Kernels]] — GNN aggregation as generalized SpMM and edge scores as SDDMM on power-law graphs, fused attention and relational layers.

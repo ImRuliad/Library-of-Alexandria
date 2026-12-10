@@ -39,7 +39,7 @@ sources:
   - https://developer.nvidia.com/blog/nvidia-blackwell-delivers-up-to-2-6x-higher-performance-in-mlperf-training-v5-0/
   - https://developer.nvidia.com/blog/nvidia-blackwell-tops-mlperf-training-6-0-with-industry-leading-scale-and-performance
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -287,7 +287,7 @@ With 8 GPUs, replicating a cache on each wastes 7/8 of the capacity. The multi-G
 When features exceed host memory (IGBH-Full is 2.77 TB), two directions:
 
 - **GPU-initiated storage reads.** GIDS builds on BaM so GPU threads submit NVMe reads themselves, hiding SSD latency with thread parallelism instead of OS page faults ([[GPUDirect RDMA and Storage]]). Its tricks: a **storage access accumulator** that lets sampling run ahead until enough requests are queued to saturate the SSDs, a **constant CPU buffer** of hot features (by weighted reverse PageRank) that pushes effective bandwidth past one SSD's limit, and **window buffering** that looks ahead 8 mini-batches so cache lines needed soon are not evicted (2.19× higher hit ratio). The graph structure, about 5% of the data, stays pinned in host memory for UVA sampling. Results on one A100: up to 582× over DGL's mmap loader on Samsung 980 Pro SSDs and 1.3–3.1× over plain BaM ([GIDS](https://www.vldb.org/pvldb/vol17/p1227-park.pdf)).
-- **Compressing features.** F²CGT quantizes features in two levels: log-uniform scalar quantization for seed nodes (to protect accuracy) and cosine-similarity vector quantization for the rest (aggregation hides their error), up to 128× compression with under 1% accuracy loss. Decompression is fused into the aggregation kernel, which frees memory for a larger cache; the compressed graph is small enough to replicate on every machine. It reports 1.23–2.56× over DGL, DUCATI and Legion on 8 GPUs and 3.58–71.46× on up to 32 GPUs ([F²CGT, PVLDB 2024](https://www.vldb.org/pvldb/vol17/p2854-gong.pdf); see [[GPU Data Compression]] and [[Low-Precision Formats - FP8, FP4 and MX]]).
+- **Compressing features.** F²CGT quantizes features in two levels: log-uniform scalar quantization for seed nodes (to protect accuracy) and cosine-similarity vector quantization for the rest (aggregation hides their error), up to 128× compression with under 1% accuracy loss. Decompression is fused into the [[GNN Message-Passing Kernels|aggregation kernel]], which frees memory for a larger cache; the compressed graph is small enough to replicate on every machine. It reports 1.23–2.56× over DGL, DUCATI and Legion on 8 GPUs and 3.58–71.46× on up to 32 GPUs ([F²CGT, PVLDB 2024](https://www.vldb.org/pvldb/vol17/p2854-gong.pdf); see [[GPU Data Compression]] and [[Low-Precision Formats - FP8, FP4 and MX]]).
 
 ### The Production Stack: PyG, cuGraph-PyG and WholeGraph
 
@@ -392,3 +392,4 @@ Trends worth naming:
 - [[Approximate Nearest Neighbor Search on GPUs]] — Another gather-dominated workload over large embedding tables.
 - [[Roofline Model and Arithmetic Intensity]] — Why a GNN step is bandwidth-bound.
 - [[Dynamic and Streaming Graphs on GPUs]] — Graphs that change between batches; streaming temporal GNN serving recomputes only nodes near new edges.
+- [[GNN Message-Passing Kernels]] — The SpMM and SDDMM kernels that consume each sampled mini-batch.
