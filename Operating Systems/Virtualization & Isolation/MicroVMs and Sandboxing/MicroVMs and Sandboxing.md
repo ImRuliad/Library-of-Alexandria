@@ -229,7 +229,7 @@ $$
 
 *Instead of booting, restore a VM from a saved image of its memory and device state; memory pages load lazily on first touch, so restore takes milliseconds.*
 
-- Firecracker saves guest memory and VMM state to files and restores from them, typically mapping memory from the file so untouched pages never load ([snapshot docs](https://raw.githubusercontent.com/firecracker-microvm/firecracker/main/docs/snapshotting/snapshot-support.md)).
+- Firecracker saves guest memory and VMM state to files and restores from them, typically mapping memory from the file so untouched pages never load ([snapshot docs](https://raw.githubusercontent.com/firecracker-microvm/firecracker/main/docs/snapshotting/snapshot-support.md)). It can instead hand page faults to an external handler through userfaultfd, so a platform can serve pages from its own store ([[userfaultfd and Post-Copy Live Migration]]).
 - **The uniqueness problem.** Two VMs restored from one snapshot share random-number-generator state, UUIDs and TLS session data, which can be catastrophic for cryptography. Brooker et al. analyse this ([arXiv 2021](https://arxiv.org/abs/2102.12892)); the fix is a virtual device (VMGenID, and VMClock in Linux 7.0) that tells the guest it was cloned so it can reseed.
 - **Agents.** Google reports AI agents idle 90–95% of the time, so GKE Pod Snapshots (GA May 2026) and Agent Substrate checkpoint idle sandboxes and restore them in under 500 ms ([Google](https://opensource.googleblog.com/2026/11/sandboxing-untrusted-ai-agents-at-scale.html); [InfoQ](https://infoq.com/news/2026/09/gke-pod-snapshots-benchmarks)).
 
@@ -381,3 +381,4 @@ From the [kernel docs](https://docs.kernel.org/userspace-api/seccomp_filter.html
 - [[Page Cache and Memory Reclaim]] — Reclaiming memory from idle guests.
 - [[Kernel Bypass Networking]] — virtio and device paths microVMs use for I/O.
 - [[Memory Hotplug and virtio-mem]] — Growing and shrinking guests with balloons and virtio-mem.
+- [[userfaultfd and Post-Copy Live Migration]] — Lazy snapshot restore through a user-space page-fault handler.

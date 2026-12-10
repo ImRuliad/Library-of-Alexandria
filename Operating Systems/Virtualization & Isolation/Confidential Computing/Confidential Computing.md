@@ -360,3 +360,4 @@ Intel's response to DDRop was "out of scope, but not out of mind," with no CVE; 
 - [[Integrity Measurement and IPE]] — IMA's runtime measurement list and Keylime, the attestation evidence after boot.
 - [[Memory Hotplug and virtio-mem]] — Accepting hotplugged memory in TDX and SEV-SNP guests.
 - [[Disk and File Encryption]] — Data at rest, the protection that comes before data in use.
+- [[userfaultfd and Post-Copy Live Migration]] — Why guest_memfd needs new hooks for post-copy migration.

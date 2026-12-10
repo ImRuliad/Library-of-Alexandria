@@ -312,7 +312,7 @@ QEMU began in 2005 as a portable emulator with its own dynamic binary translator
 
 *Because a VM's whole state is memory plus a few registers and device states, it can be moved between hosts while running.*
 
-Pre-copy migration copies memory while the guest runs, re-copies pages it dirtied, and repeats until the remaining set is small; then it pauses briefly, copies the rest and resumes on the target. The 2005 Xen implementation reached downtime "as low as 60ms" ([Clark et al., NSDI 2005](https://www.usenix.org/legacy/events/nsdi05/tech/clark.html)). It's how clouds patch hosts without rebooting customers. It works badly with passthrough devices, whose state lives in hardware the VMM can't read.
+Pre-copy migration copies memory while the guest runs, re-copies pages it dirtied, and repeats until the remaining set is small; then it pauses briefly, copies the rest and resumes on the target. The 2005 Xen implementation reached downtime "as low as 60ms" ([Clark et al., NSDI 2005](https://www.usenix.org/legacy/events/nsdi05/tech/clark.html)). It's how clouds patch hosts without rebooting customers. It works badly with passthrough devices, whose state lives in hardware the VMM can't read. Post-copy, which resumes the guest on the target first and fetches pages on demand through userfaultfd, is covered in [[userfaultfd and Post-Copy Live Migration]].
 
 ## ***Where It Is Now***
 ---
@@ -417,3 +417,4 @@ Recent changes:
 - [[Cluster Scheduling]] — Placing VMs and containers across a fleet.
 - [[GPU Cluster Infrastructure]] — GPUs passed through to VMs in AI clouds.
 - [[Memory Hotplug and virtio-mem]] — Resizing guest memory: balloons, DIMM hotplug and virtio-mem.
+- [[userfaultfd and Post-Copy Live Migration]] — Post-copy migration and demand-paged guest memory.
