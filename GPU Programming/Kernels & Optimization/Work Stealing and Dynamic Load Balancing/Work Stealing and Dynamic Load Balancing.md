@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -91,7 +91,7 @@ Most of the vault's kernels assume every thread does the same work: a GEMM tile,
 | Causal or local attention ([[FlashAttention]]) | Later query tiles see more keys | Blocks across SMs |
 | LLM decode batches ([[LLM Serving]]) | KV length per request | Blocks across SMs |
 | [[Mixture of Experts]] | Tokens routed to each expert | Grouped GEMM tiles, SMs, GPUs |
-| Recursive or generated work (subdivision, octrees, search) | Work created at runtime | Everything; total work is unknown up front ([[CUDA Dynamic Parallelism and Device Graph Launch]] covers launching it from the device) |
+| Recursive or generated work (subdivision, octrees, search) | Work created at runtime | Everything; total work is unknown up front ([[CUDA Dynamic Parallelism and Device Graph Launch]] covers launching it from the device, [[Recursive and Adaptive Algorithms on GPUs]] the algorithms) |
 | "Uniform" work on real hardware | L2 hits and misses, clock and contention jitter | SMs, at large scale |
 
 The last row matters more than it looks. Hazy Research's tensor-parallel Llama-70B megakernel ran nearly identical schedules on its GPUs and still saw runtime spread, which they blamed on jitter, and a dynamic queue recovered 14.2% at batch 8192 ([Hazy Research, Sep 2025](https://hazyresearch.stanford.edu/blog/2025-09-28-tp-llama-main)). Colfax saw the same effect inside one B200 GEMM: with a hardware dynamic scheduler, SMs completed between 54 and 59 tiles of a nominally uniform problem ([Colfax, May 2026](https://research.colfax-intl.com/dynamic-persistent-tile-scheduling-with-cluster-launch-control-clc-on-nvidia-blackwell-gpus/)).
@@ -460,3 +460,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Task-Based Runtimes for Dense Linear Algebra]] — Host-side work stealing and HEFT scheduling of tile tasks across CPUs and GPUs.
 - [[GPU-Resident Task Schedulers]] — Dependency-driven task DAGs on the device: trigger-ready queues, joins and event tensors.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring itself, one of the Atos workloads.
+- [[Recursive and Adaptive Algorithms on GPUs]] — Quicksort, tree builds, adaptive integration and AMR: the main sources of generated work.

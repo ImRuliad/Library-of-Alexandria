@@ -75,7 +75,7 @@ Many algorithms generate work as they go:
 
 | Pattern | What appears at runtime | Example |
 |---|---|---|
-| Recursion | Subproblems whose sizes depend on the data | Quicksort partitions, quadtree subdivision |
+| Recursion | Subproblems whose sizes depend on the data | Quicksort partitions, quadtree subdivision ([[Recursive and Adaptive Algorithms on GPUs]]) |
 | Adaptive refinement | Regions that need a finer grid | The GK110 whitepaper's simulation that "zooms in" on areas of interest ([NVIDIA GK110/GK210 whitepaper](https://techpowerup.com/gpu-specs/docs/nvidia-gk110-210-compute-architecture.pdf)) |
 | Irregular nested loops | Inner loops whose trip counts vary wildly | High-degree vertices in [[Graph Analytics on GPUs]], long rows in [[Sparse Linear Algebra on GPUs]] |
 | Data-dependent pipelines | Which kernel or graph runs next | A scheduler choosing a decompression or inference graph per input |
@@ -408,3 +408,4 @@ Open problems:
 - [[GPU-Resident Task Schedulers]] — In-kernel task queues and dependency counters, the usual alternative to device-side launch for small tasks.
 - [[LLM Serving Frontend Overheads on the Host]] — Why serving systems want the host out of the decode loop at all.
 - [[GPU-Resident Control Loops]] — Whole serving and sensor loops kept on the GPU: WHILE nodes vs tail relaunch vs persistent schedulers, and Blink's 120 plus 1 trick.
+- [[Recursive and Adaptive Algorithms on GPUs]] — Explicit stacks, level-synchronous expansion and non-recursive tree builds, the usual alternatives to recursive child grids.

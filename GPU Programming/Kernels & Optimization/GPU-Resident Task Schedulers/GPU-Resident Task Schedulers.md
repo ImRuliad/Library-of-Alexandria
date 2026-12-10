@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://arxiv.org/pdf/2604.07609
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -419,3 +419,4 @@ Open problems:
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring, one of the Atos workloads.
 - [[LLM Serving Frontend Overheads on the Host]] — The host-side serving work that GPU-resident schedulers such as Blink take off the CPU.
 - [[GPU-Resident Control Loops]] — The loop around the scheduler: noticing input, launching work and repeating without the host.
+- [[Recursive and Adaptive Algorithms on GPUs]] — When recursion needs a scheduler at all, and the stack and breadth-first alternatives.

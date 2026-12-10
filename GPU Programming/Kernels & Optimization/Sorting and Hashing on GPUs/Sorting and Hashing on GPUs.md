@@ -51,7 +51,7 @@ sources:
   - https://github.com/nvidia/cccl
   - https://insidehpc.com/2022/03/omnisci-rebrands-as-heavy-ai/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-10
 ---
 
 ## Table Of Contents
@@ -486,3 +486,4 @@ Open problems:
 - [[Distributed GPU Shuffles]] — Hash and radix partitioning across GPUs before a distributed join.
 - [[Dynamic and Streaming Graphs on GPUs]] — One slab hash per vertex as a dynamic adjacency list, and radix-sorted update batches.
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — HierarchicalKV and zero-collision hash tables as recommender embedding storage; deduplicating IDs before sparse updates.
+- [[Recursive and Adaptive Algorithms on GPUs]] — GPU-Quicksort's breadth-then-depth design and Morton-sorted tree construction.
