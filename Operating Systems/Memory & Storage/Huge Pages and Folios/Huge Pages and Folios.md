@@ -235,7 +235,7 @@ flowchart TD
 
 **Split.** A huge page has to break when an operation covers only part of it: `munmap()` or `mprotect()` of half the range, a partial `madvise(MADV_DONTNEED)`, swap without PMD swap support, or migration to a node without a free huge page. Splitting the **mapping** (PMD to 512 PTEs) is cheap and keeps the folio; splitting the **folio** frees its parts individually. Partly unmapped folios go on a **deferred split queue** and are split later by a shrinker, so `munmap()` stays fast.
 
-**The underused-THP shrinker.** Meta runs production with `madvise` because `always` put huge pages into sparse memory and caused early OOM kills. Usama Arif's change adds every new THP to that queue; under reclaim, a THP whose zero-filled subpages exceed `max_ptes_none` is split and its zero pages remapped to the shared zero page ([cover letter](https://lkml.rescloud.iu.edu/2408.3/08646.html)). With `max_ptes_none = 409`, a THP is split once more than $409/512 \approx 80\%$ of it is zeroes:
+**The underused-THP shrinker.** Meta runs production with `madvise` because `always` put huge pages into sparse memory and caused early OOM kills (see [[OOM Handling and Pressure Stall Information]]). Usama Arif's change adds every new THP to that queue; under reclaim, a THP whose zero-filled subpages exceed `max_ptes_none` is split and its zero pages remapped to the shared zero page ([cover letter](https://lkml.rescloud.iu.edu/2408.3/08646.html)). With `max_ptes_none = 409`, a THP is split once more than $409/512 \approx 80\%$ of it is zeroes:
 
 | Meta CPU-bound workload, 2 hours | Throughput vs `madvise` | Memory |
 |---|---|---|
@@ -403,3 +403,4 @@ A huge page is only possible if 512 (or 262,144) adjacent frames are free at onc
 - [[Kernel Bypass Networking]]: hugetlbfs-backed packet buffer pools.
 - [[NVMe and User-Space Storage]]: pinned, hugepage-backed DMA buffers.
 - [[Processes and Threads]]: `fork()` and copy-on-write, where huge pages amplify copies.
+- [[OOM Handling and Pressure Stall Information]]: OOM kills and memory pressure that THP bloat can cause.

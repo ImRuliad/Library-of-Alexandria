@@ -155,7 +155,7 @@ A signal is **generated** (by `kill()`, by the kernel after a fault, by the term
 | Signal | Default action | Typical source |
 |---|---|---|
 | `SIGINT` (2) | Terminate | Ctrl-C from the terminal |
-| `SIGKILL` (9) | Terminate; cannot be caught, blocked or ignored | `kill -9`, the OOM killer |
+| `SIGKILL` (9) | Terminate; cannot be caught, blocked or ignored | `kill -9`, the OOM killer (see [[OOM Handling and Pressure Stall Information]]) |
 | `SIGSEGV` (11) | Core dump | Invalid memory access ([[Interrupts and Exceptions]]) |
 | `SIGPIPE` (13) | Terminate | Writing to a pipe with no reader |
 | `SIGTERM` (15) | Terminate | Polite shutdown request |
@@ -376,4 +376,5 @@ Open problems:
 - [[Rust in the Linux Kernel]] — Rust Binder and bus1.
 - [[Kernel Security Hardening]] — Sigreturn-oriented programming and shadow stacks.
 - [[Boot Process]] — PID 1's special signal semantics and orphan reaping.
+- [[OOM Handling and Pressure Stall Information]] — Kernel and user-space OOM killers, `SIGKILL` and `process_mrelease()`.
 - [[Kernel Bypass Networking]] — Shared-memory rings taken to their extreme for network I/O.

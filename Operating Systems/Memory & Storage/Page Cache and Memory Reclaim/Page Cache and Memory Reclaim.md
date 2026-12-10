@@ -142,7 +142,7 @@ flowchart LR
 |---|---|---|
 | **kswapd** (one kernel thread per [[NUMA]] node) | Free memory falls below a low watermark | Background; the program doesn't wait |
 | **Direct reclaim** | An allocation finds too little free memory | The allocating task does reclaim itself and stalls |
-| **OOM killer** | Reclaim cannot free enough | A process is killed ([OSTEP](https://www.ece.villanova.edu/~rperry/os/ostep/Chapters/22-vm-beyondphys-policy.pdf)) |
+| **OOM killer** | Reclaim cannot free enough | A process is killed; see [[OOM Handling and Pressure Stall Information]] ([OSTEP](https://www.ece.villanova.edu/~rperry/os/ostep/Chapters/22-vm-beyondphys-policy.pdf)) |
 
 Reclaim runs per **lruvec** (a node, or a memory cgroup within it; see [[Containers, Namespaces and cgroups]]), so a container can be squeezed back to its limit without touching others. Android shows how tight the budget can be: HONOR's phones must fit reclaim into 8.3 ms to avoid dropped frames at 120 fps ([LWN](https://lwn.net/Articles/1072866/)).
 
@@ -232,5 +232,6 @@ Open problems:
 - [[File Systems]]: writeback and how dirty folios reach storage.
 - [[io_uring]]: asynchronous I/O, including uncached buffered I/O.
 - [[Containers, Namespaces and cgroups]]: per-cgroup memory limits and reclaim.
+- [[OOM Handling and Pressure Stall Information]]: what happens when reclaim fails, and PSI's measure of reclaim stalls.
 - [[CXL and Memory Tiering]]: demotion instead of eviction.
 - [[Read-Copy-Update (RCU)]]: lockless page-cache lookups.

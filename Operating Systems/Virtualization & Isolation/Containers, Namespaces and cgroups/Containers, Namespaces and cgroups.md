@@ -181,7 +181,7 @@ The main knobs:
 | io | `io.max` / `io.weight` | Bandwidth/IOPS caps per device; relative share |
 | pids | `pids.max` | Cap on processes; `fork()` beyond it fails with `EAGAIN` |
 | cpuset | `cpuset.cpus` | Which CPUs (and [[NUMA]] nodes) it may use |
-| (all) | `cpu/memory/io.pressure` | Pressure stall information: how long tasks waited |
+| (all) | `cpu/memory/io.pressure` | Pressure stall information: how long tasks waited (see [[OOM Handling and Pressure Stall Information]]) |
 
 Memory protection and reclaim interact with the kernel's [[Page Cache and Memory Reclaim]]; CPU weight and quota are enforced by the [[CPU Scheduling|scheduler]].
 
@@ -404,6 +404,7 @@ The common mitigation in every case: user namespaces, non-root container process
 - [[System Calls and the User-Kernel Boundary]] — The shared-kernel interface seccomp filters.
 - [[CPU Scheduling]] — How `cpu.weight` and `cpu.max` are enforced.
 - [[Page Cache and Memory Reclaim]] — What `memory.low`, `memory.high` and `memory.max` steer.
+- [[OOM Handling and Pressure Stall Information]] — memcg OOM kills, `memory.oom.group`, PSI and systemd-oomd.
 - [[Memory Allocators]] — Kernel memory charged to cgroups.
 - [[File Systems]] — overlayfs, mount trees and the VFS.
 - [[eBPF]] — The BPF machinery behind seccomp filters and container networking.

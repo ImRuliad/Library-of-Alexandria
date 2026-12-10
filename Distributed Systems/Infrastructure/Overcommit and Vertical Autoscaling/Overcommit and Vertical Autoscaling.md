@@ -275,7 +275,7 @@ $$\text{slack} = \frac{\text{target} - \text{latency}}{\text{target}}$$
 - **Content-based page sharing.** Pages are hashed and identical ones mapped copy-on-write to one machine page; ten Windows NT VMs shared 42.9% of their memory in production.
 - **Idle memory tax.** Shares-based allocation charges idle memory more (75% by default), so a VM that hoards memory it doesn't touch loses it first.
 
-**TMO at Meta (2022)** ([Weiner et al.](https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22.pdf)). The kernel's Pressure Stall Information (PSI) reports "the proportion of compute potential that is unproductive due to resource stalls." A user-space agent, Senpai, runs about every six seconds and asks the kernel to reclaim from each container:
+**TMO at Meta (2022)** ([Weiner et al.](https://www.pdl.cmu.edu/PDL-FTP/NVM/tmo_asplos22.pdf)). The kernel's Pressure Stall Information (PSI, see [[OOM Handling and Pressure Stall Information]]) reports "the proportion of compute potential that is unproductive due to resource stalls." A user-space agent, Senpai, runs about every six seconds and asks the kernel to reclaim from each container:
 
 $$\text{reclaim} = \text{mem} \times r \times \max\!\Big(0,\ 1 - \frac{\text{PSI}_{\text{some}}}{\text{PSI}_{\text{threshold}}}\Big)$$
 
@@ -425,6 +425,7 @@ Open problems worth tracking:
 - [[Horizontal Autoscaling]] — Planned: HPA, KEDA, predictive scaling and node autoscalers.
 - [[Containers, Namespaces and cgroups]] — The cgroup controls (`cpu.max`, `memory.high`, `memory.reclaim`) that enforce all of this.
 - [[Page Cache and Memory Reclaim]] — How the kernel picks pages to reclaim, swap and refaults.
+- [[OOM Handling and Pressure Stall Information]] — The OOM killer, memcg OOM, PSI and systemd-oomd beneath these controllers.
 - [[Virtual Memory and Paging]] — Linux's own memory overcommit modes.
 - [[Virtualization and Hypervisors]] — Ballooning and page sharing in context.
 - [[CXL and Memory Tiering]] — Slower, cheaper memory tiers below RAM.
