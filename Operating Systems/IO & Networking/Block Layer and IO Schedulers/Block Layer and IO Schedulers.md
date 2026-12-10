@@ -259,3 +259,4 @@ Open problems:
 - [[Locks and Synchronization]]: why one queue lock capped a whole machine.
 - [[Flash and Log-Structured File Systems]]: what the device does with the writes after the block layer lets go.
 - [[Kernel Architectures]]: the VFS-to-driver path in a monolithic kernel.
+- [[Disk and File Encryption]]: dm-crypt as a device-mapper target and blk-crypto inline encryption on bios.

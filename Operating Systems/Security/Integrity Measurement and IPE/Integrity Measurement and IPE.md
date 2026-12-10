@@ -410,3 +410,4 @@ The agent never decides anything; it only forwards signed evidence. In a 2025 st
 - [[Executable Loading and Dynamic Linking]] — The exec and mmap paths that `BPRM_CHECK`, `MMAP_CHECK` and IPE's `EXECUTE` cover.
 - [[End-to-End Data Integrity]] — Checksums against corruption in distributed storage, the non-adversarial cousin of this note.
 - [[Image-Based and Immutable OS Updates]] — A/B, OSTree, composefs and bootc: the update schemes that produce the sealed images this note verifies.
+- [[Disk and File Encryption]] — Confidentiality for the same storage these tools protect from tampering.

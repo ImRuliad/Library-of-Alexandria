@@ -254,3 +254,4 @@ Open problems:
 - [[Copy-on-Write File Systems]]: ZFS, Btrfs and bcachefs in depth.
 - [[Flash and Log-Structured File Systems]]: FTLs, F2FS and zoned storage.
 - [[Integrity Measurement and IPE]]: fs-verity, dm-verity and IMA's xattrs for sealing files and file systems.
+- [[Disk and File Encryption]]: fscrypt per-directory encryption in ext4, f2fs and UBIFS.

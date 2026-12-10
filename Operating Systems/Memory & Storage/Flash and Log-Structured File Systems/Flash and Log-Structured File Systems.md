@@ -276,3 +276,4 @@ Open problems:
 - [[Page Cache and Memory Reclaim]]: writeback, which shapes how much a log can batch.
 - [[LSM Trees]]: the same log-and-compact idea in databases, with the same amplification math.
 - [[Memory Allocators]]: segment cleaning is garbage collection for disk space.
+- [[Disk and File Encryption]]: fscrypt and inline encryption on f2fs phones; crypto-erase for SSDs that keep stale copies.

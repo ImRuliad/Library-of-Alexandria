@@ -84,7 +84,7 @@ updated: 2026-11-26
 
 ## ***The Problem***
 ---
-*Data is encrypted at rest and in transit, but it has to be decrypted to compute on it. In a cloud, that means trusting the provider's whole host software stack. Confidential computing aims to take the host out of the trusted computing base.*
+*Data is [[Disk and File Encryption|encrypted at rest]] and in transit, but it has to be decrypted to compute on it. In a cloud, that means trusting the provider's whole host software stack. Confidential computing aims to take the host out of the trusted computing base.*
 
 In a normal [[Virtualization and Hypervisors|KVM]] cloud, the hypervisor can read any guest page, change register state, inject interrupts and rewrite the guest's disk. Each of these is trusted, alongside every host-kernel bug, every admin with root, and anyone who compels the provider.
 
@@ -359,3 +359,4 @@ Intel's response to DDRop was "out of scope, but not out of mind," with no CVE; 
 - [[Cryptography]] — AES-XTS, ECDSA signatures and post-quantum quotes.
 - [[Integrity Measurement and IPE]] — IMA's runtime measurement list and Keylime, the attestation evidence after boot.
 - [[Memory Hotplug and virtio-mem]] — Accepting hotplugged memory in TDX and SEV-SNP guests.
+- [[Disk and File Encryption]] — Data at rest, the protection that comes before data in use.
