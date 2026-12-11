@@ -47,7 +47,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-bugs/2026-January/137242.html
   - https://lists.infradead.org/pipermail/linux-riscv/2022-July/017350.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -147,6 +147,8 @@ $$
 | **By value on the stack** | Caller copies the bytes into the outgoing argument area | SysV MEMORY-class arguments (LLVM's `byval`) |
 | **By hidden reference** | Caller makes a copy in its own frame and passes a pointer to it | Windows x64 for sizes other than 1/2/4/8 bytes; AArch64 and RISC-V for large composites |
 | **By hidden return pointer** | For results: caller allocates space and passes its address as an extra first argument (`sret`) | All four ABIs below, for large returns |
+
+The hidden return pointer assumes the caller knows the result's size before the call; what languages do when it doesn't, and how copy elision builds straight into that slot, is in [[Unsized Return Values and In-Place Initialization]].
 
 The hidden-reference and on-stack strategies look similar but differ in who can see the copy: a pointer argument means the callee's parameter lives in the caller's frame, which matters for C++ destructors and for [[Escape Analysis]].
 
@@ -542,3 +544,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Data Layout Optimization]] — Field reordering, splitting and peeling, and why ABI-visible layouts block them.
 - [[Virtual and Interface Dispatch]] — Itanium vtable components, thunks and relative vtables.
 - [[Swift Witness Tables and Resilience]] — Library evolution in depth: resilient structs, default witness tables and runtime-instantiated conformances.
+- [[Unsized Return Values and In-Place Initialization]] — `sret` and copy elision, and returning values whose size the caller can't know.

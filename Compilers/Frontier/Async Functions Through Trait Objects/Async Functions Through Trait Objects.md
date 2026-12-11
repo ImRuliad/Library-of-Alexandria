@@ -421,7 +421,7 @@ flowchart LR
 | Swift-style size in the vtable | one allocation, size read at run time | n/a | depends on the allocator | n/a |
 
 - **Implicit versus explicit boxing.** Auto-boxing on coercion to `dyn` is the most ergonomic and the least Rust-like; Holk notes it would be the first place the language introduced a heap allocation implicitly. The goal chooses explicit, which means every `dyn` call site carries a marker.
-- **The calling convention.** Returning an unsized value means the caller can't preallocate; either the callee gets an allocator callback, or the vtable exposes the future's size and alignment. The second also lets a caller reuse one buffer across calls. Neither is prototyped yet.
+- **The calling convention.** Returning an unsized value means the caller can't preallocate; either the callee gets an allocator callback, or the vtable exposes the future's size and alignment. The second also lets a caller reuse one buffer across calls. Neither is prototyped yet; [[Unsized Return Values and In-Place Initialization]] compares both with Ada's, Swift's and C++'s answers.
 - **No-std and kernels.** Boxing rules out allocator-free targets, which is where the "Box box box" post says `async-trait`'s approach fails. Inline storage of a fixed `N` bytes works only if the caller can bound the future's size, and a too-small buffer must fail somewhere sensible. The `dyn*` idea (small futures stored in the pointer word) is gone with `dyn*`.
 - **`dyn Trait` no longer implementing `Trait`.** If only some methods are callable through `dyn`, `dyn Trait: Trait` can't hold in general, so generic code taking `T: Trait` won't accept `&dyn Trait` without a wrapper, as part 9 already noted with its `BoxingAsyncIterator`.
 - **Per-call cost.** Even with the feature, each `dyn` call is an allocation plus two layers of indirect calls (method vtable, then `poll` through the future's vtable). [[Existential Specialization]] and devirtualization can remove some when the type is provable; nothing removes it in a genuinely open plug-in system.
@@ -478,6 +478,7 @@ flowchart LR
 - [[Virtual and Interface Dispatch]] — Vtable layouts and fat pointers; a `dyn` async call goes through two of them.
 - [[Swift Witness Tables and Resilience]] — How Swift's witness tables carry entries whose sizes are only known at run time.
 - [[Calling Conventions and ABIs]] — How returned values are passed, and why an unsized return needs a new convention.
+- [[Unsized Return Values and In-Place Initialization]] — Two-phase returns, initializers and `.box`: the designs for handing back a value whose size only the callee knows.
 - [[Monomorphization]] — Why the static path costs nothing and grows code size.
 - [[Existential Specialization]] — Recovering the concrete type behind `dyn` and deleting the box.
 - [[Enum Dispatch]] — The closed-world alternative when the set of implementations is known.
