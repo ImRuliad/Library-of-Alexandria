@@ -7,6 +7,8 @@ tags:
   - low-precision
 status: draft
 sources:
+  - https://arxiv.org/html/2512.07004v3
+  - https://arxiv.org/html/2511.10909v1
   - https://developer.nvidia.com/blog/programming-tensor-cores-cuda-9
   - https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf
   - https://www.nvidia.com/en-us/data-center/h100/
@@ -23,7 +25,7 @@ sources:
   - https://en.wikipedia.org/wiki/Rubin_(microarchitecture)
   - https://rocm.blogs.amd.com/software-tools-optimization/matrix-cores-cdna/README.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -311,7 +313,7 @@ $$
 
 NVFP4's smaller blocks and finer-grained scales track the data more closely, which is why it is the format NVIDIA leads with. The scale factors themselves are copied into TMEM with `tcgen05.cp` and read by the MMA ([MLC book](https://mlc.ai/modern-gpu-programming-for-mlsys/chapter_tensor_cores/index.html)). CUTLASS lists the FP4 kinds at 4x Hopper's per-type throughput and the others at 2x.
 
-Accumulation precision is the hidden catch. DeepSeek found that FP8 GEMM accumulation on H800 Tensor Cores keeps only about 14 bits, giving nearly 2% maximum relative error at $K = 4096$, so DeepSeek-V3 copies partial sums out to FP32 on the CUDA cores every 128 elements (every 4 `wgmma`s) ([DeepSeek-AI, 2024](https://arxiv.org/abs/2412.19437)). Block-scaled Blackwell instructions always accumulate in FP32.
+Accumulation precision is the hidden catch. DeepSeek found that FP8 GEMM accumulation on H800 Tensor Cores keeps only about 14 bits, giving nearly 2% maximum relative error at $K = 4096$, so DeepSeek-V3 copies partial sums out to FP32 on the CUDA cores every 128 elements (every 4 `wgmma`s) ([DeepSeek-AI, 2024](https://arxiv.org/abs/2412.19437)). On Blackwell, `tcgen05` FP8 and MXFP8 keep 25 fractional bits per instruction (FP32 has 23), still truncated rather than rounded, so the workaround is no longer needed for width ([Khattak & Mikaitis](https://arxiv.org/html/2512.07004v3); [MMA-Sim](https://arxiv.org/html/2511.10909v1); see [[Tensor Core Accumulation Numerics]]).
 
 ## ***Where It Is Now***
 ---
@@ -402,3 +404,4 @@ Open problems:
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP64-accurate linear solves from a low-precision Tensor Core LU plus FP64 refinement, and HPL-MxP.
 - [[Stochastic Rounding on GPUs]] — How gradients are rounded into the FP4 and FP8 operands Tensor Cores consume.
 - [[Rounding-Error Analysis for GPU Kernels]] — Error bounds for mixed-precision MMA, input rounding vs accumulation, and FP8 promotion worked.
+- [[Tensor Core Accumulation Numerics]] — What happens inside the MMA's sum: block size, alignment width and truncation per generation.

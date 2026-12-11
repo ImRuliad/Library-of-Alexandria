@@ -382,3 +382,4 @@ The fusion paper makes the overhead problem concrete: "scale computation, operan
 - [[Multi-GPU Communication - NVLink and NCCL]] — The collectives that low-bit dispatch and combine shrink.
 - [[Random Number Generation on GPUs]] — Where the random bits for stochastic rounding and Hadamard signs come from.
 - [[Stochastic Rounding on GPUs]] — The GPU side of SR: Blackwell's `.rs` converts, random-bit counts and software emulation.
+- [[Tensor Core Accumulation Numerics]] — The GPU side of FP8 accumulation: 13-bit Hopper accumulators, promotion, Blackwell's wider path.

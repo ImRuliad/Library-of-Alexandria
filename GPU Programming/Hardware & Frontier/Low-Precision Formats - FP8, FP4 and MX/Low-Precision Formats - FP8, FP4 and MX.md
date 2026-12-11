@@ -10,6 +10,7 @@ aliases:
   - "Low-Precision Formats: FP8, FP4 and MX"
 status: complete
 sources:
+  - https://arxiv.org/html/2511.10909v1
   - https://arxiv.org/abs/2209.05433
   - https://arxiv.org/abs/2310.10537
   - https://opencompute.org/documents/ocp-microscaling-formats-mx-v1-0-spec-final-pdf
@@ -29,7 +30,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/boosting-matrix-multiplication-speed-and-flexibility-with-nvidia-cublas-12-9
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -192,7 +193,7 @@ On Blackwell (SM100), the [[Tensor Cores|tensor-core]] instruction family `tcgen
 
 ### Accumulation and the Hopper FP8 Catch
 
-Narrow inputs are fine only if the running sum is wide. DeepSeek reported that "the accumulation precision of FP8 GEMM on NVIDIA H800 GPUs is limited to retaining around 14 bits," which causes errors for long K. Their fix: every 128 elements along K (four WGMMAs), copy the partial sum out to CUDA cores and add it into a full FP32 accumulator, applying the block scales there ([DeepSeek-V3](https://arxiv.org/abs/2412.19437)). Blackwell's block-scaled MMA applies scales and accumulates in FP32 inside the instruction, removing that workaround.
+Narrow inputs are fine only if the running sum is wide. DeepSeek reported that "the accumulation precision of FP8 GEMM on NVIDIA H800 GPUs is limited to retaining around 14 bits," which causes errors for long K. Their fix: every 128 elements along K (four WGMMAs), copy the partial sum out to CUDA cores and add it into a full FP32 accumulator, applying the block scales there ([DeepSeek-V3](https://arxiv.org/abs/2412.19437)). Blackwell's block-scaled MMA applies scales inside the instruction, and its FP8 accumulation keeps 25 fractional bits instead of Hopper's 13 (truncated, not rounded), removing that workaround ([MMA-Sim](https://arxiv.org/html/2511.10909v1); details in [[Tensor Core Accumulation Numerics]]).
 
 ### What It Buys: Memory and FLOPs
 
@@ -300,3 +301,4 @@ The OCP published **MX spec v1.1** on Oct 9, 2026 ([OCP v1.1](https://www.openco
 - [[Stochastic Rounding on GPUs]] — Blackwell's `.rs` converts to FP8/FP6/FP4, which tensors get SR, and emulation on older GPUs.
 - [[Lossless Compression of LLM Weights and Activations]] — Why BF16 compresses losslessly to about 70% of its size while FP8 gains little and FP4 nothing.
 - [[Rounding-Error Analysis for GPU Kernels]] — Unit roundoffs per format and what they mean for long sums.
+- [[Tensor Core Accumulation Numerics]] — Measured accumulator widths and block sizes per GPU, and the promotion recipe.

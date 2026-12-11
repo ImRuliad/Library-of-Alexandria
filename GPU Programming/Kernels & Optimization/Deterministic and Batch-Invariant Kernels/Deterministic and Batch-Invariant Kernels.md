@@ -436,3 +436,4 @@ Open problems:
 - [[Speculative Decoding]] — The draft-and-verify pattern LLM-42 borrows.
 - [[Mixture of Experts]] — Routing makes GEMM shapes depend on the whole batch.
 - [[Determinism in ML Compilers]] — The compiler side: TorchInductor and XLA choices that break determinism, and the modes that pin them.
+- [[Tensor Core Accumulation Numerics]] — Summation order and rounding inside one MMA instruction.

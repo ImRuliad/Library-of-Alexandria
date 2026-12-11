@@ -14,6 +14,7 @@ aliases:
   - Probabilistic Error Analysis
 status: complete
 sources:
+  - https://arxiv.org/html/2511.10909v1
   - https://eprints.maths.manchester.ac.uk/2673/1/paper.pdf
   - https://www-pequan.lip6.fr/~tmary/doc/SharperProbAna.pdf
   - https://www-pequan.lip6.fr/~tmary/doc/BlockFMA.pdf
@@ -31,7 +32,7 @@ sources:
   - https://arxiv.org/html/2411.18747v1
   - https://docs.nvidia.com/cutlass/4.8.0/media/docs/cpp/efficient_gemm.html
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -356,7 +357,7 @@ Sao et al. (Jul 2026) refine this from worst case to expected error for any tree
 
 ### FP8 Accumulators and Promotion, Worked
 
-The FP8 tensor-core path on Hopper (`wgmma`) aligns and sums products with **13 fractional bits** in blocks of 32, with truncation; Ada is similar. On Blackwell's `tcgen05` FP8 path the width rises to 23 fractional bits ([Khattak & Mikaitis](https://arxiv.org/html/2512.07004v3)). That matches DeepSeek's "around 14 bits" (13 fractional plus the leading bit). Treat the Hopper accumulator as having $u_{\text{acc}} \approx 2^{-13} \approx 1.22\times10^{-4}$: a truncation can lose up to one unit in the 13th fractional place.
+The FP8 tensor-core path on Hopper (`wgmma`) aligns and sums products with **13 fractional bits** in blocks of 32, with truncation; Ada is similar. On Blackwell's `tcgen05` FP8 path the width rises to 25 fractional bits ([Khattak & Mikaitis](https://arxiv.org/html/2512.07004v3); [MMA-Sim](https://arxiv.org/html/2511.10909v1)); per-generation detail is in [[Tensor Core Accumulation Numerics]]. That matches DeepSeek's "around 14 bits" (13 fractional plus the leading bit). Treat the Hopper accumulator as having $u_{\text{acc}} \approx 2^{-13} \approx 1.22\times10^{-4}$: a truncation can lose up to one unit in the 13th fractional place.
 
 **Without promotion, $K = 4096$:**
 

@@ -330,3 +330,4 @@ Sources: [NVIDIA, May 2025](https://developer.nvidia.com/blog/nvidia-blackwell-a
 - [[Stochastic Rounding on GPUs]] — The `cvt .rs` stochastic-rounding converts added on sm_100a and sm_103a.
 - [[Uniform Registers and the Uniform Datapath]] — Uniform FP32 math, `LDCU` and `tcgen05` issued as `UTC*` uniform instructions.
 - [[Vera Rubin Architecture]] — The next generation: CC 10.7, 288 KB TMEM, 32 warps per SM, twice the K per MMA.
+- [[Tensor Core Accumulation Numerics]] — B200's `tcgen05` FP8 path keeps 25 fractional bits, up from Hopper's 13.
