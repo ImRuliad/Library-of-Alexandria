@@ -518,3 +518,4 @@ Open problems:
 - [[Opaque Result Types and Type Erasure]] — `some P` versus `any P`: opaque type descriptors that keep a result's type hidden across the resilience boundary, and hand-written erasers like `AnyIterator`.
 - [[Existential Specialization]] — The SIL passes that turn an existential back into its concrete type and hand it to the generic specializer.
 - [[Async Functions Through Trait Objects]] — Rust's open problem that Swift's async function pointers, which carry their frame size, sidestep.
+- [[Runtime Type Metadata and Reflection]] — How Swift's metadata and `Mirror` compare with C++ RTTI, HotSpot, .NET, Go and Rust, and what stripping reflection metadata costs.

@@ -38,7 +38,7 @@ sources:
   - https://developer.android.com/topic/performance/app-optimization/keep-rule-examples
   - https://isocpp.org/blog/2025/06/reflection-voted-into-cpp26-whole-new-language-herb-sutter
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -384,3 +384,4 @@ GraalVM's equivalent of TamiFlex is the tracing agent: run the app on a normal J
 - [[Linking and LTO]] — Link-time dead stripping, which Go's linker does with reflection markers.
 - [[Capability-Safe Code for AI Agents]] — Why safe language subsets ban reflection.
 - [[Language Servers and IDE Tooling]] — "Find usages" misses reflective callers.
+- [[Runtime Type Metadata and Reflection]] — The data side: the type records each runtime emits for reflection, and the switches that strip them.

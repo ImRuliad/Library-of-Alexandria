@@ -48,7 +48,7 @@ sources:
   - https://github.com/openjdk/jdk/blob/master/src/hotspot/share/opto/subtypenode.cpp
   - https://bytecodealliance.github.io/zulip-archive/stream/225357-git-wasmtime/topic/wasmtime.20.2F.20PR.20.238595.20Wasmtime.28gc.29.3A.20Add.20support.20for.20superty.2E.2E.2E.html
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -531,3 +531,4 @@ Open problems:
 - [[Swift Witness Tables and Resilience]] — Swift's protocol conformance records and how `as? P` searches them at run time.
 - [[Pattern Matching Compilation]] — How `switch` and `match` become ordered chains of these tests, and why Java's `typeSwitch` is a linear `instanceof` run.
 - [[Generic Variance and Reified Casts]] — Which casts exist in the first place: covariant array stores, javac's inserted `checkcast`s for erased generics, and .NET's variant interface casts.
+- [[Runtime Type Metadata and Reflection]] — The type records these checks read, from Itanium typeinfo to HotSpot's Klass and Go's `abi.Type`.

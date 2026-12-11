@@ -47,7 +47,7 @@ sources:
   - https://inside.java/2026/04/19/generics-optimization/
   - https://slides.nipafx.dev/java-next/2026-10-02-jcp/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -489,3 +489,4 @@ Open problems:
 - [[Closed-World AOT Compilation]] — Ahead-of-time compilers must enumerate generic instantiations and variant casts.
 - [[Reflection in Static Analysis]] — Erased generics and reflection are where static analyses lose type arguments.
 - [[Opaque Result Types and Type Erasure]] — The other meaning of "type erasure": existential boxes (`any P`, `dyn Trait`) and wrappers like `AnyView`, versus opaque types.
+- [[Runtime Type Metadata and Reflection]] — How .NET shares one EEClass across reference-type instantiations, and what other runtimes keep about types.

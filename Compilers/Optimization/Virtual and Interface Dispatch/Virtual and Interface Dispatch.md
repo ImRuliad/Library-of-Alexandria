@@ -561,3 +561,4 @@ Open problems:
 - [[JIT Inlining Heuristics]] — C2's type-profile rules (two rows, 90% majority) and TurboFan's four-target polymorphic inlining.
 - [[Enum Dispatch]] — Replacing an open interface with a closed enum so the call becomes a tag `match` with inlinable arms.
 - [[Async Functions Through Trait Objects]] — A vtable slot needs one signature, so per-impl futures need a box or a size in the vtable.
+- [[Runtime Type Metadata and Reflection]] — The typeinfo pointer in slot −1 of the vtable, and the type records that sit beside dispatch tables.
