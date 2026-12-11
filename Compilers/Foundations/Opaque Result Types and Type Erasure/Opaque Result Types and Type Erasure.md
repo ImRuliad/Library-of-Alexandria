@@ -361,7 +361,7 @@ fn f_2021(_: &()) -> impl Sized + use<> {}    // what Rust 2021 inferred: captur
 
 **In traits.** Since 1.75, "every `impl Trait` in the return type of an associated function in a trait is desugared to an anonymous associated type" whose value each impl's signature fixes. `async fn` in a trait is the same thing with a hidden `Future` type.
 
-**Naming the type.** Callers still can't *write* the hidden type, which hurts when it must go in a struct field. Type alias impl trait (`type OddIntegers = impl Iterator<Item = u32>;`, its hidden type fixed by "code within the enclosing module") solves this but is still nightly-only ([impl trait initiative](https://rust-lang.github.io/impl-trait-initiative/explainer/tait.html)).
+**Naming the type.** Callers still can't *write* the hidden type, which hurts when it must go in a struct field. Type alias impl trait (`type OddIntegers = impl Iterator<Item = u32>;`, its hidden type fixed by "code within the enclosing module") solves this but is still nightly-only ([impl trait initiative](https://rust-lang.github.io/impl-trait-initiative/explainer/tait.html)). [[Naming Opaque Types]] covers TAIT, its associated-type cousin, defining uses and why both wait on the new trait solver.
 
 ### Rust dyn Trait and Dyn Compatibility
 
@@ -470,7 +470,7 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 
 **Open problems**
 
-- **Opaque types you can't name.** Rust can't yet put a closure-typed iterator in a struct field without boxing or TAIT; Swift has no source syntax to *refer* to an existing opaque type, only the interface-file-only `@_opaqueReturnTypeOf`.
+- **Opaque types you can't name.** Rust can't yet put a closure-typed iterator in a struct field without boxing or TAIT; Swift has no source syntax to *refer* to an existing opaque type, only the interface-file-only `@_opaqueReturnTypeOf`. See [[Naming Opaque Types]].
 - **Bounds on hidden types.** A caller can't add `Send` to an opaque future it receives from a trait method without return type notation, which is why async trait APIs still lean on boxing or macros.
 - **Async methods and trait objects.** Rust's dyn compatibility rules exclude any method with an opaque return (see [[Async Functions Through Trait Objects]]). The 2026 design work centres on making the call site choose the allocation, in line with Rust's "make costs visible" stance.
 - **Existentials and invariance.** Swift's opening rule rejects members whose result mentions `Self` inside an invariant generic, like `Box<Self>`; the workaround is to lift the opened value into a local generic function.
@@ -531,3 +531,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Existential Specialization]] — How compilers recover the concrete type behind `any P`, `dyn Trait` and `std::function` and delete the box.
 - [[Enum Dispatch]] — The closed-world alternative to a trait object in practice: `enum_dispatch`, Swift wrapper enums, sealed and closed hierarchies.
 - [[Async Functions Through Trait Objects]] — Why `async fn` and `-> impl Trait` methods can't go through `dyn`, the boxing workarounds, and caller-chosen boxing.
+- [[Naming Opaque Types]] — Giving an opaque type a name: Rust TAIT and ATPIT, defining uses, and Swift's associated-type side door.
