@@ -42,7 +42,7 @@ sources:
   - https://etcd.io/docs/v3.6/op-guide/maintenance/
   - https://rocksdb.org/blog/2026/06/22/range-tombstone-conversion.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -253,7 +253,7 @@ In Wu et al.'s measurements, newest-to-oldest chains beat oldest-to-newest by 2.
 
 ### PostgreSQL: The xmin Horizon and Wraparound
 
-*PostgreSQL keeps dead tuples in the table until VACUUM removes them, and its 32-bit transaction IDs force VACUUM to visit every table regularly even when nothing is dead. Both depend on the xmin horizon moving forward.*
+*PostgreSQL keeps dead tuples in the table until VACUUM removes them, and its 32-bit transaction IDs force VACUUM to visit every table regularly even when nothing is dead. Both depend on the xmin horizon moving forward. The full mechanics (vacuum phases, the visibility map, freezing modes, autovacuum scoring, REPACK) are in [[PostgreSQL Vacuum and Freezing]].*
 
 **What VACUUM is for** ([PostgreSQL docs](https://www.postgresql.org/docs/current/routine-vacuuming.html)): reclaim space from updated or deleted rows, update planner statistics, update the *visibility map* (which pages are visible to everyone, so later vacuums and index-only scans can skip them), and protect against transaction-ID and multixact wraparound.
 
@@ -395,7 +395,7 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 *As of late November 2026: PostgreSQL's collector got its largest overhaul in years, cloud vendors are publishing how their cleaners behave at fleet scale, and researchers are questioning whether the cloud primary needs MVCC at all.*
 
 - **PostgreSQL 19 (released Nov 19, 2026)** ([release notes](https://www.postgresql.org/docs/19/release-19.html); [announcement](https://postgresql.org/about/news/postgresql-19-released-3449)):
-  - Parallel autovacuum of indexes (`autovacuum_max_parallel_workers`), and a **scoring system** for which tables autovacuum processes first, with five weight settings and a `pg_stat_autovacuum_scores` view.
+  - Parallel autovacuum of indexes (`autovacuum_max_parallel_workers`), and a **scoring system** (details in [[PostgreSQL Vacuum and Freezing]]) for which tables autovacuum processes first, with five weight settings and a `pg_stat_autovacuum_scores` view.
   - **`REPACK`** replaces `VACUUM FULL` and `CLUSTER`; `REPACK (CONCURRENTLY)` rebuilds a bloated table without blocking reads or writes.
   - Ordinary query scans can now mark pages all-visible, so later vacuums skip them.
   - Wraparound warnings now start 100 million transactions out (was 40 million); multixact members are now 64-bit. XIDs themselves are still 32-bit.
@@ -484,4 +484,5 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Database Branching and Zero-Copy Clones]] — Branches, clones and tags as extra roots that hold old versions alive.
 - [[Backup and Point-in-Time Recovery]] — Backups as of a timestamp, revision history and the PITR windows these GC settings bound.
 - [[Verified Database Isolation]] — vMVCC, an MVCC library proven strictly serializable, and an MVCC store proven to meet an SI spec.
+- [[PostgreSQL Vacuum and Freezing]] — Deep dive on PostgreSQL's collector: vacuum phases, HOT, visibility map, normal, eager, aggressive and failsafe freezing, autovacuum scoring, REPACK, wraparound outages.
 - [[HTAP and Workload Isolation]] — Running analytics beside transactions: column replicas, the graveyard index, and why analytics moved off the primary.

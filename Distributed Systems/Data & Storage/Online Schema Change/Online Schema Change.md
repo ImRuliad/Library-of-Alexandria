@@ -38,7 +38,7 @@ sources:
   - https://cdn.jsdelivr.net/gh/xataio/pgroll@main/README.md
   - https://www.martinfowler.com/bliki/ParallelChange.html
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -367,7 +367,7 @@ A safe deploy order for "rename a column":
 ---
 *As of late November 2026: databases do more changes in place, copy tools are becoming resumable and revertible, and distributed SQL engines are pushing backfills off the serving path.*
 
-- **PostgreSQL 19 (released November 19, 2026)** adds `REPACK`, which "replaces the VACUUM FULL and CLUSTER commands", and with `REPACK (CONCURRENTLY)` can rebuild a table "without blocking reads or writes". It also adds a `pg_stat_lock` view with "per-lock-type statistics", useful for spotting DDL lock waits ([PostgreSQL release](https://postgresql.org/about/news/postgresql-19-released-3449)). Postgres 18 (2025) made not-null constraints first-class with `NOT VALID` support ([Bytebase](https://www.bytebase.com/blog/postgres-schema-migration-evolution.md)).
+- **PostgreSQL 19 (released November 19, 2026)** adds `REPACK`, which "replaces the VACUUM FULL and CLUSTER commands", and with `REPACK (CONCURRENTLY)` can rebuild a table "without blocking reads or writes" (how it works: [[PostgreSQL Vacuum and Freezing]]). It also adds a `pg_stat_lock` view with "per-lock-type statistics", useful for spotting DDL lock waits ([PostgreSQL release](https://postgresql.org/about/news/postgresql-19-released-3449)). Postgres 18 (2025) made not-null constraints first-class with `NOT VALID` support ([Bytebase](https://www.bytebase.com/blog/postgres-schema-migration-evolution.md)).
 - **gh-ost** is actively maintained. v1.1.8 (March) added GTID streaming, MySQL 8.4 support, checkpoints with `--resume`, and experimental `--revert`; v1.1.9 (May) retries `INSTANT` DDL on lock-wait timeouts; v1.1.10 (June) added a `GET_LOCK` guard against two migrations on one table; v1.1.11 (August 17) added MariaDB support and an `ANALYZE TABLE` check before cut-over ([releases](https://github.com/github/gh-ost/releases)). Resumability and reverts, which Spirit and Vitess had, are now standard expectations.
 - **Vitess** (v24 docs) treats its own VReplication-based `vitess` strategy as "the preferred strategy" and no longer supports gh-ost or pt-osc strategies ([Vitess docs](https://vitess.io/docs/user-guides/schema-changes/ddl-strategies)).
 - **TiDB X** (March 2026) builds indexes on elastic worker pools through S3 global sort at up to 5.5M rows/s peak, claiming "online QPS and P99 latency remain stable", with a caveat that very large indexes can still cause minor I/O contention on production nodes during SST download ([PingCAP](https://www.pingcap.com/?p=32503)).
@@ -443,3 +443,4 @@ Open problems:
 - [[Materialized Views and Derived Data]] — Backfilling views, and why changing a view's query usually means a rebuild.
 - [[Logical Replication and Online Migrations]] — Copy, catch up and cut over between clusters, for major-version upgrades and re-shards; DDL must be applied to both sides.
 - [[Drift Detection for Derived Data]] — Verifying a copy before cut-over: VDiff, Ghostferry's verifiers, pt-table-checksum.
+- [[PostgreSQL Vacuum and Freezing]] — `REPACK (CONCURRENTLY)`: rewriting a bloated table with logical decoding and a brief lock to swap files.

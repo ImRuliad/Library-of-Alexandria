@@ -44,7 +44,7 @@ sources:
   - https://www.vldb.org/pvldb/vol19/p3786-zablotchi.pdf
   - https://arxiv.org/abs/2602.01873
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -528,3 +528,4 @@ The common thread: durability is decided at the log, and everything downstream o
 - [[Time-Series Storage Engines]] — Prometheus's head block, its 128 MB WAL segments, checkpoints and the separate log for out-of-order samples.
 - [[Logging in Main-Memory Databases]] — Redo-only logs for engines that keep all data in memory: command vs value logging, epochs, parallel recovery.
 - [[Backup and Point-in-Time Recovery]] — WAL archiving, ARIES media recovery and replaying the log to a chosen moment.
+- [[PostgreSQL Vacuum and Freezing]] — Why freezing costs WAL and full-page images, and how page-level freezing reuses an image pruning already wrote.

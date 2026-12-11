@@ -40,7 +40,7 @@ sources:
   - https://confluent.io/blog/tableflow-is-now-generally-available
   - https://opensource.googleblog.com/2025/08/whats-new-in-iceberg-v3.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -498,3 +498,4 @@ The relationship to CDC is the table/log equation run in the other direction: CD
 - [[Watermarks and Late Data]] — Event-time watermarks, the stream-processing cousin of DBLog watermarks and resolved timestamps.
 - [[Streams as Lakehouse Tables]] — Topic-to-table services and the exactly-once commit protocol behind them.
 - [[HTAP and Workload Isolation]] — CDC-fed analytical copies (F1 Lightning, zero-ETL) and why Neon moved away from CDC as the OLTP-to-OLAP bridge.
+- [[PostgreSQL Vacuum and Freezing]] — What a stuck slot does to vacuum and freezing on the primary, up to wraparound.

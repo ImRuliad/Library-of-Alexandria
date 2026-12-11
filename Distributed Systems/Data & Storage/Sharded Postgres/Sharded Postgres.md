@@ -35,7 +35,7 @@ sources:
   - https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/
   - https://openai.com/index/scaling-postgresql/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -81,7 +81,7 @@ A single Postgres primary is limited in a few concrete ways:
 | Limit | Why it bites | Does a read replica help? |
 |---|---|---|
 | **Write throughput** | Every insert, update and delete goes through one primary's CPU, WAL and disk ([[Replication]]) | No: replicas replay the same WAL |
-| **Vacuum and bloat** | Postgres keeps old row versions (MVCC) and cleans them up with vacuum; on a multi-terabyte table one vacuum pass can take hours while dead rows pile up | No |
+| **Vacuum and bloat** | Postgres keeps old row versions (MVCC) and cleans them up with vacuum ([[PostgreSQL Vacuum and Freezing]]); on a multi-terabyte table one vacuum pass can take hours while dead rows pile up | No |
 | **Storage on one node** | All data must fit one instance's storage | No: every replica holds a full copy |
 | **Connections** | Each connection is a process; thousands of app servers overwhelm it | Partly, with poolers |
 | **Blast radius** | One bad query or one failover affects every customer | No |
@@ -403,3 +403,4 @@ Open problems:
 - [[Deterministic Transactions]] — Ordering before execution, another route to cross-shard consistency.
 - [[Global ID Generation]] — Snowflake, cached sequences, UUIDv7 and the other ways to mint IDs across shards.
 - [[Online Schema Change]] — Running DDL on every shard: propagation, gated cut-over, shadow tables and F1-style states.
+- [[PostgreSQL Vacuum and Freezing]] — Why vacuum time and wraparound risk grow with table size, and what PostgreSQL 18 and 19 changed.
