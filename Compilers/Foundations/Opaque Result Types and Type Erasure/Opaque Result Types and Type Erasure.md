@@ -38,7 +38,7 @@ sources:
   - https://goals.rust-lang.org/2026/afidt-box.html
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2022/p0792r7.html
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -391,7 +391,7 @@ error[E0038]: the trait `Source` is not dyn compatible
   |                                   ^^^^^^^^^^^^^^^^^^^^^^^^^ ...because method `items` references an `impl Trait` type in its return type
 ```
 
-This is why "async traits" and trait objects don't mix today, and why crates box futures by hand. Since 1.86, a `&dyn Sub` coerces to `&dyn Super` (trait upcasting), which needs the supertrait's vtable reachable from the subtrait's.
+This is why "async traits" and trait objects don't mix today, and why crates box futures by hand ([[Async Functions Through Trait Objects]] covers the workarounds and the 2026 design). Since 1.86, a `&dyn Sub` coerces to `&dyn Super` (trait upcasting), which needs the supertrait's vtable reachable from the subtrait's.
 
 ### Hand-Written Erasers
 
@@ -472,7 +472,7 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 
 - **Opaque types you can't name.** Rust can't yet put a closure-typed iterator in a struct field without boxing or TAIT; Swift has no source syntax to *refer* to an existing opaque type, only the interface-file-only `@_opaqueReturnTypeOf`.
 - **Bounds on hidden types.** A caller can't add `Send` to an opaque future it receives from a trait method without return type notation, which is why async trait APIs still lean on boxing or macros.
-- **Async methods and trait objects.** Rust's dyn compatibility rules exclude any method with an opaque return. The 2026 design work centres on making the call site choose the allocation, in line with Rust's "make costs visible" stance.
+- **Async methods and trait objects.** Rust's dyn compatibility rules exclude any method with an opaque return (see [[Async Functions Through Trait Objects]]). The 2026 design work centres on making the call site choose the allocation, in line with Rust's "make costs visible" stance.
 - **Existentials and invariance.** Swift's opening rule rejects members whose result mentions `Self` inside an invariant generic, like `Box<Self>`; the workaround is to lift the opened value into a local generic function.
 - **Migration to explicit `any`.** Mechanical `any` insertion across a large codebase could make existential use look intentional where generics would serve better, which is one reason given for deferring it.
 - **Undecidable specialization.** Swift's opaque-type substitution is Turing-complete, so the compiler relies on fixed work limits and can still crash at run time on mutually recursive opaque types across modules.
@@ -530,3 +530,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Algebraic Data Type Representation]] — An enum of known cases is the closed-world alternative to a trait object.
 - [[Existential Specialization]] — How compilers recover the concrete type behind `any P`, `dyn Trait` and `std::function` and delete the box.
 - [[Enum Dispatch]] — The closed-world alternative to a trait object in practice: `enum_dispatch`, Swift wrapper enums, sealed and closed hierarchies.
+- [[Async Functions Through Trait Objects]] — Why `async fn` and `-> impl Trait` methods can't go through `dyn`, the boxing workarounds, and caller-chosen boxing.

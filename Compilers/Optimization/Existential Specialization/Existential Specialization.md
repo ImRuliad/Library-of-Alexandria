@@ -41,7 +41,7 @@ sources:
   - https://learn.microsoft.com/en-gb/dotnet/core/whats-new/dotnet-9/runtime
   - https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/runtime
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -502,3 +502,4 @@ func main() { println(local(3), Total(Sq{2})) }
 - [[Closed-World AOT Compilation]] — Whole-program assumptions that make single-implementor devirtualization safe.
 - [[Inlining]] — The inliner that usually finishes the job once a call through a witness table or vtable becomes direct.
 - [[Enum Dispatch]] — The manual fix for stored boxes: an enum of the known types whose `match` arms inline.
+- [[Async Functions Through Trait Objects]] — Boxed futures behind `dyn`, the case where the erased type comes with a heap allocation per call.

@@ -33,7 +33,7 @@ sources:
   - https://www.llvm.org/docs/_sources/HowToSetUpLLVMStyleRTTI.rst.txt
   - https://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -524,3 +524,4 @@ The common thread: languages are adding *closed* declarations mainly for exhaust
 - [[Closure Conversion and Defunctionalization]] — Defunctionalization is enum dispatch applied to closures.
 - [[Data Layout Optimization]] — Struct of arrays as the step beyond an enum per element.
 - [[Subtype Checking]] — The cost of the type tests that sealed-class switches still perform.
+- [[Async Functions Through Trait Objects]] — Where `dyn` can't be used at all today; an enum of known impls is one workaround.
