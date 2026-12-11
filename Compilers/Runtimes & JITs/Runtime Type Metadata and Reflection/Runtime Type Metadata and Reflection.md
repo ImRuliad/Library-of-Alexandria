@@ -161,7 +161,7 @@ The CLR is explicit: "`MethodTable` itself is meant to only store "hot" data tha
 
 *Compile-time reflection asks the compiler about a type while generating code, so nothing is kept for run time unless the generated code keeps it. That is why C++26 and Rust's 2026 plans both chose it.*
 
-C++26 static reflection (P2996) and Rust's "min type reflection" goal let code inspect a type's fields during compilation and generate, say, a serializer. Rust's goal explains why its functions "can't be run at runtime": that "would require a global table mapping every `TypeId` to its representation" ([min type reflection](https://goals.rust-lang.org/2026/min-type-reflection.html)). That global table is exactly what Java, .NET, Go and Swift ship. [[Multi-Stage Programming]] covers the general idea of running code at compile time to produce code.
+C++26 static reflection (P2996) and Rust's "min type reflection" goal let code inspect a type's fields during compilation and generate, say, a serializer. Rust's goal explains why its functions "can't be run at runtime": that "would require a global table mapping every `TypeId` to its representation" ([min type reflection](https://goals.rust-lang.org/2026/min-type-reflection.html)). That global table is exactly what Java, .NET, Go and Swift ship. [[Compile-Time Reflection]] will cover these designs in depth, and [[Multi-Stage Programming]] covers the general idea of running code at compile time to produce code.
 
 ## ***How We Got Here***
 
@@ -252,7 +252,7 @@ as_circle(Shape*):              # clang++ 18.1.3 -O2, Circle is final
 - The **object header** has a mark word ("synchronization state and identity hash code") and a **klass pointer** that "points to another object (a metaobject) which describes the layout and behavior of the original object" ([HotSpot glossary](https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html)).
 - The Klass carries the vtable and the primary/secondary supers arrays that make `instanceof` fast; [[Subtype Checking]] walks through them, and [[Virtual and Interface Dispatch]] through itables.
 - Header size used to be "between 96 bits (12 bytes) and 128 bits (16 bytes)" on 64-bit; compact headers merge both words into 64 bits and "reduce the bits available to identify a class to 22", with class pointers compressed ([JEP 450](https://openjdk.org/jeps/450)). JEP 450 notes today's class space has a theoretical limit of about three million classes.
-- Payoff: on one SPECjbb2015 setting JEP 519 reports 22% less heap and 8% less CPU time, and a JSON parser benchmark ran 10% faster ([JEP 519](https://openjdk.org/jeps/519)). The type pointer is one of the two fixed costs of every object, so shrinking it pays everywhere.
+- Payoff: on one SPECjbb2015 setting JEP 519 reports 22% less heap and 8% less CPU time, and a JSON parser benchmark ran 10% faster ([JEP 519](https://openjdk.org/jeps/519)). The type pointer is one of the two fixed costs of every object, so shrinking it pays everywhere; [[Object Header Layout]] will cover the header itself.
 
 ### .NET - MethodTable and EEClass
 
@@ -449,6 +449,8 @@ There is no way to ask "is this `dyn Any` a `Display`?" because nothing at run t
 - [[Stack Unwinding and Exception Tables]]: C++ catch matching against typeinfo.
 - [[Sanitizers]]: UBSan's vptr check, which reads RTTI.
 - [[Linking and LTO]]: COMDAT merging that keeps typeinfo unique.
+- [[Compile-Time Reflection]]: C++26 P2996, Rust's comptime reflection goal and Zig's `@typeInfo`.
+- [[Object Header Layout]]: the mark word, klass pointer and compact headers in detail.
 - [[Multi-Stage Programming]]: compile-time code generation, the model behind C++26 and Rust reflection.
 - [[Debug Information and DWARF]]: the other copy of type metadata a toolchain emits.
 - [[Dynamic Value Representation]]: how dynamically typed runtimes tag values instead of pointing at a type record.
