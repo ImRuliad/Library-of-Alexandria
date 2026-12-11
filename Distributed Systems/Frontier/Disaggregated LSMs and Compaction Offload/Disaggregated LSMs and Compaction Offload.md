@@ -45,7 +45,7 @@ sources:
   - https://www.eecg.utoronto.ca/~stumm/Papers/Dong-Fast-21.pdf
   - https://github.com/rockset/rocksdb-cloud
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -424,3 +424,4 @@ Two loose ends follow from the example:
 - [[Lakehouse Table Formats]] — Paimon, Iceberg and Delta compaction jobs, and why they race with writers.
 - [[Cloud-Native Database Storage]] — Page servers that do background merge work near the data, and pushdown into page stores.
 - [[Learned Indexes]] — Learned per-file indexes in LSMs and learned key-value stores on disaggregated memory (ROLEX).
+- [[Disaggregated Memory Indexes]] — B+trees, radix trees and hash indexes built for passive memory pools over RDMA, and tree tiering on CXL; dLSM is one point in that design space.

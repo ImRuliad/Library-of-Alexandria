@@ -36,7 +36,7 @@ sources:
   - https://lwn.net/Articles/1094511/
   - https://www.usenix.org/conference/usenixsecurity21/presentation/rothenberger
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -363,7 +363,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 - [[GPU Cluster Infrastructure]] — RoCE versus InfiniBand, rail-optimised fabrics, congestion control at AI scale.
 - [[Disaggregated Systems]] — Remote memory pools and the latency ladder that RDMA sits on.
 - [[CXL Memory Pooling and Sharing]] — The rack-scale load-store alternative measured against RDMA.
-- [[Disaggregated Memory Indexes]] — Planned: B-trees and LSMs built for RDMA and CXL memory pools.
+- [[Disaggregated Memory Indexes]] — B+trees, radix trees, hash tables and LSMs built from one-sided RDMA on memory pools, and tree tiering on CXL.
 - [[Partial Failure in Shared Memory]] — Crashed clients and lock holders in RDMA and CXL shared memory: FUSEE's embedded logs, rTX's repairable lease locks, Lotus's disposable lock tables.
 - [[Distributed Transactions]] — FaRM's optimistic commit in the wider family of commit protocols.
 - [[Raft]] — Replicated in 5.5 µs over eRPC.

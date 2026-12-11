@@ -30,7 +30,7 @@ sources:
   - https://usenix.org/conference/fast23/presentation/li-pengfei
   - https://arxiv.org/html/2508.14239v1
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -354,5 +354,5 @@ Sources: [SOSD](https://arxiv.org/pdf/1911.13014), [PGM](https://arxiv.org/pdf/1
 - [[Write-Ahead Logging]] — What a learned index in a real database still needs for crash recovery.
 - [[MVCC and Version Garbage Collection]] — Versioned visibility checks that ate much of PostLearn's speedup.
 - [[Caching and Invalidation]] — Stale client-side models are a cache-invalidation problem.
-- [[Disaggregated Memory Indexes]] — Planned: B-trees and LSMs over RDMA and CXL memory, the non-learned alternatives to XStore and ROLEX.
+- [[Disaggregated Memory Indexes]] — B+trees, radix trees and hash indexes over RDMA and CXL memory, the non-learned alternatives to XStore and ROLEX.
 - [[Adversarial Inputs to Data Structures]] — RMI poisoning and ALEX insert attacks next to hash flooding and the defenses that carry over.
