@@ -339,7 +339,7 @@ Two loose ends follow from the example:
 
 **Distributed SQL.** TiDB X (announced October 2025) treats object storage as "the single source of truth for all data," gives each Region its own LSM tree (an "LSM forest") instead of one RocksDB per node, and runs compaction on elastic workers; PingCAP says scaling is 5x to 10x faster than classic TiDB, which struggled beyond about 6 TiB or 300,000 SST files per TiKV node ([TiDB X docs](https://docs.pingcap.com/tidbcloud/tidb-x-architecture/)). The same worker pool builds indexes: a March 2026 post reports 5.5M rows/s peak index creation, with workers uploading globally sorted SSTs to S3 that production TiKV nodes download, which "reduc[es] RocksDB compactions" ([Shen, Mar 2026](https://www.pingcap.com/blog/tidb-x-index-creation-5-5m-rows-near-zero-business-impact/)). These are vendor numbers. See [[Distributed SQL]].
 
-**Streaming state.** RisingWave Cloud's *serverless compaction* scales compactors under a ceiling you set, rechecking load every few seconds; scale-up takes tens of seconds, and the pool drops to zero only when no compaction has run ([RisingWave docs](https://docs.risingwave.com/cloud/serverless-compaction)). See [[Stream Processing]].
+**Streaming state.** RisingWave Cloud's *serverless compaction* scales compactors under a ceiling you set, rechecking load every few seconds; scale-up takes tens of seconds, and the pool drops to zero only when no compaction has run ([RisingWave docs](https://docs.risingwave.com/cloud/serverless-compaction)). See [[Stream Processing]] and [[Streaming State Stores]].
 
 **Object-native LSMs.** SlateDB split its compactor into a single coordinator and any number of stateless workers (RFC-0025, June 2026; [Dielhenn](https://ryandielhenn.github.io/blog/distributed-compaction/)); six single-vCPU workers reached 5.2x one worker's rate ([SlateDB blog, Jul 2026](https://slatedb.io/blog/compaction-roadmap/)), and v0.18.0 (2 November 2026) added incremental compaction ([releases](https://github.com/slatedb/slatedb/releases)). Details in [[LSM Trees#SlateDB and Object-Native LSMs|LSM Trees]].
 
@@ -424,4 +424,5 @@ Two loose ends follow from the example:
 - [[Lakehouse Table Formats]] — Paimon, Iceberg and Delta compaction jobs, and why they race with writers.
 - [[Cloud-Native Database Storage]] — Page servers that do background merge work near the data, and pushdown into page stores.
 - [[Learned Indexes]] — Learned per-file indexes in LSMs and learned key-value stores on disaggregated memory (ROLEX).
+- [[Streaming State Stores]] — Hummock and ForSt as whole state stores: epochs as versions, caches, checkpoints by reference.
 - [[Disaggregated Memory Indexes]] — B+trees, radix trees and hash indexes built for passive memory pools over RDMA, and tree tiering on CXL; dLSM is one point in that design space.

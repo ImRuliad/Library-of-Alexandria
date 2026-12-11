@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/html/2610.00687
   - https://pytorch.org/blog/fault-tolerant-llama-training-with-2000-synthetic-failures-every-15-seconds-and-no-checkpoints-on-crusoe-l40s/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -361,4 +361,5 @@ Open problems:
 - [[Time and Clocks]] — Happens-before, the basis of consistent cuts.
 - [[Elastic Training and Job Migration]] — Planned: restarting on a different shape.
 - [[GPU Data Compression]] — Compressing checkpoint bytes on the GPU.
+- [[Streaming State Stores]] — Checkpointing stream operator state: incremental uploads, changelogs and checkpoints as metadata.
 - [[MicroVMs and Sandboxing]] — Snapshotting sandboxes and pods.

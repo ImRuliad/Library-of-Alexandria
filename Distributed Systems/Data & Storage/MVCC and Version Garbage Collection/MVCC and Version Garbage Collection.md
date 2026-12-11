@@ -485,4 +485,5 @@ CockroachDB used to remove data from dropped tables and cancelled imports direct
 - [[Backup and Point-in-Time Recovery]] — Backups as of a timestamp, revision history and the PITR windows these GC settings bound.
 - [[Verified Database Isolation]] — vMVCC, an MVCC library proven strictly serializable, and an MVCC store proven to meet an SI spec.
 - [[PostgreSQL Vacuum and Freezing]] — Deep dive on PostgreSQL's collector: vacuum phases, HOT, visibility map, normal, eager, aggressive and failsafe freezing, autovacuum scoring, REPACK, wraparound outages.
+- [[Streaming State Stores]] — Barrier epochs as versions in RisingWave's Hummock and its safe-epoch garbage collection rule.
 - [[HTAP and Workload Isolation]] — Running analytics beside transactions: column replicas, the graveyard index, and why analytics moved off the primary.

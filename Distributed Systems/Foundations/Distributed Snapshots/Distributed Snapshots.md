@@ -33,7 +33,7 @@ sources:
   - https://aws.amazon.com/blogs/storage/taking-crash-consistent-snapshots-across-multiple-amazon-ebs-volumes-on-an-amazon-ec2-instance
   - https://docs.cockroachlabs.com/docs/v26.3/backup
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -380,4 +380,5 @@ The price of the timestamp approach is that the data must be versioned (old vers
 - [[Raft]] — Local snapshots for log compaction, a different use of the word.
 - [[Write-Ahead Logging]] — Crash consistency, what a storage snapshot gives you.
 - [[Formal Methods in Practice]] — Checking global predicates over all interleavings.
+- [[Streaming State Stores]] — How each task's state is made durable at a snapshot: file uploads, changelogs, or hard links in remote storage.
 - [[Durable Execution]] — Workflow state checkpointed to a database step by step.

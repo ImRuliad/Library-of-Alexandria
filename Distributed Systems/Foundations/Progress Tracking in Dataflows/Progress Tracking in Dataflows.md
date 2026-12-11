@@ -38,7 +38,7 @@ sources:
   - https://deepwiki.com/pathwaycom/pathway/2.1-dataflow-engine
   - https://www.vldb.org/pvldb/vol19/p4953-fernandez-moctezuma.pdf
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -383,3 +383,4 @@ Open problems:
 - [[Consistency Models]] — Why reading every input at one as-of time gives a consistent answer.
 - [[Formal Methods in Practice]] — TLA and Isabelle proofs like the ones for this protocol.
 - [[Partitioning]] — Megaphone's live state migration between workers.
+- [[Streaming State Stores]] — Shared arrangements compacted by frontier, and state migration approaches from Megaphone to Koala.

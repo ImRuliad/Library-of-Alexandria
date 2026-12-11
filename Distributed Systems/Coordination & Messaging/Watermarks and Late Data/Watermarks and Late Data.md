@@ -37,7 +37,7 @@ sources:
   - https://docs.risingwave.com/processing/watermarks
   - https://www.confluent.io/ko-kr/blog/kafka-streams-take-on-watermarks-and-triggers/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -404,4 +404,4 @@ What they share with the event-time watermark is the shape (a monotone lower bou
 - [[Reliability Patterns]] — Backpressure, which interacts with idleness and alignment.
 - [[MVCC and Version Garbage Collection]] — The GC watermark, the same minimum-over-participants shape.
 - [[Parallel State Machine Replication]] — Replay watermarks in parallel log apply.
-- [[Streaming State Stores]] — Planned: where window state lives until the watermark purges it.
+- [[Streaming State Stores]] — Where window state lives until the watermark purges it, and how old versions are collected.

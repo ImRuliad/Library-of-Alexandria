@@ -41,7 +41,7 @@ sources:
   - https://blog.cloudflare.com/cloudflare-acquires-arroyo-pipelines-streaming-ingestion-beta/
   - https://risingwave.com/blog/data-streaming-landscape-2026-risingwave/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -275,7 +275,7 @@ Flink has two kinds of managed state ([Carbone et al., 2017](https://www.vldb.or
 | **RocksDB** | An embedded [[LSM Trees|LSM tree]] on local disk | Incremental: upload only new SST files | Local disk size; recovery must download state |
 | **ForSt (Flink 2.0+)** | Remote file system or [[Object Storage]] as primary, local disk as cache | Checkpoints reference the same files, so they are metadata updates | Remote read latency; extra CPU |
 
-The RocksDB backend's snapshot is cheap because LSM files are immutable: the snapshot marks a version synchronously and a background thread uploads only the changed files ([Carbone et al., 2017](https://www.vldb.org/pvldb/vol10/p1718-carbone.pdf)). Its weakness showed at Alibaba: about 20 GB of disk per CPU core, 35% of logistics jobs bound by disk, and rescaling a 290 GB state took over five minutes ([Mei et al., 2025](https://www.vldb.org/pvldb/vol18/p4846-mei.pdf)). ForSt, described under [[#Flink 2.x: State Leaves the Machine|Where It Is Now]], is the [[Disaggregated Systems|disaggregation]] answer.
+The RocksDB backend's snapshot is cheap because LSM files are immutable: the snapshot marks a version synchronously and a background thread uploads only the changed files ([Carbone et al., 2017](https://www.vldb.org/pvldb/vol10/p1718-carbone.pdf)). Its weakness showed at Alibaba: about 20 GB of disk per CPU core, 35% of logistics jobs bound by disk, and rescaling a 290 GB state took over five minutes ([Mei et al., 2025](https://www.vldb.org/pvldb/vol18/p4846-mei.pdf)). ForSt, described under [[#Flink 2.x: State Leaves the Machine|Where It Is Now]], is the [[Disaggregated Systems|disaggregation]] answer. [[Streaming State Stores]] compares these backends with Kafka Streams' changelog stores, RisingWave's Hummock and shared arrangements in depth.
 
 ### Checkpoints: Aligned and Unaligned
 
@@ -543,3 +543,4 @@ Streaming databases embody the table-centric view. RisingWave positions itself a
 - [[Watermarks and Late Data]] — Watermark generation, propagation, idleness, alignment and lateness policies in depth.
 - [[Distributed Snapshots]] — Chandy-Lamport, consistent cuts and why barrier alignment removes channel state.
 - [[Streams as Lakehouse Tables]] — Fluss lake tiering and other ways a stream becomes a table.
+- [[Streaming State Stores]] — The storage engines under operators in depth: embedded, changelog, remote-primary (ForSt, Hummock) and shared designs, version GC and state migration.
