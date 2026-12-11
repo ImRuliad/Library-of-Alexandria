@@ -38,7 +38,7 @@ sources:
   - https://people.eecs.berkeley.edu/~demmel/ma221_Fall23/B20_Repro_BLAS_SIAMNews18.pdf
   - https://iclr.cc/virtual/2026/poster/10008616
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -437,3 +437,4 @@ Open problems:
 - [[Mixture of Experts]] — Routing makes GEMM shapes depend on the whole batch.
 - [[Determinism in ML Compilers]] — The compiler side: TorchInductor and XLA choices that break determinism, and the modes that pin them.
 - [[Tensor Core Accumulation Numerics]] — Summation order and rounding inside one MMA instruction.
+- [[Numerics of Normalization and Softmax Kernels]] — How norm and softmax kernels split and merge row statistics, and the rounding biases that follow.

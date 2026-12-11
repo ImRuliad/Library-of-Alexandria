@@ -40,7 +40,7 @@ sources:
   - https://docs.nvidia.com/cuvs/user-guide/api-guides/other-ap-is/k-selection
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -475,3 +475,4 @@ Open problems:
 - [[Random Number Generation on GPUs]] — Philox, seeds and offsets behind the random draws a sampler makes.
 - [[Deterministic and Batch-Invariant Kernels]] — The wider determinism picture: batch-invariant logits, seeded sampling and library contracts.
 - [[Grammar-Constrained Decoding Kernels]] — The bitmask kernel that sets illegal logits to -inf right before sampling.
+- [[Numerics of Normalization and Softmax Kernels]] — Safe and online softmax over the vocabulary, and softmax collapse in gradients.

@@ -31,7 +31,7 @@ sources:
   - https://arxiv.org/pdf/2511.02043
   - https://developer.nvidia.com/blog/cuda-graphs
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -117,7 +117,7 @@ Fusing keeps the numerator and shrinks the denominator. A chain of memory-bound 
 | Kind | What merges | Example | Done by |
 |---|---|---|---|
 | Vertical (pointwise) | A chain of elementwise ops, producer into consumer | bias + GELU + dropout | Every compiler; TVM calls these "injective" ops ([Chen et al., 2018](https://ar5iv.labs.arxiv.org/html/1802.04799)) |
-| Reduction | Elementwise inputs into a reduction, or reduce → broadcast → reduce | softmax, LayerNorm, RMSNorm | XLA, Inductor (persistent reductions in [[Triton]]) |
+| Reduction | Elementwise inputs into a reduction, or reduce → broadcast → reduce | softmax, LayerNorm, RMSNorm ([[Numerics of Normalization and Softmax Kernels\|numerics]]) | XLA, Inductor (persistent reductions in [[Triton]]) |
 | GEMM prologue/epilogue | Elementwise work before or after a matmul or conv | GEMM + bias + activation + FP8 quantize | CUTLASS EVT, cuDNN, XLA (`triton_gemm` fusions), Inductor templates |
 | Horizontal (sibling) | Independent ops with no data dependence | Many small optimizer updates in one launch | XLA horizontal and multi-output fusion, Inductor, HFUSE |
 | Algorithmic | A multi-step algorithm restructured so intermediates never leave the chip | [[FlashAttention]] (tiling + online softmax) | Hand-written, increasingly compiler-generated |
@@ -356,3 +356,4 @@ Open problems:
 - [[Query Compilation and JIT on GPUs]] — Fusion decided per SQL query at runtime, and what the compile costs.
 - [[GNN Message-Passing Kernels]] — Fusing message and reduce so per-edge GNN messages never reach HBM, and SDDMM-softmax-SpMM in one kernel.
 - [[Kernel Launch Internals and Launch Overhead]] — The fixed per-launch cost that fusion removes.
+- [[Numerics of Normalization and Softmax Kernels]] — FP32 statistics, Welford merges and online softmax inside fused norm and softmax kernels.

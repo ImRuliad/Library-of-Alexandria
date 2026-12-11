@@ -41,7 +41,7 @@ sources:
   - https://arxiv.org/abs/1805.02867
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -467,3 +467,4 @@ Open problems:
 - [[Reproducible Floating-Point Summation]] — Error bounds of tree vs serial sums, and the binned accumulator behind `gpu_to_gpu`.
 - [[Krylov Solvers on GPUs]] — Dot products as the global synchronization in every CG and GMRES iteration, and how pipelining hides them.
 - [[GPU CSV and JSON Parsing]] — Scans over composed state-transition vectors and stack depths.
+- [[Numerics of Normalization and Softmax Kernels]] — Welford/Chan variance merges and online-softmax (max, sum) pairs as reduction operators.

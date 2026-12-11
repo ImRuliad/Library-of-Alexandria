@@ -423,3 +423,4 @@ Open problems:
 - [[Quantization]] — Model-side low-precision formats.
 - [[Floating-Point Semantics]] — IEEE rounding modes for contrast.
 - [[Floating-Point Error Analysis Tools]] — Sound and probabilistic error-bound tools.
+- [[Numerics of Normalization and Softmax Kernels]] — The other biased error in attention: BF16 rounding of the softmax-times-V product.

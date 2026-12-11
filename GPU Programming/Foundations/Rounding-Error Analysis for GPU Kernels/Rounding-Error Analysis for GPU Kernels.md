@@ -410,7 +410,7 @@ LayerNorm needs a variance. The one-pass formula $\mathrm{var} = \overline{x^2} 
 - Even if both means were correctly rounded, each carries error up to $u \cdot 10^6 \approx 0.06$, so the variance can be off by about 0.12: 12%.
 - With accumulation error, the worst case $\gamma_{4096}\cdot10^6 \approx 244$ and the probabilistic $\sqrt{4096}\,u \cdot 10^6 \approx 3.8$ both exceed the answer: no correct digits guaranteed.
 
-The two-pass or Welford form subtracts the mean first and sums $(x_i - \bar x)^2$, whose terms are all positive and of size about 1. The condition number of that sum is 1 ([Ogita, Rump & Oishi](https://www.TUHH.De/ti3/paper/rump/OgRuOi05.pdf)), so the relative error is just the accumulation constant: $2.4\times10^{-4}$ worst case, $3.8\times10^{-6}$ typical. The algebra is identical; only the order of operations moved the cancellation out of the rounded part. This is why [[Kernel Fusion|fused]] normalization kernels compute the mean before the variance and keep the statistics in FP32.
+The two-pass or Welford form subtracts the mean first and sums $(x_i - \bar x)^2$, whose terms are all positive and of size about 1. The condition number of that sum is 1 ([Ogita, Rump & Oishi](https://www.TUHH.De/ti3/paper/rump/OgRuOi05.pdf)), so the relative error is just the accumulation constant: $2.4\times10^{-4}$ worst case, $3.8\times10^{-6}$ typical. The algebra is identical; only the order of operations moved the cancellation out of the rounded part. This is why [[Kernel Fusion|fused]] normalization kernels compute the mean before the variance and keep the statistics in FP32. Measured errors for each method, and the softmax side of the story, are in [[Numerics of Normalization and Softmax Kernels]].
 
 ### When the Probabilistic Bound Breaks
 
@@ -497,3 +497,4 @@ Open problems:
 - [[Floating-Point Error Analysis Tools]] — Tools that compute sound and probabilistic bounds automatically.
 - [[Low-Precision Training]] — FP8 and FP4 training recipes that rely on wide accumulation.
 - [[Quantization]] — Model-side low-precision formats and their accuracy effects.
+- [[Numerics of Normalization and Softmax Kernels]] — Variance and softmax numerics in full: measured one-pass vs Welford errors, online softmax, BF16 bias in attention.
