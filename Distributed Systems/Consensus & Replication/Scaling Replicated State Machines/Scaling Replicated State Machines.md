@@ -440,3 +440,4 @@ Open problems:
 - [[Parallel State Machine Replication]] — Eve, P-SMR, Rolis and Block-STM: using every core once ordering is fast.
 - [[Queueing Theory for Systems]] — Why the busiest component sets throughput and latency rises near saturation.
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions.
+- [[Network-Ordered Replication]] — Taking ordering off the leader entirely by having a switch sequence requests (NOPaxos, Hydra).

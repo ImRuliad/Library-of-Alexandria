@@ -355,3 +355,4 @@ Open problems worth tracking:
 - [[Scaling Replicated State Machines]] — Proxy leaders, acceptor grids, relay trees and quorum reads that lift Multi-Paxos's leader bottleneck.
 - [[Asynchronous Consensus]] — Ben-Or's randomized consensus and QuePaxa, which keeps a Paxos-like fast path but never waits on a leader timeout.
 - [[One-Round BFT Finality]] — FaB Paxos and Minimmit: the Byzantine version of Fast Paxos's bigger-quorum trade.
+- [[Network-Ordered Replication]] — NOPaxos and its relatives, which skip the Paxos round in the common case by letting a switch order requests.

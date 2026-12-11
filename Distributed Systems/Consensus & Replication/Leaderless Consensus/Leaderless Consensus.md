@@ -533,3 +533,4 @@ Open problems worth tracking:
 - [[Scaling Replicated State Machines]] — Keeping one leader but moving everything except ordering off it; ISS's multi-leader log.
 - [[Multi-Master Replication and Conflict Resolution]] — The non-consensus route to many writers: commit locally, resolve conflicts afterwards.
 - [[Asynchronous Consensus]] — Randomized leaderless protocols (Rabia, QuePaxa, DAG-Rider) that terminate without timeouts.
+- [[Network-Ordered Replication]] — Speculative Paxos and NOPaxos: have the data center network order requests so fast paths stop colliding.

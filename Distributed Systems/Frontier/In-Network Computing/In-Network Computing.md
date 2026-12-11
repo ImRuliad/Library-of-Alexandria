@@ -158,7 +158,7 @@ timeline
 
 **Steering, not serving (2016).** SwitchKV put fast cache nodes in front of slow backends and had OpenFlow switches route each request by a key hash written into the destination MAC address. Hot keys got exact-match rules pointing at a cache node; everything else hit a wildcard rule per backend. With a 10,000-item cache it raised throughput about 7x at Zipf 0.99 on 128 emulated backends, but the switch's rule-update rate (about 200 cache updates per second on their switch) limited how fast the hot set could change ([SwitchKV](https://www.cs.princeton.edu/~mfreed/docs/switchkv-nsdi16.pdf)).
 
-**Ordering from the network (2016).** NOPaxos asked the network for one cheap guarantee, *ordered unreliable multicast*, and showed that replication then needs no consensus round in the common case ([NOPaxos](https://www.drkp.net/papers/nopaxos-osdi16.pdf)). This line is covered in [[Clock-Assisted Consensus]] and the planned [[Network-Ordered Replication]].
+**Ordering from the network (2016).** NOPaxos asked the network for one cheap guarantee, *ordered unreliable multicast*, and showed that replication then needs no consensus round in the common case ([NOPaxos](https://www.drkp.net/papers/nopaxos-osdi16.pdf)). This line is covered in [[Network-Ordered Replication]] and [[Clock-Assisted Consensus]].
 
 **Serving from the switch (2017 to 2018).** Barefoot's Tofino ran P4 programs at line rate on a merchant switch ASIC. NetCache put the cache values themselves in a Tofino switch, and a year later NetChain, from the same lead author, put a whole replicated key-value store for coordination there.
 
@@ -287,7 +287,7 @@ NOPaxos (Li et al., OSDI 2016) needs only a sequence number from the network ([N
 - **Gaps.** A replica that sees a gap asks the others for the missing request; if no one has it, the leader commits a no-op in that slot.
 - **Sequencer failure.** Each new sequencer gets a higher session number; order is (session, sequence), and a view change settles what the old session delivered. In the failover test, throughput was back in about 110 ms, mostly waiting for the route update.
 
-With five replicas NOPaxos ran at 4.7x Paxos throughput and within 2% of an unreplicated server, with 111 µs latency against Paxos's 240 µs. The middlebox sequencer added 8 µs at the median; the paper expected no measurable cost from a P4 switch sequencer but couldn't test one yet. The replication side is covered in [[Clock-Assisted Consensus]] and the planned [[Network-Ordered Replication]].
+With five replicas NOPaxos ran at 4.7x Paxos throughput and within 2% of an unreplicated server, with 111 µs latency against Paxos's 240 µs. The middlebox sequencer added 8 µs at the median; the paper expected no measurable cost from a P4 switch sequencer but couldn't test one yet. The replication side, including Speculative Paxos, Eris, Hydra's many-sequencer design and NeoBFT, is covered in [[Network-Ordered Replication]]; the clock-based successor is [[Clock-Assisted Consensus]].
 
 ### Aggregation in the Switch
 
@@ -388,7 +388,7 @@ Open problems:
 - [[Replication]] — Chain replication, which NetChain runs in switches.
 - [[Paxos]] — The consensus NOPaxos avoids in the common case.
 - [[Clock-Assisted Consensus]] — The successor idea: order from synchronized clocks instead of switches.
-- [[Network-Ordered Replication]] — Planned: Speculative Paxos, NOPaxos and Hydra in depth.
+- [[Network-Ordered Replication]] — Speculative Paxos, NOPaxos, Eris, Hydra and NeoBFT in depth.
 - [[Reconfiguration]] — Vertical Paxos-style configuration masters, as in NetChain's controller.
 - [[Leases and Fencing]] — Lease timeouts that let NetLock recover from dead lock holders.
 - [[Distributed Transactions]] — Where lock managers like NetLock sit.
