@@ -476,3 +476,4 @@ HSA_XNACK=1 ./mini
 - [[Silent Data Corruption]] — Wrong answers no software tool catches.
 - [[GPU Fault Tolerance in Production]] — When the fault is the hardware: Xids, ECC, row remapping and DCGM.
 - [[Correctness Checking for Generated Kernels]] — Using initcheck and racecheck alongside numerical checks when grading generated kernels.
+- [[Differential Testing and Fuzzing of GPU Compilers and Libraries]] — cuFuzz runs memcheck, racecheck and initcheck as fuzzing oracles on CUDA programs and closed libraries.

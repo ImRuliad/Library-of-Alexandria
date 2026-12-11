@@ -449,3 +449,4 @@ Open problems:
 - [[Floating-Point Error Analysis Tools]] — Tools that compute rounding-error bounds and tolerances automatically (FPTaylor, Satire, Herbie).
 - [[Rounding-Error Analysis for GPU Kernels]] — Where the gamma_n and probabilistic bounds come from, with split-K, FP8 and cancellation worked.
 - [[Tensor Core Accumulation Numerics]] — The truncation and block sizes a sound tolerance has to charge for.
+- [[Differential Testing and Fuzzing of GPU Compilers and Libraries]] — The same oracles turned on compilers and libraries: CUDAsmith, cuFuzz, op-schema and cross-vendor fuzzing.

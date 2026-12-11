@@ -413,3 +413,4 @@ Open problems:
 - [[Unified Memory]] — CPU-GPU sharing, tested on Grace Hopper.
 - [[Work Stealing and Dynamic Load Balancing]] — atomic queues and spin-waits that depend on getting ordering right.
 - [[Coherent CPU-GPU Superchips]] — the Grace Hopper hardware and coherence protocol the ISMM 2026 tests probed.
+- [[Differential Testing and Fuzzing of GPU Compilers and Libraries]] — random-program and differential testing of the compilers and libraries, which must avoid races to compare outputs.
