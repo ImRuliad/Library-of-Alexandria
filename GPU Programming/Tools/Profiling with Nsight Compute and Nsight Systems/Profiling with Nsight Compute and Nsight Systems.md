@@ -16,7 +16,7 @@ sources:
   - https://docs.nvidia.com/cuda/profiler-users-guide/changelog.html
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -325,6 +325,7 @@ Open problems:
 ---
 *The notes this one builds on or feeds into, each with what it adds.*
 
+- [[Binary Instrumentation with NVBit]] — Custom instruction-level measurements beyond Nsight's fixed metrics; how its overhead compares with SW-patched `sass_*` metrics.
 - [[Roofline Model and Arithmetic Intensity]] — The model behind Nsight Compute's roofline charts.
 - [[Occupancy and Latency Hiding]] — What the occupancy, scheduler and stall sections diagnose.
 - [[Memory Coalescing]] — The sector and request counters that measure it.

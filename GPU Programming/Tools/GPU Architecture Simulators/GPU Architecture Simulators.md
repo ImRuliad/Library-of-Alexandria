@@ -44,7 +44,7 @@ sources:
   - https://gainsight.stanford.edu/backend/gpu-sim.html
   - https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -82,7 +82,7 @@ updated: 2026-11-29
 
 - **What it is:** a program that models an SM's fetch, issue, register file, execution units and memory pipeline, plus the caches, interconnect and DRAM, and advances them one clock at a time while a workload runs on top.
 - **Who uses it:** computer architects (ISCA, MICRO, HPCA papers), GPU vendors' internal teams, and increasingly people studying kernels that real profilers cannot see inside.
-- **The open-source standard:** **GPGPU-Sim** (UBC, 2009) provides the cycle-level timing model; **Accel-Sim** (Purdue and UBC, ISCA 2020) wraps it with a SASS tracer built on **NVBit**, a tuner and a correlator. Accel-Sim 1.x reached 15% mean absolute cycle error on a V100 against 94% for GPGPU-Sim 3.x ([ISCA 2020](https://engineering.purdue.edu/tgrogers/papers/khairy.isca2020.pdf)).
+- **The open-source standard:** **GPGPU-Sim** (UBC, 2009) provides the cycle-level timing model; **Accel-Sim** (Purdue and UBC, ISCA 2020) wraps it with a SASS tracer built on **[[Binary Instrumentation with NVBit|NVBit]]**, a tuner and a correlator. Accel-Sim 1.x reached 15% mean absolute cycle error on a V100 against 94% for GPGPU-Sim 3.x ([ISCA 2020](https://engineering.purdue.edu/tgrogers/papers/khairy.isca2020.pdf)).
 - **Two ways to feed it:** *execution-driven* simulators emulate the program's instructions themselves; *trace-driven* ones replay instructions and addresses recorded on a real GPU. Tracing the real machine ISA (SASS) instead of emulating PTX halved Accel-Sim's error on Volta, 34% to 15%.
 - **The cost:** Accel-Sim 2.0 simulates about 27.5 thousand warp instructions per second ([arXiv 2608.22602](https://arxiv.org/html/2608.22602v1)). An H100 can issue around a trillion. One second of GPU time takes months to simulate, which is why kernel sampling (PKA, Photon, STEM, GCL-Sampler) matters as much as the simulator.
 - **Now (Nov 2026):** Accel-Sim 2.0 (Aug 2026) is the first open release with full Hopper support (TMA, WGMMA, `mbarrier`, clusters), at 13.5% error on H100; its paper reports 8.9% on B200, but the public release still lists Blackwell as experimental. gem5 models AMD MI300X. Every new GPU still starts without a public machine description.
@@ -401,6 +401,7 @@ The strength of full-system simulation is the CPU, driver and memory-management 
 ---
 *Simulators sit between microbenchmarks, which supply their numbers, and analytical models, which trade their detail for speed.*
 
+- [[Binary Instrumentation with NVBit]] — How the SASS tracer behind Accel-Sim works, what it costs, and its TMA gaps.
 - [[Analytical GPU Performance Models]] — The fast alternative; GCoM and others are validated against Accel-Sim.
 - [[GPU Microbenchmarking]] — Where a simulator's machine description comes from.
 - [[LLM Inference Performance Simulators]] — Higher-level simulators of whole serving systems.

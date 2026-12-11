@@ -29,7 +29,7 @@ sources:
   - https://forums.developer.nvidia.com/t/size-of-printf-buffer/160957
   - https://stackoverflow.com/questions/72565993/is-it-possible-to-get-assertion-info-from-within-a-cuda-kernel
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -457,6 +457,7 @@ HSA_XNACK=1 ./mini
 ---
 *The notes this one builds on or feeds into, each with what it adds.*
 
+- [[Binary Instrumentation with NVBit]] — Custom checkers (FP exceptions, fault injection, hang and race detection) built by patching SASS at run time.
 - [[CUDA Programming Model]] — Where launches, error codes and the thread hierarchy are introduced.
 - [[Streams, Events and Async Execution]] — Why errors surface late; `CUDA_LAUNCH_BLOCKING`.
 - [[CUDA Graphs]] — Errors surface at graph replay; core dumps localize them.

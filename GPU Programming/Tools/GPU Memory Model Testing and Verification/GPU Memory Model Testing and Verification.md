@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/pdf/2611.04447
   - https://docs.nvidia.com/compute-sanitizer/ComputeSanitizer/index.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -311,7 +311,7 @@ Model checkers handle small instances exhaustively. Race detectors watch real, f
 | **compute-sanitizer synccheck** | Barrier and warp-mask misuse | Partly (divergent barriers) | Same | Varies |
 | **Barracuda** | Global | No scoped atomics, ITS or CG | Software, CPU-assisted | About 58.9x average on 20 workloads ([iGUARD](https://akkamath.github.io/files/SOSP21_iGUARD.pdf)) |
 | **ScoRD** (ISCA 2020) | Global | Scoped yes, ITS no | Proposed GPU hardware | Low, but needs new hardware ([ScoRD](https://akkamath.github.io/files/ISCA20_ScoRD.pdf)) |
-| **iGUARD** (SOSP 2021) | Global | Both, plus lock misuse | NVBit binary instrumentation, detection runs on the GPU | 5.1x average on 42 workloads; 3.9x vs Barracuda's 58.9x on the 20 both ran |
+| **iGUARD** (SOSP 2021) | Global | Both, plus lock misuse | [[Binary Instrumentation with NVBit|NVBit]] binary instrumentation, detection runs on the GPU | 5.1x average on 42 workloads; 3.9x vs Barracuda's 58.9x on the 20 both ran |
 
 iGUARD keeps 16 bytes of metadata per 4 bytes of global memory (last reader and writer and their synchronization state) in unified memory, and checks scope, happens-before and lockset rules. It reported 57 races in 21 applications with no false positives, including a grid-sync race in NVIDIA's Cooperative Groups library (acknowledged), similar races in cuML and CUB, 7 in Gunrock and 5 in LonestarGPU ([SOSP 2021](https://akkamath.github.io/files/SOSP21_iGUARD.pdf); [[Cooperative Groups]]).
 
@@ -402,6 +402,7 @@ Open problems:
 ---
 *The memory model note is the spec this note tests; the progress note covers the other half of "will my spin-wait work"; the debugging note covers the tools NVIDIA ships.*
 
+- [[Binary Instrumentation with NVBit]] — the framework iGUARD's checks are injected with.
 - [[CUDA Memory Model and Atomics]] — the scoped PTX and C++ model these tools test and check.
 - [[Forward Progress and Inter-Block Synchronization]] — progress models, their litmus tests, and the XF barrier.
 - [[Debugging with compute-sanitizer and cuda-gdb]] — racecheck and synccheck, and what they do not cover.
