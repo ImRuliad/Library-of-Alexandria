@@ -40,7 +40,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-dev/2016-February/095567.html
   - https://bernsteinbear.com/blog/launch-zjit/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -418,6 +418,7 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 
 - [[JIT Compilation]] — Tiers, inline caches and type feedback: where speculations come from.
 - [[Escape Analysis]] — Scalar-replaced objects that the deoptimizer must rematerialize.
+- [[Hidden Classes and Elements Kinds]] — Map stability, field constness and elements kinds: the heap facts speculation depends on.
 - [[Sea of Nodes]] — Graal's `FrameState` nodes carry deopt state through the graph.
 - [[Profile-Guided Optimization]] — The offline version of betting on a profile, with fallbacks instead of exits.
 - [[WebAssembly]] — Liftoff as V8's deopt target for Wasm since Chrome 137.

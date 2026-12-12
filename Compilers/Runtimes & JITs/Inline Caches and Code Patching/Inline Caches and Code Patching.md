@@ -46,7 +46,7 @@ sources:
   - https://startdebugging.net/2026/09/what-is-the-w-xor-x-flag-in-dotnet-and-does-native-aot-need-it/
   - https://programming-journal.org/2025/10/6/
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -80,7 +80,7 @@ updated: 2026-12-10
 *An inline cache remembers, at one call or property access, what happened last time, so the next time costs a compare and a jump instead of a lookup. Keeping that memory fresh used to mean rewriting machine code while other threads run it, which drags in instruction caches, atomic stores and memory protection.*
 
 - **The idea.** Dynamic dispatch and property lookup are slow in general but almost always see the same receiver class at a given site. Deutsch and Schiffman measured a one-entry cache at the call site hitting "about 95% of the time", against 85 to 90% for a global cache ([POPL 1984](https://www.cs.tufts.edu/~nr/cs257/archive/peter-deutsch/efficient-smalltalk.pdf)).
-- **The states.** A site starts *clean*, becomes *monomorphic* after its first receiver, may grow *polymorphic* (a short chain of type tests), and gives up as *megamorphic* (a table or hash lookup). See [[JIT Compilation]] for the shape and hidden-class basics.
+- **The states.** A site starts *clean*, becomes *monomorphic* after its first receiver, may grow *polymorphic* (a short chain of type tests), and gives up as *megamorphic* (a table or hash lookup). See [[JIT Compilation]] for the shape and hidden-class basics and [[Hidden Classes and Elements Kinds]] for how those shapes are built and widened.
 - **Code patching.** The classic implementation rewrites the call target, the cached class constant or the field offset *inside the instructions*. That needs room reserved in advance (LLVM `patchpoint`, B3 `Patchpoint`), a store the CPU sees atomically, and cache maintenance so the new bytes reach instruction fetch on every core.
 - **The trend is away from patching.** HotSpot (2024) now patches only a call's 4-byte target, keeping all other cache state in a per-site data record. V8 keeps IC state in feedback vectors. SpiderMonkey and JavaScriptCore share one compiled stub across many sites, with per-site data. CPython stores caches as plain data inside the bytecode.
 - **W^X.** Modern platforms forbid memory that is writable and executable at once, so every patch goes through a permission flip, a second writable mapping, or a per-thread permission register (Apple `MAP_JIT`, Intel PKU).
@@ -455,6 +455,7 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 *Where inline caches come from and where their data goes.*
 
 - [[JIT Compilation]] — Hidden classes, IC states and the worked `p.x` example; tiers that consume IC feedback.
+- [[Hidden Classes and Elements Kinds]] — The keys these caches check: transition trees, deprecation, elements kinds and dictionary mode.
 - [[Deoptimization and Speculation]] — How the optimizer turns IC feedback into guarded fast code, and what happens when it is wrong.
 - [[Safepoints and Stack Maps]] — `stackmap`/`patchpoint` records, B3 `Check`, and stopping threads for patching.
 - [[On-Stack Replacement]] — The other big reason JITs emit patchable entry points and transition code.

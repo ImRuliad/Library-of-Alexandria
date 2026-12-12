@@ -224,7 +224,7 @@ timeline
 
 **Doubles.** A 64-bit double cannot fit in a 32-bit compressed slot, so a double in a generic slot is a pointer to an immutable `HeapNumber`, and each new float result allocates one. V8 recovers some of this with shape information ([V8 docs](https://chromium.googlesource.com/v8/v8.git/+/main/docs/objects/fields-and-elements.md)):
 
-- **Field representations** widen one way: None → Smi → Double → HeapObject → Tagged. A field marked *Double* points to a *mutable* `HeapNumber` that the object "exclusively owns", so a store overwrites it in place with no allocation.
+- **Field representations** widen one way: None → Smi → Double → Tagged, with HeapObject a separate branch that also widens to Tagged ([[Hidden Classes and Elements Kinds]]). A field marked *Double* points to a *mutable* `HeapNumber` that the object "exclusively owns", so a store overwrites it in place with no allocation.
 - **Elements kinds** for arrays: `PACKED_SMI_ELEMENTS` → `PACKED_DOUBLE_ELEMENTS` (raw float64s in a `FixedDoubleArray`, with a NaN sentinel for holes) → `PACKED_ELEMENTS`. Transitions only go toward more general kinds.
 
 ```js
@@ -502,6 +502,7 @@ Open problems:
 - [[Algebraic Data Type Representation]] — The static-language side of tags: niches, spare bits and OCaml constructor tags.
 - [[Value Types and Flattening]] — Unboxing compound values; OxCaml's `float64` layouts.
 - [[Runtime Type Metadata and Reflection]] — What the header of a boxed value points at.
+- [[Hidden Classes and Elements Kinds]] — Field representations and elements kinds in depth.
 - [[Garbage Collection]] — Why the collector must tell immediates from pointers.
 - [[Safepoints and Stack Maps]] — How a JIT tells the GC which frame slots are tagged.
 - [[Deoptimization and Speculation]] — What happens when a speculated tag check fails.

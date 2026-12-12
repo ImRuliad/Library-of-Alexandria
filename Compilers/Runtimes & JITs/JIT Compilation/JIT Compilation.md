@@ -62,7 +62,7 @@ sources:
   - https://daringfireball.net/2024/06/apple_disables_webkits_jit_in_lockdown_mode
   - https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -230,7 +230,7 @@ The interpreter and baseline tiers *collect* feedback (inline-cache states, type
 
 *Give objects with the same layout a shared descriptor, then cache "if the descriptor is X, the field is at offset Y" at every access site.*
 
-A *hidden class* (V8 calls it a *map*, JSC a *structure*, SpiderMonkey a *shape*) describes an object's layout: which properties it has, in what order, at what offsets. Objects built the same way share one, and adding a property moves an object along a *transition tree* to a new one ([V8 docs](https://v8.dev/docs/hidden-classes)):
+A *hidden class* (V8 calls it a *map*, JSC a *structure*, SpiderMonkey a *shape*) describes an object's layout: which properties it has, in what order, at what offsets. Objects built the same way share one, and adding a property moves an object along a *transition tree* to a new one ([V8 docs](https://v8.dev/docs/hidden-classes); field representations, elements kinds, map deprecation and dictionary mode are in [[Hidden Classes and Elements Kinds]]):
 
 ```javascript
 function Point(x, y) { this.x = x; this.y = y; }
@@ -458,6 +458,7 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Intermediate Representations]] — Bytecode, uops, sea of nodes and V8's move to CFG IRs.
 - [[SSA Form]] — The IR form every optimizing tier builds.
 - [[Classic Optimizations]] — GVN, DCE and constant folding run under a JIT's time budget.
+- [[Hidden Classes and Elements Kinds]] — How maps, structures and shapes are built, widened and abandoned.
 - [[Loop Optimizations]] — Guard hoisting and OSR entry at loop headers.
 - [[Register Allocation]] — Linear scan in baseline tiers, heavier allocators at the top.
 - [[Instruction Selection]] — What the optimizing tier and copy-and-patch stencils emit.
