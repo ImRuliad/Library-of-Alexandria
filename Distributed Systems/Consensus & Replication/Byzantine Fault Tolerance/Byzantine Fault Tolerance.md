@@ -273,3 +273,4 @@ Open problems:
 - [[Hybrid Fault Models]] — Pricing crashes at 2 replicas and lies at 3: $3f + 2c + 1$, UpRight, XFT, alive-but-corrupt faults
 - [[Fair Ordering]] — Order-fairness as a third property beside safety and liveness: Aequitas, Themis, Pompē and the Condorcet limit
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora's HotStuff safety bugs, such as lock amnesia after restart.
+- [[Data Availability Sampling]] — Data withholding as a Byzantine fault that can't be proven after the fact, checked by erasure coding plus random sampling.

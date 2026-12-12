@@ -45,7 +45,7 @@ sources:
   - https://www.usenix.org/conference/fast26/presentation/cheng
   - https://www.usenix.org/conference/osdi26/presentation/cai
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -377,7 +377,7 @@ $$
 
 ### Erasure Coding Against Byzantine Nodes
 
-*In open networks a node may lie about what it stores. Coding plus cryptographic commitments lets clients check fragments, and lets a network prove data is available by sampling instead of downloading it.*
+*In open networks a node may lie about what it stores. Coding plus cryptographic commitments lets clients check fragments, and lets a network prove data is available by sampling instead of downloading it. The full treatment is in [[Data Availability Sampling]].*
 
 **Ethereum PeerDAS.** Fusaka activated on mainnet on December 3, 2025 at 21:49:11 UTC ([Ethereum Foundation](https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement)). Its PeerDAS treats each blob as a polynomial, evaluates it at twice as many points (a Reed-Solomon extension), and splits the extended data into 128 columns gossiped on separate subnets. Any node with at least 64 columns can rebuild the rest; ordinary nodes custody a few columns and check them against KZG commitments in the block, so sampling gives a probabilistic guarantee that the whole blob is available ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). Blob-parameter-only forks then raised the per-block blob target and maximum from 6/9 to 10/15 (December 9, 2025) and 14/21 (January 7, 2026) ([Ethereum Foundation](https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement)).
 
@@ -392,7 +392,7 @@ $$
 - **Repair I/O (FAST 2026).** LESS layers extended Reed-Solomon sub-stripes so a single-block repair reads less data *and* needs fewer seeks, with a knob between the two, and beats prior I/O-optimal codes on HDFS for both single-block and full-node repair ([Cheng et al., FAST 2026](https://www.usenix.org/conference/fast26/presentation/cheng)).
 - **Wide stripes (OSDI 2026).** WiseCode makes vector (MSR-style) codes work at about 100-wide stripes without sub-packetization blowup; on Ceph at 1.04x to 1.06x overhead it repairs 1.41x to 2.18x faster than Google's Uniform Cauchy LRCs at equal overhead ([Cai, Zhang and Niu, OSDI 2026](https://www.usenix.org/conference/osdi26/presentation/cai)). Cascaded Parity LRCs (December 2025) keep MDS-level fault tolerance in wide LRCs and cut single-node repair time by up to 41% on Alibaba Cloud ([Yu et al.](https://arxiv.org/abs/2512.10425v1)).
 - **Storage engines on coded storage.** Disaggregated LSM engines store their value files erasure-coded on shared storage (Terark-DS uses 4:2, see [[Disaggregated LSMs and Compaction Offload]]), and [[Databases on Object Storage]] inherit S3's coding underneath.
-- **Data availability.** Ethereum's PeerDAS has run since December 2025 with blob limits raised in two steps; Walrus applies two-dimensional coding to decentralized blob storage.
+- **Data availability.** Ethereum's PeerDAS has run since December 2025 with blob limits raised in two steps; Walrus applies two-dimensional coding to decentralized blob storage. See [[Data Availability Sampling]].
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -482,3 +482,4 @@ Open problems:
 - [[Algorithm-Based Fault Tolerance]] — The same parity idea applied to a computation, kept valid through arithmetic.
 - [[Checkpointing]] — XOR and erasure-coded redundancy for in-memory checkpoints (SCR, Leto).
 - [[Reliable Broadcast]] — Coded fragments that bring Byzantine broadcast to near-optimal bytes.
+- [[Data Availability Sampling]] — Coding plus KZG commitments so nodes check a block was published by sampling a few pieces (PeerDAS, Celestia, Walrus).

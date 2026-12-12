@@ -30,7 +30,7 @@ sources:
   - https://eprint.iacr.org/2026/2504
   - https://blog.can.ac/2025/12/25/optimizing-brachas-reliable-broadcast/
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -391,3 +391,4 @@ Open problems:
 - [[Formal Methods in Practice]] — model checking threshold protocols.
 - [[One-Round BFT Finality]] — the consensus counterpart of good-case latency: two message delays need $n \ge 5f - 1$ with signatures.
 - [[Erasure-Coded Consensus]] — the crash-fault counterpart (CRaft, Crossword, eAID), plus DispersedLedger and eAVID's pruned dispersal.
+- [[Data Availability Sampling]] — checking that coded data was published by sampling a few pieces, without agreement on delivery.

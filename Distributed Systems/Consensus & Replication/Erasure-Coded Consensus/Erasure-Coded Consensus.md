@@ -358,4 +358,5 @@ Open problems:
 - [[Gray and Fail-Slow Failures]]: the slow followers eAID and Crossword design around.
 - [[Formal Methods in Practice]]: checking leader-change logic like LeaderPre.
 - [[Shared Logs]] and [[Object Storage]]: other places coding sits relative to ordering.
-- Planned: [[Erasure-Coded Block Propagation]], [[Data Availability Sampling]].
+- [[Data Availability Sampling]]: coded data checked by random sampling instead of quorum overlap (PeerDAS, Celestia, Walrus).
+- Planned: [[Erasure-Coded Block Propagation]].

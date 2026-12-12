@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/abs/1803.03620
   - https://fly.io/blog/corrosion
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -271,3 +271,4 @@ Open problems:
 - [[Virtual Actors]] — how membership detection speed sets the window for duplicate actor activations (Orleans)
 - [[Service Discovery]] — Membership turned into routable instance sets: DNS, registries, xDS and client-side balancing.
 - [[Health Checking and Capacity Floors]] — The same false-positive problem in load balancers: outlier ejection, panic thresholds and fail open.
+- [[Data Availability Sampling]] — Gossip subnets per data column in Ethereum's PeerDAS, and cell-level partial messages.
