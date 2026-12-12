@@ -43,7 +43,7 @@ sources:
   - https://llvm.org/devmtg/2021-11/slides/2021-AsyncFunctionsInSwift.pdf
   - https://en.cppreference.com/w/cpp/language/coroutines
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -317,7 +317,7 @@ About 1 ns per call versus about 11 to 14 ns. Two lessons. First, the box costs 
 
 ### The Send Bound Problem and Return Type Notation
 
-A separate problem that every async trait design runs into: a caller can't require the hidden future to be `Send`. Work-stealing executors like Tokio's need that, and today it can't be written. rustc 1.97:
+A separate problem that every async trait design runs into: a caller can't require the hidden future to be `Send`, because generic calls to trait methods get no [[Auto Trait Leakage]]. Work-stealing executors like Tokio's need that, and today it can't be written. rustc 1.97:
 
 ```text
 error[E0277]: `impl Future<Output = u32>` cannot be sent between threads safely
@@ -484,6 +484,7 @@ flowchart LR
 - [[Enum Dispatch]] — The closed-world alternative when the set of implementations is known.
 - [[Naming Opaque Types]] — TAIT and associated-type `impl Trait`, which share RTN's dependency on the next trait solver.
 - [[Trait Solving]] — The next-generation solver itself: canonicalization, cycles and why RTN waits on it.
+- [[Auto Trait Leakage]] — When `Send` sees through an opaque future, when it doesn't, and why that is a semver hazard.
 - [[Escape Analysis]] — The analysis that would let a compiler put a `.box`ed future on the stack when it can't escape.
 - [[Green Threads and Virtual Threads]] — The stackful alternative, where no future value exists to size.
 - [[Effect Types]] — `async` as an effect, and why "function coloring" spreads to traits.

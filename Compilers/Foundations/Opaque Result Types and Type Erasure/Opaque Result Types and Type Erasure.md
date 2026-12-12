@@ -38,7 +38,7 @@ sources:
   - https://goals.rust-lang.org/2026/afidt-box.html
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2022/p0792r7.html
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -471,7 +471,7 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 **Open problems**
 
 - **Opaque types you can't name.** Rust can't yet put a closure-typed iterator in a struct field without boxing or TAIT; Swift has no source syntax to *refer* to an existing opaque type, only the interface-file-only `@_opaqueReturnTypeOf`. See [[Naming Opaque Types]].
-- **Bounds on hidden types.** A caller can't add `Send` to an opaque future it receives from a trait method without return type notation, which is why async trait APIs still lean on boxing or macros.
+- **Bounds on hidden types.** A caller can't add `Send` to an opaque future it receives from a trait method without return type notation (generic calls get no [[Auto Trait Leakage]]), which is why async trait APIs still lean on boxing or macros.
 - **Async methods and trait objects.** Rust's dyn compatibility rules exclude any method with an opaque return (see [[Async Functions Through Trait Objects]]). The 2026 design work centres on making the call site choose the allocation, in line with Rust's "make costs visible" stance.
 - **Existentials and invariance.** Swift's opening rule rejects members whose result mentions `Self` inside an invariant generic, like `Box<Self>`; the workaround is to lift the opened value into a local generic function.
 - **Migration to explicit `any`.** Mechanical `any` insertion across a large codebase could make existential use look intentional where generics would serve better, which is one reason given for deferring it.
@@ -533,3 +533,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Async Functions Through Trait Objects]] — Why `async fn` and `-> impl Trait` methods can't go through `dyn`, the boxing workarounds, and caller-chosen boxing.
 - [[Trait Solving]] — How rustc proves trait bounds, and why the new solver's opaque-type handling changed recursive `impl Trait`.
 - [[Naming Opaque Types]] — Giving an opaque type a name: Rust TAIT and ATPIT, defining uses, and Swift's associated-type side door.
+- [[Auto Trait Leakage]] — Why Rust's `impl Trait` reveals `Send` and `Sync` from the hidden type while `some P` and `dyn Trait` don't.

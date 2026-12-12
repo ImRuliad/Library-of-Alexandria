@@ -39,7 +39,7 @@ sources:
   - https://forums.swift.org/t/future-work-on-opaque-result-types/50999
   - https://forums.swift.org/t/structural-opaque-result-types/50998
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -172,7 +172,7 @@ Lifetimes get a weaker version of the same rule. T-types' Mini-TAIT proposal fix
 
 *Rust lets `Send` and `Sync` see through opaque types, so callers don't have to promise them in every signature. The price is that the compiler sometimes has to know the hidden type before it's been decided.*
 
-Return-position `impl Future` is `Send` if the hidden future is, without writing `+ Send`. TAIT and ATPIT keep this. Outside the defining scope the compiler reveals the hidden type "only to prove that specific bound" ([dev guide: inference](https://rustc-dev-guide.rust-lang.org/opaque-types-impl-trait-inference.html)). Inside the defining scope, the hidden type may still be undecided, so the question has no answer yet; see the demo under How It Works. This was one of the motivations for restricting which items count as defining: the TAIT defining-scope design note lists cycle errors "when a function in the defining scope doesn't constrain the hidden type but inspects its auto traits" ([defining scope design](https://hackmd.io/i-xpzf-LR7q75pSRTDVSaA)).
+Return-position `impl Future` is `Send` if the hidden future is, without writing `+ Send`. TAIT and ATPIT keep this. Outside the defining scope the compiler reveals the hidden type "only to prove that specific bound" ([dev guide: inference](https://rustc-dev-guide.rust-lang.org/opaque-types-impl-trait-inference.html)). Inside the defining scope, the hidden type may still be undecided, so the question has no answer yet; see the demo under How It Works. [[Auto Trait Leakage]] covers the rule outside TAIT: its history, the semver hazard and how rustc implements the peek. This was one of the motivations for restricting which items count as defining: the TAIT defining-scope design note lists cycle errors "when a function in the defining scope doesn't constrain the hidden type but inspects its auto traits" ([defining scope design](https://hackmd.io/i-xpzf-LR7q75pSRTDVSaA)).
 
 ---
 
@@ -434,7 +434,7 @@ Quotes in the first rows are from the [defining scope design note](https://hackm
 
 **Open problems**
 
-- **Auto-trait leakage is a semver hazard.** A named opaque future that is `Send` today stops being `Send` if the implementation adds an `Rc`, and every downstream `Send` bound breaks without the signature changing. Return type notation gives callers a way to *require* it, but the leak itself stays.
+- **Auto-trait leakage is a semver hazard ([[Auto Trait Leakage]]).** A named opaque future that is `Send` today stops being `Send` if the implementation adds an `Rc`, and every downstream `Send` bound breaks without the signature changing. Return type notation gives callers a way to *require* it, but the leak itself stays.
 - **Lifetimes.** Defining uses that differ only in lifetimes must be provably equal ("once modulo regions"), and the borrow checker, not type checking, decides the hidden type's regions. Errors here are among the hardest Rust diagnostics to read.
 - **Higher-ranked opaques** (an opaque type under `for<'a>`) are not supported by the new solver yet.
 - **Tooling.** rust-analyzer needs the same defining-scope rules; Mini-TAIT gave easier tooling as a reason for the signature restriction.
@@ -497,3 +497,4 @@ Quotes in the first rows are from the [defining scope design note](https://hackm
 - [[Async Await and Stackless Coroutines]]: the compiler-generated future types ATPIT names.
 - [[Unsized Return Values and In-Place Initialization]]: returning values whose size, not just name, only the callee knows.
 - [[Existential Specialization]]: removing the boxes you'd otherwise use instead of a named opaque type.
+- [[Auto Trait Leakage]]: why `Send` sees through opaque types, the query cycles it causes, and how Swift and OxCaml avoid it.
