@@ -29,7 +29,7 @@ sources:
   - https://arxiv.org/abs/2610.21131
   - https://rocq-prover.org/changelog/2026-03-30-rocq-9.2.0
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -102,7 +102,7 @@ $$
 
 | | Reduction-based (rewriting) | Reduction-free (NbE) |
 |---|---|---|
-| Unit of work | One β-step on syntax, with substitution | One step of an environment machine |
+| Unit of work | One β-step on syntax, with substitution | One step of an [[Environment Machines\|environment machine]] |
 | Representation of functions | `λ`-terms | Closures (environment plus code) or host-language functions |
 | Under binders | Rewrite inside the body | Apply to a fresh variable, then read back |
 | Correctness argument | Confluence and a normalization proof for the rewrite system | Soundness and completeness of a model (logical relations, PERs) |
@@ -275,7 +275,7 @@ The observation is simple: if normalization is "evaluate, then read back", the e
 
 | System | Evaluator | Representation of neutrals | Notes |
 |---|---|---|---|
-| Rocq `vm_compute` (2002) | Bytecode for a ZAM-derived abstract machine "performing weak reductions on non-closed terms" | Accumulator values in the VM | Read-back is a separate recursive procedure ([Grégoire & Leroy](https://xavierleroy.org/bibrefs/Gregoire-Leroy-02.html)) |
+| Rocq `vm_compute` (2002) | Bytecode for a [[Environment Machines#The ZINC Abstract Machine\|ZAM]]-derived abstract machine "performing weak reductions on non-closed terms" | Accumulator values in the VM | Read-back is a separate recursive procedure ([Grégoire & Leroy](https://xavierleroy.org/bibrefs/Gregoire-Leroy-02.html)) |
 | Rocq `native_compute` (2011) | Terms translated to OCaml and compiled by the stock native compiler | "an accumulator is a function expecting one argument, accumulating this argument", block tag 0 reserved for accumulators | "a speed-up factor ranging from 2 to 5" over bytecode; "more than fivefold" on the four colour theorem's total check; the compiler's "entire code enters the trusted base" ([Boespflug et al.](https://core.ac.uk/download/49937575.pdf)) |
 | Isabelle NbE (2008/2012) | Terms compiled to ML through the code generator | Open terms and rewrite rules supported | Has a formal model and verification in Isabelle; NbE becomes a proof rule ([Aehlig, Haftmann & Nipkow](https://www.proof.cit.tum.de/~nipkow/pubs/jfp12.html)) |
 
@@ -368,3 +368,4 @@ Open problems:
 - [[Mechanized Language Specifications]] — Mechanized type theories and verified checkers like McTT.
 - [[Operational Semantics]] — Abstract machines and environment-based evaluators that NbE builds on.
 - [[CPS and ANF]] — Danvy's other line of work on deriving evaluators and compilers by program transformation.
+- [[Environment Machines]] — SECD, CEK, Krivine's machine and the ZAM that `vm_compute` extends with accumulators.

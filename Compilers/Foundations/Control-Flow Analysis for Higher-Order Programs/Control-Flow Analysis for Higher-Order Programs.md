@@ -42,7 +42,7 @@ sources:
   - https://www.github.com/cs-au-dk/jelly
   - https://arxiv.org/pdf/2410.00603
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -412,3 +412,4 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Bondorf adapted Sestoft's closure analysis for the Similix partial evaluator.
 - [[Call Graph Construction]] — The object-oriented side of the same problem: CHA, RTA, VTA, and recall studies of real tools.
 - [[Reflection in Static Analysis]] — Reflection, `eval` and string-named members, the dynamic features that break CFA soundness.
+- [[Environment Machines]] — The CEK and CESK machines that abstracting abstract machines starts from, and where they come from.

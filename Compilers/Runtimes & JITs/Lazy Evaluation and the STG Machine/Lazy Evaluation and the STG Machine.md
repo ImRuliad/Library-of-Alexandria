@@ -522,3 +522,4 @@ Open problems:
 - [[Graph Reduction and Combinator Compilation]] — The G-machine, TIM and SK combinators that STG grew out of.
 - [[Demand Analysis and Worker-Wrapper]] — GHC's demand signatures, CPR and boxity in depth (planned note).
 - [[Black Holes and Concurrent Thunk Evaluation]] — The multithreaded black-hole protocol and its recent bugs in depth (planned note).
+- [[Environment Machines]] — Krivine's machine and Sestoft's lazy Krivine machine, whose update markers are STG's update frames; push-enter versus eval-apply in OCaml.

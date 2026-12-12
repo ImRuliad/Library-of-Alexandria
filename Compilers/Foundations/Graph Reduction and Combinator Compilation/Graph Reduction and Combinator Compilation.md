@@ -111,7 +111,7 @@ flowchart LR
     end
 ```
 
-That fixes *sharing*. The second problem is *variables*. The standard way to implement functions is an environment, a record of variable bindings carried around with the code (see [[Closure Conversion and Defunctionalization]]). A lazy argument is then a suspended expression plus the environment it needs, and the machinery for building, sharing and updating those pairs was what made early lazy evaluators slow. Turner reported that a lazy version of the SECD machine (Landin's environment-based machine) was slowed "by an order of magnitude" relative to its strict version ([Turner 1979](https://courses.grainger.illinois.edu/cs522/sp2016/ANewImplementationTechniqueForApplicativeLanguages.pdf)). Combinators answer that by compiling the variables away before the program runs.
+That fixes *sharing*. The second problem is *variables*. The standard way to implement functions is an environment, a record of variable bindings carried around with the code (see [[Closure Conversion and Defunctionalization]]). A lazy argument is then a suspended expression plus the environment it needs, and the machinery for building, sharing and updating those pairs was what made early lazy evaluators slow. Turner reported that a lazy version of the SECD machine (Landin's environment-based machine, see [[Environment Machines]]) was slowed "by an order of magnitude" relative to its strict version ([Turner 1979](https://courses.grainger.illinois.edu/cs522/sp2016/ANewImplementationTechniqueForApplicativeLanguages.pdf)). Combinators answer that by compiling the variables away before the program runs.
 
 ## ***Foundations***
 
@@ -272,7 +272,7 @@ Kiselyov (FLOPS 2018) took a different route: rather than rewriting syntax, he c
 
 Turner's machine does normal-order graph reduction, so "arguments are not evaluated needlessly, yet they are evaluated at most once"; shared subtrees are pointed to, not copied; constant subexpressions are replaced by their values after first use, so "the overhead of user-defined abstractions falls to zero after the first call" ([Turner 1979](https://courses.grainger.illinois.edu/cs522/sp2016/ANewImplementationTechniqueForApplicativeLanguages.pdf)). Strict primitives such as `+` force their arguments by unwinding and reducing them first.
 
-His numbers, against Landin's SECD machine:
+His numbers, against Landin's [[Environment Machines|SECD machine]]:
 
 | Measure | Combinators vs SECD | Source |
 |---|---|---|
@@ -471,3 +471,4 @@ Open questions that remain live:
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Turning an interpreter of rewrite rules into compiled code, the same move the G-machine made by hand.
 - [[Demand Analysis and Worker-Wrapper]] — How a lazy compiler finds the strict positions where building graph can be skipped (planned note).
 - [[Operational Semantics]] — Abstract machines as specifications of evaluation (planned note).
+- [[Environment Machines]] — The environment-based alternative in full: SECD, CEK, Krivine's machine, the CAM and OCaml's ZAM, and how they are derived from evaluators.

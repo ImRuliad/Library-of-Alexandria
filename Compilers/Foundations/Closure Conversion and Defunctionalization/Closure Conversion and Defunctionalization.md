@@ -43,7 +43,7 @@ sources:
   - https://mrale.ph/blog/2012/09/23/grokking-v8-closures-for-fun.html
   - https://lean-lang.org/doc/reference/latest/releases/v4.23.0/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -131,7 +131,7 @@ In plain English: a variable is free if it appears somewhere in the body and no 
 
 *A closure is a runtime pair: a pointer to the function's code and an environment holding the values of its free variables.*
 
-Landin introduced the term for the SECD machine: "we represent the value of a λ-expression by a bundle of information called a 'closure,' comprising the λ-expression and the environment relative to which it was evaluated" ([Landin, 1964](https://jhc.sjtu.edu.cn/~yutingwang/files/fp/landin-1964.pdf)). In an interpreter the environment is the interpreter's own variable map. In a compiler it must become an ordinary data structure: a heap record, a struct, a slice of registers.
+Landin introduced the term for the [[Environment Machines|SECD machine]]: "we represent the value of a λ-expression by a bundle of information called a 'closure,' comprising the λ-expression and the environment relative to which it was evaluated" ([Landin, 1964](https://jhc.sjtu.edu.cn/~yutingwang/files/fp/landin-1964.pdf)). In an interpreter the environment is the interpreter's own variable map. In a compiler it must become an ordinary data structure: a heap record, a struct, a slice of registers.
 
 For `make_adder`, the two runtime values look like this:
 
@@ -181,7 +181,7 @@ Two things follow from that definition:
 - **It needs the whole program.** You can only enumerate the λs you can see. A separately compiled library that accepts callbacks cannot be defunctionalized against callers it has never seen.
 - **Calls become branches, not indirect jumps.** `apply` is a `match`, so a call through a function value becomes a switch on an integer tag followed by a direct, inlinable call. That is why it suits [[Classic Optimizations|optimizers]] and GPUs.
 
-Danvy and Nielsen also showed it has an inverse, *refunctionalization*, and used the pair to move between continuation-passing and first-order machines; it "yields an actual inverse to defunctionalization" in their Church-encoding setting ([Danvy and Nielsen](https://www.cs.tufts.edu/~nr/cs257/archive/olivier-danvy/defunc.pdf)). This is the bridge between [[CPS and ANF|CPS interpreters]] and abstract machines.
+Danvy and Nielsen also showed it has an inverse, *refunctionalization*, and used the pair to move between continuation-passing and first-order machines; it "yields an actual inverse to defunctionalization" in their Church-encoding setting ([Danvy and Nielsen](https://www.cs.tufts.edu/~nr/cs257/archive/olivier-danvy/defunc.pdf)). This is the bridge between [[CPS and ANF|CPS interpreters]] and [[Environment Machines|abstract machines]].
 
 ### Three Answers Side by Side
 
@@ -442,7 +442,7 @@ Elsewhere:
 *The newest work revisits the 1990s representation questions with stronger analyses, and keeps proving that the transformations preserve meaning and cost.*
 
 - **Flow-Analysis-Based Closure Optimization** (Reppy, Shivers and Zhong, PLDI 2026, presented June 17, 2026). A new safe-for-space closure converter for SML/NJ that replaces the weak first-order analysis in Shao and Appel's converter with a higher-order flow analysis, improving sharing of heap-allocated variable tuples and spreading variables into argument registers; on average it produces better code than Shao and Appel's, with large speedups on some benchmarks ([PLDI 2026](https://pldi26.sigplan.org/details/pldi-2026-papers/19/Flow-Analysis-Based-Closure-Optimization)).
-- **Closure Conversion, Flat Environments, and the Complexity of Abstract Machines** (Accattoli, Ghica, Guerrieri, Belo Lourenço and Sacerdoti Coen, arXiv, July 2025). A simpler correctness proof for flat closure conversion, and a time-complexity analysis showing it lowers dynamic costs while growing initial code, with overall complexity "the same" ([arXiv 2507.15843](https://arxiv.org/abs/2507.15843)).
+- **Closure Conversion, Flat Environments, and the Complexity of Abstract Machines** (Accattoli, Ghica, Guerrieri, Belo Lourenço and Sacerdoti Coen, PPDP 2025, September 2025; arXiv July 2025). A simpler correctness proof for flat closure conversion, and a time-complexity analysis showing it lowers dynamic costs while growing initial code, with overall complexity "the same" ([arXiv 2507.15843](https://arxiv.org/abs/2507.15843)).
 - **Closure Conversion in Little Pieces** (Sullivan, Downen and Ariola, PPDP 2023). An IR with closures and unclosed higher-order code side by side, where closure conversion and its optimizations are small β and η steps that are correct by construction, built on call-by-push-value so it covers strict and lazy languages ([SPLASH 2023](https://2023.splashcon.org/details/ppdp-2023/13/Closure-Conversion-in-Little-Pieces)).
 - **Lambda set specialization** (PLDI 2023) and **defunctionalization with dependent types** (PLDI 2023), described above ([Brandon et al.](https://cs.princeton.edu/~mpmilano/publication/lss/); [Huang and Yallop](https://www.cl.cam.ac.uk/~jdy22/papers/defunctionalization-with-dependent-types.pdf)).
 - **Verified closure conversion.** Paraskevopoulou and Appel's transformation and its Coq proof "are parts of the CertiCoq compiler pipeline" ([ICFP 2019](https://www.cs.princeton.edu/~appel/papers/safe-closure.pdf)); see [[Verified Compilers]].
@@ -536,3 +536,4 @@ Open problems:
 - [[Enum Dispatch]] — The same closed-set move applied to trait objects and protocol existentials.
 - [[Lazy Evaluation and the STG Machine]] — The STG machine GHC's closures live in: thunks, updates and eval/apply calls.
 - [[Graph Reduction and Combinator Compilation]] — Lambda lifting's origin: supercombinators for the G-machine, and Turner's combinators that remove environments altogether.
+- [[Environment Machines]] — Closure conversion, CPS and defunctionalization chained together turn an evaluator into the CEK or Krivine machine.
