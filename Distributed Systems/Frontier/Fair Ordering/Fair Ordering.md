@@ -147,7 +147,7 @@ The trade: relative ordering needs no clocks but tolerates fewer faults and pays
 timeline
     title Fair ordering, from exchanges and blockchains
     2015 : Frequent batch auctions (Budish, Cramton, Shim)
-    2016 : IEX approved with a 350 microsecond speed bump
+    2016 : SEC reviews IEX and its 350 microsecond speed bump
     2019 : Flash Boys 2.0 names MEV
     2020 : Aequitas defines order-fairness (CRYPTO)
          : Pompe, ordering linearizability (OSDI)
@@ -163,7 +163,7 @@ timeline
          : Arbitrum replaces Timeboost with priority-fee rounds
 ```
 
-- **Physical fairness (to 2016).** On-premise exchanges equalize access with equal-length cables and fan-out switches ([DBO](https://arxiv.org/pdf/2303.16139)). IEX went further and *slowed everyone down*: its POP/coil delay adds "350 microseconds of one-way latency," equivalent to about 38 miles of fiber ([Federal Register, Mar 2016](https://www.govinfo.gov/content/pkg/FR-2016-03-24/html/2016-06632.htm)). Budish et al. argued for discrete time instead, auctions every tenth of a second ([QJE 2015](https://econ.umd.edu/publicationprofile/2087)).
+- **Physical fairness (to 2016).** On-premise exchanges equalize access with equal-length cables and fan-out switches ([DBO](https://arxiv.org/pdf/2303.16139)). IEX went further and *slowed everyone down*: its POP/coil delay adds "350 microseconds of one-way latency," equivalent to about 38 miles of fiber, as described in the SEC's 2016 review of its exchange application ([Federal Register, Mar 2016](https://www.govinfo.gov/content/pkg/FR-2016-03-24/html/2016-06632.htm)). Budish et al. argued for discrete time instead, auctions every tenth of a second ([QJE 2015](https://econ.umd.edu/publicationprofile/2087)).
 - **MEV becomes a consensus problem (2019 to 2020).** Flash Boys 2.0 made ordering a security concern. Aequitas (Kelkar, Zhang, Goldfeder, Juels) formalized receive-order fairness and its impossibility ([CRYPTO 2020](https://eprint.iacr.org/2020/269)); Pompē (Zhang, Setty, Chen, Zhou, Alvisi) took the timestamp route and separated ordering from consensus ([OSDI 2020](https://www.usenix.org/conference/osdi20/presentation/zhang-yunhao)).
 - **Better protocols (2021 to 2023).** Quick Order Fairness (Cachin, Mićić, Steinhauer, Zanolini) reached the optimal one-third resilience with quadratic messages ([FC 2022](https://crypto.unibe.ch/2022/04/14/quickfairorder.html)); Themis (Kelkar, Deb, Long, Juels, Kannan) fixed Aequitas's weak liveness and plugged into HotStuff ([CCS 2023](https://eprint.iacr.org/2021/1465)).
 - **Exchanges move to the cloud (2021 to 2025).** CloudEx used Huygens clock sync with hold-and-release buffers ([HotOS 2021](https://www.sigops.org/s/conferences/hotos/2021/papers/hotos21-s06-ghalayini.pdf)); DBO removed the need for synchronized clocks ([SIGCOMM 2023](https://www.microsoft.com/en-us/research/publication/dbo-response-time-fairness-for-cloud-hosted-financial-exchanges/)); Jasper/Onyx scaled multicast to about 1,000 receivers ([arXiv 2402.09527](https://arxiv.org/html/2402.09527v11)).
@@ -372,7 +372,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [EIP-7805: Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
 - [Ethereum Hegotá roadmap page](https://ethereum.org/en/roadmap/hegota/)
 - [Arbitrum Timeboost (decommissioned)](https://docs.arbitrum.io/how-arbitrum-works/timeboost) and [PGA ordering](https://docs.arbitrum.io/how-arbitrum-works/timeboost/how-to-use-timeboost)
-- [IEX approval order, Federal Register, Mar 24 2016](https://www.govinfo.gov/content/pkg/FR-2016-03-24/html/2016-06632.htm)
+- [SEC notice on IEX's exchange application, Federal Register, Mar 24 2016](https://www.govinfo.gov/content/pkg/FR-2016-03-24/html/2016-06632.htm)
 
 ## ***Related Notes***
 ---
