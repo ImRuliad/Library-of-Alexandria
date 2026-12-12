@@ -45,7 +45,7 @@ sources:
   - https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-8/
   - https://openjdk.org/jeps/519
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -562,3 +562,4 @@ Open problems:
 - [[Enum Dispatch]] — Replacing an open interface with a closed enum so the call becomes a tag `match` with inlinable arms.
 - [[Async Functions Through Trait Objects]] — A vtable slot needs one signature, so per-impl futures need a box or a size in the vtable.
 - [[Runtime Type Metadata and Reflection]] — The typeinfo pointer in slot −1 of the vtable, and the type records that sit beside dispatch tables.
+- [[Pointer Authentication]] — arm64e signs vtable pointers and each virtual function slot so a corrupted object can't redirect dispatch.

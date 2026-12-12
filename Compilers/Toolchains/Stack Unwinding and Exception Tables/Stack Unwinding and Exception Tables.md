@@ -54,7 +54,7 @@ sources:
   - https://open-std.org/JTC1/SC22/WG21/docs/papers/2024/p3166r0.html
   - https://www.di.ens.fr/~zappa/projects/frdwarf/dwarf-oopsla19-slides.pdf
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -533,3 +533,4 @@ Open problems:
 - [[eBPF Whole-System Profilers]] — `.eh_frame` compiled into BPF-searchable stack-delta tables, plus runtime-specific walkers.
 - [[Partial Inlining and Function Outlining]] — IR-level outlining, which creates new functions that each need their own unwind entry.
 - [[Stack Frame Layout and Slot Coloring]] — How the frame that unwind tables describe is laid out, and why a frame pointer is sometimes required.
+- [[Pointer Authentication]] — Signed return addresses on AArch64, `.cfi_negate_ra_state`, and what unwinders must strip.

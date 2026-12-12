@@ -63,7 +63,7 @@ sources:
   - https://www.phoronix.com/news/Kage-Linux-Driver-Isolation
   - https://lpc.events/event/20/contributions/2398/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -408,7 +408,7 @@ Production engines use cheaper, narrower hardening. Wasmtime's `select_spectre_g
 | **Segue** (x86 `%gs` segment base) | Hardware adds the sandbox base: `mov r11, gs:[ecx + edx*4 + 0x8]` replaces an `lea` plus `mov [rax + rdi]`, freeing a register | Removes 44.7% of wasm2c's SPEC 2006 overhead; Firefox font rendering 356 to 287 ms; LFI x86 SPEC 2017 overhead 17.4% to 9.4% ([Narayan et al., ASPLOS 2025](https://cseweb.ucsd.edu/~dstefan/pubs/narayan:2025:segue.pdf)) |
 | **ColorGuard** (Intel MPK colors) | Stripe sandboxes so identically colored ones are 8 GB apart and `pkru` blocks the others, replacing most guard space | About 15x more instances (14,582 to 218,716 slots of 408 MB); transition 30.34 to 51.52 ns ([same paper](https://cseweb.ucsd.edu/~dstefan/pubs/narayan:2025:segue.pdf)) |
 | **ERIM** (Intel MPK domains) | Fast userspace domain switches; binary inspection stops untrusted `wrpkru` | Under 1% overhead at 100,000 switches per second ([Vahldiek-Oberwagner et al., USENIX Security 2019](https://www.usenix.org/conference/usenixsecurity19/presentation/vahldiek-oberwagner)) |
-| **Cage** (Arm MTE and PAC) | Memory safety *inside* Wasm plus faster sandboxing; PAC stops pointer reuse across instances | Under 5.8% runtime and 3.7% memory overhead, sandboxing speedup over 5.1% ([Cage, CGO 2025](https://arxiv.org/abs/2408.11456v2)) |
+| **Cage** (Arm MTE and [[Pointer Authentication|PAC]]) | Memory safety *inside* Wasm plus faster sandboxing; PAC stops pointer reuse across instances | Under 5.8% runtime and 3.7% memory overhead, sandboxing speedup over 5.1% ([Cage, CGO 2025](https://arxiv.org/abs/2408.11456v2)) |
 | **HFI** (proposed ISA extension) | `hfi_enter`/`hfi_exit` plus base-and-bound regions checked in parallel with the TLB, no guard regions | Emulated: SPEC 2006 about 3.2% faster than guard pages (bounds checks cost 34.7%); 256,000 1 GiB sandboxes per process ([Narayan et al., ASPLOS 2023](https://www.cfallin.org/pubs/asplos2023_hfi.pdf)) |
 | **CHERI** capabilities | Every pointer carries hardware-checked bounds and permissions, so compartments need no address-range guards | Not an SFI overhead number; status below |
 
@@ -570,3 +570,4 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Capability-Safe Code for AI Agents]] — The same least-authority idea at the API level: isolates and bindings for agent-written code.
 - [[Spectre Mitigations in Compilers]] — Index masking, speculative load hardening and retpolines as compilers emit them, and why browsers moved to process isolation.
 - [[JIT Code Memory Protection]] — Per-thread write windows into JIT code and V8's validation of what goes through them.
+- [[Pointer Authentication]] — Arm PAC, which Cage uses to keep pointers from being reused across Wasm instances.

@@ -45,7 +45,7 @@ sources:
   - https://doc.rust-lang.org/unstable-book/compiler-flags/function-return.html
   - https://blog.quarkslab.com/clang-hardening-cheat-sheet-ten-years-later.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -480,3 +480,4 @@ At the other end, **Ultimate SLH** (Zhang, Barthe, Chuengsatiansup, Schwabe and 
 - [[Address Space Isolation]] — The isolation answer, in the kernel.
 - [[Undefined Behavior and Compiler Semantics]] — Why a mask that is a no-op on correct paths is fair game for the optimizer.
 - [[LLVM]] — Home of the SLH pass and the retpoline lowering.
+- [[Pointer Authentication]] — PACMAN, a speculative oracle for pointer signatures, and the fences it would take to close it.

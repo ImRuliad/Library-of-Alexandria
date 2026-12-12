@@ -42,7 +42,7 @@ sources:
   - https://lore.kernel.org/all/cover.1463158442.git.daniel@iogearbox.net/T/
   - https://www.ndss-symposium.org/ndss-paper/nojitsu-locking-down-javascript-engines
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -429,7 +429,7 @@ Other code-shaping defenses:
 |---|---|---|
 | **V8 (Chrome, Node.js, Deno)** | PKU on x86-64 Linux when available; `MAP_JIT`/APRR on Apple arm64; otherwise no JS code-space write protection | `--memory-protection-keys` on by default; `ThreadIsolation` validates writes ([code-memory-access.h](https://chromium.googlesource.com/v8/v8/+/refs/heads/main/src/common/code-memory-access.h), [flags](https://raw.githubusercontent.com/v8/v8/main/src/flags/flag-definitions.h)) |
 | **SpiderMonkey (Firefox)** | RWX in content processes since Firefox 116; `MAP_JIT` with `pthread_jit_write_protect_np` on Apple silicon | JIT-spray meta-bug open, priority lowered to P3, waiting on execute-only memory support ([bug 1835876](https://bugzilla.mozilla.org/show_bug.cgi?id=1835876), [bug 1886557](https://bugzilla.mozilla.org/show_bug.cgi?id=1886557)) |
-| **JavaScriptCore (Safari)** | APRR/`MAP_JIT` per-thread W^X with inlined write routine, PAC and emitted-code checks | Third-party iOS engines must follow the BrowserEngineKit rules ([Apple](https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md)) |
+| **JavaScriptCore (Safari)** | APRR/`MAP_JIT` per-thread W^X with inlined write routine, [[Pointer Authentication|PAC]] and emitted-code checks | Third-party iOS engines must follow the BrowserEngineKit rules ([Apple](https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md)) |
 | **CoreCLR (.NET)** | Double mapping, on by default since .NET 7; `MAP_JIT` on macOS arm64 | Startup cost only ([Bughiu](https://startdebugging.net/2026/09/what-is-the-w-xor-x-flag-in-dotnet-and-does-native-aot-need-it/)) |
 | **HotSpot (OpenJDK)** | Per-thread W^X on macOS AArch64, now switched lazily (JDK-8328306, Feb 2026) | Elsewhere the code cache is managed as described in [[Code Cache Management]] ([hotspot-dev](https://mail.openjdk.org/pipermail/hotspot-dev/2026-February/118388.html)) |
 | **Linux BPF JIT** | Constant blinding via the `bpf_jit_harden` sysctl | 2026 proposal to move blinding into the verifier ([LKML](https://lkml.iu.edu/hypermail/linux/kernel/2603.1/02852.html)) |
@@ -514,3 +514,4 @@ Other code-shaping defenses:
 - [[Transient Execution Attacks and Mitigations]] — Why speculative attacks are handled by isolation rather than by page permissions.
 - [[Quickening and Interpreter Specialization]] — Planned: the no-JIT path that rewrites bytecode (data) rather than machine code.
 - [[Multi-Stage Programming]] — Planned: generating code at run time from the language side.
+- [[Pointer Authentication]] — Arm PAC and arm64e, which sign the code pointers a JIT emits and the witnesses BrowserEngineKit returns.

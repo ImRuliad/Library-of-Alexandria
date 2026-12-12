@@ -298,7 +298,7 @@ If an attacker overwrites a function pointer, CFI checks the target before the i
 
 **FineIBT** (6.2) combines them: `ENDBR64` landing pads plus the kCFI type hash checked at the target. The kernel has tens of thousands of indirect-call targets but only about **11,000** distinct function types, so the hash partitions them finely ([LWN](https://lwn.net/Articles/1039633/)). In February 2025 a bypass via the `entry_SYSCALL_64` landing pad was reported; the fix moved part of the check back to the caller and added `cfi=paranoid` and `cfi=bhi` modes ([LWN](https://lwn.net/Articles/1011680/)). **FineIBT+BHI** uses a conditional move to poison the argument register when the hash mismatches, so even *speculative* execution of a wrong target carries a useless pointer, at about 3 cycles versus 15–20 for a branch mispredict.
 
-**Shadow stacks** protect return addresses: the CPU keeps a second, write-protected copy and faults if they differ on `ret`. Linux supports user-space shadow stacks since 6.6 (Tiger Lake or newer, recent AMD) ([Phoronix](https://www.phoronix.com/news/Intel-Shadow-Stack-Linux-6.6)). On Arm, **PAC** signs return addresses and **BTI** marks branch targets, the equivalents of shadow stacks and IBT.
+**Shadow stacks** protect return addresses: the CPU keeps a second, write-protected copy and faults if they differ on `ret`. Linux supports user-space shadow stacks since 6.6 (Tiger Lake or newer, recent AMD) ([Phoronix](https://www.phoronix.com/news/Intel-Shadow-Stack-Linux-6.6)). On Arm, **[[Pointer Authentication|PAC]]** signs return addresses and **BTI** marks branch targets, the equivalents of shadow stacks and IBT.
 
 ### Policy — LSMs, Lockdown, seccomp, mseal
 

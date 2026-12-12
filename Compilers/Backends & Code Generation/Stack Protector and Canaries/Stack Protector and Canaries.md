@@ -45,7 +45,7 @@ sources:
   - https://goals.rust-lang.org/2026/rust-for-linux-compiler-features.html
   - https://developer.apple.com/documentation/xcode/enabling-enhanced-security-for-your-app.md
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -89,7 +89,7 @@ updated: 2026-12-11
 - **The quiet half.** The compiler also **reorders the frame**: buffers go right under the canary, scalars and copied pointer arguments go below the buffers, so an overflow can't silently change a flag or function pointer first ([Etoh and Yoda, IBM, 2000](https://dominoweb.draco.res.ibm.com/reports/rt0371.pdf)).
 - **Where the secret lives.** A thread-local slot on x86 Linux (`%fs:40` on x86-64, `%gs:20` on i386), a global `__stack_chk_guard` on AArch64, RISC-V and Apple targets, a module-wide `__security_cookie` XORed with the stack or frame pointer on Windows, and a per-task or per-CPU slot in kernels. glibc zeroes its low byte so string reads stop before leaking it ([Weimer, 2016](https://openwall.com/lists/oss-security/2016/10/31/1)).
 - **Its limits.** It detects only *contiguous* writes that reach the canary, only at return, and only if the secret stays secret. Forking servers share the canary with every child, which lets attackers guess it a byte at a time in about a thousand requests ([BROP, IEEE S&P 2014](https://crypto.stanford.edu/~dabo/abstracts/brop.html)).
-- **The neighbours.** SafeStack moves buffers to a separate stack; shadow stacks (Intel CET, Arm's ShadowCallStack) and Arm pointer authentication protect the return address directly. A 2024 study found shadow stacks catch different overflows from canaries, not a superset ([Depuydt et al.](https://arxiv.org/pdf/2412.16343)).
+- **The neighbours.** SafeStack moves buffers to a separate stack; shadow stacks (Intel CET, Arm's ShadowCallStack) and Arm [[Pointer Authentication|pointer authentication]] protect the return address directly. A 2024 study found shadow stacks catch different overflows from canaries, not a superset ([Depuydt et al.](https://arxiv.org/pdf/2412.16343)).
 - **Late 2026:** on by default in Ubuntu's GCC (`-fstack-protector-strong [enabled]` here), in Linux kernel configs (`CONFIG_STACKPROTECTOR_STRONG=y` on this machine), in MSVC (`/GS` is on by default) and in GCC 14's `-fhardened`. Rust has it only as an unstable flag; the December 11, 2026 nightly accepts `none`, `strong` and `all` after `basic` was removed.
 
 ---
@@ -472,7 +472,7 @@ No canary and no check: `strcpy` can only overrun other unsafe-stack data. The d
 | Canary | Any target | Tripwire between buffers and return address | No |
 | ShadowCallStack (`-fsanitize=shadow-call-stack`) | AArch64 (Android, Linux kernel), RISC-V | Return address also saved on a separate stack via reserved `x18`; reloaded from there | Yes, if the shadow stack's location stays secret |
 | Intel CET shadow stack (`-fcf-protection=return`) | x86-64 with hardware and OS support | Hardware keeps a write-protected copy; `ret` faults on mismatch | Yes |
-| Arm PAC (`-mbranch-protection=pac-ret`) | AArch64 v8.3+ | Return address signed with a key and the stack pointer before saving; `autiasp` fails if it changed | Yes, unless signatures can be forged or reused |
+| Arm [[Pointer Authentication|PAC]] (`-mbranch-protection=pac-ret`) | AArch64 v8.3+ | Return address signed with a key and the stack pointer before saving; `autiasp` fails if it changed | Yes, unless signatures can be forged or reused |
 
 The ShadowCallStack version of `greet`:
 
@@ -604,6 +604,7 @@ The microbenchmark is the pathological case the MSDN author describes, "a progra
 - [[Dynamic Stack Allocation and Stack Probes]]: the other stack hardening flag; `alloca` triggers protection under every level.
 - [[Static Stack Usage Analysis]]: canaries and alignment add to every protected frame's size.
 - [[Control-Flow Integrity and Shadow Stacks]]: CET, ShadowCallStack and PAC as direct return-address protection.
+- [[Pointer Authentication]]: pac-ret, arm64e and the signed alternative to a canary, with the same fork problem for its keys.
 - [[Spectre Mitigations in Compilers]] and [[Constant-Time Code Generation]]: other security transformations in the back end.
 - [[Sanitizers]]: finding the overflows instead of tripping on them.
 - [[Hardened C++ Standard Libraries]]: `-fhardened` and bounds-checked containers.

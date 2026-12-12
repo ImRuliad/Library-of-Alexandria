@@ -42,7 +42,7 @@ sources:
   - https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2606.1/14295.html
   - https://lwn.net/Articles/1078699/
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -151,7 +151,7 @@ The allocator never sees C or C++ types, so every system picks a proxy:
 | Structural layout signature | Apple `kalloc_type`, Apple TMO descriptors | Groups types whose bytes mean the same thing (pointer here, data there) | Pointers hidden in integer fields look like data |
 | Pointer versus data bit | AllocToken `typehashpointersplit`, Linux 7.2, Apple data heaps | Cheap, coarse, removes the most valuable overlap | Leaves all pointer-holding types sharing space |
 
-Apple's signature is the clearest example of the structural approach: one character per 8-byte granule, `1` for a pointer, `2` for data, `8` for a pointer signed with pointer authentication, `0` for padding. `struct iovec` (a pointer then a length) has signature `"12"` ([Apple, 2022](https://security.apple.com/blog/towards-the-next-generation-of-xnu-memory-safety/)). Two types with the same signature can share memory safely in the sense that matters: a pointer field always overlays a pointer field.
+Apple's signature is the clearest example of the structural approach: one character per 8-byte granule, `1` for a pointer, `2` for data, `8` for a pointer signed with [[Pointer Authentication|pointer authentication]], `0` for padding. `struct iovec` (a pointer then a length) has signature `"12"` ([Apple, 2022](https://security.apple.com/blog/towards-the-next-generation-of-xnu-memory-safety/)). Two types with the same signature can share memory safely in the sense that matters: a pointer field always overlays a pointer field.
 
 ### Virtual Versus Physical Isolation
 
@@ -527,3 +527,4 @@ Open problems:
 - [[Stack Protector and Canaries]] — The stack's version of a canary, checked at function return.
 - [[Transient Execution Attacks and Mitigations]] — Why Apple protects tag values from speculation.
 - [[LLVM]] — Where AllocToken and Scudo live.
+- [[Pointer Authentication]] — The signed pointers Apple's type signatures track, and arm64e's other protections.
