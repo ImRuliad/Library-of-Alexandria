@@ -34,7 +34,7 @@ sources:
   - https://rocm.docs.amd.com/projects/HIP/en/latest/understand/hardware_implementation.html
   - https://src.rcs.uwaterloo.ca/xref/llvm-project/libc/benchmarks/gpu/timing/amdgpu/timing.h
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -482,3 +482,4 @@ The last row is not hypothetical. The Delaware B200 paper reports FP4 throughput
 - [[Microarchitectural Performance Models]] — The CPU-side counterpart, where measured instruction tables drive compiler cost models.
 - [[Multi-Die GPUs and Locality Domains]] — Near and far latencies on multi-die GPUs, and why the studies disagree.
 - [[GPU TLBs, Page Size and Huge Pages]] — What the TLB sweeps found, Kepler to Volta and MI300X, and what the numbers mean for kernels.
+- [[Register File, Operand Collectors and Compiler Control Bits]] — What the register-bank and control-bit measurements add up to on Ampere.

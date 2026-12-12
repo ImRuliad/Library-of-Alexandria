@@ -23,7 +23,7 @@ sources:
   - https://github.com/deepseek-ai/DeepEP
   - https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseeks-ai-breakthrough-bypasses-industry-standard-cuda-uses-assembly-like-ptx-programming-instead
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -308,7 +308,7 @@ $$
 \text{speedup} = \frac{152.43 - 132.05}{132.05} \approx 15.4\%
 $$
 
-That is GFLOP/s per SM before and after the binary rewrite, with 128 threads. It is a small kernel, not a full GEMM, but it shows the size of gains ptxas can leave behind and why people once wrote their own SASS assemblers.
+That is GFLOP/s per SM before and after the binary rewrite, with 128 threads. How the banks, the reuse cache and the dependence counters work on Ampere is in [[Register File, Operand Collectors and Compiler Control Bits]]. It is a small kernel, not a full GEMM, but it shows the size of gains ptxas can leave behind and why people once wrote their own SASS assemblers.
 
 ### PTX to SASS on Modern GPUs
 
@@ -412,6 +412,7 @@ Open problems:
 - [[CUTLASS and CuTe]] — C++ and Python libraries that wrap arch-specific PTX.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Reading SASS with stall reasons.
 - [[Blackwell Architecture]] — `sm_100`, `sm_103`, `sm_120` and the `tcgen05` instructions.
+- [[Register File, Operand Collectors and Compiler Control Bits]] — What the control bits drive in hardware: banks, register file cache and dependence counters.
 - [[ROCm and HIP]] — AMD's counterpart stack.
 - [[FlashAttention]] — A kernel family written against arch-specific PTX via CUTLASS and the CuTe DSL.
 - [[Compiler, Assembler, Linker, and Loader]] — The CPU-side pipeline this one mirrors.

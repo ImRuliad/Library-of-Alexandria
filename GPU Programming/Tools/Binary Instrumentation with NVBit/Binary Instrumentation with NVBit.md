@@ -40,7 +40,7 @@ sources:
   - https://arxiv.org/pdf/2611.13762
   - https://arxiv.org/abs/2603.12485
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -500,7 +500,7 @@ Open problems as of late 2026:
 - [[Triton]]
 - [[ROCm and HIP]]
 - [[CUDA API Interception and Virtual GPUs]] (planned)
-- [[Register File, Operand Collectors and Compiler Control Bits]] (planned)
+- [[Register File, Operand Collectors and Compiler Control Bits]] — The control bits and register file that instrumented code must respect.
 - [[Binary Lifting and Decompilation]]: the CPU-side theory of lifting machine code
 - [[Inline Caches and Code Patching]]: patching running code on CPUs
 - [[Sanitizers]]

@@ -36,7 +36,7 @@ sources:
   - https://rocm.docs.amd.com/projects/llvm-project/en/docs-7.14.1/LLVM/llvm/html/ConvergenceAndUniformity.html
   - https://max.modular.com/api/mojo/max/gpu/primitives/id/warp_id/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -392,3 +392,4 @@ Open problems:
 - [[Profiling with Nsight Compute and Nsight Systems]] — Checking registers and SASS.
 - [[Kernel Launch Internals and Launch Overhead]] — What the driver writes into constant bank 0 (planned).
 - [[Vera Rubin Architecture]] — The next table of uniform opcodes (planned).
+- [[Register File, Operand Collectors and Compiler Control Bits]] — The regular per-thread register file, its banks and cache.

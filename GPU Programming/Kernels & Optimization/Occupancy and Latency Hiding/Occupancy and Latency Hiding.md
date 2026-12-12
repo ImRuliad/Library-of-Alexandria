@@ -44,7 +44,7 @@ sources:
   - https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -380,3 +380,4 @@ Open problems:
 - [[GEMM Autotuning and Kernel Selection]] — Searching block and tile sizes when occupancy models fall short.
 - [[Analytical GPU Performance Models]] — MWP-CWP and other models built on Little's Law.
 - [[Vera Rubin Architecture]] — Compute capability 10.7: 32 warps and 16 blocks per SM, 328 KB shared memory.
+- [[Register File, Operand Collectors and Compiler Control Bits]] — The dependence counters behind "scoreboard" stalls and the register file every resident warp shares.

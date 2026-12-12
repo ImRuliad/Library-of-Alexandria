@@ -44,7 +44,7 @@ sources:
   - https://gainsight.stanford.edu/backend/gpu-sim.html
   - https://en.wikipedia.org/wiki/Hopper_(microarchitecture)
 created: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -262,7 +262,7 @@ block-beta
 - **Address hashing.** IPOLY (irreducible-polynomial) hashing XORs L2 bank bits with row bits to avoid partition camping.
 - **Memory.** A detailed HBM model with a dual-bus interface, separate read and write buffers and DRAM timing; GDDR6 too. Tensor Cores and other simple units are declared in the config file.
 
-What it still got wrong on modern cores, according to UPC's audits: one fetch and decode unit per SM with no per-sub-core L0 instruction cache, operand collectors with unlimited read ports, missing register-file write-back conflicts, a single memory pipeline that lets one sub-core stall the others, and hardware-scoreboard dependence tracking where NVIDIA actually uses compiler-set control information ([CAMS 2023](https://arxiv.org/html/2401.10082v1)). Their reverse-engineered model (issue policy, register file and its cache, a stream-buffer instruction prefetcher, software dependence management) reached 13.98% MAPE on an RTX A6000, 18.24% lower than prior simulators ([MICRO 2025](https://arxiv.org/abs/2503.20481v1); [venue](https://researchr.org/publication/HuertaSC025)). The compiler's role here is the same scheduling information discussed in [[PTX and SASS]].
+What it still got wrong on modern cores, according to UPC's audits: one fetch and decode unit per SM with no per-sub-core L0 instruction cache, operand collectors with unlimited read ports, missing register-file write-back conflicts, a single memory pipeline that lets one sub-core stall the others, and hardware-scoreboard dependence tracking where NVIDIA actually uses compiler-set control information ([CAMS 2023](https://arxiv.org/html/2401.10082v1)). Their reverse-engineered model (issue policy, register file and its cache, a stream-buffer instruction prefetcher, software dependence management) reached 13.98% MAPE on an RTX A6000, 18.24 percentage points below Accel-Sim's 32.22% ([MICRO 2025](https://arxiv.org/abs/2503.20481v1); [venue](https://researchr.org/publication/HuertaSC025)). The compiler's role here is the same scheduling information discussed in [[PTX and SASS]]; the core model itself is laid out in [[Register File, Operand Collectors and Compiler Control Bits]].
 
 ### Tuning and Correlating Against Hardware
 
@@ -420,3 +420,4 @@ The strength of full-system simulation is the CPU, driver and memory-management 
 - [[ROCm and HIP]] — The AMD stack gem5 runs unmodified.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Multi-GPU modelling still on the roadmap.
 - [[GPU Power, Thermals and Power Smoothing]] — What AccelWattch tries to model.
+- [[Register File, Operand Collectors and Compiler Control Bits]] — The register file, its cache and the control bits UPC's model adds.
