@@ -234,7 +234,7 @@ The MXFP8 paper's key catch: the OCP standard's scale computation effectively ro
 
 FP4 has so few levels that two extra tools become essential:
 - **Stochastic rounding (SR)** for gradients: round up or down at random, with probability proportional to closeness, so the *expected* value equals the true value. $\mathbb{E}[\text{SR}(x)] = x$, which keeps gradients unbiased even when each individual rounding is coarse.
-- **Random Hadamard transforms (RHT):** multiply a block by a random ±1 orthogonal matrix before quantizing. This spreads an outlier's energy across the block so the scale is not set by one value; the inverse transform is folded into the other side of the matmul.
+- **[[Random Hadamard Transforms in Low-Precision Training Kernels|Random Hadamard transforms]] (RHT):** multiply a block by a random ±1 orthogonal matrix before quantizing. This spreads an outlier's energy across the block so the scale is not set by one value; the inverse transform is folded into the other side of the matmul.
 
 | Recipe | Forward | Backward | Kept higher | Result | Source |
 |---|---|---|---|---|---|

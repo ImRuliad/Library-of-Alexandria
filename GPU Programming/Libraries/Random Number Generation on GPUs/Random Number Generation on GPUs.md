@@ -388,6 +388,7 @@ Across machines, the guarantee is only as strong as the layout. cuRAND's `LEGACY
 - [[CUDA Graphs]] — Why frozen kernel arguments need graph-safe RNG offsets.
 - [[Top-k and Sampling Kernels]] — Token sampling, where random draws meet determinism.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — Stochastic rounding and random Hadamard transforms in NVFP4 training.
+- [[Random Hadamard Transforms in Low-Precision Training Kernels]] — Why TE's Hadamard signs are a fixed constant while its stochastic rounding uses Philox.
 - [[Register Pressure and Spilling]] — Where per-thread generator state ends up.
 - [[Roofline Model and Arithmetic Intensity]] — When generating to HBM is bandwidth-bound.
 - [[Numba and CuPy]] — `cp.random` and Monte Carlo kernels in Python.
