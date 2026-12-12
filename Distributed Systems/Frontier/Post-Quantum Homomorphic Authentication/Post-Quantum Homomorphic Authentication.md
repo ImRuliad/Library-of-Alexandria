@@ -259,7 +259,7 @@ sequenceDiagram
 ```
 
 - The checksum is a random linear map applied to the generation; a packet $(c, e)$ passes if the checksum applied to its coefficients matches the seed-derived matrix applied to its payload.
-- Security comes from timing, "close in spirit with TESLA" (see the planned [[Broadcast Authentication and Delayed Key Disclosure]]): a node checks only packets that arrived before the checksum's timestamp minus the clock skew bound, so an attacker who learns the checksum cannot go back and forge packets that already arrived.
+- Security comes from timing, "close in spirit with TESLA" (see [[Broadcast Authentication and Delayed Key Disclosure]]): a node checks only packets that arrived before the checksum's timestamp minus the clock skew bound, so an attacker who learns the checksum cannot go back and forge packets that already arrived.
 - Costs in the paper: about 64 bytes per checksum, under 0.1% of data; about 18 kbps per forwarder; about 5 signatures per second at the source; median 9% throughput loss with no attacker. A polluted packet passes a first-hop neighbor with probability 1 in 65,536 and a second-hop neighbor 1 in over 4 billion. EDART forwards optimistically and only verifies near detected attackers, bounding pollution to $\delta + 1$ hops.
 
 Nothing in DART is algebraic except linear algebra over the coding field; the one signature per checksum packet can be any signature, including a post-quantum one. *This note's observation:* that makes delayed checksums the only construction in this note that is post-quantum, publicly checkable (eventually), small per packet and fast today. The price is that every node holds packets for at least the clock skew plus checksum interval before forwarding, which assumes loose clock synchronization (see [[Clock Synchronization]] and [[Securing Time]]) and adds latency that block propagation measured in hundreds of milliseconds cannot easily absorb. DART's simulations used a skew bound of 100 ms.
@@ -357,5 +357,5 @@ These are the right shape (the norm problem is handled once, inside the proof sy
 - [[Cryptography]]: general background in the networking area.
 - [[Authenticated Data Structures]]: Merkle proofs and accumulators for single records, the hash-only, quantum-safe way to authenticate stored data.
 - [[Post-Quantum Signature Aggregation]]: leanXMSS votes aggregated in leanVM, the consensus side of Ethereum's hash-based choice.
-- Planned: [[Broadcast Authentication and Delayed Key Disclosure]].
+- [[Broadcast Authentication and Delayed Key Disclosure]] — TESLA and μTESLA, the delayed-key-disclosure family DART belongs to, and its use in Galileo OSNMA and aviation SBAS.
 - [[Verifiable Delay Functions and Randomness Beacons]] — another place where every practical construction (repeated squaring, BLS beacons) is quantum-broken and the lattice replacements are slow.

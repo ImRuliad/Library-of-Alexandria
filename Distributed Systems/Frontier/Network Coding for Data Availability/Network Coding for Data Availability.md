@@ -387,3 +387,4 @@ Notes on the table:
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary and the chains that need this.
 - [[Authenticated Data Structures]]: Merkle paths, sparse trees and accumulators, the general form of the per-piece proofs used here.
 - Planned: [[Erasure-Coded Block Propagation]], [[Verifiable Information Dispersal]].
+- [[Broadcast Authentication and Delayed Key Disclosure]] — TESLA-style delayed disclosure, the timing idea behind DART's delayed checksums against pollution.

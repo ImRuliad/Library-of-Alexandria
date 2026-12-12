@@ -347,6 +347,7 @@ Open problems worth tracking:
 - [[White Rabbit and Sub-Nanosecond Timing]] — Sub-ns time over fibre: SyncE, phase tracking and per-link asymmetry calibration (IEEE 1588 High Accuracy profile).
 - [[Time in Virtual Machines]] — kvmclock, steal time, host PHCs, VMClock and what live migration does to a guest's bound.
 - [[Securing Time]] — Attacks on NTP, PTP and GNSS, and the defenses: NTS, Khronos, Roughtime, OSNMA and resilient timing.
+- [[Broadcast Authentication and Delayed Key Disclosure]] — TESLA, where a loose clock bound replaces a signature, and why OSNMA receivers need time from outside GNSS.
 - [[Leases and Fencing]] — Lease safety depends on a bound on clock rate, which sync provides.
 - [[Distributed SQL]] — Spanner, CockroachDB, YugabyteDB and Aurora DSQL each spend clock bounds differently.
 - [[Distributed Transactions]] — Commit timestamps, snapshot reads and commit wait.
