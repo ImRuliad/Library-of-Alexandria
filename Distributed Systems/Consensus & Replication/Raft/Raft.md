@@ -447,3 +447,4 @@ Open problems worth tracking:
 - [[Asynchronous Consensus]] — QuePaxa and RACS: hedged proposers or a randomized fallback instead of election timeouts.
 - [[Crash Consistency]] — Why log, currentTerm and votedFor must hit disk before replying, and how a forgotten vote makes two leaders.
 - [[Local Reads and Read Leases]] — Every read path side by side, from ReadIndex to local reads under read leases at any replica.
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — Agent-found bugs in etcd, HashiCorp, ScyllaDB and RabbitMQ Raft implementations.

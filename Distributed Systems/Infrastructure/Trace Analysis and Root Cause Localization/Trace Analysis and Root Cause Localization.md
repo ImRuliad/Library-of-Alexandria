@@ -37,7 +37,7 @@ sources:
   - https://docs.honeycomb.io/investigate/analyze/identify-outliers/
   - https://www.honeycomb.io/blog/introducing-ai-bubbleup
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -406,3 +406,4 @@ $$
 - [[Time and Clocks]] and [[Clock Synchronization]] — Clock skew between span timestamps.
 - [[Safe Configuration Rollout]] — Config changes as a cause that never appears as a span.
 - [[Kernel Observability and Tracing]] — Tracing inside one machine (Operating Systems area).
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — DistDebug-Bench: how well agents locate the code behind a distributed-systems bug.

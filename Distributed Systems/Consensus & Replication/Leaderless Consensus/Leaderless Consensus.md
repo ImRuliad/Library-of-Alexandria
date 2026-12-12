@@ -37,7 +37,7 @@ sources:
   - https://cassandra.apache.org/_/download.html
   - https://www.instaclustr.com/blog/apache-cassandra-6-accord-transactions-what-you-need-to-know/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -534,3 +534,4 @@ Open problems worth tracking:
 - [[Multi-Master Replication and Conflict Resolution]] — The non-consensus route to many writers: commit locally, resolve conflicts afterwards.
 - [[Asynchronous Consensus]] — Randomized leaderless protocols (Rabia, QuePaxa, DAG-Rider) that terminate without timeouts.
 - [[Network-Ordered Replication]] — Speculative Paxos and NOPaxos: have the data center network order requests so fast paths stop colliding.
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora found 9 safety bugs in an EPaxos implementation, including double execution after a crash.

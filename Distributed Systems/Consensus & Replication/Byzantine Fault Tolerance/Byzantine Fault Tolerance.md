@@ -272,3 +272,4 @@ Open problems:
 - [[Accountability and BFT Forensics]] — What a BFT protocol still guarantees after its fault bound is exceeded: proving who broke safety, which variants support it, accountable liveness
 - [[Hybrid Fault Models]] — Pricing crashes at 2 replicas and lies at 3: $3f + 2c + 1$, UpRight, XFT, alive-but-corrupt faults
 - [[Fair Ordering]] — Order-fairness as a third property beside safety and liveness: Aequitas, Themis, Pompē and the Condorcet limit
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora's HotStuff safety bugs, such as lock amnesia after restart.

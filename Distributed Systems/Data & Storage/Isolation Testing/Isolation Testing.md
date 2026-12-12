@@ -36,7 +36,7 @@ sources:
   - https://jepsen.io/analyses/particledb-1.1.4
   - https://jepsen.io/blog/2026-10-16-jepsen-0.3.15
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -399,3 +399,4 @@ Open problems:
 - [[MVCC and Version Garbage Collection]] — The version order that isolation checkers try to recover.
 - [[Fault Injection and Chaos Engineering]] — Injecting faults in production as well as in tests.
 - [[Verified Database Isolation]] — Proving, rather than testing, that a protocol or its code meets an isolation level.
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — LLM agents and guided fuzzers (Mallory) that go past Jepsen's random fault schedules.

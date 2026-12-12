@@ -55,7 +55,7 @@ sources:
   - https://www.fma.gv.at/en/dora-digital-operational-resilience/
   - https://aws.amazon.com/blogs/industries/dora-scenario-testing-with-aws-fault-injection-service/
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -410,6 +410,7 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 
 - **ChaosEater (preprint Jan 2025, follow-up Nov 2025)** runs the whole loop with LLM agents on Kubernetes: define steady state, plan Chaos Mesh faults, analyze, reconfigure manifests, repeat. A cycle cost $0.2 to $0.8 and took 11 to 25 minutes; it fixed Nginx in 5 of 5 runs and SockShop in 4 of 5. The authors limit it to development environments "due to security concerns" ([arXiv](https://arxiv.org/html/2511.07865v1)).
 - **Gremlin Foresight AI (Oct 2026)** uses four agents (analyst, tester, operator, program manager) to recommend, run and re-run tests, drawing on Gremlin's "Failure Atlas" of past experiments; nothing runs or is applied without engineer approval. Gremlin has published no accuracy or false-positive figures ([InfoQ](https://infoq.com/news/2026/10/gremlin-foresight-ai)).
+- **Agents hunting protocol bugs (2026)** go further than planning experiments: Agora turns attack hypotheses into failing tests and found 15 safety bugs in consensus implementations, and Specula has agents write TLA+ models for a model checker; see [[LLM Agents for Bug Hunting in Distributed Systems]].
 - **Planning for AI infrastructure (Jul 2026).** Meta's ADA-ST models fault propagation across hardware, firmware, management and orchestration layers as a graph and picks cross-layer scenarios to cover it. In its analysis, 49% of one platform's 72,550 repair tickets involved cross-layer propagation, and static new-platform test plans covered only 20.6 to 25.0% of modeled propagation edges. Most results are analytical or replayed against tickets; only four scenarios ran on real hardware ([Kulkarni et al.](https://arxiv.org/pdf/2607.16161)). See [[GPU Cluster Infrastructure]].
 
 ### Research and Convergence
@@ -511,3 +512,4 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[Load Testing and Benchmarking]] — Planned: realistic load, which cascading-failure tests need.
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks and quarantine of faulty hardware.
 - [[Service Discovery]] — The empty and stale discovery results worth injecting.
+- [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that turn attack hypotheses into failing tests (Agora) or write models for a model checker (Specula).
