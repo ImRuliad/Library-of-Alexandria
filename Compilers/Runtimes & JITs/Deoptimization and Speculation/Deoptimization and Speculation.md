@@ -247,7 +247,7 @@ Now someone passes an object whose `x` is `0.5`. `CheckSmi x` fails, and:
 
 1. Control jumps to the deopt exit stub for that guard, which saves registers and calls the deoptimizer.
 2. The deoptimizer looks up the translation for this exit and builds a `TranslatedState` with one `TranslatedFrame` per interpreter frame.
-3. Values are converted back to the interpreter's representation: `s` in `r9` is an untagged int32, so it is re-tagged as a Smi (or boxed as a heap number if it no longer fits).
+3. Values are converted back to the interpreter's representation: `s` in `r9` is an untagged int32, so it is re-tagged as a Smi (or boxed as a heap number if it no longer fits; see [[Dynamic Value Representation]]).
 4. A new interpreter frame is written, the accumulator set, and Ignition resumes at bytecode offset 17, which reloads `points[i]` and does the generic, slow `+=`.
 
 Because `FS1` points *before* the load and the add, and neither has a visible side effect, redoing them in the interpreter is safe; this is the correctness rule in action. All three guards in the loop can share `FS1`.
@@ -442,3 +442,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Virtual and Interface Dispatch]] — CHA dependencies and monomorphic and bimorphic guarded inlining, the most common speculation a JIT makes.
 - [[Inlining]] — Inlining in ahead-of-time compilers, which have no way back from a wrong guess.
 - [[JIT Inlining Heuristics]] — When monomorphic, bimorphic and majority-receiver inlines are emitted, and what their miss paths do.
+- [[Dynamic Value Representation]] — The Smi, HeapNumber and NaN-boxed layouts that guards test and deopt re-tags into.

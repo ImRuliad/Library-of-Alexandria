@@ -406,7 +406,7 @@ Later work, whose GHC release could not be confirmed (GHC's GitLab blocked fetch
 - **NaN-boxing** stores everything as a 64-bit double and hides pointers and integers in NaN payloads (Gudeman's "NaN encoding" in [1993](https://compilers.iecc.com/comparch/article/93-04-116)). Floats are unboxed, but "NaN/NuN-boxing puts additional run time costs on type checks and the handling of other objects".
 - **Float self-tagging** uses the fact that real programs use a narrow range of exponents: a few tag values are chosen so that common floats already carry them, which "eliminates heap allocation of nearly all floating-point numbers" ([Melançon, Serrano and Feeley, OOPSLA 2025](https://arxiv.org/html/2411.16544v3)). Relative to NuN-boxing, Gambit's 4-tag variant measured 0.90x to 1.04x on float benchmarks, depending on the machine; Bigloo's variants were 1.06x to 1.34x.
 
-These tags then steer JIT speculation: a JIT checks the tag once and specializes the code after it ([[Inline Caches and Code Patching]], [[Deoptimization and Speculation]]).
+These tags then steer JIT speculation: a JIT checks the tag once and specializes the code after it ([[Inline Caches and Code Patching]], [[Deoptimization and Speculation]]). The full layouts of V8, JavaScriptCore, SpiderMonkey, LuaJIT and CRuby are in [[Dynamic Value Representation]].
 
 ### Side by Side
 
@@ -511,3 +511,4 @@ These tags then steer JIT speculation: a JIT checks the tag once and specializes
 - [[Hardware Memory Safety]] — Hardware uses of pointer high bits that compete with software tags.
 - [[Coverage Checking with Guards and GADTs]] — Exhaustiveness when some constructors are impossible, the same question as uninhabited variants.
 - [[Enum Dispatch]] — Using an enum of known types instead of a trait object, and what its layout costs.
+- [[Dynamic Value Representation]] — Smis, NaN-boxing, flonums and self-tagging in dynamically typed runtimes.
