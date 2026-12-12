@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2605.17164
   - https://arxiv.org/html/2606.28565v2
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -288,7 +288,7 @@ sequenceDiagram
     K-->>E: Time has passed, step complete
 ```
 
-- **Revati** (Georgia Tech, Jan 2026) intercepts CUDA API calls to present virtual devices and fast-forwards a shared virtual clock by predicted kernel durations, with a Timekeeper keeping distributed processes causally ordered. It reports under 5% prediction error and runs 5 to 17× faster than real GPU execution for vLLM, 6 to 12× for SGLang ([Revati](https://arxiv.org/html/2601.00397v1)).
+- **Revati** (Georgia Tech, Jan 2026) intercepts CUDA API calls ([[CUDA API Interception and Virtual GPUs]]) to present virtual devices and fast-forwards a shared virtual clock by predicted kernel durations, with a Timekeeper keeping distributed processes causally ordered. It reports under 5% prediction error and runs 5 to 17× faster than real GPU execution for vLLM, 6 to 12× for SGLang ([Revati](https://arxiv.org/html/2601.00397v1)).
 - **LLM-Emu** (Cambridge, 2026) is a vLLM plugin that replaces only the forward pass with latencies sampled from offline profiles; it runs in wall-clock time, behind a real HTTP endpoint. TPOT and inter-token latency stay within 4.8%, TTFT within 10.41% ([LLM-Emu](https://arxiv.org/pdf/2605.00616)).
 - **Frontier** takes a middle road: a discrete-event simulator that reuses production engines' scheduler logic with only the I/O rewired ([Frontier](https://arxiv.org/html/2605.21312v2)).
 
@@ -424,3 +424,4 @@ Note that the large errors attributed to other tools in the table come from a co
 - [[Fair LLM Serving]] — Multi-tenant scheduling these simulators rarely model.
 - [[GPU Cluster Infrastructure]] — The clusters whose sizing these tools inform.
 - [[LLM Serving Frontend Overheads on the Host]] — The host stages (tokenization, scheduling, detokenization) that make TTFT hard to simulate.
+- [[CUDA API Interception and Virtual GPUs]] — How emulators like Revati, Maya and Phantora fake devices, memory and time.

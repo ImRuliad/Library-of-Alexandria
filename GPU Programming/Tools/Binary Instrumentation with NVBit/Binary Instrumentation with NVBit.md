@@ -499,7 +499,7 @@ Open problems as of late 2026:
 - [[Green Contexts and SM Partitioning]]
 - [[Triton]]
 - [[ROCm and HIP]]
-- [[CUDA API Interception and Virtual GPUs]] (planned)
+- [[CUDA API Interception and Virtual GPUs]] — Shims that limit, forward or fake CUDA calls rather than observe them.
 - [[Register File, Operand Collectors and Compiler Control Bits]] — The control bits and register file that instrumented code must respect.
 - [[Binary Lifting and Decompilation]]: the CPU-side theory of lifting machine code
 - [[Inline Caches and Code Patching]]: patching running code on CPUs

@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/pdf/2611.25091
   - https://gitee.com/openeuler/xsched
 created: 2026-12-09
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -135,7 +135,7 @@ $$
 |---|---|---|---|
 | Serving framework | Owns the model and the request queue | No | Clockwork (one inference at a time), Prism (SGLang, 22 changed lines) |
 | ML framework hook | Intercepts PyTorch's GPU operations | Mostly | Orion |
-| CUDA API interception (`LD_PRELOAD`) | Wraps runtime or driver calls, keeps software queues | Yes | TGS, LithOS, Berth |
+| [[CUDA API Interception and Virtual GPUs\|CUDA API interception]] (`LD_PRELOAD`) | Wraps runtime or driver calls, keeps software queues | Yes | TGS, LithOS, Berth |
 | Compiler / PTX rewrite | Changes the kernel's code | Needs PTX | Paella (TVM), Tally, Hummingbird, XSched Level 2 guardian code |
 | Driver | ioctls, timeslice controls, runlists | Needs privilege or a patched driver | GPreempt, XSched Level 3 |
 
@@ -377,6 +377,7 @@ LithOS lists "cooperative and persistent kernels can't be sliced" as a limitatio
 ---
 *The hardware mechanisms these schedulers build on, and the serving systems they protect.*
 
+- [[CUDA API Interception and Virtual GPUs]] — How driver-level shims get into the process, and what they miss.
 - [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — The runlists and channels these schedulers rewrite or throttle.
 - [[GPU Preemption and Time-Slicing]] — The hardware time-slicer, context-switch costs and the first comparison of software preemption.
 - [[MIG and MPS - Sharing a GPU]] — The sharing modes these schedulers sit on top of.

@@ -44,7 +44,7 @@ sources:
   - https://developer.nvidia.com/blog/parallelforall/cuda-pro-tip-understand-fat-binaries-jit-caching/
   - https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -458,3 +458,4 @@ Open problems:
 - [[Gang and Topology-Aware Scheduling]] — Placing multi-node GPU jobs and ComputeDomains.
 - [[GPU Cluster Infrastructure]] — The clusters these images run on.
 - [[Persistent Compiler Caches]] — Cache keys and cache security on the CPU side.
+- [[CUDA API Interception and Virtual GPUs]] — `LD_PRELOAD` shims that cap memory per container (HAMi-core) and fake GPUs for CI.
