@@ -176,7 +176,7 @@ $$
 
 *Worked example:* $f(X) = 3 + 2X + 5X^2 + X^3$ (degree 3). Then $f_{\text{even}}(Y) = 3 + 5Y$ and $f_{\text{odd}}(Y) = 2 + Y$. With $\alpha = 4$, $f'(Y) = 3 + 5Y + 4(2 + Y) = 11 + 9Y$, degree 1. One more fold leaves a constant. A list that was not a degree-3 polynomial would not fold into consistent lower-degree layers at the spot-checked points.
 
-FRIDA's observation is that an IOPP with one more property (opening consistency: the positions the verifier happens to query are themselves consistent with the codeword the proof attests to) *is* an erasure code commitment ([FRIDA, CRYPTO 2024](https://eprint.iacr.org/2024/248)).
+FRIDA's observation is that "any IOPP meeting an additional consistency criterion" (the paper's opening-consistency property) can be turned into an erasure code commitment ([FRIDA, CRYPTO 2024](https://eprint.iacr.org/2024/248)). Loosely, and in this note's words rather than the paper's: the symbols a client is shown when it queries a position must agree with the one codeword that the proximity proof vouches for, not just pass the folding checks.
 
 ## ***How We Got Here***
 
@@ -245,11 +245,11 @@ Three engineering facts shape deployment:
 
 ### Tensor KZG, the Danksharding Construction
 
-Ethereum's original full-sharding plan arranged data as a $k \times k$ matrix, Reed-Solomon-extended every row and then every column, and committed to each row with KZG; the commitments to the extended rows are themselves computed from the original ones using KZG's linear homomorphism, like Feldman verifiable secret sharing. Hall-Andersen et al. note this construction "was envisioned by Ethereum" but lacked a security proof, and supply one ([§8](https://eprint.iacr.org/2023/1079.pdf)). The commitment grows with $\sqrt{\text{data}}$, since there is one 48-byte commitment per row: at 32 MB of data, FRIDA's comparison puts the tensor commitment at 39.22 KB, with 0.10 KB per query ([FRIDA, Table 2](https://eprint.iacr.org/2024/248.pdf)). This is the shape that 2D PeerDAS proposals return to.
+Ethereum's original full-sharding plan used a two-dimensional code. In Hall-Andersen et al.'s version, the data matrix $M$ is encoded row-wise, $Y = M G_r^{\top}$, and each *column* of $Y$ is committed separately with KZG, so the commitment is one 48-byte point per column. Because KZG is linear, a verifier can check that the column commitments themselves form a codeword of the row code: pick random $a$, set $h = H^{\top} a$ from the row code's parity-check matrix $H$, and check $\sum_j h_j \cdot \mathrm{com}_j$ equals a commitment to zero, which checks every parity constraint at once with high probability. A sample at matrix position $(i, j)$ is a KZG opening of entry $i$ in column $j$. The paper notes this construction "was envisioned by Ethereum" but lacked a security proof, and supplies one ([§8](https://eprint.iacr.org/2023/1079.pdf)). The commitment grows with $\sqrt{\text{data}}$: at 32 MB of data, FRIDA's comparison puts it at 39.22 KB, with 0.10 KB per query ([FRIDA, Table 2](https://eprint.iacr.org/2024/248.pdf)).
 
 ### Hash-Based Interleaved Codes
 
-The first hash-only construction in Hall-Andersen et al. ("Hash") arranges data as a matrix, encodes each row, commits to each *column* with a hash, and uses a random linear combination of rows as a proximity test: if the combination is a codeword, all rows are close to codewords with high probability ([§9.1](https://eprint.iacr.org/2023/1079.pdf)). It needs only collision-resistant hashing and a random oracle, so no trusted setup, but the commitment is a list of column hashes plus the combined row, $O(\lambda\sqrt{D})$: 1,448 KB at 32 MB of data and 2,896 KB at 128 MB ([FRIDA, Tables 1 and 2](https://eprint.iacr.org/2024/248.pdf)). A homomorphic-hash variant shrinks the commitment at the cost of public-key operations and a large field (§9.2).
+The first hash-only construction in Hall-Andersen et al. ("Hash") works on an interleaved code ([§9.1](https://eprint.iacr.org/2023/1079.pdf)). Write the data as a $k \times k$ matrix $M$, encode every row ($X = MG^{\top}$), and hash every column: $h_j = H(X_j)$. From the hashes derive a random matrix $R$ and publish $W = RX$, a few random linear combinations of the rows, each of which must itself be a codeword; then derive a random set $J$ of $L$ columns from $(h, W)$ and reveal them. The commitment is all of that: the column hashes, $W$ and the revealed columns. A sample *is* a full column $X_j$, checked by hashing it and confirming that $R X_j$ equals column $j$ of $W$, so no separate proof travels with it. Because $R$ and $J$ are fixed only after the columns are hashed, a publisher whose rows are far from codewords cannot make $W$ consistent with them. It needs only collision-resistant hashing and a random oracle, so no trusted setup, but the commitment is $O(\lambda\sqrt{D})$: 1,448 KB at 32 MB of data and 2,896 KB at 128 MB ([FRIDA, Tables 1 and 2](https://eprint.iacr.org/2024/248.pdf)). A homomorphic-hash variant shrinks the commitment at the cost of public-key operations and a large field (§9.2).
 
 ### FRIDA, Commitments From FRI
 
@@ -323,8 +323,8 @@ Two lines of work design the *code* around repair rather than bolting repair ont
 | Code binding from | Algebra (pairings) | Algebra + homomorphism | Nobody until a fraud proof | Random row combination | FRI proximity proof | Row-column cross-checks | Pooled local tests |
 | Trusted setup | Yes | Yes | No | No | No | No | No |
 | Post-quantum | No | No | Hashes only | Hashes only, not analyzed | Hashes only, not claimed in the abstract | "Plausibly" (paper's word) | Not claimed |
-| Commitment | 48 B per blob | $O(\sqrt{D})$ | One root | $O(\lambda\sqrt{D})$, MBs | $O(\lambda^2\log^2 D)$, ~0.5 MB | 3 Merkle roots | $O(\lambda)$ |
-| Per sample | Cell + 48 B | ~0.1 KB | Share + path | ~11 KB | ~4 KB | Rows/columns, no extra proof | Line + multiproof |
+| Commitment | 48 B per blob | 48 B per column, $O(\sqrt{D})$ | One root | $O(\lambda\sqrt{D})$, MBs | $O(\lambda^2\log^2 D)$, ~0.5 MB | 3 Merkle roots | $O(\lambda)$ |
+| Per sample | Cell + 48 B | ~0.1 KB | Share + path | A full column, ~11 KB | ~4 KB | Rows/columns, no extra proof | Line + multiproof |
 | Repairable | Yes | Yes | After fraud window | No (as argued above) | No | No | Not discussed |
 | In production | Ethereum (Dec 2025) | No | Celestia L1 | No | No | Celestia Fibre (Oct 2026) | No |
 
