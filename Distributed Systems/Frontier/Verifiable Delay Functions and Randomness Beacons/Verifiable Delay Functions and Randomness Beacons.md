@@ -375,7 +375,7 @@ Source: [Alpturer and Weinberg, AFT 2024](https://drops.dagstuhl.de/entities/doc
 **Ethereum and VDFs.**
 - In September 2023 the Ethereum Foundation's cryptography team reported that MinRoot, Sloth++ and VeeDo round functions can be parallelized: an index-calculus attack computes a root in a 256-bit field faster than one processor, using about $2^{25}$ processors and $2^{40}$ memory. MinRoot had been designed to allow at most a 2x speedup. The team concluded it does "not recommend using VDFs within Ethereum" ([statement](https://ethresear.ch/t/statement-regarding-the-public-report-on-the-analysis-of-minroot/16670); [Biryukov et al., CRYPTO 2024](https://eprint.iacr.org/2024/873)).
 - The live 2025 to 2026 proposals change RANDAO instead:
-  - [EIP-7998](https://eips.ethereum.org/EIPS/eip-7998) (Draft, Aug 2025): sign the previous epoch's mix and the slot, turning the reveal into a per-slot BLS VRF that can't be computed ahead, which would also enable secret leader election.
+  - [EIP-7998](https://eips.ethereum.org/EIPS/eip-7998) (Draft, Aug 2025): sign the previous epoch's mix and the slot, turning the reveal into a per-slot BLS VRF that can't be computed ahead, which would also enable [[Secret Leader Election|secret leader election]].
   - [Unpredictable RANDAO](https://ethresear.ch/t/unpredictable-randao/22666) (Jun 2025): have a committee produce the reveal as a threshold BLS signature so no proposer can precompute it; the claimed cut from $2^k$ to $k+1$ computable states is disputed in replies.
   - [EIP-8321 Hash-Chain RANDAO](https://eips.ethereum.org/EIPS/eip-8321) (Draft, Jul 2026): replace the BLS reveal with the next preimage of a validator's registered hash chain, checked with BLAKE3, because BLS uniqueness won't survive quantum computers. It is a 32-byte reveal and one hash.
   - A competing [hash-based VRF](https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906) (May 2026) proves Poseidon outputs with a WHIR proof of about 116 KB, 81 ms to prove and 19 ms to verify on an Apple M2; its author concedes EIP-8321 is far cheaper.
@@ -465,4 +465,5 @@ Open problems:
 - [[Post-Quantum Homomorphic Authentication]] — the same "everything efficient is quantum-broken" pattern for network coding.
 - [[Random Number Generation on GPUs]] — local pseudorandom generators, a different problem (no adversary picks the seed).
 - [[Post-Quantum Signature Aggregation]]: replacing BLS votes with leanXMSS and proof-based aggregation, the same quantum migration on the signature side.
+- [[Secret Leader Election]]: hiding who leads next; Whisk's two RANDAO-seeded selection points are where its bias bites.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].

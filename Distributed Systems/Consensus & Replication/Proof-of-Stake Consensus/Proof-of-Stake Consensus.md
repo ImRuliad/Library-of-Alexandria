@@ -115,7 +115,7 @@ Proof of stake keeps the BFT quorum machinery but changes what is counted. That 
 |---|---|
 | $n$ replicas, at most $f$ Byzantine, $n \ge 3f + 1$ | Total stake $W$, Byzantine stake $< W/3$ |
 | Quorum = $2f + 1$ replicas | Quorum = any set with stake $> 2W/3$ |
-| Leader rotation round-robin | Proposer chosen in proportion to stake |
+| Leader rotation round-robin | Proposer chosen in proportion to stake (usually public in advance; see [[Secret Leader Election]]) |
 | Membership changed by an operator | Membership changed by bonding/unbonding transactions |
 
 Tendermint's paper states the model directly: processes have voting power (possibly zero), $n$ is the total voting power, and faulty voting power must be less than a third ([Buchman, Kwon, Milosevic](https://arxiv.org/pdf/1807.04938)). The same overlap rule appears in [[Weighted and Dynamic Quorums]], where weights reflect speed or administrative choice rather than money.
@@ -451,3 +451,4 @@ Open problems:
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
+- [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
