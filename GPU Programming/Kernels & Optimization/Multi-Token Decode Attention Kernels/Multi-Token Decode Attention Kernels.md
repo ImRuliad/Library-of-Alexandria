@@ -273,7 +273,7 @@ $$
 O = \sum_s e^{\text{lse}_s - \text{lse}} O_s, \qquad \text{lse} = \log \sum_s e^{\text{lse}_s}
 $$
 
-(see [[Numerics of Normalization and Softmax Kernels]] and [[FlashAttention]]). FlashMLA overlaps its `splitkv_mla` and `combine` kernels with [[Programmatic Dependent Launch]] and uses its own tile scheduler to balance requests of different lengths across SMs ([FlashMLA deep dive](https://raw.githubusercontent.com/deepseek-ai/FlashMLA/98cea9223f942d0dac14e19a7151da860207d169/docs/20250422-new-kernel-deep-dive.md)). FlashInfer's scheduler likewise splits each query tile's KV into chunks under a cost model and avoids atomics so results stay deterministic ([FlashInfer paper](https://arxiv.org/html/2501.01005v2); see [[Persistent Kernels and Stream-K]] and [[Deterministic and Batch-Invariant Kernels]]).
+(see [[Numerics of Normalization and Softmax Kernels]], [[FlashAttention]] and [[Attention State Merging and Cascade Attention]]). FlashMLA overlaps its `splitkv_mla` and `combine` kernels with [[Programmatic Dependent Launch]] and uses its own tile scheduler to balance requests of different lengths across SMs ([FlashMLA deep dive](https://raw.githubusercontent.com/deepseek-ai/FlashMLA/98cea9223f942d0dac14e19a7151da860207d169/docs/20250422-new-kernel-deep-dive.md)). FlashInfer's scheduler likewise splits each query tile's KV into chunks under a cost model and avoids atomics so results stay deterministic ([FlashInfer paper](https://arxiv.org/html/2501.01005v2); see [[Persistent Kernels and Stream-K]] and [[Deterministic and Batch-Invariant Kernels]]).
 
 #### **MLA - When Decode Becomes Compute-Bound**
 
@@ -412,3 +412,4 @@ Three trends stand out:
 - [[Prefill-Decode Multiplexing on One GPU]] — Mixing small prefill chunks into the decode path, as vLLM's MLA thresholds do.
 - [[Deterministic and Batch-Invariant Kernels]] — Split counts that change with batch shape alter results.
 - [[LLM Inference Performance Simulators]] — Modeling attention cost when MTP depth changes.
+- [[Attention State Merging and Cascade Attention]] — The merge in depth, and cascades that read a shared prefix once.

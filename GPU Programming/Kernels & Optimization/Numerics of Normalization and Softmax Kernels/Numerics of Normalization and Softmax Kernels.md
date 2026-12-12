@@ -72,7 +72,7 @@ updated: 2026-12-12
 
 - **Variance.** The one-pass formula has error growing like $N\kappa^2 u$, where $\kappa$ is roughly mean over standard deviation; two-pass and Welford grow like $N\kappa u$ or better ([Chan, Golub & LeVeque](https://www.math.pku.edu.cn/teachers/litj/notes/numer_anal/AmerStat_37_242_Chan_Variance.pdf)). In FP32, a row of 8,192 values with mean 300 and standard deviation 0.5 gave a **161% error** one-pass and $7 \times 10^{-8}$ with per-thread Welford plus tree merges (this note's experiment).
 - **Parallel Welford.** Each thread runs Welford over its slice; threads merge $(n, \bar x, M_2)$ triples with Chan's formula through warp shuffles and shared memory. Apex and PyTorch's LayerNorm kernels do exactly this, in FP32 even for FP16 and BF16 inputs.
-- **Softmax.** Subtracting the max "does not lessen the accuracy" and prevents overflow ([Blanchard, Higham & Mary](https://arxiv.org/pdf/1909.03469)). Online softmax computes max and sum in one pass by rescaling the running sum, and its merge is associative, which is what makes [[FlashAttention]] possible ([Milakov & Gimelshein](https://arxiv.org/pdf/1805.02867)).
+- **Softmax.** Subtracting the max "does not lessen the accuracy" and prevents overflow ([Blanchard, Higham & Mary](https://arxiv.org/pdf/1909.03469)). Online softmax computes max and sum in one pass by rescaling the running sum, and its merge is associative, which is what makes [[FlashAttention]] and [[Attention State Merging and Cascade Attention]] possible ([Milakov & Gimelshein](https://arxiv.org/pdf/1805.02867)).
 - **The live problems (Dec 2026).** BF16 rounding in attention's $\bar P V$ is biased when $\bar P = 1$ and has derailed training ([Qiu & Yao](https://arxiv.org/pdf/2510.04212)); softmax and cross-entropy gradients cancel to zero once the top probability rounds to 1 ([Barron et al.](https://arxiv.org/pdf/2610.31642)); and Blackwell kernels now replace hardware `exp` with polynomials or one-line bit tricks to keep up with tensor cores ([FlashAttention-4](https://arxiv.org/html/2603.05451v1); [AMD Fused-Softmax](https://arxiv.org/pdf/2611.09225)).
 
 ## ***The Problem***
@@ -468,3 +468,4 @@ Open problems:
 - [[Thread Block Clusters and Distributed Shared Memory]] — Splitting long rows across blocks.
 - [[Roofline Model and Arithmetic Intensity]] — Why these kernels are memory-bound.
 - [[Floating-Point Semantics]] — IEEE rounding, overflow and the FP16 range.
+- [[Attention State Merging and Cascade Attention]] — Merging softmax states across kernels, and what BF16 intermediates cost.

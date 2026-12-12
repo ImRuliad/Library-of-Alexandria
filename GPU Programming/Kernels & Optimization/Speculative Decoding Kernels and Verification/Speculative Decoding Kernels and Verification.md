@@ -239,7 +239,7 @@ Meta's engine noticed that the expensive part (queries against the long cached p
 
 1. **Prefix pass:** tree queries against the paged KV cache, mask-free, giving output $o_1$ and log-sum-exp $\ell_1$ per query row.
 2. **Suffix pass:** tree queries against the tree's own K/V with the tree mask, giving $o_2, \ell_2$.
-3. **Merge**, as in Hydragen and FlashAttention's split-K reduction:
+3. **Merge**, as in Hydragen and FlashAttention's split-K reduction (see [[Attention State Merging and Cascade Attention]]):
 
 $$\ell = \log\left(e^{\ell_1} + e^{\ell_2}\right), \qquad o = e^{\ell_1 - \ell}\, o_1 + e^{\ell_2 - \ell}\, o_2$$
 
@@ -449,3 +449,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Logit differences between verify and plain decode, and LLM-42.
 - [[Prefill-Decode Multiplexing on One GPU]] — Schedulers that do not yet model speculative steps.
 - [[Multi-Token Decode Attention Kernels]] — Decode kernels that take $k+1$ query rows per request: GQA packing, split-KV and MLA.
+- [[Attention State Merging and Cascade Attention]] — The log-sum-exp merge, its numerics, and prefix/suffix cascades in vLLM and SGLang.

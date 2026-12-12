@@ -362,3 +362,4 @@ Open problems:
 - [[7 - All About Transformer Inference (NOT DONE)|7 - All About Transformer Inference (NOT DONE)]] — Prefill and decode costs that attention kernels serve.
 - [[Deterministic and Batch-Invariant Kernels]] — Deterministic backward and fixed-size split-KV for reproducible attention.
 - [[Video Understanding and Visual Token Compression]] — Why attention-score token pruning forces the non-fused attention path.
+- [[Attention State Merging and Cascade Attention]] — The LSE merge between kernels: split-KV, chunked prefill and shared-prefix cascades.
