@@ -32,7 +32,7 @@ sources:
   - https://arxiv.org/html/2607.02275
   - https://arxiv.org/pdf/2610.30114
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -312,7 +312,7 @@ On Google Cloud (South Carolina, Finland, Brazil, with remote coordinators in Ho
 
 **Aspen** (NYU and Stony Brook, arXiv 2026) targets leaderless speculative [[Byzantine Fault Tolerance|BFT]], whose fast path breaks when concurrent requests arrive in different orders and forces "costly recovery." Clients attach an estimated time of arrival; replicas release a request when their clock passes it. With $n = 3f + 2p + 1$ replicas, the fast quorum is $n - p$, so the fast path survives $p$ diverged replicas, with background realignment and a PBFT-style repair for the rest. The authors state clock errors "cannot affect safety or liveness," and cap waiting with a maxWait. With 6 replicas across 12 cloud regions, 99.84% of commits over an hour at 50k requests per second took the fast path, and latency was 1.1 to 5.5x lower than the baselines ([Qian et al.](https://arxiv.org/pdf/2601.03390)).
 
-**Tommy** (HotNets 2025) asks a different question: which message was really sent first? Instead of treating clock error as a bound, each client learns the distribution of its clock offset, and a sequencer computes the *probability* that one message preceded another. Messages it can't order confidently (threshold 0.75 in the evaluation) share a batch. This orders events that Lamport's happened-before leaves concurrent, but the relation is not always transitive, and breaking cycles optimally is NP-hard ([Haseeb et al.](https://arxiv.org/pdf/2510.13664)). It is a fairness tool (for exchanges and auctions) more than a consensus protocol.
+**Tommy** (HotNets 2025) asks a different question: which message was really sent first? Instead of treating clock error as a bound, each client learns the distribution of its clock offset, and a sequencer computes the *probability* that one message preceded another. Messages it can't order confidently (threshold 0.75 in the evaluation) share a batch. This orders events that Lamport's happened-before leaves concurrent, but the relation is not always transitive, and breaking cycles optimally is NP-hard ([Haseeb et al.](https://arxiv.org/pdf/2510.13664)). It is a fairness tool (for exchanges and auctions) more than a consensus protocol; [[Fair Ordering]] covers it alongside Pompē, Themis and cloud exchanges.
 
 ### The Protocols Side by Side
 
@@ -412,3 +412,4 @@ Open problems worth tracking:
 - [[In-Network Computing]] — Network sequencers next to switch caches, locks and chain replication, and the hardware situation in 2026.
 - [[Network-Ordered Replication]] — The predecessor: Speculative Paxos, NOPaxos, Eris and Hydra get the common order from switches instead of clocks.
 - [[Synchronous Datacenter Replication]] — The other use of datacenter timing: lock-step rounds for the protocol itself (Chora, Watchmaker, SSR).
+- [[Fair Ordering]] — Using clocks to decide who was first rather than to speed up agreement: Tommy, Pompē's median timestamps, cloud exchanges.

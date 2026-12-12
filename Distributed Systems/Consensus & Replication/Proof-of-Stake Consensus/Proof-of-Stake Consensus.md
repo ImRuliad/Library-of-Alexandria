@@ -42,7 +42,7 @@ sources:
   - https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051
   - https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -443,3 +443,4 @@ Open problems:
 - [[Wide-Area Consensus]] — validators are spread across the planet, so every round trip is a WAN round trip.
 - [[Asynchronous Consensus]] and [[Reliable Broadcast]] — the randomized and broadcast building blocks under DAG-based PoS protocols.
 - [[One-Round BFT Finality]] — Minimmit, Votor and the $5f + 1$ arithmetic behind finalizing in one voting round.
+- [[Fair Ordering]] — MEV, encrypted mempools, Arbitrum's sequencer auctions and FOCIL inclusion lists.

@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/html/2608.14601
   - https://homes.cs.washington.edu/~drkp/bibliography-flat.html
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -386,7 +386,7 @@ My reading: the lasting contribution is the decomposition, ordering in one place
 - **One data center only.** The guarantees rely on a single operator's network. Across regions, [[Wide-Area Consensus]] and clock-based ordering are the alternatives.
 - **Multi-tenancy.** A switch's counters and memory are shared. Hydra and Eris give each group its own counter, but the sources read don't show how many groups a production switch could carry alongside other programs.
 - **A Byzantine network.** NeoBFT pays an extra round when the sequencer might equivocate; NsoBFT relies on trusted hardware to avoid it. Whether the network should be trusted at all is a design choice, not a solved question.
-- **Fairness.** A sequencer decides who goes first, which matters for exchanges and blockchains; that question is the planned [[Fair Ordering]].
+- **Fairness.** A sequencer decides who goes first, which matters for exchanges and blockchains; that question is covered in [[Fair Ordering]].
 
 ## ***Resources***
 ---
@@ -434,7 +434,7 @@ My reading: the lasting contribution is the decomposition, ordering in one place
 - [[Shared Logs]] — Another design that separates sequencing from storage.
 - [[Wide-Area Consensus]] — Where network ordering doesn't reach.
 - [[Synchronous Datacenter Replication]] — Chora, Watchmaker and SSR: lock-step rounds inside a data center instead of an ordering switch.
-- [[Fair Ordering]] — Planned: who goes first when a sequencer or clock decides.
+- [[Fair Ordering]] — Who goes first when a sequencer or clock decides: Aequitas, Themis, Pompē, cloud exchanges and Tommy.
 - [[SmartNIC and DPU Offload]] — Planned: where programmable networking hardware went after Tofino.
 - [[RDMA and Datacenter Transports]] — The other way to cut microseconds from replication.
 - [[Kernel Bypass Networking]] — Taking the kernel off the request path; Hydra's prototype runs on a DPDK I/O stack.
