@@ -379,7 +379,7 @@ Source: [Alpturer and Weinberg, AFT 2024](https://drops.dagstuhl.de/entities/doc
   - [Unpredictable RANDAO](https://ethresear.ch/t/unpredictable-randao/22666) (Jun 2025): have a committee produce the reveal as a threshold BLS signature so no proposer can precompute it; the claimed cut from $2^k$ to $k+1$ computable states is disputed in replies.
   - [EIP-8321 Hash-Chain RANDAO](https://eips.ethereum.org/EIPS/eip-8321) (Draft, Jul 2026): replace the BLS reveal with the next preimage of a validator's registered hash chain, checked with BLAKE3, because BLS uniqueness won't survive quantum computers. It is a 32-byte reveal and one hash.
   - A competing [hash-based VRF](https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906) (May 2026) proves Poseidon outputs with a WHIR proof of about 116 KB, 81 ms to prove and 19 ms to verify on an Apple M2; its author concedes EIP-8321 is far cheaper.
-- Neither post-quantum draft removes the last-revealer bias; they keep RANDAO's bias and remove its quantum weakness. The signature side of the same migration is planned for [[Post-Quantum Signature Aggregation]].
+- Neither post-quantum draft removes the last-revealer bias; they keep RANDAO's bias and remove its quantum weakness. The signature side of the same migration is in [[Post-Quantum Signature Aggregation]].
 
 **Threshold beacons.**
 - drand describes itself as "foundational Internet infrastructure," wants more operator partners, and lists post-quantum public randomness (isogeny or lattice) and standardizing the protocol as next steps ([Future of drand, Apr 2026](https://developers.cloudflare.com/randomness-beacon/about/future/)).
@@ -464,4 +464,5 @@ Open problems:
 - [[Time and Clocks]], [[Clock Synchronization]] and [[Securing Time]] — wall-clock time; VDFs measure elapsed computation instead.
 - [[Post-Quantum Homomorphic Authentication]] — the same "everything efficient is quantum-broken" pattern for network coding.
 - [[Random Number Generation on GPUs]] — local pseudorandom generators, a different problem (no adversary picks the seed).
-- Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]], [[Post-Quantum Signature Aggregation]].
+- [[Post-Quantum Signature Aggregation]]: replacing BLS votes with leanXMSS and proof-based aggregation, the same quantum migration on the signature side.
+- Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].

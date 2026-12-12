@@ -291,7 +291,7 @@ $$
 
 ### Committees: Not Everyone Votes on Everything
 
-*With hundreds of thousands of validators, each one attests once per epoch, in one randomly chosen committee for one slot. Committees are sized so capture is astronomically unlikely, and their signatures are aggregated.*
+*With hundreds of thousands of validators, each one attests once per epoch, in one randomly chosen committee for one slot. Committees are sized so capture is astronomically unlikely, and their signatures are aggregated (BLS today; the post-quantum replacement is in [[Post-Quantum Signature Aggregation]]).*
 
 ([eth2book, committees](https://eth2book.info/latest/part2/building_blocks/committees/))
 
@@ -447,6 +447,7 @@ Open problems:
 - [[One-Round BFT Finality]] — Minimmit, Votor and the $5f + 1$ arithmetic behind finalizing in one voting round.
 - [[Fair Ordering]] — MEV, encrypted mempools, Arbitrum's sequencer auctions and FOCIL inclusion lists.
 - [[Data Availability Sampling]] — Ethereum's PeerDAS: validators sample blob columns and vote only for blocks whose data is available.
+- [[Post-Quantum Signature Aggregation]] — replacing BLS votes with leanXMSS and STARK aggregation, or with fewer voters (pq-orbit).
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.

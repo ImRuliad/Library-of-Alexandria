@@ -82,7 +82,7 @@ updated: 2026-12-12
 
 *An open network has to get a block to thousands of nodes within a few seconds, over home links, with an unknown fraction of the peers lying, idle or trying to isolate someone. Trees are fast but brittle, flooding is robust but wasteful, and an attacker can fake as many identities as they like.*
 
-Ethereum's beacon chain gives each block a 4-second window: ProbeLab measured about 98% of block arrivals inside it across five clients and three continents, with most 50-150 KB blocks arriving in 1 to 3 seconds and a tail out to almost 12 seconds ([ProbeLab, Jul 2024](https://ethresear.ch/t/gossipsub-message-propagation-latency/19982)). Missing it raises fork risk. At the same time each node also relays attestations, aggregates and, since PeerDAS, data columns (see [[Data Availability Sampling]]).
+Ethereum's beacon chain gives each block a 4-second window: ProbeLab measured about 98% of block arrivals inside it across five clients and three continents, with most 50-150 KB blocks arriving in 1 to 3 seconds and a tail out to almost 12 seconds ([ProbeLab, Jul 2024](https://ethresear.ch/t/gossipsub-message-propagation-latency/19982)). Missing it raises fork risk. At the same time each node also relays attestations, aggregates and, since PeerDAS, data columns (see [[Data Availability Sampling]]). Post-quantum votes make the first two much larger: about 2.2 to 3 KB per signature and hundreds of KiB per aggregate proof ([[Post-Quantum Signature Aggregation]]).
 
 Three requirements pull against each other:
 

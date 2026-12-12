@@ -35,7 +35,7 @@ sources:
   - https://github.com/ethereum/ethereum-org-website/issues/19895
   - https://tempo.com/developers/docs/protocol/blockspace/consensus
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -319,7 +319,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 | Simpler protocol with no lock round | Need $5f + 1$ nodes, or more for hybrid models; larger committees mean more signatures to aggregate |
 
 - **Which threshold matters?** Raising finalization to 80% or more strengthens finality against a colluding minority but lets 20% halt finality; the EF note treats safety during such stalls as open ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). Buterin's argument is that, under attack or client bugs, the network is more likely to see competing chains than wrongly finalized ones, which communities can recover from more easily ([crypto.news](https://crypto.news/ethereum-eyes-faster-tougher-finality-with-minimmit/)).
-- **Stake, not nodes.** The theory counts processors; Votor and Ethereum count stake. Mapping $n \ge 5f + 1$ onto weighted votes is the same problem as [[Weighted and Dynamic Quorums]], and Ethereum's validator count makes aggregation, not the protocol, the main bottleneck.
+- **Stake, not nodes.** The theory counts processors; Votor and Ethereum count stake. Mapping $n \ge 5f + 1$ onto weighted votes is the same problem as [[Weighted and Dynamic Quorums]], and Ethereum's validator count makes aggregation, not the protocol, the main bottleneck, more so once BLS is replaced by post-quantum signatures ([[Post-Quantum Signature Aggregation]]).
 - **Accountability.** Casper FFG guarantees that at least one third of stake can be identified and slashed after a safety violation ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). How much is provably slashable under one-round rules is part of the open economic-security question; see [[Accountability and BFT Forensics]].
 - **Crash versus Byzantine.** Pure counts treat every silent node as malicious. Hybrid models (Orcaella, Hydrangea) recover resilience when crashes dominate, but disagree on how to price alive-but-corrupt replicas ([Orcaella](https://arxiv.org/pdf/2607.04789)).
 - **Asynchrony.** Every protocol here is partially synchronous; none keeps one-round finality through asynchronous periods. See [[Asynchronous Consensus]] and the planned [[Asynchronous Fallback Protocols]].
@@ -361,5 +361,6 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Failure Models]] — partial synchrony, crash versus Byzantine faults.
 - [[Heterogeneous Quorum Systems]] — another way of changing who must agree.
 - [[Accountability and BFT Forensics]] — accountable safety, forensic support by protocol, accountable liveness
+- [[Post-Quantum Signature Aggregation]] — how votes get counted once BLS is gone: leanXMSS with leanVM proofs, lattice multi-signatures, or fewer voters.
 - [[Hybrid Fault Models]] — the $f$ Byzantine plus $c$ crash budgets behind SBFT, Hydrangea and Orcaella.
 - Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].
