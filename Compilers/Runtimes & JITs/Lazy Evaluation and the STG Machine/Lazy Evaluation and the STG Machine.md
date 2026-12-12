@@ -187,8 +187,8 @@ timeline
 | Year | Step | Source |
 |---|---|---|
 | 1971 to 1976 | "Lazy evaluation appears to have been invented independently three times." Henderson and Morris cite Vuillemin (1974) and Wadsworth (1971) and "popularised the idea in POPL"; Friedman and Wise "took on lazy evaluation from a Lisp perspective" | [History of Haskell](https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf) |
-| 1976 to 1979 | SASL "was initially designed as a strict language in 1972 but became lazy in 1976"; Turner implemented it with SK combinators | [History of Haskell](https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf) |
-| 1984 | The G-machine "showed that one could compile lazy functional programs to rather efficient code" | [History of Haskell](https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf) |
+| 1976 to 1979 | SASL "was initially designed as a strict language in 1972 but became lazy in 1976"; Turner implemented it with [[Graph Reduction and Combinator Compilation|SK combinators]] | [History of Haskell](https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf) |
+| 1984 | The [[Graph Reduction and Combinator Compilation#The G-machine|G-machine]] "showed that one could compile lazy functional programs to rather efficient code" | [History of Haskell](https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf) |
 | 1992 | The STG machine: uniform closures, self-updating thunks, C as "a portable assembler" | [JFP 1992](https://www.cs.tufts.edu/~nr/cs257/archive/simon-peyton-jones/spineless-jfp.pdf) |
 | 2004 / 2006 | Eval/apply replaces push/enter in GHC | [Marlow and Peyton Jones](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/07/eval-apply.pdf) |
 | 2005 | Lock-free, occasionally duplicated thunk evaluation for the parallel runtime | [ICFP 2005](https://simonmar.github.io/bib/papers/multiproc.pdf) |
@@ -519,6 +519,6 @@ Open problems:
 - [[Stream Fusion and Deforestation]] — Removing intermediate lazy lists altogether (planned note).
 - [[Supercompilation]] — Program specialization by driving lazy evaluation at compile time (planned note).
 - [[Type Classes and Dictionary Passing]] — The other big source of indirection in GHC-compiled code (planned note).
-- [[Graph Reduction and Combinator Compilation]] — The G-machine, TIM and SK combinators that STG grew out of (planned note).
+- [[Graph Reduction and Combinator Compilation]] — The G-machine, TIM and SK combinators that STG grew out of.
 - [[Demand Analysis and Worker-Wrapper]] — GHC's demand signatures, CPR and boxity in depth (planned note).
 - [[Black Holes and Concurrent Thunk Evaluation]] — The multithreaded black-hole protocol and its recent bugs in depth (planned note).
