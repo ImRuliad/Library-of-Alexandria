@@ -26,7 +26,7 @@ sources:
   - https://cwiki.apache.org/confluence/display/CASSANDRA/CEP-45%3A+Mutation+Tracking
   - https://martin.kleppmann.com/2026/03/24/designing-data-intensive-applications-2e.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -405,3 +405,4 @@ Open problems worth tracking:
 - [[Cloud-Native Database Storage]] — How Aurora commits, reads and changes membership on its 4-of-6 quorum without consensus.
 - [[Caching and Invalidation]] — Caches refilled from lagging followers, and invalidation-based replication borrowed from cache coherence.
 - [[Multi-Master Replication and Conflict Resolution]] — How multi-leader databases detect, abort or resolve conflicting writes.
+- [[Local Reads and Read Leases]] — Linearizable reads away from the leader: quorum reads, read leases and closed-timestamp follower reads.

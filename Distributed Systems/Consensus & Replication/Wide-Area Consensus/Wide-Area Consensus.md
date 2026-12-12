@@ -27,7 +27,7 @@ sources:
   - https://arxiv.org/pdf/2606.16740
   - https://arxiv.org/pdf/2609.39715
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -304,6 +304,8 @@ On Huawei Cloud across Beijing, Shanghai, Guangzhou and Guiyang, against Raft: a
 
 *Most wide-area workloads read far more than they write, so the biggest win is often letting nearby replicas answer reads. Every local-read scheme makes writes pay to keep those replicas current, or accepts some staleness.*
 
+The mechanics of each scheme, including Bodega's roster leases and Ditto's run-time switching, are in [[Local Reads and Read Leases]].
+
 | Scheme | Who reads locally | What writes pay | Source |
 |---|---|---|---|
 | Leader lease | Only the leader's region; about 20% of reads were local in the quorum-lease paper's setup | Nothing extra | [Moraru et al., SoCC 2014](https://www.pdl.cmu.edu/ftp/associated/moraru-socc14.pdf); [[Leases and Fencing]] |
@@ -421,3 +423,4 @@ Cloudflare's stated reason for building Meerkat on QuePaxa ([[Asynchronous Conse
 - [[Locality-Aware Data Placement]] — Moving the data itself (Akkio µ-shards, auto-rehoming) toward the region that uses it, and the ping-pong limits.
 - [[Heterogeneous Quorum Systems]] — when each site picks its own quorums.
 - [[Asynchronous Consensus]] — how QuePaxa, the protocol under Cloudflare's Meerkat, makes progress without leader timeouts.
+- [[Local Reads and Read Leases]] — How quorum leases, roster leases and follower reads work, with a 5-node worked example.

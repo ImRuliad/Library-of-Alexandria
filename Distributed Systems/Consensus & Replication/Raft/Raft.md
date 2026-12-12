@@ -21,7 +21,7 @@ sources:
   - https://jepsen.io/analyses/redis-raft-1b3fbf6
   - https://muratbuffalo.blogspot.com/2026/09/jetpack-consensus-made-generally-fast.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -308,7 +308,7 @@ A leader that's been cut off may not know a new leader exists, and answering a r
 | **Follower read** | A follower asks the leader for a safe read index, waits to apply up to it, answers locally | Round trip to the leader; spreads load | Same as ReadIndex ([etcd/raft](https://pkg.go.dev/go.etcd.io/raft/v3)) |
 | **Lease read** | Followers' heartbeat acks give the leader a time window in which no one else can be elected; reads in that window are local | No round trip | Bounded clock drift; etcd requires CheckQuorum with it and warns a paused or backward clock can make it unsafe ([etcd/raft](https://pkg.go.dev/go.etcd.io/raft/v3)) |
 
-etcd's default is the clock-free ReadIndex (`ReadOnlySafe`). Lease reads (`ReadOnlyLeaseBased`) are faster but are only as safe as the clocks; see [[Time and Clocks]] and [[Leases and Fencing]].
+etcd's default is the clock-free ReadIndex (`ReadOnlySafe`). Lease reads (`ReadOnlyLeaseBased`) are faster but are only as safe as the clocks; see [[Time and Clocks]] and [[Leases and Fencing]]. For linearizable reads served locally at followers (quorum leases, roster leases, quorum reads) and how they compare, see [[Local Reads and Read Leases]].
 
 ### Production Extensions
 
@@ -446,3 +446,4 @@ Open problems worth tracking:
 - [[Scaling Replicated State Machines]] — Batching, HovercRaft's multicast and reply offload, Multi-Raft overhead, and erasure-coded Raft.
 - [[Asynchronous Consensus]] — QuePaxa and RACS: hedged proposers or a randomized fallback instead of election timeouts.
 - [[Crash Consistency]] — Why log, currentTerm and votedFor must hit disk before replying, and how a forgotten vote makes two leaders.
+- [[Local Reads and Read Leases]] — Every read path side by side, from ReadIndex to local reads under read leases at any replica.

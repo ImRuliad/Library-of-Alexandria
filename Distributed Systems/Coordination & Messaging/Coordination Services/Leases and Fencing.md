@@ -19,7 +19,7 @@ sources:
   - https://www.simonwillison.net/2024/Aug/30/leader-election-with-s3-conditional-writes
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -268,3 +268,4 @@ Open problems:
 - [[Virtual Actors]] — single activation as a lease: Orleans' duplicate activations fenced by storage ETags, and Durable Objects' 3-of-5 follower quorum that fences the old instance
 - [[Online Schema Change]] — F1's schema leases and write fencing, which bound how far behind any server's schema can be.
 - [[Caching and Invalidation]] — Chubby's cache leases and WriteGuards' fencing tokens for sharded write-through caches.
+- [[Local Reads and Read Leases]] — read leases at replicas other than the leader: Megastore, Paxos Quorum Leases, Hermes and Bodega.

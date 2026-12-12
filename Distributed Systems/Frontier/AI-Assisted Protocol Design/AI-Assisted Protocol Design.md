@@ -31,7 +31,7 @@ sources:
   - https://arxiv.org/pdf/2606.05792
   - https://public-6ecl.pages.dev/oswald
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -239,7 +239,7 @@ The design method is **compare and compose**: the agent picks mechanisms from th
 
 *A-GREEMENT splits keys by how hot they are and gives each class its own write path, all on top of lease-based local reads.*
 
-A planner uses a workload profile and measured delays to assign roles and key classes before deployment; a wrong profile costs performance, not safety. Reads are served locally under leases, following Paxos Quorum Leases and Bodega ([Hu et al., OSDI 2026](https://www.usenix.org/conference/osdi26/presentation/hu-guanzhou)). Writes take one of three paths ([Burgelin et al.](https://arxiv.org/html/2610.30114v1)):
+A planner uses a workload profile and measured delays to assign roles and key classes before deployment; a wrong profile costs performance, not safety. Reads are served locally under leases, following Paxos Quorum Leases and Bodega (see [[Local Reads and Read Leases]]; [Hu et al., OSDI 2026](https://www.usenix.org/conference/osdi26/presentation/hu-guanzhou)). Writes take one of three paths ([Burgelin et al.](https://arxiv.org/html/2610.30114v1)):
 
 | Key class | Write path | Borrowed from |
 |---|---|---|
@@ -430,3 +430,4 @@ Open problems:
 - [[Failure Models]] — The fault model a human must fix before any search starts.
 - [[Byzantine Fault Tolerance]] — The fault model no agent harness has tackled yet.
 - [[CAP and PACELC]] — Why a safety proof says nothing about availability.
+- [[Local Reads and Read Leases]] — How Paxos Quorum Leases and Bodega's roster leases work, the read paths A-GREEMENT builds on.

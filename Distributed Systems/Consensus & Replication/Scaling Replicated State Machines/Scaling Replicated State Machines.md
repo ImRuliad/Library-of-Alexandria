@@ -28,7 +28,7 @@ sources:
   - https://arxiv.org/html/2603.11797
   - https://arxiv.org/pdf/2610.00702
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -273,7 +273,7 @@ $$
 
 Reads scale with rows and replicas, not with the leader. With 100% reads, unbatched throughput rose roughly linearly to about 650,000 per second with 6 replicas, and batched reads reached about 17.5 million. Mixed loads scale less, because every replica still executes every write. If each replica can process at most $\alpha$ commands per second and a fraction $f_w$ of operations are writes, peak throughput is bounded by $\alpha / f_w$ however many replicas you add ([Whittaker et al.](https://vldb.org/pvldb/vol14/p2203-whittaker.pdf)). For example, with $\alpha = 150{,}000$ and 10% writes, total throughput can't pass 1.5 million per second. The 16× headline figure is for a 90% read workload. One cost: more rows make each column longer, so each write waits on more acceptors and "might increase the tail latency of writes".
 
-For reads in Raft systems (ReadIndex, follower reads, lease reads) see [[Raft#Read Paths|Raft]] and [[Leases and Fencing]].
+For reads in Raft systems (ReadIndex, follower reads, lease reads) see [[Raft#Read Paths|Raft]] and [[Leases and Fencing]]; for local reads under read leases and all read paths side by side, see [[Local Reads and Read Leases]].
 
 ### Relay Trees: PigPaxos
 
@@ -370,7 +370,7 @@ Every replica runs every command, in order, so faster ordering eventually hits o
 
 - **Erasure-coded Raft.** Rafture (UCSB and Duke, early 2026) has the leader send erasure-coded fragments with a fixed code and lets nodes prune extra fragments locally, tolerating up to $N/4$ missing replies without retransmission; in a simulated unstable network it needed four network hops about 5% of the time, against about 40% for CRaft and HRaft. It still relies on the leader to estimate responsiveness, and the paper doesn't measure leader throughput directly ([Kerur et al.](https://arxiv.org/html/2603.24761v1)).
 - **Bandwidth bounds.** The Carnot bound (Lewis-Pye and O'Grady, arXiv March 2026, BFT setting) proves that with one voting round the leader must send at least 2.5× the payload in total, so throughput is about link bandwidth divided by that factor. A second voting round lets leaders try more aggressive codes and approach 1× ([arXiv 2603.11797](https://arxiv.org/html/2603.11797)).
-- **Adaptive reads.** Ditto (University of Toronto, arXiv 2026) treats leader reads, quorum leases, Paxos Quorum Reads and related schemes as one family and reconfigures the read quorum at run time as network conditions change; the policy for when to switch is left open ([Panas](https://arxiv.org/pdf/2610.00702)).
+- **Adaptive reads.** Ditto (University of Toronto, arXiv 2026) treats leader reads, quorum leases, Paxos Quorum Reads and related schemes as one family and reconfigures the read quorum at run time as network conditions change; the policy for when to switch is left open ([Panas](https://arxiv.org/pdf/2610.00702)). See [[Local Reads and Read Leases]].
 - **The stack beyond this note:** shared logs ([[Shared Logs]]), [[Diskless Streaming]], and DAG-based BFT ([[Byzantine Fault Tolerance]]) all apply the data-from-order split at larger scale.
 
 ## ***Trade-offs & Open Problems***
@@ -441,3 +441,4 @@ Open problems:
 - [[Queueing Theory for Systems]] — Why the busiest component sets throughput and latency rises near saturation.
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions.
 - [[Network-Ordered Replication]] — Taking ordering off the leader entirely by having a switch sequence requests (NOPaxos, Hydra).
+- [[Local Reads and Read Leases]] — Quorum reads next to leader reads, read leases and Bodega's roster leases.

@@ -16,7 +16,7 @@ sources:
   - https://www.scs.stanford.edu/26wi-cs244c/notes/spanner.txt
   - https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/spanner.pdf
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -222,7 +222,7 @@ Lamport's example of a new leader taking over:
 
 Gaps happen because a leader may have up to $\alpha$ commands in flight at once; if it crashes, some later slots may be chosen while earlier ones aren't. The no-ops let the log be executed in order. In steady state only phase 2 runs, which Lamport calls essentially optimal: client → leader → majority → leader → client.
 
-Reads need care. A leader that answers reads from its own state might have been replaced without knowing. Options are to put reads through the log (a full round), confirm leadership with a majority, or use **leader leases**: acceptors promise not to support another leader for a period, so the leaseholder can read locally. Spanner's leases default to 10 seconds and rely on [[Time and Clocks|TrueTime]] to keep successive leases disjoint ([Spanner paper](https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/spanner.pdf)). See [[Leases and Fencing]].
+Reads need care. A leader that answers reads from its own state might have been replaced without knowing. Options are to put reads through the log (a full round), confirm leadership with a majority, or use **leader leases**: acceptors promise not to support another leader for a period, so the leaseholder can read locally. Spanner's leases default to 10 seconds and rely on [[Time and Clocks|TrueTime]] to keep successive leases disjoint ([Spanner paper](https://www.cs.princeton.edu/courses/archive/fall15/cos518/papers/spanner.pdf)). See [[Leases and Fencing]]. Reads can also skip the leader: quorum reads ask a majority of followers, and read leases let chosen replicas answer locally; see [[Local Reads and Read Leases]].
 
 ### Flexible Paxos
 
@@ -356,3 +356,4 @@ Open problems worth tracking:
 - [[Asynchronous Consensus]] — Ben-Or's randomized consensus and QuePaxa, which keeps a Paxos-like fast path but never waits on a leader timeout.
 - [[One-Round BFT Finality]] — FaB Paxos and Minimmit: the Byzantine version of Fast Paxos's bigger-quorum trade.
 - [[Network-Ordered Replication]] — NOPaxos and its relatives, which skip the Paxos round in the common case by letting a switch order requests.
+- [[Local Reads and Read Leases]] — Paxos Quorum Leases, Paxos Quorum Reads and Bodega's roster leases: reading without the leader.
