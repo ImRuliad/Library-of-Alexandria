@@ -87,12 +87,13 @@ updated: 2026-12-12
 
 [[Byzantine Fault Tolerance]] protocols like PBFT and HotStuff count replicas. That works when an operator decides who the replicas are. In an open system the attacker can create as many nodes as it likes (a Sybil attack), so any threshold on node count is meaningless.
 
-There are three broad answers:
+There are four broad answers:
 
 | Answer | What a vote costs | Example | Vault note |
 |---|---|---|---|
 | Proof of work | Burned energy | Bitcoin | — |
 | Proof of stake | Locked, slashable money | Ethereum, Cosmos, Solana | this note |
+| Proof of space (and time) | Allocated disk, plus a verifiable delay function as a clock | Chia, Spacemesh | [[Proofs of Space and Depth-Robust Graphs]] |
 | Per-node trust | Reputation; each node picks whom to trust | Stellar, XRP Ledger | [[Heterogeneous Quorum Systems]] |
 
 Proof of stake keeps the BFT quorum machinery but changes what is counted. That creates four new problems a datacenter BFT system never faces:
@@ -446,3 +447,4 @@ Open problems:
 - [[Fair Ordering]] — MEV, encrypted mempools, Arbitrum's sequencer auctions and FOCIL inclusion lists.
 - [[Data Availability Sampling]] — Ethereum's PeerDAS: validators sample blob columns and vote only for blocks whose data is available.
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
+- [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
