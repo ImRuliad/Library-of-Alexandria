@@ -294,7 +294,7 @@ The quantizer's BF16 read exists only because the previous op wrote BF16. Fusing
 | Producer | Fused form | Example |
 |---|---|---|
 | GEMM | Epilogue computes block amax from the accumulator tile, writes FP4/FP8 codes and scales | CUTLASS `LinCombBlockScaleFactor` with `SFDVectorSize = 16` and `ElementD = float_e2m1_t` ([CUTLASS](https://docs.nvidia.com/cutlass/4.8.0/media/docs/cpp/blackwell_functionality.html)) |
-| Grouped GEMM (MoE) | Per-row gating, then row and column quantization with scale outputs | cuDNN Grouped GEMM + Quant for FC2 and dFC1 ([cuDNN](https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/gemm_fusions/grouped_gemm_quant.html)); see [[Grouped GEMM and Ragged Batches]] |
+| Grouped GEMM (MoE) | Per-row gating, then row and column quantization with scale outputs | cuDNN Grouped GEMM + Quant for FC2 and dFC1 ([cuDNN](https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/gemm_fusions/grouped_gemm_quant.html)); see [[Grouped GEMM and Ragged Batches]] and [[MXFP8 and NVFP4 in MoE Grouped GEMMs]] |
 | RMSNorm / LayerNorm | Normalize, then quantize the row before writing | TE v2.21's RMSNorm with MXFP8 output "that writes compact or GEMM-swizzled scaling factors directly" ([TE release notes](https://docs.nvidia.com/deeplearning/transformer-engine/release_notes.html)); see [[Numerics of Normalization and Softmax Kernels]] |
 | All-reduce + norm | Reduce, normalize and quantize in one kernel | See [[Fused AllReduce and Norm Kernels for TP Inference]] |
 | Activation (SwiGLU) | Quantize the gated output for the down projection | cuDNN also documents a [GLU + Hadamard + quant grouped-GEMM fusion](https://docs.nvidia.com/cudnn/operations/Matmul/gemm_fusions/grouped_gemm_glu_hadamard_quant.md) |
@@ -421,3 +421,4 @@ Open problems:
 - [[Quantization]] — Model-side methods (PTQ, QAT, rotations).
 - [[Low-Precision Training]] — The recipes these kernels implement.
 - [[Low-Precision Attention]] — FP8 and FP4 attention quantizers.
+- [[MXFP8 and NVFP4 in MoE Grouped GEMMs]] — The same quantizers applied per expert: ragged scale atoms, token padding for wgrad, dispatch in FP8 or NVFP4.

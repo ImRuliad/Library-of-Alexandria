@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/abs/2006.16668
   - https://arxiv.org/pdf/2611.17857
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -493,3 +493,4 @@ Source: [NVLinkOneSided](https://arxiv.org/pdf/2611.13188).
 - [[Symmetric Memory Programming in PyTorch]] — PyTorch's `all_to_all_vdev_2d` dispatch and combine on NVSHMEM or rocSHMEM.
 - [[NCCL Device API and GPU-Initiated Networking]] — GIN puts and signals under DeepEP V2 and NCCL EP dispatch and combine.
 - [[Copy Engines and Zero-SM Collectives]] — Copy-engine AlltoAll and why it suits large, contiguous transfers better than token dispatch.
+- [[MXFP8 and NVFP4 in MoE Grouped GEMMs]] — Dispatch precision, per-expert scale swizzle and fused quantization in the expert GEMMs.

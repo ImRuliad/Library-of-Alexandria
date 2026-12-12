@@ -36,7 +36,7 @@ sources:
   - https://newreleases.io/project/github/NVIDIA/cutlass/release/v2.8.0
   - https://docs.nvidia.com/cutlass/4.6.0/CHANGELOG.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -421,3 +421,4 @@ The common pattern is the same as for MoE: replace a padded dense tensor with pa
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible ragged reductions.
 - [[GPU-Initiated Communication with NVSHMEM]] — Device-side dispatch and combine: DeepEP, PyTorch all_to_all_vdev, Triton-distributed.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Dispatch, expert GEMMs and combine fused into one or two kernels.
+- [[MXFP8 and NVFP4 in MoE Grouped GEMMs]] — Block-scaled grouped GEMMs for MoE: per-expert scale atoms, wgrad blocks along tokens, per-expert NVFP4 global scales.
