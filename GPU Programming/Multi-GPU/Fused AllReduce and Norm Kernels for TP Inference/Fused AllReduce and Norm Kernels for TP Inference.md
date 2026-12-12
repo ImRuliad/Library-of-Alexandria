@@ -464,3 +464,4 @@ Open problems:
 - [[Prefill-Decode Multiplexing on One GPU]] — The decode regime these kernels are tuned for.
 - [[LLM Serving]] — Tensor-parallel inference engines that use these kernels.
 - [[Collective Communication]] — The distributed-systems view of all-reduce algorithms.
+- [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — The quantize step on its own: scale rules, swizzled scale layout and cost per GEMM.

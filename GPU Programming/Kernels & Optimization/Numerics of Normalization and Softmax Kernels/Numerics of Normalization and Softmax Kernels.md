@@ -469,3 +469,4 @@ Open problems:
 - [[Roofline Model and Arithmetic Intensity]] — Why these kernels are memory-bound.
 - [[Floating-Point Semantics]] — IEEE rounding, overflow and the FP16 range.
 - [[Attention State Merging and Cascade Attention]] — Merging softmax states across kernels, and what BF16 intermediates cost.
+- [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — Norm kernels that emit MXFP8 or NVFP4 outputs with swizzled scales.

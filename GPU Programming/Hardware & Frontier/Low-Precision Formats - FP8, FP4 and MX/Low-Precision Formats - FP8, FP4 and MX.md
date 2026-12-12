@@ -30,7 +30,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/boosting-matrix-multiplication-speed-and-flexibility-with-nvidia-cublas-12-9
 created: 2026-11-26
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -169,7 +169,7 @@ The OCP MX rule for the shared scale is $X = 2^{\lfloor \log_2(\max_i |v_i|) \rf
 3. Round to the E2M1 grid {0, 0.5, 1, 1.5, 2, 3, 4, 6}, saturating: 0.6 → 0.5, 2.2 → 2, 6.4 → 6.
 4. Decode ($\times X$): 0.25, 1.0, 3.0.
 
-Errors are 0.05, 0.1 and 0.2: the block maximum was clipped because a power-of-two scale cannot put 3.2 exactly on the grid's top value. NVFP4 sets its scale to about $\max/6$ in E4M3 (here near 0.53), so the maximum lands at or near 6 without a power-of-two jump; this is the accuracy argument for NVFP4's finer scale and smaller block.
+Errors are 0.05, 0.1 and 0.2: the block maximum was clipped because a power-of-two scale cannot put 3.2 exactly on the grid's top value. This floor rule is the OCP v1.0 one; Transformer Engine and the MXFP8 training recipes instead round the scale up so no scaled value exceeds the element format's maximum, trading clipping for slightly coarser steps (rules and kernels in [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]]). NVFP4 sets its scale to about $\max/6$ in E4M3 (here near 0.53), so the maximum lands at or near 6 without a power-of-two jump; this is the accuracy argument for NVFP4's finer scale and smaller block.
 
 ### Inside a Block-Scaled GEMM
 
@@ -185,7 +185,7 @@ flowchart LR
 
 On Blackwell (SM100), the [[Tensor Cores|tensor-core]] instruction family `tcgen05.mma` has block-scaled kinds (for MX FP8/FP6/FP4 and NVFP4) whose scale factors sit in Tensor Memory beside the accumulator; the hardware multiplies each partial product by its A and B block scales before accumulating ([PTX ISA](https://docs.nvidia.com/cuda/parallel-thread-execution/), [CUTLASS tcgen05 guide](https://docs.nvidia.com/cutlass/latest/media/docs/pythonDSL/mma_docs/tcgen05_programming.html)). For the kernel writer this means:
 
-- **Scale layout.** Scales must be stored in the specific interleaved layout the MMA expects, loaded with [[TMA and Asynchronous Copies|TMA]] and copied into Tensor Memory alongside operand tiles.
+- **Scale layout.** Scales must be stored in the specific interleaved layout the MMA expects (the 128×4 tiles in [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]]), loaded with [[TMA and Asynchronous Copies|TMA]] and copied into Tensor Memory alongside operand tiles.
 - **Block size vs. K tile.** The K tile must be a multiple of the scale block (16 or 32), so each MMA step consumes whole blocks.
 - **Epilogue.** The FP32 result usually gets the per-tensor scale, then is re-quantized (computing new block scales) for the next layer, a natural place for [[Kernel Fusion|fusion]].
 
@@ -302,3 +302,4 @@ The OCP published **MX spec v1.1** on Oct 9, 2026 ([OCP v1.1](https://www.openco
 - [[Lossless Compression of LLM Weights and Activations]] — Why BF16 compresses losslessly to about 70% of its size while FP8 gains little and FP4 nothing.
 - [[Rounding-Error Analysis for GPU Kernels]] — Unit roundoffs per format and what they mean for long sums.
 - [[Tensor Core Accumulation Numerics]] — Measured accumulator widths and block sizes per GPU, and the promotion recipe.
+- [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — The kernels that compute block scales, write the 128×4 swizzled layout and quantize both orientations, and what they cost per GEMM.
