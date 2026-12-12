@@ -535,3 +535,4 @@ Open problems worth tracking:
 - [[Asynchronous Consensus]] — Randomized leaderless protocols (Rabia, QuePaxa, DAG-Rider) that terminate without timeouts.
 - [[Network-Ordered Replication]] — Speculative Paxos and NOPaxos: have the data center network order requests so fast paths stop colliding.
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora found 9 safety bugs in an EPaxos implementation, including double execution after a crash.
+- [[Interactive Transactions in Deterministic Databases]] — Why Accord's Cassandra transactions are one declared block rather than an interactive session.

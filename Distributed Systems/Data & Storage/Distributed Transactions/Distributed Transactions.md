@@ -328,3 +328,4 @@ Open problems worth tracking:
 - [[RDMA and Datacenter Transports]] — FaRM's optimistic commit built from one-sided RDMA writes, and FaSST's RPC-based alternative.
 - [[Durable Execution]] — Runtimes that run sagas as ordinary code and guarantee the compensations run after a crash.
 - [[Actor-Oriented Databases]] — 2PL and 2PC adapted to actor state on cloud storage, with early lock release to beat 20 ms storage writes.
+- [[Interactive Transactions in Deterministic Databases]] — Why deterministic designs that skip 2PC can't accept client-driven, multi-round transactions.

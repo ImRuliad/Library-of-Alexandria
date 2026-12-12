@@ -342,3 +342,4 @@ Orleans also offers **event-sourced grains** (`JournaledGrain<TState, TEvent>`),
 - [[CRDTs]] — Conflict-free state for multi-instance actors.
 - [[Locality-Aware Data Placement]] — Where Durable Objects and geo-actors live.
 - [[Stream Processing]] — Actor streams and exactly-once processing.
+- [[Interactive Transactions in Deterministic Databases]] — Snapper's PACT and ACT split next to other hybrids of deterministic and ordinary transactions.

@@ -137,7 +137,7 @@ This is state machine replication applied to a whole database: agree on a log of
 *To lock in a fixed order, the scheduler must know which records each transaction touches before it runs.*
 
 Calvin's single lock-manager thread walks the agreed order and requests every lock a transaction needs, so "transactions [must] declare their full read/write sets in advance" ([Calvin](https://www.cs.princeton.edu/courses/archive/fall19/cos418/papers/calvin.pdf)). That rules out:
-- **Interactive transactions**, where the client reads, thinks and then writes. The whole transaction must be submitted at once, typically as a stored procedure ([Waterloo DSG blog, Jun 2018](https://uwaterloo.ca/data-systems-group/blog/distributed-consistency-scale-spanner-vs-calvin)).
+- **Interactive transactions**, where the client reads, thinks and then writes. The whole transaction must be submitted at once, typically as a stored procedure ([Waterloo DSG blog, Jun 2018](https://uwaterloo.ca/data-systems-group/blog/distributed-consistency-scale-spanner-vs-calvin)); workarounds and hybrids are in [[Interactive Transactions in Deterministic Databases]].
 - **Dependent transactions**, whose keys come from data, like looking up a customer by name in a [[Secondary Indexes|secondary index]]. These need a reconnaissance step ([[#OLLP, Guessing the Keys and Checking Later|OLLP]]).
 
 Later designs relax this. BOHM and Caracal still need write sets ([BOHM](https://arxiv.org/pdf/1412.2324), [Caracal](https://www.eecg.utoronto.ca/~ashvin/publications/caracal.pdf)); Aria and Fauna execute first and need none ([Aria](https://www2.cs.arizona.edu/~caolei/papers/Aria.pdf), [Freels, 2018](https://dev.to/fauna/consistency-without-clocks-the-faunadb-distributed-transaction-protocol-p46)).
@@ -371,7 +371,7 @@ Sources: the papers cited in each section above.
 | Deterministic results that are easy to reason about and test | One slow node slows the cluster, since it can't shed work by aborting |
 
 Open problems worth tracking:
-- **Interactive and dependent transactions.** OLLP, Aria's execute-first approach and Fauna's validation all work around the read and write set requirement, each with an abort or restart cost. Deterministic designs that support ORMs and client-driven transactions remain open ([Ren, Thomson, Abadi, 2014](https://vldb.org/pvldb/vol7/p821-ren.pdf); [Mao et al., 2026](https://arxiv.org/html/2611.05882)).
+- **Interactive and dependent transactions.** OLLP, Aria's execute-first approach and Fauna's validation all work around the read and write set requirement, each with an abort or restart cost. Deterministic designs that support ORMs and client-driven transactions remain open; [[Interactive Transactions in Deterministic Databases]] covers the workarounds, hybrids such as HDCC and real-app measurements ([Ren, Thomson, Abadi, 2014](https://vldb.org/pvldb/vol7/p821-ren.pdf); [Mao et al., 2026](https://arxiv.org/html/2611.05882)).
 - **Stragglers.** A slow node or a long stall holds up every later transaction that touches it, with no way to abort around it ([Ren, Thomson, Abadi, 2014](https://vldb.org/pvldb/vol7/p821-ren.pdf)). This is a deterministic version of [[Gray and Fail-Slow Failures|fail-slow behavior]].
 - **Latency.** Batching and a pre-execution ordering round often doubled latency in the 2014 study, and read-only transactions in Calvin go through the log too, where Spanner can serve them without Paxos ([Waterloo DSG blog, Jun 2018](https://uwaterloo.ca/data-systems-group/blog/distributed-consistency-scale-spanner-vs-calvin); see [[CAP and PACELC]]).
 - **Global log vs per-key order.** A global sequencer makes unrelated transactions wait on each other and pay a global round; per-conflict ordering (Janus, Accord) avoids that but needs larger fast quorums and careful recovery ([[Leaderless Consensus]]).
@@ -431,3 +431,4 @@ Open problems worth tracking:
 - [[Parallel State Machine Replication]] — The same idea inside one replica: running an agreed log on many cores.
 - [[Actor-Oriented Databases]] — Snapper brings pre-declared, abort-free deterministic transactions to Orleans actors.
 - [[Logging in Main-Memory Databases]] — Command logging: recovering a single in-memory database by replaying transaction inputs, and its cost at replay time.
+- [[Interactive Transactions in Deterministic Databases]] — Why client-driven transactions don't fit, and the one-shot interfaces, predictors and hybrid engines that work around it.
