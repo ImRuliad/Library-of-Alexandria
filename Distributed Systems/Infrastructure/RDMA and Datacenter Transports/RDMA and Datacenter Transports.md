@@ -368,6 +368,7 @@ Sources: [SRD, IEEE Micro 2020](https://saeed.github.io/CS8803_DNS_Spring2025/as
 - [[Distributed Transactions]] — FaRM's optimistic commit in the wider family of commit protocols.
 - [[Raft]] — Replicated in 5.5 µs over eRPC.
 - [[Paxos]] — The protocol Mu runs over RDMA writes.
+- [[Synchronous Datacenter Replication]] — Lock-step replication rounds over RDMA and FPGA SmartNICs; Chora v2 benchmarks against Mu.
 - [[Leases and Fencing]] — FaRM's leases and precise membership; Mu's permission-based fencing.
 - [[Coordination Services]] — ZooKeeper holds FaRM's configuration.
 - [[Tail Latency and Hedging]] — Microsecond fabrics and their tails.

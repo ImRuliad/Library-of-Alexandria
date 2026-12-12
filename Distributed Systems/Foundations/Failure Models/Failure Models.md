@@ -340,4 +340,5 @@ Open problems worth tracking:
 - [[Accountability and BFT Forensics]] — Commission faults leave signed evidence and omissions do not, which decides what can be proven after a Byzantine safety violation.
 - [[Hybrid Fault Models]] — Counting crash, Byzantine and alive-but-corrupt faults separately: $3f + 2c + 1$, UpRight, XFT and the 2026 fast-finality bounds.
 - [[Health Checking and Capacity Floors]] — Health checks as practical failure detectors, and floors for when they are wrong.
+- [[Synchronous Datacenter Replication]] — Research systems that build replication on the synchronous model inside a data center, and what they do when the bound breaks.
 - [[Crash Consistency]] — Amnesia in practice: nodes that restart having lost unsynced votes or log entries, and protocol-aware recovery.

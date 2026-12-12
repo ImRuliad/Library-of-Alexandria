@@ -433,7 +433,7 @@ My reading: the lasting contribution is the decomposition, ordering in one place
 - [[Clock Synchronization]] — The loose sync Hydra and 1Pipe depend on.
 - [[Shared Logs]] — Another design that separates sequencing from storage.
 - [[Wide-Area Consensus]] — Where network ordering doesn't reach.
-- [[Synchronous Datacenter Replication]] — Planned: Chora and SSR, synchronous rounds inside a data center.
+- [[Synchronous Datacenter Replication]] — Chora, Watchmaker and SSR: lock-step rounds inside a data center instead of an ordering switch.
 - [[Fair Ordering]] — Planned: who goes first when a sequencer or clock decides.
 - [[SmartNIC and DPU Offload]] — Planned: where programmable networking hardware went after Tofino.
 - [[RDMA and Datacenter Transports]] — The other way to cut microseconds from replication.

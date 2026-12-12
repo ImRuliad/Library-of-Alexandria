@@ -456,6 +456,7 @@ Open problems worth tracking:
 - [[Clock Synchronization]] — How NTP, PTP and cloud time services produce the clocks and error bounds used here.
 - [[PTP in Practice]] — How a PTP deployment builds the window of uncertainty: grandmasters, holdover and the error budget.
 - [[Clock-Assisted Consensus]] — Clocks used only for speed: deadline-ordered multicast and future timestamps, with a safe fallback when clocks are wrong.
+- [[Synchronous Datacenter Replication]] — Lamport's "using time instead of timeout" revived: replication in microsecond lock-step rounds.
 - [[2. Design Overview|GFS: Design Overview]] — GFS's master grants chunk leases, a time-based mechanism.
 - [[Stream Processing]] — Event time versus processing time, watermarks, and Chandy-Lamport-style snapshots of running dataflows.
 - [[MVCC and Version Garbage Collection]] — Timestamps as version stamps, and why a time cap makes GC a local decision in Aurora DSQL.
