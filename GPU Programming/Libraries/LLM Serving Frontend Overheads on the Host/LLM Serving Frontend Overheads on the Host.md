@@ -442,3 +442,4 @@ Open problems:
 - [[CPU Scheduling]] — Pinning, isolation and context switches behind PinTok.
 - [[NUMA]] — Why adding cores across sockets can make TTFT worse.
 - [[Tail Latency and Hedging]] — Why host jitter shows up first in P99.
+- [[Speculative Decoding Kernels and Verification]] — Ragged acceptance and the host syncs it can force.

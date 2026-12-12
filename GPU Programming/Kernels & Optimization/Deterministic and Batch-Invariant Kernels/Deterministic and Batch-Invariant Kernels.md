@@ -438,3 +438,4 @@ Open problems:
 - [[Determinism in ML Compilers]] — The compiler side: TorchInductor and XLA choices that break determinism, and the modes that pin them.
 - [[Tensor Core Accumulation Numerics]] — Summation order and rounding inside one MMA instruction.
 - [[Numerics of Normalization and Softmax Kernels]] — How norm and softmax kernels split and merge row statistics, and the rounding biases that follow.
+- [[Speculative Decoding Kernels and Verification]] — The draft-verify kernels whose batch shapes change logits.

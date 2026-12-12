@@ -466,3 +466,4 @@ Open problems:
 - [[Quantization]] — Low-precision targets and drafters are routinely combined with speculation in serving.
 - [[Multi-Token Prediction]] — The training objective behind built-in MTP drafters: designs, quality gains, and why DeepSeek-V4.1-Flash dropped it for DSpark.
 - [[Attention Sinks and Gated Attention]] — EAGLE 3.1 traces EAGLE-3's deep-draft failures to attention drifting off sink tokens.
+- [[Speculative Decoding Kernels and Verification]] — The GPU side: tree attention masks, rejection-sampling kernels, state rollback and ragged acceptance.

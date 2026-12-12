@@ -404,3 +404,4 @@ Sources are the papers linked above. Baselines, models and SLOs differ between p
 - [[Speculative Decoding]] — A decode style the current schedulers do not yet handle.
 - [[Disaggregated Systems]] and [[KV Cache Serving as a Distributed Cache]] — The cluster-scale side of the same trade.
 - [[Benchmarking GPU Kernels Correctly]] — Why cross-paper speedups disagree.
+- [[Speculative Decoding Kernels and Verification]] — What a verify step does on the GPU and why its length varies.

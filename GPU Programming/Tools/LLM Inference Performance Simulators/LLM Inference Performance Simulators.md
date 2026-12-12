@@ -425,3 +425,4 @@ Note that the large errors attributed to other tools in the table come from a co
 - [[GPU Cluster Infrastructure]] — The clusters whose sizing these tools inform.
 - [[LLM Serving Frontend Overheads on the Host]] — The host stages (tokenization, scheduling, detokenization) that make TTFT hard to simulate.
 - [[CUDA API Interception and Virtual GPUs]] — How emulators like Revati, Maya and Phantora fake devices, memory and time.
+- [[Speculative Decoding Kernels and Verification]] — Why per-request acceptance makes step shapes and times hard to predict.

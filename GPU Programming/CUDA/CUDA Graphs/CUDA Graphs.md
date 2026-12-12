@@ -337,3 +337,4 @@ Open problems:
 - [[LLM Serving Frontend Overheads on the Host]] — The rest of the per-step host work in LLM serving that graphs alone don't remove.
 - [[GPU-Resident Control Loops]] — A WHILE node that never ends: graphs as CPU-free control loops.
 - [[Kernel Launch Internals and Launch Overhead]] — The per-launch driver and GPU work that graphs pay once.
+- [[Speculative Decoding Kernels and Verification]] — How engines capture draft, verify and sample in one graph despite ragged acceptance.

@@ -413,3 +413,4 @@ Open problems:
 - [[Multi-Token Prediction]] — MTP drafters used with guided decoding.
 - [[LLM Serving]] — The schedulers that host this overlap.
 - [[Lexing and Parsing]] — Automata theory behind the grammars.
+- [[Speculative Decoding Kernels and Verification]] — The verify step and sampling kernels that grammar masks plug into.

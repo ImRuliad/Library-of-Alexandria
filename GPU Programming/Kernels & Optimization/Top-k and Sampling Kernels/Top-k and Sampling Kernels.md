@@ -476,3 +476,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — The wider determinism picture: batch-invariant logits, seeded sampling and library contracts.
 - [[Grammar-Constrained Decoding Kernels]] — The bitmask kernel that sets illegal logits to -inf right before sampling.
 - [[Numerics of Normalization and Softmax Kernels]] — Safe and online softmax over the vocabulary, and softmax collapse in gradients.
+- [[Speculative Decoding Kernels and Verification]] — Rejection-sampling kernels that reuse the exponential race for recovered tokens.

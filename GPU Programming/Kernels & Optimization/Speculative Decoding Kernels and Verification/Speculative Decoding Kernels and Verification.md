@@ -424,7 +424,9 @@ Open problems:
 - [AdaTree](https://arxiv.org/pdf/2611.38572): Cha, Lee, Sim (SNU), 2026. Serving-aware tree sizing.
 - [Frontier](https://arxiv.org/html/2605.21312v2): CUHK, 2026. Simulator errors for speculative serving.
 
-## Related Notes
+## ***Related Notes***
+---
+*The algorithm lives in the AI & ML area; the neighbouring GPU notes cover the sampling, attention, graph and scheduling pieces this note builds on.*
 
 - [[Speculative Decoding]] — The algorithm, drafter families and serving results; this note covers the kernels underneath.
 - [[Multi-Token Prediction]] — The training objective behind built-in MTP drafters.
