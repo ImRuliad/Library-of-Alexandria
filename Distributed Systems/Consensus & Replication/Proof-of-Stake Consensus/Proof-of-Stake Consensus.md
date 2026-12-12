@@ -93,7 +93,7 @@ There are four broad answers:
 |---|---|---|---|
 | Proof of work | Burned energy | Bitcoin | — |
 | Proof of stake | Locked, slashable money | Ethereum, Cosmos, Solana | this note |
-| Proof of space (and time) | Allocated disk, plus a verifiable delay function as a clock | Chia, Spacemesh | [[Proofs of Space and Depth-Robust Graphs]] |
+| Proof of space (and time) | Allocated disk, plus a verifiable delay function as a clock ([[Verifiable Delay Functions and Randomness Beacons]]) | Chia, Spacemesh | [[Proofs of Space and Depth-Robust Graphs]] |
 | Per-node trust | Reputation; each node picks whom to trust | Stellar, XRP Ledger | [[Heterogeneous Quorum Systems]] |
 
 Proof of stake keeps the BFT quorum machinery but changes what is counted. That creates four new problems a datacenter BFT system never faces:
@@ -298,7 +298,7 @@ $$
 - Every active validator is in exactly one committee per epoch; committees vote once and disband.
 - Up to 64 committees per slot, 32 slots per epoch, so the whole set votes once every 6.4 minutes.
 - Target committee size is 128. Analysis showed 109 members suffice for a $2^{-40}$ capture risk; 128 is the next power of two.
-- Membership is fixed at the start of the epoch by the active set and a RANDAO seed from the start of the previous epoch.
+- Membership is fixed at the start of the epoch by the active set and a RANDAO seed from the start of the previous epoch. How RANDAO is mixed, and how much a proposer holding the last slots of an epoch can bias it, is in [[Verifiable Delay Functions and Randomness Beacons]].
 - A separate sync committee serves light clients and lasts 256 epochs (a little over 27 hours).
 
 Committees spread *messages*, not *weight*: FFG justification still needs two thirds of total stake, summed across all of an epoch's committees. The light-client sync committee is the one place where a small sample really stands in for the whole.
@@ -449,3 +449,4 @@ Open problems:
 - [[Data Availability Sampling]] — Ethereum's PeerDAS: validators sample blob columns and vote only for blocks whose data is available.
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
+- [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.

@@ -401,3 +401,4 @@ The design point: pay nothing extra in the common case, and fall back to asynchr
 - [[Flexible Quorums]] — quorum intersection, the counting argument behind every safety proof here.
 - [[Deterministic Simulation Testing]] — how randomized protocols get tested reproducibly.
 - [[Proofs of Storage and Retrievability]] — why deadline-based storage challenges break without a delay bound, and Walrus's asynchronous challenge.
+- [[Verifiable Delay Functions and Randomness Beacons]] — threshold BLS beacons like drand, which produce the same kind of unpredictable common coin as a public service.

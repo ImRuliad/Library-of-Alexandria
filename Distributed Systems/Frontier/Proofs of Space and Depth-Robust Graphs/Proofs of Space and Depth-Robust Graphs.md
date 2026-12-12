@@ -193,7 +193,7 @@ $$
 
 and a (deliberately strange) rule exists that needs forks of at least $\varphi \rho / \varepsilon$. *In plain English:* finality depth can't be bounded by space alone; the authors conclude an extra primitive such as a VDF seems necessary.
 
-A **verifiable delay function** "requires a specified number of sequential steps to evaluate, yet produces a unique output that can be efficiently and publicly verified" ([Boneh, Bonneau, Bünz, Fisch, CRYPTO 2018](https://crypto.stanford.edu/~dabo/abstracts/VDF.html)). The canonical form is $t$ repeated squarings, $y = x^{2^t}$, in a group of unknown order; parallel hardware can't skip squarings without the group's order ([Chia green paper appendix](https://docs.chia.net/green-paper-appendix)). It is a clock nobody can run faster by spending more, which is what a space-based chain is missing.
+A **verifiable delay function** "requires a specified number of sequential steps to evaluate, yet produces a unique output that can be efficiently and publicly verified" ([Boneh, Bonneau, Bünz, Fisch, CRYPTO 2018](https://crypto.stanford.edu/~dabo/abstracts/VDF.html)). The canonical form is $t$ repeated squarings, $y = x^{2^t}$, in a group of unknown order; parallel hardware can't skip squarings without the group's order ([Chia green paper appendix](https://docs.chia.net/green-paper-appendix)). It is a clock nobody can run faster by spending more, which is what a space-based chain is missing. The proofs, the choice of group and the hardware race are in [[Verifiable Delay Functions and Randomness Beacons]].
 
 ## ***How We Got Here***
 
@@ -410,6 +410,6 @@ Open problems:
 - [[Proof-of-Stake Consensus]]: the other non-energy Sybil defense, and the "nothing at stake" problem space shares.
 - [[Byzantine Fault Tolerance]]: the threat model once membership is open.
 - [[Failure Models]] and [[Time and Clocks]]: why a protocol needs a notion of elapsed time, which VDFs and PoET provide.
-- Planned: [[Verifiable Delay Functions and Randomness Beacons]], the clock half of proof of space and time.
+- [[Verifiable Delay Functions and Randomness Beacons]]: the clock half of proof of space and time; Pietrzak and Wesolowski proofs, RSA vs class groups, and VDF-free beacons.
 - [[Erasure Code Commitments]] and [[Data Availability Sampling]]: the other half of blockchain storage, proving data was published rather than that disk was spent.
 - [[Disk and File Encryption]]: Argon2, a memory-hard function built on the same pebbling ideas.
