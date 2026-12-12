@@ -226,7 +226,7 @@ $$
 
 Small $R$ is the usual compromise. The MLQMC paper used $R = 8$, calling it "rather aggressive in comparison to existing literature", and cites L'Ecuyer et al. for coverage failures only at $R = 5$ ([Sorokin et al. 2025](https://arxiv.org/html/2510.24604v1)). In L'Ecuyer et al.'s 2,400 tasks (95% nominal, failure below 92.7%), Student-$t$'s 15 lowest coverages all occurred at $R = 5$ ([L'Ecuyer et al. 2023](https://www.informs-sim.org/wsc23papers/037.pdf)).
 
-On a GPU, replicates are easy to parallelize: an $R \times n$ grid of points, one scramble per row, and a segmented [[Parallel Reduction and Scan|reduction]] per row. That convenience is real, but it does not pay back the $R^{a-1/2}$ accuracy loss when $f$ is expensive.
+On a GPU, replicates are easy to parallelize: an $R \times n$ grid of points, one scramble per row, and a [[Segmented Reductions and Sorts on GPUs|segmented reduction]] per row. That convenience is real, but it does not pay back the $R^{a-1/2}$ accuracy loss when $f$ is expensive.
 
 ### A Coverage Check
 
@@ -346,3 +346,4 @@ Open problems the sources raise: why lattice error bars fail on some problems an
 - [[RQMC Error Estimation and Confidence Intervals]] — Planned: replicate counts, Student-$t$ vs bootstrap-$t$, GPU replicate batching.
 - [[Randomized Lattice Rules Without CBC]] — Planned: randomized lattice constructions.
 - [[Monte Carlo Option Pricing on GPUs]] — Planned: the Asian and lookback options used as test problems.
+- [[Segmented Reductions and Sorts on GPUs]] — Per-replicate statistics as fixed-size segmented reductions.

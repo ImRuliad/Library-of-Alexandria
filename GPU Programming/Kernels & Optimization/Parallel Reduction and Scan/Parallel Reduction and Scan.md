@@ -41,7 +41,7 @@ sources:
   - https://arxiv.org/abs/1805.02867
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -107,7 +107,7 @@ For an associative operator $\oplus$ (add, max, min, bitwise and/or) with identi
 | Inclusive scan | $y_i = x_0 \oplus \dots \oplus x_i$ | `[3 4 11 11 15 16 22 25]` |
 | Exclusive scan | $y_i = I \oplus x_0 \oplus \dots \oplus x_{i-1}$ | `[0 3 4 11 11 15 16 22]` |
 
-Blelloch calls scan "a vector all-prefix-sums operation" and lists what it enables: radix sort, quicksort, deleting marked elements (stream compaction), processor allocation, lexical analysis, recurrences, polynomial evaluation and more ([Blelloch 1990](http://www.cs.cmu.edu/~guyb/papers/Ble93.pdf)). *Segmented* scan restarts the running total at flagged boundaries, which lets one launch scan many variable-length lists at once ([Sengupta et al. 2007](https://www.eecis.udel.edu/~cavazos//cisc879/papers/ScanPrimitives.pdf)).
+Blelloch calls scan "a vector all-prefix-sums operation" and lists what it enables: radix sort, quicksort, deleting marked elements (stream compaction), processor allocation, lexical analysis, recurrences, polynomial evaluation and more ([Blelloch 1990](http://www.cs.cmu.edu/~guyb/papers/Ble93.pdf)). *Segmented* scan restarts the running total at flagged boundaries, which lets one launch scan many variable-length lists at once ([Sengupta et al. 2007](https://www.eecis.udel.edu/~cavazos//cisc879/papers/ScanPrimitives.pdf); full note: [[Segmented Reductions and Sorts on GPUs]]).
 
 Only associativity is required, not commutativity. That matters for operators like "take the later of two (value, timestamp) pairs".
 
@@ -468,3 +468,4 @@ Open problems:
 - [[Krylov Solvers on GPUs]] — Dot products as the global synchronization in every CG and GMRES iteration, and how pipelining hides them.
 - [[GPU CSV and JSON Parsing]] — Scans over composed state-transition vectors and stack depths.
 - [[Numerics of Normalization and Softmax Kernels]] — Welford/Chan variance merges and online-softmax (max, sum) pairs as reduction operators.
+- [[Segmented Reductions and Sorts on GPUs]] — Segmented scan, reduce and sort: who owns each segment when lengths vary.

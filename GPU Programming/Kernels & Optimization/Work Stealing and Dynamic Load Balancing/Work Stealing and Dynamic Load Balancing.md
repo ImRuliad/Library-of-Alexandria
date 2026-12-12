@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -461,3 +461,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[GPU-Resident Task Schedulers]] — Dependency-driven task DAGs on the device: trigger-ready queues, joins and event tensors.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring itself, one of the Atos workloads.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Quicksort, tree builds, adaptive integration and AMR: the main sources of generated work.
+- [[Segmented Reductions and Sorts on GPUs]] — Binning and merge path applied to segmented reductions and sorts.

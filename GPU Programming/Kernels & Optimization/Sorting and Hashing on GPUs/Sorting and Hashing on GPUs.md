@@ -51,7 +51,7 @@ sources:
   - https://github.com/nvidia/cccl
   - https://insidehpc.com/2022/03/omnisci-rebrands-as-heavy-ai/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -246,7 +246,7 @@ On Fermi the paper reported about 10× the speed of Thrust's merge at the time (
 
 ### Segmented Sort and Top-K
 
-Many workloads sort many independent lists at once: each row of a sparse matrix, each query's candidates, each group in a group-by. CUB offers two tools ([CUB DeviceSegmentedSort](https://nvidia.github.io/cccl/unstable/cub/api/structcub_1_1DeviceSegmentedSort.html)):
+Many workloads sort many independent lists at once: each row of a sparse matrix, each query's candidates, each group in a group-by (full note: [[Segmented Reductions and Sorts on GPUs]]). CUB offers two tools ([CUB DeviceSegmentedSort](https://nvidia.github.io/cccl/unstable/cub/api/structcub_1_1DeviceSegmentedSort.html)):
 
 | API | Best for | How |
 |---|---|---|
@@ -487,3 +487,4 @@ Open problems:
 - [[Dynamic and Streaming Graphs on GPUs]] — One slab hash per vertex as a dynamic adjacency list, and radix-sorted update batches.
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — HierarchicalKV and zero-collision hash tables as recommender embedding storage; deduplicating IDs before sparse updates.
 - [[Recursive and Adaptive Algorithms on GPUs]] — GPU-Quicksort's breadth-then-depth design and Morton-sorted tree construction.
+- [[Segmented Reductions and Sorts on GPUs]] — Segmented sort and reduce in depth: size groups, binning, merge path and CUB semantics.
