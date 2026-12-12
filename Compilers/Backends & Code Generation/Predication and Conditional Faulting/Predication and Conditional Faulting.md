@@ -494,3 +494,4 @@ LLVM's own comment lists the remaining gap: "We will need to support speculative
 - [[LLVM]] — Where most of the passes and intrinsics described here live.
 - [[Control-Flow Structurization]] — Exec masks on GPUs and the structure they need.
 - [[Worst-Case Execution Time Analysis]] — Single-path code: predication used so every input takes the same path and timing is easy to bound.
+- [[Single-Path Code and Time-Predictable Compilation]] — The whole-program version: every branch if-converted, every loop run to its bound, on the fully predicated Patmos processor.

@@ -462,6 +462,7 @@ flowchart LR
 - [[Microarchitectural Performance Models]] — Variable-latency dividers and why Zkt excludes them.
 - [[CPU Microbenchmarking and Instruction Tables]] — Measuring which instructions have data-dependent latency.
 - [[Correctly Rounded Math Libraries]] — Another place worst-case, not average, timing matters.
+- [[Single-Path Code and Time-Predictable Compilation]] — The real-time twin: one path for every input rather than every secret, with Constantine's control- and data-flow linearization compared.
 - [[WebAssembly]] — CT-Wasm's secret types.
 - [[Software Fault Isolation]] — Confidentiality sandboxing, where timing channels are the gap.
 - [[Linking and LTO]] — Cross-module inlining exposes masks to more optimization.

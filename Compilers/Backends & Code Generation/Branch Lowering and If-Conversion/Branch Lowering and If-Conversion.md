@@ -570,3 +570,4 @@ Branch-free selects also appear in Spectre defences: masking an index with the r
 - [[Control-Flow Structurization]] — GPU branches lowered to nested exec-mask regions.
 - [[Pattern Matching Compilation]] — Where many `switch` statements come from: `match` on tags lowers to one `switchInt` per tested field.
 - [[Static Branch Prediction]] — The heuristics behind unprofiled branch weights, and how GCC and Clang weigh the same hint differently.
+- [[Single-Path Code and Time-Predictable Compilation]] — If-conversion with no cost model: every input-dependent branch converted so timing is the same for every input.
