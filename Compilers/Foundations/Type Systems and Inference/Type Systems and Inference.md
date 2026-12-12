@@ -51,7 +51,7 @@ sources:
   - https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048
   - https://www.infoq.com/news/2026/09/swift-6-4-released/
 created: 2026-11-26
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -496,3 +496,4 @@ Open problems:
 - [[Opaque Result Types and Type Erasure]] — Existential quantification in practice: Swift `some`/`any` and Rust `impl Trait`/`dyn`.
 - [[Trait Solving]] — How rustc, GHC and Swift prove trait and class constraints, cycles and coinduction included.
 - [[Naming Opaque Types]] — Named existentials with inferred representations: TAIT, ATPIT and defining scopes.
+- [[ML Module Systems and Abstract Types]] — The module layer on top of Hindley-Milner: signatures, abstract types, applicative and generative functors, F-ing modules.

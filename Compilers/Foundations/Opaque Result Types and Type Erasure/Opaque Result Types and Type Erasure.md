@@ -534,3 +534,4 @@ The `impl` version inlines `filter` and the range into one loop that LLVM can un
 - [[Trait Solving]] — How rustc proves trait bounds, and why the new solver's opaque-type handling changed recursive `impl Trait`.
 - [[Naming Opaque Types]] — Giving an opaque type a name: Rust TAIT and ATPIT, defining uses, and Swift's associated-type side door.
 - [[Auto Trait Leakage]] — Why Rust's `impl Trait` reveals `Send` and `Sync` from the hidden type while `some P` and `dyn Trait` don't.
+- [[ML Module Systems and Abstract Types]] — Signatures, sealing and functors: abstract types as named existentials, and first-class modules as the ML counterpart of `any`/`dyn`.

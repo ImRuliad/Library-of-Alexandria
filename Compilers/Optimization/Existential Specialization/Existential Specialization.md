@@ -41,7 +41,7 @@ sources:
   - https://learn.microsoft.com/en-gb/dotnet/core/whats-new/dotnet-9/runtime
   - https://learn.microsoft.com/en-us/dotnet/core/whats-new/dotnet-10/runtime
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -495,6 +495,7 @@ func main() { println(local(3), Total(Sq{2})) }
 - [[Escape Analysis]] — Removing the box's allocation once nothing else uses it.
 - [[Inline Caches and Code Patching]] — The run-time version of guessing the receiver's type.
 - [[Profile-Guided Optimization]] — Where Go's and LLVM's guarded devirtualization gets its type profiles.
+- [[ML Module Systems and Abstract Types]] — OCaml first-class modules and functors: packed modules are records of closures, and flambda inlining or MLton defunctorization removes the indirection.
 - [[Closure Conversion and Defunctionalization]] — Closures behind `std::function` and `dyn Fn`, and defunctionalization as the closed-world alternative.
 - [[Algebraic Data Type Representation]] — An enum of known cases instead of a trait object.
 - [[Linking and LTO]] — Seeing across modules so the pack and the open can meet.

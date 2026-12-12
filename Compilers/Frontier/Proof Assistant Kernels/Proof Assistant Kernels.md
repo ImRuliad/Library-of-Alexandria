@@ -34,7 +34,7 @@ sources:
   - https://openwall.com/lists/oss-security/2026/10/26/8
   - https://www.mankier.com/1/rocqchk
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -96,7 +96,7 @@ The pressure changed in 2025 to 2026. AI provers produce most new Lean proofs (s
 ### The LCF Approach: Theorems as an Abstract Type
 *Milner's idea was to let the host language's type system guarantee that every theorem came from inference rules, so proofs never need to be stored.*
 
-The LCF approach means "implementing the inference rules of a logical calculus within a *proof kernel*", and Milner's insight was that abstract types make stored proofs unnecessary: "anything of type thm had definitely been created exclusively by the application of inference rules", and "ML's type checker was our guarantee" ([Paulson, Nipkow & Wenzel, *From LCF to Isabelle/HOL*](https://arxiv.org/pdf/1907.02836)). Milner built the original LCF at Stanford in 1972 and designed ML as its metalanguage ([Gordon, *From LCF to HOL*](https://www.cl.cam.ac.uk/~mjcg/papers/HolHistory.html)).
+The LCF approach means "implementing the inference rules of a logical calculus within a *proof kernel*", and Milner's insight was that [[ML Module Systems and Abstract Types|abstract types]] make stored proofs unnecessary: "anything of type thm had definitely been created exclusively by the application of inference rules", and "ML's type checker was our guarantee" ([Paulson, Nipkow & Wenzel, *From LCF to Isabelle/HOL*](https://arxiv.org/pdf/1907.02836)). Milner built the original LCF at Stanford in 1972 and designed ML as its metalanguage ([Gordon, *From LCF to HOL*](https://www.cl.cam.ac.uk/~mjcg/papers/HolHistory.html)).
 
 Everything a user writes (tactics, decision procedures, whole libraries) is ordinary ML code that can only produce a `thm` by calling kernel functions. A buggy tactic can fail or loop, but it cannot forge a theorem. HOL Light, HOL4, Isabelle and ProofPower are all built this way; the cost is that there is no proof object to hand to another checker afterwards.
 
@@ -328,4 +328,5 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[RL for Reasoning]] — The AI provers that now produce most proofs the kernels check.
 - [[Mechanized Language Specifications]] — Language specs mechanized in Rocq, Isabelle and Lean (WasmCert, SpecTec's prover backends, Sail), which rely on these kernels.
 - [[Autoformalization]] — How statements get written, and why the kernel cannot tell whether they are the right ones.
+- [[ML Module Systems and Abstract Types]] — Sealing and abstract types, the language feature the LCF `thm` type relies on.
 - [[Normalization by Evaluation]] — The evaluate-then-read-back algorithm behind `vm_compute`, `native_compute` and NbE-based checkers like McTT.

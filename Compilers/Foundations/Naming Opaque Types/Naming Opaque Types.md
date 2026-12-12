@@ -128,7 +128,7 @@ The third need is sameness. Two functions in a library may return the same hidde
 
 *The theory is old: abstract types are existential types, and ML modules have named them since the 1980s. What's new in Rust and Swift is that the hidden type is inferred rather than written.*
 
-Mitchell and Plotkin showed that an abstract data type is a value of existential type, $\exists t.\,\tau(t)$: a package of a hidden representation $t$ and operations typed against it ([Mitchell, Plotkin, TOPLAS 1988](https://homepages.inf.ed.ac.uk/gdp/publications/Abstract_existential.pdf)). In plain English: "there is some type $t$, and here is what you can do with it". ML module systems make that package nameable. OCaml's manual restricts a queue module with a signature in which `type 'a queue` is "now an abstract type", so outside code sees the name but not the list underneath ([OCaml manual, ch. 2](https://ocaml.org/manual/moduleexamples.html)).
+Mitchell and Plotkin showed that an abstract data type is a value of existential type, $\exists t.\,\tau(t)$: a package of a hidden representation $t$ and operations typed against it ([Mitchell, Plotkin, TOPLAS 1988](https://homepages.inf.ed.ac.uk/gdp/publications/Abstract_existential.pdf)). In plain English: "there is some type $t$, and here is what you can do with it". [[ML Module Systems and Abstract Types|ML module systems]] make that package nameable. OCaml's manual restricts a queue module with a signature in which `type 'a queue` is "now an abstract type", so outside code sees the name but not the list underneath ([OCaml manual, ch. 2](https://ocaml.org/manual/moduleexamples.html)).
 
 Rust's named opaque types have the same three parts, but the representation is never written by hand:
 
@@ -498,3 +498,4 @@ Quotes in the first rows are from the [defining scope design note](https://hackm
 - [[Unsized Return Values and In-Place Initialization]]: returning values whose size, not just name, only the callee knows.
 - [[Existential Specialization]]: removing the boxes you'd otherwise use instead of a named opaque type.
 - [[Auto Trait Leakage]]: why `Send` sees through opaque types, the query cycles it causes, and how Swift and OxCaml avoid it.
+- [[ML Module Systems and Abstract Types]]: the named existentials TAIT descends from, with representations written by hand and sealed by signatures.
