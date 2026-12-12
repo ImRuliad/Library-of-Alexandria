@@ -92,7 +92,7 @@ Steps 1, 2 and 4 run on CPU threads that Linux can delay, and step 3 goes throug
 | Same pipeline, software processing only | Average 0.96 ms, max 2.60 ms, jitter 1.70 ms | [NVIDIA sensor paper](https://arxiv.org/pdf/2610.13809) |
 | Inference loops under host contention (RTX A6000, PREEMPT_RT) | Jitter 1.05 to 2.15 ms across four models | [NVIDIA sensor paper](https://arxiv.org/pdf/2610.13809) |
 
-Blink's authors report that core pinning and cache partitioning (Intel CAT) did not remove the host-side jitter, and the NVIDIA paper says PREEMPT_RT, kernel bypass and core isolation reduce it without removing it. Both conclude the fix is to take the CPU off the per-iteration path entirely.
+Blink's authors report that core pinning and [[Cache Partitioning and Memory Bandwidth Regulation|cache partitioning (Intel CAT)]] did not remove the host-side jitter, and the NVIDIA paper says PREEMPT_RT, kernel bypass and core isolation reduce it without removing it. Both conclude the fix is to take the CPU off the per-iteration path entirely.
 
 ## ***Foundations***
 ---

@@ -325,7 +325,7 @@ Blink (Siavashi, Scazzariello, Maguire, Kostić and Chiesa, KTH and RISE, Apr 20
 
 - **SmartNIC frontend.** The DPU's Arm cores receive requests, tokenize, find a free ring-buffer slot, and write the prompt straight into GPU memory with one-sided RDMA; they read generated tokens back, detokenize and stream ([[GPUDirect RDMA and Storage]]).
 - **GPU control plane.** Continuous batching, iteration-level scheduling and paged KV-cache management run in persistent CUDA kernels, "without per-token host interaction" ([[Persistent Kernels and Stream-K]], [[GPU-Resident Task Schedulers]]). The DPU's few cores could not keep up with per-iteration scheduling, which is why scheduling moved to the GPU rather than the NIC.
-- **Results.** Against TensorRT-LLM, vLLM and SGLang: up to 8.47× lower pre-saturation P99 TTFT, 3.40× lower P99 TPOT and 2.1× decode throughput in isolation; under CPU interference Blink stayed within experimental variance while baselines degraded by one to two orders of magnitude. Huge pages, core pinning and Intel CAT cache partitioning did not restore the baselines' tail latency.
+- **Results.** Against TensorRT-LLM, vLLM and SGLang: up to 8.47× lower pre-saturation P99 TTFT, 3.40× lower P99 TPOT and 2.1× decode throughput in isolation; under CPU interference Blink stayed within experimental variance while baselines degraded by one to two orders of magnitude. Huge pages, core pinning and [[Cache Partitioning and Memory Bandwidth Regulation|Intel CAT cache partitioning]] did not restore the baselines' tail latency.
 
 The mechanics of keeping a serving loop on the device (persistent schedulers, device graph launch, polling) are covered in [[CUDA Dynamic Parallelism and Device Graph Launch]] and [[GPU-Resident Control Loops]].
 

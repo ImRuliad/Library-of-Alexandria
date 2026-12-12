@@ -263,7 +263,7 @@ flowchart LR
 
 $$\text{slack} = \frac{\text{target} - \text{latency}}{\text{target}}$$
 
-*In plain English:* how far under its latency target the service is, as a fraction of the target. Below 10%, best-effort work may not grow; below 5%, the core controller takes cores away from it; negative slack disables best-effort work for about 5 minutes. Above 85% of peak load, best-effort work is turned off, and it resumes below 80%. Sub-controllers split cores (cpusets), last-level cache (Intel CAT), power (per-core DVFS) and network egress (HTB queueing). *Example:* target 10 ms, measured 9.5 ms gives 5% slack, so best-effort tasks start losing cores. On a websearch cluster Heracles averaged 90% effective utilization with no SLO violations over 12 hours.
+*In plain English:* how far under its latency target the service is, as a fraction of the target. Below 10%, best-effort work may not grow; below 5%, the core controller takes cores away from it; negative slack disables best-effort work for about 5 minutes. Above 85% of peak load, best-effort work is turned off, and it resumes below 80%. Sub-controllers split cores (cpusets), last-level cache ([[Cache Partitioning and Memory Bandwidth Regulation|Intel CAT]]), power (per-core DVFS) and network egress (HTB queueing). *Example:* target 10 ms, measured 9.5 ms gives 5% slack, so best-effort tasks start losing cores. On a websearch cluster Heracles averaged 90% effective utilization with no SLO violations over 12 hours.
 
 ### Overcommitting Memory Below the Scheduler
 
