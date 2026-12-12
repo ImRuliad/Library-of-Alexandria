@@ -584,3 +584,4 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [[Floating-Point Error Analysis Tools]] — Interval and affine domains applied to rounding error, and why symbolic Taylor forms beat them.
 - [[Loop Invariants and Hoare Logic]] — Invariants proved against a spec; abstract interpretation is invariant inference in a fixed domain.
 - [[Static Stack Usage Analysis]] — Abstract interpretation of machine code to bound stack depth, including interrupts (StackAnalyzer, Regehr et al.).
+- [[Worst-Case Execution Time Analysis]] — Abstract interpretation of caches and pipelines (must and may analysis) to bound execution time, as in AbsInt's aiT.

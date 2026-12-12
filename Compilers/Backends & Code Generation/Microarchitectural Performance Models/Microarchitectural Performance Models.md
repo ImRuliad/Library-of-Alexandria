@@ -500,3 +500,4 @@ quadrantChart
 - [[Constant-Time Code Generation]] — Where data-dependent latency is a security bug, not a modelling nuisance.
 - [[Compiler Benchmarking Methodology]] — Measuring whole programs, where models help explain gaps that timings show.
 - [[Precise Hardware Sampling]] — Measuring the real machine: what a sampled pc means on an out-of-order core, and PEBS, IBS and SPE.
+- [[Worst-Case Execution Time Analysis]] — Pipeline models that must be sound rather than accurate, and why timing anomalies break "assume the worst at each step".

@@ -239,7 +239,7 @@ flowchart BT
 - **Functional correctness:** every behavior of the C code is allowed by the abstract specification. No crashes, no undefined behavior, no buffer overflows in the kernel.
 - **Binary correctness:** the compiled machine code matches the C semantics, so a compiler bug can't silently break the proof (AArch32 today).
 - **Security properties** proved on the abstract spec carry down to the code: **integrity** (a component can't modify what it has no capability to) and **confidentiality** (information can't flow between components except where the capability setup allows).
-- **Worst-case execution time** analysis bounds how long any kernel operation takes, important for real-time use.
+- **[[Worst-Case Execution Time Analysis|Worst-case execution time]]** analysis bounds how long any kernel operation takes, important for real-time use.
 
 Proof status by architecture, per the verified-configurations page (Nov 2026):
 

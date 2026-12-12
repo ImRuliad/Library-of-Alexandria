@@ -528,3 +528,4 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 - [[Stack Protector and Canaries]]: the canary slot and alignment padding in every protected frame.
 - [[Stack Unwinding and Exception Tables]]: frame layout recorded for a different consumer.
 - [[eBPF]], [[Kernel Security Hardening]] and [[PREEMPT_RT and Real-Time Linux]]: kernel stacks, verifiers and real-time budgets.
+- [[Worst-Case Execution Time Analysis]]: the timing twin, bounding cycles instead of bytes with the same longest-path idea and the same vendor's aiT.

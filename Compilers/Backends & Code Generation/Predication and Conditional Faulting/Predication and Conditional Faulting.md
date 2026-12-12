@@ -493,3 +493,4 @@ LLVM's own comment lists the remaining gap: "We will need to support speculative
 - [[Warp Divergence and Warp-Level Primitives]] — Per-lane predication on GPUs.
 - [[LLVM]] — Where most of the passes and intrinsics described here live.
 - [[Control-Flow Structurization]] — Exec masks on GPUs and the structure they need.
+- [[Worst-Case Execution Time Analysis]] — Single-path code: predication used so every input takes the same path and timing is easy to bound.
