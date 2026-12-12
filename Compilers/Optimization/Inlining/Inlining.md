@@ -606,3 +606,4 @@ Open problems:
 - [[Binary Lifting and Decompilation]] — Inlined code is what decompilers and binary similarity tools have to undo.
 - [[Static Branch Prediction]] — How hints and heuristics mark call sites cold when there is no profile.
 - [[JIT Inlining Heuristics]] — HotSpot C2, Graal, V8 and .NET thresholds and the profile-driven guarded inlining behind them.
+- [[Stack Frame Layout and Slot Coloring]] — Why inlined callees' buffers usually share stack space instead of adding up.

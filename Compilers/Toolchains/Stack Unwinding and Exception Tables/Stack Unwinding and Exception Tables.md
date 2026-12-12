@@ -532,3 +532,4 @@ Open problems:
 - [[Precise Hardware Sampling]] — LBR, BRBE and LBR call-stack mode, and why branch records are shallow.
 - [[eBPF Whole-System Profilers]] — `.eh_frame` compiled into BPF-searchable stack-delta tables, plus runtime-specific walkers.
 - [[Partial Inlining and Function Outlining]] — IR-level outlining, which creates new functions that each need their own unwind entry.
+- [[Stack Frame Layout and Slot Coloring]] — How the frame that unwind tables describe is laid out, and why a frame pointer is sometimes required.

@@ -250,7 +250,7 @@ void with_alloca(unsigned long n) {
 Reading it: `stacksave` records `sp`, the `alloca` subtracts `n`, and `stackrestore` puts `sp` back, so each iteration reuses the same memory. The `alloca` version has no restore: four iterations take $4n$ bytes. Two consequences for the rest of the compiler:
 
 - **No promotion to registers.** `mem2reg` and SROA only promote *static* allocas, ones with a constant size in the entry block ([[SSA Form]], [[Escape Analysis]]). A dynamic alloca stays in memory, and the function needs a frame pointer to address its fixed slots, because `sp` moves by an unknown amount (the `pushq %rbp; movq %rsp, %rbp` in the x86 `vla` output below).
-- **Frame layout is split.** Fixed slots are addressed from the frame pointer, dynamic space from `sp`. Unwinders must restore `sp` from the frame pointer, which is why the CFI for such functions uses `%rbp` ([[Stack Unwinding and Exception Tables]]).
+- **[[Stack Frame Layout and Slot Coloring|Frame layout]] is split.** Fixed slots are addressed from the frame pointer, dynamic space from `sp`. Unwinders must restore `sp` from the frame pointer, which is why the CFI for such functions uses `%rbp` ([[Stack Unwinding and Exception Tables]]).
 
 ### Inlining a Function That Calls alloca
 
@@ -581,3 +581,4 @@ Reading it: a 16 KiB frame needs $\lceil 16384 / 4096 \rceil = 4$ probes, and co
 - [[Region-Based Memory Management]] and [[Arena and Bump Allocators]]: LIFO allocation off the call stack.
 - [[Undefined Behavior and Compiler Semantics]]: `alloca` overflow is undefined behaviour.
 - [[Virtual Memory and Paging]], [[Signals and IPC]] and [[Kernel Security Hardening]]: the OS side of guard pages, `sigaltstack` and kernel stacks.
+- [[Stack Frame Layout and Slot Coloring]]: the fixed part of the frame above the dynamic area, and when a base pointer is needed.

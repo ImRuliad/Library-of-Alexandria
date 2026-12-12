@@ -343,7 +343,7 @@ void caller(void) { a(); b(); }
 | GCC 13 `-O2`, `always_inline` | 1040 | Slots shared |
 | GCC 13 `always_inline -fstack-reuse=none` | 2064 | The sum, since slots may not be reused |
 
-So inlining two sequential calls is harmless only because the compiler reuses stack slots whose lifetimes don't overlap. Inlining into a loop or a recursive function is different: the callee's frame becomes permanent in every iteration or recursion level. GCC's inliner refuses inlines that would grow a frame past `large-stack-frame` (256 bytes) by more than `large-stack-frame-growth` (1000%), which is exactly what happened above. On the Rust internals forum, CAD97 put the risk the other way: inlining can turn "a maximum of two calls' stack usage into their sum" ([internals, 2024](https://internals.rust-lang.org/t/cap-functions-stack-usage/20340)).
+So inlining two sequential calls is harmless only because the compiler [[Stack Frame Layout and Slot Coloring|reuses stack slots]] whose lifetimes don't overlap. Inlining into a loop or a recursive function is different: the callee's frame becomes permanent in every iteration or recursion level. GCC's inliner refuses inlines that would grow a frame past `large-stack-frame` (256 bytes) by more than `large-stack-frame-growth` (1000%), which is exactly what happened above. On the Rust internals forum, CAD97 put the risk the other way: inlining can turn "a maximum of two calls' stack usage into their sum" ([internals, 2024](https://internals.rust-lang.org/t/cap-functions-stack-usage/20340)).
 
 Regehr, Reid and Webb turned this around: their tool used **stack-driven inlining**, choosing what to inline to *minimize* the bound, and cut stack requirements to about 40% of an un-inlined build and 68% of an aggressively inlined one on AVR systems ([EMSOFT 2003](https://alastairreid.github.io/papers/EMSOFT_03)). See [[Inlining]] and [[Register Allocation]] for where frame sizes come from.
 
@@ -531,3 +531,4 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 - [[eBPF]], [[Kernel Security Hardening]] and [[PREEMPT_RT and Real-Time Linux]]: kernel stacks, verifiers and real-time budgets.
 - [[Worst-Case Execution Time Analysis]]: the timing twin, bounding cycles instead of bytes with the same longest-path idea and the same vendor's aiT.
 - [[Amortized Resource Analysis]]: the type-based potential method for heap, time and gas bounds, from the same group as the verified CompCert stack bounds above.
+- [[Stack Frame Layout and Slot Coloring]]: how compilers decide frame sizes in the first place, including the slot sharing that keeps inlined frames small.

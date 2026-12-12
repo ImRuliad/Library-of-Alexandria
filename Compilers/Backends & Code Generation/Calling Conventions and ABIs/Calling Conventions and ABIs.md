@@ -546,3 +546,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Swift Witness Tables and Resilience]] — Library evolution in depth: resilient structs, default witness tables and runtime-instantiated conformances.
 - [[Unsized Return Values and In-Place Initialization]] — `sret` and copy elision, and returning values whose size the caller can't know.
 - [[Dynamic Stack Allocation and Stack Probes]] — `alloca`, VLAs, `__chkstk` conventions per architecture and stack-clash probing.
+- [[Stack Frame Layout and Slot Coloring]] — The compiler's half of the frame: slot sharing, object ordering, red-zone use and base pointers.

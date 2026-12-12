@@ -490,3 +490,4 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - [[Translation Validation]] — Checking each compiler run instead of proving the compiler.
 - [[Safepoints and Stack Maps]] — Where live GC references sit at each safepoint, recorded after allocation.
 - [[Calling Conventions and ABIs]] — Where pre-colored argument registers and the caller/callee-saved split come from.
+- [[Stack Frame Layout and Slot Coloring]] — Where spill slots go: spill-slot coloring, frame object ordering and the rest of the frame.
