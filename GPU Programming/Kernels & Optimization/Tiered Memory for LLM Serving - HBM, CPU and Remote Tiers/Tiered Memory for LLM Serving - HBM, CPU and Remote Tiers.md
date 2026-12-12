@@ -384,3 +384,4 @@ Open problems:
 - [[Blackwell Architecture]] and [[Vera Rubin Architecture]] — The HBM capacities and C2C links each generation brings.
 - [[LLM Serving Frontend Overheads on the Host]] — Other work competing for the same Grace or x86 CPU.
 - [[CXL and Memory Tiering]] and [[CXL Memory Pooling and Sharing]] — A memory tier between local DRAM and the network.
+- [[Copy Engines and Zero-SM Collectives]] — Collectives that now share the same copy engines as KV offload.

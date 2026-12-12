@@ -396,3 +396,4 @@ Open problems:
 - [[Thread Block Clusters and Distributed Shared Memory]] — Clusters, TMA multicast and remote shared-memory stores.
 - [[Constant Memory and the Constant Caches]] — `__grid_constant__` parameters and the 32 KB parameter limit.
 - [[Compute Fabric Transport and Logical Endpoints]] — Fabric puts and gets that complete on the same `mbarrier` transaction counts.
+- [[Copy Engines and Zero-SM Collectives]] — TMA as the low-SM path for collectives (T-CCL, NCCL symmetric kernels) beside copy engines.

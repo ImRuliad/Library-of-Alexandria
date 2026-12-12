@@ -423,3 +423,4 @@ In plain words: the old buffer grows with the number of experts, the new one wit
 - [[GPU Fault Tolerance in Production]] — Failures at scale, and where CFT's error channel could help.
 - [[Collective Communication]] — Collective algorithms from the distributed-systems side.
 - [[RDMA and Datacenter Transports]] — Queue pairs, verbs and RDMA transports.
+- [[Copy Engines and Zero-SM Collectives]] — The host-driven, zero-SM counterpart to device-initiated communication.

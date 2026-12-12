@@ -434,3 +434,4 @@ The parallel development on the NCCL side, where kernels call NCCL directly (LSA
 - [[Mixture of Experts]] — The model family behind the all-to-all-v ops.
 - [[Expert Parallelism and MoE Serving]] — How serving systems place experts and route tokens.
 - [[Collective Communication]] — The distributed-systems view of all-reduce algorithms.
+- [[Copy Engines and Zero-SM Collectives]] — How NCCL's copy-engine collectives on symmetric windows work, and when they beat SM kernels.

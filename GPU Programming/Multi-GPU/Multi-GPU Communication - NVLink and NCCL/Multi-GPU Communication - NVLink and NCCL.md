@@ -353,3 +353,4 @@ ncclCommDestroy(comm);
 - [[UCX and UCXX for GPU Communication]] — Point-to-point messaging with tags and active messages over NVLink, RDMA or TCP; why query engines and KV-cache transfer use it instead of NCCL.
 - [[Symmetric Memory Programming in PyTorch]] — PyTorch's symmetric tensors: one-shot, two-shot and multimem all-reduce, NCCL window registration and copy-engine collectives.
 - [[NCCL Device API and GPU-Initiated Networking]] — LSA, multimem, GIN and CFT calls from inside kernels, GDAKI vs proxy backends, NCCL EP.
+- [[Copy Engines and Zero-SM Collectives]] — NCCL's zero-SM copy-engine collectives and the CE vs TMA vs register trade.

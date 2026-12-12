@@ -492,3 +492,4 @@ Source: [NVLinkOneSided](https://arxiv.org/pdf/2611.13188).
 - [[Compute-Communication Overlap for Tensor Parallelism]] — The dense-model sibling: the same tile-level overlap for tensor-parallel AllGather+GEMM and GEMM+ReduceScatter (FLUX, TileLink, async TP).
 - [[Symmetric Memory Programming in PyTorch]] — PyTorch's `all_to_all_vdev_2d` dispatch and combine on NVSHMEM or rocSHMEM.
 - [[NCCL Device API and GPU-Initiated Networking]] — GIN puts and signals under DeepEP V2 and NCCL EP dispatch and combine.
+- [[Copy Engines and Zero-SM Collectives]] — Copy-engine AlltoAll and why it suits large, contiguous transfers better than token dispatch.

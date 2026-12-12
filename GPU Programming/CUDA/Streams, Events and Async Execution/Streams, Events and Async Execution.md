@@ -381,3 +381,4 @@ Open problems:
 - [[Green Contexts and SM Partitioning]] — Streams bound to a fixed set of SMs, beyond what priorities can do.
 - [[GPU Preemption and Time-Slicing]] — Preemption between contexts, which priorities do not give you.
 - [[Kernel Launch Internals and Launch Overhead]] — What a launch into a stream costs, the launch queue and `CUDA_DEVICE_MAX_CONNECTIONS`.
+- [[Copy Engines and Zero-SM Collectives]] — Copy engines used for whole collectives, synchronized with stream memory operations.

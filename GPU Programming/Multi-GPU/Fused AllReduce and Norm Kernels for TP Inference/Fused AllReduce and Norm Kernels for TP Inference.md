@@ -459,7 +459,7 @@ Open problems:
 - [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — Block scales and swizzled layouts for the quantize epilogue (planned).
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — MoE combine, which the MoE-finalize fusion patterns fold in.
 - [[Megakernels]] — Removing kernel boundaries altogether.
-- [[Copy Engines and Zero-SM Collectives]] — The opposite trade: communication without SMs (planned).
+- [[Copy Engines and Zero-SM Collectives]] — The opposite trade: communication without SMs.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Multi-node NVLink domains behind the MNNVL variants.
 - [[Prefill-Decode Multiplexing on One GPU]] — The decode regime these kernels are tuned for.
 - [[LLM Serving]] — Tensor-parallel inference engines that use these kernels.

@@ -525,3 +525,4 @@ AMD's kernel docs name the problem NVIDIA hides: when queues outnumber hardware 
 - [[Rust in the Linux Kernel]] — Where Nova fits.
 - [[CPU Scheduling]] — Time slices and round-robin on the CPU side.
 - [[Kernel Launch Internals and Launch Overhead]] — What one launch writes into the channel: the QMD, constant bank 0, and what each costs.
+- [[Copy Engines and Zero-SM Collectives]] — Collectives run entirely on copy engines and stream memory operations.

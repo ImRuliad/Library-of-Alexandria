@@ -489,3 +489,4 @@ Bars: GEMM intensity from the worked example. Line: H100 dense BF16 peak divided
 - [[Symmetric Memory Programming in PyTorch]] — The allocator, rendezvous handle and signal pads that async TP runs on.
 - [[NCCL Device API and GPU-Initiated Networking]] — The device API behind in-kernel LSA, multimem and GIN communication.
 - [[Fused AllReduce and Norm Kernels for TP Inference]] — The decode-time alternative: fuse the all-reduce with residual add, RMSNorm and quantize instead of overlapping it.
+- [[Copy Engines and Zero-SM Collectives]] — Zero-SM collectives on copy engines, TMA collectives (T-CCL) and the SM budget under overlap.
