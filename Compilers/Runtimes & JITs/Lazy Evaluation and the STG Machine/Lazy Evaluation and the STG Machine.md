@@ -519,3 +519,6 @@ Open problems:
 - [[Stream Fusion and Deforestation]] — Removing intermediate lazy lists altogether (planned note).
 - [[Supercompilation]] — Program specialization by driving lazy evaluation at compile time (planned note).
 - [[Type Classes and Dictionary Passing]] — The other big source of indirection in GHC-compiled code (planned note).
+- [[Graph Reduction and Combinator Compilation]] — The G-machine, TIM and SK combinators that STG grew out of (planned note).
+- [[Demand Analysis and Worker-Wrapper]] — GHC's demand signatures, CPR and boxity in depth (planned note).
+- [[Black Holes and Concurrent Thunk Evaluation]] — The multithreaded black-hole protocol and its recent bugs in depth (planned note).
