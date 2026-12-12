@@ -20,6 +20,8 @@ sources:
   - https://eprint.iacr.org/2018/627
   - https://eprint.iacr.org/2018/623
   - https://eprint.iacr.org/2018/712
+  - https://cic.iacr.org/p/1/1/7
+  - https://blog.trailofbits.com/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/
   - https://dspace.mit.edu/handle/1721.1/149822
   - https://salil.seas.harvard.edu/publications/publicly-verifiable-proofs-sequential-work
   - https://research-explorer.ista.ac.at/record/302
@@ -259,7 +261,7 @@ $$
 \pi^{\ell} \cdot x^{r} \overset{?}{=} y
 $$
 
-*In plain English:* $\pi^\ell x^r = x^{q\ell + r} = x^{2^T}$. A cheating prover would need to produce an $\ell$-th root of something without knowing the group order, for an $\ell$ it didn't choose. The formal assumption is called the adaptive root assumption ([Boneh, Bünz, Fisch survey](https://eprint.iacr.org/2018/712)).
+*In plain English:* $\pi^\ell x^r = x^{q\ell + r} = x^{2^T}$. A cheating prover would need to produce an $\ell$-th root of something without knowing the group order, for an $\ell$ it didn't choose. The formal assumption is called the adaptive root assumption, which Trail of Bits notes is "not well studied in the mathematical literature" ([Trail of Bits, 2018](https://blog.trailofbits.com/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/); [Boneh, Bünz, Fisch survey](https://cic.iacr.org/p/1/1/7)).
 
 *Worked example:* $N = 77$, $x = 2$, $T = 4$, $y = 9$, $\ell = 3$. Then $2^4 = 16 = 5 \cdot 3 + 1$, so $q = 5$, $r = 1$, $\pi = 2^5 = 32$. Check: $32^3 \cdot 2^1 \bmod 77 = 43 \cdot 2 \bmod 77 = 9$. It matches.
 
@@ -270,7 +272,7 @@ $$
 | Prover overhead | small (about 8,000 times cheaper than evaluating) | needs $x^{\lfloor 2^T/\ell \rfloor}$, an extra computation on top of evaluating |
 | Assumption | low-order assumption (weaker) | adaptive root (stronger) |
 
-Sources: the two papers above; the assumption row follows [Boneh, Bünz, Fisch, 2018](https://eprint.iacr.org/2018/712), which compares the two. Chia's green paper describes both as its candidate constructions ([appendix](https://docs.chia.net/green-paper-appendix)).
+Sources: the two papers above; the assumption row follows [Trail of Bits](https://blog.trailofbits.com/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/) and [Boneh, Bünz, Fisch](https://cic.iacr.org/p/1/1/7), which compares the two. Chia's green paper describes both as its candidate constructions ([appendix](https://docs.chia.net/green-paper-appendix)).
 
 ### RSA Groups vs Class Groups
 
@@ -281,7 +283,7 @@ Two kinds of group are believed to have unknown order.
 | Where the order hides | Factors of $N$ | Class number of a large discriminant, believed hard to compute |
 | Setup | Someone must make $N$ and forget its factors: a trusted dealer or a multiparty ceremony | None: a fresh group can be sampled from a public seed |
 | Element size, speed | Smaller, faster, decades of study | Larger, slower, less studied |
-| Known pitfalls | $-1$ has order 2, so schemes work in a quotient that removes it ([survey](https://eprint.iacr.org/2018/712)); ceremony bugs like DogByte | Low-order assumption fails for some discriminants ([Mersenne primes](https://eprint.iacr.org/2020/1310)) |
+| Known pitfalls | $-1$ has order 2, so schemes work in the quotient by $\{1,-1\}$ ([Trail of Bits](https://blog.trailofbits.com/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/)); ceremony bugs like DogByte | Low-order assumption fails for some discriminants ([Mersenne primes](https://eprint.iacr.org/2020/1310)) |
 | Quantum | Broken by Shor (factoring) | Broken (order-finding) |
 
 Chia picked class groups because they "can be obliviously sampled," so no trusted setup is needed; it samples a fresh group from each challenge ([green paper appendix](https://docs.chia.net/green-paper-appendix)). Ethereum's 2019 to 2020 plan picked RSA and a ceremony, and DogByte showed how fragile that ceremony was: two efficiency optimizations combined to let a passive observer factor the modulus ([ZenGo](https://medium.com/zengo/dogbyte-attack-playing-red-team-for-eth2-0-vdf-ea2b9b2152af)). Ethereum then moved to MinRoot, a VDF built on exponentiation in a prime field, which needed no setup but turned out to parallelize (see [[#Where It Is Now|Where It Is Now]]).
@@ -419,7 +421,8 @@ Open problems:
 - [Verifiable Delay Functions](https://eprint.iacr.org/2018/601): Boneh, Bonneau, Bünz, Fisch, CRYPTO 2018.
 - [Simple Verifiable Delay Functions](https://eprint.iacr.org/2018/627): Pietrzak, ITCS 2019.
 - [Efficient Verifiable Delay Functions](https://eprint.iacr.org/2018/623): Wesolowski, Eurocrypt 2019.
-- [A Survey of Two Verifiable Delay Functions](https://eprint.iacr.org/2018/712): Boneh, Bünz, Fisch, 2018.
+- [A Survey of Two Verifiable Delay Functions Using Proof of Exponentiation](https://cic.iacr.org/p/1/1/7): Boneh, Bünz, Fisch, IACR Communications in Cryptology 2024 (first [ePrint 2018/712](https://eprint.iacr.org/2018/712)); includes an attack on an incorrect implementation of one scheme.
+- [Introduction to Verifiable Delay Functions](https://blog.trailofbits.com/2018/10/12/introduction-to-verifiable-delay-functions-vdfs/): Trail of Bits, 2018; readable account of the low-order and adaptive root assumptions.
 - [Time-lock Puzzles and Timed-release Crypto](https://dspace.mit.edu/handle/1721.1/149822): Rivest, Shamir, Wagner, MIT LCS TR-684, 1996.
 - [Publicly Verifiable Proofs of Sequential Work](https://salil.seas.harvard.edu/publications/publicly-verifiable-proofs-sequential-work): Mahmoody, Moran, Vadhan, ITCS 2013.
 - [Simple Proofs of Sequential Work](https://research-explorer.ista.ac.at/record/302): Cohen, Pietrzak, Eurocrypt 2018.
