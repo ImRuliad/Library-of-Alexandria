@@ -76,7 +76,7 @@ updated: 2026-12-12
 |---|---|
 | **Physics (Feynman loop integrals)** | Integrands are smooth after sector decomposition and need 8–14 digits; every extra power of $n$ is worth hours of GPU time ([Borowka et al.](https://arxiv.org/pdf/1811.11720)) |
 | **Uncertainty quantification for PDEs** | Each sample is a PDE solve, so samples are expensive; smooth parametric dependence makes $n^{-2}$ or better reachable ([Kuo & Nuyens](https://arxiv.org/pdf/1710.10984)) |
-| **Kernel methods and Bayesian cubature** | Lattices make shift-invariant kernel matrices circulant, so an FFT replaces an $O(n^3)$ solve ([QMCPy](https://arxiv.org/pdf/2502.14256)); see [[Fast Kernel Methods on Lattices and Digital Nets]] |
+| **Kernel methods and Bayesian cubature** | Lattices make shift-invariant kernel matrices circulant, so an FFT replaces an $O(n^3)$ solve ([QMCPy](https://arxiv.org/pdf/2502.14256)); see [[Fast Kernel Methods on Lattices and Digital Nets]], and [[Bayesian Cubature and Probabilistic Error Bars for QMC]] for how reliable its error bars are |
 | **Low-dimensional latent models** | A randomly shifted Fibonacci lattice in 2D covers the latent square evenly with a few thousand points ([Martinez & Williams 2026](https://arxiv.org/html/2601.18676v1)) |
 
 On a GPU the questions are concrete. Can each thread compute its point from its index alone? How much on-chip memory does the recipe need? Can the points be made inside the integrand kernel so nothing goes through HBM? And how does one get error bars from a deterministic rule? Both families answer all four well. The catch is that no vendor library does it for you: cuRAND and rocRAND list only Sobol' generators ([cuRAND 13.4](https://docs.nvidia.com/cuda/curand/host-api-overview.html), [rocRAND](https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html)).
@@ -371,3 +371,4 @@ Open problems and practical risks:
 - [[Roofline Model and Arithmetic Intensity]] — Why materializing points is a bandwidth bill.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible points, order-dependent sums.
 - [[Fast Kernel Methods on Lattices and Digital Nets]] — Circulant and FWHT-diagonal kernel matrices on these point sets: fast GPs and Bayesian cubature.
+- [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — Credible intervals on lattice and net estimates, periodizing transforms and their reliability.

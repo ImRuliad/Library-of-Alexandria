@@ -474,3 +474,4 @@ Open problems:
 - [[Stochastic Rounding on GPUs]] — A consumer of random bits that must stay pseudorandom.
 - [[ROCm and HIP]] — rocRAND's Sobol' generators on AMD GPUs.
 - [[Fast Kernel Methods on Lattices and Digital Nets]] — Gaussian processes and Bayesian cubature on lattices and digital nets in $O(n \log n)$.
+- [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — Single-sequence error bars from Gaussian processes, compared with replicate-based RQMC intervals.

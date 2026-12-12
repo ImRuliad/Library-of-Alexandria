@@ -355,3 +355,4 @@ The last two target a randomized error of $O(n^{-\alpha-1/2+\delta})$, half an o
 - [[Fast Kernel Methods on Lattices and Digital Nets]] — FFT- and FWHT-diagonalizable kernels on the same point sets; Bayesian error bars without replicates.
 - [[GPU Integrators for Feynman Loop Integrals]] — Planned: pySecDec's integrators in depth.
 - [[Monte Carlo Option Pricing on GPUs]] — Planned: where median QMC has been tested on Asian options.
+- [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — Gaussian-process error bars from one randomized sequence instead of several.

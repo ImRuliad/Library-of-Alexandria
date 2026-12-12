@@ -303,7 +303,7 @@ $$
 
 *In words:* the posterior variance of the integral depends only on the largest eigenvalue. Computing it as written cancels catastrophically when $\lambda_1 \approx n$, so the paper subtracts the constant part of the kernel and uses $1 - n/\lambda_1 = \mathring{\lambda}_1/(\mathring{\lambda}_1 + n)$ ([Jagadeeswaran & Hickernell 2019](https://arxiv.org/pdf/1809.09803)). The 99% credible half-width is $2.58\, s\sqrt{\cdot}$, and the algorithm doubles $n$ until the half-width is below the tolerance. Periodizing transforms (baker's, Sidi $C^1$, Sidi $C^2$) make non-periodic integrands fit the lattice kernel.
 
-A useful property for allocation: the Bayesian QMC error estimate "is only a function of the GP hyperparameters and the LD sampling locations", so it can predict how much the error will drop if a level's sample count doubles before any new function values exist ([Sorokin et al. 2025](https://arxiv.org/html/2510.24604v1)). That replaces the $R$ random replicates that [[Median Lattice Rules and Random Generating Vectors|RQMC error estimation]] normally needs.
+A useful property for allocation: the Bayesian QMC error estimate "is only a function of the GP hyperparameters and the LD sampling locations", so it can predict how much the error will drop if a level's sample count doubles before any new function values exist ([Sorokin et al. 2025](https://arxiv.org/html/2510.24604v1)). That replaces the $R$ random replicates that [[Median Lattice Rules and Random Generating Vectors|RQMC error estimation]] normally needs. How reliable these error bars turn out to be, and how they compare with replicates and cone-based bounds, is the subject of [[Bayesian Cubature and Probabilistic Error Bars for QMC]].
 
 ### Worked Example - n = 2 to the 20 on an H100
 
@@ -389,3 +389,4 @@ Open questions the sources raise: whether lattice error bars can be made reliabl
 - [[Gaussian Process Likelihoods at Scale on GPUs]] — Planned: exact MLE, Vecchia, KeOps and GPyTorch for general data.
 - [[Lattice-Based Function Approximation on GPUs]] — Planned: Fourier coefficients from one lattice FFT.
 - [[GPU Integrators for Feynman Loop Integrals]] — Planned: where lattice QMC runs on GPUs today.
+- [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — How reliable the fast Bayesian error bars are, against replicates and cone-based bounds.
