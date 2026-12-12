@@ -252,7 +252,7 @@ Open problems worth tracking:
 - **Hot keys and contention.** Every design degrades when many transactions touch the same row: lock queues, restarts or aborts. Schema design is still the main defense; see [[Partitioning]] and [[Hot Keys and Cache Stampedes]].
 - **Clock trust.** HLC systems depend on a configured clock-offset bound; a clock that jumps past it can break guarantees. Better time sync shrinks the bound; see [[Clock Synchronization]] and [[Leases and Fencing]].
 - **Lease cost at scale.** Millions of consensus groups each with a lease is expensive; CockroachDB's 2026 work and LeaseGuard both target this ([[Raft]]).
-- **Testing.** These are some of the most complex systems in production; Jepsen and simulation testing keep finding isolation bugs ([[Isolation Testing]], [[Deterministic Simulation Testing]]).
+- **Testing.** These are some of the most complex systems in production; Jepsen and simulation testing keep finding isolation bugs ([[Isolation Testing]], [[Deterministic Simulation Testing]]). Performance claims need the same care: a 2026 evaluation found CockroachDB was the only one of five geo-distributed systems that recovered from node and region failures without a manual restart ([[Evaluating Geo-Distributed Databases]]).
 - **Compatibility gaps.** "PostgreSQL-compatible" covers a varying subset; features like foreign keys, triggers and long transactions are often the last to arrive.
 
 ## ***Resources***
@@ -297,3 +297,4 @@ Open problems worth tracking:
 - [[Online Schema Change]] — How Spanner, CockroachDB and TiDB change schemas online with F1's intermediate states and schema leases.
 - [[Database Admission Control]] — How CockroachDB and TiDB keep a node from collapsing under overload: slots, tokens, epoch-LIFO, runaway queries.
 - [[HTAP and Workload Isolation]] — TiFlash learner reads, F1 Lightning, Spanner's columnar engine and other ways to run analytics beside transactions.
+- [[Evaluating Geo-Distributed Databases]] — Benchmarking geo-distributed transactions with network faults, region failures and cost per transaction.
