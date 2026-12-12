@@ -19,6 +19,7 @@ sources:
   - https://www.comp.nus.edu.sg/~bleong/publications/itrandom-final.pdf
   - https://authors.library.caltech.edu/5107
   - https://www.microsoft.com/en-us/research/?p=156310
+  - https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ChouWJ03.pdf
   - https://www.microsoft.com/en-us/research/publication/network-coding-for-large-scale-content-distribution/
   - https://www.cs.princeton.edu/~mfreed/research/authcodes-ieee04.html
   - https://www.cs.princeton.edu/~mfreed/docs/authcodes-sp04.pdf
@@ -117,7 +118,7 @@ $$
 
 *In words:* a combination of combinations is still a combination of the originals, and its coefficients are just the same mix of the old coefficients. A receiver with $k$ linearly independent coefficient vectors solves the $k \times k$ system by Gaussian elimination and gets $v_1, \dots, v_k$ back.
 
-Ho, Médard, Koetter, Karger, Effros, Shi and Leong proved that letting every node pick its coefficients *independently at random* reaches multicast capacity with probability approaching 1 exponentially in code length, with no central planning, no routing state and robustness to link failures and changing topology ([IEEE Trans. IT 52(10), 2006](https://authors.library.caltech.edu/5107)). Their bound on success probability improves as the field grows (Theorem 2, by a Schwartz-Zippel argument; [paper](https://www.comp.nus.edu.sg/~bleong/publications/itrandom-final.pdf)). Chou, Wu and Jain made it practical: carry the coefficient vector in each packet header, so receivers need no knowledge of the topology or the code, and loss, delay and churn are tolerated ([Allerton 2003](https://www.microsoft.com/en-us/research/?p=156310)).
+Ho, Médard, Koetter, Karger, Effros, Shi and Leong proved that letting every node pick its coefficients *independently at random* reaches multicast capacity with probability approaching 1 exponentially in code length, with no central planning, no routing state and robustness to link failures and changing topology ([IEEE Trans. IT 52(10), 2006](https://authors.library.caltech.edu/5107)). Their bound on success probability improves as the field grows (Theorem 2, by a Schwartz-Zippel argument; [paper](https://www.comp.nus.edu.sg/~bleong/publications/itrandom-final.pdf)). Chou, Wu and Jain made it practical: carry the global encoding (coefficient) vector in each packet and tag packets that mix the same source vectors with one *generation* number, so receivers need no knowledge of the topology or the code, and loss, delay and churn are tolerated ([Allerton 2003](https://www.microsoft.com/en-us/research/?p=156310), [paper](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/ChouWJ03.pdf)).
 
 *Worked example* (toy field $\mathbb{F}_{11}$, $k = 2$, $m = 2$): $v_1 = (2, 5)$, $v_2 = (7, 1)$.
 
