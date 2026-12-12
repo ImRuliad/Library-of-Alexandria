@@ -291,7 +291,7 @@ Why these placements: the paper found RHT helped only wgrad and that applying it
 
 ### Fusing Quantize Into the Previous Op
 
-The quantizer's BF16 read exists only because the previous op wrote BF16. Fusing the quantize into that op's epilogue removes the write and the read together ([[Kernel Fusion]]):
+The quantizer's BF16 read exists only because the previous op wrote BF16. Fusing the quantize into that op's epilogue removes the write and the read together ([[Kernel Fusion]]; the GEMM case in depth is [[Fused Quantization in GEMM Epilogues]]):
 
 | Producer | Fused form | Example |
 |---|---|---|
@@ -417,6 +417,7 @@ Open problems:
 - [[Register Pressure and Spilling]] — The cost of fusing quantization into epilogues.
 - [[Roofline Model and Arithmetic Intensity]] — Why the quantizer is bandwidth-bound.
 - [[CUTLASS and CuTe]] — Block-scale-factor epilogues.
+- [[Fused Quantization in GEMM Epilogues]] — Writing quantized outputs and swizzled scales from the GEMM accumulator.
 - [[cuBLAS and cuDNN]] — Vendor quantize ops and fused GEMMs.
 - [[ROCm and HIP]] — CDNA 4 scaled MFMAs.
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible SR.

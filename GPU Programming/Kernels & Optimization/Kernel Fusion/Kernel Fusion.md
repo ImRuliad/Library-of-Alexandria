@@ -359,3 +359,4 @@ Open problems:
 - [[Numerics of Normalization and Softmax Kernels]] — FP32 statistics, Welford merges and online softmax inside fused norm and softmax kernels.
 - [[Fused AllReduce and Norm Kernels for TP Inference]] — Fusing a collective with its epilogue: all-reduce, residual add, RMSNorm and quantize in one kernel.
 - [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — Fusing FP8/FP4 block quantization into GEMM epilogues and norms, and why the NVFP4 tensor amax resists it.
+- [[Fused Quantization in GEMM Epilogues]] — Block amax, scales and FP4/FP8 codes computed from the accumulator tile.

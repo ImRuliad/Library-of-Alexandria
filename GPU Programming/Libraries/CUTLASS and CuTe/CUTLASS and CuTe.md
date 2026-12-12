@@ -34,7 +34,7 @@ sources:
   - https://github.com/deepseek-ai/DeepGEMM
   - https://nvidia.github.io/TensorRT-LLM/blogs/tech_blog/blog24_MoE_as_Dense_GEMM.html
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -367,6 +367,7 @@ It is the same vocabulary as the C++ version, without template instantiation. NV
 - [[Warp Specialization]] — The producer/consumer schedules described above.
 - [[Shared Memory and Bank Conflicts]] — Why CuTe layouts include swizzles.
 - [[Kernel Fusion]] — Epilogue visitor trees fuse work into the GEMM.
+- [[Fused Quantization in GEMM Epilogues]] — `LinCombBlockScaleFactor` and the SM100 scale-factor store nodes.
 - [[PTX and SASS]] — The instructions atoms wrap, and `sm_90a`/`sm_100a` targets.
 - [[Triton]] — The productivity-side alternative.
 - [[Blackwell Architecture]] — `tcgen05`, Tensor Memory, 2-CTA MMA.
