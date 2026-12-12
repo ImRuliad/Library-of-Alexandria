@@ -264,7 +264,7 @@ ICAO's draft amendment to Annex 10 (marked TBC in places, undated) has converged
 
 - Hash chains of at most 60 weeks (6,048,000 hashes, one per 6 s authentication frame), each with a 128-bit random **salt** and 128-bit hash points: $HP' = \mathrm{Trunc}_{128}(H(HP \parallel WN \parallel a_f \parallel S))$, so the week number, frame index and salt are mixed into every step.
 - Six-message frames: five data messages share one aggregated MAC, truncated to 28 bits on L1 or 36 bits on L5, carried with block erasure codes in a dedicated message type, so one recovered code word restores authentication for 25 messages ([IETF draft](https://datatracker.ietf.org/doc/html/draft-moskowitz-tesla-update-gnss-sbas-01)).
-- HMAC-SHA-256, HMAC-SHA3-256 or KMAC256, SHA-256 or SHA3-256 chains, and an Ed25519 certificate chain for the anchor.
+- HMAC-SHA-256, HMAC-SHA3-256 or KMAC256 for MACs, SHA-256 or SHA3-256 for the chain, and certificates for the anchor signed with Ed25519 (the L1 certificate supports only Ed25519; the self-signed root may also use P-256, P-384 or P-521).
 - A 7 to 11 s authentication delay, which is why authenticated integrity data is allowed to time out 11 s later than unauthenticated data.
 
 In the US, FAA material from April 2026 lists SBAS navigation message authentication as a requirement still being validated, "Data Authentication" as an undated future item on the WAAS roadmap, and a joint RTCA/EUROCAE DFMC SBAS standard expected in 2026 ([FAA at CGSIC, Apr 2026](https://www.gps.gov/sites/default/files/2026-04/Lawrence%20CGSIC%20Apr%202026%20FAA%20Navigation%20Programs_Final.pdf)).
