@@ -509,6 +509,7 @@ Open problems:
 - [[Sanitizers]] — ASan, HWASan and GWP-ASan find the bugs these allocators make hard to exploit; AllocToken ships under `-fsanitize`.
 - [[Hardware Memory Safety]] — Arm MTE and Apple's EMTE, which protect within a type bucket.
 - [[Kernel Security Hardening]] — Linux's slab hardening history and the cross-cache attacks typed partitions don't stop.
+- [[Code-Pointer Integrity and SafeStack]] — The stack-side version of separating overflowable objects from sensitive ones: SafeStack's unsafe stack and CPI's safe region.
 - [[Memory Allocators]] — Size classes, slabs and SLUB, the machinery being hardened.
 - [[Arena and Bump Allocators]] — Allocators that group objects by lifetime rather than by type.
 - [[Region-Based Memory Management]] — Lifetime-based allocation as a language feature.

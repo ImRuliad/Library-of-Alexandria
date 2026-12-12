@@ -666,6 +666,7 @@ xychart-beta
 - [[Linear and Uniqueness Types]] — Static ownership that rules out use-after-free at compile time.
 - [[Hardened Allocators and Type Isolation]] — Production allocators that make heap bugs hard to exploit: typed pools, AllocToken, Scudo, GWP-ASan, MiraclePtr.
 - [[Stack Protector and Canaries]] — The production backstop for stack overflows that testing missed; SafeStack shares the `-fsanitize=` spelling.
+- [[Code-Pointer Integrity and SafeStack]] — SafeStack and ShadowCallStack: `-fsanitize=` flags that are production mitigations, not bug finders.
 - [[Hardened C++ Standard Libraries]] — Bounds checks cheap enough to leave on in production, the spatial counterpart to what ASan finds in testing.
 - [[Constant-Time Code Generation]] — MSan and Valgrind reused as constant-time checkers by marking secrets as uninitialized.
 - [[Floating-Point Error Analysis Tools]] — FPChecker and Herbgrind: shadow execution that reports rounding error instead of memory errors.

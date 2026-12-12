@@ -571,3 +571,4 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Spectre Mitigations in Compilers]] — Index masking, speculative load hardening and retpolines as compilers emit them, and why browsers moved to process isolation.
 - [[JIT Code Memory Protection]] — Per-thread write windows into JIT code and V8's validation of what goes through them.
 - [[Pointer Authentication]] — Arm PAC, which Cage uses to keep pointers from being reused across Wasm instances.
+- [[Code-Pointer Integrity and SafeStack]] — The inverse use of isolation: walling off a small safe region (code pointers, safe stacks) inside the program, by hiding, SFI or MPK.

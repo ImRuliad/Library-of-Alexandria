@@ -109,7 +109,7 @@ Software defences each cover part of this:
 | Defence | What it protects | Its gap |
 |---|---|---|
 | [[Stack Protector and Canaries]] | Return address against *contiguous* stack overflows | Doesn't see a targeted write; one secret shared by the whole process |
-| Shadow stacks (CET, ShadowCallStack) | Return addresses | Nothing for forward edges; needs a hidden or protected stack |
+| Shadow stacks (CET, [[Code-Pointer Integrity and SafeStack|ShadowCallStack]]) | Return addresses | Nothing for forward edges; needs a hidden or protected stack |
 | Clang CFI, kCFI, Windows CFG | Indirect calls go to *some* valid function of the right type | Any valid target of that type is still allowed |
 | [[Software Fault Isolation]] | Contains code within a sandbox | Not a defence inside the sandbox |
 
@@ -469,7 +469,7 @@ Code size follows directly from the demo table: 8 bytes per non-leaf function fo
 - **Oracles in the compiler and the runtime.** Every `sign` of a value that came from memory, every resign, every tail call is a potential oracle. LLVM's checked sequences and BOLT's scanner are partial answers; hand-written assembly, JITs (which must sign the code pointers they emit; see [[JIT Code Memory Protection]]) and runtime code such as `setjmp`/`longjmp` and signal frames are recurring weak points.
 - **Speculation.** PACMAN shows that "check then use" leaks through microarchitectural state. Fencing every `aut` would cost too much, and the hardware fix belongs to the core designers.
 - **Data pointers.** Signing all data pointers cost about 19.5% in PARTS; arm64e signs only chosen ones. Which data pointers are worth signing is a policy question per codebase, now exposed to developers through `__ptrauth`.
-- **Coverage is not memory safety.** PAC protects pointers, not the data they point to, and not against reading or replaying valid signed pointers. It pairs with [[Hardware Memory Safety|memory tagging]], [[Sanitizers]] and bounds-checked code; the planned [[Code-Pointer Integrity and SafeStack]] note covers a software approach to the same goal.
+- **Coverage is not memory safety.** PAC protects pointers, not the data they point to, and not against reading or replaying valid signed pointers. It pairs with [[Hardware Memory Safety|memory tagging]], [[Sanitizers]] and bounds-checked code; [[Code-Pointer Integrity and SafeStack]] covers a software approach to the same goal.
 
 ---
 
