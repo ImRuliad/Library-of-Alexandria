@@ -385,7 +385,7 @@ AMD's [[ROCm and HIP|HIP]] mirrors the design closely. HIPRTC has the same creat
 ---
 *Runtime compilation trades a first-run delay and operational complexity (caches, versions, disk) for smaller binaries and faster, more specialized kernels. Most open problems are about the first run and about caches that silently go stale or miss.*
 
-- **First-run latency.** Even with PCH and `-Ofc`, a cold compile is tens to hundreds of milliseconds. Fixes are all workarounds: prewarm caches at install time, ship a pre-populated cache, compile in a background thread and run a generic kernel meanwhile, or fall back to an interpreter (PG-Strom's choice, see [[Query Compilation and JIT on GPUs]]).
+- **First-run latency.** Even with PCH and `-Ofc`, a cold compile is tens to hundreds of milliseconds. Fixes are all workarounds: prewarm caches at install time, ship a pre-populated cache (see [[Kernel Cache Prewarming and Shipping JIT Caches]]), compile in a background thread and run a generic kernel meanwhile, or fall back to an interpreter (PG-Strom's choice, see [[Query Compilation and JIT on GPUs]]).
 - **PCH versus parallelism.** PCH speeds up one thread's compiles but "serializes frontend processing", so a service compiling on many threads may be faster without it. And PCH files die with the process, so they never help across runs.
 - **Speed versus code quality.** `--Ofast-compile=max` and `-split-compile-extended` can make the kernel slower, which defeats the point when the reason for JIT was a faster specialized kernel.
 - **Cache correctness.** A key that misses an input (a header, a macro, the compiler build) serves stale code with no error. CuPy's preprocess-an-empty-file trick and CuTe DSL's hashing of its own sources and libraries exist because version numbers alone were not enough.
@@ -438,3 +438,4 @@ AMD's [[ROCm and HIP|HIP]] mirrors the design closely. HIPRTC has the same creat
 - [[Persistent Compiler Caches]] — Cache keys, toolchain identity and cache security in ccache, sccache and friends.
 - [[GPU Kernel Compilers]] — The compiler-side view of GPU code generation.
 - [[Deploying CUDA in Containers and Clusters]] — Keeping JIT caches alive across short-lived containers.
+- [[Kernel Cache Prewarming and Shipping JIT Caches]] — Compiling once per hardware target and shipping the caches to a fleet.

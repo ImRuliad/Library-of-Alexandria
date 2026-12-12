@@ -390,3 +390,4 @@ The placement is this note's judgement, not a measurement. The pattern behind it
 - [[Numba and CuPy]] — The older Python GPU tools.
 - [[GEMM Autotuning and Kernel Selection]] — `@triton.autotune`, `max-autotune` and pruning the config search.
 - [[Benchmarking GPU Kernels Correctly]] — `do_bench` and what a fair kernel timing needs.
+- [[Kernel Cache Prewarming and Shipping JIT Caches]] — Shipping Triton's on-disk cache to new replicas, and why it should be signed.
