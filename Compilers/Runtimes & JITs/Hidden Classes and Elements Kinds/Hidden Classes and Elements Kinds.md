@@ -555,7 +555,7 @@ Open problems:
 - [[Inline Caches and Code Patching]] — The caches keyed on maps, structures and shapes.
 - [[Dynamic Value Representation]] — Smis, HeapNumbers and why Double fields and double arrays exist.
 - [[Deoptimization and Speculation]] — What happens when a map check, dependency or watchpoint fails.
-- [[Type Feedback and Value Profiling]] — How engines record which maps and elements kinds a site saw (planned note).
+- [[Type Feedback and Value Profiling]] — How engines record which maps and elements kinds a site saw.
 - [[Runtime Type Metadata and Reflection]] — The static-language counterpart: what a header points at.
 - [[Virtual and Interface Dispatch]] — Self's map-keyed customization and its class-based descendants.
 - [[Quickening and Interpreter Specialization]] — CPython's attribute caches keyed on shared keys.

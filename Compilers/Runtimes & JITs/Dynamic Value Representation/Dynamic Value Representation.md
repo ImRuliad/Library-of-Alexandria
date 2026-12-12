@@ -394,7 +394,7 @@ The authors' own conclusion: "none of the evaluated encodings is a better altern
 
 The steps, in V8 and JSC terms:
 
-1. **Profile.** JSC's value profiling records the last value seen at each site and merges types into a `SpeculatedType` set; prediction propagation, "an abstract interpreter that tracks the set of types that each variable in the program can have", fills the gaps ([Pizlo, 2020](https://webkit.org/?p=10308); [[Abstract Interpretation]]).
+1. **Profile.** JSC's [[Type Feedback and Value Profiling|value profiling]] records the last value seen at each site and merges types into a `SpeculatedType` set; prediction propagation, "an abstract interpreter that tracks the set of types that each variable in the program can have", fills the gaps ([Pizlo, 2020](https://webkit.org/?p=10308); [[Abstract Interpretation]]).
 2. **Speculate and check once.** The optimizer emits a guard (for example "is Int32") and, once it passes, "the compiler can assume that the property that was checked is now fact". A failed guard exits to the baseline tier ([[Deoptimization and Speculation]], [[On-Stack Replacement]]). Pizlo estimates a failure costs about 2,500 ns in JSC's DFG and 10,000 ns in its FTL tier, which is why profiling must be good.
 3. **Choose representations.** V8's Maglev runs "representation selection on loop phis" after graph building, since a loop-carried value needs one representation that fits every input, and splits each stack frame into a tagged region the GC scans and an untagged one it skips ([v8.dev, 2023](https://v8.dev/blog/maglev); [[Safepoints and Stack Maps]]). JIT-compiled float code passes doubles "directly ... in floating point registers instead of allocating a heap object".
 4. **Store raw where shapes allow.** V8's Double fields and double elements, and its 2025 mutable heap numbers for script-context slots, avoid reboxing. The `async-fs` benchmark's `Math.random` seed was being reallocated as a fresh `HeapNumber` on every call; tracking slot types as constant, Smi, HeapNumber or raw Int32 gave "~2.5x" on that benchmark ([v8.dev, 2025](https://v8.dev/blog/mutable-heap-number)).
@@ -520,3 +520,4 @@ Open problems:
 - [[Hardware Memory Safety]] — TBI, MTE and LAM, which compete with software tags.
 - [[Spectre Mitigations in Compilers]] — Why SpiderMonkey unboxes with XOR.
 - [[Lazy Evaluation and the STG Machine]] — GHC's pointer tags, which record evaluatedness rather than type (planned note).
+- [[Type Feedback and Value Profiling]] — Value profiles, `SpeculatedType` and V8's arithmetic feedback lattice in detail.

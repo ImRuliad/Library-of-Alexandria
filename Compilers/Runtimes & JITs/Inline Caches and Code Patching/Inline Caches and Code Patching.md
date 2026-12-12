@@ -477,3 +477,4 @@ The `dc` and `ic` operations are seen by other cores, but the `isb` is not broad
 - [[Subtype Checking]] — Type tests outside calls, where Go reuses the per-site cache idea for interface assertions and type switches.
 - [[Inlining]] — Method inlining, which a JIT does using the receiver types its inline caches record (not the same as an inline cache).
 - [[JIT Inlining Heuristics]] — How C2, TurboFan and Graal turn receiver profiles into guarded inlines, and HotSpot's two-row profile limit.
+- [[Type Feedback and Value Profiling]] — IC state read as type feedback: V8 feedback vectors, CacheIR in Warp, HotSpot receiver profiles.

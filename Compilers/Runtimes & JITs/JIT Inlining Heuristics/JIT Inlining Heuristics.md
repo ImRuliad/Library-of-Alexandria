@@ -499,3 +499,4 @@ Open problems:
 - [[Code Cache Management]] — Where over-inlined code ends up, and what it costs.
 - [[Compiler Benchmarking Methodology]] — Why warm-up order makes JIT inlining differ from run to run.
 - [[ML-Guided Optimization]] — Learned inlining policies, so far ahead-of-time only.
+- [[Type Feedback and Value Profiling]] — Call-site feedback, profile pollution, trial inlining and splitting.

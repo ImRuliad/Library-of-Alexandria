@@ -543,3 +543,4 @@ go build ./cmd/server                   # -pgo=auto finds default.pgo
 - [[Inlining]] — How hot and cold call sites change LLVM's inline threshold, and the cost-benefit path an instrumentation profile enables.
 - [[Partial Inlining and Function Outlining]] — Profiles deciding which regions are cold enough to outline, and multi-region partial inlining.
 - [[Static Branch Prediction]] — The heuristics and programmer hints compilers fall back on when there is no profile.
+- [[Type Feedback and Value Profiling]] — The online version: profiles collected by lower JIT tiers and read by the optimizer.

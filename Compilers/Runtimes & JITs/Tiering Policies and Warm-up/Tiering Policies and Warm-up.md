@@ -552,3 +552,4 @@ quadrantChart
 - [[Checkpoint-Restore for Runtimes]] — Skipping warm-up by restoring a snapshot of an already-tiered process.
 - [[Mixed-Mode AOT Binaries]] — Tiering run in reverse: AOT code on top from the start, an interpreter as the fallback.
 - [[JIT Inlining Heuristics]] — How C1 and C2, or Maglev and TurboFan, inline differently, and why warm-up order changes the result.
+- [[Type Feedback and Value Profiling]] — What the lower tiers collect while they warm up, and when it is mature enough to optimize on.

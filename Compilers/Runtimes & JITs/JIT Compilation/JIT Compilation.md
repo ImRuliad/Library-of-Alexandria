@@ -271,6 +271,8 @@ A full dictionary lookup became a tag test, a load, a compare and a load. If `ge
 
 *The optimizing tier compiles the case the feedback says is common, and protects it with a guard that exits to slower code when the guess is wrong.*
 
+How each engine records that feedback (V8 feedback vectors, JSC value profiles, HotSpot MethodData, Truffle profiles) is in [[Type Feedback and Value Profiling]].
+
 Given feedback that `a + b` has only seen small integers, the optimizer emits:
 
 ```text
@@ -496,3 +498,4 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[Inlining]] — Ahead-of-time inline cost models next to a JIT's profile-driven inlining.
 - [[JIT Inlining Heuristics]] — The frequency, size and budget rules C2, Graal, TurboFan and RyuJIT use to inline.
 - [[Dynamic Value Representation]] — The tagged value layouts (Smis, NaN-boxing) that type guards check and optimized code unboxes.
+- [[Type Feedback and Value Profiling]] — How feedback is recorded, encoded as lattices and read by each optimizer.

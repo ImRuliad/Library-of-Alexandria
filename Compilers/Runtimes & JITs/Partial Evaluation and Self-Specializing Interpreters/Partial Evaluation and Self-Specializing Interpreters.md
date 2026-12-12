@@ -546,3 +546,4 @@ Users write each bytecode's semantics as a C++ function. Deegen produces a regis
 - [[Multi-Stage Programming]] — The hand-annotated version: MetaOCaml, LMS, BuildIt and Template Haskell write the binding times into the program.
 - [[Function Specialization]] — The small, automatic case in ahead-of-time compilers: one clone of a function per constant argument.
 - [[Inlining]] — The inline cost models that limit how far an ordinary compiler specializes across calls.
+- [[Type Feedback and Value Profiling]] — Truffle profiles and splitting compared with other engines' feedback.

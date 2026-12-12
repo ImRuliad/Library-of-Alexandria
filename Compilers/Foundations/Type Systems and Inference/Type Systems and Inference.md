@@ -120,7 +120,7 @@ Three tensions shape every design:
 | **Layout** | Size, alignment, field offsets, calling convention | Swift must instantiate `Pair<T>` metadata "to compute field offsets" in unspecialized code ([Pestov & McCall, LLVM Dev Mtg 2017](https://llvm.org:443/devmtg/2017-10/slides/Pestov-McCall-ImplementingGenerics.pdf)) |
 | **Optimization** | Aliasing, purity and range facts for free | Distinct types can't alias under type-based alias rules; a refined `Nat` needs no negative check |
 
-[[JIT Compilation|JITs]] for dynamic languages rebuild the same information at run time from type feedback; a static checker gets it before the program runs.
+[[JIT Compilation|JITs]] for dynamic languages rebuild the same information at run time from [[Type Feedback and Value Profiling|type feedback]]; a static checker gets it before the program runs.
 
 ### Static vs Dynamic, Nominal vs Structural
 

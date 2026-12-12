@@ -97,7 +97,7 @@ The running program, however, almost always calls `sum` with arrays of objects b
 
 So a speculative compiler needs three things:
 
-1. A way to decide what is *probably* true ([[Profile-Guided Optimization|profiling]] and type feedback from lower tiers).
+1. A way to decide what is *probably* true ([[Profile-Guided Optimization|profiling]] and [[Type Feedback and Value Profiling|type feedback]] from lower tiers).
 2. A cheap way to notice when the bet is wrong, either a check in the code (a *guard*) or a notification from the runtime (a *dependency*).
 3. A way to keep running *correctly* after a wrong bet, without having compiled the slow cases. That last part is **deoptimization**: transfer the live state of the optimized frame into the frame shape the unoptimized code expects, and resume there.
 
@@ -444,3 +444,4 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Inlining]] — Inlining in ahead-of-time compilers, which have no way back from a wrong guess.
 - [[JIT Inlining Heuristics]] — When monomorphic, bimorphic and majority-receiver inlines are emitted, and what their miss paths do.
 - [[Dynamic Value Representation]] — The Smi, HeapNumber and NaN-boxed layouts that guards test and deopt re-tags into.
+- [[Type Feedback and Value Profiling]] — What the profiles that speculation bets on record, and how exits feed back into them.
