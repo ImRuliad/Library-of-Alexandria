@@ -445,4 +445,5 @@ Open problems:
 - [[Silent Data Corruption]] and [[End-to-End Data Integrity]]: checking honest-but-faulty storage, where scrubs replace challenges.
 - [[Anti-Entropy and Repair]]: rebuilding lost pieces, the operation Walrus pauses during a challenge.
 - [[Object Storage]]: the centralized stores these networks compete with.
-- Planned: [[Verifiable Information Dispersal]], [[Durability Modeling]], [[Erasure Code Commitments]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].
+- [[Erasure Code Commitments]]: binding each sampled piece to one codeword (KZG, FRIDA, ZODA), the publication-side counterpart of storage proofs.
+- Planned: [[Verifiable Information Dispersal]], [[Durability Modeling]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].
