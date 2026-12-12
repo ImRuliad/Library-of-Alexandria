@@ -155,9 +155,9 @@ timeline
     Before 2025 : TensorRT-LLM and vLLM custom one-shot / two-shot all-reduce over CUDA IPC
     Nov 2024 : TensorRT-LLM MultiShot - NVSwitch multicast all-reduce, up to 3x lower latency
     2025 : TensorRT-LLM fuses one-shot AR + Add RMSNorm + NVFP4 quant for DeepSeek-R1 on B200 : NCCL 2.27 symmetric kernels - up to 9x lower small-message latency
-    2025-2026 : FlashInfer comm kernels; vLLM fuse_allreduce_rms on by default at O2 : TokenWeave (MLSys 2026 oral)
+    2025-2026 : FlashInfer comm kernels, vLLM fuse_allreduce_rms on by default at O2 : TokenWeave (MLSys 2026 oral)
     Jul 2026 : SiFAR speculative all-reduce : Shen et al. near speed-of-light NCCL kernels
-    Nov 2026 : vLLM v0.35 docs; TRT-LLM Lamport clear-size fix
+    Nov 2026 : vLLM v0.35 docs : TRT-LLM Lamport clear-size fix
 ```
 
 | When | What changed | Source |

@@ -36,7 +36,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/transformer-engine/api/c/normalization.html
   - https://docs.vllm.ai/en/latest/api/vllm/model_executor/layers/layernorm/
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -463,7 +463,7 @@ Open problems:
 - [[Stochastic Rounding on GPUs]] — An unbiased alternative rounding mode.
 - [[Correctness Checking for Generated Kernels]] — Tolerances, and why biased errors slip through.
 - [[Top-k and Sampling Kernels]] — Softmax over the vocabulary at decode time.
-- [[Fused AllReduce and Norm Kernels for TP Inference]] — RMSNorm fused with communication and quantization (planned).
+- [[Fused AllReduce and Norm Kernels for TP Inference]] — RMSNorm fused with the TP all-reduce, residual add and quantization.
 - [[Triton]] — The language of Liger and the tutorial kernels.
 - [[Thread Block Clusters and Distributed Shared Memory]] — Splitting long rows across blocks.
 - [[Roofline Model and Arithmetic Intensity]] — Why these kernels are memory-bound.

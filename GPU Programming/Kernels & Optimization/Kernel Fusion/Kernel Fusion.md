@@ -31,7 +31,7 @@ sources:
   - https://arxiv.org/pdf/2511.02043
   - https://developer.nvidia.com/blog/cuda-graphs
 created: 2026-11-26
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -357,3 +357,4 @@ Open problems:
 - [[GNN Message-Passing Kernels]] — Fusing message and reduce so per-edge GNN messages never reach HBM, and SDDMM-softmax-SpMM in one kernel.
 - [[Kernel Launch Internals and Launch Overhead]] — The fixed per-launch cost that fusion removes.
 - [[Numerics of Normalization and Softmax Kernels]] — FP32 statistics, Welford merges and online softmax inside fused norm and softmax kernels.
+- [[Fused AllReduce and Norm Kernels for TP Inference]] — Fusing a collective with its epilogue: all-reduce, residual add, RMSNorm and quantize in one kernel.

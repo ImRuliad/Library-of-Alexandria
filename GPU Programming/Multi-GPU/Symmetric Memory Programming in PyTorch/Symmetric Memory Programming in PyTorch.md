@@ -33,7 +33,7 @@ sources:
   - https://docs.vllm.ai/en/v0.10.2/api/vllm/distributed/device_communicators/symm_mem.html
   - https://sessionize.com/api/v2/s2rq62nk/view/markdown/session/1256215
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -421,6 +421,7 @@ The parallel development on the NCCL side, where kernels call NCCL directly (LSA
 - [[NCCL Device API and GPU-Initiated Networking]] — NCCL's own device-side path to the same symmetric buffers.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink, NVSwitch multicast and NCCL's collective algorithms.
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Async TP, the first user of symmetric memory.
+- [[Fused AllReduce and Norm Kernels for TP Inference]] — One-shot and two-shot all-reduce fused with residual add, RMSNorm and quantize for decode.
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Where `all_to_all_vdev`-style dispatch gets fused into expert GEMMs.
 - [[Tensor-Parallel-Invariant Collectives]] — Fixed-order reductions built on direct peer access.
 - [[Triton]] — The language most symmetric-memory kernels are written in.

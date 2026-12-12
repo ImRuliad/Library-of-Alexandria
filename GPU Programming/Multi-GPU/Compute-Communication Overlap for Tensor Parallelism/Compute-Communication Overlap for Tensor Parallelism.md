@@ -48,7 +48,7 @@ sources:
   - https://github.com/NVIDIA/TransformerEngine/blob/main/transformer_engine/common/comm_gemm_overlap/comm_gemm_overlap.cpp
   - https://docs.nvidia.com/nemo/megatron-bridge/0.5.0/apidocs/bridge/bridge.training.comm_overlap.html
 created: 2026-11-29
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -361,7 +361,7 @@ mKernel (Berkeley and others, Sep 2026) extends tile-level fusion across nodes: 
 
 Decode-time TP is a different regime. $M$ is a few to a few hundred tokens, so a GEMM has few tiles and the all-reduce is latency-bound (microseconds of fixed cost), not bandwidth-bound. There is little GEMM to hide under, and FLUX itself saw small-$M$ decode slow down ([FLUX](https://arxiv.org/html/2406.06858v1)). Inference stacks therefore attack the collective itself:
 
-- **Fuse the all-reduce with what follows.** vLLM's `fuse_allreduce_rms` pass "fuses the tensor-parallel all-reduce collective with the subsequent residual add, RMSNorm, and optionally a quantization step into a single FlashInfer / TRT-LLM communication kernel", on by default at O2 for Hopper/Blackwell with TP > 1, applied only at small token counts, with an indicative 5% to 20% end-to-end gain ([vLLM docs, v0.34](https://docs.vllm.ai/en/stable/design/fusions/)).
+- **Fuse the all-reduce with what follows.** vLLM's `fuse_allreduce_rms` pass "fuses the tensor-parallel all-reduce collective with the subsequent residual add, RMSNorm, and optionally a quantization step into a single FlashInfer / TRT-LLM communication kernel", on by default at O2 for Hopper/Blackwell with TP > 1, applied only at small token counts, with an indicative 5% to 20% end-to-end gain ([vLLM docs, v0.34](https://docs.vllm.ai/en/stable/design/fusions/)). How those kernels work (Lamport flags, one-shot vs two-shot, quantize patterns): [[Fused AllReduce and Norm Kernels for TP Inference]].
 - **Overlap one half of the batch with the other.** TokenWeave (Microsoft Research India, MLSys 2026) splits the tokens into two wave-aware halves so one half's AllReduce + RMSNorm runs while the other half computes, using a multimem-based fused kernel that needs only 2 to 8 SMs on 8 H100s. Up to 1.28x lower latency on Llama-3.3-70B; the authors note that vLLM, SGLang and TensorRT-LLM do not enable TP overlap by default ([TokenWeave](https://arxiv.org/pdf/2505.11329)).
 
 Overlapping two halves of a batch is *independent* overlap again: it sidesteps the dependency rather than decomposing it.
@@ -488,3 +488,4 @@ Bars: GEMM intensity from the worked example. Line: H100 dense BF16 peak divided
 - [[GPU Cluster Infrastructure]] — NVLink domains vs scale-out networks.
 - [[Symmetric Memory Programming in PyTorch]] — The allocator, rendezvous handle and signal pads that async TP runs on.
 - [[NCCL Device API and GPU-Initiated Networking]] — The device API behind in-kernel LSA, multimem and GIN communication.
+- [[Fused AllReduce and Norm Kernels for TP Inference]] — The decode-time alternative: fuse the all-reduce with residual add, RMSNorm and quantize instead of overlapping it.

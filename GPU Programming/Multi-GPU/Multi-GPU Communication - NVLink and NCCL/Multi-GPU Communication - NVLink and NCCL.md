@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/abs/2510.20171v4
   - https://arxiv.org/html/2504.09014v3
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -349,6 +349,7 @@ ncclCommDestroy(comm);
 - [[GPU-Initiated Communication with NVSHMEM]] — One-sided puts and signals from inside kernels, NVSHMEM vs the NCCL device API.
 - [[Collective Communication]] — The distributed-systems view: alpha-beta cost models, lower bounds, choosing algorithms by message size, in-network reduction and fault-tolerant collectives at 100k GPUs (Distributed Systems area).
 - [[Compute-Communication Overlap for Tensor Parallelism]] — Hiding tensor-parallel all-gathers and reduce-scatters under the GEMMs that depend on them.
+- [[Fused AllReduce and Norm Kernels for TP Inference]] — Small decode all-reduces fused with the norm that follows, and the Lamport flag protocol.
 - [[UCX and UCXX for GPU Communication]] — Point-to-point messaging with tags and active messages over NVLink, RDMA or TCP; why query engines and KV-cache transfer use it instead of NCCL.
 - [[Symmetric Memory Programming in PyTorch]] — PyTorch's symmetric tensors: one-shot, two-shot and multimem all-reduce, NCCL window registration and copy-engine collectives.
 - [[NCCL Device API and GPU-Initiated Networking]] — LSA, multimem, GIN and CFT calls from inside kernels, GDAKI vs proxy backends, NCCL EP.
