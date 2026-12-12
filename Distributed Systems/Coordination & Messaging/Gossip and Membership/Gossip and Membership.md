@@ -272,3 +272,4 @@ Open problems:
 - [[Service Discovery]] — Membership turned into routable instance sets: DNS, registries, xDS and client-side balancing.
 - [[Health Checking and Capacity Floors]] — The same false-positive problem in load balancers: outlier ejection, panic thresholds and fail open.
 - [[Data Availability Sampling]] — Gossip subnets per data column in Ethereum's PeerDAS, and cell-level partial messages.
+- [[Network Coding for Data Availability]] — RLNC gossip: relays forward fresh random combinations instead of copies (potuz's proposal, OptimumP2P and mump2p on Ethereum), with homomorphic checks against pollution.

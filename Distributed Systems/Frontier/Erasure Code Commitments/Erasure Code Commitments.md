@@ -365,7 +365,7 @@ $$
 
 **The 2D PeerDAS proposal.** A February 2026 Hegota headliner proposal (by leobago) adds row custody, row topics, cell-level messaging and a native 2D design, building rows locally with `getBlobsV3` from the mempool for about 90% of blobs, and extending columns "off the critical path" ([Ethereum Magicians](https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652)). In reply, cskiraly argued row-based reconstruction does not need 2D encoding at all: row encoding already exists, and feeding rebuilt rows back into column channels is "already implemented in the FullDAS prototype"; the second dimension mainly buys cheaper sampling and need not be a second Reed-Solomon code (same thread). As of ethereum.org's Hegota page (updated October 16, 2026), the two scheduled headliners are FOCIL and frame transactions; neither partial reconstruction nor 2D PeerDAS is listed ([ethereum.org](https://ethereum.org/en/roadmap/hegota/)).
 
-**Other codes.** Birenjith (ethresear.ch handle), with Emanuele Viterbo and Dankrad Feist, propose block circulant codes whose local codes are stacked 1D Reed-Solomon codes, so they "fit KZG commitments", and report beating 2D Reed-Solomon on tolerable erasures at the same rate, at the cost of much larger local codes ([ethresear.ch, Apr 2026](https://ethresear.ch/t/alternatives-to-2d-reed-solomon-codes-in-das/24639)). Random linear network coding takes another route: commit to the *uncoded* data and let anyone recode fresh coded symbols; its authors cite RLNC's "composability and repairability" but do not analyze whether recoded shares verify against the commitment ([Grundei et al., Optimum](https://arxiv.org/html/2509.21586v1)).
+**Other codes.** Birenjith (ethresear.ch handle), with Emanuele Viterbo and Dankrad Feist, propose block circulant codes whose local codes are stacked 1D Reed-Solomon codes, so they "fit KZG commitments", and report beating 2D Reed-Solomon on tolerable erasures at the same rate, at the cost of much larger local codes ([ethresear.ch, Apr 2026](https://ethresear.ch/t/alternatives-to-2d-reed-solomon-codes-in-das/24639)). Random linear network coding takes another route: commit to the *uncoded* data and let anyone recode fresh coded symbols; its authors cite RLNC's "composability and repairability" but do not analyze whether recoded shares verify against the commitment ([Grundei et al., Optimum](https://arxiv.org/html/2509.21586v1)). Other proposals answer that: with per-vector Pedersen commitments or KZG, a recoded share verifies against the original commitments by linearity, and linearly homomorphic signatures do the same with one group element per packet, none of them post-quantum (see [[Network Coding for Data Availability]]).
 
 **Repair path, scheme by scheme.**
 
@@ -377,7 +377,7 @@ $$
 | LeanDA | Rows are SNARK-proved codewords, so a correctly rebuilt cell should hash to its committed digest and pass its column path (this note's inference; the post states the property but not the steps) | LeanDA post |
 | Multiplicity codes | Opening proofs at a point are recomputed from a few other proofs | eprint 2025/1414 |
 | LR-DAS | Any $r$ values of a group yield openings for the whole group, no auxiliary data | eprint 2025/1851 |
-| RLNC | Recoding is possible; proof of a recoded share not analyzed | arXiv 2509.21586 |
+| RLNC | Recompute nothing: a recoded share checks against $\sum_i c_i C_i$ of per-vector Pedersen or KZG commitments, or carries a combined homomorphic signature; not post-quantum | [[Network Coding for Data Availability]] |
 
 ### The Schemes Side by Side
 
@@ -472,4 +472,5 @@ Open problems:
 - [[Erasure-Coded Consensus]] and [[Reliable Broadcast]]: coded dispersal inside agreement protocols, where the same "is this a codeword?" question appears.
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary model and the chains that deploy these schemes.
 - [[Anti-Entropy and Repair]]: repair in crash-fault systems, where nobody has to prove a rebuilt piece is genuine.
+- [[Network Coding for Data Availability]]: RLNC sampling by coding, collective custody and block propagation, where repair is any fresh combination that verifies by linearity.
 - Planned: [[Verifiable Information Dispersal]], [[Authenticated Data Structures]].

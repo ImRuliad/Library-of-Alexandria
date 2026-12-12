@@ -393,6 +393,7 @@ Open problems:
 
 - [[Erasure Coding]]: Reed-Solomon, MDS codes, repair cost; a short PeerDAS and Walrus summary that points here.
 - [[Erasure Code Commitments]]: KZG cells, FRIDA, ZODA and newer schemes that bind samples to one codeword, and why repairability decides which one ships.
+- [[Network Coding for Data Availability]]: sampling random combinations of uncoded data instead of fixed codeword positions (RLNC), and RLNC block propagation.
 - [[Erasure-Coded Consensus]]: coding inside consensus logs, and eAVID's dispersal under Byzantine faults.
 - [[Reliable Broadcast]]: coded broadcast and verifiable information dispersal, the same "any $k$ pieces" idea with agreement on top.
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the threat model and the chains that use DAS.

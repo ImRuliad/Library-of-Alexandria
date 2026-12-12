@@ -447,4 +447,5 @@ Open problems:
 - [[Object Storage]]: the centralized stores these networks compete with.
 - [[Proofs of Space and Depth-Robust Graphs]]: the graph pebbling and stacked depth-robust graphs behind SDR sealing, and Chia's and Spacemesh's use of disk as a consensus resource.
 - [[Erasure Code Commitments]]: binding each sampled piece to one codeword (KZG, FRIDA, ZODA), the publication-side counterpart of storage proofs.
+- [[Network Coding for Data Availability]]: sampling by coding, a random linear challenge answered with one combination and checked against public homomorphic commitments, the same move as compact PoR.
 - Planned: [[Verifiable Information Dispersal]], [[Durability Modeling]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].
