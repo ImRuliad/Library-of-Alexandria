@@ -47,6 +47,7 @@ sources:
   - https://www.eigenlabs.org/blog/eigenda-v2-core-architecture/
   - https://arxiv.org/abs/2505.05370
   - https://arxiv.org/html/2505.05370v2
+  - https://arxiv.org/html/2505.05370v4
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -87,7 +88,7 @@ updated: 2026-12-12
 
 - **The problem:** a block producer can publish a header and withhold the data behind it. Nobody can then check or rebuild the state, and nobody can prove the withholding happened. Downloading everything is the classic fix; sampling replaces it.
 - **The trick:** extend the data with an [[Erasure Coding|erasure code]] so that any half rebuilds the whole. An attacker must then hide more than half of the extended data, and each random sample has a better than even chance of hitting a hole ([Al-Bassam, Sonnino, Buterin, 2018](https://arxiv.org/abs/1809.09044v5)).
-- **In production:** Ethereum's PeerDAS (live since December 3, 2025) splits each slot's extended blob data into 128 columns; a node custodies at least 4 and samples at least 8, checks every cell against KZG commitments, and anyone holding 64 columns rebuilds the rest ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). Celestia samples a two-dimensional code. Walrus uses a two-dimensional code for long-term storage, with storage challenges that need no timing assumptions ([Danezis et al.](https://arxiv.org/abs/2505.05370)).
+- **In production:** Ethereum's PeerDAS (live since December 3, 2025) splits each slot's extended blob data into 128 columns; a node custodies at least 4 and samples at least 8, checks every cell against KZG commitments, and anyone holding 64 columns rebuilds the rest ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). Celestia samples a two-dimensional code. Walrus uses a two-dimensional code for long-term storage; its whitepaper adds storage challenges that need no timing assumptions ([Danezis et al.](https://arxiv.org/abs/2505.05370)), though the CCS 2026 version of the paper drops them (see [[Proofs of Storage and Retrievability]]).
 - **As of December 2026:** Ethereum still runs at a blob target of 14 and a maximum of 21, set by the second blob-parameter fork on January 7, 2026; the next raise (BPO3) is a draft with no values, and Glamsterdam, which the next raises are tied to, reaches the Hoodi testnet on December 15, 2026 with no mainnet date. The research frontier is cell-level dissemination, two-dimensional PeerDAS and hash-based commitments without a trusted setup.
 
 ## ***The Problem***
@@ -112,7 +113,7 @@ The naive fix, every node downloads every block, caps throughput at what the wea
 
 ### Availability Is Not Validity
 
-Availability asks "can every byte the header commits to be downloaded by someone who wants it?" Validity asks "is the content correct?" DAS answers only the first. It also answers it only for a window: Ethereum guarantees blob data for about 18 days (4,096 epochs) and then prunes it ([ethereum.org, Dencun](https://ethereum.org/en/roadmap/dencun/)). DAS proves *publication*, not long-term storage. Long-term storage is a different problem with a different tool (storage proofs and challenges, see [[#Walrus, Availability as Storage|Walrus]]).
+Availability asks "can every byte the header commits to be downloaded by someone who wants it?" Validity asks "is the content correct?" DAS answers only the first. It also answers it only for a window: Ethereum guarantees blob data for about 18 days (4,096 epochs) and then prunes it ([ethereum.org, Dencun](https://ethereum.org/en/roadmap/dencun/)). DAS proves *publication*, not long-term storage. Long-term storage is a different problem with a different tool (storage proofs and challenges, see [[#Walrus, Availability as Storage|Walrus]] and [[Proofs of Storage and Retrievability]]).
 
 ### Why Erasure Coding Makes Sampling Work
 
@@ -288,7 +289,7 @@ Walrus (Mysten Labs) asks a different question: not "was it published?" but "wil
 
 ### Storage Challenges Without Synchrony
 
-Proving that a node *still stores* data usually assumes bounded delays: a node that answers too late is treated as a cheater. Walrus's challenge works in an asynchronous network ([Danezis et al.](https://arxiv.org/html/2505.05370v2)):
+Proving that a node *still stores* data usually assumes bounded delays: a node that answers too late is treated as a cheater (the timing-based designs, Filecoin's among them, are compared in [[Proofs of Storage and Retrievability]]). Walrus's challenge, as described in arXiv v2 and whitepaper v2.0, works in an asynchronous network ([Danezis et al.](https://arxiv.org/html/2505.05370v2)):
 
 1. A "challenge start" event appears on-chain near the end of an epoch. Nodes stop serving reads and recovery, and post an acknowledgment that reveals a share of a random coin.
 2. After $2f+1$ acknowledgments the coin is revealed and seeds the choice of blobs each node must prove.
@@ -302,6 +303,8 @@ $$
 
 because $2f + 1$ acknowledgments mean at least $f + 1$ honest nodes have already stopped serving. *Worked example,* $f = 1$: the cheater needs 3 symbols, can get at most 1 from the one honest node still serving and 0 from accomplices, so it cannot produce its sliver and no honest node signs its certificate.
 
+Status: the CCS 2026 version of the Walrus paper (arXiv v4) no longer describes this challenge or claims it as the first asynchronous storage proof, and no source found shows it running on mainnet ([arXiv v4](https://arxiv.org/html/2505.05370v4)).
+
 ### Committees Instead of Sampling
 
 Not every availability layer samples. EigenDA V2 Reed-Solomon codes each blob into 8,192 chunks, any 1,024 of which rebuild it; operators download their chunks, check them against a KZG commitment, and sign; a blob is confirmed once operators holding 55% of stake (the default) have signed, and chunks are kept for two weeks ([Eigen Labs, Sep 2025](https://www.eigenlabs.org/blog/eigenda-v2-core-architecture/)). That is a committee attestation: a client trusts that enough stake is honest, rather than checking for itself. The difference from DAS is who can verify. With DAS, a node outside the committee gets its own probabilistic guarantee.
@@ -313,7 +316,7 @@ Not every availability layer samples. EigenDA V2 Reed-Solomon codes each blob in
 | Goal | Publication for ~18 days | Publication | Paid long-term storage | Publication for 2 weeks |
 | Code | 1D RS per blob, rate 1/2 | 2D RS, $k^2 \to 4k^2$ | 2D Red Stuff, ~4.5x | 1D RS, 8x |
 | Encoding bound by | KZG cell proofs | Merkle roots + bad-encoding fraud proofs | Commitments + re-encode check on read | KZG |
-| Who checks | Every node samples ≥ 8 of 128 columns | Light nodes sample (16 shares) | Readers; storage challenges each epoch | Operators sign; clients trust 55% stake |
+| Who checks | Every node samples ≥ 8 of 128 columns | Light nodes sample (16 shares) | Readers; storage challenges each epoch (whitepaper design, not confirmed deployed) | Operators sign; clients trust 55% stake |
 | Trust setup | KZG ceremony (1 of 141,416) | None | None | KZG |
 
 ## ***Where It Is Now***
@@ -351,7 +354,7 @@ Open problems:
 - **Unlinkable queries and the network layer.** Selective disclosure works if the attacker can tell which queries come from which node. Sampling over ordinary peer connections leaks that. Robust distributed arrays prove security for one grid-shaped network design ([arXiv 2504.13757](https://arxiv.org/pdf/2504.13757)), but PeerDAS's deployed gossip layer has no such proof in the sources read here.
 - **The propagation deadline.** Data has to be spread and sampled within seconds of the slot start ([PANDAS](https://arxiv.org/abs/2507.00824)). Blob limits are capped more by this than by sampling math, which is why they wait on ePBS.
 - **Private blobs.** Cell-level dissemination saves the most when blobs are already in mempools. Blobs that skip the public mempool reach most nodes only through columns.
-- **Publication is not storage.** After 18 days Ethereum blobs are gone; long-lived availability needs a storage protocol (Walrus) or an archive, and the two layers have different threat models.
+- **Publication is not storage.** After 18 days Ethereum blobs are gone; long-lived availability needs a storage protocol (Walrus) or an archive, and the two layers have different threat models ([[Proofs of Storage and Retrievability]]).
 - **Post-quantum.** KZG would need replacing; FRI- and tensor-code-based commitments exist but cost more bandwidth.
 
 ## ***Resources***
@@ -394,5 +397,6 @@ Open problems:
 - [[Set Reconciliation]]: syncing what peers already have, the same instinct as cell-level dissemination.
 - [[Anti-Entropy and Repair]]: healing missing pieces, here done by supernodes republishing columns.
 - [[Object Storage]]: the centralized counterpart of Walrus's coded blob store.
+- [[Proofs of Storage and Retrievability]]: PDP, PoR, Filecoin PoRep and PoSt, and why storage challenges usually lean on timing.
 - [[Fair Ordering]]: mempool design, which decides how many blobs nodes already hold.
 - Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]], [[Durability Modeling]].

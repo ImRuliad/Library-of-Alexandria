@@ -31,7 +31,7 @@ sources:
   - https://blog.cloudflare.com/meerkat-introduction
   - https://arxiv.org/abs/2611.01323
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -400,3 +400,4 @@ The design point: pay nothing extra in the common case, and fall back to asynchr
 - [[Gray and Fail-Slow Failures]] — slow-but-alive leaders that fool timeouts.
 - [[Flexible Quorums]] — quorum intersection, the counting argument behind every safety proof here.
 - [[Deterministic Simulation Testing]] — how randomized protocols get tested reproducibly.
+- [[Proofs of Storage and Retrievability]] — why deadline-based storage challenges break without a delay bound, and Walrus's asynchronous challenge.

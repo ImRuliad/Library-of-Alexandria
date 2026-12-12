@@ -359,4 +359,5 @@ Open problems:
 - [[Formal Methods in Practice]]: checking leader-change logic like LeaderPre.
 - [[Shared Logs]] and [[Object Storage]]: other places coding sits relative to ordering.
 - [[Data Availability Sampling]]: coded data checked by random sampling instead of quorum overlap (PeerDAS, Celestia, Walrus).
+- [[Proofs of Storage and Retrievability]]: proving coded data is still held, Filecoin through Walrus.
 - Planned: [[Erasure-Coded Block Propagation]].

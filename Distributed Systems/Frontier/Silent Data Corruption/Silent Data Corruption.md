@@ -41,7 +41,7 @@ sources:
   - https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/
   - https://jepsen.io/analyses/tigerbeetle-0.16.11
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -512,3 +512,4 @@ Open problems worth tracking:
 - [[Checkpointing]] — How checkpoints are taken and tiered, and why they need verifying.
 - [[Crash Consistency]] — SSDs under power faults, and recovery that tells a torn tail from corruption.
 - [[Block-Layer Data Protection]] — Per-block checksums and address tags carried from the application to the media, and why they miss lost writes.
+- [[Proofs of Storage and Retrievability]] — The adversarial version of scrubbing: checking a provider that may lie about still holding the data.

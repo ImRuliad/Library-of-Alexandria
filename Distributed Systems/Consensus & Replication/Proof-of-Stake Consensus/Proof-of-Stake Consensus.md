@@ -445,3 +445,4 @@ Open problems:
 - [[One-Round BFT Finality]] — Minimmit, Votor and the $5f + 1$ arithmetic behind finalizing in one voting round.
 - [[Fair Ordering]] — MEV, encrypted mempools, Arbitrum's sequencer auctions and FOCIL inclusion lists.
 - [[Data Availability Sampling]] — Ethereum's PeerDAS: validators sample blob columns and vote only for blocks whose data is available.
+- [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.

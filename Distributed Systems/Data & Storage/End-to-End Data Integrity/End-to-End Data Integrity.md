@@ -34,7 +34,7 @@ sources:
   - https://blog.allegro.tech/2025/12/transactions-arent-enough.html
   - https://www.phoronix.com/news/Linux-7.1-Revamps-T10-PI
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -423,3 +423,4 @@ Open problems:
 - [[Durability Modeling]] — Planned: how scrub intervals and repair windows set durability.
 - [[SSD Interference and Data Placement]] — SSD garbage collection, write amplification and FDP placement on drives shared by many tenants.
 - [[Block-Layer Data Protection]] — T10 PI and NVMe guard formats in depth, Linux's integrity layer, io_uring PI and file-system-generated PI.
+- [[Proofs of Storage and Retrievability]] — Spot-check sampling and homomorphic tags for storage you don't control.

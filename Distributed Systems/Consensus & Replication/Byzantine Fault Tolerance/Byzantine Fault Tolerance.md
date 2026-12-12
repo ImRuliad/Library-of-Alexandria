@@ -274,3 +274,4 @@ Open problems:
 - [[Fair Ordering]] — Order-fairness as a third property beside safety and liveness: Aequitas, Themis, Pompē and the Condorcet limit
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora's HotStuff safety bugs, such as lock amnesia after restart.
 - [[Data Availability Sampling]] — Data withholding as a Byzantine fault that can't be proven after the fact, checked by erasure coding plus random sampling.
+- [[Proofs of Storage and Retrievability]] — Storage providers paid per byte as Byzantine provers; Walrus uses $2f+1$ quorums instead of deadlines to catch deleted data.

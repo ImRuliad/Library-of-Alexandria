@@ -57,7 +57,7 @@ sources:
   - https://developers.cloudflare.com/r2/api/s3/conditional-operations/
   - https://www.tigrisdata.com/docs/concepts/architecture/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -549,3 +549,4 @@ Open problems worth tracking:
 - [[Erasure Coding]] — Reed-Solomon, LRCs, regenerating codes, wide stripes and repair in depth.
 - [[End-to-End Data Integrity]] — Client-to-bucket checksums, CRC64NVME and scrubbing in context of the end-to-end argument.
 - [[Checkpointing]] — Training checkpoints: the durable tier behind in-memory copies.
+- [[Proofs of Storage and Retrievability]] — Auditing a store you don't trust: PDP, PoR and the decentralized networks' replication proofs.

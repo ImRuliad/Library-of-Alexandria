@@ -381,7 +381,7 @@ $$
 
 **Ethereum PeerDAS.** Fusaka activated on mainnet on December 3, 2025 at 21:49:11 UTC ([Ethereum Foundation](https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement)). Its PeerDAS treats each blob as a polynomial, evaluates it at twice as many points (a Reed-Solomon extension), and splits the extended data into 128 columns gossiped on separate subnets. Any node with at least 64 columns can rebuild the rest; ordinary nodes custody a few columns and check them against KZG commitments in the block, so sampling gives a probabilistic guarantee that the whole blob is available ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). Blob-parameter-only forks then raised the per-block blob target and maximum from 6/9 to 10/15 (December 9, 2025) and 14/21 (January 7, 2026) ([Ethereum Foundation](https://blog.ethereum.org/2025/11/06/fusaka-mainnet-announcement)).
 
-**Walrus and Red Stuff.** Mysten Labs' Walrus encodes a blob in two dimensions, so a node that lost its pieces rebuilds them with bandwidth proportional to what it lost, $O(|\text{blob}|/n)$ per node, instead of $O(|\text{blob}|)$ as with one-dimensional Reed-Solomon. It runs at about 4.5x replication, against 25x for full replication and 3x for classic RS at the same $10^{-12}$ security target, and supports storage challenges without assuming network synchrony ([Danezis et al., arXiv 2505.05370](https://arxiv.org/abs/2505.05370)). See [[Byzantine Fault Tolerance]] for the threat model.
+**Walrus and Red Stuff.** Mysten Labs' Walrus encodes a blob in two dimensions, so a node that lost its pieces rebuilds them with bandwidth proportional to what it lost, $O(|\text{blob}|/n)$ per node, instead of $O(|\text{blob}|)$ as with one-dimensional Reed-Solomon. It runs at about 4.5x replication, against 25x for full replication and 3x for classic RS at the same $10^{-12}$ security target, and its whitepaper describes storage challenges without assuming network synchrony ([Danezis et al., arXiv 2505.05370](https://arxiv.org/abs/2505.05370)); the CCS 2026 version drops that section (see [[Proofs of Storage and Retrievability]]). See [[Byzantine Fault Tolerance]] for the threat model.
 
 ## ***Where It Is Now***
 ---
@@ -471,6 +471,7 @@ Open problems:
 - [[Paxos]] — RS-Paxos and quorum intersection with coded fragments.
 - [[Witness Replicas]] — Another way to keep quorums without full copies everywhere.
 - [[Byzantine Fault Tolerance]] — The threat model for PeerDAS and Walrus.
+- [[Proofs of Storage and Retrievability]] — How erasure codes turn spot checks into proofs that a whole file can be rebuilt.
 - [[Disaggregated Systems]] — Shared storage tiers that code underneath compute.
 - [[Disaggregated LSMs and Compaction Offload]] — LSM value files stored erasure-coded on shared storage.
 - [[Databases on Object Storage]] — Databases that inherit S3's coding and its costs.
