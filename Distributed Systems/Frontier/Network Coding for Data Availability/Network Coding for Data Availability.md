@@ -298,7 +298,7 @@ Notes on the table:
 - **BFKW** signs vectors much like BLS signs messages: signing costs $M$ hashes to G2 for an $M$-dimensional vector, and each signature carries a per-slot identifier so signatures from different blocks cannot be combined. It needs a large prime field, while fast RLNC libraries often use extension fields like $\mathbb{F}_{2^8}$.
 - **Batch vs packet checks.** Grundei argued in the same thread that generation-level checks can be cheaper when fewer than about 3% of packets are poisoned, while packet-level verification catches bad packets immediately and makes it easy to blame the sender.
 - **Coefficient overhead is the other half.** Herold shows the coefficient vector costs about as much as the signature overhead, so removing coefficients alone saves under half; his best trick, sparse coefficient sets that exploit what the receiver already holds, cuts it to about $N - k$ field elements plus some bits, but does not compound across hops ([ethresear.ch, Feb 2026](https://ethresear.ch/t/rlnc-optimizations/24149)).
-- **Krohn-style homomorphic hashes** verify too, but need a trusted per-file hash list and are discrete-log based ([paper](https://www.cs.princeton.edu/~mfreed/docs/authcodes-sp04.pdf)).
+- **Krohn-style homomorphic hashes** verify too, but need a trusted per-file hash list and are discrete-log based ([paper](https://www.cs.princeton.edu/~mfreed/docs/authcodes-sp04.pdf)). Post-quantum candidates for this table are compared in [[Post-Quantum Homomorphic Authentication]].
 
 ### Fixed-Rate Codes vs RLNC Side by Side
 
@@ -330,7 +330,7 @@ Notes on the table:
 
 *RLNC buys stronger samples, no stored redundancy and painless repair. It pays in large coefficients, commitments that grow with the number of pieces, interactive proofs, and cryptography a quantum computer would break.*
 
-- **Post-quantum verification of recoded shares.** Pedersen, KZG and BFKW all rest on discrete-log or pairing assumptions; the BFKW authors call an efficient post-quantum linearly homomorphic signature for RLNC an open question. Meanwhile the hash-based code commitments, the usual post-quantum candidates (FRIDA, ZODA, Merkle cells), do not let relays mint verifiable shares ([[Erasure Code Commitments]]). This is the central tension: the property that makes RLNC useful is linearity, and hashes destroy it.
+- **Post-quantum verification of recoded shares.** Pedersen, KZG and BFKW all rest on discrete-log or pairing assumptions; the BFKW authors call an efficient post-quantum linearly homomorphic signature for RLNC an open question. Meanwhile the hash-based code commitments, the usual post-quantum candidates (FRIDA, ZODA, Merkle cells), do not let relays mint verifiable shares ([[Erasure Code Commitments]]). This is the central tension: the property that makes RLNC useful is linearity, and hashes destroy it. Lattice schemes keep linearity only for short vectors, so they work over $\mathbb{F}_2$ with a bounded number of combinations; homomorphic MACs and delayed checksums are the other post-quantum routes (see [[Post-Quantum Homomorphic Authentication]]).
 - **Field size mismatch.** Security wants ~255-bit prime fields, so each coefficient is 32 bytes; fast RLNC wants $\mathbb{F}_{2^8}$. Small coefficients cut overhead but weaken analysis or, for small-subfield curves, may be insecure ([Nashatyrev](https://ethresear.ch/t/alternative-das-concept-based-on-rlnc/22651), [Herold](https://ethresear.ch/t/rlnc-optimizations/24149)).
 - **Commitments grow with pieces.** Per-vector commitments cost $32N$ bytes; with $N = S^2$ that is quadratic in the sharding factor, capping practical $S$ near 8 to 32.
 - **Who holds the data.** On-demand sampling proves the *queried claimer* can answer; it assumes claimers hold everything and pushes computation onto them per sample. Spreading custody brings back the questions fixed codes answer structurally: do basis vectors spread evenly across honest nodes under Byzantine behavior?
@@ -379,6 +379,7 @@ Notes on the table:
 - [[Erasure Code Commitments]]: code binding and repairability; RLNC is one of the repair routes compared there.
 - [[Data Availability Sampling]]: PeerDAS, Celestia and Walrus, the fixed-code designs RLNC-DAS competes with.
 - [[Proofs of Storage and Retrievability]]: random linear challenges with homomorphic tags, the same check pointed at one server.
+- [[Post-Quantum Homomorphic Authentication]]: lattice signatures, homomorphic MACs and delayed checksums for recoded shares without discrete logs or pairings.
 - [[Gossipsub and Its Successors]]: the gossipsub layer that RLNC propagation replaces or supplements; [[Gossip and Membership]] has the epidemic basics.
 - [[Reliable Broadcast]] and [[Erasure-Coded Consensus]]: coded dissemination with agreement on top.
 - [[Set Reconciliation]]: rateless IBLTs, the same "stream coded symbols until the receiver can decode" idea for set differences.
