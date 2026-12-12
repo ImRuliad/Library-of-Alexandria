@@ -378,4 +378,4 @@ Open problems:
 - [[Byzantine Fault Tolerance]], [[Asynchronous Consensus]] and [[One-Round BFT Finality]] — leader-based protocols whose leaders are DoS targets.
 - [[Fair Ordering]] — the ordering power a skipped leader hands to the next one.
 - [[Leaderless Consensus]] — avoiding a single leader altogether.
-- Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]], [[Eclipse Attacks and Peer Selection]], [[Peer Discovery and Kademlia DHTs]].
+- Planned: [[Validator Network Anonymity]] (hiding the leader's IP instead of its identity), [[Based Preconfirmations and Proposer Lookahead]] (why Ethereum's schedule got more public), [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]], [[Eclipse Attacks and Peer Selection]], [[Peer Discovery and Kademlia DHTs]].
