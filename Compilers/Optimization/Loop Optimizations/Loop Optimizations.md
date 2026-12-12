@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/html/2511.00592v1
   - https://arxiv.org/abs/2512.15766
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -129,7 +129,7 @@ Sources: [LLVM Loop Terminology](https://llvm.org/docs/LoopTerminology.html), [L
 
 ### Induction Variables and Scalar Evolution
 
-*An induction variable changes by a fixed amount per iteration. LLVM's Scalar Evolution (SCEV) describes every such value as a chain of recurrences, from which it derives trip counts, closed forms and address patterns.*
+*An induction variable changes by a fixed amount per iteration. LLVM's Scalar Evolution (SCEV) describes every such value as a chain of recurrences, from which it derives trip counts, closed forms and address patterns. [[Loop Bound Analysis]] shows which loops get counts and which don't.*
 
 A **basic induction variable** is updated as `i += e` with `e` loop-invariant; a **derived** one has the form `j = c*i + d` with `c`, `d` invariant ([CS 6120](https://www.cs.cornell.edu/courses/cs6120/2025fa/lesson/8/)). LLVM's ScalarEvolution generalizes this. It maps each SSA value to an expression built from constants, arithmetic, extensions, unknowns and **add recurrences** `{A,+,B}<L>`: a value that starts at `A` and grows by `B` each iteration of loop `L`. Nested loops give nested recurrences, and the representation comes from Bachmann, Wang and Zima's *Chains of Recurrences* ([LLVM Dev Meeting 2009](https://LLVM.org/devmtg/2009-10/ScalarEvolutionAndLoopOptimization.pdf)).
 

@@ -39,7 +39,7 @@ sources:
   - https://conf.researchr.org/home/splash-issta-2026/sas-2026
   - https://mitpressbookstore.mit.edu/book/9780262044905
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -507,7 +507,7 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 | Octagons / zones | Two-variable relations, polynomial | $O(n^3)$ per op; needs variable packing to scale |
 | Polyhedra | Arbitrary linear invariants | Exponential in practice; no Galois connection |
 | Widening to $\pm\infty$ | Guaranteed termination | Loses loop bounds unless narrowing or thresholds recover them |
-| Thresholds / delayed widening | Recovers constants like loop bounds | More iterations; thresholds are heuristics |
+| Thresholds / delayed widening | Recovers constants like [[Loop Bound Analysis|loop bounds]] | More iterations; thresholds are heuristics |
 | Disjunctive / partitioned analysis | Avoids join imprecision | State explosion; needs heuristics or directives |
 | Sound over-approximation (Astrée, Eva, IKOS) | Proof of absence of errors | False alarms; per-codebase tuning (467 to 0 took expert passes) |
 | Under-approximation (Pulse) | Reported bugs are real, high fix rates | Misses bugs; no proof of absence |
@@ -568,6 +568,7 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [[Loop-Nesting Forests]] — The loop hierarchy behind weak topological orderings, and the algorithms that build it.
 - [[Classic Optimizations]] — Constant folding, dead branch removal and InstCombine consume range and known-bits facts.
 - [[Loop Optimizations]] — Scalar evolution, trip counts and induction-variable facts.
+- [[Loop Bound Analysis]] — Interval analysis without widening (abstract execution) and polytope counting to bound loops.
 - [[Vectorization]] — Congruence and alignment facts enable aligned loads; ranges prove no overflow.
 - [[LLVM]] — KnownBits, ConstantRange, LazyValueInfo and ScalarEvolution live here.
 - [[MLIR]] — Integer range and divisibility analyses in the composable dataflow solver.

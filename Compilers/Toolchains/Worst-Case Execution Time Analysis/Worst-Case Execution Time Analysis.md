@@ -37,7 +37,7 @@ sources:
   - https://researchr.org/publication/FerdinandHLMSTTW01
   - https://publikationen.sulb.uni-saarland.de/bitstream/20.500.11880/25900/1/SFB124-97-10.pdf
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -229,9 +229,9 @@ Control-flow reconstruction decodes the binary and rebuilds the CFG and call gra
 
 *Without a bound on every loop the WCET is infinite, so every tool either finds bounds automatically or demands annotations; facts that rule out impossible paths are optional but tighten the result.*
 
-Simple counted loops are bounded automatically by pattern matching or by abstract interpretation of the induction variable. Everything else (loops over linked lists, loops whose count is in a message) needs a **flow fact** from the user, written in the tool's annotation language. aiT also takes recursion bounds this way ([AbsInt](https://absint.com/ait/analysis.htm)). A second kind of fact excludes **infeasible paths**: "the error branch inside the loop runs at most 10 times" or "these two branches are mutually exclusive". These aren't needed for soundness but can cut the bound sharply, as the [[#Path Analysis - IPET With Integer Linear Programming|IPET demo]] shows.
+Simple counted loops are bounded automatically by pattern matching or by abstract interpretation of the induction variable; [[Loop Bound Analysis]] covers these methods and the stronger ones behind them. Everything else (loops over linked lists, loops whose count is in a message) needs a **flow fact** from the user, written in the tool's annotation language. aiT also takes recursion bounds this way ([AbsInt](https://absint.com/ait/analysis.htm)). A second kind of fact excludes **infeasible paths**: "the error branch inside the loop runs at most 10 times" or "these two branches are mutually exclusive". These aren't needed for soundness but can cut the bound sharply, as the [[#Path Analysis - IPET With Integer Linear Programming|IPET demo]] shows.
 
-The verified-kernel world showed how far automation can go. The seL4 team's 2016 RTAS paper (outstanding-paper award) computed loop bounds and infeasible paths for the seL4 binary with no manual annotations, by linking the binary to the kernel's C-level proofs through [[Translation Validation]] ([Trustworthy Systems](https://trustworthy.systems/projects/OLD/wcet)). Loop bounds are a special case of the reasoning in [[Loop Invariants and Hoare Logic]].
+The verified-kernel world showed how far automation can go. The seL4 team's 2016 RTAS paper (outstanding-paper award) computed loop bounds and infeasible paths for the seL4 binary with no unproved annotations (four kernel facts were added as C assertions and proved in Isabelle), by linking the binary to the kernel's C-level proofs through [[Translation Validation]] ([Trustworthy Systems](https://trustworthy.systems/projects/OLD/wcet); [Sewell, Kam, Heiser 2016](https://www.sel4.systems/Research/pdfs/complete-high-assurance-determination.pdf)). Loop bounds are a special case of the reasoning in [[Loop Invariants and Hoare Logic]].
 
 ### Cache Analysis - Must, May and Persistence
 
@@ -425,6 +425,7 @@ Open problems:
 - [[Abstract Interpretation]] and [[Dataflow Analysis]]: the framework for value, cache and pipeline analysis.
 - [[Static Stack Usage Analysis]]: the memory twin, with the same longest-path structure and the same vendor.
 - [[Call Graph Construction]], [[Binary Lifting and Decompilation]], [[Loop-Nesting Forests]] and [[Irreducible Control Flow]]: rebuilding control flow and loops from binaries.
+- [[Loop Bound Analysis]]: how loop and recursion bounds are found automatically.
 - [[Loop Invariants and Hoare Logic]] and [[Translation Validation]]: loop bounds and seL4's proof-linked analysis.
 - [[Microarchitectural Performance Models]], [[Instruction Scheduling]] and [[CPU Microbenchmarking and Instruction Tables]]: average-case pipeline models and the latencies a sound model needs.
 - [[Verified Compilers]]: CompCert's timing and stack gains at MTU.

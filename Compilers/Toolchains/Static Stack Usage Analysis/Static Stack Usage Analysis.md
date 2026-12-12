@@ -50,7 +50,7 @@ sources:
   - https://docs.yoctoproject.org/pipermail/linux-yocto/2014-July/002869.html
   - https://gcc.gnu.org/onlinedocs/gcc-10.5.0/gcc/Developer-Options.html
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -514,6 +514,7 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 
 *The pieces this analysis rests on, the stack mechanisms it protects, and the systems that need it.*
 
+- [[Loop Bound Analysis]]: the timing-side twin of recursion-depth bounds, from SWEET to KoAT and RAML.
 - [[Call Graph Construction]]: the graph whose longest path is the bound, and why indirect calls are hard.
 - [[Abstract Interpretation]]: the framework behind StackAnalyzer and Regehr's interrupt-aware analysis.
 - [[Dynamic Stack Allocation and Stack Probes]]: `alloca`, VLAs and guard pages, the run-time side of the same problem.

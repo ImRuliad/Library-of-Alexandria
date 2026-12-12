@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/html/2406.03003v1
   - https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -552,6 +552,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 ---
 *The compiler analyses that compute invariants automatically, the verification work that needs them, and the notes on what can go wrong with the proof's assumptions.*
 
+- [[Loop Bound Analysis]]: a variant's starting value is a bound on the loop's iteration count, used for timing and complexity analysis.
 - [[Abstract Interpretation]] — Automatic invariant inference in a fixed domain; the compiler's version of this note.
 - [[Dataflow Analysis]] — Fixpoint computation over a lattice; Houdini is the same algorithm with a solver inside.
 - [[SSA Form]] — Passive form for VC generation is SSA with assignments turned into assumptions.
