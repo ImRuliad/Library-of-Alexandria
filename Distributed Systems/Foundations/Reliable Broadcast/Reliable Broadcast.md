@@ -383,6 +383,7 @@ Open problems:
 - [[Proof-of-Stake Consensus]] — stake-weighted thresholds and DAG mempools in production chains.
 - [[Weighted and Dynamic Quorums]] — counting votes by weight, the problem behind stake-balanced broadcast.
 - [[Gossip and Membership]] — probabilistic dissemination, the crash-fault cousin.
+- [[Gossipsub and Its Successors]] — best-effort broadcast for open blockchain networks, with peer scoring instead of quorums.
 - [[Erasure Coding]] — the coding behind near-optimal broadcast bytes.
 - [[Leaderless Consensus]] — DAG protocols that order what reliable broadcast delivers.
 - [[Flexible Quorums]] — quorum intersection, the counting argument behind every threshold here.

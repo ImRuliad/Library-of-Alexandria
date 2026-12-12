@@ -268,7 +268,7 @@ Potuz's proposal for Ethereum blocks ([ethresear.ch, Jan 2025](https://ethresear
 4. A relay verifies a chunk *before* forwarding it, recodes from what it holds, and forwards. Receivers cache the first good signature, so it is one BLS check per block.
 5. Decode after $N$ independent chunks.
 
-Measured single-threaded on an Apple M4 Pro: proposer commitments 25.6 ms, per-chunk verification 2.7 ms, recoding 0.25 ms, full decode 2.5 ms (an Intel i7-8550U roughly doubles each). In a 10,000-node simulation, gossipsub with degree 6 takes 7 hops and RLNC with degree 80 takes 3, using about 5% of the bandwidth and 57% of the hops. Potuz models time as $T_{\text{gossip}} = 7(L + B/X)$ and $T_{\text{RLNC}} = 3(L + B/10X)$ for per-hop latency $L$, block size $B$ and bandwidth $X$.
+Measured single-threaded on an Apple M4 Pro: proposer commitments 25.6 ms, per-chunk verification 2.7 ms, recoding 0.25 ms, full decode 2.5 ms (an Intel i7-8550U roughly doubles each). In a 10,000-node simulation, [[Gossipsub and Its Successors|gossipsub]] with degree 6 takes 7 hops and RLNC with degree 80 takes 3, using about 5% of the bandwidth and 57% of the hops. Potuz models time as $T_{\text{gossip}} = 7(L + B/X)$ and $T_{\text{RLNC}} = 3(L + B/10X)$ for per-hop latency $L$, block size $B$ and bandwidth $X$.
 
 *Worked example* (illustrative inputs in that model): $L = 50$ ms, $B = 110$ KB, $X = 25$ MB/s gives $7 \times 54.4 = 381$ ms for gossipsub and $3 \times 50.4 = 151$ ms for RLNC. With small blocks, hop count dominates; for blobs, bandwidth does.
 
@@ -379,7 +379,7 @@ Notes on the table:
 - [[Erasure Code Commitments]]: code binding and repairability; RLNC is one of the repair routes compared there.
 - [[Data Availability Sampling]]: PeerDAS, Celestia and Walrus, the fixed-code designs RLNC-DAS competes with.
 - [[Proofs of Storage and Retrievability]]: random linear challenges with homomorphic tags, the same check pointed at one server.
-- [[Gossip and Membership]]: the gossipsub layer that RLNC propagation replaces or supplements.
+- [[Gossipsub and Its Successors]]: the gossipsub layer that RLNC propagation replaces or supplements; [[Gossip and Membership]] has the epidemic basics.
 - [[Reliable Broadcast]] and [[Erasure-Coded Consensus]]: coded dissemination with agreement on top.
 - [[Set Reconciliation]]: rateless IBLTs, the same "stream coded symbols until the receiver can decode" idea for set differences.
 - [[Anti-Entropy and Repair]]: repairing missing pieces, which recoding makes position-free.

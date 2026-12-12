@@ -439,6 +439,7 @@ Open problems:
 - [[Leaderless Consensus]] — DAG protocols used by newer PoS chains.
 - [[Parallel State Machine Replication]] — executing the decided blocks in parallel (Block-STM).
 - [[Gossip and Membership]] — how votes and blocks spread through the validator network.
+- [[Gossipsub and Its Successors]] — the pub/sub layer Ethereum's votes, blocks and blob columns travel on.
 - [[Accountability and BFT Forensics]] — how culprits are proven after a safety violation, which protocols support it, and accountable liveness.
 - [[Erasure Coding]] — weight qualification for erasure-coded dissemination.
 - [[Wide-Area Consensus]] — validators are spread across the planet, so every round trip is a WAN round trip.

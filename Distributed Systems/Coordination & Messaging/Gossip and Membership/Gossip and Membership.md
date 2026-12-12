@@ -233,6 +233,7 @@ Open problems:
 - **Gray failures.** One-way reachability and partial packet loss still make nodes accuse each other ([Murat Demirbas on Rapid](https://muratbuffalo.blogspot.com/2020/05/stable-and-consistent-membership-at.html)).
 - **Specifying "stable".** Murat's group notes speed and stability conflict and the right balance depends on the application, which makes the problem hard to even state precisely ([Murat Demirbas](https://muratbuffalo.blogspot.com/2020/05/stable-and-consistent-membership-at.html)).
 - **Blast radius.** Fast propagation is the point of gossip and also its danger; regional partitioning is one answer ([Fly.io](https://fly.io/blog/corrosion)). See [[Reliability Patterns]].
+- **Open networks.** Gossip among untrusted, Sybil-prone peers needs peer scoring and duplicate control on top; see [[Gossipsub and Its Successors]].
 - **Membership vs leadership.** Gossip tells you who is probably alive; deciding who *owns* something still needs [[Coordination Services]] or [[Leases and Fencing]].
 
 ## ***Resources***
@@ -258,6 +259,7 @@ Open problems:
 - [[CRDTs]] — Corrosion pairs gossip with CRDTs; both need tombstones for deletes
 - [[Raft]] — timeouts in Raft are failure detectors that may be wrong
 - [[Paxos]] — Rapid uses Fast Paxos to agree on membership changes
+- [[Gossipsub and Its Successors]] — gossip turned into open-network pub/sub: meshes, peer scoring and duplicate control
 - [[Coordination Services]] — the consensus-backed alternative for membership and ownership
 - [[Leases and Fencing]] — how to act safely on a membership guess
 - [[Reliability Patterns]] — retries, backoff and blast-radius limits
