@@ -496,3 +496,4 @@ The handler is just a block label, and the continuation is a typed reference. Bo
 - [[Capture Checking and Capabilities]] — How capture sets and boxes keep a handler's capability from escaping its scope, and how Effekt compiles second-class capabilities.
 - [[Tail Recursion Modulo Cons]] — Multi-shot resumption shares destinations, so OCaml's TMC assumes linear control and Koka copies shared contexts.
 - [[Multi-Stage Programming]] — Shift/reset is the classic way staged generators insert `let` bindings.
+- [[Amortized Resource Analysis]] — OOPSLA 2026 extends automatic cost bounds to exceptions and effect handlers.

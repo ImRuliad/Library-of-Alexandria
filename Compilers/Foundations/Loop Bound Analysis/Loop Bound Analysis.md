@@ -338,7 +338,7 @@ Per loop, the inner `while` can run up to $n$ times on a single outer iteration,
 
 ### Resource Types - RAML and C4B
 
-*Amortized resource analysis attaches "potential" to data in types; type inference becomes a linear program whose solution is a polynomial bound, and the bound comes with a proof.*
+*[[Amortized Resource Analysis]] attaches "potential" to data in types; type inference becomes a linear program whose solution is a polynomial bound, and the bound comes with a proof.*
 
 Resource Aware ML assigns non-negative *potential* to values through annotated types: a list of length $n$ might carry $3n$ units. Every operation must be paid for from potential, and what is left flows to the result. Inference fixes a maximum polynomial degree, generates linear inequalities between annotation coefficients, and lets an LP solver minimize the initial potential: "Bound inference is fully automatic and reduced to a linear optimization problem" ([Hoffmann, Das, Weng 2017](https://arxiv.org/pdf/1611.00692)). Bounds are *multivariate*, counting patterns of nodes, which is how quicksort inside a data structure gets the quadratic term in
 
@@ -483,4 +483,5 @@ flowchart LR
 - [[Loop-Nesting Forests]], [[Irreducible Control Flow]] and [[SSA Form]]: finding the loops and their induction variables in the first place.
 - [[Translation Validation]] and [[Microkernels and seL4]]: the proof chain seL4's bounds ride on.
 - [[Symbolic Execution]]: the path-feasibility checks behind infeasible-path facts.
+- [[Amortized Resource Analysis]]: the full story of RAML, C4B and their successors, with the potential method worked by hand.
 - [[Linear and Uniqueness Types]] and [[Effect Types]]: other type systems that track resources.

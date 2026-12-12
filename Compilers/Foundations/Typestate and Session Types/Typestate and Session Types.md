@@ -595,3 +595,4 @@ The pattern across the table: theory is ahead of deployment. No mainstream compi
 - [[Mechanized Language Specifications]] — POPL 2026 MPST is mechanised in Agda.
 - [[Capability-Safe Code for AI Agents]] — Capabilities, safe mode and information-flow labels as a sandbox for agent-written code.
 - [[Formal Methods in Practice]] — Model checking a protocol's design, versus typing the code that implements it.
+- [[Amortized Resource Analysis]] — Resource-aware session types, where potential travels with messages, and Nomos's gas bounds for contracts.

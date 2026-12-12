@@ -380,7 +380,7 @@ Sources: [StackAnalyzer slides](https://www.absint.com/stackanalyzer/slides/Stac
 Carbonneaux, Hoffmann, Ramananandro and Shao (PLDI 2014) modified CompCert so that the assembly semantics has one finite stack block instead of a separate block per frame, making overflow a possible failure ([paper](https://www.cs.yale.edu/homes/qcar/data/veristack-paper.pdf)). Then:
 
 - **Cost metric.** Each call costs $M(f) = SF(f) + 4$: the Mach-level frame size plus 4 bytes of return address on x86-32. External functions cost 0.
-- **Quantitative Hoare logic.** Assertions map states to numbers instead of booleans. $\{P\}\,S\,\{Q\}$ means $P$ bytes of stack cover running $S$ and $Q$ are left after; the call rule adds $M(f)$ on both sides. *In plain English: it's an accounting proof in the style of amortized analysis, with stack bytes as the currency.*
+- **Quantitative Hoare logic.** Assertions map states to numbers instead of booleans. $\{P\}\,S\,\{Q\}$ means $P$ bytes of stack cover running $S$ and $Q$ are left after; the call rule adds $M(f)$ on both sides. *In plain English: it's an accounting proof in the style of [[Amortized Resource Analysis|amortized analysis]], with stack bytes as the currency.*
 - **Automatic analyzer.** For non-recursive code a verified tool derives the bound and emits the proof. Recursive functions need hand proofs with auxiliary state, such as a logarithmic bound for binary search.
 - **Results.** Bounds for CertiKOS kernel functions (e.g. `sched_init` 232 bytes, `pmap_init` 176) and MiBench programs (`fft_float` 160, `MD5Transform` 128), each exactly 4 bytes above the measured use ([FLINT](https://flint.cs.yale.edu/publications/veristack.html)).
 
@@ -530,3 +530,4 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 - [[Stack Unwinding and Exception Tables]]: frame layout recorded for a different consumer.
 - [[eBPF]], [[Kernel Security Hardening]] and [[PREEMPT_RT and Real-Time Linux]]: kernel stacks, verifiers and real-time budgets.
 - [[Worst-Case Execution Time Analysis]]: the timing twin, bounding cycles instead of bytes with the same longest-path idea and the same vendor's aiT.
+- [[Amortized Resource Analysis]]: the type-based potential method for heap, time and gas bounds, from the same group as the verified CompCert stack bounds above.
