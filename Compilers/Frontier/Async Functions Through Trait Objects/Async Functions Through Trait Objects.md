@@ -82,7 +82,7 @@ updated: 2026-12-11
 - **Today's workarounds all box.** `async-trait` makes the trait return `Pin<Box<dyn Future + Send>>`, so every call allocates even under static dispatch. `dynosaur` and hand-written shims keep the real `async fn` trait and add a second, dyn-compatible trait that boxes only when called through `dyn`.
 - **Measured here (rustc 1.97, one Xeon core):** 20 million calls of a one-yield `async fn` took about 20 ms with static dispatch and 0 allocations, about 285 ms through a boxing shim, and about 220 ms with an `async-trait`-style trait used statically, both with 20 million allocations.
 - **The 2026 goal** (accepted, 2026 to 2027, owners Jack Huey and Santiago Pastorino) is to make dyn compatibility per method, then let the call site choose boxing with a nightly helper like `std::preview::dyn_box!(client.fetch(url)).await`. The page says the 2026 aim is "only to settle on a *specific design*".
-- **As of December 11, 2026:** rustc `main` still rejects async methods in `dyn Trait`; the old `dyn*` experiment was removed in 2025; there's no `dyn_box!` in the standard library yet. Return type notation (`T: Trait<method(..): Send>`) is on nightly, waiting on the next-generation trait solver.
+- **As of December 11, 2026:** rustc `main` still rejects async methods in `dyn Trait`; the old `dyn*` experiment was removed in 2025; there's no `dyn_box!` in the standard library yet. Return type notation (`T: Trait<method(..): Send>`) is on nightly, waiting on the next-generation trait solver ([[Trait Solving]]).
 
 ---
 
@@ -483,6 +483,7 @@ flowchart LR
 - [[Existential Specialization]] — Recovering the concrete type behind `dyn` and deleting the box.
 - [[Enum Dispatch]] — The closed-world alternative when the set of implementations is known.
 - [[Naming Opaque Types]] — TAIT and associated-type `impl Trait`, which share RTN's dependency on the next trait solver.
+- [[Trait Solving]] — The next-generation solver itself: canonicalization, cycles and why RTN waits on it.
 - [[Escape Analysis]] — The analysis that would let a compiler put a `.box`ed future on the stack when it can't escape.
 - [[Green Threads and Virtual Threads]] — The stackful alternative, where no future value exists to size.
 - [[Effect Types]] — `async` as an effect, and why "function coloring" spreads to traits.

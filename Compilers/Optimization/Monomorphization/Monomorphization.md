@@ -353,7 +353,7 @@ extension Sequence where Element: BinaryInteger {
 
 Open problems:
 
-- **Compile time is the dominant complaint.** Each Rust instance goes through trait solving, const evaluation and LLVM codegen separately ([Rust goal](https://goals.rust-lang.org/2026/polymorphization.html)). Whether polymorphic codegen can recover most of the cost without measurable slowdowns at run time is exactly what the 2026 experiment is meant to find out.
+- **Compile time is the dominant complaint.** Each Rust instance goes through [[Trait Solving|trait solving]], const evaluation and LLVM codegen separately ([Rust goal](https://goals.rust-lang.org/2026/polymorphization.html)). Whether polymorphic codegen can recover most of the cost without measurable slowdowns at run time is exactly what the 2026 experiment is meant to find out.
 - **Parametricity leaks.** Sharing one body between types is only sound if the body cannot tell them apart. Rust's old pass stalled partly because `TypeId` breaks parametricity, and closures complicated finding unused parameters (same source). Any sharing scheme has to pass what the body might observe, which is why the 2026 design passes `TypeId` and drop glue explicitly.
 - **Incremental and separate compilation.** A change to a generic function must reach every caller's copy in every downstream crate ([[Incremental Computation]]), and libraries cannot be shipped as compiled code alone. Swift's resilience model and .NET's JIT instantiation are two answers; ahead-of-time monomorphizing compilers mostly have none.
 - **Code size versus speed is not monotone.** More copies can be slower once they spill out of the instruction cache, which is why [[Code Layout]] and [[Profile-Guided Optimization|PGO]] matter, and Jones found specialization shrinking programs that used few instances ([Jones](https://web.cecs.pdx.edu/~mpj/pubs/pepm94.html)). Deciding which instances to make, rather than making all of them, is a cost-model problem much like inlining heuristics, and a candidate for [[ML-Guided Optimization]].
@@ -422,4 +422,5 @@ Open problems:
 - [[Existential Specialization]] — Cloning per concrete type for erased values: Swift's existential specializer and LLVM function specialization on a constant vtable.
 - [[Function Specialization]] — Optional cloning per constant value, guarded by a cost model, where monomorphization's cloning per type is mandatory.
 - [[Inlining]] — Inline decisions on monomorphized code, and why Rust's `#[inline]` is about cross-crate availability.
+- [[Trait Solving]] — The proof search that picks which impl each instance uses.
 - [[Enum Dispatch]] — Inlinable calls over a mixed collection, where monomorphization needs one type per call site.

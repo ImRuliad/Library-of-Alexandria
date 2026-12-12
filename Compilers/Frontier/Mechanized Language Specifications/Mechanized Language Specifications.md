@@ -305,7 +305,7 @@ flowchart TB
 |---|---|
 | `formality-macros` | Procedural macros such as `#[term]` that generate parsing, pretty-printing and folding boilerplate |
 | `formality-core` | Language-independent base: variable binding, the judgment/proof system, fixed points, collections |
-| `formality-rust` | The Rust model: `grammar/` (AST), `check/` (entry point `check_all_crates`), `prove/` (trait solving and normalization) |
+| `formality-rust` | The Rust model: `grammar/` (AST), `check/` (entry point `check_all_crates`), `prove/` ([[Trait Solving|trait solving]] and normalization) |
 
 Judgments are written as inference rules inside Rust code, so a typing rule is both readable and executable. An illustrative sketch of the idea, not the project's exact syntax:
 
