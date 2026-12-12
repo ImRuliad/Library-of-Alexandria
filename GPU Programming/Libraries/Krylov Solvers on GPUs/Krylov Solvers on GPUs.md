@@ -431,7 +431,7 @@ Open problems:
 - **Preconditioners without sequential steps.** The strongest preconditioners (ILU, Gauss-Seidel, coarse multigrid levels) are the least parallel. Iterative triangular solves, polynomials and multicoloring each trade convergence for parallelism.
 - **Coarse-grid latency.** In AMG ([[Algebraic Multigrid on GPUs]]) and geometric multigrid, coarse levels have too little work to fill a GPU; agglomerating them onto fewer GPUs or the CPU is still hand-tuned.
 - **FP64-poor GPUs.** If native FP64 keeps shrinking on some parts, the bandwidth-bound assumption behind Krylov tuning may stop holding (see the GB300 inference above), pushing solvers further toward mixed storage or [[Floating-Point Emulation on Tensor Cores|emulation]].
-- **Reproducibility.** Atomic reductions make iteration counts and answers vary run to run; deterministic reductions cost a second pass.
+- **Reproducibility.** Atomic reductions make iteration counts and answers vary run to run; deterministic reductions cost a second pass ([[Deterministic Control Flow from Floating-Point Reductions]]).
 
 ## ***Resources***
 ---
@@ -495,3 +495,4 @@ Open problems:
 - [[HPCG and HPG-MxP Optimization]] — What vendor HPCG codes change (multicolor Gauss-Seidel, ELL, overlap), HPG-MxP's rules, and how to read HPCG/HPL ratios.
 - [[Sparse Triangular Solve Kernels]] — Why the exact ILU/IC apply is latency-bound and the GPU kernels that attack it.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — How the colorings behind multicolor Gauss-Seidel and ILU are computed.
+- [[Deterministic Control Flow from Floating-Point Reductions]] — How stopping tests turn reduction-order noise into different iteration counts, and how to keep blocks and ranks agreeing.

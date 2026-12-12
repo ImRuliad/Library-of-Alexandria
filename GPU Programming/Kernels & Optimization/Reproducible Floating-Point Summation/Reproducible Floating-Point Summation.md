@@ -512,3 +512,4 @@ Open problems:
 - [[Correctly Rounded Math Libraries]] — Correct rounding as the other half of cross-platform reproducibility.
 - [[Collective Communication]] — All-reduce algorithms, where binned operators would ride.
 - [[Rounding-Error Analysis for GPU Kernels]] — The error bounds behind each summation order, derived and applied to GEMMs.
+- [[Deterministic Control Flow from Floating-Point Reductions]] — Why reproducible sums matter most when they feed a comparison, and certified decisions as a cheaper alternative.

@@ -408,7 +408,7 @@ Open problems:
 
 - **Choosing without a sync.** Segment lengths often live only on the device, so a host-side choice between strategies needs a copy back. Device-side dispatch, [[CUDA Graphs]] with conditional nodes, or a single kernel that bins internally avoid it ([[CUDA Dynamic Parallelism and Device Graph Launch]]).
 - **Empty-segment semantics differ by library.** CUB returns the initial value (and `{1, max}` for `ArgMin`); ModernGPU's core kernels "do not directly support empty segments" and need a prepass ([ModernGPU](https://moderngpu.github.io/segreduce.html)). Code that moves between libraries must check.
-- **Decisions that depend on a segmented result.** Per-replicate stopping rules, per-row convergence tests and adaptive branches inherit the reduction's order sensitivity (a planned note, [[Deterministic Control Flow from Floating-Point Reductions]]).
+- **Decisions that depend on a segmented result.** Per-replicate stopping rules, per-row convergence tests and adaptive branches inherit the reduction's order sensitivity ([[Deterministic Control Flow from Floating-Point Reductions]]).
 - **Very large segment counts with tiny segments** still pay per-segment metadata and output writes; fusing the segmented reduction into the kernel that produced the values ([[Kernel Fusion]]) is usually the bigger win than a faster standalone kernel.
 - **Top-k limits.** `DeviceBatchedTopK` requires segments that fit one block and returns unordered output; larger segments still need per-segment radix select or a full segmented sort.
 
@@ -463,4 +463,4 @@ Open problems:
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Grouping tokens by expert.
 - [[Grouped GEMM and Ragged Batches]] — The same "uneven segments" problem for matrix multiplies.
 - [[Kernel Fusion]] — Folding the segmented step into its producer.
-- [[Deterministic Control Flow from Floating-Point Reductions]] — Decisions taken on segmented results (planned).
+- [[Deterministic Control Flow from Floating-Point Reductions]] — Decisions taken on segmented results.
