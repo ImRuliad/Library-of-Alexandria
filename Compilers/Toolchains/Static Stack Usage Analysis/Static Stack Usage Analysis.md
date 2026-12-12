@@ -233,7 +233,7 @@ app.c:22:5:fib           160  static
 app.c:23:5:main          32   static
 ```
 
-Reading it: `parse_header` is the return address (8), a saved `rbx` (8) and a 272-byte local area holding the 256-byte buffer, the stack-protector canary and alignment (its prologue is `push %rbx; sub $0x110,%rsp`). `parse_body`'s 48 is only the fixed part; the VLA comes on top, unbounded, so the flag says `dynamic` without `bounded`. `fib`'s 160 bytes is GCC 13 at `-O2` inlining `fib` into itself, which needs six saved registers and 104 bytes of spills; the number still says nothing about how deep the recursion goes.
+Reading it: `parse_header` is the return address (8), a saved `rbx` (8) and a 272-byte local area holding the 256-byte buffer, the [[Stack Protector and Canaries|stack-protector canary]] and alignment (its prologue is `push %rbx; sub $0x110,%rsp`). `parse_body`'s 48 is only the fixed part; the VLA comes on top, unbounded, so the flag says `dynamic` without `bounded`. `fib`'s 160 bytes is GCC 13 at `-O2` inlining `fib` into itself, which needs six saved registers and 104 bytes of spills; the number still says nothing about how deep the recursion goes.
 
 **GCC and Clang count differently.** On the same file (`app2.c`, below) with `-fno-stack-protector`:
 
@@ -465,7 +465,7 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 - **Indirect calls.** Signature matching is cheap and wrong both ways in LLVM IR, which has lost signedness and, since opaque pointers, pointee types. Better call graphs come from [[Pointer and Alias Analysis]] or from source-level types; see [[Call Graph Construction]] and [[Virtual and Interface Dispatch]].
 - **Recursion.** Bounding it needs a ranking argument (depth as a function of input), which is a termination-and-resource proof, not a graph walk; CompCert's logic can, automatic tools mostly can't. The language-level answer is Zig's: make the cycle edge explicit. Tail calls remove some cycles ([[Tail Recursion Modulo Cons]]), but only if the compiler guarantees them.
 - **Where the number comes from.** Frames are known only after optimization, so a source-level tool must re-run the compiler's decisions or read the output. Binary analysis is precise about frames but loses source structure; compiler output loses LTO and assembly. Mixing compilers mixes conventions (return address included or not).
-- **Optimization can make the bound worse.** Inlining into loops, aggressive stack-slot layout, [[Sanitizers|ASan]]'s redzones (up to 3× stack) and stack protectors all add bytes. GCC's `large-stack-frame-growth` limit is a heuristic guard, not a guarantee.
+- **Optimization can make the bound worse.** Inlining into loops, aggressive stack-slot layout, [[Sanitizers|ASan]]'s redzones (up to 3× stack) and [[Stack Protector and Canaries|stack protectors]] all add bytes. GCC's `large-stack-frame-growth` limit is a heuristic guard, not a guarantee.
 - **Interrupts, threads and async.** Precise bounds need to know when interrupts are enabled; preemptive RTOS systems need to know which tasks can preempt which. Async runtimes move part of the stack into heap futures whose size is known, which is easier to bound but harder to see.
 - **Kernels.** No entry point has a small call graph, so the practical tools are warnings, measurements and larger stacks. Whether demand-faulted stacks can be made safe is the live 2026 argument.
 
@@ -525,5 +525,6 @@ In November 2026 Alexei Starovoitov posted a series that replaces the verifier's
 - [[Tail Recursion Modulo Cons]]: removing cycles that only look recursive.
 - [[Green Threads and Virtual Threads]] and [[Async Functions Through Trait Objects]]: stacks sized at run time, and state moved into futures.
 - [[Sanitizers]]: why instrumented builds need bigger stacks.
+- [[Stack Protector and Canaries]]: the canary slot and alignment padding in every protected frame.
 - [[Stack Unwinding and Exception Tables]]: frame layout recorded for a different consumer.
 - [[eBPF]], [[Kernel Security Hardening]] and [[PREEMPT_RT and Real-Time Linux]]: kernel stacks, verifiers and real-time budgets.

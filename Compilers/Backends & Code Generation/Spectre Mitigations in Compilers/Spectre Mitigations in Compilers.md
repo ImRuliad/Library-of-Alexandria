@@ -475,6 +475,7 @@ At the other end, **Ultimate SLH** (Zhang, Barthe, Chuengsatiansup, Schwabe and 
 - [[Inline Caches and Code Patching]] — Indirect dispatch that retpolines make expensive; the kernel's boot-time patching of thunk sites.
 - [[Microarchitectural Performance Models]] — Predictors, fences and the cost of a forced misprediction.
 - [[Hardened Allocators and Type Isolation]] — Another layer of the same defence-in-depth stack.
+- [[Stack Protector and Canaries]] — The oldest compiler-inserted security check in the back end.
 - [[Kernel Security Hardening]] — Where most compiler Spectre flags are actually used.
 - [[Address Space Isolation]] — The isolation answer, in the kernel.
 - [[Undefined Behavior and Compiler Semantics]] — Why a mask that is a no-op on correct paths is fair game for the optimizer.

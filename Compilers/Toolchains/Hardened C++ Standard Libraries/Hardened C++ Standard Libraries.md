@@ -241,7 +241,7 @@ This is the same trade every bounds-safety scheme makes: checking a pointer need
 |---|---|---|---|
 | Switch | `_LIBCPP_HARDENING_MODE` (4 modes) | `_GLIBCXX_ASSERTIONS` (on/off); `_GLIBCXX_DEBUG` for full debug mode | `_MSVC_STL_HARDENING=1`; per-type macros such as `_MSVC_STL_HARDENING_VECTOR` |
 | Default | `none` unless the vendor sets one | On without optimization, off with it | Off |
-| One-flag bundle | (vendor default) | `-fhardened` (GCC 14+, GNU/Linux) defines it along with `_FORTIFY_SOURCE=3`, stack protector, `-ftrivial-auto-var-init=zero` and others | (none) |
+| One-flag bundle | (vendor default) | `-fhardened` (GCC 14+, GNU/Linux) defines it along with `_FORTIFY_SOURCE=3`, [[Stack Protector and Canaries|stack protector]], `-ftrivial-auto-var-init=zero` and others | (none) |
 | On failure | Trap (`fast`/`extensive`) or message + abort (`debug`) | Prints the failed condition, then aborts | `__fastfail()` |
 | ABI-changing extras | Bounded iterators, bounded `unique_ptr<T[]>` | `_GLIBCXX_DEBUG` changes layouts; assertions do not | Separate `_MSVC_STL_DESTRUCTOR_TOMBSTONES` for use-after-free |
 
@@ -367,6 +367,7 @@ Library hardening only checks code that goes through the library. Two Clang feat
 - [[Flow-Sensitive Borrow Checking]] — The compile-time answer to the temporal half.
 - [[Loop Optimizations]] — Loop versioning and hoisting that could remove in-loop checks.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: another production hardening layer in the same `-fhardened` bundle (`-fcf-protection`).
+- [[Stack Protector and Canaries]] — `-fstack-protector-strong`, the stack-smashing backstop in the same bundle.
 - [[Hardware Memory Safety]] — CHERI and MTE, bounds and tags in hardware.
 - [[Kernel Security Hardening]] — The OS-side counterpart, with its own bounds-check and fortify machinery.
 - [[LLVM]] — Home of libc++, Safe Buffers and `-fbounds-safety`.

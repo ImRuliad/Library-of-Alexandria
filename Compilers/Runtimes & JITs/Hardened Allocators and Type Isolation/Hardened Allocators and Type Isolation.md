@@ -524,5 +524,6 @@ Open problems:
 - [[Bounds Check Elimination]] — Spatial safety checks, the other half of memory safety.
 - [[Spectre Mitigations in Compilers]] — Speculative attacks, including on allocator tags.
 - [[Hardened C++ Standard Libraries]] — Bounds-checked containers, the library side of hardening C++.
+- [[Stack Protector and Canaries]] — The stack's version of a canary, checked at function return.
 - [[Transient Execution Attacks and Mitigations]] — Why Apple protects tag values from speculation.
 - [[LLVM]] — Where AllocToken and Scudo live.

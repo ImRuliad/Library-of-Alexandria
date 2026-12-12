@@ -574,6 +574,7 @@ Reading it: a 16 KiB frame needs $\lceil 16384 / 4096 \rceil = 4$ probes, and co
 - [[Effect Handlers and Delimited Continuations]]: fibers and stack switching in OCaml 5.
 - [[Control-Flow Integrity and Shadow Stacks]]: why helpers that move `sp` are awkward under shadow stacks.
 - [[Sanitizers]]: redzones around stack and dynamic allocations.
+- [[Stack Protector and Canaries]]: the other stack hardening flag; every protector level guards functions that call `alloca`.
 - [[Escape Analysis]]: proving a heap object can live on the stack instead.
 - [[Inlining]] and [[Partial Inlining and Function Outlining]]: how dynamic allocas constrain both.
 - [[SSA Form]]: why only static allocas become registers.
