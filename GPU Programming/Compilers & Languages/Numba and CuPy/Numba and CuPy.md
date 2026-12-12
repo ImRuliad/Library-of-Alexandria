@@ -25,7 +25,7 @@ sources:
   - https://en.wikipedia.org/wiki/CuPy
   - https://developer.nvidia.com/blog/simplify-gpu-programming-with-nvidia-cuda-tile-in-python
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -87,7 +87,7 @@ Both face the same obstacles: Python itself is slow, so all real work must happe
 | Typical use | Custom algorithms, teaching CUDA | Drop-in NumPy acceleration, RAPIDS-style data work |
 | Vendors | NVIDIA (numba-cuda); AMD support was dropped years ago | NVIDIA (CUDA) and AMD (ROCm) |
 
-Numba's CUDA compiler takes a typed subset of Python (numbers, NumPy arrays, tuples, simple control flow), infers types at first call, and generates [[PTX and SASS|PTX]] through NVIDIA's NVVM, the same LLVM-based optimizer nvcc uses.
+Numba's CUDA compiler takes a typed subset of Python (numbers, NumPy arrays, tuples, simple control flow), infers types at first call, and generates [[PTX and SASS|PTX]] through NVIDIA's [[libNVVM and the NVVM IR|NVVM]], the same LLVM-based optimizer nvcc uses.
 
 ### Sharing Arrays Without Copies
 
@@ -276,6 +276,7 @@ For small arrays the bottleneck flips to launch and Python overhead (several mic
 - [[Streams, Events and Async Execution]] — Stream rules when sharing arrays across libraries.
 - [[CUDA Graphs]] — Cutting per-launch overhead for many small operations.
 - [[PTX and SASS]] — What Numba's NVVM path emits.
+- [[libNVVM and the NVVM IR]] — The library Numba calls, and why it rewrites its LLVM IR for the LLVM 7 dialect.
 - [[Parallel Reduction and Scan]] — Classic kernels to write in Numba, or call from `cuda.compute`.
 - [[Shared Memory and Bank Conflicts]] — `cuda.shared.array` in Numba.
 - [[Roofline Model and Arithmetic Intensity]] — The bandwidth arithmetic above.

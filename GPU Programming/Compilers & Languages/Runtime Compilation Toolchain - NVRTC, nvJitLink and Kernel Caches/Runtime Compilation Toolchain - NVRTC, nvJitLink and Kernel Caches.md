@@ -39,7 +39,7 @@ sources:
   - https://rocm.docs.amd.com/projects/HIP/en/docs-7.14.0/how-to/hip_rtc.html
   - https://www.vldb.org/pvldb/vol19/p4658-schule.pdf
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -375,7 +375,7 @@ AMD's [[ROCm and HIP|HIP]] mirrors the design closely. HIPRTC has the same creat
 ---
 *As of November 2026, the runtime toolchain is a stable set of versioned libraries, and the action is in packaging (no toolkit needed on the target), shared caches built into NVIDIA's own Python stack, and libraries building their own runtime layers on top.*
 
-- **CUDA 13.5 (Nov 2026).** NVRTC, nvJitLink, nvPTXCompiler and nvFatbin all ship as 13.5.37. nvJitLink and libNVVM gained opt-in use of the newer LLVM-based backend for pre-Blackwell GPUs (`-nvvm-latest`, "a no-op on Blackwell and later"). CUDA-GDB now preserves NVRTC input source for debugging JIT-compiled kernels when `-G` or `-lineinfo` is on, and `nvprune --precompile` turns shipped PTX into SASS at packaging time to remove runtime JIT ([Release Notes 13.5](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html), [nvJitLink](https://docs.nvidia.com/cuda/nvjitlink/)).
+- **CUDA 13.5 (Nov 2026).** NVRTC, nvJitLink, nvPTXCompiler and nvFatbin all ship as 13.5.37. nvJitLink and [[libNVVM and the NVVM IR|libNVVM]] gained opt-in use of the newer LLVM-based backend for pre-Blackwell GPUs (`-nvvm-latest`, "a no-op on Blackwell and later"). CUDA-GDB now preserves NVRTC input source for debugging JIT-compiled kernels when `-G` or `-lineinfo` is on, and `nvprune --precompile` turns shipped PTX into SASS at packaging time to remove runtime JIT ([Release Notes 13.5](https://docs.nvidia.com/cuda/cuda-toolkit-release-notes/index.html), [nvJitLink](https://docs.nvidia.com/cuda/nvjitlink/)).
 - **Bundled headers (13.3+).** NVRTC carries "a set of CUDA Toolkit headers and CUDA C++ Core Libraries (CCCL) within libnvrtc-builtins", installed with `nvrtcInstallBundledHeaders` or `--use-bundled-headers=<dir>` ([NVRTC docs](https://docs.nvidia.com/cuda/nvrtc/index.html)); 13.5's `cuda.core` exposes this as `ProgramOptions.use_bundled_headers`. NVIDIA notes this needs no full CUDA Toolkit installation, so a Python package can JIT code that includes CUDA or CCCL headers on a machine with only the driver and the NVRTC wheel.
 - **Caching moves into the platform.** `cuda.core` 1.0 (CUDA 13.3) added `cache=` to `Program.compile()` with in-memory and on-disk caches, and 13.4's `cuda.core` 1.1.1 "hardens program-cache permissions" ([Features Archive](https://docs.nvidia.com/cuda/cuda-features-archive/index.html)). CUDA Tile Python 1.6 added a `cutile-cache log` command ([[CUDA Tile and cuTile]]).
 - **Libraries own their runtime layer.** cuDF 26.08 introduced **LibRTCX**, replaced Jitify with it, added LTO transform kernels, let NVRTC choose its automatic PCH directory, and prepared RTCX "for standalone usage" ([cuDF 26.08](https://newreleases.io/project/github/rapidsai/cudf/release/v26.08.00)). CuPy's current docs expose NVRTC PCH through `CUPY_NVRTC_USE_PCH` (CUDA 12.8+).
@@ -424,6 +424,7 @@ AMD's [[ROCm and HIP|HIP]] mirrors the design closely. HIPRTC has the same creat
 - [[CUDA Binary Compatibility and Fatbins]] — Driver rules, the compute cache, and nvFatbin for packaging runtime output.
 - [[PTX and SASS]] — The two code formats NVRTC emits and the driver loads.
 - [[Numba and CuPy]] — Python JITs built on NVVM and NVRTC, with their own caches.
+- [[libNVVM and the NVVM IR]] — The NVVM optimizer as a library: IR in, PTX or LTO-IR out.
 - [[Triton]] — A different runtime compiler stack with its own kernel cache.
 - [[CUDA Tile and cuTile]] — Tile IR, another output NVRTC and the driver now handle.
 - [[ROCm and HIP]] — HIPRTC and Comgr on AMD.

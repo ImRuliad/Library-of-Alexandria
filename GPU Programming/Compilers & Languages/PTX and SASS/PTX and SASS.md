@@ -22,6 +22,7 @@ sources:
   - https://forums.developer.nvidia.com/t/ptxas-mysterious-warning-for-wgmma-mma-async-instruction-serialization/340610
   - https://github.com/deepseek-ai/DeepEP
   - https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseeks-ai-breakthrough-bypasses-industry-standard-cuda-uses-assembly-like-ptx-programming-instead
+  - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compile-time.html
 created: 2026-11-26
 updated: 2026-12-12
 ---
@@ -94,7 +95,7 @@ The cost of the design: the code that actually runs (SASS) is not what anyone wr
 | Scheduling | None; plain instruction order | Each instruction carries stall counts, barriers, reuse hints |
 | Stability | Forward compatible: runs on any GPU at or above its version | Breaks across major compute capability versions |
 | Target name | `compute_XY` (e.g. `compute_90`) | `sm_XY` (e.g. `sm_90`) |
-| Produced by | `nvcc`'s front end (NVVM), or any compiler | `ptxas`, at build time or by the driver's JIT |
+| Produced by | `nvcc`'s NVVM optimizer (after the C++ front end), [[libNVVM and the NVVM IR|libNVVM]], or any compiler | `ptxas`, at build time or by the driver's JIT |
 
 The NVIDIA blog compares PTX to LLVM IR: "the PTX representation of a program can be compiled to a wide range of NVIDIA GPUs", much as Clang's IR can be compiled for many CPUs ([NVIDIA, Mar 2025](https://developer.nvidia.com/blog/understanding-ptx-the-assembly-language-of-cuda-gpu-computing)). For the CPU-side picture of compiler, assembler and linker, see [[Compiler, Assembler, Linker, and Loader]].
 
@@ -190,7 +191,7 @@ timeline
 ```mermaid
 flowchart LR
     subgraph Build["Build time (nvcc)"]
-        CU["kernel.cu<br/>CUDA C++"] --> FE["Front end<br/>(NVVM / LLVM)"]
+        CU["kernel.cu<br/>CUDA C++"] --> FE["C++ front end +<br/>NVVM optimizer (LLVM-based)"]
         FE --> PTX["PTX<br/>compute_XY"]
         PTX --> PTXAS["ptxas<br/>register allocation,<br/>scheduling"]
         PTXAS --> CUBIN["cubin (SASS)<br/>sm_XY"]
@@ -207,12 +208,12 @@ flowchart LR
 
 How to read it:
 
-1. **Front end.** `nvcc` splits host and device code. Device code is compiled by NVIDIA's LLVM-based front end (NVVM) into PTX for a *virtual* architecture chosen by `-arch` (e.g. `compute_100`) ([nvcc docs](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-compiler-driver-nvcc/index.html)).
+1. **Front end and NVVM.** `nvcc` splits host and device code. Device code is parsed by the CUDA C++ front end, then optimized and lowered to PTX by NVIDIA's LLVM-based NVVM for a *virtual* architecture chosen by `-arch` (e.g. `compute_100`) ([nvcc docs](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-compiler-driver-nvcc/index.html)). NVVM, not the front end, is where most of the time goes: NVIDIA's sample `-time` breakdown shows 30 ms front end, 1000 ms NVVM optimizer, 14 ms PTX translation ([compile-time appendix](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compile-time.html)). [[libNVVM and the NVVM IR|libNVVM]] exposes this stage as a library.
 2. **ptxas.** "The PTX optimizing assembler" turns PTX into a cubin for each *real* architecture named by `-code` (e.g. `sm_100`). This is where physical registers are assigned, which decides [[Occupancy and Latency Hiding|occupancy]], and where instructions are scheduled.
 3. **fatbin.** The cubins and any PTX you ask to keep are packed into one container embedded in the host binary. `nvcc --gpu-architecture=sm_100` is shorthand for "compile to `compute_100` PTX, assemble an `sm_100` cubin, and keep the PTX too".
 4. **Load time.** The runtime picks the best matching cubin for the GPU it finds. If none fits, the driver JIT-compiles the PTX and caches the result; the cache "is automatically invalidated when the device driver is upgraded" ([CUDA Programming Guide §1.3.4.3](https://docs.nvidia.com/cuda/cuda-programming-guide/01-introduction/cuda-platform.html)).
 
-Other compilers join at the PTX box. [[Triton]] lowers its own IR through LLVM to PTX and calls ptxas; NVIDIA's own advice to DSL authors is to emit NVVM IR through libNVVM rather than write a PTX generator by hand ([NVIDIA, Mar 2025](https://developer.nvidia.com/blog/understanding-ptx-the-assembly-language-of-cuda-gpu-computing)).
+Other compilers join at the PTX box. [[Triton]] lowers its own IR through LLVM to PTX and calls ptxas; NVIDIA's own advice to DSL authors is to emit NVVM IR through [[libNVVM and the NVVM IR|libNVVM]] rather than write a PTX generator by hand ([NVIDIA, Mar 2025](https://developer.nvidia.com/blog/understanding-ptx-the-assembly-language-of-cuda-gpu-computing)).
 
 To see the intermediate files: `nvcc -ptx` stops at PTX, `nvcc -cubin` stops at the cubin, and `nvcc -keep` keeps every intermediate file (NVIDIA warns their layout is "for debugging purposes only") ([nvcc docs](https://docs.nvidia.com/cuda/archive/13.2.0/cuda-compiler-driver-nvcc/index.html)).
 
@@ -409,6 +410,7 @@ Open problems:
 - [[TMA and Asynchronous Copies]] — `cp.async` and `cp.async.bulk.tensor`, the copy instructions in the table above.
 - [[Warp Specialization]] — The kernel style that arch-specific PTX enables on Hopper and Blackwell.
 - [[Triton]] — A compiler that emits PTX from Python.
+- [[libNVVM and the NVVM IR]] — NVIDIA's LLVM-based optimizer as a library, the stage that turns IR into PTX.
 - [[CUTLASS and CuTe]] — C++ and Python libraries that wrap arch-specific PTX.
 - [[Profiling with Nsight Compute and Nsight Systems]] — Reading SASS with stall reasons.
 - [[Blackwell Architecture]] — `sm_100`, `sm_103`, `sm_120` and the `tcgen05` instructions.
