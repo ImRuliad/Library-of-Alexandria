@@ -397,7 +397,7 @@ Open problems:
 - **Possession is not service.** Every scheme here proves the provider *could* answer; none proves it *will* send you the data when you ask. Filecoin Onchain Cloud measures retrieval success as a separate metric for exactly this reason ([Filecoin](https://filecoin.io/blog/filecoin-onchain-cloud-is-live-on-mainnet)). A provider can pass every proof and still refuse reads.
 - **Redundancy without timing.** Fisch shows a replication proof needs either rational assumptions or timing bounds ([ePrint 2018/678](https://eprint.iacr.org/2018/678)). Walrus's asynchronous challenge sidesteps this by proving a *quorum* holds the data, not that each node holds a separate copy. A per-node replication proof under asynchrony is still open.
 - **The cost of silence.** Pausing reads to run a challenge trades availability for verifiability. A lighter variant that keeps most data readable was planned but not specified in the sources read here.
-- **Dynamic data.** All of the schemes above are for write-once data; files that change need authenticated data structures over the tags, which adds cost.
+- **Dynamic data.** All of the schemes above are for write-once data; files that change need [[Authenticated Data Structures|authenticated data structures]] over the tags, which adds cost (dynamic PDP moves proofs from constant to logarithmic size).
 - **Correlated providers.** Two "independent" providers on the same cloud region or the same operator can pass all proofs and fail together; proofs say nothing about [[Failure Models|correlated failure]] (see the planned [[Durability Modeling]]).
 
 ## ***Resources***
@@ -448,4 +448,5 @@ Open problems:
 - [[Proofs of Space and Depth-Robust Graphs]]: the graph pebbling and stacked depth-robust graphs behind SDR sealing, and Chia's and Spacemesh's use of disk as a consensus resource.
 - [[Erasure Code Commitments]]: binding each sampled piece to one codeword (KZG, FRIDA, ZODA), the publication-side counterpart of storage proofs.
 - [[Network Coding for Data Availability]]: sampling by coding, a random linear challenge answered with one combination and checked against public homomorphic commitments, the same move as compact PoR.
+- [[Authenticated Data Structures]]: Merkle proofs over mutable data, including dynamic PDP's rank-based skip list.
 - Planned: [[Verifiable Information Dispersal]], [[Durability Modeling]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].

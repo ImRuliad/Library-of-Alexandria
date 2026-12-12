@@ -474,4 +474,5 @@ Open problems:
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary model and the chains that deploy these schemes.
 - [[Anti-Entropy and Repair]]: repair in crash-fault systems, where nobody has to prove a rebuilt piece is genuine.
 - [[Network Coding for Data Availability]]: RLNC sampling by coding, collective custody and block propagation, where repair is any fresh combination that verifies by linearity.
-- Planned: [[Verifiable Information Dispersal]], [[Authenticated Data Structures]].
+- [[Authenticated Data Structures]]: Merkle trees, sparse Merkle trees and accumulators for proving reads from an untrusted server, and Ethereum's move to a hash-only binary state tree.
+- Planned: [[Verifiable Information Dispersal]].

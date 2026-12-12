@@ -385,4 +385,5 @@ Notes on the table:
 - [[Set Reconciliation]]: rateless IBLTs, the same "stream coded symbols until the receiver can decode" idea for set differences.
 - [[Anti-Entropy and Repair]]: repairing missing pieces, which recoding makes position-free.
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary and the chains that need this.
-- Planned: [[Erasure-Coded Block Propagation]], [[Verifiable Information Dispersal]], [[Authenticated Data Structures]].
+- [[Authenticated Data Structures]]: Merkle paths, sparse trees and accumulators, the general form of the per-piece proofs used here.
+- Planned: [[Erasure-Coded Block Propagation]], [[Verifiable Information Dispersal]].

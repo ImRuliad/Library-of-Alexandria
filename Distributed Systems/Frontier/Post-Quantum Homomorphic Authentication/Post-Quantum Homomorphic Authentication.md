@@ -355,5 +355,6 @@ These are the right shape (the norm problem is handled once, inside the proof sy
 - [[Clock Synchronization]] and [[Securing Time]]: the loose time bound delayed-checksum schemes need.
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary model and the chains asking for this.
 - [[Cryptography]]: general background in the networking area.
-- Planned: [[Broadcast Authentication and Delayed Key Disclosure]], [[Post-Quantum Signature Aggregation]], [[Authenticated Data Structures]].
+- [[Authenticated Data Structures]]: Merkle proofs and accumulators for single records, the hash-only, quantum-safe way to authenticate stored data.
+- Planned: [[Broadcast Authentication and Delayed Key Disclosure]], [[Post-Quantum Signature Aggregation]].
 - [[Verifiable Delay Functions and Randomness Beacons]] — another place where every practical construction (repeated squaring, BLS beacons) is quantum-broken and the lattice replacements are slow.

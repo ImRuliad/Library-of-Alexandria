@@ -461,5 +461,6 @@ Open problems worth tracking:
 - [[Gray and Fail-Slow Failures]] — Slow nodes that make repair fall behind.
 - [[Deterministic Simulation Testing]] — Finding repair bugs that need rare timings.
 - [[Set Reconciliation]] — IBLTs, BCH sketches, Rateless IBLTs and range-based reconciliation as alternatives to Merkle trees.
+- [[Authenticated Data Structures]] — The same Merkle trees used to prove query answers to a client that doesn't trust the server.
 - [[Materialized Views and Derived Data]] — Why repairing an asynchronous view needs more than base-table repair: orphaned view rows.
 - [[Drift Detection for Derived Data]] — Comparing a source with copies in a different key order, shape or system, where Merkle-tree repair doesn't apply.

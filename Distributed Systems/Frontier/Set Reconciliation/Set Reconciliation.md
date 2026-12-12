@@ -436,3 +436,4 @@ Meyer's requirement is that the fingerprint of a set is $f(x_1) \oplus f(x_2) \o
 - [[Probabilistic Sketches]] — Other mergeable summaries shipped between nodes: HyperLogLog, theta, Count-Min, KLL, DDSketch.
 - [[Erasure-Coded Block Propagation]] — Planned: the other approach to fast block dissemination.
 - [[Tamper-Evident Logs and Auditing]] — Planned: Merkle logs used for verification rather than sync.
+- [[Authenticated Data Structures]] — Merkle trees used to prove answers to an untrusted reader rather than to find differences.
