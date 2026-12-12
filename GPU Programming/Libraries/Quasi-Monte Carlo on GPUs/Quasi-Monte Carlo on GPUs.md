@@ -423,7 +423,7 @@ PyTorch's draws are sequential ("the samples are dependent on the previous sampl
 Open problems:
 
 - **Owen scrambling in libraries.** Neither cuRAND nor cuRANDDx offers seeded nested uniform scrambling; GPU users either write Burley's hash themselves or use LMS on the CPU (PyTorch).
-- **Lattices and higher-order nets on GPUs.** Rank-1 lattices ($x_i = \{i\mathbf{a}/n + \boldsymbol{\Delta}\}$) are a multiply and a fractional part per coordinate and are easy to fuse, but no GPU vendor library ships them. GPU implementations exist outside the vendor stack: pySecDec's `qmc` and Disteval integrators (CUDA) and QMCToolsCL's OpenCL kernels; see [[Rank-1 Lattice Rules and Higher-Order Nets on GPUs]].
+- **Lattices and higher-order nets on GPUs.** Rank-1 lattices ($x_i = \{i\mathbf{a}/n + \boldsymbol{\Delta}\}$) are a multiply and a fractional part per coordinate and are easy to fuse, but no GPU vendor library ships them. GPU implementations exist outside the vendor stack: pySecDec's `qmc` and Disteval integrators (CUDA) and QMCToolsCL's OpenCL kernels; see [[Rank-1 Lattice Rules and Higher-Order Nets on GPUs]]. Choosing the generating vector at random and taking a median over several draws avoids tuning it to assumed weights; see [[Median Lattice Rules and Random Generating Vectors]].
 - **Error estimation per pixel or per instrument.** Ten replicates multiply the work by ten if each is run in full; sharing work across replicates while keeping them independent is still done case by case.
 
 ## ***Resources***
@@ -461,6 +461,7 @@ Open problems:
 *QMC sits next to the RNG libraries it ships with and leans on the usual kernel techniques for speed.*
 
 - [[Rank-1 Lattice Rules and Higher-Order Nets on GPUs]] — The other QMC point families: shifted lattices, tent transform, interlaced higher-order nets.
+- [[Median Lattice Rules and Random Generating Vectors]] — Median of random-vector lattice estimates, robust to misspecified weights.
 - [[Random Number Generation on GPUs]] — cuRAND, cuRANDDx and Philox: the pseudorandom side of the same libraries.
 - [[Device-Side Math Libraries (MathDx)]] — cuRANDDx alongside cuBLASDx, cuFFTDx and cuSolverDx.
 - [[Kernel Fusion]] — Generating points inside the integrand kernel instead of storing them.

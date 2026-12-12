@@ -292,7 +292,7 @@ __device__ uint64_t net_point(const uint64_t* __restrict__ C, int j, uint32_t k)
 | **QMCToolsCL** | `lat_gen_natural`, `lat_gen_gray`, `lat_shift_mod_1`, `dnb2_interlace`, `dnb2_nested_uniform_scramble`, `fft_bro_1d_radix2`, `fwht_1d_radix2` | Routines "written as OpenCL kernels" via PyOpenCL, with C translations | Docs give no GPU timings ([QMCToolsCL](https://qmcsoftware.org/QMCToolsCL/)) |
 | **cuRAND / rocRAND** | Sobol' only (four variants each) | — | No lattices, Halton or higher-order nets ([cuRAND 13.4](https://docs.nvidia.com/cuda/curand/host-api-overview.html), [rocRAND](https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html)) |
 
-**Measured numbers.** On the Genz test suite in 5–10 dimensions, the GPU `qmc` typically finished in about 1 s against 30–80 s on CPUs. On loop integrals the picture is mixed: elliptic 2-loop 9 s on GPU vs 33 s on CPU vs 104 s for VEGAS; a 6-loop bubble 279 s GPU vs 200 s CPU, where overhead dominates ([Borowka et al.](https://arxiv.org/pdf/1811.11720)). With Korobov weight 3 the 3-loop form factor converged near $n^{-2}$, reaching $10^{-14}$ relative precision at $n \approx 10^9$; the theoretically expected $n^{-3}$ did not appear by $10^8$. Disteval later cut times by 3–5× at high accuracy on GPUs, except for the overhead-bound cases, and was once slower (0.6×) because of "an unlucky lattice", the failure mode median lattice rules target ([Heinrich et al.](https://arxiv.org/pdf/2305.19768)).
+**Measured numbers.** On the Genz test suite in 5–10 dimensions, the GPU `qmc` typically finished in about 1 s against 30–80 s on CPUs. On loop integrals the picture is mixed: elliptic 2-loop 9 s on GPU vs 33 s on CPU vs 104 s for VEGAS; a 6-loop bubble 279 s GPU vs 200 s CPU, where overhead dominates ([Borowka et al.](https://arxiv.org/pdf/1811.11720)). With Korobov weight 3 the 3-loop form factor converged near $n^{-2}$, reaching $10^{-14}$ relative precision at $n \approx 10^9$; the theoretically expected $n^{-3}$ did not appear by $10^8$. Disteval later cut times by 3–5× at high accuracy on GPUs, except for the overhead-bound cases, and was once slower (0.6×) because of "an unlucky lattice", the failure mode [[Median Lattice Rules and Random Generating Vectors|median lattice rules]] target ([Heinrich et al.](https://arxiv.org/pdf/2305.19768)).
 
 ## ***Where It Is Now***
 ---
@@ -321,7 +321,7 @@ __device__ uint64_t net_point(const uint64_t* __restrict__ C, int j, uint32_t k)
 
 Open problems and practical risks:
 
-- **Unlucky vectors.** A CBC vector is good for the weights it was built for. Disteval's 0.6× slowdown came from "an unlucky lattice"; median rules over $r$ random candidate vectors (Goda and L'Ecuyer) are the current fix, at the cost of $r$ full integrations ([Heinrich et al.](https://arxiv.org/pdf/2305.19768), [Owen 2026](https://arxiv.org/pdf/2608.17143)).
+- **Unlucky vectors.** A CBC vector is good for the weights it was built for. Disteval's 0.6× slowdown came from "an unlucky lattice"; [[Median Lattice Rules and Random Generating Vectors|median rules]] over $r$ random candidate vectors (Goda and L'Ecuyer) are the current fix, at the cost of $r$ full integrations ([Heinrich et al.](https://arxiv.org/pdf/2305.19768), [Owen 2026](https://arxiv.org/pdf/2608.17143)).
 - **Non-periodic and kinked integrands.** The tent transform needs two smooth derivatives; Korobov transforms inflate variance with dimension; the `qmc` paper reports worse performance on $C^0$ and discontinuous integrands ([Borowka et al.](https://arxiv.org/pdf/1811.11720)).
 - **Stopping between powers of two.** Arbitrary-$n$ lattice sequences drop to $n^{-1}$ bounds ([Matiukha et al.](https://arxiv.org/pdf/2610.10543)); GPU launch sizes should follow $\lambda 2^p$.
 - **Higher-order rates in practice.** "Such rates are seldom seen in difficult problems" ([Owen 2026](https://arxiv.org/pdf/2608.17143)); the $n^{-3}$ expected with Korobov weight 3 was not seen by $n = 10^8$ in the `qmc` form-factor test ([Borowka et al.](https://arxiv.org/pdf/1811.11720)).
@@ -358,6 +358,7 @@ Open problems and practical risks:
 *This note extends the Sobol'-centred QMC note and leans on the same kernel techniques: fusion, reductions and small read-only tables.*
 
 - [[Quasi-Monte Carlo on GPUs]] — Sobol', scrambling, cuRAND and the basics of RQMC error bars.
+- [[Median Lattice Rules and Random Generating Vectors]] — Random vectors plus a median instead of a CBC search.
 - [[Random Number Generation on GPUs]] — The pseudorandom side of the same libraries.
 - [[Device-Side Math Libraries (MathDx)]] — cuRANDDx, the model a device-side lattice library would follow.
 - [[Kernel Fusion]] — Generating points inside the integrand kernel.
