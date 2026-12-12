@@ -430,3 +430,4 @@ FlashFFTConv also adds two sparse variants: **partial convolutions** (zero the t
 - [[Device-Side Math Libraries (MathDx)]] — cuFFTDx alongside cuBLASDx, cuSolverDx, cuRANDDx and nvCOMPDx.
 - [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — NVRTC and nvJitLink, the runtime tools behind cuFFT's LTO callbacks.
 - [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM, one of cuFFTMp's communication backends.
+- [[Fast Kernel Methods on Lattices and Digital Nets]] — FFTs that diagonalize circulant kernel matrices on lattice points.

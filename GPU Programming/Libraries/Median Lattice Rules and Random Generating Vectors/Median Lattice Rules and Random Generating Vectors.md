@@ -352,6 +352,6 @@ The last two target a randomized error of $O(n^{-\alpha-1/2+\delta})$, half an o
 - [[Deterministic and Batch-Invariant Kernels]] — Reproducible medians.
 - [[Sorting and Hashing on GPUs]] — Why a dozen numbers need no GPU sort.
 - [[FFT on GPUs]] — Batched FFTs for median lattice approximation.
-- [[Fast Kernel Methods on Lattices and Digital Nets]] — Planned: FFT- and FWHT-diagonalizable kernels on the same point sets.
+- [[Fast Kernel Methods on Lattices and Digital Nets]] — FFT- and FWHT-diagonalizable kernels on the same point sets; Bayesian error bars without replicates.
 - [[GPU Integrators for Feynman Loop Integrals]] — Planned: pySecDec's integrators in depth.
 - [[Monte Carlo Option Pricing on GPUs]] — Planned: where median QMC has been tested on Asian options.

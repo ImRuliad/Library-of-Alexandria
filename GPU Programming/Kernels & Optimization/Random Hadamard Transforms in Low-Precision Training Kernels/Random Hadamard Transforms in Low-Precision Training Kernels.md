@@ -393,3 +393,4 @@ Open problems:
 - [[Low-Precision Training]] — The training recipes (AI & ML side).
 - [[Quantization]] — Rotations in inference quantization (QuaRot, QuIP#).
 - [[Low-Precision Attention]] — FlashAttention-3's random-sign Hadamard on $Q$ and $K$.
+- [[Fast Kernel Methods on Lattices and Digital Nets]] — The FWHT diagonalizing Walsh kernel matrices on digital nets, in FP64.

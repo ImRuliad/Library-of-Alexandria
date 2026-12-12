@@ -383,7 +383,7 @@ On a GPU each thread builds its path in registers or shared memory, level by lev
 |---|---|---|---|
 | `torch.quasirandom.SobolEngine` | Joe–Kuo table, `MAXDIM = 21201`, 30 bits | LMS (random lower-triangular matrix) plus random digital shift, seeded | State and draws on the CPU; result then moved by the caller ([source](https://raw.githubusercontent.com/pytorch/pytorch/main/torch/quasirandom.py)) |
 | BoTorch `SobolQMCNormalSampler` | `draw_sobol_normal_samples` on SobolEngine | Scrambled, seeded | Moves base samples to the posterior's device; raises an error if $q \cdot o$ exceeds 21,201 dimensions ([source](https://botorch.readthedocs.io/en/latest/_modules/botorch/sampling/normal.html)) |
-| QMCPy 2.0 | Digital nets, rank-1 lattices, Halton | LMS, digital shift, digital permutation, NUS | PyTorch versions of its fast kernel methods for GPUs ([paper](https://arxiv.org/pdf/2502.14256)) |
+| QMCPy 2.0 | Digital nets, rank-1 lattices, Halton | LMS, digital shift, digital permutation, NUS | PyTorch versions of its [[Fast Kernel Methods on Lattices and Digital Nets|fast kernel methods]] for GPUs ([paper](https://arxiv.org/pdf/2502.14256)) |
 
 PyTorch's draws are sequential ("the samples are dependent on the previous samples") and built on CPU tensors, so a GPU user either draws on the CPU and copies, or uses cuRAND/cuRANDDx. In Bayesian optimization the draw is small (fixed base samples reused across many acquisition evaluations), so the CPU path is rarely the bottleneck.
 
@@ -473,3 +473,4 @@ Open problems:
 - [[Deterministic and Batch-Invariant Kernels]] — Bitwise-reproducible points, order-dependent sums.
 - [[Stochastic Rounding on GPUs]] — A consumer of random bits that must stay pseudorandom.
 - [[ROCm and HIP]] — rocRAND's Sobol' generators on AMD GPUs.
+- [[Fast Kernel Methods on Lattices and Digital Nets]] — Gaussian processes and Bayesian cubature on lattices and digital nets in $O(n \log n)$.
