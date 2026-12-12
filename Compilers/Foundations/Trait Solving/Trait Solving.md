@@ -121,7 +121,7 @@ Get any of these wrong and the language misbehaves. Too strict and valid code is
 
 *An impl is a Horn clause; a trait bound is a query. Rust's solvers are Prolog engines specialized for types.*
 
-Wadler and Blott's 1989 type classes paper set the template: a class constraint is a predicate on types, an instance declaration is a rule for proving it, and the compiler turns each proof into a *dictionary* (a record of method pointers) passed at run time ([Wadler & Blott, POPL 1989](https://www.cs.tufts.edu/~nr/cs257/archive/phil-wadler/class.pdf)). Rust passes no dictionaries for static calls; it uses the proof to choose code during [[Monomorphization]], and builds a vtable only for `dyn Trait` ([[Virtual and Interface Dispatch]]).
+Wadler and Blott's 1989 type classes paper set the template: a class constraint is a predicate on types, an instance declaration is a rule for proving it, and the compiler turns each proof into a *dictionary* (a record of method pointers) passed at run time ([[Type Classes and Dictionary Passing]]) ([Wadler & Blott, POPL 1989](https://www.cs.tufts.edu/~nr/cs257/archive/phil-wadler/class.pdf)). Rust passes no dictionaries for static calls; it uses the proof to choose code during [[Monomorphization]], and builds a vtable only for `dyn Trait` ([[Virtual and Interface Dispatch]]).
 
 The rustc dev guide writes impls out as logic ([lowering to logic](https://rustc-dev-guide.rust-lang.org/traits/lowering-to-logic.html)):
 
@@ -491,6 +491,7 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 - [[Opaque Result Types and Type Erasure]]: return-position `impl Trait` and why recursive calls changed behavior.
 - [[Async Functions Through Trait Objects]]: RTN and `Send` bounds on async methods in `dyn Trait`.
 - [[Auto Trait Leakage]]: how auto-trait goals see through opaque types.
+- [[Type Classes and Dictionary Passing]]: what a resolved instance becomes at run time in Haskell, and coherence and orphan rules in depth.
 - [[Monomorphization]]: what the chosen impls turn into, and why each instance repeats trait solving.
 - [[Virtual and Interface Dispatch]]: vtables built from impls for `dyn Trait`.
 - [[Swift Witness Tables and Resilience]]: what a Swift conformance looks like at run time.
