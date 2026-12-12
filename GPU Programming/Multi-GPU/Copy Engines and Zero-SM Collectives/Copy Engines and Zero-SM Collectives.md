@@ -435,6 +435,7 @@ Open problems:
 - [[GPU-Initiated Communication with NVSHMEM]] — Device-initiated puts and signals, the SM-light alternative.
 - [[GPUDirect RDMA and Storage]] — The NIC path the zero-SM CPU proxy drives across nodes.
 - [[Extended GPU Memory (EGM) and Multi-Node NVLink Memory]] — Multi-node NVLink domains where CE collectives also run.
+- [[Copy Engines and DMA on GPUs]] — Logical vs physical copy engines, copy runlists and engine assignment in depth (planned).
 - [[Streams, Events and Async Execution]] — Copy engines, pinned memory and stream ordering basics.
 - [[GPU Host Interface - Channels, Pushbuffers and Runlists]] — How copy engines are fed, and how logical CEs share physical ones.
 - [[CUDA Graphs]] — Why captured CE collectives need a replay-safe signal protocol.
