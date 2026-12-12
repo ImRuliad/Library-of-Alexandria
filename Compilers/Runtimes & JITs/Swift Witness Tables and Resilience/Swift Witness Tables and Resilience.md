@@ -520,3 +520,4 @@ Open problems:
 - [[Async Functions Through Trait Objects]] — Rust's open problem that Swift's async function pointers, which carry their frame size, sidestep.
 - [[Trait Solving]] — Compile-time conformance lookup, coherence and the Requirement Machine, compared with rustc and GHC.
 - [[Runtime Type Metadata and Reflection]] — How Swift's metadata and `Mirror` compare with C++ RTTI, HotSpot, .NET, Go and Rust, and what stripping reflection metadata costs.
+- [[Dynamic Stack Allocation and Stack Probes]] — What metadata-sized `alloca`s cost and how compilers keep runtime-sized frames from skipping the guard page.

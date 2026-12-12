@@ -51,7 +51,7 @@ sources:
   - https://github.com/WebAssembly/stack-switching
   - https://arxiv.org/html/2512.03083v1
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -142,7 +142,7 @@ $$L = \lambda \cdot W$$
 
 | Strategy | How it works | Good | Bad | Used by |
 |---|---|---|---|---|
-| **Fixed reservation** | Reserve a large virtual range per thread, commit pages on touch | No checks, no moving | Address space per thread; guard pages; hard to shrink | OS threads; some C coroutine libraries |
+| **Fixed reservation** | Reserve a large virtual range per thread, commit pages on touch | No checks, no moving | Address space per thread; guard pages (and the probes that keep big frames from skipping them, see [[Dynamic Stack Allocation and Stack Probes]]); hard to shrink | OS threads; some C coroutine libraries |
 | **Segmented (linked) stacks** | On overflow, allocate a new chunk and link it | Never copies | "Hot split": a call at a chunk boundary inside a loop allocates and frees a chunk every iteration | Go before 1.3, early Rust, GCC `-fsplit-stack` |
 | **Contiguous, grow by copying** | On overflow, allocate double, copy all frames, fix pointers | Fast steady state; amortized cheap | Needs to find and fix every pointer into the stack | Go since 1.3, OCaml 5 fibers, GHC |
 | **Copy frames to the heap on park** | Run on an ordinary thread stack; on park, copy frames into a heap object | No new GC machinery for foreign stacks | Copy cost on every park/resume (lazy, but real) | JVM virtual threads |
@@ -437,3 +437,4 @@ quadrantChart
 - [[Sanitizers]] — ThreadSanitizer's runtime tracks goroutines as threads.
 - [[Stack Unwinding and Exception Tables]] — Unwinding across fibers and stack switches, and what native profilers see of green threads.
 - [[Calling Conventions and ABIs]] — The C ABI boundary that forces stack switches and pinning.
+- [[Dynamic Stack Allocation and Stack Probes]] — Guard pages, stack probes and stack clash on fixed stacks, and GCC's split-stack `__morestack` prologue.

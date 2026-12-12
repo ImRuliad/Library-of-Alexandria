@@ -279,7 +279,7 @@ The trouble is that each `alloca` lives until the function returns. In a loop th
 
 $$\text{stack}_{\text{peak}} = \text{frame}_{\text{static}} + \sum_{i=1}^{k} s_i$$
 
-*In plain English: stack use grows with every iteration, not with the largest one, because nothing frees the earlier allocations.* Faure measured it: "the compiler simply extends the stack frame every time it encounters an unsized assignment", and "repeatedly using it is a sure way to get a stack overflow" ([Faure, 2022](https://poignardazur.github.io/2022/02/23/rust-unsized-vars-analysis)).
+*In plain English: stack use grows with every iteration, not with the largest one, because nothing frees the earlier allocations.* (C VLAs avoid this with `stacksave`/`stackrestore` per block; see [[Dynamic Stack Allocation and Stack Probes]].) Faure measured it: "the compiler simply extends the stack frame every time it encounters an unsized assignment", and "repeatedly using it is a sure way to get a stack overflow" ([Faure, 2022](https://poignardazur.github.io/2022/02/23/rust-unsized-vars-analysis)).
 
 On today's nightly (rustc 1.102.0-nightly, December 10, 2026):
 
@@ -531,5 +531,6 @@ Async in `dyn` then falls out: calling `value.call()` through `dyn Trait` return
 - [[Tail Recursion Modulo Cons]]: destination passing applied to recursive constructors.
 - [[Value Types and Flattening]]: when values are stored inline instead of behind pointers.
 - [[Region-Based Memory Management]]: the LIFO allocation discipline behind Ada's secondary stack.
+- [[Dynamic Stack Allocation and Stack Probes]]: `alloca` and VLAs, stack probes and stack clash, and why implicit stack allocation is risky.
 - [[Arena and Bump Allocators]]: a common destination for emplaced values.
 - [[Rust in the Linux Kernel]]: pin-init in practice.

@@ -42,7 +42,7 @@ sources:
   - https://doc.rust-lang.org/src/core/panicking.rs.html
   - https://researchr.org/publication/SuganumaYN03
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -634,3 +634,4 @@ Other current facts:
 - [[OpenMP Compilation]] — The OpenMPIRBuilder outlines parallel regions with this same CodeExtractor.
 - [[Static Branch Prediction]] — How compilers guess coldness without a profile, and how strong each hint is.
 - [[JIT Inlining Heuristics]] — The JIT size limits that refuse callees too big to inline whole.
+- [[Dynamic Stack Allocation and Stack Probes]] — Why `alloca` lifetimes constrain inlining and outlining (`stacksave`/`stackrestore`).

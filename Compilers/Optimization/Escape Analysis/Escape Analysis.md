@@ -58,7 +58,7 @@ sources:
   - https://mjtsai.com/blog/?p=23981
   - https://forums.swift.org/t/accepted-with-modifications-se-0446-nonescapable-types/75504
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-11
 ---
 
 ## Table Of Contents
@@ -690,3 +690,4 @@ quadrantChart
 - [[Inlining]] — Why escape and SROA wins usually arrive only after the callee that took the address is inlined.
 - [[OpenMP Compilation]] — GPU globalization, which OpenMPOpt undoes with heap-to-stack and heap-to-shared.
 - [[JIT Inlining Heuristics]] — Why C2 gives constructors and boxing methods the hot size limit so escape analysis can remove the allocation.
+- [[Dynamic Stack Allocation and Stack Probes]] — Runtime-sized stack allocation (`alloca`, VLAs) and the probes that make it safe.

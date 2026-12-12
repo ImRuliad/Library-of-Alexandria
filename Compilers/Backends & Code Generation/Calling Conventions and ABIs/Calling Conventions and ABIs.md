@@ -110,7 +110,7 @@ Languages that want something better (Swift's error register, Go's register argu
 |---|---|---|
 | **Calling convention** | Argument and return locations, preserved registers, stack alignment, who pops arguments, varargs protocol | SysV x86-64: `%al` holds an upper bound on vector registers used by a varargs call ([psABI](https://www.ucw.cz/~hubicka/papers/abi/node10.html)) |
 | **Data layout** | Size and alignment of each type, struct padding, bitfield packing, `bool` and enum representation | `long` is 64 bits on Linux x86-64 (LP64) but 32 bits on Windows x64 (LLP64) |
-| **Stack frame rules** | Red zone, shadow space, frame pointer, unwind tables | SysV leaf functions may use the 128 bytes below `rsp`; Windows has "no concept of red zone whatsoever" ([Bendersky](https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64)) |
+| **Stack frame rules** | Red zone, shadow space, frame pointer, unwind tables | SysV leaf functions may use the 128 bytes below `rsp`; Windows has "no concept of red zone whatsoever" ([Bendersky](https://eli.thegreenplace.net/2011/09/06/stack-frame-layout-on-x86-64)); frames over a page call `__chkstk` or probe inline ([[Dynamic Stack Allocation and Stack Probes]]) |
 | **Language layer** | Name mangling, vtable layout, exception handling, RTTI, `this` passing | The Itanium C++ ABI, used by GCC and Clang on most non-Windows targets ([Itanium C++ ABI](https://itanium-cxx-abi.github.io/cxx-abi/abi.html)) |
 | **System layer** | Object file format, relocations, TLS, dynamic linking, system call convention | ELF psABI relocation types (see [[Linking and LTO]]) and the kernel's own register convention (see [[System Calls and the User-Kernel Boundary]]) |
 
@@ -545,3 +545,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Virtual and Interface Dispatch]] — Itanium vtable components, thunks and relative vtables.
 - [[Swift Witness Tables and Resilience]] — Library evolution in depth: resilient structs, default witness tables and runtime-instantiated conformances.
 - [[Unsized Return Values and In-Place Initialization]] — `sret` and copy elision, and returning values whose size the caller can't know.
+- [[Dynamic Stack Allocation and Stack Probes]] — `alloca`, VLAs, `__chkstk` conventions per architecture and stack-clash probing.
