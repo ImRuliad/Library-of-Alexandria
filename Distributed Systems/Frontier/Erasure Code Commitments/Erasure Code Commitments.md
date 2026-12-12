@@ -4,6 +4,8 @@ aliases:
   - Code Commitments
   - FRIDA
   - ZODA
+  - Repairable Data Availability
+  - DAS with Repair
 tags:
   - distributed-systems
   - frontier
@@ -29,6 +31,11 @@ sources:
   - https://eprint.iacr.org/2025/1683
   - https://eprint.iacr.org/2025/1414
   - https://eprint.iacr.org/2025/1851
+  - https://ethresear.ch/t/revisiting-secure-das-in-one-and-two-dimensions/22762
+  - https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652
+  - https://ethereum.org/en/roadmap/hegota/
+  - https://ethresear.ch/t/alternatives-to-2d-reed-solomon-codes-in-das/24639
+  - https://arxiv.org/html/2509.21586v1
   - https://eprint.iacr.org/2025/918
   - https://eprint.iacr.org/2025/2292
   - https://ethereum.github.io/consensus-specs/specs/_features/eip7594/polynomial-commitments-sampling
@@ -66,6 +73,7 @@ updated: 2026-12-12
     - [[#ZODA, Samples That Prove Themselves|ZODA, Samples That Prove Themselves]]
     - [[#Locally Testable Codes and a One-Hash Commitment|Locally Testable Codes and a One-Hash Commitment]]
     - [[#Codes Built for Repair|Codes Built for Repair]]
+    - [[#Repair Inside the Network|Repair Inside the Network]]
     - [[#The Schemes Side by Side|The Schemes Side by Side]]
 - [[#Where It Is Now|Where It Is Now]]
 - [[#Trade-offs & Open Problems|Trade-offs & Open Problems]]
@@ -162,7 +170,16 @@ Sampling proves the data *can* be rebuilt. Production systems also need the rebu
 
 *Back to the worked example* (this is an illustration, not taken from the sources): a node holding positions 1 and 2 decodes $1 + x$ and re-encodes position 4 as $5$. Under a hash commitment over $(2, 3, 4, 9)$, the rebuilt $5$ cannot be opened against the root, so it cannot be republished with a proof. Code binding still holds (nobody *opened* a bad value), but the healing step fails. Under KZG there is no "leaf 4" to disagree with: the commitment is to the polynomial, any symbol rebuilt from valid openings is an evaluation of it, and anyone can compute its proof from the data and the public setup.
 
-That gap is why repairability became a design criterion. The LeanDA post states plainly that FRIDA and ZODA "do not satisfy" it while KZG does, and that without it "one would have to significantly adapt the surrounding protocol" (same source). Boneh, Neu, Nikolaenko and Partap gave the first definitional framework for local repair in DAS ([eprint 2025/1414](https://eprint.iacr.org/2025/1414)).
+That gap is why repairability became a design criterion. The LeanDA post states plainly that FRIDA and ZODA "do not satisfy" it while KZG does, and that without it "one would have to significantly adapt the surrounding protocol" (same source). Boneh, Neu, Nikolaenko and Partap gave the first definitional framework for local repair in DAS, saying the question of repairing incomplete shares "has not been formally studied" before ([eprint 2025/1414](https://eprint.iacr.org/2025/1414), received August 2025, revised November 30, 2025; its PDF refused this note's fetch, so the formal definitions are not summarized here).
+
+Two things have to be rebuilt, and they are different jobs:
+
+| Job | What it needs | Who can do it |
+|---|---|---|
+| Rebuild the *values* | Enough valid symbols to decode (any $k$ of $n$ for Reed-Solomon) | Anyone with the symbols: this is ordinary [[Erasure Coding]] |
+| Rebuild the *proofs* | A way to make an opening for the new symbol that the original commitment accepts | Depends on the scheme: KZG yes from public parameters, a Merkle root only if the leaf already matches, FRIDA and ZODA no |
+
+The phrase "potentially maliciously generated" is the crux. With an honest publisher almost any scheme can be patched, because the publisher can simply resend. The property earns its keep when the publisher is the attacker: a scheme is repairable only if *the commitment itself* forces every rebuilt symbol to verify, so a publisher cannot create a commitment under which half the network can sample but nobody can heal.
 
 ### Proximity Proofs in One Page
 
@@ -316,6 +333,52 @@ Two lines of work design the *code* around repair rather than bolting repair ont
 - **Multiplicity codes.** Boneh, Neu, Nikolaenko and Partap give a DAS scheme from locally correctable multiplicity codes with a multivariate polynomial commitment that supports partial-derivative openings, batch opening and recomputing opening proofs from a few others. Compared with PeerDAS they report lower storage overhead, repair bandwidth and coordination, at slightly higher dispersal cost and sampling bandwidth ([eprint 2025/1414](https://eprint.iacr.org/2025/1414)). The paper notes the techniques also apply to [[Verifiable Information Dispersal]].
 - **Tamo-Barg groups.** LR-DAS commits to the groups of a Tamo-Barg locally recoverable codeword so that any verifier can derive each group's commitment as a public linear combination; a node holding any $r$ values of a group can produce valid openings for the whole group. For a fixed withholding pattern at $1 - 2^{-128}$ detection, the authors report the samples a light client needs falling from 991 to 218 against a product code, with 3.91 times the minimum distance; security is in the algebraic group model ([Cho et al., eprint 2025/1851](https://eprint.iacr.org/2025/1851), latest revision November 2026). The locally repairable codes behind both ideas are covered in [[Erasure Coding]].
 
+### Repair Inside the Network
+
+The cryptography decides *whether* a rebuilt symbol can carry a valid proof; the network design decides *who* rebuilds it and how much they must download first. Ethereum's debate in 2025 and 2026 is the clearest case.
+
+**1D PeerDAS today.** Each blob is a row of 128 cells; nodes custody columns (one cell from every blob). Healing a missing column means rebuilding every row it crosses, and a row needs 64 of its 128 cells, so in practice nodes holding at least 64 columns, mostly large-stake supernodes, do the work ([[Data Availability Sampling]]).
+
+**Partial reconstruction.** Rebuild one row at a time instead. A node gathers cells of row $i$ from a row topic, decodes, recomputes the missing cells' KZG proofs, and pushes each rebuilt cell into the column topic it belongs to. Wagner and D'Amato's July 2025 analysis notes the weakness in 1D: with no vertical redundancy, "we need every row topic to successfully perform its reconstruction duties", so one attacked row topic blocks the whole job; in 2D, a row with enough cells or a column with enough cells can each be rebuilt independently, with "no need for a central supernode" ([ethresear.ch, Jul 2025](https://ethresear.ch/t/revisiting-secure-das-in-one-and-two-dimensions/22762)).
+
+```mermaid
+sequenceDiagram
+    participant RT as Row topic i
+    participant N as Node with custody columns
+    participant CT as Column topic j
+    participant V as Custodian of column j
+    RT->>N: cells (i, *) from peers, at least 64 of 128
+    N->>N: decode row i, rebuild missing cells
+    N->>N: recompute KZG proof for each rebuilt cell
+    N->>CT: cell (i, j) + proof
+    CT->>V: cell (i, j) + proof
+    V->>V: verify against blob commitment C_i, same check as a proposer's cell
+```
+
+*Worked example* (illustrative numbers on PeerDAS parameters): row 7 has 128 cells and 40 nodes each custody 4 columns, so 160 column slots, with overlap. After a withholding attack, 70 distinct cells of row 7 reach the row topic. Any node seeing them decodes the degree-below-4,096 polynomial, evaluates the other 58 cells, computes their 58 multi-proofs from the public setup, and publishes them. A custodian of column 93 that never got cell $(7, 93)$ accepts it with the same pairing check it would apply to the proposer's version. Had there been only 63 cells in the whole network, no node could rebuild the row, and sampling should have caught that: at most 49% of row 7 existed.
+
+$$
+\text{row } i \text{ repairable} \iff \big|\{\, j : \text{cell } (i,j) \text{ held by some honest node} \,\}\big| \ge 64
+$$
+
+*In words:* in 1D the repair condition is per row, and it must hold for every row at once; 2D adds a second chance through columns.
+
+**The 2D PeerDAS proposal.** A February 2026 Hegota headliner proposal (by leobago) adds row custody, row topics, cell-level messaging and a native 2D design, building rows locally with `getBlobsV3` from the mempool for about 90% of blobs, and extending columns "off the critical path" ([Ethereum Magicians](https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652)). In reply, cskiraly argued row-based reconstruction does not need 2D encoding at all: row encoding already exists, and feeding rebuilt rows back into column channels is "already implemented in the FullDAS prototype"; the second dimension mainly buys cheaper sampling and need not be a second Reed-Solomon code (same thread). As of ethereum.org's Hegota page (updated October 16, 2026), the two scheduled headliners are FOCIL and frame transactions; neither partial reconstruction nor 2D PeerDAS is listed ([ethereum.org](https://ethereum.org/en/roadmap/hegota/)).
+
+**Other codes.** Birenjith (ethresear.ch handle), with Emanuele Viterbo and Dankrad Feist, propose block circulant codes whose local codes are stacked 1D Reed-Solomon codes, so they "fit KZG commitments", and report beating 2D Reed-Solomon on tolerable erasures at the same rate, at the cost of much larger local codes ([ethresear.ch, Apr 2026](https://ethresear.ch/t/alternatives-to-2d-reed-solomon-codes-in-das/24639)). Random linear network coding takes another route: commit to the *uncoded* data and let anyone recode fresh coded symbols; its authors cite RLNC's "composability and repairability" but do not analyze whether recoded shares verify against the commitment ([Grundei et al., Optimum](https://arxiv.org/html/2509.21586v1)).
+
+**Repair path, scheme by scheme.**
+
+| Scheme | How a repairer makes a verifying proof | Source |
+|---|---|---|
+| KZG cells (PeerDAS) | Recompute the multi-proof from the polynomial and public setup; 97 to 137 ms per blob | Spec, ethresear.ch |
+| Merkle root + fraud proofs | Path works only if the rebuilt leaf equals the committed one; a bad encoding is caught by fraud proof instead | [[Data Availability Sampling]] |
+| FRIDA, ZODA | No way stated; LeanDA's authors call both not repairable | LeanDA post |
+| LeanDA | Rows are SNARK-proved codewords, so a correctly rebuilt cell should hash to its committed digest and pass its column path (this note's inference; the post states the property but not the steps) | LeanDA post |
+| Multiplicity codes | Opening proofs at a point are recomputed from a few other proofs | eprint 2025/1414 |
+| LR-DAS | Any $r$ values of a group yield openings for the whole group, no auxiliary data | eprint 2025/1851 |
+| RLNC | Recoding is possible; proof of a recoded share not analyzed | arXiv 2509.21586 |
+
 ### The Schemes Side by Side
 
 | | KZG cells (PeerDAS) | Tensor KZG | Merkle + fraud proofs | Hash | FRIDA | ZODA | LTC one-hash |
@@ -341,6 +404,7 @@ Sizes for Tensor, Hash and FRIDA are FRIDA's figures at 32 MB; "Repairable" for 
 - **Ethereum: a post-quantum PeerDAS draft.** According to a KuCoin explainer, EIP-8479 (Draft, Core, created October 26, 2026 by Francesco Risitano, Thomas Coratger and Tom Wambsgans) would replace KZG commitments and cell proofs with Keccak-256 Merkle commitments and LeanDA STARK proofs and allow blobs from 2 KiB to 512 KiB in power-of-two steps while keeping 128 columns ([KuCoin, Nov 2026](https://www.kucoin.com/blog/ethereum-eip-8479-post-quantum-peerdas-variable-size-blobs)). The EIP page itself did not load for this note, so these details are unconfirmed at the source.
 - **Celestia: ZODA in Fibre, not in sampling.** Celestia's L1 still uses Merkle roots and bad-encoding fraud proofs. A December 2024 forum proposal to use ZODA so light nodes could skip the fraud-proof window remained research, with no CIP ([Celestia forum](https://forum.celestia.org/t/using-zoda-in-celestia/1863)). Instead, Fibre, announced January 13, 2026, runs a ZODA-based encoding beside the L1: users send encoded pieces to validators, collect their signatures, and post the signatures and blob commitment on the L1; the blob is recoverable from any one third of honest validators, and the post claims encoding "up to 881x faster than KZG-based protocols" and 1 Tb/s across 498 machines in a test ([Celestia blog](https://blog.celestia.org/introducing-fibre-1tb-s-of-blockspace/)). Fibre went live with the v10 upgrade, activated October 20, 2026, with blobs up to 128 MiB and up to 200 Fibre submissions per block at launch ([Crypto Briefing](https://cryptobriefing.com/celestia-activates-fibre-validator-uploads-rollups/), [Celestia docs](https://docs.celestia.org/operate/maintenance/network-upgrades/); the docs give the v10 date but do not tie Fibre to it, the Fibre-at-v10 link is the news report's). That makes Fibre a committee attestation like EigenDA's, not sampling ([[Data Availability Sampling#Committees Instead of Sampling|Committees Instead of Sampling]]).
 - **Avail: FRI-Binius.** FRIVail builds DAS on the FRI-Binius polynomial commitment, using FRI's built-in Reed-Solomon structure, with three ways to aggregate per-row proofs, one fully post-quantum and one a hybrid with KZG ([eprint 2025/2292](https://eprint.iacr.org/2025/2292), revised March 2026). The abstract gives no numbers.
+- **Ethereum: who repairs.** Partial reconstruction and 2D PeerDAS were proposed as a Hegota headliner in February 2026 but are not among Hegota's two scheduled headliners (FOCIL and frame transactions) on ethereum.org's page, last updated October 16, 2026; mainnet repair in 1D PeerDAS still leans on supernodes ([Ethereum Magicians](https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652), [ethereum.org](https://ethereum.org/en/roadmap/hegota/)).
 - **Theory.** FRIDA beyond unique decoding (May 2026), the one-hash LTC construction (November 2026) and LR-DAS's derived group commitments (revised November 2026) are all preprints.
 
 ## ***Trade-offs & Open Problems***
@@ -361,6 +425,7 @@ Sizes for Tensor, Hash and FRIDA are FRIDA's figures at 32 MB; "Repairable" for 
 Open problems:
 
 - **Repairable without pairings.** LeanDA buys repairability with a SNARK per row; whether a hash-based code commitment can be repairable directly, or with locally recoverable codes like LR-DAS, without a setup, is open in the sources read here.
+- **Repair without supernodes.** Row-level partial reconstruction spreads healing across ordinary nodes, but in 1D every row topic has to succeed; whether Ethereum adds a second dimension, a different code (block circulant, locally recoverable) or only row topics is unsettled as of December 2026.
 - **Proving speed.** A post-quantum PeerDAS needs blob senders or builders to prove encodings at network speed; LeanDA's own benchmark is about 0.9 MiB/s at best ([ethresear.ch](https://ethresear.ch/t/leanda-design-and-benchmark/25642)).
 - **Concrete security of FRI.** FRIDA's sizes depend on how tightly FRI's soundness is analyzed; the 2026 improvement came from a better FRI analysis rather than a new protocol ([eprint 2026/1055](https://eprint.iacr.org/2026/1055)).
 - **Commitments that compute.** The Accidental Computer shows the DA encoding can serve as a polynomial commitment for proofs about the data ([eprint 2025/918](https://eprint.iacr.org/2025/918)); whether chains will run execution proofs over their DA layer this way is untested.
@@ -380,6 +445,10 @@ Open problems:
 - [Fast-Encodable Locally Testable Codes for Collective Data Availability Sampling](https://arxiv.org/pdf/2611.39309v1): Zhang, Huang, Zhang, Hu, arXiv 2026.
 - [Data Availability Sampling with Repair](https://eprint.iacr.org/2025/1414): Boneh, Neu, Nikolaenko, Partap, 2025.
 - [Locally Recoverable Data Availability Sampling with Derived Group Commitments](https://eprint.iacr.org/2025/1851): Cho, Seo, Jeong, Kim, 2025-2026.
+- [Revisiting Secure DAS in One and Two Dimensions](https://ethresear.ch/t/revisiting-secure-das-in-one-and-two-dimensions/22762): Wagner, D'Amato, ethresear.ch, Jul 2025. Why 1D row repair needs every row topic.
+- [Hegota Headliner: Partial Reconstruction and 2D PeerDAS](https://ethereum-magicians.org/t/hegota-headliner-partial-reconstruction-and-2d-peerdas/27652): Ethereum Magicians, Feb 2026, with the FullDAS reply; status from [ethereum.org's Hegota page](https://ethereum.org/en/roadmap/hegota/).
+- [Alternatives to 2D Reed-Solomon Codes in DAS](https://ethresear.ch/t/alternatives-to-2d-reed-solomon-codes-in-das/24639): block circulant codes, ethresear.ch, Apr 2026.
+- [From Indexing to Coding: A New Paradigm for Data Availability Sampling](https://arxiv.org/html/2509.21586v1): Grundei, Rajasekaran, Konwar, Medard (Optimum), RLNC-based DAS.
 - [FRIVail: A Data Availability Scheme based on FRI Binius](https://eprint.iacr.org/2025/2292): Srivastava (Avail), 2025-2026.
 - [Constant-Size Commitments to Polynomials and Their Applications](https://iacr.org/archive/asiacrypt2010/6477178/6477178.pdf): Kate, Zaverucha, Goldberg, ASIACRYPT 2010.
 - [Fast amortized KZG proofs](https://eprint.iacr.org/2023/033): Feist, Khovratovich, 2023.

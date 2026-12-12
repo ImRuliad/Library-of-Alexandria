@@ -484,4 +484,4 @@ Open problems:
 - [[Checkpointing]] — XOR and erasure-coded redundancy for in-memory checkpoints (SCR, Leto).
 - [[Reliable Broadcast]] — Coded fragments that bring Byzantine broadcast to near-optimal bytes.
 - [[Data Availability Sampling]] — Coding plus KZG commitments so nodes check a block was published by sampling a few pieces (PeerDAS, Celestia, Walrus).
-- [[Erasure Code Commitments]]: commitments that let anyone check one coded piece at a time against a single codeword (KZG, FRIDA, ZODA).
+- [[Erasure Code Commitments]]: commitments that let anyone check one coded piece at a time against a single codeword (KZG, FRIDA, ZODA), and why a *repaired* piece must still verify when the publisher may be malicious ([[Erasure Code Commitments#Repair Inside the Network|Repair Inside the Network]]; LRCs return there as LR-DAS).
