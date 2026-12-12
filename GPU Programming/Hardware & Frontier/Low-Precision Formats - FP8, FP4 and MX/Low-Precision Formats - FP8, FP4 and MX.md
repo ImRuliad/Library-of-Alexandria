@@ -130,7 +130,7 @@ Every low-precision tensor is stored as small elements times a scale: $x_i \appr
 | **MX** | 32 | E8M0 (power of two) | MXFP8/6/4, OCP standard; Blackwell, MI355X |
 | **NVFP4** | 16 | E4M3, plus FP32 per tensor | Blackwell, Rubin |
 
-Bits per element including the scale: MXFP4 is $4 + 8/32 = 4.25$; NVFP4 is $4 + 8/16 = 4.5$ (plus a negligible per-tensor FP32). Smaller blocks follow local magnitudes more closely; NVFP4's E4M3 scale can land between powers of two, which MX's E8M0 cannot ([NVIDIA](https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference)).
+Bits per element including the scale: MXFP4 is $4 + 8/32 = 4.25$; NVFP4 is $4 + 8/16 = 4.5$ (plus a negligible per-tensor FP32, which costs a pass over the tensor to compute; see [[NVFP4 Global Scale Without an Extra Pass]]). Smaller blocks follow local magnitudes more closely; NVFP4's E4M3 scale can land between powers of two, which MX's E8M0 cannot ([NVIDIA](https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference)).
 
 ## ***How We Got Here***
 ---

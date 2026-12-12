@@ -14,6 +14,7 @@ tags:
   - tensor-cores
 status: complete
 sources:
+  - https://arxiv.org/html/2601.19026v1
   - https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/
   - https://developer.nvidia.com/blog/inside-the-NVIDIA-rubin-platform-six-new-chips-one-ai-supercomputer
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html
@@ -35,7 +36,7 @@ sources:
   - https://www.hpcwire.com/2026/11/16/nvidia-recommits-to-fp64-with-a-new-gpu-the-rubin-hpc/
   - https://www.theregister.com/2026/01/18/nvidia_fp64_emulation/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-12
 ---
 
 ## Table Of Contents
@@ -237,7 +238,7 @@ PTX ISA 9.4's release notes list these qualifiers without naming an architecture
 *Block-scaled formats store small values plus a shared scale per block (see [[Low-Precision Formats - FP8, FP4 and MX]]). Rubin adds a new scale type and a lookup-table weight format.*
 
 - **UE5M3 scales.** PTX 9.4 adds "UE5M3 as scale type for `tcgen05.mma` and `tcgen05.mma.sp`", an "8-bit unsigned floating-point format" ([PTX ISA 9.4](https://docs.nvidia.com/cuda/archive/13.4.3/parallel-thread-execution/index.html)). CUDA Tile and Tile IR expose it as `float8_e5m3fnu` / `fnv8E5M3FNU`, an alternative block-scale type for `f4E2M1FN` (FP4) data accumulating to FP32, on `sm_107` ([13.4 release notes](https://docs.nvidia.com/cuda/archive/13.4.1/cuda-toolkit-release-notes/index.html)). CUTLASS adds UE5M3 scales for NVFP4 and block-32 scaling with E4M3 and E5M3 scales.
-- **Why a new scale type.** NVFP4's E4M3 scale spends a bit on a sign it never needs and has only four exponent bits, which is why NVFP4 also needs a per-tensor FP32 scale (see [[Blackwell Architecture#Block-Scaled FP4|Block-Scaled FP4]]). An unsigned E5M3 keeps three mantissa bits and gains an exponent bit, roughly squaring the dynamic range, which should make the second-level scale less necessary. That reading is ours; NVIDIA has not published a rationale. AMD's CDNA 5 adds an E5M3 scale too.
+- **Why a new scale type.** NVFP4's E4M3 scale spends a bit on a sign it never needs and has only four exponent bits, which is why NVFP4 also needs a per-tensor FP32 scale (see [[Blackwell Architecture#Block-Scaled FP4|Block-Scaled FP4]]). An unsigned E5M3 keeps three mantissa bits and gains an exponent bit, roughly squaring the dynamic range, which should make the second-level scale less necessary. NVIDIA has not published a rationale, but IBM's PTQ study found UE5M3 without a tensor scale matches or beats E4M3 with one ([Fasoli et al.](https://arxiv.org/html/2601.19026v1)); see [[NVFP4 Global Scale Without an Extra Pass]]. AMD's CDNA 5 adds an E5M3 scale too.
 - **3-bit LUT for B.** A `.decompress::lut::b` qualifier lets `tcgen05.mma` take a B operand stored as 3-bit indices into a lookup table, a format NVIDIA says "can retain up to MXFP8 accuracy" ([NVIDIA](https://developer.nvidia.com/blog/inside-nvidia-rubin-gpu-architecture-powering-the-era-of-agentic-ai/), [PTX ISA 9.4](https://docs.nvidia.com/cuda/archive/13.4.3/parallel-thread-execution/index.html)). This is the hardware form of codebook quantization (see [[Quantization]] and [[Vector Quantization Kernels for Search]]): weights cost 3 bits each and decompress inside the Tensor Core, not in registers.
 
 **Worked example: decode bytes for a 70B model.** Streaming every weight once per token:
