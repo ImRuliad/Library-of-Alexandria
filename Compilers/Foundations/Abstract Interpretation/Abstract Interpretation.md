@@ -583,3 +583,4 @@ VNN-COMP 2025 (8 teams, 16 regular and 9 extended benchmarks, reported December 
 - [[Control-Flow Analysis for Higher-Order Programs]] — k-CFA and m-CFA as abstract interpreters derived from abstract machines.
 - [[Floating-Point Error Analysis Tools]] — Interval and affine domains applied to rounding error, and why symbolic Taylor forms beat them.
 - [[Loop Invariants and Hoare Logic]] — Invariants proved against a spec; abstract interpretation is invariant inference in a fixed domain.
+- [[Static Stack Usage Analysis]] — Abstract interpretation of machine code to bound stack depth, including interrupts (StackAnalyzer, Regehr et al.).

@@ -491,3 +491,4 @@ Open problems:
 - [[Taint Analysis]] — The security analysis that most often consumes call graphs: source-to-sink paths across calls.
 - [[Inlining]] — The bottom-up SCC walk over this graph that LLVM's inliner performs.
 - [[OpenMP Compilation]] — Callback metadata that gives runtime calls like `__kmpc_fork_call` a real edge to the outlined function.
+- [[Static Stack Usage Analysis]] — Worst-case stack as a longest path over the call graph, and what indirect calls and recursion do to it.

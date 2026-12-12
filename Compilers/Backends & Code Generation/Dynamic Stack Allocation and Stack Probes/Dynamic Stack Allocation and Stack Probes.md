@@ -501,7 +501,7 @@ Reading it: a 16 KiB frame needs $\lceil 16384 / 4096 \rceil = 4$ probes, and co
 
 *Probing makes overflow detectable, not impossible; the remaining choices are about where the bound lives, who pays for checking it, and what happens when foreign code doesn't play along.*
 
-- **Probes detect, they don't bound.** A probed VLA of attacker-controlled size still crashes the process: a denial of service instead of code execution. Bounding the size (or not using a VLA) is still the programmer's job; the kernel's choice was to remove VLAs altogether.
+- **Probes detect, they don't bound.** A probed VLA of attacker-controlled size still crashes the process: a denial of service instead of code execution. Bounding the size (or not using a VLA) is still the programmer's job; the kernel's choice was to remove VLAs altogether. Proving a whole program's worst case fits is [[Static Stack Usage Analysis]].
 - **Whole-program property.** One unprotected library can allocate an unprobed page-sized frame just before calling protected code. The guarantee is as strong as the least-protected object in the address space, which is why distributions rebuild everything and Red Hat scans binaries.
 - **Gap size versus address space.** A bigger guard gap helps code that isn't probed but wastes address space and breaks programs that map memory close to the stack; Qualys notes even a large gap "can be defeated by a very large stack-based buffer". Probing makes the gap size matter much less, but only for probed code.
 - **Back-end coverage lags.** Every architecture needs its own prologue and dynamic-alloca lowering, plus a decision about which ABI stores count as implicit probes. RISC-V and Hexagon only got there in 2024–2026; RISC-V's GCC gap forced a distribution to turn the protection off.
@@ -569,6 +569,7 @@ Reading it: a 16 KiB frame needs $\lceil 16384 / 4096 \rceil = 4$ probes, and co
 - [[Unsized Return Values and In-Place Initialization]]: Rust's unsized locals, why they were removed, and Ada's secondary stack for returns.
 - [[Swift Witness Tables and Resilience]]: dynamic allocas sized from type metadata.
 - [[Stack Unwinding and Exception Tables]]: unwinding frames whose size isn't fixed.
+- [[Static Stack Usage Analysis]]: bounding the worst-case stack before the program runs, and why `alloca` and VLAs break the bound.
 - [[Safepoints and Stack Maps]]: what a runtime needs to move a stack.
 - [[Effect Handlers and Delimited Continuations]]: fibers and stack switching in OCaml 5.
 - [[Control-Flow Integrity and Shadow Stacks]]: why helpers that move `sp` are awkward under shadow stacks.
