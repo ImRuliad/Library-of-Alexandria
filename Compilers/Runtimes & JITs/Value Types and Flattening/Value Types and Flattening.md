@@ -114,7 +114,7 @@ Languages with built-in structs get the same freedom a different way: a C# `stru
 
 *A boxed value is a pointer to a heap cell holding the value; an unboxed value is the raw bits. Uniform representation (everything is one word, usually a pointer) makes polymorphism and GC easy and arithmetic slow.*
 
-Peyton Jones and Launchbury's 1991 paper made this explicit for Haskell. In a lazy language a number is normally a pointer to a box that might hold an unevaluated thunk, so "a simple arithmetic operation, which would take a single machine instruction in a strict language" becomes unbox, compute, rebox. Their fix was to expose unboxed types in the compiler's Core language: `data Int = Int Int#`, where `Int#` is the raw machine integer, so that ordinary transformations such as case-of-case can delete boxes ([Unboxed Values as First Class Citizens, FPCA 1991](https://www.microsoft.com/en-us/research/wp-content/uploads/1991/01/unboxed-values.pdf)).
+Peyton Jones and Launchbury's 1991 paper made this explicit for Haskell. In a lazy language a number is normally a pointer to a box that might hold an unevaluated [[Lazy Evaluation and the STG Machine|thunk]], so "a simple arithmetic operation, which would take a single machine instruction in a strict language" becomes unbox, compute, rebox. Their fix was to expose unboxed types in the compiler's Core language: `data Int = Int Int#`, where `Int#` is the raw machine integer, so that ordinary transformations such as case-of-case can delete boxes ([Unboxed Values as First Class Citizens, FPCA 1991](https://www.microsoft.com/en-us/research/wp-content/uploads/1991/01/unboxed-values.pdf)).
 
 The same split appears everywhere:
 

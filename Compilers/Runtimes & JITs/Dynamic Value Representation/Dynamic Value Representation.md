@@ -519,5 +519,5 @@ Open problems:
 - [[Pointer Authentication]] — Another user of a pointer's high bits.
 - [[Hardware Memory Safety]] — TBI, MTE and LAM, which compete with software tags.
 - [[Spectre Mitigations in Compilers]] — Why SpiderMonkey unboxes with XOR.
-- [[Lazy Evaluation and the STG Machine]] — GHC's pointer tags, which record evaluatedness rather than type (planned note).
+- [[Lazy Evaluation and the STG Machine]] — GHC's pointer tags, which record evaluatedness rather than type.
 - [[Type Feedback and Value Profiling]] — Value profiles, `SpeculatedType` and V8's arithmetic feedback lattice in detail.

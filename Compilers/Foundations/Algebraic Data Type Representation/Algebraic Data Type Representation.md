@@ -378,7 +378,7 @@ The document's showcase, `TerminalChar` with `Plain`, `Bold`, `Underline`, `Blin
 
 ### GHC - Pointer Tagging and Unboxed Sums
 
-*Laziness means a pointer might lead to an unevaluated thunk. GHC uses spare pointer bits to say "already evaluated, and it's constructor k", which skips a jump into the heap object.*
+*Laziness means a pointer might lead to an unevaluated thunk. GHC uses spare pointer bits to say "already evaluated, and it's constructor k", which skips a jump into the heap object.* The evaluatedness side, thunks and GHC 9.4 tag inference are covered in [[Lazy Evaluation and the STG Machine]].
 
 [Marlow, Yakushev and Peyton Jones (ICFP 2007)](https://www.cs.tufts.edu/~nr/cs257/archive/simon-peyton-jones/ptr-tagging.pdf):
 
@@ -512,3 +512,4 @@ These tags then steer JIT speculation: a JIT checks the tag once and specializes
 - [[Coverage Checking with Guards and GADTs]] — Exhaustiveness when some constructors are impossible, the same question as uninhabited variants.
 - [[Enum Dispatch]] — Using an enum of known types instead of a trait object, and what its layout costs.
 - [[Dynamic Value Representation]] — Smis, NaN-boxing, flonums and self-tagging in dynamically typed runtimes.
+- [[Lazy Evaluation and the STG Machine]] — Thunks, update frames, and pointer tags and tag inference as evaluatedness checks.

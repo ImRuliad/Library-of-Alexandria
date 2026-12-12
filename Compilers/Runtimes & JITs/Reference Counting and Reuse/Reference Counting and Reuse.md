@@ -563,3 +563,4 @@ quadrantChart
 - [[Arena and Bump Allocators]] — The opposite trade: never free one object, free everything at once.
 - [[Tail Recursion Modulo Cons]] — Koka fills constructor-context holes in place when the Perceus count says the context is unique, and copies otherwise.
 - [[Free-Threaded CPython]] — Biased, deferred and immortal RC working together in CPython's no-GIL build, plus QSBR for lock-free reads.
+- [[Lazy Evaluation and the STG Machine]] — GHC's lazy-by-default thunks, the contrast to Koka's first-order lazy constructors.

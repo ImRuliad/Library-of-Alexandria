@@ -326,7 +326,7 @@ GHC closure-converts by default and runs a selective lambda lifter "late in the 
 | C2 | closure growth analysis says allocation increases | Other closures must now capture the lifted function's free variables |
 | C3 | the new arity exceeds the argument registers (5 on AMD64) | Extra arguments spill to the stack |
 | C4 | known calls would become unknown calls | Loses direct-call speed |
-| C5 | the binding is updatable (a thunk) or a constructor | Lifting would destroy sharing |
+| C5 | the binding is updatable (a [[Lazy Evaluation and the STG Machine\|thunk]]) or a constructor | Lifting would destroy sharing |
 
 On nofib the pass never increased heap allocation, cut it by 0.9% overall (n-body by 20.2%), and cut run time by 0.7% on average, from −13.5% to +3.8% per benchmark. Turning off the closure-growth check (C2) raised allocation by 31.4% on wheel-sieve1, which is why the check stays.
 
@@ -534,3 +534,4 @@ Open problems:
 - [[Normalization by Evaluation]] — NbE evaluators represent functions as closures (environment plus code), defunctionalized in verified checkers like McTT.
 - [[Inlining]] — Inlining once a closure call becomes direct, and online inlining in Chez Scheme.
 - [[Enum Dispatch]] — The same closed-set move applied to trait objects and protocol existentials.
+- [[Lazy Evaluation and the STG Machine]] — The STG machine GHC's closures live in: thunks, updates and eval/apply calls.

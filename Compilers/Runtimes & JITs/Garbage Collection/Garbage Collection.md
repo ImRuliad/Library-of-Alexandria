@@ -484,3 +484,4 @@ MMTk is a Rust library of collectors (Immix, generational Immix, LXR and others)
 - [[Code Cache Management]] — HotSpot unloads cold and replaced compiled code as part of GC; V8 Wasm reference-counts code.
 - [[Data Layout Optimization]] — Copying collectors that reorder objects by hot fields, and compact object headers.
 - [[Dynamic Value Representation]] — How dynamic runtimes tag values so the collector can tell immediates from pointers.
+- [[Lazy Evaluation and the STG Machine]] — Thunks, indirections the collector removes, selector-thunk space leaks and blackholing.

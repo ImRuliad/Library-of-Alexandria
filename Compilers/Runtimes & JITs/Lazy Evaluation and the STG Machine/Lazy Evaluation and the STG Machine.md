@@ -33,6 +33,7 @@ sources:
   - https://mailman.haskell.org/archives/list/ghc-commits@haskell.org/thread/NG2GWCGPRM4ORAD6UP3J3PCDFIKH4ODT/
   - https://discourse.haskell.org/t/2026-06-09-informal-ghc-release-status-update-of-a-sort/14250
   - https://endoflife.date/ghc
+  - https://webspace.science.uu.nl/~swier004/publications/2025-icfp.pdf
 created: 2026-12-12
 updated: 2026-12-12
 ---
@@ -440,6 +441,7 @@ The classic case is a *selector thunk*: `let x = fst p` keeps the whole pair `p`
 - **Tag inference and demand analysis keep getting fixed.** 9.14.2 also "Eliminate[s] redundant thunks introduced by tag inference" and fixes demand analysis "giving an absent demand to an argument that was still used by the function's stable unfolding" ([9.14.2 notes](https://downloads.haskell.org/ghc/9.14.2-rc1/docs/users_guide/9.14.2-notes.html)).
 - **STG as a portable target.** The JavaScript back end compiles STG to JavaScript objects with an entry function and payload fields; "When a shared thunk is entered, it is overriden with a black hole", and since engines lack reliable tail calls, "translated code is tail call optimized through a trampoline" ([StgToJS](https://hackage.haskell.org/package/ghc-9.12.3/src/GHC/StgToJS.hs)). The same STG concepts (thunks, update frames, black holes) carry over unchanged to a host with no control over memory layout, which shows how little of the design depends on pointer tricks.
 - **Elsewhere,** most newer functional languages (OCaml, Koka, Lean, Roc) are strict by default, with laziness opt-in where offered; laziness-by-default remains essentially a Haskell design choice. (This is a characterisation, not a measured survey.)
+- **Opt-in laziness in strict languages is still being reinvented.** *First-Order Laziness* (Lorenzen, Leijen, Swierstra and Lindley, ICFP 2025) gives Koka lazy constructors that overwrite their own cell when forced, so they work with reference-counting reuse ([[Reference Counting and Reuse]]). On Okasaki's lazy queues and heaps, ordinary thunks cost an average overhead over strict versions of 150% in Koka, 110% in OCaml and 140% in Haskell; lazy constructors bring Koka's down to "just 43%" ([ICFP 2025](https://webspace.science.uu.nl/~swier004/publications/2025-icfp.pdf)). It is the update-in-place idea of an STG thunk, restricted to first-order data so a compiler can reason about it statically.
 
 ## ***Trade-offs & Open Problems***
 
@@ -491,6 +493,7 @@ Open problems:
 - [GHC 9.14.1 release announcement](https://www.haskell.org/ghc/blog/20251219-ghc-9.14.1-released.html), [9.14.2 release notes (rc1)](https://downloads.haskell.org/ghc/9.14.2-rc1/docs/users_guide/9.14.2-notes.html), [GHC release status, June 2026](https://discourse.haskell.org/t/2026-06-09-informal-ghc-release-status-update-of-a-sort/14250), [endoflife.date GHC](https://endoflife.date/ghc).
 - [Black-hole lost-wakeup fix, #26324 (ghc-commits, Sept 2025)](https://mailman.haskell.org/archives/list/ghc-commits@haskell.org/thread/NG2GWCGPRM4ORAD6UP3J3PCDFIKH4ODT/).
 - [GHC.StgToJS module documentation](https://hackage.haskell.org/package/ghc-9.12.3/src/GHC/StgToJS.hs).
+- [Lorenzen, Leijen, Swierstra and Lindley, First-Order Laziness (ICFP 2025)](https://webspace.science.uu.nl/~swier004/publications/2025-icfp.pdf).
 
 ## ***Related Notes***
 

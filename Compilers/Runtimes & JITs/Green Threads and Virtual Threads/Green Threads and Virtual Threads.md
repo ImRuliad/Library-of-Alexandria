@@ -438,3 +438,4 @@ quadrantChart
 - [[Stack Unwinding and Exception Tables]] — Unwinding across fibers and stack switches, and what native profilers see of green threads.
 - [[Calling Conventions and ABIs]] — The C ABI boundary that forces stack switches and pinning.
 - [[Dynamic Stack Allocation and Stack Probes]] — Guard pages, stack probes and stack clash on fixed stacks, and GCC's split-stack `__morestack` prologue.
+- [[Lazy Evaluation and the STG Machine]] — How GHC threads block on, and duplicate, the evaluation of shared thunks.

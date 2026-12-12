@@ -431,7 +431,7 @@ Contification is "a compiler optimization that turns a function that always retu
 |---|---|---|---|
 | Inlining | Substitution only ([Kennedy](https://dcreager.net/pdf/Kennedy2007.pdf)) | Needs re-normalization; may create join points | Function inlining is a CFG splice |
 | Merge points | Continuations, free | Join points, typed (GHC) or inferred (Lean) | Blocks |
-| Evaluation order | Fixed by syntax; awkward for laziness ([Maurer et al.](https://www.cs.tufts.edu/~nr/cs257/archive/simon-peyton-jones/join-points-cwoc.pdf)) | Direct; readable Core dumps | Fixed, first-order |
+| Evaluation order | Fixed by syntax; awkward for [[Lazy Evaluation and the STG Machine\|laziness]] ([Maurer et al.](https://www.cs.tufts.edu/~nr/cs257/archive/simon-peyton-jones/join-points-cwoc.pdf)) | Direct; readable Core dumps | Fixed, first-order |
 | Higher-order functions | Native | Native | Must be closure-converted first |
 | Classic dataflow | Needs a CFG view; Flambda 2 chose an IR equivalent to a control-flow graph so it can reuse imperative static analyses ([OCamlPro](https://ocamlpro.com/blog/2024_03_19_the_flambda2_snippets_1)) | Same | Native ([[Dataflow Analysis]]) |
 | Runtime stack | Heap continuations unless second-class | Normal stack | Normal stack |
