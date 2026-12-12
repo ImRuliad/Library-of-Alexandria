@@ -19,6 +19,7 @@ sources:
   - https://eprint.iacr.org/2020/025
   - https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763
   - https://eips.ethereum.org/EIPS/eip-7441
+  - https://ethereum.github.io/consensus-specs/specs/_features/eip7441/beacon-chain
   - https://ethereum.org/roadmap/secret-leader-election/
   - https://vitalik.eth.limo/general/2024/10/14/futures1.html
   - https://arxiv.org/abs/2206.11519v1
@@ -212,17 +213,17 @@ $$
 
 Anyone can re-randomize a tracker with a fresh secret $z$: $(rG, krG) \mapsto (z\,rG, z\,krG)$. Under DDH the new pair can't be linked to the old one, but Alice can still recognise it: for any tracker $(A, B)$ she checks whether $kA = B$.
 
-*Worked example (toy numbers, additive group):* Alice's $k = 7$, $r = 3$, so her tracker is $(3G, 21G)$. Shuffler Bob picks $z = 5$ and outputs $(15G, 105G)$. Alice computes $7 \cdot 15G = 105G$: a match, so it is hers. Carol with $k = 4$ gets $4 \cdot 15G = 60G \ne 105G$: not hers. An observer who sees $(3G, 21G)$ go in and $(15G, 105G)$ come out among 127 other re-randomized trackers can't tell which output came from which input without solving DDH.
+*Worked example (toy numbers, additive group):* Alice's $k = 7$, $r = 3$, so her tracker is $(3G, 21G)$. Shuffler Bob picks $z = 5$ and outputs $(15G, 105G)$. Alice computes $7 \cdot 15G = 105G$: a match, so it is hers. Carol with $k = 4$ gets $4 \cdot 15G = 60G \ne 105G$: not hers. An observer who sees $(3G, 21G)$ go in and $(15G, 105G)$ come out among the other re-randomized trackers in the same shuffle can't tell which output came from which input without solving DDH.
 
 **Opening.** When her slot comes, Alice proves with a DLEQ proof (192 bytes) that the same $k$ links the elected tracker and her registered $\text{com}(k)$. The uniqueness check on $\text{com}(k)$ at registration stops two validators sharing a $k$, and the binding stops Alice selling her slot: a buyer's own $\text{com}$ wouldn't verify ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
 
-**The pipeline** (numbers from the 2022 post; the EIP refers to the consensus-specs feature for its parameters):
+**The pipeline.** The 2022 post's numbers carried into the [EIP-7441 consensus spec](https://ethereum.github.io/consensus-specs/specs/_features/eip7441/beacon-chain) mostly unchanged: 16,384 candidate trackers, 8,192 proposer trackers, a 256-epoch (8,192-slot, about one day) shuffling phase, and 124 trackers per shuffle plus 4 Curdleproofs blinders (128 slots in the proof). The spec widens the gap before proposer selection from the post's one epoch to two.
 
 ```mermaid
 flowchart LR
     A["All validators' trackers"] -->|"RANDAO picks 16,384"| B["Candidate list"]
-    B -->|"8,192 slots: each proposer<br/>re-randomizes and permutes 128<br/>+ shuffle proof"| C["Shuffled candidates"]
-    C -->|"cooldown: 1 epoch,<br/>then RANDAO picks 8,192"| D["Proposer list<br/>(one tracker per slot)"]
+    B -->|"8,192 slots: each proposer<br/>re-randomizes and permutes 124<br/>+ shuffle proof"| C["Shuffled candidates"]
+    C -->|"selection gap: 2 epochs,<br/>then RANDAO picks 8,192"| D["Proposer list<br/>(one tracker per slot)"]
     D -->|"next day's 8,192 slots"| E["Owner opens tracker<br/>with DLEQ proof in its block"]
 ```
 
@@ -233,15 +234,15 @@ sequenceDiagram
     participant Chain as Beacon chain
     Alice->>Chain: register tracker (rG, krG) and com(k)=kG + DLEQ
     Chain->>Chain: RANDAO samples candidate list (Alice's tracker in it)
-    Bob->>Chain: block with 128 trackers re-randomized by z, permuted, + shuffle proof
+    Bob->>Chain: block with 124 trackers re-randomized by z, permuted, + shuffle proof
     Note over Chain: repeated by every proposer for a day
-    Chain->>Chain: after cooldown, RANDAO picks proposer list
+    Chain->>Chain: after the selection gap, RANDAO picks proposer list
     Alice->>Alice: scans list: finds (A,B) with kA = B at slot t
     Alice->>Chain: block at slot t + DLEQ(k: kA=B and kG=com)
     Chain->>Chain: verify DLEQ, accept Alice as slot t's proposer
 ```
 
-**Costs** (2022 proof-of-concept): shuffle proof about 4,272 bytes, 880 ms to prove on a laptop, 21 ms to verify, with a 4x to 10x speedup expected in production. Each block body grows by about 16.5 KB (12,288 bytes of trackers plus the proof); state grows by about 45.5 MB at 300,000 validators (per-validator state from 139 to 283 bytes) ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
+**Costs** (2022 proof-of-concept; the spec caps shuffle proofs at 32 KiB and opening proofs at 1 KiB): shuffle proof about 4,272 bytes, 880 ms to prove on a laptop, 21 ms to verify, with a 4x to 10x speedup expected in production. Each block body grows by about 16.5 KB (12,288 bytes of trackers plus the proof); state grows by about 45.5 MB at 300,000 validators (per-validator state from 139 to 283 bytes) ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
 
 **Anonymity set.** At least the 8,192 candidates not selected as proposers. Validators aren't nodes: under a "20% of nodes run 80% of validators" assumption that set covers about 2,108 nodes on average ([EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)).
 
@@ -265,7 +266,7 @@ $$
 
 *Reading:* $s$ slots, $v$ authorities, $a$ attempts each, redundancy $r$; on average $a \cdot v \cdot T = r \cdot s$ tickets pass, so there are about $r$ times as many valid tickets as slots. *Example:* $v = 1{,}000$, $a = 3$, $s = 600$, $r = 2$ gives $T = 1200/3000 = 0.4$ and about 1,200 valid tickets for 600 slots; the RFC estimates the chance of fewer than 600 at about $4 \cdot 10^{-13}$.
 
-Valid tickets are sorted on-chain and assigned outside-in (lowest, highest, next lowest, …). The slot owner proves ownership by revealing the VRF secret behind its ticket. Tickets are handed to the next epoch's authorities ("relayers") to submit, because submitting directly would leak the sender's IP; the RFC leaves a mixnet to future work. Empty slots fall back to a public, hash-chosen authority. Whisk's authors noted Sassafras's anonymity set is the whole validator set, but that it depends on a network anonymity layer and (in its 2022 proof of concept) a trusted setup ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
+Valid tickets are sorted on-chain and assigned outside-in (lowest, highest, next lowest, …). The slot owner claims it by sealing its block with a plain (non-ring) VRF signature from its authority key over the same ticket input; verifiers check that the signed output equals the ticket ID stored for that slot, which reveals the owner only at that moment. Tickets are handed to the next epoch's authorities ("relayers") to submit, because submitting directly would leak the sender's IP; the RFC leaves a mixnet to future work. Empty slots fall back to a public, hash-chosen authority. Whisk's authors noted Sassafras's anonymity set is the whole validator set, but that it depends on a network anonymity layer and (in its 2022 proof of concept) a trusted setup ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
 
 ### Homomorphic Sortition and FHE Elections
 
@@ -355,7 +356,7 @@ Open problems:
 
 **Specs and proposals**
 - [Whisk: a practical shuffle-based SSLE protocol for Ethereum](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763), ethresear.ch, Jan 2022.
-- [EIP-7441](https://eips.ethereum.org/EIPS/eip-7441) (Whisk), [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917) (proposer lookahead), [EIP-7607](https://eips.ethereum.org/EIPS/eip-7607) (Fusaka), [EIP-8449](https://eips.ethereum.org/EIPS/eip-8449), [EIP-7998](https://eips.ethereum.org/EIPS/eip-7998), [EIP-8321](https://eips.ethereum.org/EIPS/eip-8321).
+- [EIP-7441](https://eips.ethereum.org/EIPS/eip-7441) (Whisk) and its [consensus spec](https://ethereum.github.io/consensus-specs/specs/_features/eip7441/beacon-chain), [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917) (proposer lookahead), [EIP-7607](https://eips.ethereum.org/EIPS/eip-7607) (Fusaka), [EIP-8449](https://eips.ethereum.org/EIPS/eip-8449), [EIP-7998](https://eips.ethereum.org/EIPS/eip-7998), [EIP-8321](https://eips.ethereum.org/EIPS/eip-8321).
 - [Sassafras RFC-0026](https://polkadot-fellows.github.io/RFCs/approved/0026-sassafras-consensus.html), Polkadot Fellowship.
 - [ethereum.org: secret leader election](https://ethereum.org/roadmap/secret-leader-election/).
 
