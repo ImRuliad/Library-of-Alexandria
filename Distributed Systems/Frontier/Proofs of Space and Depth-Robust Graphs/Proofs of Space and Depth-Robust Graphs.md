@@ -6,7 +6,6 @@ aliases:
   - Depth-Robust Graphs
   - Graph Pebbling
   - Proofs of Space and Time
-  - Verifiable Delay Functions
 tags:
   - distributed-systems
   - frontier
@@ -411,5 +410,6 @@ Open problems:
 - [[Proof-of-Stake Consensus]]: the other non-energy Sybil defense, and the "nothing at stake" problem space shares.
 - [[Byzantine Fault Tolerance]]: the threat model once membership is open.
 - [[Failure Models]] and [[Time and Clocks]]: why a protocol needs a notion of elapsed time, which VDFs and PoET provide.
+- Planned: [[Verifiable Delay Functions and Randomness Beacons]], the clock half of proof of space and time.
 - [[Erasure Code Commitments]] and [[Data Availability Sampling]]: the other half of blockchain storage, proving data was published rather than that disk was spent.
 - [[Disk and File Encryption]]: Argon2, a memory-hard function built on the same pebbling ideas.
