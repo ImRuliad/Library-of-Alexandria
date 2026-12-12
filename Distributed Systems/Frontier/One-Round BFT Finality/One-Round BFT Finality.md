@@ -264,7 +264,7 @@ Orcaella's point is that a pure count such as Minimmit's treats every silent rep
 
 ### The Bandwidth Price: Erasure Coding Floors
 
-Big blocks force leaders to send erasure-coded fragments rather than whole blocks (see [[Erasure Coding]] and the planned [[Erasure-Coded Block Propagation]]). The *data expansion rate* is total bytes sent divided by block size. Lewis-Pye and O'Grady prove that protocols with one voting round cannot get below
+Big blocks force leaders to send erasure-coded fragments rather than whole blocks (see [[Erasure Coding]], [[Erasure-Coded Consensus]] and the planned [[Erasure-Coded Block Propagation]]). The *data expansion rate* is total bytes sent divided by block size. Lewis-Pye and O'Grady prove that protocols with one voting round cannot get below
 
 $$
 \frac{5f + 1}{2f + 2} \;\to\; 2.5
@@ -357,6 +357,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Wide-Area Consensus]] — why every round across regions is expensive.
 - [[Leaderless Consensus]] and [[Asynchronous Consensus]] — DAG protocols such as Mysticeti and Odontoceti.
 - [[Erasure Coding]] — the codes behind Rotor, Kudzu and E-Minimmit dissemination.
+- [[Erasure-Coded Consensus]] — coded log replication in crash-fault Raft and Paxos, and the Carnot bound in that family.
 - [[Failure Models]] — partial synchrony, crash versus Byzantine faults.
 - [[Heterogeneous Quorum Systems]] — another way of changing who must agree.
 - [[Accountability and BFT Forensics]] — accountable safety, forensic support by protocol, accountable liveness

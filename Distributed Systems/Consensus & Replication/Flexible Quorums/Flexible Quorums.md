@@ -391,7 +391,7 @@ Worked example from the Relaxed Paxos paper: proposer p1 gets one phase 1 reply,
 
 Cabinet and Orca are covered in depth, with the older weighted and dynamic voting schemes they build on, in [[Weighted and Dynamic Quorums]].
 
-Crossword's worked example: with $n = 5$ and a 3-shard Reed-Solomon code, $c = 1$ shard per server needs $q = 5$ replies, $c = 3$ (a full copy each) needs $q = 3$; the protocol picks per entry, using small shards for big payloads on slow links and small quorums for small payloads ([Hu et al., 2025](https://arxiv.org/html/2509.07157v1)). See [[Erasure Coding]] for the codes themselves.
+Crossword's worked example: with $n = 5$ and a 3-shard Reed-Solomon code, $c = 1$ shard per server needs $q = 5$ replies, $c = 3$ (a full copy each) needs $q = 3$; the protocol picks per entry, using small shards for big payloads on slow links and small quorums for small payloads ([Hu et al., 2025](https://arxiv.org/html/2509.07157v1)). See [[Erasure Coding]] for the codes themselves and [[Erasure-Coded Consensus]] for how Crossword compares with RS-Paxos, CRaft, FlexRaft and eAID.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -447,6 +447,7 @@ Open problems:
 - [[CAP and PACELC]] — Why the commit round trip sets latency across regions.
 - [[Zonal Isolation and Cell-Based Architecture]] — The failure domains good quorums are shaped around.
 - [[Erasure Coding]] — The codes Crossword trades against quorum size.
+- [[Erasure-Coded Consensus]] — Coded log entries and the $k$-fragment quorum overlap they need.
 - [[Formal Methods in Practice]] — TLA+ specs that check quorum rules.
 - [[AI-Assisted Protocol Design]] — Design searches that must respect these intersection rules.
 - [[Heterogeneous Quorum Systems]] — Byzantine quorums each node picks for itself; Stellar, Satrapy and quorum subsumption.

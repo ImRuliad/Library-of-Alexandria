@@ -373,7 +373,7 @@ $$
 
 *In words:* the overlap has to hold $k$ fragments, so quorums grow and fewer failures can be tolerated. *Worked example,* $N = 5$, $k = 3$: $Q_R + Q_W \ge 8$, so both quorums are 4 servers and only 1 failure is tolerated, against 2 for Raft. Each server stores a third of every entry, about 1.67x in total instead of 5x.
 
-**CRaft** keeps Raft's fault tolerance by switching methods. When heartbeats show at least $F + k$ healthy servers, the leader sends coded fragments and commits once $F + k$ servers store one; otherwise it sends complete entries and commits at $F + 1$, exactly like Raft (same source). With $N = 5$, $F = 2$, $k = 3$, coding needs all five servers up, and with three or four the leader replicates in full. In a key-value store CRaft saved 66% of storage, cut write latency by 60.8% and raised write throughput by 250% versus Raft ([Wang et al., FAST 2020](https://www.usenix.org/conference/fast20/presentation/wang-zizhong)). The same intuition, durability from fewer full copies, is behind [[Witness Replicas]].
+**CRaft** keeps Raft's fault tolerance by switching methods. When heartbeats show at least $F + k$ healthy servers, the leader sends coded fragments and commits once $F + k$ servers store one; otherwise it sends complete entries and commits at $F + 1$, exactly like Raft (same source). With $N = 5$, $F = 2$, $k = 3$, coding needs all five servers up, and with three or four the leader replicates in full. In a key-value store CRaft saved 66% of storage, cut write latency by 60.8% and raised write throughput by 250% versus Raft ([Wang et al., FAST 2020](https://www.usenix.org/conference/fast20/presentation/wang-zizhong)). The same intuition, durability from fewer full copies, is behind [[Witness Replicas]]. HRaft, FlexRaft, Crossword and eAID soften CRaft's all-or-nothing fallback; see [[Erasure-Coded Consensus]].
 
 ### Erasure Coding Against Byzantine Nodes
 
@@ -467,6 +467,7 @@ Open problems:
 - [[Gray and Fail-Slow Failures]] — Slow disks that turn reads into degraded reads.
 - [[Raft]] — The log that CRaft codes.
 - [[Scaling Replicated State Machines]] — Coded log entries as one way to cut leader bandwidth, including Rafture (2026).
+- [[Erasure-Coded Consensus]] — The whole family of coded consensus protocols, from RS-Paxos to eAID and eAVID.
 - [[Paxos]] — RS-Paxos and quorum intersection with coded fragments.
 - [[Witness Replicas]] — Another way to keep quorums without full copies everywhere.
 - [[Byzantine Fault Tolerance]] — The threat model for PeerDAS and Walrus.

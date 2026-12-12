@@ -357,3 +357,4 @@ Open problems worth tracking:
 - [[One-Round BFT Finality]] — FaB Paxos and Minimmit: the Byzantine version of Fast Paxos's bigger-quorum trade.
 - [[Network-Ordered Replication]] — NOPaxos and its relatives, which skip the Paxos round in the common case by letting a switch order requests.
 - [[Local Reads and Read Leases]] — Paxos Quorum Leases, Paxos Quorum Reads and Bodega's roster leases: reading without the leader.
+- [[Erasure-Coded Consensus]] — RS-Paxos: acceptors store coded pieces, so quorums must overlap in $k$ acceptors and fewer failures are tolerated.

@@ -368,7 +368,7 @@ Every replica runs every command, in order, so faster ordering eventually hits o
 
 **Research, 2025 to 2026.**
 
-- **Erasure-coded Raft.** Rafture (UCSB and Duke, early 2026) has the leader send erasure-coded fragments with a fixed code and lets nodes prune extra fragments locally, tolerating up to $N/4$ missing replies without retransmission; in a simulated unstable network it needed four network hops about 5% of the time, against about 40% for CRaft and HRaft. It still relies on the leader to estimate responsiveness, and the paper doesn't measure leader throughput directly ([Kerur et al.](https://arxiv.org/html/2603.24761v1)).
+- **Erasure-coded Raft.** Rafture (UCSB and Duke, early 2026; retitled eAID in its June 2026 revision, see [[Erasure-Coded Consensus]]) has the leader send erasure-coded fragments with a fixed code and lets nodes prune extra fragments locally, tolerating up to $N/4$ missing replies without retransmission; in a simulated unstable network it needed four network hops about 5% of the time, against about 40% for CRaft and HRaft. It still relies on the leader to estimate responsiveness, and the paper doesn't measure leader throughput directly ([Kerur et al.](https://arxiv.org/html/2603.24761v1)).
 - **Bandwidth bounds.** The Carnot bound (Lewis-Pye and O'Grady, arXiv March 2026, BFT setting) proves that with one voting round the leader must send at least 2.5× the payload in total, so throughput is about link bandwidth divided by that factor. A second voting round lets leaders try more aggressive codes and approach 1× ([arXiv 2603.11797](https://arxiv.org/html/2603.11797)).
 - **Adaptive reads.** Ditto (University of Toronto, arXiv 2026) treats leader reads, quorum leases, Paxos Quorum Reads and related schemes as one family and reconfigures the read quorum at run time as network conditions change; the policy for when to switch is left open ([Panas](https://arxiv.org/pdf/2610.00702)). See [[Local Reads and Read Leases]].
 - **The stack beyond this note:** shared logs ([[Shared Logs]]), [[Diskless Streaming]], and DAG-based BFT ([[Byzantine Fault Tolerance]]) all apply the data-from-order split at larger scale.
@@ -433,6 +433,7 @@ Open problems:
 - [[Auto-Sharding]] — Moving ranges around when one gets hot.
 - [[Distributed Transactions]] — The price of partitioning.
 - [[Erasure Coding]] — Coding log entries to cut leader bandwidth.
+- [[Erasure-Coded Consensus]] — RS-Paxos, CRaft, FlexRaft, Crossword and eAID side by side, with the quorum-overlap rule they share.
 - [[Shared Logs]] — Storage and ordering as separate services.
 - [[Logs and Streaming]] — Logs as the core abstraction.
 - [[Leases and Fencing]] — Lease reads and leader leases.

@@ -375,6 +375,7 @@ Sources: [Spanner replication](https://docs.cloud.google.com/spanner/docs/replic
 - [[Deterministic Simulation Testing]] — Exercising failover paths a witness only sees during failures.
 - [[Write-Ahead Logging]] — What a log replica stores, and why a log is enough to rebuild state.
 - [[Erasure Coding]] — CRaft and RS-Paxos: storing coded fragments of each entry instead of full copies.
+- [[Erasure-Coded Consensus]] — The research alternative to witnesses: every replica stores a fragment of each entry.
 - [[Wide-Area Consensus]] — The 2+2+1 and witness-region layouts in Spanner and CockroachDB.
 - [[Flexible Quorums]] — The intersection rule that tells which witness layouts are safe.
 - [[Reconfiguration]] — Adding, removing and promoting voters, learners and witnesses safely.
