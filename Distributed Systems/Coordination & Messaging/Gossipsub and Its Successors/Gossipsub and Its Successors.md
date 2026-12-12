@@ -354,7 +354,7 @@ Open problems:
 - **Scoring under adversaries.** Selective droppers can stay just under penalties; low-rate topics starve the score ([arXiv 2610.21526](https://arxiv.org/pdf/2610.21526)).
 - **Hop counts and privacy.** PPPT needs a hop count, which also leaks how close a node is to the publisher ([PPPT](https://ethresear.ch/t/pppt-fighting-the-gossipsub-overhead-with-push-pull-phase-transition/22118)).
 - **Mesh or no mesh.** Waggle's random forwarding and coded gossip both drop the fixed mesh that v1.1's defences are built around; how scoring and eclipse resistance carry over is unanswered ([Waggle notes](https://hackmd.io/@sukunrt/rkaAZAeUfx)).
-- **Message identity.** Hash-of-content IDs miss semantic duplicates (aggregates), while application IDs move validation burden up a layer ([Waggle notes](https://hackmd.io/@sukunrt/rkaAZAeUfx)).
+- **Message identity.** Hash-of-content IDs miss semantic duplicates (aggregates), while application IDs move validation burden up a layer ([Waggle notes](https://hackmd.io/@sukunrt/rkaAZAeUfx)). [[Recursive Proof Aggregation]] shows why overlapping aggregate proofs are a growing case of this.
 
 ## ***Resources***
 
@@ -395,6 +395,7 @@ Open problems:
 - [[Erasure Coding]] and [[Erasure-Coded Consensus]]: chunked, coded dissemination under consensus.
 - [[Set Reconciliation]]: another way to send only what the peer lacks.
 - [[Proof-of-Stake Consensus]] and [[Byzantine Fault Tolerance]]: the protocols whose votes and blocks ride on gossipsub.
+- [[Recursive Proof Aggregation]]: aggregate proofs merged up a tree across subnets, and what that costs in gossip bandwidth.
 - [[Secret Leader Election]]: attestation traffic on the P2P layer lets observers map validators to IPs, which is what makes a public proposer schedule a DoS target.
 - [[LLM Agents for Bug Hunting in Distributed Systems]]: the 2026 gossipsub CVE.
 - [[Tail Latency and Hedging]]: the same latency-versus-redundant-work trade in request serving.
