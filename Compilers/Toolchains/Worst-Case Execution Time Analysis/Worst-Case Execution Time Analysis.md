@@ -422,6 +422,7 @@ Open problems:
 
 *The analyses WCET is built from, the compiler passes that change it, and the systems that need it.*
 
+- [[Ehrhart Polynomials and Counting Integer Points]]: closed-form iteration counts for affine loop nests, used by compiler-integrated loop analyzers.
 - [[Abstract Interpretation]] and [[Dataflow Analysis]]: the framework for value, cache and pipeline analysis.
 - [[Static Stack Usage Analysis]]: the memory twin, with the same longest-path structure and the same vendor.
 - [[Call Graph Construction]], [[Binary Lifting and Decompilation]], [[Loop-Nesting Forests]] and [[Irreducible Control Flow]]: rebuilding control flow and loops from binaries.

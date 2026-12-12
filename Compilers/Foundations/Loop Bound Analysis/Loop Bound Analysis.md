@@ -297,7 +297,7 @@ The WCET-aware C compiler's loop analyzer (Lokuciejewski, Cordes, Falk, Marwedel
 
 1. **Interprocedural slicing** on a system dependence graph, with the loop exit conditions as the slicing criterion. Between 23% and 88% of each benchmark's statements turned out irrelevant to loop counts.
 2. **Interval abstract interpretation** with a counter incremented on each body entry: the lower bound is recorded when the exit edge is first taken, the upper bound at the fixed point. Classic widening was "too imprecise", sometimes producing infinite bounds.
-3. **Non-iterative polytope evaluation** for loops whose exit conditions are affine and whose updates are `=`, `+=` or `-=` by constants: conditions become a polytope, Ehrhart polynomials (via the Barvinok library) count its integer points, and no iteration is needed. In their nested example the inner loop's polytope holds 92 points.
+3. **Non-iterative polytope evaluation** for loops whose exit conditions are affine and whose updates are `=`, `+=` or `-=` by constants: conditions become a polytope, [[Ehrhart Polynomials and Counting Integer Points|Ehrhart polynomials]] (via the Barvinok library) count its integer points, and no iteration is needed. In their nested example the inner loop's polytope holds 92 points.
 
 Across 96 benchmarks with 707 loops, 21% qualified for the polytope path, 99% of loops were bounded and 96% exactly; the rest were over-approximated by 8% to 51%. The analyzer also caught some wrong *manual* annotations. Because it lives inside the compiler, later transformations such as unrolling update the counts themselves, and the bounds flow to aiT through the low-level IR.
 
@@ -472,6 +472,7 @@ flowchart LR
 
 *Where loop bounds come from, who consumes them, and the proof techniques they share.*
 
+- [[Ehrhart Polynomials and Counting Integer Points]]: exact parametric iteration counts for affine nests, the polytope path WCC uses.
 - [[Worst-Case Execution Time Analysis]]: the main consumer; IPET turns these bounds into linear constraints.
 - [[Single-Path Code and Time-Predictable Compilation]] and [[Cache Partitioning and Memory Bandwidth Regulation]]: transformations whose correctness or sizing depends on the bounds.
 - [[Static Stack Usage Analysis]]: the memory twin, with the same need for recursion bounds and the same annotation problem.

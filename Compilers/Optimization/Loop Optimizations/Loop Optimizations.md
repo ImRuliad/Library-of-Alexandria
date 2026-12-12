@@ -478,6 +478,7 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 
 - [[Classic Optimizations]] — The scalar passes (GVN, PRE, DCE) that clean up after LICM and strength reduction.
 - [[Dataflow Analysis]] — Dominators and the analyses loop detection is built on.
+- [[Ehrhart Polynomials and Counting Integer Points]] — Counting the integer points of polyhedral domains: trip counts, footprints and cache misses as quasi-polynomials.
 - [[Loop-Nesting Forests]] — How compilers find loops and their nesting in any CFG, from natural loops to LLVM's CycleInfo.
 - [[SSA Form]] — Phi nodes, LCSSA and how induction variables appear in SSA.
 - [[Intermediate Representations]] — Why low-level IR makes dependence analysis hard and affine IR makes it easy.
