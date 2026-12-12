@@ -251,3 +251,4 @@ Open problems:
 - [[Analytical GPU Performance Models]] — Models that refine the roofline bound into a predicted time.
 - [[Krylov Solvers on GPUs]] — A worked roofline for conjugate gradient, and why HPCG scores about 1% of HPL.
 - [[HPCG and HPG-MxP Optimization]] — A whole benchmark on the bandwidth roof: HPCG's arithmetic intensity and why its ratio to HPL tracks bytes per flop.
+- [[Multi-Token Decode Attention Kernels]] — A worked roofline for verify-step attention: about $g(k+1)$ FLOP/byte for GQA, compute-bound for MLA.

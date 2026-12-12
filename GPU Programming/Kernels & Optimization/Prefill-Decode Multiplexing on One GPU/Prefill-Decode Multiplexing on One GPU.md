@@ -405,3 +405,4 @@ Sources are the papers linked above. Baselines, models and SLOs differ between p
 - [[Disaggregated Systems]] and [[KV Cache Serving as a Distributed Cache]] — The cluster-scale side of the same trade.
 - [[Benchmarking GPU Kernels Correctly]] — Why cross-paper speedups disagree.
 - [[Speculative Decoding Kernels and Verification]] — What a verify step does on the GPU and why its length varies.
+- [[Multi-Token Decode Attention Kernels]] — The attention kernels for a verify step, and engines that send small prefill chunks down the decode path.
