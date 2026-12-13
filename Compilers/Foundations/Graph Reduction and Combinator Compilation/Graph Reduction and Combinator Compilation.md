@@ -472,3 +472,4 @@ Open questions that remain live:
 - [[Demand Analysis and Worker-Wrapper]] — How a lazy compiler finds the strict positions where building graph can be skipped (planned note).
 - [[Operational Semantics]] — Abstract machines as specifications of evaluation (planned note).
 - [[Environment Machines]] — The environment-based alternative in full: SECD, CEK, Krivine's machine, the CAM and OCaml's ZAM, and how they are derived from evaluators.
+- [[Cost Models for the Lambda Calculus]] — Why sharing, in graphs or environments, is what makes β-step counts an honest time measure.

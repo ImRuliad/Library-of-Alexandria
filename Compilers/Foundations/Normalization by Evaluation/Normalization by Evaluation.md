@@ -314,7 +314,7 @@ Kovács applied the same idea to [[Multi-Stage Programming]]. In two-level type 
 
 Open problems:
 
-- **Sharing and size explosion.** Normal forms can be exponentially larger than the terms that produce them. Glued evaluation and lazy conversion avoid much of this, but there is no general bound, and quoted metavariable solutions can still grow.
+- **Sharing and size explosion.** Normal forms can be exponentially larger than the terms that produce them (size explosion; see [[Cost Models for the Lambda Calculus]] for how useful sharing keeps strong reduction reasonable). Glued evaluation and lazy conversion avoid much of this, but there is no general bound, and quoted metavariable solutions can still grow.
 - **η beyond functions.** Unit, records and strict propositions make conversion type-directed, which fights with the fast untyped path. Gould and Bowman's numbers are the first direct measurement.
 - **Proof burden.** NbE correctness needs a semantic model (Kripke logical relations, PERs, gluing). McTT kept its theory to 12K lines of Rocq, but extending such proofs to the full feature set of Rocq or Lean (inductive families, universe polymorphism, sized or cubical features) is still research.
 - **Trusting compiled reduction.** `native_compute` is fast precisely because it trusts OCaml's compiler. A verified compiled-NbE pipeline, in the spirit of [[Verified Compilers]], remains the suggested fix rather than a shipped one.
@@ -369,3 +369,4 @@ Open problems:
 - [[Operational Semantics]] — Abstract machines and environment-based evaluators that NbE builds on.
 - [[CPS and ANF]] — Danvy's other line of work on deriving evaluators and compilers by program transformation.
 - [[Environment Machines]] — SECD, CEK, Krivine's machine and the ZAM that `vm_compute` extends with accumulators.
+- [[Cost Models for the Lambda Calculus]] — Whether strong reduction's step count is an honest time measure; a strong call-by-value machine derived from an NbE interpreter.
