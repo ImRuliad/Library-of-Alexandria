@@ -41,7 +41,7 @@ sources:
   - https://docs.mlcommons.org/inference/benchmarks/graph/rgat
   - https://www.vldb.org/pvldb/vol17/p2854-gong.pdf
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -231,7 +231,7 @@ Three strategies cover most kernels. They are GNN-specific versions of the patte
 
 | Strategy | How it works | Cost |
 |---|---|---|
-| **Nonzero splitting (merge-based)** | Divide $nnz$ evenly across blocks with a binary search over `rowptr` ([[Parallel Reduction and Scan\|merge path]]); rows cut at block edges get fixed up afterwards | Extra pass or atomics for the boundary rows |
+| **Nonzero splitting (merge-based)** | Divide $nnz$ evenly across blocks with a binary search over `rowptr` ([[Merge Path Partitioning\|merge path]]); rows cut at block edges get fixed up afterwards | Extra pass or atomics for the boundary rows |
 | **Degree bucketing** | Group rows by length into buckets (powers of two), pad each bucket to a fixed width (ELL), launch a schedule per bucket | Padding FLOPs; preprocessing |
 | **Hub splitting** | Give each very high-degree row its own block (or several), and pack the light rows densely | Needs a per-graph partition, plus atomics or a second reduction for split rows |
 
@@ -413,3 +413,4 @@ Trends worth naming:
 - [[Triton]] — Fusing elementwise and softmax work around SpMM.
 - [[ROCm and HIP]] — DGL and hipSPARSE on AMD GPUs.
 - [[Streaming Temporal GNN Serving]] — Temporal attention kernels run only on nodes affected by new edges.
+- [[Merge Path Partitioning]] — Nonzero splitting by diagonal search, with the carry fix-up.

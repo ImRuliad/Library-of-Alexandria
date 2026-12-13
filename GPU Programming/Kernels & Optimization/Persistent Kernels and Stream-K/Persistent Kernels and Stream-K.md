@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/pdf/2407.00044
   - https://arxiv.org/pdf/2408.11417
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -451,3 +451,4 @@ Open problems and pitfalls:
 - [[GPU Deep Packet Inspection]] — Persistent receive-and-match kernels polling a NIC or a DPDK gpudev ring.
 - [[GPU-Resident Control Loops]] — Persistent kernels as never-ending serving and sensor loops that poll for input.
 - [[Rounding-Error Analysis for GPU Kernels]] — How split-K changes each dot product's error bound (it tightens it).
+- [[Merge Path Partitioning]] — The same equal-work split with fix-up, for irregular items found by binary search.

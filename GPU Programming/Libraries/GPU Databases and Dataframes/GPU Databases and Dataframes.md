@@ -41,7 +41,7 @@ sources:
   - https://nvidianews.nvidia.com/news/nvidia-accelerates-apache-spark-worlds-leading-data-analytics-platform
   - https://www.globenewswire.com/fr/news-release/2024/03/18/2848009/0/en/Voltron-Data-Advances-Theseus-Making-It-the-First-Petabyte-Scale-Query-Engine-for-Large-Scale-Data-Processing.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -261,7 +261,7 @@ An equi-join pairs rows from $R$ (smaller, "build") and $S$ (larger, "probe") wi
 |---|---|---|---|
 | **Non-partitioned hash join** | Insert $R$'s keys into one global open-addressing table (cuCollections); every $S$ row probes it | Build side fits in L2, few payload columns | Table spills out of L2: each probe becomes a random HBM access |
 | **Radix-partitioned hash join** | Partition both sides by key bits into chunks that fit in shared memory or L2, then join each pair of partitions locally | Large build sides; partitioning passes are sequential and coalesced | Extra passes over the data; many payload columns to carry |
-| **Sort-merge join** | Sort both sides by key (radix sort), then merge with Merge Path | Narrow joins; inputs already sorted; needs ordered output | Wide tables: payloads must be gathered after sorting |
+| **Sort-merge join** | Sort both sides by key (radix sort), then merge with [[Merge Path Partitioning\|Merge Path]] | Narrow joins; inputs already sorted; needs ordered output | Wide tables: payloads must be gathered after sorting |
 
 The L2 cliff is measurable: Crystal's GPU hash-join runtime steps up once the table exceeds the V100's 6 MB L2, and the GPU's lead over the CPU is about 5.5× while both fit in cache but 10.5× to 14.5× outside it ([Shanbhag et al.](https://arxiv.org/pdf/2003.01178)). Sioulas et al. showed partitioned GPU joins "can substantially outperform non-partitioned hash joins" ([ICDE 2019](https://infoscience.epfl.ch/record/262530)). Eiger's 2026 measurements on GH200 agree: for 4-byte keys, partitioned and sort-merge joins beat the plain hash join for narrow joins at every size tested, and for wide joins the hash join stayed competitive only with small build sides ([Wu et al., 2026](https://arxiv.org/pdf/2607.04489)).
 
@@ -420,3 +420,4 @@ Results come back as GPU-resident columns; other GPU libraries ([[Numba and CuPy
 - [[UCX and UCXX for GPU Communication]] — How Dask, Spark RAPIDS, Presto and RapidsMPF move GPU data between workers.
 - [[Out-of-Core GPU Query Processing and Spilling]] — How engines run past VRAM: spill tiers, reservations, RapidsMPF and Theseus spill managers, partitioned joins.
 - [[GPU CSV and JSON Parsing]] — cuDF's CSV and JSON readers, GpJSON and cuJSON.
+- [[Merge Path Partitioning]] — Merge Path and Balanced Path behind sort-merge joins and set operations.

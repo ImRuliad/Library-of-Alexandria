@@ -26,6 +26,7 @@ sources:
   - https://docs.nvidia.com/cuda/cudss/latest/index.html
   - https://research.nvidia.com/publication/2015-10_amgx-library-gpu-accelerated-algebraic-multigrid-and-preconditioned-iterative
   - https://nvidia.github.io/cccl/cub/api/structcub_1_1DeviceSpmv.html
+  - https://nvidia.github.io/cccl/unstable/cccl/3.0_migration_guide.html
   - https://github.com/NVIDIA/AMGX
   - https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf
   - https://arxiv.org/abs/2002.11273
@@ -39,7 +40,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -172,7 +173,7 @@ timeline
 
 - **2008–2009.** Nathan Bell and Michael Garland's NVIDIA report and SC09 paper laid out the basic GPU kernels for DIA, ELL, CSR (scalar and vector), COO, HYB and a packet format, and reported about 16 and 10 GFLOP/s in double precision on structured-grid and unstructured-mesh matrices on a GTX 285 ([NVIDIA Research](https://research.nvidia.com/publication/2009-11_implementing-sparse-matrix-vector-multiplication-throughput-oriented-processors), [tech report](https://www.nvidia.com/docs/io/66889/nvr-2008-004.pdf)).
 - **2013–2014.** Kreutzer, Hager, Wellein, Fehske and Bishop proposed **SELL-C-σ** as a "catch-all" format that runs well on Sandy Bridge, Xeon Phi and a Tesla K20 alike ([arXiv:1307.6209](https://arxiv.org/abs/1307.6209)).
-- **2016.** Merrill and Garland's **merge-based SpMV** (SC16) made CSR performance "substantially uncorrelated to the distribution of nonzeros among rows" ([merge-spmv](https://github.com/dumerrill/merge-spmv)); CUB shipped it as `DeviceSpmv` ([CCCL docs](https://nvidia.github.io/cccl/cub/api/structcub_1_1DeviceSpmv.html)). Liu, Li, Hou and Vinter published a **synchronization-free** triangular solve ([Euro-Par 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf)).
+- **2016.** Merrill and Garland's **merge-based SpMV** (SC16) made CSR performance "substantially uncorrelated to the distribution of nonzeros among rows" ([merge-spmv](https://github.com/dumerrill/merge-spmv)); CUB shipped it as `DeviceSpmv` ([CCCL docs](https://nvidia.github.io/cccl/cub/api/structcub_1_1DeviceSpmv.html)), which CCCL 3.0 later removed with the note "Use cuSPARSE instead" ([CCCL 3.0 migration guide](https://nvidia.github.io/cccl/unstable/cccl/3.0_migration_guide.html)); the split itself is in [[Merge Path Partitioning]]. Liu, Li, Hou and Vinter published a **synchronization-free** triangular solve ([Euro-Par 2016](https://weifengliu-ssslab.github.io/assets/papers/2016-liu-sptrsv.pdf)).
 - **2017.** Kjolstad et al.'s **TACO** generated sparse tensor kernels from an index expression plus a per-dimension format description ([OOPSLA 2017](https://commit.csail.mit.edu/papers/2017/kjolstad-oopsla17-tensor-compiler.pdf)).
 - **2020.** Ampere A100 added **2:4 structured sparsity** in Tensor Cores and NVIDIA released **cuSPARSELt** to use it ([NVIDIA, Dec 2020](https://developer.nvidia.com/blog/exploiting-ampere-structured-sparsity-with-cusparselt/)). Google/Stanford's **Sputnik** showed unstructured sparse kernels for deep learning at "27% of single-precision peak on Nvidia V100" ([Gale et al.](https://arxiv.org/abs/2006.10901)).
 - **2022–2023.** **MegaBlocks** recast mixture-of-experts layers as block-sparse matmuls ([MLSys 2023](https://arxiv.org/abs/2211.15841)); **SparseTIR** (ASPLOS 2023) brought composable formats to a deep-learning compiler ([arXiv](https://arxiv.org/abs/2207.04606)).
@@ -471,3 +472,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Coloring and independent sets on the sparsity graph, for parallel smoothers and AMG coarsening.
 - [[GNN Message-Passing Kernels]] — GNN aggregation as generalized SpMM and edge scores as SDDMM on power-law graphs, fused attention and relational layers.
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — An embedding-bag lookup is a sparse-times-dense product done as a gather and sum.
+- [[Merge Path Partitioning]] — Merge-based CSR SpMV, its fix-up pass and when it loses to row split.

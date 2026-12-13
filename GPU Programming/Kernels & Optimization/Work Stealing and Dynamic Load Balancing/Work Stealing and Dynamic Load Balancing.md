@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -212,7 +212,7 @@ timeline
 For data-parallel irregularity (sizes known at kernel start) the fix is static and lives inside one launch:
 
 1. **Bin by size.** Items above a block's worth of work get the whole block, medium ones a warp, small ones a thread (Merrill's hybrid, Gunrock's TWC).
-2. **Scan and search.** Take an exclusive prefix sum of item sizes, give each thread the same number of *atoms* (edges, nonzeros), and have each thread binary-search the scan to find which item its atom belongs to. That is merge path, Gunrock's LB, and Davidson's partitioning. The code is in [[Graph Analytics on GPUs]], and the scan itself in [[Parallel Reduction and Scan]].
+2. **Scan and search.** Take an exclusive prefix sum of item sizes, give each thread the same number of *atoms* (edges, nonzeros), and have each thread binary-search the scan to find which item its atom belongs to. That is [[Merge Path Partitioning|merge path]], Gunrock's LB, and Davidson's partitioning. The code is in [[Graph Analytics on GPUs]], and the scan itself in [[Parallel Reduction and Scan]].
 
 The cost is a scan per round and a binary search per thread; the benefit is perfect balance with no atomics. It cannot help with jitter or with work generated mid-kernel.
 
@@ -462,3 +462,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Graph coloring itself, one of the Atos workloads.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Quicksort, tree builds, adaptive integration and AMR: the main sources of generated work.
 - [[Segmented Reductions and Sorts on GPUs]] — Binning and merge path applied to segmented reductions and sorts.
+- [[Merge Path Partitioning]] — Merge path and load-balancing search, the static schedule in depth.

@@ -51,7 +51,7 @@ sources:
   - https://github.com/nvidia/cccl
   - https://insidehpc.com/2022/03/omnisci-rebrands-as-heavy-ai/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -242,7 +242,7 @@ The hard part is splitting one merge of two sorted arrays $A$ and $B$ evenly acr
 
 Worked example: $A = [1, 4, 6, 9]$, $B = [2, 3, 7, 8]$, two workers. Worker 1 needs the first 4 outputs. On diagonal 4, binary search finds the split where taking $i$ from $A$ and $4 - i$ from $B$ satisfies $A[i-1] \le B[4-i]$ and $B[3-i] < A[i]$: $i = 2$ works ($A[1] = 4 \le B[2] = 7$ and $B[1] = 3 < A[2] = 6$). Worker 1 merges $[1, 4]$ with $[2, 3]$ → `1 2 3 4`; worker 2 merges $[6, 9]$ with $[7, 8]$ → `6 7 8 9`.
 
-On Fermi the paper reported about 10× the speed of Thrust's merge at the time ([GPU Merge Path](https://www.cs.ucdavis.edu/~amenta/f15/GPUmp.pdf)). The diagonal-search idea applies to any work split that is shaped like a merge, which is why it reappears in load balancing for sparse kernels ([[Sparse Linear Algebra on GPUs]]).
+On Fermi the paper reported about 10× the speed of Thrust's merge at the time ([GPU Merge Path](https://www.cs.ucdavis.edu/~amenta/f15/GPUmp.pdf)). The diagonal-search idea applies to any work split that is shaped like a merge, which is why it reappears in load balancing for sparse kernels (full note: [[Merge Path Partitioning]]; [[Sparse Linear Algebra on GPUs]]).
 
 ### Segmented Sort and Top-K
 
@@ -488,3 +488,4 @@ Open problems:
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — HierarchicalKV and zero-collision hash tables as recommender embedding storage; deduplicating IDs before sparse updates.
 - [[Recursive and Adaptive Algorithms on GPUs]] — GPU-Quicksort's breadth-then-depth design and Morton-sorted tree construction.
 - [[Segmented Reductions and Sorts on GPUs]] — Segmented sort and reduce in depth: size groups, binning, merge path and CUB semantics.
+- [[Merge Path Partitioning]] — Diagonal search, two-level GPU partitioning and load-balancing search in depth.

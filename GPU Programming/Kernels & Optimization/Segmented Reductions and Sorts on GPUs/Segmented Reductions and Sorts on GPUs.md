@@ -38,7 +38,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -287,7 +287,7 @@ The alternative ignores segment boundaries when assigning work. ModernGPU's segr
 3. **Intra-CTA carry.** A warp segmented scan over the threads' carry-outs gives each thread its carry-in (ModernGPU finds the nearest segment-ending neighbour with `__ballot` and `__clz`).
 4. **Inter-CTA fix-up.** Each tile emits one carry-out; "a special streaming kernel scans carry-out values and redistributes them into the destination reductions."
 
-Merge path generalizes the split to CSR: treat the row-end offsets ($S$ items) and the nonzero indices ($N$ items) as two sorted lists to merge, and give each of $P$ threads an equal slice of the merged path ([merge-spmv](https://github.com/dumerrill/merge-spmv)):
+[[Merge Path Partitioning|Merge path]] generalizes the split to CSR: treat the row-end offsets ($S$ items) and the nonzero indices ($N$ items) as two sorted lists to merge, and give each of $P$ threads an equal slice of the merged path ([merge-spmv](https://github.com/dumerrill/merge-spmv)):
 
 $$
 \text{items per thread} = \frac{N + S}{P}
@@ -464,3 +464,4 @@ Open problems:
 - [[Grouped GEMM and Ragged Batches]] — The same "uneven segments" problem for matrix multiplies.
 - [[Kernel Fusion]] — Folding the segmented step into its producer.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Decisions taken on segmented results.
+- [[Merge Path Partitioning]] — The diagonal search and carry fix-up behind work-oriented segmented reduce.

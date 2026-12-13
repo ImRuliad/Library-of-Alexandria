@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/abs/2512.21967v1
   - https://arxiv.org/abs/2606.05081
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -232,7 +232,7 @@ The thread-mapped kernel is fine when degrees are even (road meshes) and terribl
 | **Thread-mapped** (Gunrock's ThreadExpand) | One thread per frontier vertex | Even degrees, large diameter; lowest overhead | [Gunrock TOPC](https://arxiv.org/pdf/1701.01170) |
 | **TWC** (thread / warp / CTA) | Bin vertices by degree: lists over 256 edges go to a whole block, 33–256 to a warp, the rest to single threads | Moderate skew | Merrill et al. 2012, Gunrock |
 | **Group-mapped** | Generalizes warp- and block-mapped to any [[Cooperative Groups]] tile size | Tuning the group to the degree distribution | [Osama et al. 2023](https://arxiv.org/abs/2301.04792) |
-| **LB / merge-path** | Prefix-sum the frontier's degrees, give every thread the same number of *edges*, and binary-search which vertex each edge belongs to | Heavy skew, high average degree | Gunrock (LB, LB_LIGHT, LB_CULL), [Osama et al. 2023](https://arxiv.org/abs/2301.04792) |
+| **LB / [[Merge Path Partitioning\|merge-path]]** | Prefix-sum the frontier's degrees, give every thread the same number of *edges*, and binary-search which vertex each edge belongs to | Heavy skew, high average degree | Gunrock (LB, LB_LIGHT, LB_CULL), [Osama et al. 2023](https://arxiv.org/abs/2301.04792) |
 
 Gunrock's default heuristic picks LB when the graph's average degree is 5 or more and TWC otherwise, and within LB it balances over the *input* frontier below 4,096 vertices and the *output* frontier above it ([Wang et al.](https://arxiv.org/pdf/1701.01170)). Gunrock 2.x exposes the choice directly: its BFS calls `operators::advance::execute<operators::load_balance_t::block_mapped>`, with a comment to "try others for perf. tuning," and the CLI takes `--advance_load_balance merge_path` ([Gunrock README](https://github.com/gunrock/gunrock)).
 
@@ -404,3 +404,4 @@ The current record shows where the frontier is: NVIDIA's No. 1 Graph500 BFS (31s
 - [[Dynamic and Streaming Graphs on GPUs]] — Hornet, faimGraph, slab-hash and packed-memory-array adjacency, plus incremental BFS, SSSP and PageRank.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — MIS, coloring and matching kernels, built on the same frontier and load-balancing machinery.
 - [[GNN Message-Passing Kernels]] — GNN aggregation and edge-score kernels, with the same degree-skew load balancing.
+- [[Merge Path Partitioning]] — Load-balancing search, the merge-path form of the LB advance.
