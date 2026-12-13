@@ -414,3 +414,4 @@ Trends worth naming:
 - [[ROCm and HIP]] — DGL and hipSPARSE on AMD GPUs.
 - [[Streaming Temporal GNN Serving]] — Temporal attention kernels run only on nodes affected by new edges.
 - [[Merge Path Partitioning]] — Nonzero splitting by diagonal search, with the carry fix-up.
+- [[Group-By Aggregation Kernels on GPUs]] — The database view of scatter-add aggregation by key.

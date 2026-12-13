@@ -368,3 +368,4 @@ The same machinery appears outside databases. Expert parallelism in [[Mixture of
 - [[Fused MoE Kernels - Dispatch, Expert GEMM and Combine]] — Fusing the all-to-all into compute kernels.
 - [[UCX and UCXX for GPU Communication]] — The transport under Spark RAPIDS, Velox and RapidsMPF exchanges: transport selection, eager vs rendezvous, tagged and active messages, tuning.
 - [[Out-of-Core GPU Query Processing and Spilling]] — The spill tiers and memory managers that let a shuffle exceed GPU memory.
+- [[Group-By Aggregation Kernels on GPUs]] — The local group-by each GPU runs after the shuffle.

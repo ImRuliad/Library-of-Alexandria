@@ -423,3 +423,4 @@ The 2026 releases also replaced Jitify with cuDF's own **RTCX** runtime-compilat
 - [[GPU Regex and Automata Matching]] — Regex engines, and why rewriting a regex as JIT string ops won.
 - [[JIT Compilation]], [[LLVM]], [[MLIR]], [[Linking and LTO]], [[Tiering Policies and Warm-up]], [[GPU Kernel Compilers]], [[LLM-Written Kernels]] — The general compiler background in the Compilers area.
 - [[Distributed SQL]] — The CPU-side query engines whose plans get compiled.
+- [[Group-By Aggregation Kernels on GPUs]] — Shared-memory pre-aggregation and the other group-by kernels a compiled pipeline ends in.

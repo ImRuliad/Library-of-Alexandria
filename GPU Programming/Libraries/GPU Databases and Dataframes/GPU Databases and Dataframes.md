@@ -278,7 +278,7 @@ On an A100, random materialization took **up to 75%** of the runtime of two hard
 
 ### Group-By and Aggregation
 
-`GROUP BY key` with `SUM`, `COUNT`, `MEAN`, … also has three strategies:
+`GROUP BY key` with `SUM`, `COUNT`, `MEAN`, … also has three strategies (kernel-level detail, skew and determinism in [[Group-By Aggregation Kernels on GPUs]]):
 
 | Strategy | How | Best for |
 |---|---|---|
@@ -289,7 +289,7 @@ On an A100, random materialization took **up to 75%** of the runtime of two hard
 libcudf's hash fast path elects one representative row per key with CAS in a `cuco::static_set` of 2N slots, aggregates in a 128-slot shared-memory set per block, and falls back to global memory when a block sees more than 128 distinct keys ([libcudf deep dive, May 2026](https://jazracherif.github.io/database/gpu/nvidia/rapids/libcudf/2026/05/13/libcudf-technical-deep-dive.html)). Two failure modes show up in practice:
 
 - **Too few groups:** thousands of threads hammer a handful of slots. NVIDIA saw `cudf::distinct` with `keep="first"` slow down below 32 distinct keys from atomic contention ([NVIDIA, Nov 2024](https://developer.nvidia.com/blog/supercharging-deduplication-in-pandas-using-rapids-cudf/)); Sirius saw the same contention in TPC-H group-bys with few groups ([Yogatama et al.](https://arxiv.org/html/2508.04701v3)).
-- **String keys:** libcudf defaults to sort-based group-by for string keys, which the Sirius authors measured as slower than hash-based grouping ([Yogatama et al.](https://arxiv.org/html/2508.04701v3)). Dictionary encoding (replacing keys with small integer codes) gave up to 2.63× in Wu et al.'s study.
+- **String keys:** libcudf defaults to sort-based group-by for string keys, which the Sirius authors measured as slower than hash-based grouping ([Yogatama et al.](https://arxiv.org/html/2508.04701v3)). Dictionary encoding (replacing keys with small integer codes) made Wu et al.'s sort-based group-by up to 28% (4-byte keys) and 65% (8-byte keys) faster in their experiments; their introduction states up to 2.63×.
 
 Optimizing existing hash-based group-by gave **up to 19.4×**, and their new partition-based group-by up to 2.88× ([Wu et al.](https://arxiv.org/html/2312.00720v2)). Eiger goes further and picks among hash, sort and partition at runtime from a HyperLogLog++ estimate of the distinct-key count ([Wu et al., 2026](https://arxiv.org/pdf/2607.04489)).
 
@@ -421,3 +421,4 @@ Results come back as GPU-resident columns; other GPU libraries ([[Numba and CuPy
 - [[Out-of-Core GPU Query Processing and Spilling]] — How engines run past VRAM: spill tiers, reservations, RapidsMPF and Theseus spill managers, partitioned joins.
 - [[GPU CSV and JSON Parsing]] — cuDF's CSV and JSON readers, GpJSON and cuJSON.
 - [[Merge Path Partitioning]] — Merge Path and Balanced Path behind sort-merge joins and set operations.
+- [[Group-By Aggregation Kernels on GPUs]] — The group-by kernels in depth: shared-memory pre-aggregation, skew, partitioning, float determinism.

@@ -513,3 +513,4 @@ Open problems:
 - [[Collective Communication]] — All-reduce algorithms, where binned operators would ride.
 - [[Rounding-Error Analysis for GPU Kernels]] — The error bounds behind each summation order, derived and applied to GEMMs.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Why reproducible sums matter most when they feed a comparison, and certified decisions as a cheaper alternative.
+- [[Group-By Aggregation Kernels on GPUs]] — Float SUM and MEAN by key, where atomics make results order-dependent.

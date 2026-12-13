@@ -466,3 +466,4 @@ Open problems:
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Decisions taken on segmented results.
 - [[Merge Path Partitioning]] — The diagonal search and carry fix-up behind work-oriented segmented reduce.
 - [[Register Sorting Networks and Small Sorts]] — reg-sort, warp merge sort and in-register transposes for the short-segment tier.
+- [[Group-By Aggregation Kernels on GPUs]] — Sort-then-segmented-reduce group-by versus hash and partition strategies.

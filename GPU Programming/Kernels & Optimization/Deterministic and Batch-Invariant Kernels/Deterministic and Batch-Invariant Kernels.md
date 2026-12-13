@@ -440,3 +440,4 @@ Open problems:
 - [[Numerics of Normalization and Softmax Kernels]] — How norm and softmax kernels split and merge row statistics, and the rounding biases that follow.
 - [[Speculative Decoding Kernels and Verification]] — The draft-verify kernels whose batch shapes change logits.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — When a reduction feeds a branch, stopping test or argmax: agreement, reproducible inputs and certified decisions.
+- [[Group-By Aggregation Kernels on GPUs]] — Deterministic options for scatter-add and group-by aggregates.

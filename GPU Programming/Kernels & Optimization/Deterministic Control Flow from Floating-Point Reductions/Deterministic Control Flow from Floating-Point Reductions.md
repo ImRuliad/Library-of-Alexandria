@@ -405,4 +405,4 @@ Open problems:
 - [[Correctness Checking for Generated Kernels]] — Tolerance-based tests and why they flake.
 - [[Determinism in ML Compilers]] — Determinism at the compiler level (Compilers area).
 - [[Deterministic Simulation Testing]] — Replaying whole systems deterministically (Distributed Systems area).
-- [[Group-By Aggregation Kernels on GPUs]] — Determinism of float aggregates (planned).
+- [[Group-By Aggregation Kernels on GPUs]] — Determinism of float aggregates in hash and sort group-by.
