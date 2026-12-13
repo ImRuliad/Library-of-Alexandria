@@ -539,3 +539,4 @@ Open problems:
 - [[Environment Machines]] — Closure conversion, CPS and defunctionalization chained together turn an evaluator into the CEK or Krivine machine.
 - [[Cost Models for the Lambda Calculus]] — Why closure conversion's effect on machine complexity matters: β-steps as a reasonable cost model.
 - [[Geometry of Interaction and Token Machines]] — Interaction semantics as call-by-name CPS plus flow-directed defunctionalization (Schöpp), and its use in hardware synthesis.
+- [[High-Level Synthesis from Functional Languages]] — CPS plus defunctionalization turns recursive Haskell into a state machine with a stack RAM; Clash specializes higher-order functions away.

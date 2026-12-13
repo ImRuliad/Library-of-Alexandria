@@ -53,7 +53,7 @@ sources:
   - https://llvm.org/devmtg/2024-04/slides/Keynote/Amini-Niu-HowSlowIsMLIR.pdf
   - https://users.cs.utah.edu/~regehr/papers/pldi25.pdf
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -227,7 +227,7 @@ timeline
 
 - **Origins (2018-2019).** Work began in 2018 ([Wikipedia](https://en.wikipedia.org/wiki/MLIR_(software))). The April 2019 EuroLLVM keynote announced MLIR was "open source, as of last wednesday" ([keynote](https://llvm.org/devmtg/2019-04/slides/Keynote-ShpeismanLattner-MLIR.pdf)). In September 2019 Lattner wrote that MLIR "was and has always been built with the idea that it would go to LLVM" ([llvm-dev](https://lists.llvm.org/pipermail/llvm-dev/2019-September/135090.html)), and it was imported into the LLVM tree in December 2019 ([LLVM Weekly #313](https://lists.llvm.org/pipermail/llvm-dev/2019-December/137860.html)).
 - **The paper (2020-2021).** Its principles: "little builtin, everything customizable", "SSA and regions", "progressive lowering", "maintain higher-level semantics", IR validation, declarative rewrite patterns, and source location tracking. It reported applications to TensorFlow, a polyhedral `affine` dialect, Flang's FIR, and a lattice-regression compiler that gave "up to 8× performance improvement on a production model" after about three person-months ([Lattner et al.](https://arxiv.org/pdf/2002.11054)).
-- **Beyond ML.** Flang added HLFIR above FIR so Fortran array expressions stay values instead of becoming temporaries early ([Flang HLFIR](https://flang.llvm.org/docs/HighLevelFIR.html)). CIRCT applies "MLIR and the LLVM development methodology to the domain of hardware design tools" with FIRRTL, HW, Comb, Seq, SV, Calyx and other dialects ([CIRCT](https://circt.llvm.org/)).
+- **Beyond ML.** Flang added HLFIR above FIR so Fortran array expressions stay values instead of becoming temporaries early ([Flang HLFIR](https://flang.llvm.org/docs/HighLevelFIR.html)). CIRCT applies "MLIR and the LLVM development methodology to the domain of hardware design tools" with FIRRTL, HW, Comb, Seq, SV, Calyx and other dialects ([CIRCT](https://circt.llvm.org/)); its HLS flows and functional front ends are covered in [[High-Level Synthesis from Functional Languages]].
 
 ## ***How It Works***
 ---
@@ -473,3 +473,4 @@ ClangIR (`-fclangir`) puts a `cir` dialect between Clang's AST and LLVM IR; upst
 - [[Verified Compilers]] — Giving dialects formal semantics.
 - [[AI Accelerators]] — The hardware behind many downstream dialects.
 - [[Control-Flow Structurization]] — Lifting `cf` back to `scf` with lift-cf-to-scf.
+- [[High-Level Synthesis from Functional Languages]] — CIRCT's Handshake and Calyx HLS flows, Chisel's FIRRTL, and a Clash front end on CIRCT.

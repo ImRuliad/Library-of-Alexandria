@@ -72,7 +72,7 @@ sources:
   - https://ar5iv.labs.arxiv.org/html/2210.03894
   - https://github.com/google/gematria
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -627,3 +627,4 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [[Compiler Testing and Fuzzing]] — Missed dependences in schedulers are a classic miscompile source.
 - [[Transient Execution Attacks and Mitigations]] — The out-of-order, speculative hardware that does dynamic scheduling.
 - [[AI Accelerators]] — Statically scheduled, VLIW-like datapaths where compiler scheduling is everything.
+- [[High-Level Synthesis from Functional Languages]] — Scheduling for hardware: SDC formulations and loop pipelining where the compiler also chooses how many units to build.

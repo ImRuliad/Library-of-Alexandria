@@ -48,7 +48,7 @@ sources:
   - https://bibtex.github.io/GPCE-2018-StuckiBO.html
   - https://www.cambridge.org/core/books/abs/twolevel-functional-languages/introduction/119F512D7169FE11D8FCF1921DA52203
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -443,3 +443,4 @@ Open problems:
 - [[GPU Kernel Compilers]] — Python-embedded kernel DSLs that build code before compiling it.
 - [[Query Compilation and JIT on GPUs]] — Query compilers on GPUs, the domain where LB2-style staging pays off.
 - [[Tiering Policies and Warm-up]] — When paying to generate code at run time is worth it.
+- [[High-Level Synthesis from Functional Languages]] — Chisel and Lava as staged programs whose second stage is a circuit.
