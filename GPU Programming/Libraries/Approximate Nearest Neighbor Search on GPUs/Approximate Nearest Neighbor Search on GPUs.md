@@ -36,7 +36,7 @@ sources:
   - https://rocm.docs.amd.com/projects/hipVS/en/latest
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -306,7 +306,7 @@ flowchart TD
 The GPU-specific pieces ([CAGRA](https://arxiv.org/html/2308.15136v2)):
 
 - **Team-split warps.** A warp is divided into teams of 4, 8, 16 or 32 threads (`team_size`), each computing one distance. For 96-dim fp32 vectors (3,072 bits), a team of 8 threads issuing 128-bit loads moves 1,024 bits per instruction, so a vector takes three loads; a full warp would move 4,096 bits per load and waste a quarter.
-- **On-chip top-M.** Buffers of up to 512 entries are sorted with a single-warp bitonic sort in registers; larger ones use a block radix sort ([[Sorting and Hashing on GPUs]]).
+- **On-chip top-M.** Buffers of up to 512 entries are sorted with a single-warp bitonic sort in registers ([[Register Sorting Networks and Small Sorts]]); larger ones use a block radix sort ([[Sorting and Hashing on GPUs]]).
 - **Visited set.** An open-addressing hash table (after SONG) avoids recomputing distances. In single-CTA mode it lives in shared memory as a **forgettable hash** of $2^8$ to $2^{13}$ entries, reset every 1 to 4 iterations and refilled with the current top-M; that can cost extra distance computations but keeps each query under about 4 kB of shared memory.
 - **Parent flag in the ID.** The top bit of each stored node ID marks "already expanded", so no second lookup is needed; that caps an index at $2^{31} - 1$ vectors with 32-bit IDs.
 
@@ -474,4 +474,5 @@ Open problems:
 - [[Benchmarking GPU Kernels Correctly]] — Compare at fixed recall, with build time and memory.
 - [[Dynamic and Streaming Graphs on GPUs]] — The general GPU dynamic-graph structures behind streaming index updates like GrAND.
 - [[Vector Quantization Kernels for Search]] — PQ lookup-table scans, binary popcount, RaBitQ estimators and the fused IVF-RaBitQ kernel.
+- [[Register Sorting Networks and Small Sorts]] — Warp bitonic sorts and merges for top-M candidate buffers.
 - [[Filtered and Streaming Vector Search on GPUs]] — Bitset, Bloom and Roaring filters, label and range-filtered indexes, and streaming inserts, deletes and merges.

@@ -40,7 +40,7 @@ sources:
   - https://docs.nvidia.com/cuvs/user-guide/api-guides/other-ap-is/k-selection
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -301,7 +301,7 @@ For small $k$ the fastest approach keeps the whole running answer in registers, 
 
 1. Each lane reads its next value. If it is not better than the worst entry in its thread queue, it is dropped: it cannot be in the final answer.
 2. Otherwise it goes into the thread queue. A warp ballot ([[Warp Divergence and Warp-Level Primitives]]) checks whether any lane now holds something better than the warp queue's $k$-th value.
-3. If so, the thread queues are sorted and merged into the warp queue with odd-size bitonic merging networks built from warp shuffles.
+3. If so, the thread queues are sorted and merged into the warp queue with odd-size bitonic merging networks built from warp shuffles ([[Register Sorting Networks and Small Sorts]]).
 
 It reads the input once and never touches shared or global memory for state. At $k$ = 100 it runs at 55% of peak, but only 16% at $k$ = 1000, and the register file caps it at $k \le 1024$. The cost of the merge network grows with $k$, which is exactly the cliff radix methods avoid.
 
@@ -477,3 +477,4 @@ Open problems:
 - [[Grammar-Constrained Decoding Kernels]] — The bitmask kernel that sets illegal logits to -inf right before sampling.
 - [[Numerics of Normalization and Softmax Kernels]] — Safe and online softmax over the vocabulary, and softmax collapse in gradients.
 - [[Speculative Decoding Kernels and Verification]] — Rejection-sampling kernels that reuse the exponential race for recovered tokens.
+- [[Register Sorting Networks and Small Sorts]] — The register merge networks inside WarpSelect, and when warp argmax beats sorting.

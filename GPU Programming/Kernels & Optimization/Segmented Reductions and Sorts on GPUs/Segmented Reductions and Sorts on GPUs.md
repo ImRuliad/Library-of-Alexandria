@@ -312,7 +312,7 @@ Trade-off: the fix-up is a second pass and, for floating point, makes the summat
 
 Details worth knowing:
 
-- **Register sorting networks.** For segments of a few dozen keys, Hou et al.'s reg-sort runs a bitonic network across lanes with shuffles, supporting "N-to-M data-thread binding," and uses in-register transposes so the final writes are coalesced ([ICS 2017](https://synergy.cs.vt.edu/pubs/papers/hou-fast-segment-ics17.pdf)). They found 13 bins covered all segment sizes.
+- **Register sorting networks** ([[Register Sorting Networks and Small Sorts]]). For segments of a few dozen keys, Hou et al.'s reg-sort runs a bitonic network across lanes with shuffles, supporting "N-to-M data-thread binding," and uses in-register transposes so the final writes are coalesced ([ICS 2017](https://synergy.cs.vt.edu/pubs/papers/hou-fast-segment-ics17.pdf)). They found 13 bins covered all segment sizes.
 - **Warp merge sort.** CUB's small-segment path uses a warp-scope merge sort, which "outperformed warp bitonic and single-thread odd-even sorts in most tested cases" in the original PR; when there are too few segments to justify partitioning, CUB falls back to one CTA per segment ([CUB #357](https://github.com/NVIDIA/cub/issues/357)).
 - **Stability and algorithm are unspecified.** CUB's `DeviceSegmentedSort` says "the underlying sorting algorithm is undefined," `SortKeys` "is not guaranteed to be stable," and `StableSortKeys` is the stable variant. Its tuning example sets `partitioning_threshold = 300` without documenting what it controls ([CUB DeviceSegmentedSort](https://nvidia.github.io/cccl/unstable/cub/api/structcub_1_1DeviceSegmentedSort.html)).
 - **Radix vs merge by length.** CUB's `DeviceSegmentedRadixSort` "is optimized for significantly large segments"; a reviewer test with 1 to 256 segments of 120,000 items showed no significant gain from the size-group design ([CUB #357](https://github.com/NVIDIA/cub/issues/357)). Full radix and merge background is in [[Sorting and Hashing on GPUs]].
@@ -465,3 +465,4 @@ Open problems:
 - [[Kernel Fusion]] — Folding the segmented step into its producer.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Decisions taken on segmented results.
 - [[Merge Path Partitioning]] — The diagonal search and carry fix-up behind work-oriented segmented reduce.
+- [[Register Sorting Networks and Small Sorts]] — reg-sort, warp merge sort and in-register transposes for the short-segment tier.

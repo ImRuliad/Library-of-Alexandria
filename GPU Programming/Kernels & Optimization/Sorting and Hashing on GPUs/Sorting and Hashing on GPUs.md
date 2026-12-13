@@ -179,7 +179,7 @@ timeline
 
 A bitonic sequence rises then falls (or the reverse). Batcher's observation: compare-exchange element $i$ with element $i + n/2$ for all $i$, and you get two bitonic halves where every element of the first is ≤ every element of the second. Recurse, and a bitonic sequence becomes sorted in $\log_2 n$ steps. Building bitonic sequences from scratch adds another $\log_2 n$ levels, so the total is $\tfrac{1}{2}\log_2 n(\log_2 n + 1)$ compare-exchange stages of $n/2$ comparisons each.
 
-For $n = 1024$ (one block's tile in shared memory): $\log_2 n = 10$, so $10 \cdot 11 / 2 = 55$ stages of 512 compare-exchanges, 28,160 in all, against roughly $n \log_2 n \approx 10{,}240$ for an ideal comparison sort. The extra work is cheap because every thread does the same thing at every stage and there is a `__syncthreads()` between stages, with no divergence. That is why bitonic networks survive as the **in-register or in-shared-memory building block** (sorting a warp's or block's tile, or the final small-k stage of top-k), and why they lose for large arrays, where $O(n \log^2 n)$ memory traffic dominates ([Arkhipov et al.](https://arxiv.org/pdf/1709.02520)).
+For $n = 1024$ (one block's tile in shared memory): $\log_2 n = 10$, so $10 \cdot 11 / 2 = 55$ stages of 512 compare-exchanges, 28,160 in all, against roughly $n \log_2 n \approx 10{,}240$ for an ideal comparison sort. The extra work is cheap because every thread does the same thing at every stage and there is a `__syncthreads()` between stages, with no divergence. That is why bitonic networks survive as the **in-register or in-shared-memory building block** (sorting a warp's or block's tile, or the final small-k stage of top-k; see [[Register Sorting Networks and Small Sorts]]), and why they lose for large arrays, where $O(n \log^2 n)$ memory traffic dominates ([Arkhipov et al.](https://arxiv.org/pdf/1709.02520)).
 
 ### LSD Radix Sort: Histogram, Scan, Scatter
 
@@ -489,3 +489,4 @@ Open problems:
 - [[Recursive and Adaptive Algorithms on GPUs]] — GPU-Quicksort's breadth-then-depth design and Morton-sorted tree construction.
 - [[Segmented Reductions and Sorts on GPUs]] — Segmented sort and reduce in depth: size groups, binning, merge path and CUB semantics.
 - [[Merge Path Partitioning]] — Diagonal search, two-level GPU partitioning and load-balancing search in depth.
+- [[Register Sorting Networks and Small Sorts]] — Bitonic and merge networks in registers over warp shuffles; the small-sort tier and top-k core.

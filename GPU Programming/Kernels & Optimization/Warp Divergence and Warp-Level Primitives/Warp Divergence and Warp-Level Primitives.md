@@ -42,7 +42,7 @@ sources:
   - https://docs.nvidia.com/nsight-compute/ProfilingGuide
   - https://forums.developer.nvidia.com/t/nsight-compute-profiling-divergent-branch-measurement-standards/308258
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -363,4 +363,5 @@ Open problems:
 - [[GPU Memory Model Testing and Verification]] — WarpDRF, the precise race-free contract for warp primitives, and the ITS races iGUARD finds.
 - [[Control-Flow Structurization]] — How compilers reshape divergent CFGs into nested regions for exec masks and SPIR-V.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Warp-shared stacks, votes and input sorting for divergent tree traversals.
+- [[Register Sorting Networks and Small Sorts]] — Divergence-free sorting with `__shfl_xor_sync` compare-exchanges.
 - [[Uniform Registers and the Uniform Datapath]] — What the compiler does with values it proves uniform across the warp.

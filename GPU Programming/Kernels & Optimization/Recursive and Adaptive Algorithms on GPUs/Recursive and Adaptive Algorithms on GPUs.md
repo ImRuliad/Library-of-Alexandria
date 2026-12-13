@@ -468,4 +468,5 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Algebraic Multigrid on GPUs]] — Hierarchies of grids built on the GPU, the solver cousin of AMR.
 - [[Debugging with compute-sanitizer and cuda-gdb]] — Finding stack overflows and out-of-bounds stack pushes.
 - [[ROCm and HIP]] — Per-warp call stacks on AMD and no device-side launch.
+- [[Register Sorting Networks and Small Sorts]] — The small network sorts that finish quicksort partitions today.
 - [[Tail Recursion Modulo Cons]] — The compiler view of turning recursion into loops (Compilers area).
