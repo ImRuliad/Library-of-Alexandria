@@ -383,7 +383,7 @@ Open problems:
 - [[Environment Machines]] — The KAM, CEK, ZAM and friends; this note prices them.
 - [[Graph Reduction and Combinator Compilation]] — The other way to avoid copying: share subgraphs instead of using environments.
 - [[Lazy Evaluation and the STG Machine]] — Call-by-need in practice; why sharing evaluated thunks keeps lazy programs within a constant factor.
-- [[Interaction Nets and Optimal Reduction]] — Lévy-optimal reduction, whose step count is not a reasonable cost model (planned note).
+- [[Interaction Nets and Optimal Reduction]] — Lévy-optimal reduction, whose step count is not a reasonable cost model.
 - [[Closure Conversion and Defunctionalization]] — Flat versus linked environments, and the PPDP 2025 result that closure conversion keeps complexity unchanged.
 - [[Normalization by Evaluation]] — Strong evaluation in type checkers, and the strong call-by-value machine derived from an NbE interpreter.
 - [[Proof Assistant Kernels]] — Where strong reduction and size explosion bite in practice.

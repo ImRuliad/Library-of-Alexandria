@@ -524,3 +524,4 @@ Open problems:
 - [[Black Holes and Concurrent Thunk Evaluation]] — The multithreaded black-hole protocol and its recent bugs in depth (planned note).
 - [[Environment Machines]] — Krivine's machine and Sestoft's lazy Krivine machine, whose update markers are STG's update frames; push-enter versus eval-apply in OCaml.
 - [[Cost Models for the Lambda Calculus]] — Call-by-need's cost theory: sharing keeps lazy rewriting within a constant factor, while call-by-name β can change asymptotic cost.
+- [[Interaction Nets and Optimal Reduction]] — Sharing beyond call-by-need: optimal reduction never repeats work inside a copied λ, which thunks cannot promise.

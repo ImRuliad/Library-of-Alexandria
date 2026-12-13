@@ -435,5 +435,5 @@ Open questions:
 - [[Calling Conventions and ABIs]] — Why eval-apply fits register-based calling conventions and push-enter does not.
 - [[Garbage Collection]] — Environments and closures are heap objects; what they retain decides space safety.
 - [[Operational Semantics]] — Small-step semantics and evaluation contexts, of which these machines are refinements (planned note).
-- [[Interaction Nets and Optimal Reduction]] — Graph rewriting that is parallel but eager (planned note).
+- [[Interaction Nets and Optimal Reduction]] — Graph rewriting that is parallel but eager in HVM2, and optimal (no repeated work inside λs) in Lamping's algorithm.
 - [[Cost Models for the Lambda Calculus]] — Size explosion, the invariance thesis, and which machines are reasonable or efficient.

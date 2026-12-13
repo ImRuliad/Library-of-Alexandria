@@ -554,3 +554,4 @@ Two currents are visible. First, **linearity is coming back as an opt-in on top 
 - [[View Types and Place-Based Lifetimes]] — Rust's next step for partial borrows, compared with Hylo and Swift's value semantics.
 - [[Tail Recursion Modulo Cons]] — Destination-passing style, which needs unique holes to write into; Minamide's affine holes and Destination Calculus.
 - [[Amortized Resource Analysis]] — Potential as an affine resource in types: why a variable carrying credits can't be used twice without a share rule.
+- [[Interaction Nets and Optimal Reduction]] — Affine typing keeps HVM programs in the fragment its single duplicator reduces soundly, and gives Bend 2's runtime unique ownership.
