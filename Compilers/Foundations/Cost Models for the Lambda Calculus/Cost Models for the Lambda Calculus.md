@@ -33,6 +33,7 @@ sources:
   - https://arxiv.org/pdf/2507.15843
   - https://link.springer.com/chapter/10.1007/978-981-95-3585-9_6
   - https://sites.google.com/site/beniaminoaccattoli/
+  - https://arxiv.org/pdf/2207.08795
 created: 2026-12-13
 updated: 2026-12-13
 ---
@@ -285,7 +286,7 @@ From Accattoli's 2016 survey ([WPTE 2016](https://arxiv.org/pdf/1701.00649)) and
 | Useful MAM / LSC useful reduction | Strong leftmost-outermost | Quadratic in β-steps ([LMCS 2016](https://arxiv.org/pdf/1601.01233)) | Reasonable |
 | Accattoli, Condoluci, Sacerdoti Coen | Strong call-by-value | Linear in β-steps; logarithmic on some families thanks to "implosive sharing" ([2021](https://arxiv.org/abs/2102.06928)) | Reasonable; exponential speed-ups on some terms |
 | Biernacka, Charatonik, Drab | Strong call-by-value (right-to-left) | $O((1+n)\cdot\lvert t_0\rvert)$ transitions, each costing an environment operation $E(\lvert t_0\rvert)$ ([2021](https://arxiv.org/pdf/2102.05985)) | Reasonable, near-efficient |
-| GoI-inspired interactive machine | Weak | Space-efficient, but some families run exponentially slower than environment machines ([POPL 2021](https://popl21.sigplan.org/details/POPL-2021-research-papers/51/The-In-Efficiency-of-Interaction)) | Trades time for space |
+| [[Geometry of Interaction and Token Machines\|GoI interaction machine (IAM)]] | Weak | Some families run exponentially slower than environment machines; the jumping variant is at most quadratically slower ([POPL 2021](https://popl21.sigplan.org/details/POPL-2021-research-papers/51/The-In-Efficiency-of-Interaction)) | Not reasonable for time; its space, long conjectured reasonable, is not ([Multi Types and Reasonable Space](https://arxiv.org/pdf/2207.08795)) |
 
 The array-versus-list row is a good reminder that cost results depend on data-structure choices: with lists, "the two copies of the environment can only be extended differently on the head, so that the tail of the list can be shared" ([WPTE 2016](https://arxiv.org/pdf/1701.00649)). Real implementations pick flat or linked closures for other reasons (see [[Closure Conversion and Defunctionalization]]); the PPDP 2025 paper below shows the asymptotic complexity survives that choice.
 
@@ -341,7 +342,7 @@ That still could not express logarithmic space, where the input does not count a
 | Local environments as arrays | O(1) lookup | Copying environments costs $O(\lvert t_0\rvert)$ per application |
 | Useful sharing | Strong evaluation becomes reasonable | Usefulness is a global check; the output is a shared term, not a plain normal form |
 | Heap-based space accounting | Polynomial time | Pointers cost a $\log n$ factor in space |
-| Interaction / GoI machines | Very low space | Exponentially slower than environment machines on some families |
+| Interaction / GoI machines | Often small token state, no environments | Exponentially slower than environment machines on some families; space not a reasonable cost model in general |
 
 Open problems:
 
@@ -384,6 +385,7 @@ Open problems:
 - [[Graph Reduction and Combinator Compilation]] — The other way to avoid copying: share subgraphs instead of using environments.
 - [[Lazy Evaluation and the STG Machine]] — Call-by-need in practice; why sharing evaluated thunks keeps lazy programs within a constant factor.
 - [[Interaction Nets and Optimal Reduction]] — Lévy-optimal reduction, whose step count is not a reasonable cost model.
+- [[Geometry of Interaction and Token Machines]] — The IAM and JAM: token-passing machines, their exponential and quadratic overheads, and why IAM space is not reasonable.
 - [[Closure Conversion and Defunctionalization]] — Flat versus linked environments, and the PPDP 2025 result that closure conversion keeps complexity unchanged.
 - [[Normalization by Evaluation]] — Strong evaluation in type checkers, and the strong call-by-value machine derived from an NbE interpreter.
 - [[Proof Assistant Kernels]] — Where strong reduction and size explosion bite in practice.

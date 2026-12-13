@@ -43,7 +43,7 @@ sources:
   - https://mrale.ph/blog/2012/09/23/grokking-v8-closures-for-fun.html
   - https://lean-lang.org/doc/reference/latest/releases/v4.23.0/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -538,3 +538,4 @@ Open problems:
 - [[Graph Reduction and Combinator Compilation]] — Lambda lifting's origin: supercombinators for the G-machine, and Turner's combinators that remove environments altogether.
 - [[Environment Machines]] — Closure conversion, CPS and defunctionalization chained together turn an evaluator into the CEK or Krivine machine.
 - [[Cost Models for the Lambda Calculus]] — Why closure conversion's effect on machine complexity matters: β-steps as a reasonable cost model.
+- [[Geometry of Interaction and Token Machines]] — Interaction semantics as call-by-name CPS plus flow-directed defunctionalization (Schöpp), and its use in hardware synthesis.

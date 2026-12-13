@@ -36,7 +36,7 @@ sources:
   - https://ocaml.org/about
   - https://users.cs.northwestern.edu/~robby/pubs/papers/olivierfest2025-ff.pdf
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -437,3 +437,4 @@ Open questions:
 - [[Operational Semantics]] — Small-step semantics and evaluation contexts, of which these machines are refinements (planned note).
 - [[Interaction Nets and Optimal Reduction]] — Graph rewriting that is parallel but eager in HVM2, and optimal (no repeated work inside λs) in Lamping's algorithm.
 - [[Cost Models for the Lambda Calculus]] — Size explosion, the invariance thesis, and which machines are reasonable or efficient.
+- [[Geometry of Interaction and Token Machines]] — Machines with no environment at all: the IAM re-finds arguments by walking the code, and its jumping variant collapses into the KAM.
