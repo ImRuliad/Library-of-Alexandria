@@ -32,7 +32,7 @@ sources:
   - https://arxiv.org/html/2411.18747v1
   - https://docs.nvidia.com/cutlass/4.8.0/media/docs/cpp/efficient_gemm.html
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -498,3 +498,4 @@ Open problems:
 - [[Low-Precision Training]] — FP8 and FP4 training recipes that rely on wide accumulation.
 - [[Quantization]] — Model-side low-precision formats and their accuracy effects.
 - [[Numerics of Normalization and Softmax Kernels]] — Variance and softmax numerics in full: measured one-pass vs Welford errors, online softmax, BF16 bias in attention.
+- [[Certified Floating-Point Decisions on GPUs]] — Using these bounds to certify signs and threshold tests, with an exact fallback.

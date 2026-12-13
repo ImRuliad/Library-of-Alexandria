@@ -365,3 +365,4 @@ Open problems:
 - [[Recursive and Adaptive Algorithms on GPUs]] — Warp-shared stacks, votes and input sorting for divergent tree traversals.
 - [[Register Sorting Networks and Small Sorts]] — Divergence-free sorting with `__shfl_xor_sync` compare-exchanges.
 - [[Uniform Registers and the Uniform Datapath]] — What the compiler does with values it proves uniform across the warp.
+- [[Certified Floating-Point Decisions on GPUs]] — Ballot-and-compact so a rare exact fallback does not stall whole warps.

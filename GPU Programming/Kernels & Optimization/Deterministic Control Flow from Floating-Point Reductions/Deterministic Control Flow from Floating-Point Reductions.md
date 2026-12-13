@@ -231,7 +231,7 @@ The details of each method are in [[Reproducible Floating-Point Summation]] and 
 
 ### Rule 3 - Certify One-Shot Decisions with an Error Bound
 
-Some decisions are taken once on a value whose inputs are already fixed: a final stopping test, a predicate in a geometry kernel, a breakdown check, a top-k boundary. For these, borrow Shewchuk's idea: compute fast, bound the rounding error, and only recompute when the result is too close to the threshold to call ([Shewchuk 1997](https://www.cs.cmu.edu/~quake/robust.html)).
+Some decisions are taken once on a value whose inputs are already fixed: a final stopping test, a predicate in a geometry kernel, a breakdown check, a top-k boundary. For these, borrow Shewchuk's idea: compute fast, bound the rounding error, and only recompute when the result is too close to the threshold to call ([Shewchuk 1997](https://www.cs.cmu.edu/~quake/robust.html)). The full treatment, including geometric predicates and the GPU fallback pattern, is in [[Certified Floating-Point Decisions on GPUs]].
 
 For a sum computed by a tree of depth $h$, the classical bound is
 
@@ -271,12 +271,12 @@ flowchart LR
 
 Take a CG stopping test on $\lVert r \rVert^2$ for $n = 2^{24}$ (about 16.8 million unknowns), so $h = 24$, with residuals shrinking by $\rho^2 = 0.81$ per iteration in the squared norm. All terms are squares, so $a = \hat s$ and the band is relative.
 
-| Precision | $u$ | $\gamma_{24}$ | Band $2\gamma_{24}$ | Fallback chance per test, $\approx 2 \cdot \text{band} / \ln(1/0.81)$ |
+| Precision | $u$ | $\gamma_{24}$ | Band $2\gamma_{24}$ | Fallback chance per solve, $\approx 2 \cdot \text{band} / \ln(1/0.81)$ |
 |---|---|---|---|---|
 | FP64 | $1.1\times10^{-16}$ | $2.7\times10^{-15}$ | $5.3\times10^{-15}$ | $\approx 5\times10^{-14}$ |
 | FP32 | $6.0\times10^{-8}$ | $1.4\times10^{-6}$ | $2.9\times10^{-6}$ | $\approx 2.7\times10^{-5}$ |
 
-- **Plain reading:** for a norm, the exact fallback essentially never runs in double and runs about once in 37,000 tests in single. The filter costs one extra comparison almost always.
+- **Plain reading:** only the test nearest the threshold can be ambiguous, so this is a chance per solve, not per test. For a norm, the exact fallback essentially never runs in double and runs about once in 37,000 solves in single. The filter costs one extra comparison almost always.
 - **Where it falls back more:** sums with heavy cancellation, where $\sum\lvert x_i\rvert \gg \lvert s\rvert$. Examples are a curvature test $p^\top A p \approx 0$ in an indefinite problem, a determinant sign, or a logit gap between two nearly tied tokens. These are exactly the decisions most likely to flip, so that is where the exact path earns its keep.
 - **What it does not fix:** the filter certifies the decision *on the vector this run computed*. If earlier non-reproducible reductions moved the vector, the certified decision moves with it. Use it for one-shot decisions, and Rule 2 for loops.
 
@@ -406,3 +406,4 @@ Open problems:
 - [[Determinism in ML Compilers]] — Determinism at the compiler level (Compilers area).
 - [[Deterministic Simulation Testing]] — Replaying whole systems deterministically (Distributed Systems area).
 - [[Group-By Aggregation Kernels on GPUs]] — Determinism of float aggregates in hash and sort group-by.
+- [[Certified Floating-Point Decisions on GPUs]] — Filters, error bounds and exact fallbacks for signs and threshold tests, and how GPUs split the fallback into its own kernel.
