@@ -32,7 +32,7 @@ sources:
   - https://www.comp.nus.edu.sg/~lijl/papers/turbo_sigcomm26.pdf
   - https://www.usenix.org/conference/nsdi26/technical-sessions
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -411,3 +411,4 @@ Open problems:
 - [[KV Cache Serving as a Distributed Cache]] — Planned: the LLM KV cache as a cluster-wide cache, where Turbo's aggregation fits.
 - [[Rate Limiting]] — Planned: token buckets and quotas in software, the job NetLock gives switch meters.
 - [[Database Admission Control]] — Planned: admission and quotas in software, next to NetLock's per-tenant meters.
+- [[Drive Failure Prediction]] — IAPRepair aggregates erasure-code reconstruction traffic in a Tofino switch during proactive repair.

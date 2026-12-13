@@ -38,7 +38,7 @@ sources:
   - https://forum.scylladb.com/t/release-scylladb-2026-1/5327
   - https://release-catalog.apache.org/cassandra/5.0.8/index.html
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -464,3 +464,4 @@ Open problems worth tracking:
 - [[Authenticated Data Structures]] — The same Merkle trees used to prove query answers to a client that doesn't trust the server.
 - [[Materialized Views and Derived Data]] — Why repairing an asynchronous view needs more than base-table repair: orphaned view rows.
 - [[Drift Detection for Derived Data]] — Comparing a source with copies in a different key order, shape or system, where Merkle-tree repair doesn't apply.
+- [[Drive Failure Prediction]] — Starting repair before a drive fails, when an alert gives enough lead time.

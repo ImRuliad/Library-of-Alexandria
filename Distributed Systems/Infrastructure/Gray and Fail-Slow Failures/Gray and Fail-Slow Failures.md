@@ -39,7 +39,7 @@ sources:
   - https://docs.aws.amazon.com/pdfs/whitepapers/latest/advanced-multi-az-resilience-patterns/advanced-multi-az-resilience-patterns.pdf
   - https://www.usenix.org/conference/srecon24americas/presentation/li
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -496,3 +496,4 @@ Open problems worth tracking:
 - [[Checkpointing]] — The last rung of the mitigation ladder: checkpoint and restart elsewhere.
 - [[SSD Interference and Data Placement]] — SSD garbage collection and shared spare space as a source of slow drives on shared storage.
 - [[Distributed Tracing and Sampling]] — Latency-based tail sampling and retroactive triggers that keep slow-but-successful requests.
+- [[Drive Failure Prediction]] — Predicting outright drive failure from SMART and performance signals; slowdowns are one of its inputs.

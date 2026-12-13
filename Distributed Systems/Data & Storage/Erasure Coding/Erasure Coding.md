@@ -45,7 +45,7 @@ sources:
   - https://www.usenix.org/conference/fast26/presentation/cheng
   - https://www.usenix.org/conference/osdi26/presentation/cai
 created: 2026-11-27
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -487,3 +487,4 @@ Open problems:
 - [[Data Availability Sampling]] — Coding plus KZG commitments so nodes check a block was published by sampling a few pieces (PeerDAS, Celestia, Walrus).
 - [[Erasure Code Commitments]]: commitments that let anyone check one coded piece at a time against a single codeword (KZG, FRIDA, ZODA), and why a *repaired* piece must still verify when the publisher may be malicious ([[Erasure Code Commitments#Repair Inside the Network|Repair Inside the Network]]; LRCs return there as LR-DAS).
 - [[Network Coding for Data Availability]]: random linear network coding, where relays mint new coded pieces and homomorphic commitments keep them verifiable; used for data availability sampling and block propagation.
+- [[Drive Failure Prediction]] — Proactive repair of a soon-to-fail node by mixing migration and reconstruction (FastPR, IAPRepair).

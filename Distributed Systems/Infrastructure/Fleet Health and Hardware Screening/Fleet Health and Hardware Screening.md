@@ -41,7 +41,7 @@ sources:
   - https://arxiv.org/html/2603.28781
   - https://arxiv.org/abs/2605.17879
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -377,7 +377,7 @@ Open problems worth tracking:
 - **Faults that escape every screen.** Vendor diagnostics and stress tests miss many defective GPUs (see [[Silent Data Corruption#From Suspicion to Quarantine|From Suspicion to Quarantine]]), and defects keep appearing a year into service, so screening is permanent overhead.
 - **Attribution.** One fault fires many checks, and a failed job doesn't say which node or layer caused it ([Kokolis et al.](https://arxiv.org/html/2410.21680v2)). Lemon detection still uses hand-tuned thresholds.
 - **When is a node clean?** A repaired node that passes re-validation may still be a lemon; how much history to require before trusting it again is unsettled.
-- **Prediction.** GPU failure prediction from telemetry remains weak in production ([Ma et al.](https://arxiv.org/html/2607.15115)); ranking works better but says nothing about timing.
+- **Prediction.** GPU failure prediction from telemetry remains weak in production ([Ma et al.](https://arxiv.org/html/2607.15115)); ranking works better but says nothing about timing. Disks and SSDs fare better, with production predictors that favour precision over recall ([[Drive Failure Prediction]]).
 - **The remediation system as a failure source.** Auto-remediation is a [[Reconciliation and Control Loops|control loop]] acting on capacity, and like any controller it can amplify a bad signal; rate limits and circuit breakers are set by hand.
 
 ## ***Resources***
@@ -434,3 +434,4 @@ Open problems worth tracking:
 - [[End-to-End Data Integrity]] — Checksums and scrubbing that catch what screening misses in stored data.
 - [[Checkpointing]] — What a job falls back to when a node fails screening mid-run.
 - [[Health Checking and Capacity Floors]] — Load-balancer health checks and their floors: caps on ejection, panic thresholds, fail open.
+- [[Drive Failure Prediction]] — SMART, SSD telemetry and ML predictors for disks, and proactive repair before they fail.
