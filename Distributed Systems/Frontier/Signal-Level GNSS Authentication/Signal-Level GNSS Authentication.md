@@ -258,7 +258,7 @@ $$\text{TESLA check: } \lvert \Delta t \rvert < \text{seconds} \qquad \text{vs.}
 
 *Plain English:* the key-disclosure rule only stops an attacker who waits seconds, until the key is public; a relay that adds microseconds passes it and still shifts time or position. *Worked example:* a meaconer at the same site adds $\delta = 10$ µs to every satellite. Position stays put, the clock bias grows by 10 µs (3 km of common range), every SAS correlation still peaks, and a power-grid PMU or a [[PTP in Practice|PTP grandmaster]] fed by that receiver is now 10 µs wrong. Only an independent clock good to better than 10 µs would notice, and Anderson notes the limit of this defence: 1 ns of clock error is about 3 m of position error ([Anderson](https://arxiv.org/html/2510.02196v2)).
 
-This is why the 2022 relay paper argues one-way ranging is the fundamental flaw and that only two-way ranging, which GNSS cannot offer, would close it ([Motallebighomi et al.](https://arxiv.org/pdf/2204.11641)).
+This is why the 2022 relay paper argues one-way ranging is the fundamental flaw and that only two-way ranging, which GNSS cannot offer, would close it ([Motallebighomi et al.](https://arxiv.org/pdf/2204.11641)). Why a verifier's own challenge makes delay harmless, and how two-way secure ranging works in UWB and Bluetooth, is in [[Distance Bounding and Secure Ranging]].
 
 ### Detecting Replay and SCER
 
@@ -372,6 +372,7 @@ Open problems:
 - [[Time and Clocks]]: systems that turn a clock error bound into correctness.
 - [[Authenticated Data Structures]]: the Merkle tree at the top of OSNMA's key hierarchy.
 - [[Post-Quantum Signature Aggregation]] and [[Hash-Based One-Time and Few-Time Signatures]]: post-quantum options for the anchor.
+- [[Distance Bounding and Secure Ranging]]: two-way ranging, where a relay or delay can only make a sender look farther away.
 - [[Verifiable Delay Functions and Randomness Beacons]]: another design whose security rests on time passing.
 - [[Byzantine Fault Tolerance]]: the adversary model, with the satellite as the only honest sender and the air as the network.
 - [[Cryptography]]: AES, hashes and signatures in the networking area.

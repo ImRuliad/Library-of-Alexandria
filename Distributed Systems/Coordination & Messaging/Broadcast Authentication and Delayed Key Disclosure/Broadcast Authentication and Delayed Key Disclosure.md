@@ -376,6 +376,7 @@ Open problems:
 - [[Authenticated Data Structures]]: Merkle trees, used here to anchor OSNMA's public keys.
 - [[Post-Quantum Signature Aggregation]]: hash-based signatures chosen for quantum safety in consensus.
 - [[Hash-Based One-Time and Few-Time Signatures]]: BiBa and HORS in detail, and the post-quantum signatures (LMS, XMSS, SLH-DSA) that could anchor TESLA key chains.
+- [[Distance Bounding and Secure Ranging]]: the two-way alternative, where the verifier's own challenge gives freshness without a shared clock.
 - [[Verifiable Delay Functions and Randomness Beacons]]: another protocol whose security rests on time passing.
 - [[Byzantine Fault Tolerance]]: the adversary model where other receivers may be forgers.
 - [[Cryptography]]: MACs, hashes and signatures in the networking area.

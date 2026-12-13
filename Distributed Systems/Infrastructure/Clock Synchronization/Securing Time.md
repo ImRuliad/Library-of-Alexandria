@@ -133,7 +133,7 @@ A **delay attack** holds one direction's packet back by $\Delta$. Every byte is 
 
 $$\text{error} = \frac{\Delta}{2} \le \frac{\delta}{2}$$
 
-*In plain English: an attacker who only delays can never move you further than half the round trip you actually measured.*
+*In plain English: an attacker who only delays can never move you further than half the round trip you actually measured.* It is the same rule that lets [[Distance Bounding and Secure Ranging|distance bounding]] turn a round trip into an upper bound on distance: delay can be added, never removed.
 
 **Worked example.** True offset 0, symmetric 5 ms each way, so $\delta = 10$ ms and $\theta = 0$. The attacker holds every reply for 40 ms. Now $T_4$ is 40 ms later: $\theta = -20$ ms, $\delta = 50$ ms. The client is 20 ms wrong, but its honest error bound, which adds $\delta/2 = 25$ ms (as ClockBound and TrueTime do), still contains the truth. The bound gets wider, not wrong. That is why RFC 8915 caps a delay attack at MAXDIST/2 ([RFC 8915 §8.6](https://www.rfc-editor.org/rfc/rfc8915)) and why an error bound that includes root delay is itself a security property. The catch is availability: a client that rejects samples with large $\delta$ can be starved, and one that doesn't can be pulled by up to $\delta/2$.
 
@@ -392,4 +392,5 @@ Open problems:
 - [[Cryptography]] — Signatures, MACs and AEAD used by NTS and Roughtime.
 - [[Broadcast Authentication and Delayed Key Disclosure]] — How OSNMA's TESLA key chain works, its 15 s time requirement, and the 2025 to 2026 attacks that manipulate receiver time.
 - [[Signal-Level GNSS Authentication]] — Galileo SAS and GPS Chimera authenticate the ranging signal itself; why delayed replay still needs a trusted local clock.
+- [[Distance Bounding and Secure Ranging]] — The two-way ranging version of the delay-attack bound: relays can only make a device look farther away.
 - [[DNS]] — DNS hijacks as a way onto the path, and DNSSEC as a consumer of time.
