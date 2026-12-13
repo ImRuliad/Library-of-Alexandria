@@ -33,7 +33,7 @@ sources:
   - https://docs.cockroachlabs.com/docs/v24.3/operational-faqs.md
   - https://web.mit.edu/Kerberos/www/krb5-current/doc/admin/conf_files/krb5_conf.html
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -283,10 +283,10 @@ GNSS signals arrive far below the noise floor, so a cheap transmitter can drown 
 |---|---|---|
 | Jamming | Loss of lock | Holdover (rubidium keeps hundreds of ns per day; see [[PTP in Practice]]), alternate constellations or terrestrial time |
 | Spoofing (forged data) | Lock, plausible but false time | Navigation-message authentication (OSNMA), cross-checks against holdover and network time |
-| Meaconing (replay with delay) | Lock, real signals, delayed | Hard; signal-level authentication and comparing independent references |
+| Meaconing (replay with delay) | Lock, real signals, delayed | Hard: real signals pass even [[Signal-Level GNSS Authentication|signal-level authentication]], so compare against independent clocks and references |
 | Constellation fault | Lock, wrong data from the system itself | Validity checks on broadcast parameters; the 2016 receivers that honored the UTC data's fit interval were unaffected ([GPS.gov](https://www.GPS.gov/systems/gps/performance/2016-UTC-offset-anomaly-impact.pdf)) |
 
-**OSNMA** (Galileo Open Service Navigation Message Authentication), operational since 24 July 2025, puts cryptographic data in previously reserved bits of the E1-B I/NAV message, so receivers can verify ephemeris and timing parameters with public keys from the GNSS Service Centre. The data is protected with TESLA, a MAC whose key is disclosed one 30 s subframe later, which is why an OSNMA receiver needs its own clock within 15 s of Galileo time (see [[Broadcast Authentication and Delayed Key Disclosure]]). It authenticates **navigation data, not the ranging signal**; pseudorange-level protection is the job of a planned Signal Authentication Service ([EUSPA](https://www.euspa.europa.eu/galileo-osnma)). So OSNMA stops an attacker from inventing data, but a sophisticated replay that delays real signals is a separate problem.
+**OSNMA** (Galileo Open Service Navigation Message Authentication), operational since 24 July 2025, puts cryptographic data in previously reserved bits of the E1-B I/NAV message, so receivers can verify ephemeris and timing parameters with public keys from the GNSS Service Centre. The data is protected with TESLA, a MAC whose key is disclosed one 30 s subframe later, which is why an OSNMA receiver needs its own clock within 15 s of Galileo time (see [[Broadcast Authentication and Delayed Key Disclosure]]). It authenticates **navigation data, not the ranging signal**; pseudorange-level protection is the job of a planned Signal Authentication Service ([EUSPA](https://www.euspa.europa.eu/galileo-osnma)), which gave its first authenticated position fix under spoofing in September 2026 (see [[Signal-Level GNSS Authentication]]). So OSNMA stops an attacker from inventing data, but a sophisticated replay that delays real signals is a separate problem.
 
 #### **Resilient Timing Architecture**
 DHS's Resilient PNT Conformance Framework gives a vocabulary for how a timing system degrades under attack ([DHS, 2020](https://dhs.gov/sites/default/files/publications/2020_12_resilient_pnt_conformance_framework.pdf)):
@@ -391,4 +391,5 @@ Open problems:
 - [[Confidential Computing]] — Guests that can't trust the host's clock.
 - [[Cryptography]] — Signatures, MACs and AEAD used by NTS and Roughtime.
 - [[Broadcast Authentication and Delayed Key Disclosure]] — How OSNMA's TESLA key chain works, its 15 s time requirement, and the 2025 to 2026 attacks that manipulate receiver time.
+- [[Signal-Level GNSS Authentication]] — Galileo SAS and GPS Chimera authenticate the ranging signal itself; why delayed replay still needs a trusted local clock.
 - [[DNS]] — DNS hijacks as a way onto the path, and DNSSEC as a consumer of time.

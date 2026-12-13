@@ -41,7 +41,7 @@ sources:
   - https://datatracker.ietf.org/doc/draft-moskowitz-rfc4082-update/
   - https://www.gps.gov/sites/default/files/2026-04/Lawrence%20CGSIC%20Apr%202026%20FAA%20Navigation%20Programs_Final.pdf
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -275,7 +275,7 @@ In [[Network Coding for Data Availability|random linear network coding]], relays
 
 ### Delayed Disclosure at the Signal Level
 
-OSNMA authenticates the *data*, not the ranging signal, so a replay of real signals with a delay (meaconing) is out of its scope (see [[Securing Time]]). Galileo's planned **Signal Authentication Service (SAS)** applies delayed disclosure to the signal itself: parts of the E6-C ranging code are encrypted, the receiver records short snapshots, and keys derived from later OSNMA TESLA keys let it decrypt a replica afterwards and correlate it with what it recorded. A 2026 simulation study of this record-and-verify design reports authentication latency averaging 45.1 s (30.2 to 60.0 s) and notes that SAS is still under development ([Wang et al., GalSAS-SDR-SIM](https://arxiv.org/pdf/2608.01901)); EUSPA says SAS will complement OSNMA "in the short term" without giving a date ([EUSPA, 2026](https://www.euspa.europa.eu/newsroom-events/news/galileo-osnma-day-2026)).
+OSNMA authenticates the *data*, not the ranging signal, so a replay of real signals with a delay (meaconing) is out of its scope (see [[Securing Time]]). Galileo's planned **Signal Authentication Service (SAS)** applies delayed disclosure to the signal itself: parts of the E6-C ranging code are encrypted, the receiver records short snapshots, and keys derived from later OSNMA TESLA keys let it decrypt a replica afterwards and correlate it with what it recorded. A 2026 simulation study of this record-and-verify design reports authentication latency averaging 45.1 s (30.2 to 60.0 s) and notes that SAS is still under development ([Wang et al., GalSAS-SDR-SIM](https://arxiv.org/pdf/2608.01901)); EUSPA said in February 2026 that SAS will complement OSNMA "in the short term" ([EUSPA, 2026](https://www.euspa.europa.eu/newsroom-events/news/galileo-osnma-day-2026)); five satellites gave the first civil authenticated position fix under spoofing on 16 September 2026, with the service declaration planned for 2027. Signal authentication proves who generated the chips, not when they arrived, so a delayed replay of authentic signals still passes it. The design, Chimera, the attacks and the field results are in [[Signal-Level GNSS Authentication]].
 
 ### The Options Side by Side
 
@@ -319,7 +319,7 @@ Sources: [Perrig et al. 2000](https://people.eecs.berkeley.edu/%7Etygar/papers/E
 Open problems:
 
 - **The time circularity.** A GNSS receiver that authenticates GNSS with TESLA cannot take its time bound from GNSS. It needs an independent clock (RTC with bounded drift, authenticated network time) and must stop authenticating when that clock's bound is no longer valid ([Anderson et al.](https://arxiv.org/abs/2407.13386)). Many devices use GNSS precisely because they have no other good time source.
-- **Data authentication is not signal authentication.** OSNMA and the SBAS design authenticate what is said, not when it was received; delay and replay attacks need signal-level measures like SAS, which is not yet in service.
+- **Data authentication is not signal authentication.** OSNMA and the SBAS design authenticate what is said, not when it was received. Forged ranging signals need signal-level measures like SAS, which is not yet in service, and delayed replays of real signals need a trusted clock or antenna checks on top of that (see [[Signal-Level GNSS Authentication]]).
 - **Cold start.** A receiver with no trusted time and no current chain state must wait for a signed root key and a few subframes before anything authenticates; time to first authenticated fix in cities is still minutes ([Galan et al.](https://arxiv.org/pdf/2403.14739)).
 - **Buffer exhaustion.** Receivers must hold unverified data, so flooding remains a cheap attack; defenses (group MACs, per-packet key disclosure, random CDM sampling) trade bandwidth or delay for resilience.
 - **Post-quantum anchors.** The hash chain survives quantum computers; the one signature on its root does not, and PQ signatures do not fit the bandwidth of existing broadcast formats.
@@ -366,6 +366,7 @@ Open problems:
 *Time is the dependency, coded gossip is the newest consumer, and the post-quantum notes explain why a hash-and-MAC scheme is attractive again.*
 
 - [[Securing Time]]: GNSS jamming and spoofing, OSNMA's place among timing defenses, and NTS for the network time TESLA receivers need.
+- [[Signal-Level GNSS Authentication]]: Galileo SAS and GPS Chimera, delayed disclosure applied to spreading-code chips, and the replay attacks it cannot stop.
 - [[Clock Synchronization]]: offsets, error bounds and the "maximum lag" that the safety check consumes.
 - [[Time and Clocks]]: other systems that turn a clock error bound into a correctness rule.
 - [[Post-Quantum Homomorphic Authentication]]: DART's delayed random checksums in detail, as the post-quantum option for recoded packets.
