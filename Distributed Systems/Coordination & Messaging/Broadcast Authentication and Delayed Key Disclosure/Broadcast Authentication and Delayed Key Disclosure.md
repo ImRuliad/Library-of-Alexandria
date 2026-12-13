@@ -283,7 +283,7 @@ OSNMA authenticates the *data*, not the ranging signal, so a replay of real sign
 |---|---|---|---|---|---|---|
 | Signature on every packet | One signature (64 B classical, kilobytes PQ) | Immediately | Full | Yes | No | Only with PQ signatures |
 | Amortized stream signing (EMSS) | 20 to 50 B of hash links, a signature every 100 to 1,000 packets | When a signature packet arrives | Good with redundant links | Yes | No | If the signature is |
-| Hash-based few-time signatures (BiBa, HORS; see [[Hash-Based One-Time and Few-Time Signatures|hash-based signatures]]) | Large public keys (about 10 KB for HORS) with signatures of a few hundred bytes, fast to make and check | Immediately | Full | Yes | No | Yes |
+| Hash-based few-time signatures (BiBa, HORS; see [[Hash-Based One-Time and Few-Time Signatures]]) | Large public keys (about 10 KB for HORS) with signatures of a few hundred bytes, fast to make and check | Immediately | Full | Yes | No | Yes |
 | Group MAC | One MAC | Immediately | Full | No | No | Yes |
 | TESLA / μTESLA | One MAC plus one key (OSNMA: 40-bit tags, 128-bit key per 30 s) | After key disclosure ($d$ intervals) | Full | No | Yes, loose | Chain and MACs yes; anchor signature no |
 | DART delayed checksums | Periodic checksum packets | After the checksum | Full | No | Yes, loose | Yes if the checksum signature is |
