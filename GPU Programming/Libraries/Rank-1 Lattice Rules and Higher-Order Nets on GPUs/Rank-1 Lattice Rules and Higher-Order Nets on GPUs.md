@@ -29,7 +29,7 @@ sources:
   - https://docs.nvidia.com/cuda/curand/host-api-overview.html
   - https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -292,7 +292,7 @@ __device__ uint64_t net_point(const uint64_t* __restrict__ C, int j, uint32_t k)
 | **QMCToolsCL** | `lat_gen_natural`, `lat_gen_gray`, `lat_shift_mod_1`, `dnb2_interlace`, `dnb2_nested_uniform_scramble`, `fft_bro_1d_radix2`, `fwht_1d_radix2` | Routines "written as OpenCL kernels" via PyOpenCL, with C translations | Docs give no GPU timings ([QMCToolsCL](https://qmcsoftware.org/QMCToolsCL/)) |
 | **cuRAND / rocRAND** | Sobol' only (four variants each) | — | No lattices, Halton or higher-order nets ([cuRAND 13.4](https://docs.nvidia.com/cuda/curand/host-api-overview.html), [rocRAND](https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html)) |
 
-**Measured numbers.** On the Genz test suite in 5–10 dimensions, the GPU `qmc` typically finished in about 1 s against 30–80 s on CPUs. On loop integrals the picture is mixed: elliptic 2-loop 9 s on GPU vs 33 s on CPU vs 104 s for VEGAS; a 6-loop bubble 279 s GPU vs 200 s CPU, where overhead dominates ([Borowka et al.](https://arxiv.org/pdf/1811.11720)). With Korobov weight 3 the 3-loop form factor converged near $n^{-2}$, reaching $10^{-14}$ relative precision at $n \approx 10^9$; the theoretically expected $n^{-3}$ did not appear by $10^8$. Disteval later cut times by 3–5× at high accuracy on GPUs, except for the overhead-bound cases, and was once slower (0.6×) because of "an unlucky lattice", the failure mode [[Median Lattice Rules and Random Generating Vectors|median lattice rules]] target ([Heinrich et al.](https://arxiv.org/pdf/2305.19768)).
+**Measured numbers.** On the Genz test suite in 5–10 dimensions, the GPU `qmc` typically finished in about 1 s against 30–80 s on CPUs. On loop integrals the picture is mixed: elliptic 2-loop 9 s on GPU vs 33 s on CPU vs 104 s for [[VEGAS and Adaptive Monte Carlo Integration on GPUs|VEGAS]]; a 6-loop bubble 279 s GPU vs 200 s CPU, where overhead dominates ([Borowka et al.](https://arxiv.org/pdf/1811.11720)). With Korobov weight 3 the 3-loop form factor converged near $n^{-2}$, reaching $10^{-14}$ relative precision at $n \approx 10^9$; the theoretically expected $n^{-3}$ did not appear by $10^8$. Disteval later cut times by 3–5× at high accuracy on GPUs, except for the overhead-bound cases, and was once slower (0.6×) because of "an unlucky lattice", the failure mode [[Median Lattice Rules and Random Generating Vectors|median lattice rules]] target ([Heinrich et al.](https://arxiv.org/pdf/2305.19768)).
 
 ## ***Where It Is Now***
 ---

@@ -37,7 +37,7 @@ sources:
   - https://rocm.docs.amd.com/projects/rocRAND/en/latest/conceptual/programmers-guide.html
   - https://forums.developer.nvidia.com/t/early-cuda-port-of-our-sota-sobol-generator-already-beats-curanddx-2-3x-on-a-tesla-t4/384620
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -475,3 +475,4 @@ Open problems:
 - [[ROCm and HIP]] — rocRAND's Sobol' generators on AMD GPUs.
 - [[Fast Kernel Methods on Lattices and Digital Nets]] — Gaussian processes and Bayesian cubature on lattices and digital nets in $O(n \log n)$.
 - [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — Single-sequence error bars from Gaussian processes, compared with replicate-based RQMC intervals.
+- [[VEGAS and Adaptive Monte Carlo Integration on GPUs]] — The adaptive alternative: importance-sampling grids and stratification for peaked integrands.

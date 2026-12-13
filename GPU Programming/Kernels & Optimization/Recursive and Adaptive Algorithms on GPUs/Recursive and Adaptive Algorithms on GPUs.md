@@ -38,7 +38,7 @@ sources:
   - https://forums.developer.nvidia.com/t/maximum-stack-size/286444
   - https://docs.nvidia.com/cuda/archive/11.8.0/cuda-runtime-api/group__CUDART__DEVICE.html
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -340,7 +340,7 @@ PAGANI (Sakiotis et al., SC 2021) is a clean example of breadth-first adaptivity
 4. Split every remaining region in two along its chosen axis, roughly doubling the list.
 5. Repeat until the global error target is met, or return the best estimate flagged as not converged when memory is exhausted.
 
-Compared with sequential Cuhre, which refines only the single worst region per iteration, PAGANI expands the whole width of the tree each step and checks global accuracy every iteration. On a V100 against a Xeon Gold 6130 it was "as little as 15 times faster" at 3-6 digits of precision, with speedups "in the order of thousands" at higher precision; for simple or low-dimensional integrands the GPU overhead can outweigh the gain ([PAGANI](https://arxiv.org/pdf/2104.06494)). [[Quasi-Monte Carlo on GPUs]] covers the non-adaptive alternative.
+Compared with sequential Cuhre, which refines only the single worst region per iteration, PAGANI expands the whole width of the tree each step and checks global accuracy every iteration. On a V100 against a Xeon Gold 6130 it was "as little as 15 times faster" at 3-6 digits of precision, with speedups "in the order of thousands" at higher precision; for simple or low-dimensional integrands the GPU overhead can outweigh the gain ([PAGANI](https://arxiv.org/pdf/2104.06494)). [[Quasi-Monte Carlo on GPUs]] covers the non-adaptive alternative, and [[VEGAS and Adaptive Monte Carlo Integration on GPUs]] the adaptive Monte Carlo one.
 
 ### Case Study - Adaptive Mesh Refinement
 
@@ -464,6 +464,7 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Approximate Nearest Neighbor Search on GPUs]] — Graph and tree searches with per-query traversal.
 - [[Graph Analytics on GPUs]] — Frontier-based breadth-first expansion at scale.
 - [[Quasi-Monte Carlo on GPUs]] — Non-adaptive integration, the alternative to PAGANI-style refinement.
+- [[VEGAS and Adaptive Monte Carlo Integration on GPUs]] — Adaptive Monte Carlo integration, the stochastic counterpart to PAGANI.
 - [[Algebraic Multigrid on GPUs]] — Hierarchies of grids built on the GPU, the solver cousin of AMR.
 - [[Debugging with compute-sanitizer and cuda-gdb]] — Finding stack overflows and out-of-bounds stack pushes.
 - [[ROCm and HIP]] — Per-warp call stacks on AMD and no device-side launch.

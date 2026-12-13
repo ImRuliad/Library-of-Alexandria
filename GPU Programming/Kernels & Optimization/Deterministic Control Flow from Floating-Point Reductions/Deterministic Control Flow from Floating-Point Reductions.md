@@ -29,7 +29,7 @@ sources:
   - https://nvidia.github.io/cccl/unstable/cub/determinism.html
   - https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -384,7 +384,7 @@ Open problems:
 - [[Krylov Solvers on GPUs]] — Stopping tests, breakdown checks and atomic dot products.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Refinement loops that stop on a residual.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Adaptive integration and mesh refinement decided by error estimates.
-- [[VEGAS and Adaptive Monte Carlo Integration on GPUs]] — Adaptive grids driven by per-iteration variance estimates (planned).
+- [[VEGAS and Adaptive Monte Carlo Integration on GPUs]] — Adaptive grids driven by per-iteration variance estimates.
 - [[Bayesian Cubature and Probabilistic Error Bars for QMC]] — Stopping rules on error bars.
 - [[Batched Small-Matrix Linear Algebra]] — Many small solves where rare flips become routine.
 - [[Top-k and Sampling Kernels]] — Tie-breaking and reproducible selection.
