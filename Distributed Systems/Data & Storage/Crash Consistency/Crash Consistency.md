@@ -368,7 +368,7 @@ Open problems:
 - [[Buffered vs Direct IO in Databases]] — Why untorn writes work for direct I/O but not yet for buffered databases like PostgreSQL.
 - [[Persistent Memory Crash Consistency]] — The byte-addressable version: flushes and fences instead of fsync, PM file systems, and the PoWER and Chipmunk work.
 - [[Zonal Isolation and Cell-Based Architecture]] — Separate power domains so replicas don't fail together.
-- [[Durability Modeling]] — Planned: correlated failures and what they do to durability.
+- [[Durability Modeling]] — Correlated failures, power outages and copysets, and what they do to durability.
 - [[File Systems]] — Journaling, fsck and the OS side of crash consistency.
 - [[Copy-on-Write File Systems]] — ZFS, Btrfs and bcachefs, and making fsync fast.
 - [[Flash and Log-Structured File Systems]] — Log-structured designs on flash.

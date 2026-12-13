@@ -163,7 +163,7 @@ $$
 
 Two more matter in practice: **encode/decode CPU** (vector instructions made this mostly cheap; HDFS uses Intel ISA-L with AVX and AVX2, per the [Hadoop docs](https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HDFSErasureCoding)) and **sub-packetization**, how many sub-pieces each fragment is cut into, which the repair-efficient codes below need and which makes disk reads less sequential.
 
-Durability ties them together: data is lost only if more than $m$ fragments of one stripe are lost before repair finishes, so faster repair shrinks the window for the extra losses. [[Object Storage]] works the binomial loss probability through for replicas, RS (6, 3) and RS (10, 4).
+Durability ties them together: data is lost only if more than $m$ fragments of one stripe are lost before repair finishes, so faster repair shrinks the window for the extra losses ([[Durability Modeling]] works through MTTDL, repair windows and correlated bursts). [[Object Storage]] works the binomial loss probability through for replicas, RS (6, 3) and RS (10, 4).
 
 ### The Repair Bandwidth Bound
 
@@ -412,7 +412,7 @@ $$
 
 Open problems:
 
-- **Correlated failures.** Durability math assumes independent fragment losses; real losses cluster by rack, power domain, firmware batch and software rollout. Wider stripes make this worse, and Google's FAST 2023 paper was largely about which unavailable stripes a code actually recovers ([Kadekodi et al.](https://www.usenix.org/system/files/fast23-kadekodi.pdf); [[Failure Models]]).
+- **Correlated failures.** Durability math assumes independent fragment losses ([[Durability Modeling]]); real losses cluster by rack, power domain, firmware batch and software rollout. Wider stripes make this worse, and Google's FAST 2023 paper was largely about which unavailable stripes a code actually recovers ([Kadekodi et al.](https://www.usenix.org/system/files/fast23-kadekodi.pdf); [[Failure Models]]).
 - **Repair versus disks.** Bandwidth-optimal codes read many small sub-chunks, which hurts hard drives; I/O-optimal codes (LESS) and sub-packetization control (WiseCode) are 2026's answers, and none is yet a default anywhere.
 - **Coded data that changes.** Block and file workloads need small in-place updates; Ceph's FastEC narrows the gap to replication but its own numbers show about half of replica performance on mixed I/O.
 - **Silent corruption.** A fragment that is wrong rather than missing poisons decoding unless caught by checksums first, and decoding itself runs on CPUs that can miscompute ([[Silent Data Corruption]]).
@@ -464,6 +464,7 @@ Open problems:
 - [[Anti-Entropy and Repair]] — Scrubbing and rebuilding lost fragments in the background.
 - [[Silent Data Corruption]] — Why fragments need checksums before decoding can trust them.
 - [[Failure Models]] — Independent vs correlated failures behind durability claims.
+- [[Durability Modeling]] — MTTDL, Markov models, copysets and what published nines mean for coded and replicated data.
 - [[Gray and Fail-Slow Failures]] — Slow disks that turn reads into degraded reads.
 - [[Raft]] — The log that CRaft codes.
 - [[Scaling Replicated State Machines]] — Coded log entries as one way to cut leader bandwidth, including Rafture (2026).

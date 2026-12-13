@@ -171,7 +171,7 @@ $$
 P(\text{data loss}) = \sum_{i = m+1}^{n} \binom{n}{i} p^{i} (1 - p)^{n - i}
 $$
 
-*In words:* data is lost only when more fragments fail than the code can absorb. *Worked example* with $p = 0.01$ (a deliberately pessimistic toy number): three replicas lose data with probability $p^3 = 1.0 \times 10^{-6}$; RS (6, 3) with $n = 9$ gives about $1.2 \times 10^{-6}$ at half the storage; RS (10, 4) with $n = 14$ gives about $1.9 \times 10^{-7}$, five times safer than three replicas at under half the storage. Real systems also have to worry about correlated failures (a rack, a zone, a bad firmware batch), which is why fragments are spread across failure domains and why repair speed matters as much as the code ([[Failure Models]]).
+*In words:* data is lost only when more fragments fail than the code can absorb. *Worked example* with $p = 0.01$ (a deliberately pessimistic toy number): three replicas lose data with probability $p^3 = 1.0 \times 10^{-6}$; RS (6, 3) with $n = 9$ gives about $1.2 \times 10^{-6}$ at half the storage; RS (10, 4) with $n = 14$ gives about $1.9 \times 10^{-7}$, five times safer than three replicas at under half the storage. Real systems also have to worry about correlated failures (a rack, a zone, a bad firmware batch), which is why fragments are spread across failure domains and why repair speed matters as much as the code ([[Failure Models]]; [[Durability Modeling]] for MTTDL, correlated bursts and how the 11 nines are derived).
 
 The catch is the last column of the table. Rebuilding one lost fragment of an RS (12, 4) stripe reads 12 fragments over the network, which is the cost Azure's Local Reconstruction Codes were designed to cut (see [[#Erasure Coding in Production|Erasure Coding in Production]], and [[Erasure Coding]] for the other repair-efficient codes).
 
@@ -525,6 +525,7 @@ Open problems worth tracking:
 - [[Consistency Models]] — What S3's read-after-write and conditional writes guarantee.
 - [[CAP and PACELC]] — Azure's and S3's claims of strong consistency with high availability.
 - [[Failure Models]] — Independent vs correlated failures behind durability math.
+- [[Durability Modeling]] — How durability numbers like 11 nines are computed, and what they leave out.
 - [[Leases and Fencing]] — Epochs and fencing tokens built on conditional writes.
 - [[Coordination Services]] — What compare-and-swap on S3 can replace, and what it can't.
 - [[Paxos]] — Consensus behind sequencers like Neon's safekeepers.

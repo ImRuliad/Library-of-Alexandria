@@ -341,4 +341,5 @@ Open problems worth tracking:
 - [[Hybrid Fault Models]] — Counting crash, Byzantine and alive-but-corrupt faults separately: $3f + 2c + 1$, UpRight, XFT and the 2026 fast-finality bounds.
 - [[Health Checking and Capacity Floors]] — Health checks as practical failure detectors, and floors for when they are wrong.
 - [[Synchronous Datacenter Replication]] — Research systems that build replication on the synchronous model inside a data center, and what they do when the bound breaks.
+- [[Durability Modeling]] — Independent vs correlated failures turned into storage loss probabilities: MTTDL, failure bursts and copysets.
 - [[Crash Consistency]] — Amnesia in practice: nodes that restart having lost unsynced votes or log entries, and protocol-aware recovery.

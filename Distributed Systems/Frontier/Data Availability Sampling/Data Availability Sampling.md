@@ -405,4 +405,5 @@ Open problems:
 - [[Object Storage]]: the centralized counterpart of Walrus's coded blob store.
 - [[Proofs of Storage and Retrievability]]: PDP, PoR, Filecoin PoRep and PoSt, and why storage challenges usually lean on timing.
 - [[Fair Ordering]]: mempool design, which decides how many blobs nodes already hold.
-- Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]], [[Durability Modeling]].
+- [[Durability Modeling]] — How storage systems turn redundancy and repair into a durability number, the non-adversarial counterpart of availability sampling.
+- Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]].

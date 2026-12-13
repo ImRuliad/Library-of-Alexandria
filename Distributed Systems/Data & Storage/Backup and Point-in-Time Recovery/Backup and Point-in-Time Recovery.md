@@ -450,4 +450,4 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — Making restore tests routine.
 - [[Multi-Region Active-Active and Region Failover]] — Planned: surviving region loss without a restore.
 - [[Region Recovery and Dependency Cycles]] — Planned: cold-starting a region, where restores sit on the critical path.
-- [[Durability Modeling]] — Planned: what durability numbers mean, and what they leave out.
+- [[Durability Modeling]] — What durability numbers mean, and the bug, deletion and operator risks they leave to backups.

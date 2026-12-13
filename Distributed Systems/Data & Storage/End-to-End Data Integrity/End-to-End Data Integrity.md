@@ -420,7 +420,7 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Simulated corruption, and the bit-flip granularity lesson from TigerBeetle.
 - [[4. Master Operation]] — GFS re-replication, the repair path after a checksum mismatch.
 - [[Crash Consistency]] — fsync semantics, torn writes, protocol-aware recovery and crash testing: the ordering half of storage correctness.
-- [[Durability Modeling]] — Planned: how scrub intervals and repair windows set durability.
+- [[Durability Modeling]] — How scrub intervals and repair windows set durability; latent sector errors and rebuild risk.
 - [[SSD Interference and Data Placement]] — SSD garbage collection, write amplification and FDP placement on drives shared by many tenants.
 - [[Block-Layer Data Protection]] — T10 PI and NVMe guard formats in depth, Linux's integrity layer, io_uring PI and file-system-generated PI.
 - [[Proofs of Storage and Retrievability]] — Spot-check sampling and homomorphic tags for storage you don't control.
