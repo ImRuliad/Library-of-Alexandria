@@ -628,3 +628,4 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [[Transient Execution Attacks and Mitigations]] — The out-of-order, speculative hardware that does dynamic scheduling.
 - [[AI Accelerators]] — Statically scheduled, VLIW-like datapaths where compiler scheduling is everything.
 - [[High-Level Synthesis from Functional Languages]] — Scheduling for hardware: SDC formulations and loop pipelining where the compiler also chooses how many units to build.
+- [[Dynamically Scheduled HLS and Elastic Circuits]] — Hardware without a schedule: valid/ready circuits that fire when data arrives, the out-of-order answer to static HLS.

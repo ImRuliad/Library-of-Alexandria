@@ -44,7 +44,7 @@ sources:
   - https://www.ralfj.de/blog/2025/07/07/tree-borrows-paper.html
   - https://www.ralfj.de/blog/2025/12/22/miri.html
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-13
 ---
 
 ## Table Of Contents
@@ -672,3 +672,4 @@ Open problems:
 - [[Call Graph Construction]] — CHA, RTA, XTA and VTA, the cheaper rungs below points-to, and on-the-fly call graphs.
 - [[Reflection in Static Analysis]] — Reflection analysis runs inside points-to: string and meta-object flow.
 - [[Taint Analysis]] — Why taint needs aliases: FlowDroid's on-demand backward alias search and access-path limits.
+- [[Dynamically Scheduled HLS and Elastic Circuits]] — In hardware synthesis, an access alias analysis cannot clear needs a load-store queue that can dwarf the circuit.
