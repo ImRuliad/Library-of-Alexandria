@@ -392,6 +392,7 @@ Open problems:
 - [[Accountability and BFT Forensics]]: signed, hash-linked evidence when replicas misbehave.
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: how the root itself gets agreed.
 - [[Post-Quantum Homomorphic Authentication]]: why hash-only constructions matter as elliptic-curve schemes age.
+- [[Hash-Based One-Time and Few-Time Signatures]]: Merkle trees of one-time keys as signatures (LMS, XMSS, SLH-DSA).
 - [[LSM Trees]] and [[Write-Ahead Logging]]: the append-only storage ideas QMDB borrows.
 - [[Time and Clocks]]: the clocks a three-party freshness window relies on.
 - [[Integrity Measurement and IPE]] (Operating Systems): dm-verity and fs-verity, Merkle trees over disk blocks.

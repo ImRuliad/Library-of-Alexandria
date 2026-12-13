@@ -385,6 +385,7 @@ $$\text{max trees} = (\log_2 \text{capacity} + 1)(\text{work delay} + 1) + 1 \qq
 - [[Network Coding for Data Availability]] and [[Data Availability Sampling]]: coded broadcast of large objects; the witness-availability problem folding creates.
 - [[Erasure Coding]] and [[Erasure Code Commitments]]: the Reed-Solomon codes that FRI and WHIR test.
 - [[Authenticated Data Structures]]: Merkle commitments inside hash-based proofs.
+- [[Hash-Based One-Time and Few-Time Signatures]]: how the leanXMSS and leanSPHINCS signatures being proved are built.
 - [[Post-Quantum Homomorphic Authentication]]: proofs folded hop by hop along a network-coding path.
 - [[Accountability and BFT Forensics]]: why exact participation bitfields matter.
 - [[Collective Communication]] and [[In-Network Computing]]: reduction trees in datacenters.

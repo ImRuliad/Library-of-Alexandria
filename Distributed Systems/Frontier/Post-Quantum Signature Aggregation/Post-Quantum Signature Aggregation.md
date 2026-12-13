@@ -132,11 +132,11 @@ Lie and Marsh's comparison concludes that no current post-quantum scheme matches
 
 ### Hash-Based One-Time and Few-Time Signatures
 
-Hash-based signatures assume only that a hash function is hard to invert and to collide, which is why they are the conservative post-quantum choice.
+Hash-based signatures assume only that a hash function is hard to invert and to collide, which is why they are the conservative post-quantum choice. This is the short version for validators; [[Hash-Based One-Time and Few-Time Signatures]] covers the whole family (Lamport, HORS, FORS, LMS, SLH-DSA) and how stateful keys are managed.
 
 - **Hash chains (Winternitz).** The secret key is a set of random starting values. Hashing each one $2^w - 1$ times gives the chain ends, which form the one-time public key. To sign, the message digest is split into $v$ digits $x_1, \dots, x_v$ in base $2^w$, and the signer reveals each chain at position $x_i$. The verifier hashes each revealed value the remaining $2^w - 1 - x_i$ times and checks that it lands on the chain end.
 - **Why an encoding is needed.** Anyone who sees position $x_i$ can hash forward to $x_i + 1$, so a forger could sign any message whose digits are all at least as large. The fix is an *incomparable encoding*: no valid codeword may dominate another digit by digit. Classic Winternitz appends a checksum; the *target-sum* variant instead requires that the digits add up to a fixed $T$, and the signer retries with fresh randomness until they do ([eprint 2025/055](https://eprint.iacr.org/2025/055)).
-- **Merkle tree (XMSS).** A one-time key can sign once. XMSS generates $2^h$ one-time keys, puts their public keys at the leaves of a Merkle tree, and publishes the root as the long-term public key. A signature is the one-time signature plus the leaf's authentication path. Merkle proposed both one-time signatures and hash trees in 1979, and Buchmann, Dahmen and Hülsing proposed XMSS in 2011 ([RFC 8391](https://rfc-editor.org/rfc/rfc8391.html), May 2018). (The same tree structure is the subject of [[Authenticated Data Structures]].)
+- **Merkle tree (XMSS).** A one-time key can sign once. XMSS generates $2^h$ one-time keys, puts their public keys at the leaves of a Merkle tree, and publishes the root as the long-term public key. A signature is the one-time signature plus the leaf's authentication path. Lamport described the first one-time signature in an October 1979 SRI report and Merkle proposed hash trees in the same period ([Lamport](https://www.microsoft.com/en-us/research/publication/constructing-digital-signatures-one-way-function/)), and Buchmann, Dahmen and Hülsing proposed XMSS in 2011 ([RFC 8391](https://rfc-editor.org/rfc/rfc8391.html), May 2018). (The same tree structure is the subject of [[Authenticated Data Structures]].)
 - **Stateless variants (SPHINCS+, SLH-DSA).** Replace "use leaf $i$ at step $i$" with "pick a pseudorandom leaf in a huge hypertree", so no state is kept, at the price of much larger signatures.
 
 ### Synchronized Signatures and Why Statefulness Fits Validators
@@ -398,4 +398,5 @@ The cost is less stake behind finality until stake consolidates: the note estima
 - [[Post-Quantum Homomorphic Authentication]]: the same hashes-versus-lattices choice for network coding.
 - [[Erasure Code Commitments]] and [[Data Availability Sampling]]: the post-quantum data-availability side, also proved in leanVM.
 - [[Authenticated Data Structures]]: Merkle trees, the backbone of XMSS.
+- [[Hash-Based One-Time and Few-Time Signatures]]: the hash-based signature family in full, SLH-DSA and its limited-use sets, and state management for stateful keys.
 - [[Verifiable Delay Functions and Randomness Beacons]] and [[Secret Leader Election]]: the lotteries that pick aggregators and proposers.
