@@ -42,7 +42,7 @@ sources:
   - https://arxiv.org/pdf/2607.07632
   - https://www.vldb.org/2026/Workshops/VLDB-Workshops-2026/ADMS/ADMS26_2.pdf
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -424,3 +424,4 @@ The 2026 releases also replaced Jitify with cuDF's own **RTCX** runtime-compilat
 - [[JIT Compilation]], [[LLVM]], [[MLIR]], [[Linking and LTO]], [[Tiering Policies and Warm-up]], [[GPU Kernel Compilers]], [[LLM-Written Kernels]] — The general compiler background in the Compilers area.
 - [[Distributed SQL]] — The CPU-side query engines whose plans get compiled.
 - [[Group-By Aggregation Kernels on GPUs]] — Shared-memory pre-aggregation and the other group-by kernels a compiled pipeline ends in.
+- [[Chemical Kinetics Code Generation for GPUs]] — The same specialize-then-compile idea applied to chemistry mechanisms.

@@ -250,7 +250,7 @@ flowchart LR
 | Step size | One for the batch | One per instance | One per instance |
 | Waits for | The batch's hardest moment at every step | The slowest instance overall | The slowest instance in each warp |
 | State size limit | Large (vector ops) | Large | Small: registers per thread |
-| Writing new models | Any framework code | Any framework code | Needs a code generator or hand-written device code |
+| Writing new models | Any framework code | Any framework code | Needs a code generator (see [[Chemical Kinetics Code Generation for GPUs]]) or hand-written device code |
 
 Per-thread kernels pay for their speed in generality. DiffEqGPU's kernel path avoids heap allocation by keeping intermediate arrays on the stack, "which limits it to low-dimensional problems" ([DiffEqGPU](https://arxiv.org/pdf/2304.06835.pdf)); gradsolve uses fused kernels for state dimension $d \le 64$, and a kernel compiled at $d = 316$ "failed at launch" ([GRADSOLVE gradients](https://arxiv.org/pdf/2609.02876)); Modax reports `EnsembleGPUKernel` failing above $D = 16$ on a Van der Pol lattice ([Modax](https://arxiv.org/pdf/2609.35661)). See [[Register Pressure and Spilling]] and [[Occupancy and Latency Hiding]].
 

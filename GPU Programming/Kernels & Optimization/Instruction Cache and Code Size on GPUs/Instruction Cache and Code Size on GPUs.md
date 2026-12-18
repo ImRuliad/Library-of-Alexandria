@@ -34,7 +34,7 @@ sources:
   - https://github.com/pytorch/pytorch/pull/146265
   - https://arxiv.org/html/2501.01005v2
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -366,3 +366,4 @@ Open problems:
 - [[GPU Data Compression]] — nvCOMP and GPU-side LZ4/Zstd for data, the counterpart to fatbin compression.
 - [[Constant Memory and the Constant Caches]] — The other tenant of the GCC: `__constant__` data and kernel parameters.
 - [[CUDA Binary Compatibility and Fatbins]] — Which targets to ship, what the driver does when one is missing, and nvFatbin.
+- [[Chemical Kinetics Code Generation for GPUs]] — Mechanism-specific generated code, where symbolic Jacobians reach megabytes of source.

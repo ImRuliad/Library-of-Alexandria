@@ -374,6 +374,6 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos teams in Tines and TChem.
 - [[ROCm and HIP]] — Smaller LDS budgets on AMD.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP32 factors with FP64 correction.
-- [[Chemical Kinetics Code Generation for GPUs]] — Planned: generated rates, Jacobians and static-pivot LU.
+- [[Chemical Kinetics Code Generation for GPUs]] — Generated rates, Jacobians and static-pivot LU; all assume one cell per thread today.
 - [[Batched Sparse Direct Solvers on GPUs]] — Planned: cuDSS batches and generated LU.
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.
