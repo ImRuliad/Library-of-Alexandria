@@ -418,3 +418,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[AMD MI300A and APU Programming]] — The MI300A APU behind the rocSOLVER and MAGMA comparisons.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Stiff ODE batches that factor many tiny Jacobians per step (MAGMA batched LU in SUNDIALS, per-thread LU in Rosenbrock kernels).
 - [[Batched Stiff Chemistry Integration on GPUs]] — Chemistry Newton matrices: MAGMA batched LU in lockstep CVODE vs per-thread static-pivot sparse LU.
+- [[Block-per-Cell Implicit Integrators on GPUs]] — A whole stiff integrator per block, with the LU in shared memory, and how many cells fit per SM.

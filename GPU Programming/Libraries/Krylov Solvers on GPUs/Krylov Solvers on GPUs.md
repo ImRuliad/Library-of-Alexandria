@@ -497,3 +497,4 @@ Open problems:
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — How the colorings behind multicolor Gauss-Seidel and ILU are computed.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — How stopping tests turn reduction-order noise into different iteration counts, and how to keep blocks and ranks agreeing.
 - [[Batched Stiff Chemistry Integration on GPUs]] — Matrix-free GMRES vs batched direct and Ginkgo batched Krylov inside CVODE's Newton loop for chemistry.
+- [[Block-per-Cell Implicit Integrators on GPUs]] — Ginkgo's one-block-per-system batched Krylov design and its shared-memory vector priority.

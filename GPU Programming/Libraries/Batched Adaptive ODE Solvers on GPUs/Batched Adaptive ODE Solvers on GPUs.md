@@ -21,6 +21,7 @@ aliases:
 status: complete
 sources:
   - https://arxiv.org/pdf/2210.12375
+  - https://github.com/sandialabs/tines
   - https://torchode.readthedocs.io/en/latest/comparison/
   - https://arxiv.org/pdf/2304.06835.pdf
   - https://github.com/SciML/DiffEqGPU.jl
@@ -394,7 +395,7 @@ The per-instance continuous adjoint is the expensive corner. In torchode's CNF b
 **Open problems**
 
 - **Regrouping lanes.** Nobody has a cheap online way to keep similar instances in the same warp. Modax's sort is an oracle; a periodic compaction of unfinished instances (as [[Recursive and Adaptive Algorithms on GPUs|breadth-first adaptive codes]] do for regions) would break the "one thread owns one instance" simplicity ([Modax](https://arxiv.org/pdf/2609.35661)).
-- **Medium-size states.** Between $d \approx 64$ (register limit) and $d$ in the thousands (vector-op territory) neither model fits well; a warp- or block-per-instance design with shared-memory state is the obvious middle, which this run found no library offering ([GRADSOLVE gradients](https://arxiv.org/pdf/2609.02876), [[Thread Block Clusters and Distributed Shared Memory]]).
+- **Medium-size states.** Between $d \approx 64$ (register limit) and $d$ in the thousands (vector-op territory) neither model fits well; a warp- or block-per-instance design with shared-memory state is the obvious middle. Sandia's Tines offers it for stiff systems (a team-level Newton solver and TrBDF2 per problem, with Kokkos teams mapped to CUDA blocks), and Ginkgo's batched solvers do the linear solve one system per block, but general ODE-ensemble libraries do not ([Tines](https://github.com/sandialabs/tines), [GRADSOLVE gradients](https://arxiv.org/pdf/2609.02876), [[Block-per-Cell Implicit Integrators on GPUs]], [[Thread Block Clusters and Distributed Shared Memory]]).
 - **Newton loops in threads.** Rosenbrock avoids variable Newton iterations, but BDF's robustness on very stiff problems is why KROME-X ported it anyway, accepting divergence. Bounding Newton iteration counts without losing robustness is open ([DiffEqGPU](https://arxiv.org/pdf/2304.06835.pdf), [KROME-X](https://arxiv.org/pdf/2610.28917)).
 - **Precision.** DiffEqGPU's GPU runs use Float32 and its README says "Float32 is better on GPUs!"; Modax factors in FP32; gradsolve and KROME-X stay in FP64. Where FP32 stages plus FP64 accumulation is safe, and how it interacts with tight tolerances such as KROME-X's $\mathrm{atol} = 10^{-20}$, is case by case ([GitHub](https://github.com/SciML/DiffEqGPU.jl), [KROME-X](https://arxiv.org/pdf/2610.28917), [[Rounding-Error Analysis for GPU Kernels]]).
 - **GPU vs CPU agreement.** KROME-X's GPU and CPU final states agree only to $2$–$4\times10^{-3}$ on heterogeneous batches: different step sequences, all within tolerance, give different answers. Bitwise reproducibility across devices needs identical step decisions ([KROME-X](https://arxiv.org/pdf/2610.28917), [[Certified Floating-Point Decisions on GPUs]]).
@@ -454,3 +455,4 @@ The per-instance continuous adjoint is the expensive corner. In torchode's CNF b
 - [[Localizing Nondeterminism in GPU Runs]] — Planned: diffing accepted-step sequences between runs.
 - [[Batched Stiff Chemistry Integration on GPUs]] — Per-cell BDF vs lockstep CVODE in combustion and astrochemistry, layouts and batched solvers.
 - [[Discrete Adjoints and Gradient Replay for ODE Ensembles]] — Planned: replaying recorded meshes for exact gradients.
+- [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-instance stiff integrators with shared-memory Newton matrices.

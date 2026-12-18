@@ -42,7 +42,7 @@ sources:
   - https://developer.nvidia.com/blog/introducing-tile-based-programming-in-warp-1-5-0
   - https://developer.nvidia.com/blog/nvidia-cuda-13-5-brings-nvidia-vera-rubin-ga-support/
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -381,3 +381,4 @@ MathDx started header-only and is moving to **link-time optimization (LTO)** lib
 - [[Dense LU and Cholesky Factorization on GPUs]] — Large single factorizations with cuSOLVER and MAGMA, the host-side counterpart to cuSolverDx.
 - [[Tridiagonal and Banded Solvers on GPUs]] — cuSolverDx `GTSV_NO_PIVOT` next to cuSPARSE's tridiagonal routines and batched band LU.
 - [[CUDA Binary Compatibility and Fatbins]] — The fatbin and LTO-IR packaging that cuBLASDx and nvCOMPDx ship in.
+- [[Block-per-Cell Implicit Integrators on GPUs]] — Where block-level cuSolverDx LU fits inside a per-cell ODE integrator.
