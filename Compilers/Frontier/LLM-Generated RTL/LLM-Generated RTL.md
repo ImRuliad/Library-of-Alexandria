@@ -104,7 +104,7 @@ There is also little training data. Public Verilog is a tiny fraction of public 
 
 ### What RTL Is and Why It Is Not Software
 
-RTL describes a circuit as **registers** (flip-flops that update on a clock edge) and the **combinational logic** between them. A synthesis tool such as Yosys or Synopsys Design Compiler maps that description onto gates or FPGA lookup tables. Several Verilog rules trip up both beginners and models:
+RTL describes a circuit as **registers** (flip-flops that update on a clock edge) and the **combinational logic** between them. A synthesis tool such as Yosys or Synopsys Design Compiler maps that description onto gates or FPGA lookup tables (see [[Logic Synthesis with And-Inverter Graphs]] for how the open-source path does it). Several Verilog rules trip up both beginners and models:
 
 - **Blocking vs non-blocking assignment.** `=` inside a clocked block updates immediately; `<=` updates at the end of the time step. Using `=` for registers can make simulation and synthesized hardware disagree.
 - **Inferred latches.** A combinational `always @*` block that does not assign an output on every path makes the tool infer a latch, which is almost always a bug.
@@ -418,3 +418,4 @@ The only head-to-head read for this note is Liao, Adegbija and Lysecky (Aug 2024
 - [[RL Environments and Verifiers]] — Building the checker that a reward depends on.
 - [[Synthetic Data]] — Round-trip data generation.
 - [[Logic Equivalence Checking]] — How LEC engines work: SAT sweeping, k-induction, signal correspondence, and the open and commercial tools these benchmarks call.
+- [[Logic Synthesis with And-Inverter Graphs]] — What Yosys and ABC do to the RTL after it parses: AIG rewriting and LUT or cell mapping.

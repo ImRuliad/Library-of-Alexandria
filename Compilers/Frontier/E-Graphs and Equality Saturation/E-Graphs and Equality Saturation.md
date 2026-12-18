@@ -467,3 +467,4 @@ Open problems as of late 2026:
 - [[Instruction Scheduling]] — Ordering instructions for pipelines, including modulo scheduling.
 - [[Floating-Point Semantics]] — Herbie in context: accuracy-improving rewrites versus fast-math rewrites.
 - [[Floating-Point Error Analysis Tools]] — Herbie's rewriting in depth, its egglog backend, and eggshel's e-graph search for backward-error proofs.
+- [[Logic Synthesis with And-Inverter Graphs]] — ABC's structural choices as a bounded e-graph, and E-Syn's e-graph logic synthesis.

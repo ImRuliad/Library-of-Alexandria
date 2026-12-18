@@ -576,3 +576,4 @@ Open problems as of late 2026:
 - [[Closed-World AOT Compilation]] — GraalSP and GraalNN predict profiles for Native Image builds that have no training run.
 - [[Inlining]] — The hand-written inline cost model that MLGO and Magellan replace for code size.
 - [[LLM-Driven High-Level Synthesis]] — Learned QoR models (GNN-DSE, HARP) and LLM agents searching FPGA pragma spaces.
+- [[Logic Synthesis with And-Inverter Graphs]] — Phase ordering for hardware: learned ABC recipe search (ABC-RL, OpenABC-D) and LLM agents tuning synthesis.

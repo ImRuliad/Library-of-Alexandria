@@ -345,7 +345,7 @@ Every number above rests on a check, and the checks have known holes:
 | **Testbench integrity** | An agent editing the testbench or header to make it pass | HLS-Eval's agentic study verifies those files are unchanged after a run and saw no cheating ([arXiv 2609.09526](https://arxiv.org/pdf/2609.09526)); see [[Reward Hacking in Code Benchmarks]] |
 | **Hidden golden reference** | Hard-coding expected outputs | The Tsinghua agent never sees golden outputs and runs the original C as the oracle ([arXiv 2606.28409](https://arxiv.org/pdf/2606.28409)) |
 | **Co-simulation + device fit** | RTL that differs from the C, or does not fit the part | FPGA-GEN admits a design only after held-out co-simulation and Vivado synthesis on the same RTL; it still notes finite tests are not equivalence and "fit" excludes place and route ([arXiv 2611.25351](https://arxiv.org/html/2611.25351v1)) |
-| **HLS report numbers** | Speed and area claims | Reports are estimates. IBM checked HLS area against open-source ABC logic synthesis: correlation was strong for SHA256 (r = 0.992) but weak for PRESENT (r = 0.277) ([arXiv 2603.25719](https://arxiv.org/pdf/2603.25719)) |
+| **HLS report numbers** | Speed and area claims | Reports are estimates. IBM checked HLS area against open-source ABC [[Logic Synthesis with And-Inverter Graphs\|logic synthesis]]: correlation was strong for SHA256 (r = 0.992) but weak for PRESENT (r = 0.277) ([arXiv 2603.25719](https://arxiv.org/pdf/2603.25719)) |
 | **Mutation testing** | Tests too weak to notice bugs | In an agent-ported ML-KEM/ML-DSA accelerator, existing simulation tests killed only 76% of 399 netlist mutants, 53% in decapsulation ([arXiv 2611.25339](https://arxiv.org/html/2611.25339)) |
 | **LLM review + formal checks** | Flaws no test exercises | Whole-design LLM review found two verifier flaws in only 3 of 6 and 1 of 6 sessions; module-scoped review found all known flaws in 54 of 54; planted key-custody flaws were found by scoped review in 3 of 20 sessions, and by formal checks every time (same source) |
 
@@ -445,3 +445,4 @@ The FIPS-to-FPGA study ported RTL, not HLS, but its lesson carries over directly
 - [[LLM Evaluation and Benchmarks]] — pass@k and benchmark saturation in general.
 - [[RL for Reasoning]] — GRPO and verifier-based rewards, used by HLS-Seek.
 - [[Logic Equivalence Checking]] — Gate-level and sequential equivalence, and why C++-to-RTL needs transaction-level checking instead.
+- [[Logic Synthesis with And-Inverter Graphs]] — What ABC does to the RTL after HLS, and the AIG and LUT counts used as area yardsticks.

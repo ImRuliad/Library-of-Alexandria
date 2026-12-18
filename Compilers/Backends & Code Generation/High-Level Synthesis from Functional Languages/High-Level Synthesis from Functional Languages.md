@@ -570,3 +570,4 @@ Open problems named by the sources:
 - [[LLM-Driven High-Level Synthesis]] — LLMs and agents writing, converting and tuning C++ HLS code, and how their results are checked.
 - [[LLM-Generated RTL]] — LLMs skipping HLS and writing Verilog directly, and how that output is checked.
 - [[Logic Equivalence Checking]] — Proving generated or synthesized hardware equal to a reference design.
+- [[Logic Synthesis with And-Inverter Graphs]] — The gate-level optimization and LUT or cell mapping that runs after RTL generation.

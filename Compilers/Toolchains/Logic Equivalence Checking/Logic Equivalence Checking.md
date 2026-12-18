@@ -151,6 +151,8 @@ Engines don't work on Verilog or on cell netlists. They convert both sides into 
 
 AIGs are not canonical, unlike BDDs: one function has many AIGs. A **functionally reduced AIG (FRAIG)** adds the rule that no two nodes compute the same function. In a FRAIG built over both designs, two outputs are equivalent exactly when they land on the same node ([Mishchenko et al., FRAIGs](https://people.eecs.berkeley.edu/~alanmi/research/fraigs/index.htm)).
 
+The same IR is what synthesis optimizes in the first place: ABC's rewriting, refactoring and technology mapping are in [[Logic Synthesis with And-Inverter Graphs]].
+
 ### Combinational vs Sequential Equivalence
 
 **Combinational equivalence checking (CEC)** cuts the design at every flip-flop. Register outputs become free inputs and register inputs become outputs, so only the logic between registers is compared. This works only when the registers of the two designs correspond one to one, and it is sound but stricter than necessary: two designs can behave identically from reset while their logic differs in states that reset never reaches.
@@ -350,7 +352,7 @@ EQY makes this explicit. It reads the gold design with three-valued semantics (0
 |---|---|---|
 | **Yosys `equiv_*`** | `equiv_make` builds a module with `$equiv` cells joining gold and gate signals; `equiv_simple` proves them with direct SAT; `equiv_induct` with temporal induction; `equiv_status` reports; `equiv_opt` checks a design before and after one optimization pass | `equiv_struct` assumes structural equivalence and can create bad `$equiv` cells when netlists differ, for example with swapped commutative inputs ([Yosys docs](https://yosyshq.readthedocs.io/projects/yosys/en/latest/cmd/index_passes_equiv.html)) |
 | **EQY** | Front end that reads gold and gate, matches nets by name or pattern, groups them into *fragments* and *partitions*, and proves each partition with a chosen strategy (`sat`, `sby`, `dummy`) | A failing partition yields a VCD trace; the quickstart example finds a shifter bug in one of 44 partitions of the NERV RISC-V core ([quickstart](https://yosyshq.readthedocs.io/projects/eqy/en/latest/quickstart.html)) |
-| **ABC** | Berkeley's AIG engine: combinational (`cec`) and sequential (`scorr`, `dprove`) checking, fraiging, rewriting, PDR | The engine underneath most academic work and much of Yosys's formal flow |
+| **ABC** | Berkeley's AIG engine: combinational (`cec`) and sequential (`scorr`, `dprove`) checking, fraiging, rewriting, PDR | The engine underneath most academic work and much of Yosys's formal flow; also Yosys's synthesis engine ([[Logic Synthesis with And-Inverter Graphs]]) |
 | **circt-lec** | Compares two modules in CIRCT's `hw`, `comb` and `seq` dialects: wraps them in a `verif.lec` op, lowers to the SMT dialect, and runs Z3 or emits SMT-LIB | Equivalence is checked with bit-vector SMT instead of bit-blasting to an AIG ([circt-lec docs](https://circt.llvm.org/docs/Tools/circt-lec/)) |
 
 A minimal EQY config, from its quickstart:
@@ -501,3 +503,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[MLIR]]: the infrastructure under CIRCT's `circt-lec`.
 - [[Reward Hacking in Code Benchmarks]]: why the checker defines what a benchmark score means.
 - [[Formal Methods in Practice]]: model checking in industry, from the Distributed Systems side of the vault.
+- [[Logic Synthesis with And-Inverter Graphs]]: the optimizer LEC checks, on the same AIG IR, with `&fraig` reused as a synthesis pass.
