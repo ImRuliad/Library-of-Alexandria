@@ -435,3 +435,4 @@ Open problems worth tracking:
 - [[Checkpointing]] — What a job falls back to when a node fails screening mid-run.
 - [[Health Checking and Capacity Floors]] — Load-balancer health checks and their floors: caps on ejection, panic thresholds, fail open.
 - [[Drive Failure Prediction]] — SMART, SSD telemetry and ML predictors for disks, and proactive repair before they fail.
+- [[SSD Failure Modes and Telemetry]] — SSD failure causes, correlated failures and firmware time bombs that fleet inventories have to track.

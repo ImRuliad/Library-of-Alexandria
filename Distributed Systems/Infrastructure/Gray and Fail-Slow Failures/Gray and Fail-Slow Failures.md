@@ -249,7 +249,7 @@ From 101 reports across 12 institutions with 100 to over 10,000 nodes each ([Gun
 | Network (28) | 1 Gbps NIC down to 1 Kbps; a 7 Gbps Fibre Channel link collapsing to 2 Kbps; a 1 Gbps link at 150 Mbps with 1% loss |
 | Disk (21) | Rack vibration cut throughput to 100 KB/s against 100 MB/s in office tests |
 | CPU (20) | A dead power supply throttled four machines sharing two supplies to 50% CPU |
-| SSD (19) | I/Os throttled in multiples of 250 µs up to 2 to 3 ms; write amplification from 5x to 600x across models |
+| SSD (19) | I/Os throttled in multiples of 250 µs up to 2 to 3 ms; write amplification from 5x to 600x across models; at Alibaba, NVMe SSDs fail slow far more often than hard drives ([[SSD Failure Modes and Telemetry]]) |
 | Memory (12) | A memory card at 25% speed caused HBase backlogs, out-of-memory errors and crashes |
 
 **Root causes** (112 counted, some reports had several): internal device errors and wear-out (40) and firmware bugs (20); external causes, about 39%, from environment (18), temperature (11), power (8) and configuration (7); 8 unknown. Because so many causes are outside the device, swapping the part often doesn't fix it.
@@ -497,3 +497,4 @@ Open problems worth tracking:
 - [[SSD Interference and Data Placement]] — SSD garbage collection and shared spare space as a source of slow drives on shared storage.
 - [[Distributed Tracing and Sampling]] — Latency-based tail sampling and retroactive triggers that keep slow-but-successful requests.
 - [[Drive Failure Prediction]] — Predicting outright drive failure from SMART and performance signals; slowdowns are one of its inputs.
+- [[SSD Failure Modes and Telemetry]] — Field data on NVMe fail-slow drives, their causes (bad chips, bad capacitors) and the read-retry ladder behind them.

@@ -174,7 +174,7 @@ timeline
 | 2018 | **Production at cloud scale.** Azure's CDEF uses SMART plus system signals, a cost-sensitive ranking and drift-aware feature selection; it avoids allocating VMs to risky disks and live-migrates VMs away, saving "around 63k minutes of VM downtime per month" | First widely cited deployed loop with an explicit cost of false alarms | [Xu et al., ATC 2018](https://microsoft.com/en-us/research/uploads/prod/2018/04/DiskErrorPrediction_cameraReady_final.pdf) |
 | 2019 | **Predictive repair.** FastPR moves a soon-to-fail node's chunks and reconstructs others in parallel | Turned prediction into faster repair in erasure-coded storage | [Shen, Li and Lee, DSN 2019](https://shenzr.github.io/publications/fastpr-dsn19.pdf) |
 | 2020 | **Beyond SMART.** Performance and location features on about 380,000 drives in 64 sites | "SMART attributes do not always have the strong predictive capability" | [Lu et al., FAST 2020](https://weisongshi.org/papers/lu20-diskfailure.pdf) |
-| 2023 to 2026 | **SSD telemetry.** Multi-view forests, mutation similarity, joint key decisions; precision over 80%, recall about 30% | SSDs fail by cause (NAND, DRAM, capacitor), each with its own warning time | [MVTRF](https://www.usenix.org/system/files/fast23-zhang-yuqi.pdf), [MSFRD](https://usenix.org/system/files/atc24-zhang-yuqi.pdf), [FailureMiner](https://www.usenix.org/system/files/fast26-wang-shuyang.pdf) |
+| 2023 to 2026 | **SSD telemetry.** Multi-view forests, mutation similarity, joint key decisions; precision over 80%, recall about 30% | SSDs fail by cause (NAND, DRAM, capacitor), each with its own warning time ([[SSD Failure Modes and Telemetry]]) | [MVTRF](https://www.usenix.org/system/files/fast23-zhang-yuqi.pdf), [MSFRD](https://usenix.org/system/files/atc24-zhang-yuqi.pdf), [FailureMiner](https://www.usenix.org/system/files/fast26-wang-shuyang.pdf) |
 
 ## ***How It Works***
 ---
@@ -201,7 +201,7 @@ flowchart LR
 | Signal | Examples | What it adds | Source |
 |---|---|---|---|
 | HDD SMART | 5, 187, 188, 197, 198; scan errors; pending sectors | Media wear and bad sectors | [Backblaze](https://www.backblaze.com/blog/what-smart-stats-indicate-hard-drive-failures/), [Pinheiro et al.](https://www.usenix.org/legacy/event/fast07/tech/full_papers/pinheiro/pinheiro_html/index.html) |
-| SSD telemetry | Up to 85 vendor attributes on Samsung PM9A3 drives; NAND, DRAM and capacitor health | Cause-specific signals with different warning times | [FailureMiner](https://www.usenix.org/system/files/fast26-wang-shuyang.pdf), [MSFRD](https://usenix.org/system/files/atc24-zhang-yuqi.pdf) |
+| SSD telemetry | Up to 85 vendor attributes on Samsung PM9A3 drives; NAND, DRAM and capacitor health | Cause-specific signals with different warning times ([[SSD Failure Modes and Telemetry]]) | [FailureMiner](https://www.usenix.org/system/files/fast26-wang-shuyang.pdf), [MSFRD](https://usenix.org/system/files/atc24-zhang-yuqi.pdf) |
 | System events | File-system errors, device resets | Errors the host sees before the drive admits them | [CDEF](https://microsoft.com/en-us/research/uploads/prod/2018/04/DiskErrorPrediction_cameraReady_final.pdf) |
 | Performance | 12 disk-level and 18 server-level metrics, hourly | Slowdowns that precede failure; ties to [[Gray and Fail-Slow Failures]] | [Lu et al.](https://weisongshi.org/papers/lu20-diskfailure.pdf) |
 | Location | Site, room, rack, server | Shared environment and correlated risk | [Lu et al.](https://weisongshi.org/papers/lu20-diskfailure.pdf) |
@@ -351,3 +351,4 @@ Open problems:
 - [[Queueing Theory for Systems]] — Repair traffic competing with user traffic.
 - [[Reconciliation and Control Loops]] — Auto-remediation loops and their brakes.
 - [[Health Checking and Capacity Floors]] — Keeping enough capacity while draining suspect hardware.
+- [[SSD Failure Modes and Telemetry]] — Why SSDs fail by cause, what the NVMe and OCP logs report, and the warning time each cause gives.

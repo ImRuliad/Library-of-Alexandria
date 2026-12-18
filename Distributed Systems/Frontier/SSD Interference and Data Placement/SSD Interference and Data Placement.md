@@ -315,3 +315,4 @@ Placement and QoS solve different halves of the problem and need each other ([[M
 - [[End-to-End Data Integrity]] — The integrity side of the same drives: latent errors and scrub cost.
 - [[Block-Layer Data Protection]] — Per-block PI metadata on the same drives, and how keeping file system checksums there cut Btrfs device writes by half.
 - [[Resource Fairness]] — Fair sharing of the other resources tenants contend for.
+- [[SSD Failure Modes and Telemetry]] — How the same drives fail, and the telemetry (including NAND-side bytes written for write amplification) that reports it.

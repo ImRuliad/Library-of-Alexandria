@@ -513,3 +513,4 @@ Open problems worth tracking:
 - [[Crash Consistency]] — SSDs under power faults, and recovery that tells a torn tail from corruption.
 - [[Block-Layer Data Protection]] — Per-block checksums and address tags carried from the application to the media, and why they miss lost writes.
 - [[Proofs of Storage and Retrievability]] — The adversarial version of scrubbing: checking a provider that may lie about still holding the data.
+- [[SSD Failure Modes and Telemetry]] — The errors an SSD does detect and report, by cause, as the counterpart to the ones it doesn't.

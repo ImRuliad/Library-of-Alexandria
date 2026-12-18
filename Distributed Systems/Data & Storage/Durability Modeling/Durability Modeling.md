@@ -397,3 +397,4 @@ Open problems:
 - [[Proofs of Storage and Retrievability]] — Proving data is held, which says nothing about correlated provider failure.
 - [[Data Availability Sampling]] — Erasure-coded availability in adversarial networks, a different durability question.
 - [[Checkpointing]] — Durable tiers behind in-memory checkpoint copies.
+- [[SSD Failure Modes and Telemetry]] — SSD replacement rates, long infant mortality and node, rack and firmware-correlated SSD failures to feed the model.
