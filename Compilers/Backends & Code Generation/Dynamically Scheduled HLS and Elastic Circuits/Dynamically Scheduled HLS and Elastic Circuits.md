@@ -37,7 +37,7 @@ sources:
   - https://infoscience.epfl.ch/record/232862?ln=en
   - https://researchr.org/publication/JosipovicGI19/bibtex
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -480,4 +480,4 @@ Open problems:
 - [[Typestate and Session Types]] — Typed protocols, the software view of valid/ready handshakes.
 - [[Constant-Time Code Generation]] — Why data-dependent timing is also a side channel.
 - [[Worst-Case Execution Time Analysis]] — What becomes harder when latency depends on data.
-- [[LLM-Driven High-Level Synthesis]] — The other active research front in HLS (planned note).
+- [[LLM-Driven High-Level Synthesis]] — The other active research front in HLS: LLM agents writing and tuning statically scheduled HLS C++.

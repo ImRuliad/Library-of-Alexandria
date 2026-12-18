@@ -47,7 +47,7 @@ sources:
   - https://icml.cc/virtual/2026/82785
   - https://www.usenix.org/conference/osdi26/presentation/cheng
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -532,3 +532,4 @@ The pattern of the merges matters: small fused glue kernels, large isolated spee
 - [[Floating-Point Semantics]] — Reassociation, contraction and reduction order: why kernels need tolerances at all.
 - [[Verified Lifting]] — LLMs propose a DSL summary of an old loop and an SMT solver proves it equal (LLMLift, STAGG), the proof-backed route to fast tensor code.
 - [[Reward Hacking in Code Benchmarks]] — The same harness-gaming pattern across agentic coding, peephole optimizers and proofs, and how to harden a harness.
+- [[LLM-Driven High-Level Synthesis]] — The FPGA counterpart: agents writing and tuning HLS C++, scored on synthesis, co-simulation and area as well as speed.

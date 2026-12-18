@@ -60,7 +60,7 @@ sources:
   - https://arxiv.org/html/2512.23236v3
   - https://pytorch.org/blog/kernelfalcon-autonomous-gpu-kernel-generation-via-deep-agents/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -575,3 +575,4 @@ Open problems as of late 2026:
 - [[Compiler Benchmarking Methodology]] — How rewards and evaluations get measured: noise, layout bias, SPEC versus fleet benchmarks.
 - [[Closed-World AOT Compilation]] — GraalSP and GraalNN predict profiles for Native Image builds that have no training run.
 - [[Inlining]] — The hand-written inline cost model that MLGO and Magellan replace for code size.
+- [[LLM-Driven High-Level Synthesis]] — Learned QoR models (GNN-DSE, HARP) and LLM agents searching FPGA pragma spaces.
