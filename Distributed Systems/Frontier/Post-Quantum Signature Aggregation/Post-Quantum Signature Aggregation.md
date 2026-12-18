@@ -38,7 +38,7 @@ sources:
   - https://rfc-editor.org/rfc/rfc8391.html
   - https://ethresear.ch/t/post-quantum-lattice-or-hash-based-one-question-two-right-answers/26003
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -350,7 +350,7 @@ The cost is less stake behind finality until stake consolidates: the note estima
 | No aggregation | Ships now with standard tooling | Fewer voters per epoch, less stake behind finality, more reward variance for small stakers |
 | Conservative vs sub-MTU leanXMSS | Proven 64-bit quantum security | Twice the signature size; sub-MTU fits one packet but proves only 12.70 quantum bits |
 
-- **Prover centralization.** Aggregators must prove within a slot. The goatresearch survey lists EF thresholds of at most 10 kW and $100,000 for provers in general ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)); the leanVM explainer warns that slow general-purpose zkVMs "could push validators toward centralization" ([Chiang](https://ethlabs.org/writings/demystifying-leanvm-part-1.html)). Aggregation can be redundant (several aggregators per subnet), but each needs real hardware.
+- **Prover centralization.** Aggregators must prove within a slot. The goatresearch survey lists EF thresholds of at most 10 kW and $100,000 for provers in general ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)); the leanVM explainer warns that slow general-purpose zkVMs "could push validators toward centralization" ([Chiang](https://ethlabs.org/writings/demystifying-leanvm-part-1.html)). Aggregation can be redundant (several aggregators per subnet), but each needs real hardware. [EIP-8292](https://eips.ethereum.org/EIPS/eip-8292) leaves aggregator rewards open; see [[Proving Markets and Prover Incentives]].
 - **Topology.** How many leaf aggregators, how many tree levels, and how proofs gossip between them are open; every level adds a network hop and a 0.3 s recursion step. *This note's reasoning:* this interacts directly with [[One-Round BFT Finality]], which wants more frequent votes from a larger fraction of stake. The November 18 PQ-CL call moved attestation inclusion two slots back so that recursion is off the critical path ([pq.ethereum.org](https://pq.ethereum.org/blog/snark-aggregation/)); see [[Recursive Proof Aggregation]] for arity, depth and proof bandwidth.
 - **Late votes.** BLS adds a late vote with one multiplication; a STARK aggregate needs a new recursion or a second aggregate. Lie and Marsh flag this as the main operational gap of SNARK-style aggregation ([arXiv 2609.24689](https://arxiv.org/pdf/2609.24689)).
 - **Key state.** A validator that signs two messages with one leanXMSS leaf risks both slashing and a forgery. Backups, failover and distributed validators (several machines sharing a key) all have to guarantee one signature per epoch. Key generation over $2^{32}$ epochs is also slow enough that clients prepare keys in the background.
@@ -395,6 +395,7 @@ The cost is less stake behind finality until stake consolidates: the note estima
 - [[Weighted and Dynamic Quorums]]: pq-orbit's core seats as stake-weighted voting.
 - [[Gossipsub and Its Successors]]: how votes and aggregate proofs travel.
 - [[Recursive Proof Aggregation]]: aggregation trees, folding versus recursion and participation accounting as a distributed computation.
+- [[Proving Markets and Prover Incentives]]: who pays aggregators and other provers, and what happens when nobody does.
 - [[Post-Quantum Homomorphic Authentication]]: the same hashes-versus-lattices choice for network coding.
 - [[Erasure Code Commitments]] and [[Data Availability Sampling]]: the post-quantum data-availability side, also proved in leanVM.
 - [[Authenticated Data Structures]]: Merkle trees, the backbone of XMSS.

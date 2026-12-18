@@ -45,7 +45,7 @@ sources:
   - https://hackmd.io/@willcorcoran/S1A840ZMZg
   - https://blog.succinct.xyz/introducing-flock/
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -339,7 +339,7 @@ $$\text{max trees} = (\log_2 \text{capacity} + 1)(\text{work delay} + 1) + 1 \qq
 - **Missed deadlines.** The survey says "the degradation path for a slot whose proof misses the deadline is not spelled out publicly" ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)). Options are the usual ones from [[Tail Latency and Hedging]]: redundant aggregators per branch, a cut-off after which the merge proceeds without the late child, or carrying late votes into the next slot's tree.
 - **Withholding.** A merge node that sees children but never publishes can silently drop a subnet's votes. The separator proposal calls "separator withholding" "an obvious liveness issue" and lists multi-source fetching of separators as a security condition ([ethresear.ch](https://ethresear.ch/t/separator-based-participation-commitments-for-post-quantum-attestation-aggregation/24622)); folding makes this worse because witnesses, not just proofs, must be fetched.
 - **Prover hardware.** leanVM's leaf proof used 8.6 GiB of memory on a high-end laptop ([leanVM README](https://github.com/leanEthereum/leanVM)). If aggregation needs more than ordinary validator hardware, a few well-equipped aggregators carry the network; proofs stay publicly checkable, so the risk is to liveness rather than safety ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)).
-- **Who pays.** Mina makes proving a paid market and lets blocks go empty when work is missing ([Mina docs](https://docs.minaprotocol.com/mina-protocol/scan-state)); Ethereum's aggregators are an unpaid duty today. Paying for merges invites fee competition and centralization; not paying relies on altruism plus redundancy.
+- **Who pays.** Mina makes proving a paid market and lets blocks go empty when work is missing ([Mina docs](https://docs.minaprotocol.com/mina-protocol/scan-state)); Ethereum's aggregators are an unpaid duty today, and EIP-8292 has "no explicit protocol rewards or penalties for aggregators" ([EIP-8292](https://eips.ethereum.org/EIPS/eip-8292)). Paying for merges invites fee competition and centralization; not paying relies on altruism plus redundancy. See [[Proving Markets and Prover Incentives]] for the markets and duties that answer this.
 - **Moving foundations.** Hash, field and parameters changed during 2026 (Poseidon over KoalaBear to Keccak and a binary tower), so benchmarks do not carry across branches.
 - **Light clients.** The survey found no written lean-route design for light clients or the sync committee ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)), although a light client is exactly the reader that benefits most from one recursive proof, as Mina shows.
 
@@ -390,3 +390,4 @@ $$\text{max trees} = (\log_2 \text{capacity} + 1)(\text{work delay} + 1) + 1 \qq
 - [[Accountability and BFT Forensics]]: why exact participation bitfields matter.
 - [[Collective Communication]] and [[In-Network Computing]]: reduction trees in datacenters.
 - [[Tail Latency and Hedging]]: late branches and redundant aggregators.
+- [[Proving Markets and Prover Incentives]]: who runs the tree's leaves and merges, who pays them, and what happens when nobody does.
