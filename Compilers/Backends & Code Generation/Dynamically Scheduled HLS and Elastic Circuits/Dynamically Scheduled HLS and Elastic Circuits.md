@@ -481,3 +481,4 @@ Open problems:
 - [[Constant-Time Code Generation]] — Why data-dependent timing is also a side channel.
 - [[Worst-Case Execution Time Analysis]] — What becomes harder when latency depends on data.
 - [[LLM-Driven High-Level Synthesis]] — The other active research front in HLS: LLM agents writing and tuning statically scheduled HLS C++.
+- [[Logic Equivalence Checking]] — Cycle-accurate miters and sequential equivalence, which ElasticMiter adapts to latency-insensitive circuits.

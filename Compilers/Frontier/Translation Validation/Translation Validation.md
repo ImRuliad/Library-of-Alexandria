@@ -580,3 +580,4 @@ Open problems:
 - [[Loop Invariants and Hoare Logic]] — The invariants and verification conditions an unbounded validator needs.
 - [[Loop-Nesting Forests]] — The Tarjan-Havlak loop analysis Alive2 uses to unroll inner loops first.
 - [[LLM-Generated RTL]] — Logical equivalence checking of LLM-written Verilog against a reference, the hardware form of per-run validation.
+- [[Logic Equivalence Checking]] — The hardware twin: proving each synthesized netlist equal to its RTL, with SAT sweeping, sequential induction and X refinement.
