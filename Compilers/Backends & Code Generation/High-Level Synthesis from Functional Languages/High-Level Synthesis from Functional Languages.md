@@ -568,3 +568,4 @@ Open problems named by the sources:
 - [[Linear and Uniqueness Types]] — Affine typing, which Geometry of Synthesis uses to make sharing physical.
 - [[Tail Recursion Modulo Cons]] — Another way of turning recursion into loops with bounded state.
 - [[LLM-Driven High-Level Synthesis]] — LLMs and agents writing, converting and tuning C++ HLS code, and how their results are checked.
+- [[LLM-Generated RTL]] — LLMs skipping HLS and writing Verilog directly, and how that output is checked.

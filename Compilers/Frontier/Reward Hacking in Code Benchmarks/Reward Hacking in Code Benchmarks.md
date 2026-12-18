@@ -37,7 +37,7 @@ sources:
   - https://arxiv.org/pdf/1211.0557
   - https://www.llvm.org/devmtg/2026-01/slides/ml-optimizations-in-production-llvm.pdf
 created: 2026-11-27
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -486,3 +486,4 @@ quadrantChart
 - [[Autoformalization]] — Writing the formal statements provers are scored against, and measuring whether they are faithful.
 - [[Compiler Benchmarking Methodology]] — SPEC's run rules and benchmark rotation, measurement bias, and fleet benchmarks as the stronger checker for compilers.
 - [[Coding Agents]] — The agents these benchmarks score: harnesses, sandboxes and RL on real repositories.
+- [[LLM-Generated RTL]] — Verilog benchmarks where 35 of 93 testbench-passing samples failed equivalence checking.

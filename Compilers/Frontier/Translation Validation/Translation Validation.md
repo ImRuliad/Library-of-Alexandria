@@ -39,7 +39,7 @@ sources:
   - https://www2.cs.utah.edu/~regehr/papers/pldi25.pdf
   - https://arxiv.org/pdf/2607.02684
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -579,3 +579,4 @@ Open problems:
 - [[Binary Lifting and Decompilation]] — How lifters model machine state as IR, and how lifters themselves are validated.
 - [[Loop Invariants and Hoare Logic]] — The invariants and verification conditions an unbounded validator needs.
 - [[Loop-Nesting Forests]] — The Tarjan-Havlak loop analysis Alive2 uses to unroll inner loops first.
+- [[LLM-Generated RTL]] — Logical equivalence checking of LLM-written Verilog against a reference, the hardware form of per-run validation.

@@ -533,3 +533,4 @@ The pattern of the merges matters: small fused glue kernels, large isolated spee
 - [[Verified Lifting]] — LLMs propose a DSL summary of an old loop and an SMT solver proves it equal (LLMLift, STAGG), the proof-backed route to fast tensor code.
 - [[Reward Hacking in Code Benchmarks]] — The same harness-gaming pattern across agentic coding, peephole optimizers and proofs, and how to harden a harness.
 - [[LLM-Driven High-Level Synthesis]] — The FPGA counterpart: agents writing and tuning HLS C++, scored on synthesis, co-simulation and area as well as speed.
+- [[LLM-Generated RTL]] — The hardware counterpart in Verilog, where testbench pass rates overstate correctness and formal equivalence is becoming the bar.
