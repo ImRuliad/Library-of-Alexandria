@@ -82,7 +82,7 @@ updated: 2026-12-13
 
 *Almost every signature deployed today rests on factoring or discrete logarithms, which a large quantum computer would break. Hash-based signatures need only that a hash function is hard to invert, which quantum computers weaken but do not break.*
 
-Signatures hold distributed systems together: firmware updates and secure boot across a fleet, certificates, signed log entries in [[Authenticated Data Structures|transparency logs]], votes in [[Byzantine Fault Tolerance|BFT]] and [[Proof-of-Stake Consensus|proof-of-stake]] protocols, and the trust anchors behind [[Broadcast Authentication and Delayed Key Disclosure|broadcast]] and [[Signal-Level GNSS Authentication|navigation-signal]] authentication. RSA, ECDSA, Ed25519 and BLS would all fall to Shor's algorithm. The signatures that will outlive a quantum computer have to be chosen now, because firmware keys and root keys are burned into devices that ship for a decade or more.
+Signatures hold distributed systems together: firmware updates and secure boot across a fleet, certificates (where the web plans to cut the count with [[Merkle Tree Certificates]]), signed log entries in [[Authenticated Data Structures|transparency logs]], votes in [[Byzantine Fault Tolerance|BFT]] and [[Proof-of-Stake Consensus|proof-of-stake]] protocols, and the trust anchors behind [[Broadcast Authentication and Delayed Key Disclosure|broadcast]] and [[Signal-Level GNSS Authentication|navigation-signal]] authentication. RSA, ECDSA, Ed25519 and BLS would all fall to Shor's algorithm. The signatures that will outlive a quantum computer have to be chosen now, because firmware keys and root keys are burned into devices that ship for a decade or more.
 
 There are two broad families of replacements: lattice signatures (ML-DSA, Falcon), which are small and fast but rest on newer mathematical assumptions, and hash-based signatures, which rest only on properties of a hash function everyone already uses. The catch for hash-based schemes is structural: each secret can only safely be revealed a bounded number of times. Turning a one-time trick into a key that signs millions of messages costs either kilobytes per signature or a piece of state that must be managed as carefully as a [[Leases and Fencing|fencing token]].
 
@@ -401,6 +401,7 @@ The design moves weight from the hypertree to FORS: one XMSS layer ($d = 1$) ins
 - [[Broadcast Authentication and Delayed Key Disclosure]]: TESLA, where BiBa and HORS were first aimed.
 - [[Signal-Level GNSS Authentication]]: a trust anchor that needs a post-quantum replacement.
 - [[Authenticated Data Structures]]: Merkle trees and authentication paths.
+- [[Merkle Tree Certificates]]: how the web avoids carrying many large post-quantum signatures per TLS handshake.
 - [[Post-Quantum Homomorphic Authentication]]: post-quantum authentication for coded data.
 - [[Proof-of-Stake Consensus]] and [[Byzantine Fault Tolerance]]: where signature size and count dominate.
 - [[Leases and Fencing]] and [[Global ID Generation]]: the monotonic-counter and range-partitioning problems a stateful key shares.
