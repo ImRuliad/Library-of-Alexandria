@@ -470,3 +470,4 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[ROCm and HIP]] — Per-warp call stacks on AMD and no device-side launch.
 - [[Register Sorting Networks and Small Sorts]] — The small network sorts that finish quicksort partitions today.
 - [[Tail Recursion Modulo Cons]] — The compiler view of turning recursion into loops (Compilers area).
+- [[Batched Adaptive ODE Solvers on GPUs]] — Adaptive step-size loops per instance, and why regrouping unfinished instances is still open.

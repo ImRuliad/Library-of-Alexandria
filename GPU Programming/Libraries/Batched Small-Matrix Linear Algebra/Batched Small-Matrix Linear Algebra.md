@@ -416,3 +416,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[Tridiagonal and Banded Solvers on GPUs]] — Thomas, cyclic reduction and batched band LU; interleaved Thomas is the tridiagonal case of the interleaved layout.
 - [[Krylov Solvers on GPUs]] — Iterative solvers that use batched blocks as preconditioners, and batched Krylov for many small systems.
 - [[AMD MI300A and APU Programming]] — The MI300A APU behind the rocSOLVER and MAGMA comparisons.
+- [[Batched Adaptive ODE Solvers on GPUs]] — Stiff ODE batches that factor many tiny Jacobians per step (MAGMA batched LU in SUNDIALS, per-thread LU in Rosenbrock kernels).

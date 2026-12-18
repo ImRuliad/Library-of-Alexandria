@@ -29,7 +29,7 @@ sources:
   - https://nvidia.github.io/cccl/unstable/cub/determinism.html
   - https://www.thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -287,7 +287,7 @@ Batching many small problems into one launch quietly adds a reduction *across in
 | Design | Control flow | Batch-invariant | Cost |
 |---|---|---|---|
 | Joint norm, shared step | One decision per batch | No | Up to 4x more steps when stiffness varies across instances (torchode's Van der Pol test) |
-| Per-instance norm and step (torchode; Diffrax in torchode's benchmarks) | One decision per instance | Yes, if each instance's own reductions are | Lanes in a warp take different branches and finish at different times ([[Warp Divergence and Warp-Level Primitives]]); torchode's per-instance adjoint backward pass was over 10x slower, so it also offers a joint-adjoint variant |
+| Per-instance norm and step (torchode; Diffrax in torchode's benchmarks) | One decision per instance | Yes, if each instance's own reductions are | Lanes in a warp take different branches and finish at different times ([[Warp Divergence and Warp-Level Primitives]]); torchode's per-instance adjoint backward pass took 58.1 ms against 7.4 ms for torchdiffeq and 2.38 ms for its own joint-adjoint variant, which it offers for that reason ([[Batched Adaptive ODE Solvers on GPUs]]) |
 
 The same applies to per-replicate stopping rules in Monte Carlo and per-row convergence tests in batched solvers: compute each instance's test with a [[Segmented Reductions and Sorts on GPUs|segmented reduction]] whose order depends only on that segment, never on how segments were packed into blocks.
 
@@ -329,7 +329,7 @@ The only real fixes are reproducible inputs (Rule 2) or certified decisions (Rul
 - **Training at scale.** NVIDIA reported bitwise-deterministic pretraining of a trillion-parameter hybrid Mamba-Transformer Nemotron model, with the "determinism tax" cut from about 17% to 1.5% at 3,072 GPUs, and bitwise determinism held over 800 steps on 2,432 GPUs on a CuTeDSL path at about 2%. Their example run matched through step 376 and then differed at 377 in loss, gradient norm and parameter norm, and they warn that "visible loss divergence can occur long after the first differing bit" ([NVIDIA, Oct 2026](https://developer.nvidia.com/blog/scale-bitwise-deterministic-pretraining-with-nvidia-megatron-core/)). For MoE, routing maps are order-sensitive, and their runs diverged only when a fused auxiliary loss with an unfixed reduction order was enabled.
 - **Dense solvers.** cuSOLVER computes deterministic results by default and lets users opt out "for improved performance" ([cuSOLVER docs](https://docs.nvidia.com/cuda/cusolver/index.html)).
 - **Device-side loops.** CUDA conditional nodes (IF and WHILE since 12.4, IF/ELSE and SWITCH since 12.8) let a kernel set the loop condition, which pairs naturally with Rule 1 ([NVIDIA blog](https://developer.nvidia.com/blog/dynamic-control-flow-in-cuda-graphs-with-conditional-nodes); [[CUDA Graphs]]).
-- **Batched ODEs.** torchode solves each instance with its own step control, and its benchmarks show Diffrax behaving the same way, while torchdiffeq and TorchDyn solved batches jointly as of that paper ([torchode](https://arxiv.org/pdf/2210.12375)).
+- **Batched ODEs.** torchode solves each instance with its own step control, and its benchmarks show Diffrax behaving the same way, while torchdiffeq and TorchDyn solved batches jointly as of that paper ([torchode](https://arxiv.org/pdf/2210.12375)). The 2026 per-thread libraries (gradsolve, Modax, KROME-X) also give each instance its own step control ([[Batched Adaptive ODE Solvers on GPUs]]).
 - **Cost evidence.** ORNL's measurements make atomics hard to justify for plain sums: a deterministic single-pass tree sum (the last block to finish does the final reduction) was within 0.2% (V100) to 7.8% (GH200) of the same kernel finishing with `atomicAdd`, and adding every element with `atomicAdd` was over 100x slower than either ([Shanmugavelu et al.](https://arxiv.org/html/2408.05148v3)). The "last block finishes" pattern is also a cheap way to satisfy Rule 1 without a grid barrier.
 - **Gap.** In the GPU Krylov and adaptive-integration libraries this run looked at, none advertised reproducible iteration counts as a feature; reproducibility there depends on how each reduction inside is implemented. This is a gap in what was checked, not a survey.
 
@@ -407,3 +407,4 @@ Open problems:
 - [[Deterministic Simulation Testing]] — Replaying whole systems deterministically (Distributed Systems area).
 - [[Group-By Aggregation Kernels on GPUs]] — Determinism of float aggregates in hash and sort group-by.
 - [[Certified Floating-Point Decisions on GPUs]] — Filters, error bounds and exact fallbacks for signs and threshold tests, and how GPUs split the fallback into its own kernel.
+- [[Batched Adaptive ODE Solvers on GPUs]] — Joint, lockstep and per-thread batching of adaptive solvers, with their costs and batch invariance.

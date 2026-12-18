@@ -441,3 +441,4 @@ Open problems:
 - [[Speculative Decoding Kernels and Verification]] — The draft-verify kernels whose batch shapes change logits.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — When a reduction feeds a branch, stopping test or argmax: agreement, reproducible inputs and certified decisions.
 - [[Group-By Aggregation Kernels on GPUs]] — Deterministic options for scatter-add and group-by aggregates.
+- [[Batched Adaptive ODE Solvers on GPUs]] — Batch invariance for adaptive control flow: per-instance step control vs one norm over the batch.

@@ -366,3 +366,4 @@ Open problems:
 - [[Register Sorting Networks and Small Sorts]] — Divergence-free sorting with `__shfl_xor_sync` compare-exchanges.
 - [[Uniform Registers and the Uniform Datapath]] — What the compiler does with values it proves uniform across the warp.
 - [[Certified Floating-Point Decisions on GPUs]] — Ballot-and-compact so a rare exact fallback does not stall whole warps.
+- [[Batched Adaptive ODE Solvers on GPUs]] — Per-thread ODE solvers where each lane accepts or rejects its own steps and a warp waits for its slowest lane.

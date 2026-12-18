@@ -417,3 +417,4 @@ Two consequences. First, at $D = 25$ the same histogram is 400 KB, larger than a
 - [[Neural Importance Sampling on GPUs]] — Planned: normalizing-flow samplers (MadNIS) that replace the VEGAS map.
 - [[Multi-Channel Phase-Space Integration on GPUs]] — Planned: channel weights and per-channel grids in GPU event generators.
 - [[GPU Histogram and Scatter-Add Kernels]] — Planned: privatized histograms and atomic contention.
+- [[Batched Adaptive ODE Solvers on GPUs]] — Another adaptive method on GPUs whose decisions come from per-instance error estimates.
