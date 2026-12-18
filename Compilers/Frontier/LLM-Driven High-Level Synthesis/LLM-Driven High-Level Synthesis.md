@@ -161,7 +161,7 @@ $$
 
 ### Design Space Exploration Before LLMs
 
-Automated pragma search predates LLMs by years, and today's agents are measured against it.
+Automated pragma search predates LLMs by years, and today's agents are measured against it; the planned [[HLS Design Space Exploration]] note covers it in depth.
 
 - **AutoDSE** (Sohrabizadeh, Yu, Gao and Cong, UCLA; [arXiv 2009.14381](https://arxiv.org/pdf/2009.14381)) works on the Merlin compiler's three high-level pragmas (`parallel`, `pipeline`, `tiling`). A *bottleneck-guided coordinate optimizer* reads the cycle breakdown, finds the most critical loop, decides whether it is memory- or compute-bound, and tunes only the parameters that matter for that bottleneck. It reached 0.93× the performance of manual Merlin designs on MachSuite, Rodinia and an AlexNet layer, with a geometric-mean search time of 1.1 hours, and matched Vitis vision library kernels (1.04×) with about 26× fewer pragmas.
 - **GNN-DSE** (Sohrabizadeh, Bai, Sun and Cong; [arXiv 2111.08848](https://arxiv.org/pdf/2111.08848)) trains a graph neural network on the program graph to predict whether a pragma configuration is valid and what its latency and resource use will be. It screens configurations in software and sends only the top 10 by predicted latency to the real HLS tool. Its successor HARP is a baseline in the LLM papers below.
@@ -378,7 +378,7 @@ The FIPS-to-FPGA study ported RTL, not HLS, but its lesson carries over directly
 - **Report estimates vs silicon.** Optimizing HLS-reported latency and area can mislead where reports disagree with downstream synthesis (IBM's PRESENT, r = 0.277) ([arXiv 2603.25719](https://arxiv.org/pdf/2603.25719)). Few studies go to place and route, and almost none to a board.
 - **Tests are not equivalence.** Every system here checks behavior on finite inputs. Bounds chosen during conversion (stack depths, buffer sizes) are exactly where untested inputs break circuits. Mutation testing and formal checks expose this ([arXiv 2611.25339](https://arxiv.org/html/2611.25339)); C-to-RTL equivalence for agent output is still a research goal.
 - **Comparisons across papers are weak.** Task sets, budgets, tools (Vitis 2022.1 to 2025.2, Catapult, Merlin), targets and endpoints all differ; FPGA-GEN's authors explicitly warn that cross-paper numbers "are not a controlled ranking" ([arXiv 2611.25351](https://arxiv.org/html/2611.25351v1)). Several papers also report inconsistent headline numbers between abstract and body (IBM's 7.07× vs 8.27×).
-- **HLS vs direct RTL.** The case for HLS as the agent's layer rests on fast simulation and an executable reference ([arXiv 2602.01401](https://arxiv.org/html/2602.01401)). No paper read in this run compares an HLS agent and a direct-Verilog agent on the same tasks and PPA endpoints.
+- **HLS vs direct RTL.** The case for HLS as the agent's layer rests on fast simulation and an executable reference ([arXiv 2602.01401](https://arxiv.org/html/2602.01401)). No paper read in this run compares an HLS agent and a direct-Verilog agent on the same tasks and PPA endpoints; the direct route is the planned [[LLM-Generated RTL]] note.
 - **Interfaces and systems.** Vitis HLS's AXI-only interfaces force hand-written adapters for frameworks such as LiteX ([arXiv 2602.01401](https://arxiv.org/html/2602.01401)); L4 "domain architect" work needs agents that write that glue and test it on full workloads.
 - **Beyond static HLS.** Every system here targets statically scheduled tools. Whether agents can tune [[Dynamically Scheduled HLS and Elastic Circuits|dynamically scheduled]] circuits, or coarse-grained arrays (planned [[CGRA Compilation]] note), is untested.
 
@@ -430,6 +430,8 @@ The FIPS-to-FPGA study ported RTL, not HLS, but its lesson carries over directly
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — The other active HLS research front, so far untouched by LLM agents.
 - [[Verified High-Level Synthesis]] — Formal C-to-RTL guarantees, the missing piece for L3 (planned note).
 - [[CGRA Compilation]] — Mapping loops onto coarse-grained arrays (planned note).
+- [[HLS Design Space Exploration]] — AutoDSE, GNN-DSE, HARP and pragma search before LLMs (planned note).
+- [[LLM-Generated RTL]] — LLMs writing Verilog directly, the alternative to the HLS layer (planned note).
 - [[LLM-Written Kernels]] — The GPU counterpart: KernelBench, fast_p and reward hacking in kernel generation.
 - [[ML-Guided Optimization]] — Learned cost models and search in software compilers, the lineage of GNN-DSE.
 - [[Program Synthesis]] — Generating programs against a specification, which HLS agents do with testbenches.
