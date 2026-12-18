@@ -47,7 +47,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -383,7 +383,7 @@ The same thinking runs the other way when FP64 is scarce. Since CG needs only ab
 | Trilinos (Belos, Tpetra, Kokkos Kernels) | GMRES (incl. s-step), CG, others | From other Trilinos packages | GMRES-IR through Belos | Portable across vendors via Kokkos ([Loe et al.](https://ar5iv.labs.arxiv.org/html/2105.07544), [Yamazaki et al.](https://arxiv.org/html/2402.15033v1)) |
 | hypre | GMRES, PCG, BiCGSTAB | BoomerAMG on GPUs | | Where the low-synch GMRES work was measured ([Swirydowicz et al.](https://arxiv.org/pdf/1809.05805)) |
 
-Batched Krylov is a separate regime: thousands of small independent systems, one per thread block, as in XGC's collision operator. Ginkgo's batched BiCGSTAB, CG and GMRES cut XGC's linear-solve time by about 85%, 80% and 70% on Perlmutter, Frontier and Aurora, by Ginkgo's own account ([Ginkgo flyer](https://icl.utk.edu/files/print//ginkgo-sc25.pdf)). That regime looks more like [[Batched Small-Matrix Linear Algebra]] than like the big-solve case above.
+Batched Krylov is a separate regime: thousands of small independent systems, one per thread block, as in XGC's collision operator. Ginkgo's batched BiCGSTAB, CG and GMRES cut XGC's linear-solve time by about 85%, 80% and 70% on Perlmutter, Frontier and Aurora, by Ginkgo's own account ([Ginkgo flyer](https://icl.utk.edu/files/print//ginkgo-sc25.pdf)). That regime looks more like [[Batched Small-Matrix Linear Algebra]] than like the big-solve case above. SUNDIALS v7.5.0 wraps these batched solvers for CVODE's Newton systems in reacting-flow chemistry ([[Batched Stiff Chemistry Integration on GPUs]]).
 
 ## ***Where It Is Now***
 ---
@@ -496,3 +496,4 @@ Open problems:
 - [[Sparse Triangular Solve Kernels]] — Why the exact ILU/IC apply is latency-bound and the GPU kernels that attack it.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — How the colorings behind multicolor Gauss-Seidel and ILU are computed.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — How stopping tests turn reduction-order noise into different iteration counts, and how to keep blocks and ranks agreeing.
+- [[Batched Stiff Chemistry Integration on GPUs]] — Matrix-free GMRES vs batched direct and Ginkgo batched Krylov inside CVODE's Newton loop for chemistry.

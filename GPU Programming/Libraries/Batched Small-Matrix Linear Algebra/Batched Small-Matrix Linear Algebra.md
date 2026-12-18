@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/pdf/2610.28917
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -286,7 +286,7 @@ Above a few dozen, a matrix no longer fits comfortably in one block's registers,
 
 Real batches are often ragged: frontal matrices in a sparse factorization, blocks of a block-Jacobi preconditioner, or elements of different order. MAGMA's vbatched routines pass sizes and leading dimensions as device arrays and size each kernel launch for the maximum; "any vbatched kernel takes as input the maximum size across all matrices." Blocks whose matrix is already finished exit early (ETM-classic), and a more aggressive mode also retires idle threads inside live blocks ([Abdelfattah et al. 2016](https://netlib.org/utk/people/JackDongarra/PAPERS/on-the-development.pdf)). This is the same load-balancing problem as [[Grouped GEMM and Ragged Batches]], and the same fix often applies: sort or bin matrices by size so each launch sees similar sizes (see also [[Work Stealing and Dynamic Load Balancing]]).
 
-A per-matrix design avoids the problem entirely when the matrices differ in *difficulty* rather than size. KROME-X, an astrophysical chemistry library, compared a batched SUNDIALS-plus-MAGMA integration, where "every cell follows the steps of the stiffest one", with one thread per cell running its own Newton solves; the batched version was faster on nearly identical cells but 2.5x slower on $10^4$ differing ones ([Lupi et al. 2026](https://arxiv.org/pdf/2610.28917)).
+A per-matrix design avoids the problem entirely when the matrices differ in *difficulty* rather than size. KROME-X, an astrophysical chemistry library, compared a batched SUNDIALS-plus-MAGMA integration, where "every cell follows the steps of the stiffest one", with one thread per cell running its own Newton solves; the batched version was faster on nearly identical cells but 2.5x slower on $10^4$ differing ones ([Lupi et al. 2026](https://arxiv.org/pdf/2610.28917); see [[Batched Stiff Chemistry Integration on GPUs]]).
 
 ### Calling a Library Batch
 
@@ -417,3 +417,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[Krylov Solvers on GPUs]] — Iterative solvers that use batched blocks as preconditioners, and batched Krylov for many small systems.
 - [[AMD MI300A and APU Programming]] — The MI300A APU behind the rocSOLVER and MAGMA comparisons.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Stiff ODE batches that factor many tiny Jacobians per step (MAGMA batched LU in SUNDIALS, per-thread LU in Rosenbrock kernels).
+- [[Batched Stiff Chemistry Integration on GPUs]] — Chemistry Newton matrices: MAGMA batched LU in lockstep CVODE vs per-thread static-pivot sparse LU.

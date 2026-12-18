@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/abs/2511.08083
   - https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -183,7 +183,7 @@ timeline
 ```
 
 - **2011, CudaDMA.** Michael Bauer, Henry Cook and Brucek Khailany (NVIDIA Research, Stanford, Berkeley) proposed splitting a block's warps into compute warps and "DMA warps" that only move data between global and shared memory. A CudaDMA object hides the synchronization: compute threads call "start" and later "wait", and the DMA threads wait for the start signal, copy, then signal that the buffer is full ([CudaDMA, SC 2011](https://research.nvidia.com/publication/2011-11_cudadma-optimizing-gpu-memory-bandwidth-warp-specialization); [project page](https://lightsighter.github.io/CudaDMA)). The point, in the authors' words, was to "untangle many of the performance penalties associated with the in-order instruction issue nature of GPUs", in effect emulating a DMA engine the hardware did not have. Version 1 targeted Fermi, version 2 Kepler.
-- **2014, Singe.** Bauer, Treichler and Aiken built a DSL compiler for combustion chemistry that splits a large, irregular computation into sub-computations assigned to different warps, so the working set fits on chip. "Fine-grain synchronization between warps is performed efficiently in hardware using producer-consumer named barriers", and the generated kernels were "up to 3.75X faster than previously optimized data-parallel GPU kernels" ([Singe, PPoPP 2014](https://www.springerprofessional.de/doi/10.1145/2555243.2555258)).
+- **2014, Singe.** Bauer, Treichler and Aiken built a DSL compiler for combustion chemistry that splits a large, irregular computation into sub-computations assigned to different warps, so the working set fits on chip. "Fine-grain synchronization between warps is performed efficiently in hardware using producer-consumer named barriers", and the generated kernels were "up to 3.75X faster than previously optimized data-parallel GPU kernels" ([Singe, PPoPP 2014](https://www.springerprofessional.de/doi/10.1145/2555243.2555258); for today's chemistry integrators see [[Batched Stiff Chemistry Integration on GPUs]]).
 - **2020, Ampere.** `cp.async` let loads go straight to shared memory, and hardware-accelerated arrive/wait barriers in shared memory appeared, the precursor of the mbarriers that Hopper pipelines use ([[TMA and Asynchronous Copies]]).
 - **2022–2023, Hopper.** TMA, asynchronous `wgmma`, `setmaxnreg` and clusters made producer/consumer kernels the natural design. CUTLASS 3.0 (Jan 2023) introduced warp-specialized kernels, and the 3.x line's `KernelTmaWarpSpecialized` family includes the cooperative and ping-pong schedules ([[CUTLASS and CuTe]]).
 - **2024.** FlashAttention-3 brought the design to attention and reached up to 740 TFLOPS FP16 on H100 ([Shah et al.](https://arxiv.org/html/2407.08608v2)); ThunderKittens packaged it as a small "load-compute-store" template ([Spector et al.](https://arxiv.org/abs/2410.20399v1)); Pranjal Shankhdhar's public H100 GEMM worklog showed warp specialization as one rung on the way to 764 TFLOPS ([worklog](https://cudaforfun.substack.com/p/outperforming-cublas-on-h100-a-worklog)).
