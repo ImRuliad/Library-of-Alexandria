@@ -226,7 +226,7 @@ Zhang, Kim, Zhang and Srinath (Cornell and Cerebras) borrow the SAE J3016 drivin
 | L0 | Manual DSE | Human | Nothing; designers iterate from HLS reports by hand |
 | L1 | HLS Copilot | Mostly human | Explains reports with source attribution, suggests local edits, triages failures |
 | L2 | Autotuning Agent | Shared | Closed-loop search over a predefined space, replayable traces, basic differential testing |
-| L3 | Guardrailed Agents | Mostly AI | Multi-step tool use under guardrails, [[Logic Equivalence Checking|equivalence checking]] and assertion synthesis, mixed-fidelity performance models |
+| L3 | Guardrailed Agents | Mostly AI | Multi-step tool use under guardrails, [[Logic Equivalence Checking\|equivalence checking]] and assertion synthesis, mixed-fidelity performance models |
 | L4 | Domain Architect | AI, human reviews | System-level optimization and custom interfaces, validated on full workloads |
 | L5 | Silicon Partner | AI | End-to-end autonomy, learning across projects, improving the HLS compiler itself |
 

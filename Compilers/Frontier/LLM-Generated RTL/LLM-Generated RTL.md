@@ -120,7 +120,7 @@ Each rung catches more, and each costs more.
 | **Parse / lint** | Icarus Verilog, Verilator lint | The code is legal Verilog | Everything about behavior |
 | **Synthesize** | Yosys, Design Compiler, Vivado | The code maps to gates; PPA can be measured | Behavior |
 | **Simulate against a testbench** | Icarus `vvp`, Verilator, cocotb | Outputs match the reference on the test inputs | Inputs and cycle depths the testbench never reaches |
-| **[[Logic Equivalence Checking|Logical equivalence (LEC)]]** | Yosys `equiv_*` and `sat`, Cadence Conformal, Synopsys Formality | The design matches a reference for all inputs (bounded or unbounded in time) | Correct designs that differ from the reference in timing or structure |
+| **[[Logic Equivalence Checking\|Logical equivalence (LEC)]]** | Yosys `equiv_*` and `sat`, Cadence Conformal, Synopsys Formality | The design matches a reference for all inputs (bounded or unbounded in time) | Correct designs that differ from the reference in timing or structure |
 | **Formal property verification (FPV)** | SystemVerilog Assertions with JasperGold or SymbiYosys | Stated properties hold for all inputs | Properties nobody wrote |
 | **Mutation testing of the checks** | Tool-injected netlist mutants | The test gate itself detects bugs | Bug kinds the mutation operators do not produce |
 
