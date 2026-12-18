@@ -41,7 +41,7 @@ sources:
   - https://www.euspa.europa.eu/sites/default/files/2024-03/Galileo_OSNMA_Receiver_Guidelines_v1.3.pdf
   - https://www.xonaspace.com/pulsar
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -373,6 +373,7 @@ Open problems:
 - [[Authenticated Data Structures]]: the Merkle tree at the top of OSNMA's key hierarchy.
 - [[Post-Quantum Signature Aggregation]] and [[Hash-Based One-Time and Few-Time Signatures]]: post-quantum options for the anchor.
 - [[Distance Bounding and Secure Ranging]]: two-way ranging, where a relay or delay can only make a sender look farther away.
+- [[Secure Localization and Position Verification]]: proving a device's position to others, which a receiver's own GNSS fix cannot do.
 - [[Verifiable Delay Functions and Randomness Beacons]]: another design whose security rests on time passing.
 - [[Byzantine Fault Tolerance]]: the adversary model, with the satellite as the only honest sender and the air as the network.
 - [[Cryptography]]: AES, hashes and signatures in the networking area.

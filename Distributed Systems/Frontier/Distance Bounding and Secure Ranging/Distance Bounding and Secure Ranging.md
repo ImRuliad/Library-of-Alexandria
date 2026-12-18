@@ -40,7 +40,7 @@ sources:
   - https://arxiv.org/pdf/2204.11641
   - https://www.rfc-editor.org/rfc/rfc8915
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -298,7 +298,7 @@ Core 6.2 (2025) added a discrete Fourier transform (DFT) based detector against 
 
 ### From One Distance to a Position: Verifiable Multilateration
 
-Distance bounding gives an *upper* bound to one verifier. Čapkun and Hubaux combine three or more: each verifier runs distance bounding, the system estimates a position, and accepts it only if the distances are consistent and the position lies inside a triangle of verifiers ([IEEE JSAC, Feb 2006](https://infoscience.epfl.ch/record/99327/files/secpos_JSAC.pdf)). A device can only make itself look farther from each verifier. Moving to any other point inside the triangle means getting closer to at least one vertex, which it cannot fake, so the check fails. Outside the triangle there is no such guarantee, and colluding or cloned devices can spread out and defeat it. Francillon et al. propose the same thing in a car: three in-cabin nodes running RF distance bounding to confirm the key is inside ([NDSS 2011](https://www.s3.eurecom.fr/docs/ndss11_francillon.pdf)).
+Distance bounding gives an *upper* bound to one verifier. Čapkun and Hubaux combine three or more: each verifier runs distance bounding, the system estimates a position, and accepts it only if the distances are consistent and the position lies inside a triangle of verifiers ([IEEE JSAC, Feb 2006](https://infoscience.epfl.ch/record/99327/files/secpos_JSAC.pdf)). A device can only make itself look farther from each verifier. Moving to any other point inside the triangle means getting closer to at least one vertex, which it cannot fake, so the check fails. Outside the triangle there is no such guarantee, and colluding or cloned devices can spread out and defeat it; [[Secure Localization and Position Verification]] covers that colluding-prover limit, hidden and mobile verifiers, and internet-scale versions. Francillon et al. propose the same thing in a car: three in-cabin nodes running RF distance bounding to confirm the key is inside ([NDSS 2011](https://www.s3.eurecom.fr/docs/ndss11_francillon.pdf)).
 
 *Worked example:* verifiers at the corners of a 10 m triangle; a phone at the centroid (about 5.8 m from each) wants to appear 1 m from verifier A to trigger an "inside the driver's door" rule. It would have to shrink its distance to A by about 4.8 m. It can enlarge distances to B and C, but not shrink A's, so the claimed point is rejected.
 
@@ -345,7 +345,7 @@ The invariant "an attacker can add delay but never remove it" shows up wherever 
 - **Prover honesty.** Everything above against distance fraud assumes the prover's $t_{\text{proc}}$ is fixed and honest. A phone whose UWB firmware is compromised can answer early. Tamper resistance, or protocols designed against terrorist fraud, cost hardware or rounds.
 - **Narrowband radios.** Bluetooth's appeal is that it is everywhere; its symbols are hundreds of times longer than UWB pulses, which is the early-detect/late-commit problem in its purest form. Whether PBR plus RTT plus detectors can ever reach UWB's guarantees is open.
 - **Clock trust inside two-way ranging.** Two-way ranging removes the need for synchronized clocks but not for honest *rates*; drift compensation driven by the received signal is an attack surface.
-- **One verifier is not a position.** Distance bounding proves "within d of me". Proving a *location* needs several verifiers surrounding the device, and colluding devices break even that.
+- **One verifier is not a position.** Distance bounding proves "within d of me". Proving a *location* needs several verifiers surrounding the device, and colluding devices break even that (see [[Secure Localization and Position Verification]]).
 - **Broadcast stays one-way.** No protocol trick gives a GNSS receiver a two-way channel. Delay detection there depends on independent clocks, a theme shared with [[Securing Time]] and [[Verifiable Delay Functions and Randomness Beacons|other designs that rest on time passing]].
 - **Formal verification of timing.** Symbolic tools can find logical flaws like distance hijacking, but the physical-layer attacks (overshadowing, NGD, drift) are outside their models; combining the two is still research.
 
@@ -397,5 +397,6 @@ The invariant "an attacker can add delay but never remove it" shows up wherever 
 - [[Time in Virtual Machines]]: another place where a biased clock rate moves every measured interval.
 - [[Time and Clocks]] and [[Clock-Assisted Consensus]]: systems that stay safe under delay as long as uncertainty bounds are honest.
 - [[Failure Models]] and [[Byzantine Fault Tolerance]]: the adversary models, extended here with geometry.
+- [[Secure Localization and Position Verification]]: from one distance bound to a verified position, and why colluding provers make it hard.
 - [[Verifiable Delay Functions and Randomness Beacons]]: another design whose security rests on time passing.
 - [[Cryptography]]: the AES, MACs and signatures used around the timed phase.
