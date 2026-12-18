@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/abs/2409.04366v2
   - https://www.usenix.org/conference/usenixsecurity25/presentation/heimbach
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -378,4 +378,5 @@ Open problems:
 - [[Byzantine Fault Tolerance]], [[Asynchronous Consensus]] and [[One-Round BFT Finality]] — leader-based protocols whose leaders are DoS targets.
 - [[Fair Ordering]] — the ordering power a skipped leader hands to the next one.
 - [[Leaderless Consensus]] — avoiding a single leader altogether.
-- Planned: [[Validator Network Anonymity]] (hiding the leader's IP instead of its identity), [[Based Preconfirmations and Proposer Lookahead]] (why Ethereum's schedule got more public), [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]], [[Eclipse Attacks and Peer Selection]], [[Peer Discovery and Kademlia DHTs]].
+- Planned: [[Validator Network Anonymity]] (hiding the leader's IP instead of its identity), [[Based Preconfirmations and Proposer Lookahead]] (why Ethereum's schedule got more public), [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
+- [[Peer Discovery and Kademlia DHTs]]: how validators find peers, and its [[Peer Discovery and Kademlia DHTs#Eclipse Attacks and Peer Selection|eclipse attacks and peer selection]] section.

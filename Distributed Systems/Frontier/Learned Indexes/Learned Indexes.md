@@ -30,7 +30,7 @@ sources:
   - https://usenix.org/conference/fast23/presentation/li-pengfei
   - https://arxiv.org/html/2508.14239v1
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -65,7 +65,7 @@ updated: 2026-12-11
 - **RMI** stacks models in stages and stores each leaf model's min and max error, so a lookup is model, model, then a short search. Its worst-case error isn't known until it's trained.
 - **PGM-index** (VLDB 2020) builds the optimal set of line segments that each predict within $\pm\varepsilon$ of the true position, recursively, in one pass. It has the same worst-case I/O bound as a B-tree and, with $\varepsilon = \Theta(B)$, uses $O(n/B^2)$ space with high probability against a B-tree's $\Theta(n/B)$ ([Ferragina and Vinciguerra](https://arxiv.org/pdf/1910.06169); [ICML 2020](http://proceedings.mlr.press/v119/ferragina20a/ferragina20a.pdf)).
 - **ALEX** (SIGMOD 2020) makes learned indexes updatable: keys go where the model predicts, in arrays with deliberate gaps, and nodes expand or split by a cost model. It reported up to 4.1 times the throughput of a B+-tree with an index up to 800 times smaller ([Ding et al.](https://arxiv.org/pdf/1905.08898)).
-- **In distributed systems** the ideas show up as per-file models in [[LSM Trees]] (Bourbon, Bigtable, a 2026 RocksDB study), client-side models that let a client compute where a key lives in a remote server's memory over [[RDMA and Datacenter Transports|RDMA]] (XStore, ROLEX), and learned, order-preserving hashing for a DHT (LEAD). Learned Bloom and range filters are covered in [[Bloom and Range Filters]].
+- **In distributed systems** the ideas show up as per-file models in [[LSM Trees]] (Bourbon, Bigtable, a 2026 RocksDB study), client-side models that let a client compute where a key lives in a remote server's memory over [[RDMA and Datacenter Transports|RDMA]] (XStore, ROLEX), and learned, order-preserving hashing for a [[Peer Discovery and Kademlia DHTs|DHT]] (LEAD). Learned Bloom and range filters are covered in [[Bloom and Range Filters]].
 - **Where it is now (Dec 2026).** Robustness studies dominate: a September 2025 analysis (PACMMOD, presented at SIGMOD 2026) found "none of the SOTA updatable learned indexes can robustly outperform traditional indexes" ([Luo et al.](https://minhui-xie.github.io/papers/sigmod26-robust_learned_index.pdf)); a 2026 paper traced concurrent insert stalls to every node rebuilding at once; a 2026 workshop paper put ALEX+ inside PostgreSQL and saw a 2.8x lookup win shrink to 1.46x, and to 3–10% end to end.
 
 ## ***The Problem***

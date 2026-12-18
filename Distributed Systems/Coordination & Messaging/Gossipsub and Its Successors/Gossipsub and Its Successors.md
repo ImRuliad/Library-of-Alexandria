@@ -36,7 +36,7 @@ sources:
   - https://specs.optimism.io/protocol/rollup-node-p2p.html
   - https://coinranking.com/news/ethereum-targets-january-26-glamsterdam-mainnet-hoodi-test-december
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -127,7 +127,7 @@ In PeerSim with 10,000 nodes, Plumtree kept relative message redundancy near 0 a
 
 ### Sybils and Eclipses
 
-In an open network, identities are free. An attacker can spin up many peers (a **Sybil** attack) and try to fill a victim's mesh (an **eclipse**), then drop, delay or censor what the victim sees. Crash-fault gossip analysis, as in [[Gossip and Membership]], does not cover this; the [[Failure Models|failure model]] is closer to [[Byzantine Fault Tolerance|Byzantine]] relays that cannot forge signatures but can choose what to forward. Gossipsub's answer is not consensus but local reputation: each node scores each peer from what it can observe, and keeps some connections the attacker cannot choose (outbound dials, explicit peers) ([Vyzovitis et al., 2020](https://arxiv.org/abs/2007.02754)).
+In an open network, identities are free. An attacker can spin up many peers (a **Sybil** attack) and try to fill a victim's mesh (an **eclipse**), then drop, delay or censor what the victim sees. Crash-fault gossip analysis, as in [[Gossip and Membership]], does not cover this; the [[Failure Models|failure model]] is closer to [[Byzantine Fault Tolerance|Byzantine]] relays that cannot forge signatures but can choose what to forward. Gossipsub's answer is not consensus but local reputation: each node scores each peer from what it can observe, and keeps some connections the attacker cannot choose (outbound dials, explicit peers) ([Vyzovitis et al., 2020](https://arxiv.org/abs/2007.02754)). Who the candidates are in the first place comes from discovery (discv5 in Ethereum, the Kad-DHT in IPFS), covered with the eclipse attacks on it in [[Peer Discovery and Kademlia DHTs]].
 
 ## ***How We Got Here***
 
@@ -388,6 +388,7 @@ Open problems:
 *Membership and epidemic basics are one note back; coded alternatives and the data they carry are in the data availability notes.*
 
 - [[Gossip and Membership]]: epidemic spreading and failure detection, the crash-fault foundations.
+- [[Peer Discovery and Kademlia DHTs]]: how nodes find the peers a mesh is built from, and eclipse attacks on that step.
 - [[Reliable Broadcast]]: deterministic broadcast guarantees that gossip gives up.
 - [[Network Coding for Data Availability]]: RLNC propagation and the mump2p sidecar that runs beside gossipsub.
 - [[Data Availability Sampling]]: PeerDAS columns and cells, the traffic partial messages were built for.

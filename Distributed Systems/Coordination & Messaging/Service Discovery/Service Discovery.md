@@ -41,7 +41,7 @@ sources:
   - https://kubernetes.io/blog/2026/04/21/gateway-api-v1-5/
   - https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -373,6 +373,7 @@ Both incidents share a shape with Eureka's self-preservation rule pointing the o
 
 - [[Cluster Metadata and Routing]] — Shard maps inside storage systems, and the full analysis of the DynamoDB DNS race.
 - [[Gossip and Membership]] — SWIM, failure detection and Fly.io's gossip-based global discovery.
+- [[Peer Discovery and Kademlia DHTs]] — Discovery with no registry: Kademlia DHTs in open peer-to-peer networks.
 - [[Coordination Services]] — Chubby, ZooKeeper and etcd, the stores behind many registries.
 - [[Load Balancing]] — The balancing algorithms themselves: L4 versus L7, least-request, consistent hashing.
 - [[Queueing Theory for Systems]] — The power of two choices behind most client-side balancers.

@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/abs/1803.03620
   - https://fly.io/blog/corrosion
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -260,6 +260,7 @@ Open problems:
 - [[Raft]] — timeouts in Raft are failure detectors that may be wrong
 - [[Paxos]] — Rapid uses Fast Paxos to agree on membership changes
 - [[Gossipsub and Its Successors]] — gossip turned into open-network pub/sub: meshes, peer scoring and duplicate control
+- [[Peer Discovery and Kademlia DHTs]] — membership without a trusted operator: Kademlia, discv5 and eclipse attacks
 - [[Coordination Services]] — the consensus-backed alternative for membership and ownership
 - [[Leases and Fencing]] — how to act safely on a membership guess
 - [[Reliability Patterns]] — retries, backoff and blast-radius limits
