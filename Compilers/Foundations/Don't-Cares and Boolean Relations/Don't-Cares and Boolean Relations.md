@@ -474,3 +474,4 @@ Open problems:
 - [[Dataflow Analysis]] and [[Abstract Interpretation]]: known bits and demanded bits, the software controllability and observability facts.
 - [[Classic Optimizations]]: CSE, GVN and dead-code elimination, the software resubstitution and ODC cases.
 - [[Translation Validation]]: refinement, the software feasibility rule.
+- [[SAT-Based Design Debugging]]: a free variable on a suspect line is a full don't-care; the values the solver picks there sample the fix's care set.

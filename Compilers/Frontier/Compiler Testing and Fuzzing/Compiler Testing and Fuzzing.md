@@ -558,3 +558,4 @@ Open problems as of late 2026:
 - [[Floating-Point Error Analysis Tools]] — Sound error bounds as a stronger oracle than fixed tolerances.
 - [[Binary Lifting and Decompilation]] — Differential fuzzing of decompilers (BIN2WRONG) and formal validation of lifters.
 - [[Coverage Checking with Guards and GADTs]] — Ikaros (OOPSLA 2025), a solver-backed generator that found 16 bugs in scalac and javac exhaustiveness checkers.
+- [[SAT-Based Design Debugging]] — Blame minimization with SAT and MaxSAT (including BugAssist for C), the complement of shrinking the test with delta debugging.

@@ -508,3 +508,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Functional ECO and Patch Generation]]: patching a signed-off netlist to a changed spec, with LEC localizing the change and signing off the patch.
 - [[Exact Logic Synthesis]]: SAT-based resynthesis of small windows, whose results the checker re-verifies on the whole design.
 - [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
+- [[SAT-Based Design Debugging]]: finding which gates or statements explain a counterexample, once a true NEQ is confirmed.

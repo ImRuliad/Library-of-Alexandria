@@ -429,3 +429,4 @@ Open problems:
 - [[Interpolation-Based Software Model Checking]]: BLAST, IMPACT and CPAchecker's IMC in depth.
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: the invariants and abstractions interpolants approximate.
 - [[Program Synthesis]]: Skolem functions and functional synthesis, the general form of extracting definitions.
+- [[SAT-Based Design Debugging]]: the localization that picks the site before an interpolant builds the fix there.

@@ -419,3 +419,4 @@ The only head-to-head read for this note is Liao, Adegbija and Lysecky (Aug 2024
 - [[Synthetic Data]] — Round-trip data generation.
 - [[Logic Equivalence Checking]] — How LEC engines work: SAT sweeping, k-induction, signal correspondence, and the open and commercial tools these benchmarks call.
 - [[Logic Synthesis with And-Inverter Graphs]] — What Yosys and ABC do to the RTL after it parses: AIG rewriting and LUT or cell mapping.
+- [[SAT-Based Design Debugging]] — Formal bug localization in RTL and netlists, and the 2024 to 2026 LLM localizers that skip it.
