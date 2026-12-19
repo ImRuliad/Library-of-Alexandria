@@ -397,3 +397,4 @@ Open problems:
 - [[Adaptive Mesh Refinement Frameworks on GPUs]] — Planned: block-structured and octree AMR on GPUs.
 - [[Partition-Independent Determinism for Unstructured Meshes]] — Planned: OP2-style ordering across process counts.
 - [[Lane-Capped Coloring and Round Packing]] — Rounds capped at $W$ items: bounds, wrap-around and repair under the cap.
+- [[Colored Gauss-Seidel in GPU Physics Solvers]] — Physics solvers whose contact graphs change every step: keep, recolor or overflow.
