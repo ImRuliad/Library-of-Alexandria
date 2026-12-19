@@ -122,7 +122,7 @@ Why then is there a research literature? Three reasons:
 - **Color count drift.** Deletions free colors that first-fit will not reclaim. For a scatter schedule the number of colors is the number of rounds (or launches), so drift is a direct slowdown.
 - **Edge coloring wants $\Delta$, not $2\Delta - 1$.** For two-target items (mesh edges), the optimum is $\Delta$ or $\Delta+1$, but greedy repair can reach $2\Delta - 1$; dynamic algorithms that keep $(1+\epsilon)\Delta$ colors exist but carry large constants ([Bhattacharya, Costa, Panski & Solomon](https://arxiv.org/pdf/2311.03267); [Ghaffari & Peng, Nov 2026](https://arxiv.org/pdf/2611.06611)).
 
-The scatter-schedule version adds a fourth constraint the theory ignores: **lanes**. If each round may hold at most $W$ items (a warp, or a block's worth), a color can be "full", and repair must also respect that cap, as in the round builder of the parent note.
+The scatter-schedule version adds a fourth constraint the theory ignores: **lanes**. If each round may hold at most $W$ items (a warp, or a block's worth), a color can be "full", and repair must also respect that cap, as in the round builder of the parent note ([[Lane-Capped Coloring and Round Packing]]).
 
 ### A Cost Model - Rebuild, Repair or Sort
 
@@ -350,7 +350,7 @@ Open problems:
 
 - **History-free repair.** A canonical coloring (one that depends only on the current pattern, such as first-fit in a fixed global order) cannot generally be repaired locally: one change can cascade through the priority order. How far cascades go on real AMR meshes is unmeasured.
 - **When to rebuild.** Repair lets colors drift upward. A policy that rebuilds when colors exceed a threshold, or at fixed intervals so that restarts line up, has not been studied for scatter schedules.
-- **Lane-capped repair.** Theory treats colors as unbounded sets; a warp-round schedule caps each color at $W$ items. Repair with capacity limits is a bin-packing variant without published GPU work that this run found.
+- **Lane-capped repair.** Theory treats colors as unbounded sets; a warp-round schedule caps each color at $W$ items. Repair with capacity limits is a bin-packing variant without published GPU work that this run found; [[Lane-Capped Coloring and Round Packing]] sketches a one-hop eviction repair and the bounds it works against.
 - **Hubs that move.** Embedding rows and popular experts change every step; splitting hubs ([[Deterministic Scatter-Adds by Conflict-Free Scheduling#Worked Example - Hub Species in a Reaction Mechanism|parent note]]) needs per-step hub detection, which is itself a histogram ([[GPU Histogram and Scatter-Add Kernels]]).
 - **Distributed meshes.** Repair across partitions needs halo color exchange and must stay partition-independent for cross-configuration reproducibility, the problem OP2 solved for static meshes ([Siklósi et al.](https://wrap.warwick.ac.uk/182345/7/WRAP-enabling-Bitwise-reproducibility-unstructured-computational-motif-2024.pdf); [[Partition-Independent Determinism for Unstructured Meshes]]).
 
@@ -396,3 +396,4 @@ Open problems:
 - [[GPU Histogram and Scatter-Add Kernels]] — Planned: atomics, privatization and hub detection.
 - [[Adaptive Mesh Refinement Frameworks on GPUs]] — Planned: block-structured and octree AMR on GPUs.
 - [[Partition-Independent Determinism for Unstructured Meshes]] — Planned: OP2-style ordering across process counts.
+- [[Lane-Capped Coloring and Round Packing]] — Rounds capped at $W$ items: bounds, wrap-around and repair under the cap.

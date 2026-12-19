@@ -227,7 +227,7 @@ Line by line:
 - Placing the item marks its targets as used in that round.
 - The result `round_of[i]` is turned into a table `sched[r][lane]` of item IDs, padded with $-1$ for idle lanes.
 
-Ordering matters for quality: placing items that touch hubs first (largest-degree-first, the same idea as LDF coloring in [[Parallel Graph Coloring, MIS and Matching on GPUs]]) tends to give fewer rounds. For a whole mesh, the greedy pass can be replaced by a parallel GPU coloring; Siklósi et al. found a distributed coloring used more colors than the single-node greedy one (Airfoil 14 vs 4, Aero 17 vs 5, MG-CFD 19 vs 7) but did not need the whole mesh on one node ([Siklósi et al. 2024](https://wrap.warwick.ac.uk/182345/7/WRAP-enabling-Bitwise-reproducibility-unstructured-computational-motif-2024.pdf)).
+Ordering matters for quality: placing items that touch hubs first (largest-degree-first, the same idea as LDF coloring in [[Parallel Graph Coloring, MIS and Matching on GPUs]]) tends to give fewer rounds. When the lane bound $\lceil M/W \rceil$ is the larger term, better packings exist: one-target scatters reach $\max(\Delta, \lceil M/W\rceil)$ exactly by a wrap-around rule, and equitable coloring guarantees $\max(s(\Delta-1)+1, \lceil M/W\rceil)$ instead of greedy's sum ([[Lane-Capped Coloring and Round Packing]]). For a whole mesh, the greedy pass can be replaced by a parallel GPU coloring; Siklósi et al. found a distributed coloring used more colors than the single-node greedy one (Airfoil 14 vs 4, Aero 17 vs 5, MG-CFD 19 vs 7) but did not need the whole mesh on one node ([Siklósi et al. 2024](https://wrap.warwick.ac.uk/182345/7/WRAP-enabling-Bitwise-reproducibility-unstructured-computational-motif-2024.pdf)).
 
 ### Running the Rounds in a Warp
 
@@ -432,6 +432,7 @@ Open problems:
 - [[Shared Memory and Bank Conflicts]] — Accumulators staged in shared memory.
 - [[Work Stealing and Dynamic Load Balancing]] — Balancing uneven rounds and hub work.
 - [[Incremental Recoloring for Changing Scatter Patterns]] — Keeping the schedule valid when the mesh refines or routing changes.
+- [[Lane-Capped Coloring and Round Packing]] — Packing rounds under the $W$-lane cap; equitable coloring and wrap-around.
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the dependency-ordered cousin of coloring.
 - [[Kernel Launch Internals and Launch Overhead]] — The cost of one launch per global color.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos `ScatterView`.

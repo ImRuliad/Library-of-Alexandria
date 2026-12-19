@@ -431,3 +431,4 @@ Open problems:
 - [[Sorting and Hashing on GPUs]] — The hash functions behind fixed pseudo-random priorities.
 - [[Register Allocation]] — The compiler's graph-coloring problem, solved sequentially and for a different goal.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Using colors as rounds for race-free, bitwise-reproducible scatter-adds, and the hub floor on round count.
+- [[Lane-Capped Coloring and Round Packing]] — Balanced, equitable and size-capped colorings for warp rounds and global colors.
