@@ -10,6 +10,7 @@ tags:
   - eco
 status: draft
 sources:
+  - https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-76.pdf
   - https://www.eecg.utoronto.ca/~veneris/tcad5.pdf
   - https://research.ibm.com/publications/deltasyn-an-efficient-logic-difference-optimizer-for-eco-synthesis
   - https://alcom.ee.ntu.edu.tw/assets/publications/iccad10-eco.pdf
@@ -205,6 +206,7 @@ timeline
     2026 : Graph-diff ECO for HLS IR (arXiv)
 ```
 
+- **Incremental synthesis.** Watanabe and Brayton's 1990 Berkeley report treats engineering changes as incremental synthesis, and is where [[Don't-Cares and Boolean Relations]] takes its adder-and-comparator Boolean relation example ([UCB/ERL M90/76](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-76.pdf)).
 - **Debugging first.** Smith, Veneris, Ali and Viglas put a multiplexer on every line of the circuit, with a select variable choosing between the real value and a free one, copied the circuit once per failing test, and asked SAT for exactly $N$ active selects. The solutions are the sets of lines that could explain every failure. A binary adder tree kept the cardinality constraint to $O(n)$ clauses ([TCAD 2005](https://www.eecg.utoronto.ca/~veneris/tcad5.pdf)). Tang et al. use this encoding directly to locate errors before building patches ([DATE 2012](https://past.date-conference.com/date15/files/proceedings/2012/pdffiles/12.6_1.pdf)).
 - **Structural diffing at IBM.** DeltaSyn (Krishnaswamy, Ren, Modi, Puri) found equivalent signals from the inputs forward, matched downstream logic from the outputs backward, and patched only the gap, keeping an average of 97% of the existing logic; a typical ECO on a 10K-gate design took about 200 seconds ([ICCAD 2009](https://research.ibm.com/publications/deltasyn-an-efficient-logic-difference-optimizer-for-eco-synthesis)).
 - **Interpolation.** Wu, Yang, Huang and Jiang paired a library of small error models with an interpolation engine for everything else ([paper](https://alcom.ee.ntu.edu.tw/assets/publications/iccad10-eco.pdf)). The detail is in Step 3 below.
@@ -347,6 +349,7 @@ Open problems:
 
 **Surveys and foundations**
 
+- Yosinori Watanabe, Robert Brayton, [Incremental Synthesis for "Engineering Changes" (UCB/ERL M90/76, 1990)](https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/ERL-90-76.pdf).
 - Jie-Hong R. Jiang, Victor N. Kravets, Nian-Ze Lee, [Engineering Change Order for Combinational and Sequential Design Rectification (DATE 2020)](https://past.date-conference.com/proceedings-archive/2020/pdf/1064.pdf).
 - Victor N. Kravets, Jie-Hong R. Jiang, Heinz Riener, [Learning to Automate the Design Updates From Observed Engineering Changes in the Chip Development Cycle (DATE 2020)](https://past.date-conference.com/proceedings-archive/2020/pdf/1066.pdf).
 - Priyank Kalla, [Partial Logic Synthesis: Synthesis of ECO and Rectification Functions (slides, University of Utah)](https://my.eng.utah.edu/~kalla/ECE5740/partial-synthesis.pdf).

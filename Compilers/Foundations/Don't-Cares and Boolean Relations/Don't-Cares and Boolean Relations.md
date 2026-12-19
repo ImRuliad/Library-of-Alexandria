@@ -464,6 +464,7 @@ Open problems:
 - [[Exact Logic Synthesis]]: CIOPS and eSLIM resynthesize windows exactly under the relations described here.
 - [[Craig Interpolation in Synthesis and Verification]]: how the new function is read off the SAT proof, interpolant strength, and the same trick in functional dependency, ECO patches and model checking.
 - [[Transduction and High-Effort AIG Optimization]]: Muroga's permissible functions revived, adding and removing wires with don't-cares.
+- [[Functional ECO and Patch Generation]]: every ECO patch is an incompletely specified function, on-set where the net must be 1, off-set where it must be 0.
 - [[Logic Equivalence Checking]]: the same miters and SAT sweeping, and how X values and RTL don't-cares are checked.
 - [[Hardware Model Checking with IC3 and k-Induction]]: the induction behind sequential don't-cares.
 - [[Majority and XOR Logic Representations]]: MIGs and XAGs, where don't-care rewriting databases are also built.

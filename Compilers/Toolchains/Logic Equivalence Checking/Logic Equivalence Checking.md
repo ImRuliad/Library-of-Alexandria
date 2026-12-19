@@ -99,7 +99,7 @@ A modern flow rewrites the design many times:
 | Sequential optimization | Constant registers removed, duplicate registers merged, state machines re-encoded, registers moved (retiming) | Register-by-register correspondence is lost |
 | Test insertion | Scan chains threaded through every flip-flop | Must be functionally invisible when test mode is off |
 | Physical implementation | Buffers, clock gating, gate resizing, hold fixes | Small local edits across millions of cells |
-| Functional ECO | A late RTL fix is patched directly into the netlist with spare gates | The patch is written by hand or by a tool, not by synthesis |
+| [[Functional ECO and Patch Generation\|Functional ECO]] | A late RTL fix is patched directly into the netlist with spare gates | The patch is written by hand or by a tool, not by synthesis |
 
 Simulation can't close this gap. A 64-bit adder alone has $2^{128}$ input pairs, and gate-level simulation of a full chip runs orders of magnitude slower than RTL simulation. Equivalence checking replaces "run the same tests again" with "prove the new version can't differ". It is also why designers can turn on aggressive synthesis: Synopsys's datasheet says Formality supports synthesis optimizations "without requiring users to disable them" to pass ([Formality datasheet, 2019](https://www.synopsys.com/content/dam/synopsys/implementation%26signoff/datasheets/formality-and-formality-ultra-ds.pdf)).
 
@@ -411,7 +411,7 @@ Two reasons explain the gap in adoption. Hardware has no unbounded memory, point
 
 **Commercial tools (vendor claims, not independently measured)**
 
-- **Cadence Conformal AI Studio** (launched March 13 2025) bundles Conformal AI Equivalence, AI ECO and AI Low Power. Cadence claims up to 5X runtime from fully distributed engines, and 5X to 10X speedups for LEC abort resolution ([launch post](https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/conformal-ai-studio-improves-soc-designer-productivity-by-10x); [product page, updated Dec 2026](https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/logic-equivalence-checking.html)). Its Conformal Abort Resolution reuses the Cerebrus reinforcement-learning setup to explore many solver recipes in parallel on aborting modules ([Cadence, Jun 30 2026](https://community.cadence.com/cadence_blogs_8/b/di/posts/mastering-advanced-debug-in-conformal-lec-mapping-to-ai-driven-abort-resolution)).
+- **Cadence Conformal AI Studio** (launched March 13 2025) bundles Conformal AI Equivalence, AI ECO (see [[Functional ECO and Patch Generation]]) and AI Low Power. Cadence claims up to 5X runtime from fully distributed engines, and 5X to 10X speedups for LEC abort resolution ([launch post](https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/conformal-ai-studio-improves-soc-designer-productivity-by-10x); [product page, updated Dec 2026](https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/logic-equivalence-checking.html)). Its Conformal Abort Resolution reuses the Cerebrus reinforcement-learning setup to explore many solver recipes in parallel on aborting modules ([Cadence, Jun 30 2026](https://community.cadence.com/cadence_blogs_8/b/di/posts/mastering-advanced-debug-in-conformal-lec-mapping-to-ai-driven-abort-resolution)).
 - **Synopsys Formality** markets "5X faster with ML-driven adaptive distributed verification", choosing a verification strategy from design characteristics ([Formality page, Apr 2026](https://www.synopsys.com/implementation-and-signoff/signoff/formality.html)).
 - Neither vendor publishes the designs behind these figures.
 
@@ -505,5 +505,6 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Formal Methods in Practice]]: model checking in industry, from the Distributed Systems side of the vault.
 - [[Logic Synthesis with And-Inverter Graphs]]: the optimizer LEC checks, on the same AIG IR, with `&fraig` reused as a synthesis pass.
 - [[Craig Interpolation in Synthesis and Verification]]: two-copy SAT encodings whose proofs yield ECO patches and interpolation-based model checking for sequential equivalence.
+- [[Functional ECO and Patch Generation]]: patching a signed-off netlist to a changed spec, with LEC localizing the change and signing off the patch.
 - [[Exact Logic Synthesis]]: SAT-based resynthesis of small windows, whose results the checker re-verifies on the whole design.
 - [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
