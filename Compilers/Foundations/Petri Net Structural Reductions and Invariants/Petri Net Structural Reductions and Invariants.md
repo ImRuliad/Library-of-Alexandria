@@ -385,7 +385,7 @@ Paviot-Adet, Poitrenaud, Renault and Thierry-Mieg split stutter-insensitivity in
 - [[Symbolic Model Checking]]: image-based fixpoints and the MCC results for symbolic engines.
 - [[Ehrhart Polynomials and Counting Integer Points]]: counting the integer points that reduction equations describe.
 - [[LTL Model Checking and Büchi Automata]] (planned): the temporal properties that reductions must preserve.
-- [[Partial Order Reduction]] (planned): stubborn and ample sets, the dynamic counterpart to structural reductions.
+- [[Partial Order Reduction]]: stubborn and ample sets, the dynamic counterpart to structural reductions.
 - [[Binary Decision Diagrams]]: the symbolic sets behind the residual engines.
 - [[Abstract Interpretation]] and [[Loop Invariants and Hoare Logic]]: linear invariants in programs, found by polyhedra or written by hand.
 - [[Dynamically Scheduled HLS and Elastic Circuits]]: marked graphs, the Petri-net subclass used to size buffers in dataflow circuits.

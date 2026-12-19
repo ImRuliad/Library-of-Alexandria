@@ -431,6 +431,7 @@ Open problems:
 - [[Knowledge Compilation and Model Counting]] (planned): other canonical forms and what each makes cheap.
 - [[Saturation and Decision Diagrams for State Spaces]]: saturation, MDDs, LDDs and SDDs for concurrent models in depth.
 - [[Petri Net Structural Reductions and Invariants]]: invariants and net reductions that settle many Petri-net queries before symbolic search.
+- [[Partial Order Reduction]]: the explicit-state answer to interleaving explosion, pruning orders of independent steps instead of compressing the state set.
 - [[LTL Model Checking and Büchi Automata]] (planned): LTL via automata products and fair-cycle detection.
 - [[Logic Equivalence Checking]]: BDDs as the first equivalence checker, then SAT sweeping.
 - [[Don't-Cares and Boolean Relations]]: the freedom Restrict and frontier simplification exploit.

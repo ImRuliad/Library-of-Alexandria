@@ -43,7 +43,7 @@ sources:
   - https://lwn.net/SubscriberLink/1053142/8ec93e58d5d3cc06/
   - https://lwn.net/Articles/1053625/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -384,7 +384,7 @@ The trouble is that the standard's notion of dependency is semantic and the opti
 
 - **Differential trace checking.** `cmmtest` compiles sequential C, records the memory trace, and checks that every difference from the reference trace is one of the sound eliminations or reorderings ([PLDI 2013](https://zenodo.org/record/32522/files/article.pdf)).
 - **Model-based litmus testing.** Téléchat compiles litmus tests, simulates the compiled code with herd7 under the architecture model, and compares against the source model. It found an LLVM AArch64 bug where an acquire `atomic_exchange` became `SWP` and a later dead-register optimization changed its destination to the zero register `WZR`; architecturally that no longer counts as a read for acquire purposes, so ordering was lost (LLVM issue #68428). The paper's point: "this bug disappears under direct observation", and newer hardware relaxations can expose old compiler bugs ([Geeson 2024](https://ar5iv.labs.arxiv.org/html/2401.09474)). See [[Compiler Testing and Fuzzing]].
-- **Program-level checking.** For user code, Miri emulates weak memory with per-location store buffers; it "will never generate weak memory behaviours forbidden by the C++11 model" but cannot produce all allowed ones ([Miri](https://doc.rust-lang.org/nightly/nightly-rustc/miri/concurrency/weak_memory/index.html)). Miri-GenMC instead explores every execution the model allows for bounded programs, excluding load buffering ([Miri-GenMC](https://rust.googlesource.com/miri/+/HEAD/doc/genmc.md)). ThreadSanitizer checks happens-before at run time with vector clocks ([[Sanitizers]]).
+- **Program-level checking.** For user code, Miri emulates weak memory with per-location store buffers; it "will never generate weak memory behaviours forbidden by the C++11 model" but cannot produce all allowed ones ([Miri](https://doc.rust-lang.org/nightly/nightly-rustc/miri/concurrency/weak_memory/index.html)). Miri-GenMC instead explores every execution the model allows for bounded programs, using GenMC's optimal [[Partial Order Reduction|dynamic partial order reduction]], excluding load buffering ([Miri-GenMC](https://rust.googlesource.com/miri/+/HEAD/doc/genmc.md)). ThreadSanitizer checks happens-before at run time with vector clocks ([[Sanitizers]]).
 
 ## ***Where It Is Now***
 ---
@@ -460,6 +460,7 @@ The P3692 recipe is worth reading closely because it is how compilers are now to
 - [[Instruction Selection]] and [[Instruction Scheduling]]: where the mapping tables and fence placement become instructions.
 - [[LLVM]] and [[Intermediate Representations]]: atomic orderings as IR attributes.
 - [[Sanitizers]]: ThreadSanitizer checks happens-before at run time.
+- [[Partial Order Reduction]]: the DPOR algorithms (TruSt, optimal DPOR) that GenMC and Nidhugg use to explore executions under these models.
 - [[Compiler Testing and Fuzzing]], [[Translation Validation]] and [[Verified Compilers]]: checking that compilers respect the model.
 - [[Reference Counting and Reuse]]: atomic reference counts and their cost.
 - [[Green Threads and Virtual Threads]] and [[JIT Compilation]]: runtimes that must emit correct barriers.
