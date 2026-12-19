@@ -50,7 +50,7 @@ sources:
   - https://arxiv.org/abs/2604.13290v2
   - https://pldi26.sigplan.org/track/pldi-2026-papers
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -409,7 +409,7 @@ The modern exemplar is **SuSLik**, which synthesizes imperative pointer programs
 
 *Write an interpreter for your language in Rosette and you get a verifier, an angelic executor and a synthesizer for it without writing any solver code.*
 
-Rosette extends Racket with symbolic values and four solver-aided queries: `verify` (find a counterexample), `solve` (find inputs that make assertions pass), `debug` (find a minimal unsat core) and `synthesize` (fill holes so assertions hold for all given symbolic inputs) ([Torlak and Bodik, PLDI 2014](https://www.brinckerhoff.org/clements/2214-csc530/Files/tb-rosette-2014.pdf)). Its symbolic virtual machine merges program states at control-flow joins *by type*: booleans and integers merge into symbolic terms, equal-length lists merge element-wise, and anything else becomes a guarded union. That avoids both the path explosion of symbolic execution and the all-symbolic blowup of naive bounded model checking.
+Rosette extends Racket with symbolic values and four solver-aided queries: `verify` (find a counterexample), `solve` (find inputs that make assertions pass), `debug` (find a [[Minimal Unsatisfiable Subsets and Correction Sets|minimal unsat core]]) and `synthesize` (fill holes so assertions hold for all given symbolic inputs) ([Torlak and Bodik, PLDI 2014](https://www.brinckerhoff.org/clements/2214-csc530/Files/tb-rosette-2014.pdf)). Its symbolic virtual machine merges program states at control-flow joins *by type*: booleans and integers merge into symbolic terms, equal-length lists merge element-wise, and anything else becomes a guarded union. That avoids both the path explosion of symbolic execution and the all-symbolic blowup of naive bounded model checking.
 
 A Rosette synthesis query for the rounding sketch looks like this. It is a hand sketch, not run here, written in the style of the [Rosette guide](https://docs.racket-lang.org/rosette-guide/ch_essentials.html), whose own forms (`rosette/lib/synthax`, `??`, `synthesize #:forall ... #:guarantee ...`, `print-forms`) it uses:
 
@@ -609,3 +609,4 @@ Open problems as of late 2026:
 - [[Verified Lifting]] — Synthesis with legacy code as the spec and a DSL as the target: STNG, Dexter, MetaLift, Tenspiler, LLMLift, STAGG.
 - [[Loop Invariants and Hoare Logic]] — Invariant inference as a synthesis problem, from Houdini and ICE to LLM proposers.
 - [[Exact Logic Synthesis]] — Synthesis of minimum Boolean circuits from truth tables, with a SAT query per circuit size.
+- [[Minimal Unsatisfiable Subsets and Correction Sets]] — What Rosette's `debug` computes, and how solver cores are shrunk, enumerated and turned into blame.

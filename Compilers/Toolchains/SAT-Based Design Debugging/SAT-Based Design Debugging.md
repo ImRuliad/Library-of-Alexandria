@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/pdf/2611.31709
   - https://past.date-conference.com/date15/files/proceedings/2012/pdffiles/12.6_1.pdf
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -169,7 +169,7 @@ $$
 \Delta \text{ is a diagnosis} \iff \Delta \cap K \neq \emptyset \text{ for every conflict } K, \text{ and no proper subset of } \Delta \text{ has this property.}
 $$
 
-In plain English: every reason the design cannot be right must involve at least one part you blame, and you blame as few parts as possible. In SAT terms, a conflict set is the set of gates whose clauses appear in an unsatisfiable core, and a diagnosis is a minimal correction set (a minimal set of soft clauses whose removal makes the formula satisfiable). That duality is what lets core-based and MaxSAT-based debuggers return the same answers as the multiplexer version.
+In plain English: every reason the design cannot be right must involve at least one part you blame, and you blame as few parts as possible. In SAT terms, a conflict set is the set of gates whose clauses appear in an unsatisfiable core, and a diagnosis is a [[Minimal Unsatisfiable Subsets and Correction Sets|minimal correction set]] (a minimal set of soft clauses whose removal makes the formula satisfiable). That duality is what lets core-based and MaxSAT-based debuggers return the same answers as the multiplexer version.
 
 ### What a Suspect Is and Is Not
 
@@ -268,7 +268,7 @@ The multiplexer encoding adds variables for every line. Partial MaxSAT needs non
 | Hard | Input stimulus, expected outputs | No |
 | Soft | The CNF clauses of every gate (or gate groups) | Yes |
 
-A MaxSAT solution leaves the fewest soft clauses unsatisfied; those clauses are a minimum correction set and map back to gates ([Chen, Safarpour, Marques-Silva, Veneris, TCAD 2010](https://www.eecg.utoronto.ca/~veneris/9tcad2.pdf); journal year from [dblp](https://dblp.uni-trier.de/rec/journals/tcad/ChenSMV10.html)).
+A MaxSAT solution leaves the fewest soft clauses unsatisfied; those clauses are a [[Minimal Unsatisfiable Subsets and Correction Sets|minimum correction set]] and map back to gates ([Chen, Safarpour, Marques-Silva, Veneris, TCAD 2010](https://www.eecg.utoronto.ca/~veneris/9tcad2.pdf); journal year from [dblp](https://dblp.uni-trier.de/rec/journals/tcad/ChenSMV10.html)).
 
 - **Finer than a gate.** Each unsatisfied clause is one row of a gate's truth table, so the answer says which input combination of the gate is wrong. In sequential traces each clause also carries its time frame, so a histogram of solutions by cycle shows when the bug was excited.
 - **Grouping** clauses by gate or by module turns the same engine into gate-level or hierarchical debugging. Debugging modules first, then clauses inside the guilty module, gave 1.56x per-iteration speed-up on average.
@@ -417,3 +417,4 @@ Two observations.
 - [[LLM-Generated Testbenches and Assertions]]: the expected outputs the debugger must trust.
 - [[Compiler Testing and Fuzzing]]: delta debugging and test-case reduction, the complement of blame minimization.
 - [[DQBF and Skolem Function Synthesis]]: the quantified form of "is there a fix here for every input."
+- [[Minimal Unsatisfiable Subsets and Correction Sets]]: the general theory behind suspects: MUSes, MCSes, the hitting-set duality, and the extraction, enumeration and MaxSAT algorithms debuggers call.

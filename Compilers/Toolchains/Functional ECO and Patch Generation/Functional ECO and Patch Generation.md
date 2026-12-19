@@ -37,7 +37,7 @@ sources:
   - https://origin-www.synopsys.com/implementation-and-signoff/signoff/formality-eco.html
   - https://blogs.sw.siemens.com/aprisa/2022/04/26/a-cure-for-eco-headaches-aprisa-automates-metal-eco/
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -409,3 +409,4 @@ Open problems:
 - [[Translation Validation]]: the compiler-side analogue of proving each change rather than the tool.
 - [[Program Synthesis]]: Skolem functions and QBF synthesis, the general form of computing patch functions.
 - [[SAT-Based Design Debugging]]: the localization step in depth, from the multiplexer encoding to unsat cores, MaxSAT and long-trace windowing.
+- [[Minimal Unsatisfiable Subsets and Correction Sets]]: the MUS/MCS theory behind rectification-point search and MaxSAT localization.

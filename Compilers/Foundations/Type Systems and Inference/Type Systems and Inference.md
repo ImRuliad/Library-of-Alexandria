@@ -51,7 +51,7 @@ sources:
   - https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048
   - https://www.infoq.com/news/2026/09/swift-6-4-released/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -275,7 +275,7 @@ GHC went further the other way: OutsideIn(X) argues "for abandoning local let-bi
 
 HM(X) makes this formal: a Hindley-Milner system parameterized by a constraint domain X, with conditions on X under which principal types survive ([Odersky, Sulzmann & Wehr](https://flint.cs.yale.edu/spam/abstract/martin.html)). For `twice`, generation emits `α ~ β -> γ` (from `f x`), `α ~ γ -> δ` (from `f (f x)`) and `result ~ α -> β -> δ`; solving them in any order gives the same answer. The payoffs in a real compiler:
 
-- **Better errors.** All constraints are visible at once, so the checker can blame the least-trusted one instead of whichever came last.
+- **Better errors.** All constraints are visible at once, so the checker can blame the least-trusted one instead of whichever came last; done exactly, that is a minimum-weight correction set (see [[Minimal Unsatisfiable Subsets and Correction Sets]]).
 - **Richer domains.** Type class constraints (`Eq a`), subtyping (`α <: Animal`), and GHC's *implication constraints* (assumptions that hold only inside a GADT match) all fit. OutsideIn(X) solves implications on top of a solver for X, and shipped in GHC 7 ([Vytiniotis et al.](https://www.microsoft.com/en-us/research/publication/outsideinx-modular-type-inference-with-local-assumptions/)).
 - **Deferral.** Swift's checker builds a constraint system per expression, with *disjunction constraints* for overloaded names, and searches it ([Pestov, Oct 2025](https://forums.swift.org/t/roadmap-for-improving-the-type-checker/82952)).
 
@@ -497,3 +497,4 @@ Open problems:
 - [[Trait Solving]] — How rustc, GHC and Swift prove trait and class constraints, cycles and coinduction included.
 - [[Naming Opaque Types]] — Named existentials with inferred representations: TAIT, ATPIT and defining scopes.
 - [[ML Module Systems and Abstract Types]] — The module layer on top of Hindley-Milner: signatures, abstract types, applicative and generative functors, F-ing modules.
+- [[Minimal Unsatisfiable Subsets and Correction Sets]] — Type error localization as MaxSMT: minimum error sources, SHErrLoc, and the MUS/MCS duality behind them.

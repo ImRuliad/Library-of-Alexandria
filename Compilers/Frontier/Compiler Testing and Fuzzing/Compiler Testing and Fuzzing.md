@@ -51,7 +51,7 @@ sources:
   - https://www.llvm.org/devmtg/2025-10
   - https://2026.ecoop.org/details/ICOOOLPS-2026-icooolps-2026/1/Pragmatic-Approaches-to-Improving-Compiler-Correctness
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -559,3 +559,4 @@ Open problems as of late 2026:
 - [[Binary Lifting and Decompilation]] — Differential fuzzing of decompilers (BIN2WRONG) and formal validation of lifters.
 - [[Coverage Checking with Guards and GADTs]] — Ikaros (OOPSLA 2025), a solver-backed generator that found 16 bugs in scalac and javac exhaustiveness checkers.
 - [[SAT-Based Design Debugging]] — Blame minimization with SAT and MaxSAT (including BugAssist for C), the complement of shrinking the test with delta debugging.
+- [[Minimal Unsatisfiable Subsets and Correction Sets]] — Deletion-based MUS extraction and QuickXplain, the constraint-side relatives of delta debugging.

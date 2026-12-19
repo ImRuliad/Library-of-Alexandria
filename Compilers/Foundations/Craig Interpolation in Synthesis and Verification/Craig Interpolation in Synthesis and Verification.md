@@ -35,7 +35,7 @@ sources:
   - https://ceur-ws.org/Vol-4228/short2.pdf
   - https://hwmcc.github.io/2025
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -430,3 +430,4 @@ Open problems:
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: the invariants and abstractions interpolants approximate.
 - [[Program Synthesis]]: Skolem functions and functional synthesis, the general form of extracting definitions.
 - [[SAT-Based Design Debugging]]: the localization that picks the site before an interpolant builds the fix there.
+- [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.
