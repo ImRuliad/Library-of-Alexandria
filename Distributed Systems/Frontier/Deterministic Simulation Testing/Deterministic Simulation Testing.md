@@ -235,3 +235,4 @@ Open problems:
 - [[Crash Consistency]] — the crash states a simulated disk must be able to produce, and testers like ALICE, CrashMonkey and LazyFS
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that write the hypotheses, workloads and generators a simulator runs, and what they found in 2026.
 - [[Differential Testing of Consensus Clients]] — comparing independent Ethereum clients and an executable spec on the same inputs; Antithesis tested the Merge as a whole-system simulation.
+- [[Non-Finality Resilience Testing]] — property checks over days of degraded operation: memory, disk and recovery of Ethereum clients when finality stops.

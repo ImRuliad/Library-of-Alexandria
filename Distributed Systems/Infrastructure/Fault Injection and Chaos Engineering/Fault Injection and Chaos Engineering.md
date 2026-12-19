@@ -514,3 +514,4 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[Service Discovery]] — The empty and stale discovery results worth injecting.
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that turn attack hypotheses into failing tests (Agora) or write models for a model checker (Specula).
 - [[Differential Testing of Consensus Clients]] — Ethereum's multi-client test stack (Hive, Kurtosis, Attacknet, shadow forks) and what output comparison can't catch.
+- [[Non-Finality Resilience Testing]] — breaking finality on purpose on Ethereum devnets (Diamond scenarios, Attacknet, devnet-9) to check clients survive and recover.
