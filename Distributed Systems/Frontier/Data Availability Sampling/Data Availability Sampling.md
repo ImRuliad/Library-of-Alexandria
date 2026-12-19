@@ -414,3 +414,4 @@ Open problems:
 - [[Enshrined Proposer-Builder Separation]]: ePBS moves blob propagation off the attestation deadline, the change blob increases wait on.
 - [[Restaking and Shared Security]]: where EigenDA's operator stake comes from, and what happens when that stake also backs other services.
 - Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]].
+- [[Consensus-Layer Performance Characterization]]: blob and column propagation tails by blob count and client, measured after PeerDAS.

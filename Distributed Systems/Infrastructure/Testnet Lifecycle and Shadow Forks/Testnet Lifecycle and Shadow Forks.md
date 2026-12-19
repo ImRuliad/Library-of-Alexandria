@@ -321,3 +321,4 @@ The last rung is mainnet itself. After Pectra's mainnet fork finalized on May 7,
 - [[Quick Slots and Slot Deadlines]] — the next timing change that will need the same ladder.
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) checkpoint sync, which shadow fork nodes use to start.
 - [[Reconfiguration]] — changing a replicated system's membership or rules while it runs.
+- [[Consensus-Layer Performance Characterization]] — perf-devnets, bloatnet and network-limit devnets, and the consensus-layer perf-net that was never built.

@@ -402,3 +402,4 @@ Open problems:
 - [[LLM Agents for Bug Hunting in Distributed Systems]]: the 2026 gossipsub CVE.
 - [[Tail Latency and Hedging]]: the same latency-versus-redundant-work trade in request serving.
 - Planned: [[Erasure-Coded Block Propagation]].
+- [[Consensus-Layer Performance Characterization]]: how block, blob and attestation gossip timing is measured on mainnet (Xatu, Hermes) and what the 2026 dispersion numbers show.

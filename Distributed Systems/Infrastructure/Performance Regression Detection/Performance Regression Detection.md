@@ -21,7 +21,7 @@ sources:
   - https://arxiv.org/html/2605.30208
   - https://arxiv.org/pdf/2610.09023
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -251,3 +251,4 @@ A **cost shift** is the subtle one: a refactor moves code from `A` to `B`, so `B
 - [[Compiler Benchmarking Methodology]] — Noise control, instruction counts and change points in benchmark CI.
 - [[eBPF Whole-System Profilers]] and [[Sampling Profilers and Safepoint Bias]] — The profilers that produce per-function cost data.
 - [[Metrics Pipelines and Histograms]] — The pipelines that collect and store the time series these detectors read.
+- [[Consensus-Layer Performance Characterization]] — Benchmarks, thresholds and passive measurement applied to Ethereum's slot deadlines.
