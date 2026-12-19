@@ -466,6 +466,7 @@ Source: [NVLinkOneSided](https://arxiv.org/pdf/2611.13188).
 ---
 *The notes this one builds on or feeds into, each with what it adds.*
 
+- [[Incremental Recoloring for Changing Scatter Patterns]] — Why a deterministic combine needs no recoloring: the top-k slot index is already the schedule.
 - [[Grouped GEMM and Ragged Batches]] — The expert GEMMs these kernels feed: layouts, masked GEMMs, gather and scatter epilogues.
 - [[Megakernels]] — The general idea of one persistent kernel per model or layer.
 - [[GPU-Initiated Communication with NVSHMEM]] — The device-side puts, signals and IBGDA under DeepEP, pplx-kernels and Comet.

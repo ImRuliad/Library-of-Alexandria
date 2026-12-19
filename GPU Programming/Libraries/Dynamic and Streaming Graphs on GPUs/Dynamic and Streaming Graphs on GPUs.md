@@ -408,6 +408,7 @@ Open problems:
 - [[CUDA Memory Model and Atomics]] — `atomicMin` seeding, lock-based GPMA and the concurrency questions.
 - [[Warp Divergence and Warp-Level Primitives]] — Warp-cooperative slab processing and its all-lanes-active rule.
 - [[Shared Memory and Bank Conflicts]] — Block-level segment rebalancing in GPMA+.
+- [[Incremental Recoloring for Changing Scatter Patterns]] — Dynamic graph coloring on GPUs (LVCU) and the repair-vs-rebuild crossover for scatter schedules.
 - [[Packed Memory Arrays on GPUs]] — The PMA in depth: density bounds, GPMA+'s level-by-level kernels, LPMA's leveled growth.
 - [[Memory Coalescing]] — Why sorted, contiguous adjacency scans faster than hash slabs and pages.
 - [[Approximate Nearest Neighbor Search on GPUs]] — GrAND's streaming inserts and deletes on graph indexes.

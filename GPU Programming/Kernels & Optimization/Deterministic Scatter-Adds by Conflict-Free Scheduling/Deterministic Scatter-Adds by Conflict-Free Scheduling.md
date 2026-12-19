@@ -390,7 +390,7 @@ flowchart TD
 Open problems:
 
 - **Hubs at scale.** Power-law graphs (GNNs, recommender embeddings) have hubs whose degree dwarfs $M/W$. Splitting helps, but choosing split factors per target is a load-balancing problem in its own right ([[Work Stealing and Dynamic Load Balancing]], [[GNN Message-Passing Kernels]]).
-- **Changing patterns.** A schedule built for one mesh or one routing map is invalid when the pattern changes (adaptive mesh refinement, MoE routing every step). Recoloring incrementally, or falling back to sort, are the options; how cheap incremental recoloring can be on a GPU is not well measured.
+- **Changing patterns.** A schedule built for one mesh or one routing map is invalid when the pattern changes (adaptive mesh refinement, MoE routing every step). Recoloring incrementally, or falling back to sort, are the options; how cheap incremental recoloring can be on a GPU is not well measured ([[Incremental Recoloring for Changing Scatter Patterns]]).
 - **Colors vs locality vs barriers.** Fewer colors means more parallel work per color but less reuse; more thread colors means more reuse but more barriers. Sulyok et al. found the best point differs by application.
 - **Bank-aware and coalescing-aware schedules.** Rounds could also be chosen to avoid shared-memory bank conflicts or to make global writes coalesce. No study found by this run measures the trade.
 - **Cross-configuration determinism.** A schedule fixes order for one partitioning. Making results independent of process or GPU count needs a partition-independent order (OP2's global edge IDs, or a distributed coloring that gives the same colors for any partition), at the cost measured above.
@@ -431,6 +431,7 @@ Open problems:
 - [[Warp Divergence and Warp-Level Primitives]] — `__syncwarp` between rounds.
 - [[Shared Memory and Bank Conflicts]] — Accumulators staged in shared memory.
 - [[Work Stealing and Dynamic Load Balancing]] — Balancing uneven rounds and hub work.
+- [[Incremental Recoloring for Changing Scatter Patterns]] — Keeping the schedule valid when the mesh refines or routing changes.
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the dependency-ordered cousin of coloring.
 - [[Kernel Launch Internals and Launch Overhead]] — The cost of one launch per global color.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos `ScatterView`.

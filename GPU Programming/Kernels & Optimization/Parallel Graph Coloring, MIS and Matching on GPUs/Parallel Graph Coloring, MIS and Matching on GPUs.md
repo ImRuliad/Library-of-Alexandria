@@ -368,7 +368,7 @@ Open problems:
 - **Determinism.** Speculative coloring and asynchronous MIS can give different results on different runs or GPUs; Kokkos's MIS-2 and ECL-GC show deterministic versions are possible, but not all libraries provide them ([[Deterministic and Batch-Invariant Kernels]]).
 - **Hubs and memory.** Power-law hubs defeat one-thread-per-vertex and tile-based tensor-core formats (TC-MIS's weakest case), and $G^2$ for distance-2 problems can be far larger than $G$. Picasso's palette sparsification is one answer; implicit 2-hop scans are another.
 - **Scale versus communication.** At 128+ GPUs, coloring and matching spend most of their time communicating (about 90% for multi-GPU matching), so better partitioning and fewer, larger messages matter more than kernel speed ([[Multi-GPU Communication - NVLink and NCCL]]).
-- **Dynamic graphs.** DMG-MIS shows incremental updates win only for small batches; when to switch to recomputation, and whether colorings and matchings can be maintained as cheaply, is open.
+- **Dynamic graphs.** DMG-MIS shows incremental updates win only for small batches; when to switch to recomputation, and whether colorings and matchings can be maintained as cheaply, is open (GPU coloring repair for scatter schedules is covered in [[Incremental Recoloring for Changing Scatter Patterns]]).
 - **Tensor-core graph kernels.** TC-MIS's H200 gains are large, but on mid-sized graphs in a preprint; whether they hold on billion-edge, skewed graphs is not shown.
 
 ## ***Resources***
@@ -409,6 +409,7 @@ Open problems:
 ---
 *These graph kernels sit between the irregular-traversal machinery they share with graph analytics and the solvers and partitioners that consume their output.*
 
+- [[Incremental Recoloring for Changing Scatter Patterns]] — Repairing colorings when the graph changes, and when to rebuild instead.
 - [[Algebraic Multigrid on GPUs]] — PMIS, MIS-2 and matching as coarsening, and the smoother choices that coloring enables.
 - [[Incomplete Factorization Preconditioners on GPUs]] — Multicolor ILU and the iteration cost of reordering.
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the alternative to coloring for triangular solves.
