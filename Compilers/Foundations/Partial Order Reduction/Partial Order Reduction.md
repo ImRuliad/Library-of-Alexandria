@@ -383,8 +383,8 @@ A different route is to give up on interleavings altogether: **unfolding-based P
 - [[Petri Net Structural Reductions and Invariants]]: static reductions of the net itself, combined with stubborn sets in Tapaal.
 - [[Symbolic Model Checking]] and [[Saturation and Decision Diagrams for State Spaces]]: compress the set of states instead of pruning interleavings.
 - [[Binary Decision Diagrams]]: the data structure behind symbolic state sets.
-- [[LTL Model Checking and Büchi Automata]]: the stutter-insensitive properties that POR preserves.
-- [[Vector Addition Systems and Coverability]]: unbounded Petri nets, where state spaces are infinite.
+- [[LTL Model Checking and Büchi Automata]] (planned): the stutter-insensitive properties that POR preserves.
+- [[Vector Addition Systems and Coverability]] (planned): unbounded Petri nets, where state spaces are infinite.
 - [[Concurrency Memory Models]]: RC11, TSO and the axiomatic models that GenMC's DPOR explores.
 - [[GPU Memory Model Testing and Verification]]: GPUMC, DPOR for scoped GPU memory models.
 - [[Formal Methods in Practice]]: explicit-state checking with TLC and stateless checking with Loom and Shuttle.
