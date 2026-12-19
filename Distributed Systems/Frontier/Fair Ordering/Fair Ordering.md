@@ -386,7 +386,8 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Time and Clocks]]: happened-before, which Tommy's likely-happened-before extends.
 - [[Securing Time]]: attacks on time sources widen the window an attacker can exploit.
 - [[Reliable Broadcast]]: fair ordering needs transactions to reach enough honest nodes first.
-- [[Proof-of-Stake Consensus]]: Ethereum's builders, MEV and FOCIL.
+- [[Proof-of-Stake Consensus]]: Ethereum's slots, proposers and the forks that carry FOCIL.
+- [[Enshrined Proposer-Builder Separation]]: Ethereum's builder market moved in-protocol (EIP-7732); FOCIL is its censorship-resistance complement.
 - [[Based Preconfirmations and Proposer Lookahead]]: based rollups hand L2 ordering to L1 proposers, and preconfirmations sell early, slashable promises about it.
 - [[Accountability and BFT Forensics]]: proving misbehaviour, which ordering manipulation usually escapes.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
