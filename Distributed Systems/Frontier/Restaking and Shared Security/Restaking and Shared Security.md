@@ -32,6 +32,7 @@ sources:
   - https://docs.symbiotic.fi/core-modules/vaults
   - https://docs.symbiotic.fi/core-modules/resolvers
   - https://docs.symbiotic.fi/modules/vault/slasher
+  - https://deepwiki.com/symbioticfi/core/1.2-system-components
   - https://resources.symbiotic.fi/symbiotic-arrives-on-mainnet
   - https://arxiv.org/abs/2407.21785
   - https://arxiv.org/abs/2408.00928
@@ -289,7 +290,7 @@ A **vault** holds one collateral token (any ERC-20). A **network** is the servic
 
 | Module | Options |
 |---|---|
-| Delegator | **NetworkRestake**: per-operator limits inside each network, so operators' stakes in one network may sum to more than the network's own; **FullRestake**: the same stake counts across multiple networks and operators |
+| Delegator | From most to least shared: **FullRestake** (the same stake counts across multiple networks and operators), **NetworkRestake** (stake shared across networks, split among operators by shares), **OperatorSpecific** (one operator, several networks), **OperatorNetworkSpecific** (one operator, one network: no restaking) ([vault docs](https://docs.symbiotic.fi/core-modules/vaults); [DeepWiki on symbioticfi/core](https://deepwiki.com/symbioticfi/core/1.2-system-components)) |
 | Slasher | None; **instant** (request executes in one step); **veto** (request, then a veto window, then execution) |
 | Resolver | Per network, one or none: a committee or a dispute system such as UMA, Kleros or reality.eth that can cancel a slash. A resolver that does nothing counts as approving ([resolver docs](https://docs.symbiotic.fi/core-modules/resolvers)) |
 | Burner | Burns, redistributes, sends to a treasury or insurance pool |
