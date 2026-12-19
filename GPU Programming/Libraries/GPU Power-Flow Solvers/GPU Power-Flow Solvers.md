@@ -368,7 +368,7 @@ That is the paper's 253.4×. But the baseline matters. In Donnot et al.'s benchm
 - [[Roofline Model and Arithmetic Intensity]] — The FP32 vs FP64 worked example.
 - [[Certified Floating-Point Decisions on GPUs]] — Trusting convergence decisions.
 - [[ROCm and HIP]] — The AMD side, where batched sparse direct solvers are missing.
-- [[Batched Interior-Point Methods on GPUs]] — Optimal power flow and batched KKT solves (planned).
+- [[Batched Interior-Point Methods on GPUs]] — Optimal power flow and batched KKT solves.
 - [[Fill-Reducing Orderings and Elimination Tree Height]] — AMD ordering and tree depth (planned).
 - [[Sync-Free Sparse LU Factorization on GPUs]] — Dependency counters instead of levels (planned).
 - [[Automatic Differentiation in GPU Scientific Kernels]] — ForwardDiff and implicit layers (planned).

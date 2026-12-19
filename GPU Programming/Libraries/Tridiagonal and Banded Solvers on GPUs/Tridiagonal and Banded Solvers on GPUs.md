@@ -42,7 +42,7 @@ sources:
   - https://arxiv.org/pdf/1909.05423
   - https://docs.jax.dev/en/latest/_autosummary/jax.lax.linalg.tridiagonal_solve.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -102,7 +102,7 @@ Where they come from:
 | Compact (high-order) finite differences | The derivative stencil is implicit along each line | Same as ADI, solved every time step ([Akkurt et al.](https://spiral.imperial.ac.uk/server/api/core/bitstreams/a7891a6b-ed3a-4c0b-a64f-8eb96f0bace4/content)) |
 | Spectral Poisson solvers | After FFTs in two directions, the third direction is a tridiagonal solve per wavenumber pair | $n_x n_y$ systems of $n_z$ unknowns, each with different diagonals ([PittPack](https://arxiv.org/pdf/1909.05423)); see [[FFT on GPUs]] |
 | Cubic splines, depth-of-field blurs, shallow-water models, line relaxation in multigrid | One-dimensional coupling | Varies ([Zhang et al.](https://research.nvidia.com/sites/default/files/pubs/2010-01_Fast-Tridiagonal-Solvers/Zhang_Fast_2009.pdf)) |
-| Optimal control and interior-point steps | Block tridiagonal in time | Batches of small dense blocks ([BlockDSS](https://arxiv.org/pdf/2509.03015v3), [Cyqlone](https://arxiv.org/pdf/2512.09058)) |
+| Optimal control and interior-point steps ([[Batched Interior-Point Methods on GPUs]]) | Block tridiagonal in time | Batches of small dense blocks ([BlockDSS](https://arxiv.org/pdf/2509.03015v3), [Cyqlone](https://arxiv.org/pdf/2512.09058)) |
 
 The textbook solver, Gaussian elimination specialized to three diagonals (the **Thomas algorithm**), is a forward sweep then a backward sweep, each step needing the previous one. One system therefore offers almost no parallelism. Three situations call for different fixes:
 
