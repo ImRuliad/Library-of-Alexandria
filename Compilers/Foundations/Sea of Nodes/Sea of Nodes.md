@@ -109,7 +109,7 @@ Because every value has exactly one defining node, the graph is in [[SSA Form]] 
 | `Phi` | its `Region`, then one value per `Region` input | merged value | SSA merge; the i-th data input matches the i-th control input |
 | `Return` / `Stop` | control, value | end of execution | Exit |
 
-All from [Click and Paleczny](https://bernsteinbear.com/assets/img/click-ssa.pdf), who note that `Phi` and `Proj` "have no run-time operation and do not correspond to a machine instruction". The paper gives control a token semantics like a Petri net: one control token moves between `Start`, `If` and `Region` nodes, data values propagate until stable, and a `Phi` latches its input when the token enters its `Region`. Irreducible loops need no special handling.
+All from [Click and Paleczny](https://bernsteinbear.com/assets/img/click-ssa.pdf), who note that `Phi` and `Proj` "have no run-time operation and do not correspond to a machine instruction". The paper gives control a token semantics like a [[Petri Net Structural Reductions and Invariants|Petri net]]: one control token moves between `Start`, `If` and `Region` nodes, data values propagate until stable, and a `Phi` latches its input when the token enters its `Region`. Irreducible loops need no special handling.
 
 ### Floating and Pinned Nodes
 

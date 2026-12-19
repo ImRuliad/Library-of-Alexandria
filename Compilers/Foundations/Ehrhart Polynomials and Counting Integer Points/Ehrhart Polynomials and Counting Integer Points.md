@@ -447,6 +447,7 @@ Data-movement *lower bounds* need cardinality reasoning too, but of a different 
 - [[Amortized Resource Analysis]]: type-based cost bounds for programs outside the affine fragment.
 - [[Abstract Interpretation]]: convex polyhedra as an abstract domain, the same objects used for approximation instead of exact counting.
 - [[Saturation and Decision Diagrams for State Spaces]]: counting Petri-net markings by net reductions plus lattice-point counting (LattE or native) in TINA's tedd.
+- [[Petri Net Structural Reductions and Invariants]]: the reduction equations whose integer solutions are those markings.
 - [[Data Layout Optimization]] and [[Vectorization]]: transformations whose payoff depends on footprints and access counts.
 - [[Cache Partitioning and Memory Bandwidth Regulation]]: per-nest footprints from polyhedral analysis drive partitioning decisions.
 - [[Microarchitectural Performance Models]] and [[ML-Guided Optimization]]: the cost models that analytical counts feed or compete with.

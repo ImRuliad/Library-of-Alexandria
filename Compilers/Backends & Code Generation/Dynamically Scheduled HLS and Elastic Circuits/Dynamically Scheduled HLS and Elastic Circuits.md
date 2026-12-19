@@ -172,7 +172,7 @@ SELF's building blocks are the **elastic buffer** (EB), a FIFO built like a flip
 
 ### Tokens, Bubbles and Marked Graphs
 
-On a dataflow circuit, a *token* is a valid datum on a channel and a *bubble* is an empty slot. When a part of the circuit has no data-dependent choice (no merge that can pick either input), it behaves like a **marked graph**, a Petri net in which every place has one producer and one consumer. The FPGA '20 buffer paper extracts such choice-free cycles, called CFDFCs, and reasons about them with marked-graph theory ([Josipović et al., FPGA 2020](https://www.cs.upc.edu/~jordicf/gavina/BIB/files/FPGA2020.pdf)).
+On a dataflow circuit, a *token* is a valid datum on a channel and a *bubble* is an empty slot. When a part of the circuit has no data-dependent choice (no merge that can pick either input), it behaves like a **marked graph**, a [[Petri Net Structural Reductions and Invariants|Petri net]] in which every place has one producer and one consumer. The FPGA '20 buffer paper extracts such choice-free cycles, called CFDFCs, and reasons about them with marked-graph theory ([Josipović et al., FPGA 2020](https://www.cs.upc.edu/~jordicf/gavina/BIB/files/FPGA2020.pdf)).
 
 The standard marked-graph result is that the steady-state throughput of a strongly connected marked graph is set by its worst cycle:
 
