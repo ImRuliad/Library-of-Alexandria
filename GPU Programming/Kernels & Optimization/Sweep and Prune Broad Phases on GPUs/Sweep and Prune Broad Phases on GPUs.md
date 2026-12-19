@@ -328,7 +328,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 - **PhysX 5.** CPU choices are SAP ("3-axes sweep-and-prune"), MBP, ABP and PABP; `eGPU` is a GPU incremental SAP over all three axes and can be paired with CPU or GPU dynamics; its source has been public since 5.6 ([[Incremental GPU Broad Phases with Found and Lost Pairs]]; [enum](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/_api_build/structPxBroadPhaseType.html); [GPU guide](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/GPURigidBodies.html)).
 - **Genesis (0.4.3 docs).** Insertion-sort SAP on the $x$ axis with warm start, a per-environment cap of 4,096 broad-phase pairs by default, and hibernated bodies skipped ([docs](https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/advanced_topics/collision_contacts_forces.html)).
 - **Deformables and CCD.** Scalable CCD's STQ is public research code; the GPU IPC solvers people run use BVH broad phases ([[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]]). Rigid-body solvers such as AVBD use an LBVH broad phase ([[Augmented Lagrangian Rigid-Body Solvers on GPUs]]).
-- **Ray tracing cores.** Mochi (arXiv, v3 May 2025) maps both broad and narrow phase onto RT cores and reports "several orders of magnitude" on synthetic data and 5x to 28x on real meshes against GPU BVH libraries ([arXiv 2402.14801](https://arxiv.org/abs/2402.14801v3)), another hierarchical rival to SAP.
+- **Ray tracing cores.** Mochi's first version (arXiv, Feb 2024) mapped both broad and narrow phase onto RT cores and reported up to 520x on synthetic spheres and 5x to 28x on real meshes against the Oibvh GPU BVH ([arXiv 2402.14801v1](https://arxiv.org/abs/2402.14801v1)); the May 2025 v3 and the ICS 2026 paper narrow it to spheres, with up to 23.11x over Oibvh ([arXiv 2604.23520](https://arxiv.org/abs/2604.23520)). Another hierarchical rival to SAP ([[Ray-Tracing-Core Collision Detection]]).
 
 **Why SAP fits batched robot learning (this note's reading).** RL training runs thousands of small, independent worlds. Each world has tens to a few hundred geoms; one block per world can sort in shared memory, there is no tree to refit, and the count-scan-expand sweep keeps every lane busy even when a floor plane overlaps everything.
 
@@ -407,6 +407,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Found and lost pairs and per-pair contact state.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — An LBVH broad phase in a full rigid-body step.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the BVH alternative.
+- [[Ray-Tracing-Core Collision Detection]] — BVH broad phases walked by RT cores (Mochi, RT-DCD).
 - [[Sorting and Hashing on GPUs]] — Radix sort under SAP, and spatial hashing as the grid alternative.
 - [[Segmented Reductions and Sorts on GPUs]] — Per-world sorts.
 - [[Register Sorting Networks and Small Sorts]] — Block-local sorts like `tile_sort`.

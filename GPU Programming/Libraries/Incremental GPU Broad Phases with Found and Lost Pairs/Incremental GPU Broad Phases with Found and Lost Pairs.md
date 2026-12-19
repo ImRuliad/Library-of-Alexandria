@@ -449,4 +449,4 @@ xychart-beta
 - [[Warp Divergence and Warp-Level Primitives]] — Uneven work per endpoint; warp scans for output slots.
 - [[CUDA Memory Model and Atomics]] — Reserving output space with one atomic per block.
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical order for event lists.
-- [[Ray-Tracing-Core Collision Detection]] — Planned: RT-core broad phases as another option.
+- [[Ray-Tracing-Core Collision Detection]] — RT-core broad phases as another option; they keep no state between steps.
