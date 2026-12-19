@@ -470,3 +470,4 @@ Open problems:
 - [[Differential Testing of Consensus Clients]] — spec vectors, differential fuzzing and mainnet replay that keep six consensus clients agreeing, and the stake thresholds that make a divergence costly.
 - [[Non-Finality Resilience Testing]] — what long non-finality does to clients (Holesky 2025, state growth past 1 TB), the inactivity leak's timescales, and the non-finality devnets and scenarios that test it.
 - [[Inactivity Leak Attacks and Partition Safety]] — how the leak turns a long partition into conflicting finality, and the Byzantine strategies that speed it up.
+- [[Testnet Lifecycle and Shadow Forks]] — how protocol upgrades are rehearsed on devnets, shadow forks, Sepolia and Hoodi, and why exit queues wear testnets out.

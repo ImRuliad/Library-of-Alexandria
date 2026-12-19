@@ -202,7 +202,7 @@ timeline
 | API differential | Generated RPC requests | Other clients, filtered | Response mismatches | Consensus logic |
 | Mainnet replay | Real blocks and attestations | Other clients | Divergence on real data, at scale | Inputs mainnet never produced |
 | Hive, Kurtosis, Assertoor | Scripted multi-client networks | Assertions | Interop, sync, Engine API | Mainnet-scale load |
-| Devnets, shadow forks | Live networks, often forked from mainnet state | Operators watching | Upgrade bugs under realistic state | Rare triggers (Prysm Dec 2025) |
+| [[Testnet Lifecycle and Shadow Forks|Devnets, shadow forks]] | Live networks, often forked from mainnet state | Operators watching | Upgrade bugs under realistic state | Rare triggers (Prysm Dec 2025) |
 | Simulation (Antithesis) | Whole network with faults | Properties | Liveness, crashes, ordering bugs | Depends on the workload |
 
 ### Spec Test Vectors
@@ -303,7 +303,7 @@ This is the case differential testing exists for: one client was more permissive
 ### Whole-Network Tests
 
 - **Hive** builds a Docker image per client and per *simulator*; a simulator starts clients through Hive's HTTP API, runs scenarios over RPC and p2p, and reports results, which a public instance at hive.ethpandaops.io publishes continuously for suites like `ethereum/engine`, `ethereum/sync` and `devp2p` ([Hive overview](https://raw.githubusercontent.com/ethereum/hive/master/docs/overview.md)). It is best for "deterministic tests that have a known testing target" ([ethPandaOps testing overview](https://notes.ethereum.org/@ethpandaops/testing-overview-doc)).
-- **Kurtosis and Assertoor** stand up multi-client networks from YAML and assert network-level facts (every client proposes, deposits and withdrawals land); **Attacknet** adds Chaos Mesh faults; **Blobber** injects conflicting or late blobs; **shadow forks** start from snapshots of real chains ([ethPandaOps testing overview](https://notes.ethereum.org/@ethpandaops/testing-overview-doc)). See [[Fault Injection and Chaos Engineering]].
+- **Kurtosis and Assertoor** stand up multi-client networks from YAML and assert network-level facts (every client proposes, deposits and withdrawals land); **Attacknet** adds Chaos Mesh faults; **Blobber** injects conflicting or late blobs; **[[Testnet Lifecycle and Shadow Forks|shadow forks]]** start from snapshots of real chains ([ethPandaOps testing overview](https://notes.ethereum.org/@ethpandaops/testing-overview-doc)). See [[Fault Injection and Chaos Engineering]].
 - **Multi-client assertions for upgrades.** The ePBS scenario catalog lists 173 scenarios, including CD-3, "All clients converge on same fork choice head despite implementation differences" ([ePBS testing scenarios](https://notes.ethereum.org/@bbusa/epbs-testing)); see [[Enshrined Proposer-Builder Separation]].
 
 ### Attribution: Who Is Wrong
@@ -380,3 +380,4 @@ A divergence is a lead, not a verdict. The usual triage order:
 - [[Shadow Traffic and Differential Testing]] — (planned) old and new code side by side on production requests.
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) the checkpoint states replay and simulators start from.
 - [[Non-Finality Resilience Testing]] — the survival half of client testing: devnets that break finality on purpose, and what Holesky 2025 did to client memory and disk.
+- [[Testnet Lifecycle and Shadow Forks]] — the ladder of devnets, shadow forks and public testnets these tests feed into, and how each network is retired.
