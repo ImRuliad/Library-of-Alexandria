@@ -34,6 +34,8 @@ sources:
   - https://newton-physics.github.io/newton/1.2.0/concepts/collisions.html
   - https://newton-physics.github.io/newton/concepts/collisions.html
   - https://newton-physics.github.io/newton/1.1.0/concepts/collisions.html
+  - https://newton-physics.github.io/newton/1.9.0/concepts/collisions.html
+  - https://github.com/newton-physics/newton/releases
   - https://newton-physics.github.io/newton/1.2.1/api/_generated/newton.CollisionPipeline.html
   - https://newton-physics.github.io/newton/1.0.0/api/_generated/newton.CollisionPipeline.html
   - https://newton-physics.github.io/newton/1.2.0/api/_generated/newton.Contacts.html
@@ -350,6 +352,7 @@ $$
 *As of December 2026, contact persistence on GPUs is shipping but optional: Newton made it a pipeline feature in 1.2, PhysX bakes it into PCM, and several GPU engines skip per-contact history altogether.*
 
 - **Newton 1.2 (docs read Dec 2026).** `contact_matching` is `"disabled"` by default; `"latest"` fills `rigid_contact_match_index` and keeps fresh geometry; `"sticky"` (experimental) replays last step's anchors and normal for matched contacts; `contact_report=True` gives index lists of new and broken contacts. The replay buffers are "only allocated when the mode is `"sticky"`"; `"latest"` and `"disabled"` "pay zero additional memory and launch no additional kernels" for replay. On the solver side, `SolverVBD`'s `rigid_contact_history` defaults to `False`; turned on, it restores $\lambda$, $k$ and sticky anchors for hard contacts and needs `CollisionPipeline(contact_matching="latest")` ([collisions guide](https://newton-physics.github.io/newton/1.2.0/concepts/collisions.html); [SolverVBD 1.2](https://newton-physics.github.io/newton/1.2.0/api/_generated/newton.solvers.SolverVBD.html)). Hydroelastic contacts "are not yet covered by deterministic ordering", so they cannot be matched this way yet.
+- **Newton 1.9.0 (Dec 10, 2026).** The latest release's collisions guide still offers `contact_matching` (`"latest"`, `"sticky"`) and adds opt-in, velocity-driven speculative contacts for rigid, non-hydroelastic pairs; how those interact with matching is covered in [[Speculative Contacts and Contact Margins on GPUs#Margins and Contact Matching|Speculative Contacts and Contact Margins on GPUs]] ([1.9 guide](https://newton-physics.github.io/newton/1.9.0/concepts/collisions.html); [releases](https://github.com/newton-physics/newton/releases)).
 - **PhysX 5.** GPU contact generation runs only with PCM; pairs that request contact modification fall back to the CPU, as do hulls over 64 vertices or 32 vertices per face; overflowing contacts, patches and pairs are discarded with a warning ([GPU rigid bodies](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/GPURigidBodies.html)).
 - **MuJoCo Warp.** No per-contact persistence is documented; the solver warm-starts from `qacc_warmstart`, and contact and constraint buffers are fixed, with overflow leading to "undefined behavior" and no automatic reset of unstable worlds ([MJWarp docs](https://mujoco.readthedocs.io/en/stable/mjwarp/)).
 - **Genesis.** Caches per pair only collision-search hints ("the ID of the previously deepest vertex" and the last separating normal, cleared when the pair separates) and keeps contacts of hibernated bodies without re-evaluating them ([Genesis docs](https://genesis-world.readthedocs.io/en/v0.4.3/_sources/user_guide/advanced_topics/collision_contacts_forces.md.txt)).
@@ -418,6 +421,6 @@ Open problems:
 - [[Memory Coalescing]] — Why sorted contact arrays read efficiently.
 - [[Roofline Model and Arithmetic Intensity]] — Why persistence costs bandwidth, not FLOPs.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: broad and narrow phase for deformables.
-- [[Speculative Contacts and Contact Margins on GPUs]] — Planned: points with positive separation and how margins interact with matching.
+- [[Speculative Contacts and Contact Margins on GPUs]] — Points with positive separation, margins, and how they interact with matching.
 - [[Patch Friction and Friction Anchors]] — Planned: friction per manifold instead of per point.
 - [[Velocity-Predicted Contact Matching for Sliding Contacts]] — Planned: matching against where the old point would be now.
