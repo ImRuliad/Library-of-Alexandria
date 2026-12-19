@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2411.02640v2
   - https://arxiv.org/html/1809.01029
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -246,9 +246,9 @@ Because control stays on the host, each Newton iteration costs several launches 
 |---|---|---|
 | **MAGMA batched dense LU** (CY layout) | `getrf` on every block only when the Jacobian updates, `getrs` at each Newton iteration ([CSE25 talk](https://computing.llnl.gov/sites/default/files/2025-03/2025-CSE25-LinearSolvers-4-TimeIntegration.pdf)) | "1.5 to 10 times faster than its cuSPARSE counterpart"; for larger mechanisms "significantly faster" than matrix-free GMRES; modified Newton with dense direct solves was at least an order of magnitude faster than Newton-Krylov in the PeleLMeX regime ([SUNDIALS](https://arxiv.org/html/2405.01713v1)) |
 | **Matrix-free GMRES** (YC layout) | Jacobian-vector products only, no assembled matrix | Still the more efficient choice in most cases for the small DRM21 mechanism ([SUNDIALS](https://arxiv.org/html/2405.01713v1)) |
-| **cuSolverSp batched QR** | Sparse QR on the shared pattern; PelePhysics option `cvode.solve_type = 5` with an analytic Jacobian | Listed in the (older) PelePhysics GPU docs alongside a generated Gauss-Jordan solver and GMRES ([PelePhysics docs](https://pelephysics.readthedocs.io/en/latest/CvodeInPP.html)) |
+| **cuSolverSp batched QR** (deprecated since CUDA 13.0 in favor of cuDSS) | Sparse QR on the shared pattern; PelePhysics option `cvode.solve_type = 5` with an analytic Jacobian | Listed in the (older) PelePhysics GPU docs alongside a generated Gauss-Jordan solver and GMRES ([PelePhysics docs](https://pelephysics.readthedocs.io/en/latest/CvodeInPP.html)) |
 | **Ginkgo batched iterative** (Richardson, BiCGSTAB, GMRES) | One matrix block per GPU thread block, data kept on the GPU, three launches (scale, solve, unscale); each system has its own stopping test | In SUNDIALS since v7.5.0; LLNL reports batched linear solvers give "as much as 10x speedup over non-batched in Pele" ([CSE25 talk](https://computing.llnl.gov/sites/default/files/2025-03/2025-CSE25-LinearSolvers-4-TimeIntegration.pdf), [release notes](https://groups.google.com/g/sundials-users/c/p2GYVlDuOBk), [ScalA 2021](https://impact.ornl.gov/en/publications/batched-sparse-iterative-solvers-for-computational-chemistry-simu/)) |
-| **cuDSS uniform batch** | Sparse direct with one symbolic analysis for all matrices of a pattern | cuDSS 1.0 lists uniform and non-uniform batching and hybrid host/device modes ([cuDSS docs](https://docs.nvidia.com/cuda/cudss/latest/index.html)); no published chemistry benchmark found this run |
+| **cuDSS uniform batch** | Sparse direct with one symbolic analysis for all matrices of a pattern | cuDSS 1.0 lists uniform and non-uniform batching and hybrid host/device modes ([cuDSS docs](https://docs.nvidia.com/cuda/cudss/latest/index.html)); no published chemistry benchmark found this run; see [[Batched Sparse Direct Solvers on GPUs]] |
 
 Batched iterative solvers have a structural edge over batched sparse QR: in a related (fusion-plasma, not chemistry) batch of 992-row matrices, Ginkgo's batched BiCGSTAB was "approximately 10 to 30 times faster" than cuSOLVER's batched sparse QR ([Kashi et al.](https://hpcg.icl.utk.edu/files/publications/2022/icl-utk-1608-2022.pdf)). The batched-dense side is covered in [[Batched Small-Matrix Linear Algebra]]; the iterative side in [[Krylov Solvers on GPUs]].
 
@@ -449,3 +449,4 @@ The bulk-sparse idea is a lightweight form of the lane compaction discussed in [
 - [[Discrete Adjoints and Gradient Replay for ODE Ensembles]] — Planned: gradients through batched solves.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-cell integrators with shared-memory Newton matrices for 50 to 200 species.
 - [[Chemical Kinetics Code Generation for GPUs]] — CEPTR, pyJac, KinetiX, ChemGen, Pyrometheus and KROME-X: generated rates and Jacobians, and their register and code-size limits.
+- [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, cuSolverSp/Rf deprecation and the direct-vs-iterative choice for Newton matrices.

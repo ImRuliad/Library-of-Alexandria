@@ -47,7 +47,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -498,3 +498,4 @@ Open problems:
 - [[Deterministic Control Flow from Floating-Point Reductions]] — How stopping tests turn reduction-order noise into different iteration counts, and how to keep blocks and ranks agreeing.
 - [[Batched Stiff Chemistry Integration on GPUs]] — Matrix-free GMRES vs batched direct and Ginkgo batched Krylov inside CVODE's Newton loop for chemistry.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Ginkgo's one-block-per-system batched Krylov design and its shared-memory vector priority.
+- [[Batched Sparse Direct Solvers on GPUs]] — The direct alternative for many small systems, and a worked direct-vs-BiCGSTAB comparison.

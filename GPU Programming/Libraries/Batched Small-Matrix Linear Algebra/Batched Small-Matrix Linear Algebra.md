@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/pdf/2610.28917
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -341,7 +341,7 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - **The new batch SVD**, described by Abdelfattah and Fasi, uses blocked one-sided Jacobi with a fused vector update and a single-kernel path for very small matrices. On GH200 it is 2.2 to 33.4x faster than cuSOLVER on very small FP64 matrices (batch of 10,000), where cuSOLVER "is limited to small matrices of dimensions up to 32"; on MI300A it is up to 142.5x faster than rocSOLVER in single precision and at least 4.1x in double at the largest sizes; and 1.4 to 5.9x faster than KBLAS ([arXiv 2601.17979](https://arxiv.org/pdf/2601.17979)).
 - **cuSOLVER 13.5** (docs updated Nov 2, 2026) still keeps its batched dense routines in the legacy and 64-bit APIs listed in the table above, and marks its sparse batched QR and batched refactorization as deprecated ([cuSOLVER](https://docs.nvidia.com/cuda/cusolver/contents.html)). NVIDIA's SC24 talk framed the plan as a unified stack where batched APIs are "throughput optimized" and non-batched ones "latency optimized", sharing panel kernels such as batched QR ([NVIDIA, SC24](https://icl.utk.edu/bblas/sc24/files/2-sc24-batch-linear-algebra-bof-nvidia.pdf)).
 - **cuSolverDx**: the current docs are labelled 0.6.0 and cover Cholesky, LU (with and without pivoting), tridiagonal solves, QR, LQ, least squares, symmetric and generalized eigensolvers and SVD, almost all in batched and non-batched forms ([cuSolverDx](https://docs.nvidia.com/cuda/cusolverdx), [execution operators](https://docs.nvidia.com/cuda/cusolverdx/api/execution_ops.html)). The release-notes pages fetched on Nov 28, 2026 still ended at 0.5.0 (MathDx 26.06.x), whose headline was "experimental cluster execution for POTRF" ([cuSolverDx notes](https://docs.nvidia.com/cuda/cusolverdx/release_notes.html), [MathDx notes](https://docs.nvidia.com/cuda/mathdx/release_notes.html)); see [[Device-Side Math Libraries (MathDx)]] for the package history.
-- **cuDSS 1.0.0** brings batching to sparse direct solves: non-uniform batches (different matrices) since 0.4.0, uniform batches (same sparsity pattern) since 0.6.0, a per-matrix mask in 0.8.0, and in 1.0.0 faster solves for large uniform batches with up to 16 right-hand sides ([cuDSS notes](https://docs.nvidia.com/cuda/cudss/latest/release_notes.html)). See [[Sparse Linear Algebra on GPUs]].
+- **cuDSS 1.0.0** brings batching to sparse direct solves: non-uniform batches (different matrices) since 0.4.0, uniform batches (same sparsity pattern) since 0.6.0, a per-matrix mask in 0.8.0, and in 1.0.0 faster solves for large uniform batches with up to 16 right-hand sides ([cuDSS notes](https://docs.nvidia.com/cuda/cudss/latest/release_notes.html)). See [[Sparse Linear Algebra on GPUs]] and [[Batched Sparse Direct Solvers on GPUs]].
 - **The Batched BLAS standard** remains a proposal: ICL's page lists BoFs through SC24 and an SC25 handout ([ICL](https://icl.utk.edu/bblas)), and vendors still each use their own names and argument conventions.
 
 **Applications**
@@ -419,3 +419,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[Batched Adaptive ODE Solvers on GPUs]] — Stiff ODE batches that factor many tiny Jacobians per step (MAGMA batched LU in SUNDIALS, per-thread LU in Rosenbrock kernels).
 - [[Batched Stiff Chemistry Integration on GPUs]] — Chemistry Newton matrices: MAGMA batched LU in lockstep CVODE vs per-thread static-pivot sparse LU.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — A whole stiff integrator per block, with the LU in shared memory, and how many cells fit per SM.
+- [[Batched Sparse Direct Solvers on GPUs]] — The sparse counterpart: cuDSS batches, refactorization and generated static-pivot LU.

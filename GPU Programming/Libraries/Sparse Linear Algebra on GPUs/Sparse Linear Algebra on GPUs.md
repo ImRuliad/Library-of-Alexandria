@@ -40,7 +40,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -335,6 +335,8 @@ On A100, NVIDIA's own FP16 BERT-Large layer GEMMs sped up 1.3–1.6x (e.g. FC2: 
 - **cuDSS** is NVIDIA's direct sparse solver: it handles real and complex general, symmetric and positive-definite matrices in three phases (analysis with reordering and symbolic factorization, numerical factorization, solve, plus optional refactorization) so the analysis can be reused when only values change ([cuDSS docs](https://docs.nvidia.com/cuda/cudss/latest/index.html)). Its release notes trace the growth: v0.1.0 single GPU; v0.3.0 multi-GPU multi-node (MGMN) and hybrid host/device memory; v0.5.0 hybrid execution and Blackwell; v0.7.0 single-node multi-GPU, int64 indexing, Schur complements, deterministic mode and CUDA 13; v0.8.0 a double-double type; **v1.0.0** Bunch-Kaufman pivoting for indefinite matrices, opt-in FP64 emulation for factorization, FP64 factors stored in FP32, NVRTC runtime kernel compilation and Rubin support ([cuDSS release notes](https://docs.nvidia.com/cuda/cudss/latest/release_notes.html)).
 - **AMGX** is NVIDIA's open-source library of algebraic multigrid (classical Ruge-Stuben and unsmoothed aggregation), Krylov solvers (CG, BiCGSTAB, GMRES) and smoothers (Jacobi, Gauss-Seidel, ILU, Chebyshev), described in a 2015 paper ([NVIDIA Research](https://research.nvidia.com/publication/2015-10_amgx-library-gpu-accelerated-algebraic-multigrid-and-preconditioned-iterative), [GitHub](https://github.com/NVIDIA/AMGX)). Its inner loops are exactly SpMV and SpGEMM (to build coarse levels); see [[Algebraic Multigrid on GPUs]].
 
+For many small systems at once (uniform and non-uniform batches, refactorization), see [[Batched Sparse Direct Solvers on GPUs]].
+
 Iterative solvers call SpMV hundreds of times per solve, so a 10% SpMV win is a 10% solver win; direct solvers spend their time in dense supernodal blocks, which is why cuDSS has had a runtime dependency on cuBLAS since v0.4.0 ([[cuBLAS and cuDNN]]).
 
 ### Sparsity in Machine Learning
@@ -473,3 +475,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[GNN Message-Passing Kernels]] — GNN aggregation as generalized SpMM and edge scores as SDDMM on power-law graphs, fused attention and relational layers.
 - [[Embedding Tables and Recommender Data Loading on GPUs]] — An embedding-bag lookup is a sparse-times-dense product done as a gather and sum.
 - [[Merge Path Partitioning]] — Merge-based CSR SpMV, its fix-up pass and when it loses to row split.
+- [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform and non-uniform batches, refactorization and when batched iterative wins.

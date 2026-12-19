@@ -37,7 +37,7 @@ sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html
   - https://egusphere.copernicus.org/preprints/2026/egusphere-2026-2389/egusphere-2026-2389-manuscript-version7.pdf
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -375,5 +375,5 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[ROCm and HIP]] — Smaller LDS budgets on AMD.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP32 factors with FP64 correction.
 - [[Chemical Kinetics Code Generation for GPUs]] — Generated rates, Jacobians and static-pivot LU; all assume one cell per thread today.
-- [[Batched Sparse Direct Solvers on GPUs]] — Planned: cuDSS batches and generated LU.
+- [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, refactorization and generated static-pivot LU; the library alternative to a per-block factorization.
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.

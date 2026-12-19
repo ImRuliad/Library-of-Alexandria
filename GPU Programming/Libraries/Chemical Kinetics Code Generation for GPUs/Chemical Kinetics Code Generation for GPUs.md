@@ -37,7 +37,7 @@ sources:
   - https://ar5iv.labs.arxiv.org/html/1607.03884
   - https://www.nvidia.com/en-eu/data-center/h200/
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -342,7 +342,7 @@ The hazard is range, not precision. *Worked example (this note's): a reaction wi
 
 ### Generated Linear Algebra
 
-The newest step is generating the solver as well as the function. KROME-X's generator "orders species by minimum degree", computes fill-in, writes the LU factor structure as constant tables, and the integrator factorizes without pivoting ("a zero pivot counts as a failed step"); it switches to this sparse path automatically when it needs "less than 10% of the floating-point operations" of dense LU ([KROME-X](https://arxiv.org/pdf/2610.28917)). The same idea underlies cuSolverRf-style refactorization and the planned [[Level-Scheduled Sparse LU Inside One Thread Block]] and [[Batched Sparse Direct Solvers on GPUs]] notes.
+The newest step is generating the solver as well as the function. KROME-X's generator "orders species by minimum degree", computes fill-in, writes the LU factor structure as constant tables, and the integrator factorizes without pivoting ("a zero pivot counts as a failed step"); it switches to this sparse path automatically when it needs "less than 10% of the floating-point operations" of dense LU ([KROME-X](https://arxiv.org/pdf/2610.28917)). The same idea underlies cuSolverRf-style refactorization and [[Batched Sparse Direct Solvers on GPUs]] and the planned [[Level-Scheduled Sparse LU Inside One Thread Block]] note.
 
 KROME-X also shows a generation trick for coupled aggregates: dependence on aggregate densities becomes a low-rank term $J_{ij} = \partial f_i/\partial n_j|_a + \sum_k (\partial f_i/\partial q_k)\, w_{kj}$, cutting the rate evaluations per Jacobian of a 655-species network "from about 1300 to about 4" ([KROME-X](https://arxiv.org/pdf/2610.28917)).
 
@@ -432,5 +432,5 @@ What stands out at the end of 2026:
 - [[Multi-Stage Programming]] — Generating code from data known before run time.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Specializing an interpreter on its input.
 - [[Classic Optimizations]] — Common-subexpression elimination and constant folding.
-- [[Batched Sparse Direct Solvers on GPUs]] — Planned: cuDSS batches and generated LU.
+- [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, cuSolverRf-style refactorization and generated static-pivot LU.
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — Planned: generated static-pivot factorization per block.
