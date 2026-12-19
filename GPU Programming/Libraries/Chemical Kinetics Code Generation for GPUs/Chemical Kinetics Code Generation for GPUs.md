@@ -24,6 +24,7 @@ sources:
   - https://arxiv.org/html/2405.05974v2
   - https://ar5iv.arxiv.org/html/1605.03262
   - https://arxiv.org/html/1809.01029
+  - https://www.arxiv.org/pdf/1809.01029
   - https://arxiv.org/html/2411.02640v2
   - https://arxiv.org/html/2510.10005v3
   - https://arxiv.org/pdf/2503.24286
@@ -377,7 +378,7 @@ What stands out at the end of 2026:
 - **Unroll or loop.** Fully unrolled code gives the compiler every constant but grows with the mechanism; pyJac v1's unrolled output caused "compiler failures", and its successor uses loops over reaction-type tables ([pyJac-v2](https://arxiv.org/html/1809.01029)). Large straight-line kernels can also outgrow the instruction cache ([[Instruction Cache and Code Size on GPUs]]). No published generator chooses between the two per reaction group automatically.
 - **Storing vs recomputing subexpressions.** CSE that is right for a CPU can push a GPU thread's working set into local memory; CEPTR exposes this as user knobs (`hformat`, operation-count thresholds) rather than a cost model ([PelePhysics QSS docs](https://pelephysics.readthedocs.io/en/latest/QSS.html)).
 - **Exponential count vs live range.** Reusing exponentials saves arithmetic but can keep more values live. KinetiX avoids the trade on the GPU by ordering reactions with matching parameters next to each other, so its GPU code reaches the same 650 forward exponentials as its CPU code without a stored table; the general version of the trick is in [[Register-Aware Scheduling of Generated Straight-Line Code]] ([KinetiX](https://arxiv.org/html/2411.02640v2)).
-- **One thread or several per cell.** All the generators above assume one cell per thread; a large mechanism spread over a warp or block ([[Block-per-Cell Implicit Integrators on GPUs]]) would need generated code that splits reactions across threads and reduces production rates ([[Segmented Reductions and Sorts on GPUs]]). pyJac-v2 tried this "deep vectorization" and found it not executable on its OpenCL targets ([pyJac-v2](https://arxiv.org/html/1809.01029)).
+- **One thread or several per cell.** All the generators above assume one cell per thread; a large mechanism spread over a warp or block ([[Block-per-Cell Implicit Integrators on GPUs]]) would need generated code that splits reactions across threads and reduces production rates ([[Segmented Reductions and Sorts on GPUs]], [[Warp-Cooperative Rate Evaluation for Large Mechanisms]]). pyJac-v2 generated this "deep vectorization", but its deep code needed FP64 atomics that the Intel and NVIDIA OpenCL runtimes lacked, so it ran only on POCL, a CPU runtime where neither deep nor shallow code got any speedup; it was never measured on a GPU ([pyJac-v2](https://www.arxiv.org/pdf/1809.01029)).
 - **FP32 safety.** Range overflow in equilibrium constants (worked above) is the predictable failure. The 2026 EMAC result shows FP32 works for that atmospheric mechanism; no combustion generator has published an FP32 validation across ignition ([Sophocleous et al.](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-2389/egusphere-2026-2389-manuscript-version7.pdf)).
 - **AD vs generated Jacobians on GPUs.** TChem and Pyrometheus rely on AD; this run found no head-to-head GPU benchmark of AD Jacobians against generated analytic ones on the same mechanism.
 - **Temperature derivatives.** CEPTR still differences the temperature row ([PelePhysics QSS docs](https://pelephysics.readthedocs.io/en/latest/QSS.html)), and KROME-X differences tabulated rates ([KROME-X](https://arxiv.org/pdf/2610.28917)), so "analytic" Jacobians are often partly numerical.
@@ -429,6 +430,7 @@ What stands out at the end of 2026:
 - [[Batched Small-Matrix Linear Algebra]] — Dense per-cell Newton solves.
 - [[Krylov Solvers on GPUs]] — GMRES, the alternative to a generated Jacobian.
 - [[Segmented Reductions and Sorts on GPUs]] — Summing reaction contributions by species.
+- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Splitting one cell's reactions across a warp when one thread runs out of registers.
 - [[Function Specialization]] — The compiler view of mechanism-specific code.
 - [[Multi-Stage Programming]] — Generating code from data known before run time.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Specializing an interpreter on its input.

@@ -454,3 +454,4 @@ The bulk-sparse idea is a lightweight form of the lane compaction discussed in [
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, cuSolverSp/Rf deprecation and the direct-vs-iterative choice for Newton matrices.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Persistent cell queues, lane refill and bulk-sparse relaunch, with a toy model of what each saves.
 - [[Masked and Early-Exit Batched Solvers]] — Masking and compaction for cells that converge at different times.
+- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — When one thread per cell stops paying for the rate function, and what a warp per cell costs.

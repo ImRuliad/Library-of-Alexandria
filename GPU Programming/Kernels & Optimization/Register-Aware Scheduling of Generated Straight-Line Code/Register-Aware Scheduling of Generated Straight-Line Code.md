@@ -315,7 +315,7 @@ Since `ptxas` is a black box, the only reliable check is the output: the spill l
 - [[Chemical Kinetics Code Generation for GPUs]] — The generators whose output this note schedules.
 - [[Batched Stiff Chemistry Integration on GPUs]] — Where the generated rate and Jacobian code runs.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Giving one cell a whole block when one thread is not enough.
-- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Planned: splitting reactions across a warp.
+- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Splitting reactions across a warp, with the reduction into species and the H100 occupancy arithmetic.
 - [[Automatic Differentiation in GPU Scientific Kernels]] — Planned: the register cost of dual numbers vs generated Jacobians.
 - [[Instruction Cache and Code Size on GPUs]] — The other cost of huge straight-line kernels.
 - [[Occupancy and Latency Hiding]] — Registers per thread vs resident warps.

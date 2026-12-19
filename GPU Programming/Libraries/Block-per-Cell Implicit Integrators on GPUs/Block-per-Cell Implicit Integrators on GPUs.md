@@ -382,3 +382,4 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Atomic cell counters, longest-first ordering by a stiffness proxy and relaunch-on-unfinished, compared.
 - [[Masked and Early-Exit Batched Solvers]] — Why one block per system makes early exit free.
+- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — The rate function on a warp per cell: reaction rounds, reduction into species, cells needed to fill a GPU.

@@ -38,7 +38,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
 created: 2026-12-12
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -467,3 +467,4 @@ Open problems:
 - [[Merge Path Partitioning]] — The diagonal search and carry fix-up behind work-oriented segmented reduce.
 - [[Register Sorting Networks and Small Sorts]] — reg-sort, warp merge sort and in-register transposes for the short-segment tier.
 - [[Group-By Aggregation Kernels on GPUs]] — Sort-then-segmented-reduce group-by versus hash and partition strategies.
+- [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Overlapping segments: summing reaction rates into species by scatter, gather or matrix product.
