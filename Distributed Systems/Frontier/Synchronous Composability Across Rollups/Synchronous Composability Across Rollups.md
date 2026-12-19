@@ -437,4 +437,5 @@ Two large efforts deliberately give up synchrony:
 - [[Account Abstraction and Smart Accounts]] — ERC-4337 bundling and EIP-7702 delegation that SCOPE's L2-to-L1 calls and EIL rely on.
 - [[Confidential Computing]] — the TEEs used as interim realtime provers.
 - [[Intent-Based Interop and Solvers]] — the asynchronous path that ships today: solvers, ERC-7683, the OIF and EIL.
+- [[Fast Confirmation Rules]] — how soon an L1 block can be treated as settled, and why it doesn't remove reorg coupling.
 - Planned: [[Cross-Chain Bridge Security]], [[Execution Tickets and Attester-Proposer Separation]].

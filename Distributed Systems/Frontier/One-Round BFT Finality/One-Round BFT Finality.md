@@ -35,7 +35,7 @@ sources:
   - https://github.com/ethereum/ethereum-org-website/issues/19895
   - https://tempo.com/developers/docs/protocol/blockspace/consensus
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -363,4 +363,5 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Accountability and BFT Forensics]] — accountable safety, forensic support by protocol, accountable liveness
 - [[Post-Quantum Signature Aggregation]] — how votes get counted once BLS is gone: leanXMSS with leanVM proofs, lattice multi-signatures, or fewer voters.
 - [[Hybrid Fault Models]] — the $f$ Byzantine plus $c$ crash budgets behind SBFT, Hydrangea and Orcaella.
+- [[Fast Confirmation Rules]] — Ethereum's interim answer: a synchronous, unslashable confirmation in about a slot while fast finality is built.
 - Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].

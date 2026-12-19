@@ -363,4 +363,5 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Shared Sequencers]] — the non-L1 way to share ordering: Espresso, Astria (shut down Dec 2025) and Compose.
 - [[Synchronous Composability Across Rollups]] — atomic calls between L1 and rollups: SCOPE buys a top-of-block preconfirmation, Buterin's design hands the rollup to L1 builders at slot end, the Ethereum Economic Zone's first mainnet transaction (Oct 2026).
 - [[Intent-Based Interop and Solvers]] — solvers that fill before origin-chain finality carry the same reorg question.
+- [[Fast Confirmation Rules]] — the attester-vote confirmation that comes a slot after a preconfirmation, with a proof under synchrony.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

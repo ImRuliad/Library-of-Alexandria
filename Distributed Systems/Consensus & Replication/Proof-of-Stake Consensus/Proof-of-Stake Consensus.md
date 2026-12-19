@@ -464,3 +464,4 @@ Open problems:
 - [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, and why a validator's one-vote-per-slot rule doubles as state management for a stateful key.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's ePBS: builders as a staked role, the Payload Timeliness Committee and full/empty fork choice.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
+- [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.
