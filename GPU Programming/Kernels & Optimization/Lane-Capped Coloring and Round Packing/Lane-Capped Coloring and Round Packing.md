@@ -417,3 +417,4 @@ Open problems:
 - [[Partition-Independent Determinism for Unstructured Meshes]] — Planned: schedules that do not depend on the partition.
 - [[GPU Histogram and Scatter-Add Kernels]] — Planned: atomics and privatization, the alternative to rounds for one-target scatters.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — VBD, AVBD and other solvers that run one color per pass, and how balance shapes each pass.
+- [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — AVBD recolors a rigid-body contact graph every step.
