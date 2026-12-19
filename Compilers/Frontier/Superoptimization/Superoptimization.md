@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/html/2609.27214
   - https://zwang4.github.io/publication/oopsla26/
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -611,3 +611,4 @@ Open problems as of late 2026:
 - [[Reward Hacking in Code Benchmarks]] — Why test-accepted rewrites get gamed by search and verifier-accepted ones don't.
 - [[Floating-Point Error Analysis Tools]] — Herbie as a numerical superoptimizer, and GrowLibm's search for new libm primitives.
 - [[Compiler Benchmarking Methodology]] — How the SPEC functions and timings that superoptimizers report against are produced and summarized.
+- [[Exact Logic Synthesis]] — The same smallest-program search for Boolean circuits, with SAT queries per size and precomputed NPN libraries.

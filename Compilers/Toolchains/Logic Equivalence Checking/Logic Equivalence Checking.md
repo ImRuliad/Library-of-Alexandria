@@ -504,3 +504,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Reward Hacking in Code Benchmarks]]: why the checker defines what a benchmark score means.
 - [[Formal Methods in Practice]]: model checking in industry, from the Distributed Systems side of the vault.
 - [[Logic Synthesis with And-Inverter Graphs]]: the optimizer LEC checks, on the same AIG IR, with `&fraig` reused as a synthesis pass.
+- [[Exact Logic Synthesis]]: SAT-based resynthesis of small windows, whose results the checker re-verifies on the whole design.

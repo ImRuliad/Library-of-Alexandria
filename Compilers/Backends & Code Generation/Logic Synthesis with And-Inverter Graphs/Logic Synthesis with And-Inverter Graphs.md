@@ -97,7 +97,7 @@ After RTL elaboration (from Verilog, or from an HLS tool such as those in [[High
 | **Power** | Switching activity times capacitance | Battery, heat |
 | **Runtime** | Seconds to minutes on million-node designs | Designers rerun it all day |
 
-Finding the smallest circuit for a function is exact synthesis. The 2024 Berkeley report notes it gives minimum circuits for any 5-input function but fails on many 6-input functions ([Mishchenko et al., Standardizing Boolean Transforms](https://people.eecs.berkeley.edu/~alanmi/publications/2024/tech24_resub.pdf)). Real designs have thousands of inputs. So synthesis uses exact answers only for tiny windows, and stitches them together with greedy local improvement.
+Finding the smallest circuit for a function is [[Exact Logic Synthesis|exact synthesis]]. The 2024 Berkeley report notes it gives minimum circuits for any 5-input function but fails on many 6-input functions ([Mishchenko et al., Standardizing Boolean Transforms](https://people.eecs.berkeley.edu/~alanmi/publications/2024/tech24_resub.pdf)). Real designs have thousands of inputs. So synthesis uses exact answers only for tiny windows, and stitches them together with greedy local improvement.
 
 The earlier answer, Berkeley's SIS (1987 to 1991), used algebraic factoring: iterated elimination, substitution, kerneling and don't-care simplification in scripts like `script.rugged`. It gave good results but often failed to finish on large designs ([CAV 2010](https://rd.springer.com/content/pdf/10.1007/978-3-642-14295-6_5.pdf)).
 
@@ -415,7 +415,8 @@ If the passes are fixed, the remaining freedom is the **recipe**: the sequence o
 - [[Hardware Model Checking with IC3 and k-Induction]]: the sequential side of ABC (`scorr`, `pdr`).
 - [[Instruction Selection]]: tree and DAG covering, the software twin of technology mapping.
 - [[E-Graphs and Equality Saturation]]: the general form of structural choices, used directly by E-Syn.
-- [[Superoptimization]] and [[Program Synthesis]]: exact synthesis of small optimal pieces, like ABC's precomputed library.
+- [[Exact Logic Synthesis]]: provably minimum circuits for small functions, the yardstick for these heuristics and the source of precomputed rewriting libraries (ABC's own 4-input library is described as non-redundant, not proven minimum).
+- [[Superoptimization]] and [[Program Synthesis]]: the software versions of searching for the smallest program.
 - [[ML-Guided Optimization]]: phase ordering and learned heuristics in software compilers.
 - [[Classic Optimizations]] and [[Sea of Nodes]]: value numbering and hash-consed IRs.
 - [[LLM-Generated RTL]]: RTL rewriting for PPA, and LLM benchmarks checked with Yosys and ABC.

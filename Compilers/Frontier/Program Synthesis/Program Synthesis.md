@@ -50,7 +50,7 @@ sources:
   - https://arxiv.org/abs/2604.13290v2
   - https://pldi26.sigplan.org/track/pldi-2026-papers
 created: 2026-11-26
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -608,3 +608,4 @@ Open problems as of late 2026:
 - [[MLIR]] — Hydride's input and NiceToMeetYou's SMT dialect.
 - [[Verified Lifting]] — Synthesis with legacy code as the spec and a DSL as the target: STNG, Dexter, MetaLift, Tenspiler, LLMLift, STAGG.
 - [[Loop Invariants and Hoare Logic]] — Invariant inference as a synthesis problem, from Houdini and ICE to LLM proposers.
+- [[Exact Logic Synthesis]] — Synthesis of minimum Boolean circuits from truth tables, with a SAT query per circuit size.
