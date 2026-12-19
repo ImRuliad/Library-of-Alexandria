@@ -131,7 +131,7 @@ Three tensions shape every design:
 | **Static** | Java, C#, Rust, Swift classes | TypeScript ("based on structural subtyping", [TS Handbook](https://typescriptlang.org/docs/handbook/type-compatibility)), OCaml objects, Go interfaces |
 | **Dynamic** | Python `isinstance` on classes | Python duck typing, `typing.Protocol` checks |
 
-*Gradual* systems sit between static and dynamic: some parts of a type are known at compile time and some aren't ([Siek & Taha, 2006](https://www.schemeworkshop.org/2006/13-siek.pdf)).
+*Gradual* systems sit between static and dynamic: some parts of a type are known at compile time and some aren't ([[Gradual Typing]]; [Siek & Taha, 2006](https://www.schemeworkshop.org/2006/13-siek.pdf)).
 
 ### Soundness
 
@@ -336,7 +336,7 @@ Rust's solver works the same way. A *goal* pairs a predicate with the `ParamEnv`
 
 *Gradual typing adds an unknown type that is compatible with everything; flow-sensitive narrowing refines a variable's type along each control-flow path.*
 
-Siek and Taha introduce `?` and replace equality with *consistency* $\sim$: two types are consistent if their known parts match, `?` is consistent with any type, and the relation is not transitive (otherwise everything would be consistent with everything). The compiler inserts runtime casts only where types are consistent but not equal, so "the cost of dynamism is pay-as-you-go" ([Siek & Taha 2006](https://www.schemeworkshop.org/2006/13-siek.pdf)).
+Siek and Taha introduce `?` and replace equality with *consistency* $\sim$: two types are consistent if their known parts match, `?` is consistent with any type, and the relation is not transitive (otherwise everything would be consistent with everything). The compiler inserts runtime casts only where types are consistent but not equal, so "the cost of dynamism is pay-as-you-go" ([Siek & Taha 2006](https://www.schemeworkshop.org/2006/13-siek.pdf)). Casts, blame, the gradual guarantee and the run-time semantics languages choose are covered in [[Gradual Typing]].
 
 $$
 \frac{}{\;? \sim T\;} \qquad \frac{}{\;T \sim ?\;} \qquad \frac{A_1 \sim B_1 \qquad A_2 \sim B_2}{A_1 \to A_2 \;\sim\; B_1 \to B_2}
@@ -501,4 +501,5 @@ Open problems:
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — Type error localization as MaxSMT: minimum error sources, SHErrLoc, and the MUS/MCS duality behind them.
 - [[MaxSAT Algorithms]] — The weighted MaxSAT and MaxSMT solvers that compute minimum type-error sources.
 - [[Type Error Localization]] — Which constraint to blame when inference fails: W versus M, slicing, Helium, Seminal, MaxSMT, SHErrLoc, learned localizers, and how rustc, GHC and Swift choose.
+- [[Gradual Typing]] — The unknown type in depth: consistency, casts and blame, the gradual guarantee, Abstracting Gradual Typing, deep vs shallow vs erased semantics, and cast performance.
 - [[Typed Holes and Live Programming]] — Giving incomplete programs types: holes with the unknown type, Hazel's marked lambda calculus and evaluation around holes.

@@ -350,7 +350,7 @@ Lean 4's term elaborators take an `Option Expr` expected type, "since this canno
 - **Order is observable.** TypeScript's inference priorities are "defined ad-hoc, based on heuristics" ([checker wiki](https://github.com/microsoft/TypeScript/wiki/Reference-Checker-Inference/cca55dd261067a66fc76cb151d65a0340f6a464f)), and TypeScript 7 warns that changing the number of parallel checkers can surface order-dependent results in rare cases ([TS 7.0](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/)). Omnidirectional inference is one attempt to make order irrelevant ([WITS 2026](https://popl26.sigplan.org/details/wits-2026-papers/3/Omnidirectional-type-inference-for-ML)).
 - **Partial information.** Classic bidirectional typing propagates a type only when it is fully known. Knowing "a function with two arguments" or "a record with field `x`" is common in real code; contextual typing and colored local type inference are both attempts to use it ([POPL 2026](https://i.cs.hku.hk/~bruno/papers/popl26.pdf); [POPL 2001](https://chara.epfl.ch/~odersky/papers/popl01.html)).
 - **Stability under refactoring.** Moving a lambda from an argument position to a `let` can turn a checked term into an unannotated synthesized one and make it fail. GHC's eta-expansion breakage after simplified subsumption is a large real-world instance ([proposal 511](https://ghc-proposals.readthedocs.io/en/latest/proposals/0511-deep-subsumption.html)).
-- **Holes and gradual types.** Adding an unknown type $?$ and consistency in place of equality lets checking continue through incomplete code ([[Typed Holes and Live Programming]]); how that interacts with run-time casts is the subject of [[Gradual Typing]] (planned note).
+- **Holes and gradual types.** Adding an unknown type $?$ and consistency in place of equality lets checking continue through incomplete code ([[Typed Holes and Live Programming]]); how that interacts with run-time casts is the subject of [[Gradual Typing]].
 - **Performance.** The core rules make one pass over the term, but the unification and overload search added to them do not stay that cheap. Swift's multi-year effort shows the cost of making literals and overloads context-dependent ([Pestov, 2025 and 2026](https://forums.swift.org/t/recent-improvements-to-the-type-checker/87048)).
 
 ---
@@ -408,5 +408,5 @@ Lean 4's term elaborators take an `Option Expr` expected type, "since this canno
 - [[Effect Types]]: modal effects, checked bidirectionally in Metl and inferred in Fresco's prototype.
 - [[Language Servers and IDE Tooling]]: where expected types drive completion and hover information.
 - [[Incremental Computation]]: re-running a bidirectional checker after each edit, as Hazel does.
-- [[Gradual Typing]]: the unknown type and consistency relation that extend bidirectional rules to partly typed code (planned note).
+- [[Gradual Typing]]: the unknown type and consistency relation that extend bidirectional rules to partly typed code, plus casts, blame and the gradual guarantee.
 - [[Compiler Diagnostics Design]]: how expected/actual mismatches become readable messages (planned note).

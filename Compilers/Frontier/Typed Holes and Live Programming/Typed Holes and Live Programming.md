@@ -105,7 +105,7 @@ updated: 2026-12-19
 |---|---|---|
 | Empty expression hole | `_` (GHC, OCaml), `?` or `{! !}` (Agda), `?name` (Idris), `?_` (Lean), `⦇⦈` (Hazel) | "An expression goes here." The checker reports the expected type and context. |
 | Non-empty hole | `⦇e⦈` (Hazel) | "This expression `e` doesn't fit here yet." The term is kept and checked internally, but its type mismatch is deferred ([Hazelnut](https://arxiv.org/abs/1607.04180v2)). |
-| Type hole | `_` in a type (GHC partial signatures), `?` (Hazel) | "A type goes here." In Hazel this is the *unknown type* from gradual typing ([Omar et al., POPL 2019](https://arxiv.org/pdf/1805.00155)). |
+| Type hole | `_` in a type (GHC partial signatures), `?` (Hazel) | "A type goes here." In Hazel this is the *unknown type* from [[Gradual Typing|gradual typing]] ([Omar et al., POPL 2019](https://arxiv.org/pdf/1805.00155)). |
 | Metavariable | `_` in Agda and Lean terms | "Infer this." A unification variable the checker must solve; an unsolved one is an error ([Lean reference](https://lean-lang.org/doc/reference/latest/Terms/Holes)). |
 
 The difference between the last row and the others matters. A Lean `_` is a *natural* hole that unification is expected to fill; `?_` is a *synthetic* hole that is "never solved by unification" and becomes a goal for the user ([Lean reference](https://lean-lang.org/doc/reference/latest/Terms/Holes)). Agda's design goes back to Norell's thesis, where omitted terms become metavariables solved during checking and interaction points are holes the user fills ([Norell 2007](https://www.cse.chalmers.se/~ulfn/papers/thesis.html); see [[Dependent and Refinement Types]]).
@@ -337,7 +337,7 @@ $$\text{eval}\big([d/u]\,e\big) \;\equiv\; \text{eval}\big([d/u]\,\text{eval}(e)
 
 *Holes buy meaning for incomplete programs at the cost of a more complex type system and runtime, and the strongest results so far live in a research language with structure-aware editing.*
 
-- **Gradual typing's price.** Using the unknown type for holes brings casts, cast failures and weakened parametricity into an otherwise static language ([Chen, Porter, Omar](https://thomasporter522.github.io/pdfs/Polymorphism%20with%20Typed%20Holes.pdf)). The dynamic gradual guarantee for polymorphism is left as future work there.
+- **[[Gradual Typing|Gradual typing]]'s price.** Using the unknown type for holes brings casts, cast failures and weakened parametricity into an otherwise static language ([Chen, Porter, Omar](https://thomasporter522.github.io/pdfs/Polymorphism%20with%20Typed%20Holes.pdf)). The dynamic gradual guarantee for polymorphism is left as future work there.
 - **Which errors become marks.** Marking is total and unique for a given bidirectional system, but where an error lands still depends on that system's choice of what to synthesize and what to check, which is the order-bias problem from [[Type Error Localization]] in a new form. Bidirectional type slicing is one answer: show both sides.
 - **Scaling to real languages.** Hazel's language is ML-like and small. Type classes, traits, effects and dependent types each need their own account of holes; polymorphism alone took a dedicated paper.
 - **Effects and fill-and-resume.** The commutativity theorem is for pure programs. With mutation, I/O or concurrency, resuming from a recorded state may not match a fresh run.
@@ -401,3 +401,4 @@ $$\text{eval}\big([d/u]\,e\big) \;\equiv\; \text{eval}\big([d/u]\,\text{eval}(e)
 - [[Autoformalization]]: AI-written proofs, where unfilled holes and `sorry` are a known failure.
 - [[Coding Agents]]: how agents get program context today.
 - [[Compiler Diagnostics Design]]: how compilers present errors and suggestions (planned note).
+- [[Gradual Typing]]: the unknown type, casts, blame and the gradual guarantee that Hazel's hole semantics builds on.
