@@ -357,3 +357,4 @@ Open problems worth tracking:
 - [[Distributed Transactions]] — The extra round trips strong consistency costs across shards.
 - [[Witness Replicas]] — The third region that votes without a full copy, in DSQL, DynamoDB MRSC and Spanner.
 - [[Inactivity Leak Attacks and Partition Safety]] — The blockchain availability-finality dilemma, and how Ethereum's leak picks availability on both sides of a split.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — CAP for block production: an always-live ledger with a partition-safe finalized prefix.

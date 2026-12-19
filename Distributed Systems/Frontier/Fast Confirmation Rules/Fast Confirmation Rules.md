@@ -109,7 +109,7 @@ updated: 2026-12-19
 | Typical latency | 13 to 19 min | 12 to 24 s | $k \times 12$ s |
 | Can it move backward? | No | Yes, falls back to finalized | Yes |
 
-Sources: [spec](https://ethereum.github.io/consensus-specs/phase0/fast-confirmation/), [EF research page](https://consensus.ethereum.foundation/themes/fast-confirmation), [Chainstack](https://docs.chainstack.com/docs/ethereum-fast-confirmation). The authors put it plainly: the rule "is not a replacement for the FFG Finalization Rule, but it is rather complementary to it" ([arXiv v3](https://arxiv.org/html/2405.00549v3)). This is the [[CAP and PACELC|availability-versus-safety]] split that the ebb-and-flow literature formalizes: a protocol cannot be both live under unknown participation and final ([SoK: Speedy Secure Finality, Theorem II.4](https://arxiv.org/html/2512.20715v2)). FCR lives on the available side and borrows the synchrony assumption that side already makes (see [[Failure Models]]).
+Sources: [spec](https://ethereum.github.io/consensus-specs/phase0/fast-confirmation/), [EF research page](https://consensus.ethereum.foundation/themes/fast-confirmation), [Chainstack](https://docs.chainstack.com/docs/ethereum-fast-confirmation). The authors put it plainly: the rule "is not a replacement for the FFG Finalization Rule, but it is rather complementary to it" ([arXiv v3](https://arxiv.org/html/2405.00549v3)). This is the [[CAP and PACELC|availability-versus-safety]] split that the ebb-and-flow literature formalizes ([[Ebb-and-Flow Protocols and Dynamic Availability]]): a protocol cannot be both live under unknown participation and final ([SoK: Speedy Secure Finality, Theorem II.4](https://arxiv.org/html/2512.20715v2)). FCR lives on the available side and borrows the synchrony assumption that side already makes (see [[Failure Models]]).
 
 ### Three Block Tags
 
@@ -361,3 +361,4 @@ No rollup, exchange or Circle product was found to have adopted it. Circle's 202
 - [[Cross-Chain Bridge Security]] — (planned) what bridges risk when they act before finality.
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) why restarted nodes fall back to finalized.
 - [[Differential Testing of Consensus Clients]] — the mainnet replay that found Teku's extra discount term, and the other ways clients are checked against each other.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — the theory behind an available head plus a finalized prefix, and the decoupled designs that would replace Gasper.

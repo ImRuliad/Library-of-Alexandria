@@ -91,7 +91,7 @@ updated: 2026-12-19
 
 [[CAP and PACELC]] has a blockchain version. Neu, Tas and Tse state it as "no blockchain can be live under dynamic participation and safe under temporary network partitions" ([Ebb-and-Flow Protocols, 2020](https://arxiv.org/abs/2009.04987v2)); Lewis-Pye and Roughgarden prove a similar analog of CAP for permissionless protocols under partial synchrony ([Resource Pools and the CAP Theorem, 2020](https://arxiv.org/abs/2006.10698)).
 
-Their answer is an *ebb-and-flow* protocol with two ledgers: an available ledger that keeps growing, and a finalized prefix that "falls behind the full ledger when the network partitions" and catches up afterwards. Gasper is built this way: LMD-GHOST extends the chain, Casper FFG finalizes a prefix ([[Proof-of-Stake Consensus]]).
+Their answer is an *ebb-and-flow* protocol ([[Ebb-and-Flow Protocols and Dynamic Availability]]) with two ledgers: an available ledger that keeps growing, and a finalized prefix that "falls behind the full ledger when the network partitions" and catches up afterwards. Gasper is built this way: LMD-GHOST extends the chain, Casper FFG finalizes a prefix ([[Proof-of-Stake Consensus]]).
 
 | Design | During a long partition | After it heals |
 |---|---|---|
@@ -314,6 +314,7 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 - [[Non-Finality Resilience Testing]] — the leak's arithmetic and what weeks of non-finality do to clients.
 - [[Accountability and BFT Forensics]] — accountable safety and why it assumes a fixed validator set.
 - [[CAP and PACELC]] — the general trade-off this is the blockchain version of.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma, Gasper's balancing attack and the Goldfish-to-Majorum line of fixes.
 - [[Weighted and Dynamic Quorums]] — the leak as a dynamic quorum that shrinks the absent side.
 - [[Proposer Boost and Reorg Attacks]] — today's fork choice and the reorg attacks next to bouncing.
 - [[Fast Confirmation Rules]] — confirmations short of finality, which partitions also break.

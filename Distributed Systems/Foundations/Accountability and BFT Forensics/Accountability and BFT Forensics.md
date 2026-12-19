@@ -341,7 +341,7 @@ $$
 
 Some protocols cannot be accountable at all. Neu, Tas and Tse proved that a *dynamically available* protocol (one that stays live when an unknown fraction of nodes go offline, like Bitcoin's longest chain or Ethereum's LMD-GHOST fork choice) cannot also have positive accountable safety resilience ([arXiv 2105.06075, Theorem 1](https://arxiv.org/pdf/2105.06075)). If half the nodes build a conflicting chain in private, a judge sees the same evidence in two worlds with different culprits and cannot convict without risking an honest node.
 
-Their resolution is an **accountability gadget**: run a dynamically available chain for the live ledger, and periodically checkpoint it with a black-box accountable BFT protocol such as HotStuff. The checkpointed prefix has $n/3$ accountable safety; the full ledger stays live with an honest majority of online nodes. Ethereum's Gasper has the same two-layer shape, an available fork choice (LMD-GHOST) under a finality gadget (Casper FFG), though the paper argues Gasper itself has been shown vulnerable to several attacks. A related result: accountable safety *implies* finality, so any protocol that can name culprits after a fork must also be safe under partial synchrony below its threshold ([Neu, Tas, Tse, 2023](https://arxiv.org/abs/2308.16902)).
+Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow construction in [[Ebb-and-Flow Protocols and Dynamic Availability]]: run a dynamically available chain for the live ledger, and periodically checkpoint it with a black-box accountable BFT protocol such as HotStuff. The checkpointed prefix has $n/3$ accountable safety; the full ledger stays live with an honest majority of online nodes. Ethereum's Gasper has the same two-layer shape, an available fork choice (LMD-GHOST) under a finality gadget (Casper FFG), though the paper argues Gasper itself has been shown vulnerable to several attacks. A related result: accountable safety *implies* finality, so any protocol that can name culprits after a fork must also be safe under partial synchrony below its threshold ([Neu, Tas, Tse, 2023](https://arxiv.org/abs/2308.16902)).
 
 ## ***Where It Is Now***
 ---
@@ -430,4 +430,5 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 - [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
 - [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
 - [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

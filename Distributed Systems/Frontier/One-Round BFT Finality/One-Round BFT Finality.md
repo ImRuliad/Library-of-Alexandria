@@ -364,4 +364,5 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Post-Quantum Signature Aggregation]] — how votes get counted once BLS is gone: leanXMSS with leanVM proofs, lattice multi-signatures, or fewer voters.
 - [[Hybrid Fault Models]] — the $f$ Byzantine plus $c$ crash budgets behind SBFT, Hydrangea and Orcaella.
 - [[Fast Confirmation Rules]] — Ethereum's interim answer: a synchronous, unslashable confirmation in about a slot while fast finality is built.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — the sleepy-model side: Majorum's three-slot finality and the 0.382 and 0.293 latency thresholds.
 - Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].

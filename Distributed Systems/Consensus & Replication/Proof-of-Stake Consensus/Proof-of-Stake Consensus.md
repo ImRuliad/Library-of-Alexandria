@@ -191,7 +191,7 @@ timeline
 Two design philosophies emerged:
 
 - **Finalize every block (CometBFT).** Run a PBFT-style protocol per height. Simple to reason about, instant finality, but the chain halts when more than a third of stake is unreachable, and the validator set has to stay small enough for all-to-all voting.
-- **Available chain plus finality gadget (Ethereum).** Keep producing blocks with a fork choice rule that works with any number of online validators, and finalize a prefix in the background when two thirds agree. Neu, Tas and Tse formalized why you might want both: a dynamically available ledger and a finalized prefix that stays safe under partition, an "ebb-and-flow" pair ([arXiv 2020](https://arxiv.org/pdf/2009.04987)). This is the [[CAP and PACELC|CAP]] trade-off applied to block production.
+- **Available chain plus finality gadget (Ethereum).** Keep producing blocks with a fork choice rule that works with any number of online validators, and finalize a prefix in the background when two thirds agree. Neu, Tas and Tse formalized why you might want both: a dynamically available ledger and a finalized prefix that stays safe under partition, an "ebb-and-flow" pair ([[Ebb-and-Flow Protocols and Dynamic Availability]]; [arXiv 2020](https://arxiv.org/pdf/2009.04987)). This is the [[CAP and PACELC|CAP]] trade-off applied to block production.
 
 ## ***How It Works***
 ---
@@ -442,6 +442,7 @@ Open problems:
 - [[Flexible Quorums]] — trading fault tolerance for faster quorums, as Votor and Minimmit do.
 - [[Failure Models]] — Byzantine faults and partial synchrony.
 - [[CAP and PACELC]] — the availability-finality dilemma is CAP for block production.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] — the dilemma as a theorem, the balancing attack, and Goldfish, TOB-SVD and Majorum.
 - [[Leaderless Consensus]] — DAG protocols used by newer PoS chains.
 - [[Parallel State Machine Replication]] — executing the decided blocks in parallel (Block-STM).
 - [[Gossip and Membership]] — how votes and blocks spread through the validator network.
