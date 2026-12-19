@@ -316,7 +316,7 @@ The register has two writers with the same credential, so there is no stable sta
 *Where the feature comes from, the systems that run the delegated code, and the general ideas (fencing, ordering, broken invariants) this case illustrates.*
 
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
-- [[Bundler and Paymaster Markets]] (planned) — who runs the EntryPoint pipeline that enables remote triggering.
+- [[Bundler and Paymaster Markets]] — who runs the EntryPoint pipeline that enables remote triggering.
 - [[Synchronous Composability Across Rollups]] — uses 7702 delegation for cross-chain calls, so inherits its trust model.
 - [[Intent-Based Interop and Solvers]] — cross-chain flows that rely on smart accounts and one signature for many chains.
 - [[Idempotency and Exactly-Once Effects]] — nonces as fencing tokens, as in tuple validation.

@@ -416,6 +416,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Accountability and BFT Forensics]] — slashing evidence; the PTC equivocation that ePBS leaves unpunished.
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
+- [[Bundler and Paymaster Markets]] — ERC-4337 bundlers as small builders, bundle frontrunning, and the bundler-as-builder argument.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
 - [[Differential Testing of Consensus Clients]] — Gloas fork choice compliance tests, the Lodestar PTC signature gap they missed, and the multi-client ePBS scenarios.
 - [[Non-Finality Resilience Testing]] — Glamsterdam devnet-9's non-finality test and the ePBS proof of concept that survived about an hour without blocks.

@@ -407,3 +407,4 @@ On pay, the EIP says "there are currently no explicit protocol rewards or penalt
 - [[Succinct Light Clients]]: the readers that most benefit from paid-for proofs.
 - [[Based Preconfirmations and Proposer Lookahead]]: Taiko's other half, the whitelisted preconfers that sequence what its provers prove.
 - [[Synchronous Composability Across Rollups]]: the newest demand for realtime proofs, a rollup leg proven inside the L1 slot it settles in.
+- [[Bundler and Paymaster Markets]]: another open inclusion market that ended up concentrated, with on-chain margins near zero and revenue made off chain.

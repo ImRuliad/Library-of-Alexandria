@@ -418,6 +418,7 @@ where $p_{\text{reorg}}(k)$ is the chance a deposit $k$ blocks deep disappears a
 - [[Synchronous Composability Across Rollups]] — the other path: one transaction across chains, at the cost of realtime proving.
 - [[Optimistic Oracles and Challenge Windows]] — UMA's oracle and DVM behind Across's bundles, and how challenge windows are sized.
 - [[Account Abstraction and Smart Accounts]] — ERC-4337 UserOps, paymasters and EIP-7702, which EIL is built on.
+- [[Bundler and Paymaster Markets]] — who runs the bundlers and paymasters that EIL's XLPs and `CrossChainPaymaster` sit beside.
 - [[Shared Sequencers]] — coordinated inclusion across rollups, which intents avoid needing.
 - [[Distributed Transactions]] — atomic commit, and why intents settle for escrow plus optimistic checks instead.
 - [[Idempotency and Exactly-Once Effects]] — fill and deposit replay prevention.
