@@ -253,10 +253,10 @@ The reverse side is where per-species reuse matters. On the 129-species, 1,231-r
 
 | Exponentials | Before | CPU code | GPU code |
 |---|---|---|---|
-| Forward rates | 1,268 | 650 | 914, plus 264 avoided by reusing values |
+| Forward rates | 1,268 | 650 | 650 (914 after the trivial-exponent cases, then 264 more reused from the adjacent reaction) |
 | Reverse rates | 1,180 | 129 | 129 |
 
-*Reading it: 129 reverse-rate exponentials for 129 species is exactly one $\exp(-g_k/RT)$ per species, after which every equilibrium constant is a product. The GPU version keeps more forward exponentials than the CPU version, which matches the paper's description of the GPU code computing each reaction's progress rate separately to limit live variables.*
+*Reading it: 129 reverse-rate exponentials for 129 species is exactly one $\exp(-g_k/RT)$ per species, after which every equilibrium constant is a product. Both versions end at 650 forward exponentials. The CPU code gets there by grouping and storing rate constants; the GPU code computes each reaction's progress rate separately to limit live variables and gets the same reuse by placing reactions with matching β and $E_a$ next to each other, so a rate constant is reused by the reaction "computed immediately afterwards" instead of being stored ([[Register-Aware Scheduling of Generated Straight-Line Code]]).*
 
 ### Worked Example - When the Rate Kernel Spills
 
@@ -278,7 +278,7 @@ KinetiX counted live FP64 values in its unrolled GPU rate kernels ([KinetiX](htt
 
 *Reading it: the simple subtraction (this note's) lands within a few percent of the measured spills, so for unrolled rate code "live species plus live intermediates versus 127" is a usable first estimate. For ethanol the spill is larger than the cell's own state, and the transport kernel "becomes global-memory-bound on both GPUs" (paper's summary).*
 
-This is why GPU-oriented generators order and group work to shorten live ranges rather than maximize reuse, and why pyJac-v2 went back to loops ([pyJac-v2](https://arxiv.org/html/1809.01029)). Spilled values go to local memory, cached in L1 and L2, so the damage depends on how many cells are resident ([[Occupancy and Latency Hiding]], [[GPU Memory Hierarchy]]).
+This is why GPU-oriented generators order and group work to shorten live ranges rather than maximize reuse ([[Register-Aware Scheduling of Generated Straight-Line Code]]), and why pyJac-v2 went back to loops ([pyJac-v2](https://arxiv.org/html/1809.01029)). Spilled values go to local memory, cached in L1 and L2, so the damage depends on how many cells are resident ([[Occupancy and Latency Hiding]], [[GPU Memory Hierarchy]]).
 
 ### Analytic Jacobians and Their Sparsity
 
@@ -376,7 +376,7 @@ What stands out at the end of 2026:
 
 - **Unroll or loop.** Fully unrolled code gives the compiler every constant but grows with the mechanism; pyJac v1's unrolled output caused "compiler failures", and its successor uses loops over reaction-type tables ([pyJac-v2](https://arxiv.org/html/1809.01029)). Large straight-line kernels can also outgrow the instruction cache ([[Instruction Cache and Code Size on GPUs]]). No published generator chooses between the two per reaction group automatically.
 - **Storing vs recomputing subexpressions.** CSE that is right for a CPU can push a GPU thread's working set into local memory; CEPTR exposes this as user knobs (`hformat`, operation-count thresholds) rather than a cost model ([PelePhysics QSS docs](https://pelephysics.readthedocs.io/en/latest/QSS.html)).
-- **Exponential count vs live range.** Reusing exponentials saves arithmetic but keeps more values live; KinetiX's GPU code deliberately keeps 914 forward exponentials where its CPU code keeps 650 ([KinetiX](https://arxiv.org/html/2411.02640v2)).
+- **Exponential count vs live range.** Reusing exponentials saves arithmetic but can keep more values live. KinetiX avoids the trade on the GPU by ordering reactions with matching parameters next to each other, so its GPU code reaches the same 650 forward exponentials as its CPU code without a stored table; the general version of the trick is in [[Register-Aware Scheduling of Generated Straight-Line Code]] ([KinetiX](https://arxiv.org/html/2411.02640v2)).
 - **One thread or several per cell.** All the generators above assume one cell per thread; a large mechanism spread over a warp or block ([[Block-per-Cell Implicit Integrators on GPUs]]) would need generated code that splits reactions across threads and reduces production rates ([[Segmented Reductions and Sorts on GPUs]]). pyJac-v2 tried this "deep vectorization" and found it not executable on its OpenCL targets ([pyJac-v2](https://arxiv.org/html/1809.01029)).
 - **FP32 safety.** Range overflow in equilibrium constants (worked above) is the predictable failure. The 2026 EMAC result shows FP32 works for that atmospheric mechanism; no combustion generator has published an FP32 validation across ignition ([Sophocleous et al.](https://egusphere.copernicus.org/preprints/2026/egusphere-2026-2389/egusphere-2026-2389-manuscript-version7.pdf)).
 - **AD vs generated Jacobians on GPUs.** TChem and Pyrometheus rely on AD; this run found no head-to-head GPU benchmark of AD Jacobians against generated analytic ones on the same mechanism.
@@ -409,6 +409,7 @@ What stands out at the end of 2026:
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Spreading one cell over a warp or block.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Batching strategies for any ODE.
 - [[Register Pressure and Spilling]] — Why large mechanisms spill.
+- [[Register-Aware Scheduling of Generated Straight-Line Code]] — Ordering, rematerialization and kernel splitting to keep generated code in registers.
 - [[Instruction Cache and Code Size on GPUs]] — When unrolled generated code outgrows the cache.
 - [[Occupancy and Latency Hiding]] — Registers per thread versus resident cells.
 - [[GPU Memory Hierarchy]] — Where spilled values and tables live.

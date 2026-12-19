@@ -35,7 +35,7 @@ sources:
   - https://arxiv.org/html/2511.08083v1
   - https://forums.developer.nvidia.com/t/nvcc-13-2-spilling-many-registers-for-cc-120/364169
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -391,3 +391,4 @@ Open problems:
 - [[Instruction Cache and Code Size on GPUs]] — The other cost of unrolling and inlining: code that no longer fits the instruction cache.
 - [[Uniform Registers and the Uniform Datapath]] — Warp-uniform values kept once per warp instead of in every thread's registers.
 - [[Chemical Kinetics Code Generation for GPUs]] — Unrolled chemistry rate kernels that spill 404 to 2,288 bytes per thread on large mechanisms.
+- [[Register-Aware Scheduling of Generated Straight-Line Code]] — How code generators order, rematerialize and split huge straight-line kernels to fit the budget.

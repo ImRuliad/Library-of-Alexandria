@@ -34,7 +34,7 @@ sources:
   - https://github.com/pytorch/pytorch/pull/146265
   - https://arxiv.org/html/2501.01005v2
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -367,3 +367,4 @@ Open problems:
 - [[Constant Memory and the Constant Caches]] — The other tenant of the GCC: `__constant__` data and kernel parameters.
 - [[CUDA Binary Compatibility and Fatbins]] — Which targets to ship, what the driver does when one is missing, and nvFatbin.
 - [[Chemical Kinetics Code Generation for GPUs]] — Mechanism-specific generated code, where symbolic Jacobians reach megabytes of source.
+- [[Register-Aware Scheduling of Generated Straight-Line Code]] — Splitting generated kernels, which helps registers and code size together.

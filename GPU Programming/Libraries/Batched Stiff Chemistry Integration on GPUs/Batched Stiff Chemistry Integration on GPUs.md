@@ -450,6 +450,7 @@ The bulk-sparse idea is a lightweight form of the lane compaction discussed in [
 - [[Discrete Adjoints and Gradient Replay for ODE Ensembles]] — Planned: gradients through batched solves.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-cell integrators with shared-memory Newton matrices for 50 to 200 species.
 - [[Chemical Kinetics Code Generation for GPUs]] — CEPTR, pyJac, KinetiX, ChemGen, Pyrometheus and KROME-X: generated rates and Jacobians, and their register and code-size limits.
+- [[Register-Aware Scheduling of Generated Straight-Line Code]] — Keeping generated rate code inside a thread's registers.
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, cuSolverSp/Rf deprecation and the direct-vs-iterative choice for Newton matrices.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Persistent cell queues, lane refill and bulk-sparse relaunch, with a toy model of what each saves.
 - [[Masked and Early-Exit Batched Solvers]] — Masking and compaction for cells that converge at different times.

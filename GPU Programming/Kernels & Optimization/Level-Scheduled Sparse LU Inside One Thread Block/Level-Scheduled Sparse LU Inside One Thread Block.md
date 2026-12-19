@@ -377,4 +377,4 @@ In a block kernel, the pivot check is one comparison per divide plus a block-wid
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Recovering accuracy after a weak pivot.
 - [[Rounding-Error Analysis for GPU Kernels]] — Why unpivoted elimination can lose accuracy.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Planned: feeding blocks systems that finish at different times.
-- [[Register-Aware Scheduling of Generated Straight-Line Code]] — Planned: live ranges in huge generated kernels.
+- [[Register-Aware Scheduling of Generated Straight-Line Code]] — Live ranges in huge generated kernels.
