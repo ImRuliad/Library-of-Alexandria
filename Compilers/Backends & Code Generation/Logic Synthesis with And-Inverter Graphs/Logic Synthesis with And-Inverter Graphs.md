@@ -418,6 +418,7 @@ If the passes are fixed, the remaining freedom is the **recipe**: the sequence o
 - [[Exact Logic Synthesis]]: provably minimum circuits for small functions, the yardstick for these heuristics and the source of precomputed rewriting libraries (ABC's own 4-input library is described as non-redundant, not proven minimum).
 - [[Superoptimization]] and [[Program Synthesis]]: the software versions of searching for the smallest program.
 - [[Don't-Cares and Boolean Relations]]: how `mfs`/`mfs2` compute care sets in windows with simulation and SAT, and why multi-output relations beat per-node don't-cares.
+- [[Craig Interpolation in Synthesis and Verification]]: how resubstitution reads a node's new function out of a SAT proof, and why raw interpolants need resynthesis.
 - [[ML-Guided Optimization]]: phase ordering and learned heuristics in software compilers.
 - [[Classic Optimizations]] and [[Sea of Nodes]]: value numbering and hash-consed IRs.
 - [[LLM-Generated RTL]]: RTL rewriting for PPA, and LLM benchmarks checked with Yosys and ABC.

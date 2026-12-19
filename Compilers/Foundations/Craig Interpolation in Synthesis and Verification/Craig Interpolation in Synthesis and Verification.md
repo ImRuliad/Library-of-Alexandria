@@ -322,7 +322,7 @@ Software and word-level hardware need interpolants in theories, not just over bi
 | SMTInterpol | Bit-vectors via non-linear integer arithmetic; tree interpolants with quantifiers from one proof ([arXiv 2305.11667](https://arxiv.org/abs/2305.11667)) |
 | OpenSMT | `produce-interpolants`; tree interpolation for propositional problems |
 | cvc5 | Rephrases the interpolation query as a SyGuS synthesis problem |
-| Z3 | Reduces interpolation to constrained Horn clauses solved by Spacer |
+| Z3 | Reduces interpolation to constrained Horn clauses solved by Spacer (see [[Constrained Horn Clause Solving]]) |
 | Bitwuzla (2026) | Extracts from SAT proofs, lifts the result back to word level, simplifies |
 
 Rows follow Niemetz and Preiner's survey of related work ([TACAS 2026](https://cs.stanford.edu/~niemetz/publications/2026/NiemetzP-TACAS26.pdf)) except where cited.

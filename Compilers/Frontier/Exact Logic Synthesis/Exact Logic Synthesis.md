@@ -451,4 +451,5 @@ Open problems:
 - [[E-Graphs and Equality Saturation]]: rewrite-based search, the other way to explore many equivalent circuits at once.
 - [[ML-Guided Optimization]]: learned heuristics, including models that predict near-minimum circuits.
 - [[Hardware Model Checking with IC3 and k-Induction]]: the other big use of SAT on the same circuits.
+- [[Craig Interpolation in Synthesis and Verification]]: extracting a function from a relation out of a proof, the fast but unoptimized alternative to exact search.
 - [[Instruction Selection]]: covering with precomputed patterns, the software version of library-based rewriting.

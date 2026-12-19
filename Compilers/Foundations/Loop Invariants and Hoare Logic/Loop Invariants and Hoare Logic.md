@@ -572,6 +572,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Separation Logic]] — Hoare logic extended to heap-manipulating programs.
 - [[Termination Analysis and Ranking Functions]] — Automating the variant for total correctness.
 - [[Constrained Horn Clause Solving]] — Spacer, Eldarica and PDR as invariant-inference back ends.
+- [[Craig Interpolation in Synthesis and Verification]] — Invariants read off SAT and SMT refutations: McMillan's IMC, BLAST predicates and IMPACT.
 - [[Formal Methods in Practice]] — Where Dafny-style proofs sit among TLA+, model checking and testing in distributed systems.
 - [[Formally Verified OS Components]] — Auto-active verifiers (Dafny, Verus) on systems code, and proof stability.
 - [[Neural Network Verification]] — Another verification problem where soundness and scale pull against each other.
