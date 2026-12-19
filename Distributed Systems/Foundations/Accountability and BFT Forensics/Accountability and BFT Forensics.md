@@ -429,4 +429,5 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 - [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
 - [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
 - [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
+- [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

@@ -389,3 +389,4 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 - [[One-Round BFT Finality]] — finality in seconds, which would shrink the window reorgs matter in.
 - [[Intent-Based Interop and Solvers]] and [[Synchronous Composability Across Rollups]] — systems that carry L1 reorg risk.
 - [[Differential Testing of Consensus Clients]] — how clients are tested to make identical fork-choice decisions, and the cases (future attestations) where they didn't.
+- [[Inactivity Leak Attacks and Partition Safety]] — the bouncing attack on justification and the leak-driven attacks that end in conflicting finality.

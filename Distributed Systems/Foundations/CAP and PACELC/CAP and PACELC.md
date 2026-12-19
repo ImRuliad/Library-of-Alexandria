@@ -21,7 +21,7 @@ sources:
   - https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-dynamo-db-global-tables-multi-region-strong-consistency-generally-available
   - https://jepsen.io/consistency/models
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -356,3 +356,4 @@ Open problems worth tracking:
 - [[Distributed SQL]] — Spanner, CockroachDB and Aurora DSQL, the PC/EC systems of today.
 - [[Distributed Transactions]] — The extra round trips strong consistency costs across shards.
 - [[Witness Replicas]] — The third region that votes without a full copy, in DSQL, DynamoDB MRSC and Spanner.
+- [[Inactivity Leak Attacks and Partition Safety]] — The blockchain availability-finality dilemma, and how Ethereum's leak picks availability on both sides of a split.

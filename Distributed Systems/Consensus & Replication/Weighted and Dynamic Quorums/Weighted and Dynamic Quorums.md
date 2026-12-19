@@ -26,7 +26,7 @@ sources:
   - https://developers.redhat.com/articles/2024/11/27/dynamic-kafka-controller-quorum
   - https://ar5iv.labs.arxiv.org/html/1608.06696
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -356,3 +356,4 @@ Open problems:
 - [[Wide-Area Consensus]] — Leader placement, zone quorums and local reads across regions, including Beware.
 - [[Heterogeneous Quorum Systems]] — Instead of unequal votes in one system, each node declares its own quorums (Stellar, XRP Ledger UNLs).
 - [[Proof-of-Stake Consensus]] — Stake weights in depth: CometBFT voting power, Ethereum's Casper FFG, slashing and validator-set churn.
+- [[Inactivity Leak Attacks and Partition Safety]] — What a dynamic quorum does in a partition: each side shrinks the other until both reach two thirds.
