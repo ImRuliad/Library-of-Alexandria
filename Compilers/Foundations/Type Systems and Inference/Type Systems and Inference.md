@@ -498,3 +498,4 @@ Open problems:
 - [[Naming Opaque Types]] — Named existentials with inferred representations: TAIT, ATPIT and defining scopes.
 - [[ML Module Systems and Abstract Types]] — The module layer on top of Hindley-Milner: signatures, abstract types, applicative and generative functors, F-ing modules.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — Type error localization as MaxSMT: minimum error sources, SHErrLoc, and the MUS/MCS duality behind them.
+- [[MaxSAT Algorithms]] — The weighted MaxSAT and MaxSMT solvers that compute minimum type-error sources.

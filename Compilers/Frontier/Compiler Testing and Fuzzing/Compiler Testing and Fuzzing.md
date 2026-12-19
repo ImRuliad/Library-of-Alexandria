@@ -560,3 +560,4 @@ Open problems as of late 2026:
 - [[Coverage Checking with Guards and GADTs]] — Ikaros (OOPSLA 2025), a solver-backed generator that found 16 bugs in scalac and javac exhaustiveness checkers.
 - [[SAT-Based Design Debugging]] — Blame minimization with SAT and MaxSAT (including BugAssist for C), the complement of shrinking the test with delta debugging.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — Deletion-based MUS extraction and QuickXplain, the constraint-side relatives of delta debugging.
+- [[MaxSAT Algorithms]] — The solvers BugAssist-style blame minimization calls, and how the MaxSAT Evaluation now fuzzes solvers for wrong answers.

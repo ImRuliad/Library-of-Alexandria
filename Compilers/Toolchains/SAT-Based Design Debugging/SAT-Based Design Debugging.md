@@ -261,7 +261,7 @@ Sülflow, Fey, Bloem and Drechsler run the formula once with every abnormal pred
 
 ### MaxSAT Formulations
 
-The multiplexer encoding adds variables for every line. Partial MaxSAT needs none:
+The multiplexer encoding adds variables for every line. Partial [[MaxSAT Algorithms|MaxSAT]] needs none:
 
 | Clause kind | Contents | Solver may violate? |
 |---|---|---|
@@ -418,3 +418,4 @@ Two observations.
 - [[Compiler Testing and Fuzzing]]: delta debugging and test-case reduction, the complement of blame minimization.
 - [[DQBF and Skolem Function Synthesis]]: the quantified form of "is there a fix here for every input."
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the general theory behind suspects: MUSes, MCSes, the hitting-set duality, and the extraction, enumeration and MaxSAT algorithms debuggers call.
+- [[MaxSAT Algorithms]]: the solvers behind the partial MaxSAT formulation, from Fu-Malik and msu3 (which did well on design-debugging benchmarks) to OLL, MaxHS and anytime hybrids.

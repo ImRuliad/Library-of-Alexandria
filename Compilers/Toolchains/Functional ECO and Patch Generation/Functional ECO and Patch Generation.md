@@ -410,3 +410,4 @@ Open problems:
 - [[Program Synthesis]]: Skolem functions and QBF synthesis, the general form of computing patch functions.
 - [[SAT-Based Design Debugging]]: the localization step in depth, from the multiplexer encoding to unsat cores, MaxSAT and long-trace windowing.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the MUS/MCS theory behind rectification-point search and MaxSAT localization.
+- [[MaxSAT Algorithms]]: the optimization solvers that pick the cheapest set of rectification points.
