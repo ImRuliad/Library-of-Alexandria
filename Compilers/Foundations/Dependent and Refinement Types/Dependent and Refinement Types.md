@@ -573,6 +573,7 @@ Open problems:
 *The type theory this builds on, the compilers and verifiers that use it, and where its verification conditions come from.*
 
 - [[Type Systems and Inference]] — The foundation: HM, bidirectional checking, unification and a first look at refinements.
+- [[Bidirectional Type Checking]] — Why dependent checkers check against a known type and synthesize only where they must.
 - [[Verified Compilers]] — CompCert, CertiCoq and Lean as a compiler-verification platform; the main consumer of these type theories.
 - [[Formal Methods in Practice]] — SMT-backed verification and proof assistants in industry.
 - [[CPS and ANF]] — LCNF is an A-normal form with join points.

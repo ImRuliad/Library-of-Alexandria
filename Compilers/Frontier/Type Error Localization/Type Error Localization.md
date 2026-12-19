@@ -202,7 +202,7 @@ timeline
 
 - **W (bottom-up).** Infer each subterm's type, then unify at the parent. Errors surface at the parent, often an application far from the bad argument.
 - **M (top-down).** Push the expected type into subterms. Lee and Yi showed M "stops earlier" on ill-typed programs ([TOPLAS 1998](https://homes.cs.washington.edu/~mernst/teaching/6.883/readings/p707-lee.pdf)). Helium treats the extra whole-expression equations that distinguish W from M as "folklore constraints" and prefers not to blame them ([Hage and Heeren](https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf)).
-- **Bidirectional checking.** Modern checkers mix both: they *synthesize* a type where they can and *check* against an expected type where one is known. That expected/actual split is exactly what GHC's messages print (see [[#How Production Compilers Choose What to Blame|below]]).
+- **[[Bidirectional Type Checking|Bidirectional checking]].** Modern checkers mix both: they *synthesize* a type where they can and *check* against an expected type where one is known. That expected/actual split is exactly what GHC's messages print (see [[#How Production Compilers Choose What to Blame|below]]).
 
 None of these remove order bias; they move it to a place users usually find more natural.
 
@@ -422,6 +422,7 @@ The accuracy column mixes datasets and metrics; it shows rough standing, not a r
 *Type error localization sits where type inference meets constraint optimization; these notes cover each side.*
 
 - [[Type Systems and Inference]]: Hindley-Milner, unification and the constraint generation this note starts from.
+- [[Bidirectional Type Checking]]: checking vs synthesis modes, which decide whether the annotation or the expression gets blamed.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the MUS/MCS duality behind slicing (MUS) and localization (MCS).
 - [[MaxSAT Algorithms]]: the core-guided and hitting-set solvers that compute minimum error sources.
 - [[Trait Solving]]: rustc's next solver and the proof trees `BestObligation` walks.

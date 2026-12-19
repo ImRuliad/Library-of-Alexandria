@@ -487,6 +487,7 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 *Where trait solving's answers are consumed, and the neighbouring problems that share its machinery.*
 
 - [[Type Systems and Inference]]: inference in general, and the new solver's timeline and performance numbers.
+- [[Bidirectional Type Checking]]: rustc's expectations, and how pending `Fn` obligations give closures their parameter types.
 - [[Naming Opaque Types]]: TAIT and ATPIT, the main features unblocked by the new solver's opaque-type handling.
 - [[Opaque Result Types and Type Erasure]]: return-position `impl Trait` and why recursive calls changed behavior.
 - [[Async Functions Through Trait Objects]]: RTN and `Send` bounds on async methods in `dyn Trait`.

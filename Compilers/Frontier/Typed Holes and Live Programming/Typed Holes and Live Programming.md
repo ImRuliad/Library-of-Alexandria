@@ -389,7 +389,7 @@ $$\text{eval}\big([d/u]\,e\big) \;\equiv\; \text{eval}\big([d/u]\,\text{eval}(e)
 *Typed holes connect type checking, editors and program synthesis; these notes cover each neighbour.*
 
 - [[Type Error Localization]]: which constraint to blame, and bidirectional type slicing in detail.
-- [[Bidirectional Type Checking]]: the synthesis and checking modes that tell a hole its type (planned note).
+- [[Bidirectional Type Checking]]: the synthesis and checking modes that tell a hole its type.
 - [[Type Systems and Inference]]: unification, bidirectional checking and gradual typing basics.
 - [[Dependent and Refinement Types]]: metavariables, higher-order unification and Agda's elaboration.
 - [[Language Servers and IDE Tooling]]: where hole types, fits and completions are served to editors.

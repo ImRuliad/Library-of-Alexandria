@@ -476,4 +476,4 @@ Liu's 2025 *Foundations and Trends* survey ties incremental computation back to 
 - [[Monomorphization]] — Why generic instantiation spreads one edit across many crates.
 - [[Persistent Compiler Caches]] — Saving this note's memo tables to disk: rustc's incremental directory, salsa persistence, Turbopack's file-system cache, and whole-invocation caches like ccache.
 - [[Incremental Datalog and Differential Dataflow]] — Incremental maintenance of recursive Datalog analyses: DRed, differential dataflow, DBSP and LADDDER.
-- [[Typed Holes and Live Programming]] — Incremental bidirectional typing in Hazel: order maintenance keeps types and error marks current after each edit, 275.96x faster than re-checking on a stress test.
+- [[Typed Holes and Live Programming]] — Incremental [[Bidirectional Type Checking|bidirectional typing]] in Hazel: order maintenance keeps types and error marks current after each edit, 275.96x faster than re-checking on a stress test.

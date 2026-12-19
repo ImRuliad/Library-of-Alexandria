@@ -281,7 +281,7 @@ HM(X) makes this formal: a Hindley-Milner system parameterized by a constraint d
 
 ### Bidirectional Checking and Local Inference
 
-*Split the judgment in two: checking ($e \Leftarrow A$, "does $e$ have this known type?") and synthesis ($e \Rightarrow A$, "what type does $e$ have?"). Information flows down from annotations and up from variables.*
+*Split the judgment in two: checking ($e \Leftarrow A$, "does $e$ have this known type?") and synthesis ($e \Rightarrow A$, "what type does $e$ have?"). Information flows down from annotations and up from variables. [[Bidirectional Type Checking]] covers this in depth.*
 
 $$
 \frac{\Gamma,\, x : A \vdash e \Leftarrow B}{\Gamma \vdash \lambda x.\,e \Leftarrow A \to B}
@@ -465,6 +465,7 @@ Open problems:
 ---
 *The vault notes nearest to Type Systems and Inference: the ideas it builds on and the ones that build on it.*
 
+- [[Bidirectional Type Checking]] — The full treatment of checking vs synthesis: the Pfenning recipe, local type inference, Dunfield-Krishnaswami, and how GHC, Swift, Rust and TypeScript mix the two.
 - [[Algebraic Data Type Representation]] — How sum types are laid out in memory once type checking is done.
 - [[Compiler Pipeline]] — Where type checking sits between parsing and lowering.
 - [[Lexing and Parsing]] — Produces the AST the checker walks.
