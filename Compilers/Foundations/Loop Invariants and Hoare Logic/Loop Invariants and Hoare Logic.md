@@ -571,6 +571,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Autoformalization]] — Statement fidelity, the weak link when LLMs write specs.
 - [[Separation Logic]] — Hoare logic extended to heap-manipulating programs.
 - [[Termination Analysis and Ranking Functions]] — Automating the variant for total correctness.
+- [[Liveness Proofs for Distributed Protocols]] — Variants and ranking functions for protocols under fairness: liveness to safety, LVR and implicit rankings.
 - [[Constrained Horn Clause Solving]] — Spacer, Eldarica and PDR as invariant-inference back ends.
 - [[Inductive Invariant Inference for Distributed Protocols]] — The same inference problem for protocols over unbounded nodes: Ivy, Houdini-style DistAI/DuoAI, quantified IC3.
 - [[Craig Interpolation in Synthesis and Verification]] — Invariants read off SAT and SMT refutations: McMillan's IMC, BLAST predicates and IMPACT.

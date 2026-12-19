@@ -457,6 +457,7 @@ Anvil's verified controllers cost something at runtime but not much: FluentBit's
 - [[Reliability Patterns]] — Backoff, constant work and metastable failures.
 - [[Failure Models]] — Crash-recovery and the partial-synchrony assumption behind ESR.
 - [[Formal Methods in Practice]] — Safety vs liveness, TLA+-style specs like ESR.
+- [[Liveness Proofs for Distributed Protocols]] — How liveness proofs like Anvil's are built, and Welder's compositional liveness for multiple controllers (SOSP 2026).
 - [[Deterministic Simulation Testing]] — Controlling nondeterminism to find bugs, as Sieve does.
 - [[Partitioning]] — Sharded list and watch split controller work by hash range.
 - [[Gang and Topology-Aware Scheduling]] — Kueue and other batch controllers built on this pattern.

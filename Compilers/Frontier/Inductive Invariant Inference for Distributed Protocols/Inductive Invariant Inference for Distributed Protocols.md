@@ -38,6 +38,7 @@ sources:
   - https://arxiv.org/pdf/2604.15266
   - https://arxiv.org/pdf/2610.15408
   - https://arxiv.org/pdf/2608.21935
+  - https://arxiv.org/abs/2612.22330
 created: 2026-12-19
 updated: 2026-12-19
 ---
@@ -329,7 +330,7 @@ The pattern in every sound LLM pipeline is the same as in [[Loop Invariants and 
 *As of December 2026: Basilisk set the bar for automation outside decidable logic, LLMs have entered as clause proposers checked by solvers, and new proof shapes try to make invariants simpler rather than find bigger ones faster.*
 
 - **Basilisk (OSDI 2025, best paper).** Zero user-written invariants on 16 crash-fault protocols in Dafny; the USENIX page marks it "Awarded Best Paper" ([USENIX](https://www.usenix.org/conference/osdi25/presentation/zhang-tony)).
-- **Veil (CAV 2025, updates through 2026).** A Lean 4 framework with an imperative protocol language, a VC generator proven sound in Lean, SMT checks via cvc5 or Z3, and interactive Lean proofs when automation fails. On 16 case studies it verified all, where Ivy timed out on two, and 14 of 16 in under 15 seconds. The CAV paper listed invariant inference as future work ([Pîrlea et al.](https://ilyasergey.net/assets/pdf/papers/veil-cav25.pdf)); a February 2026 post describes Veil as combining "TLA+-style model checking with formal proofs" and says it "enables AI-powered invariant inference", without details ([Sergey, Feb 2026](https://ilyasergey.net/news/2026-02-09-post/)). Veil did not yet support liveness as of March 2026 ([SoK, Aug 2026](https://arxiv.org/pdf/2608.21935)). See [[AI-Assisted Protocol Design]] for how it is used with LLMs.
+- **Veil (CAV 2025, updates through 2026).** A Lean 4 framework with an imperative protocol language, a VC generator proven sound in Lean, SMT checks via cvc5 or Z3, and interactive Lean proofs when automation fails. On 16 case studies it verified all, where Ivy timed out on two, and 14 of 16 in under 15 seconds. The CAV paper listed invariant inference as future work ([Pîrlea et al.](https://ilyasergey.net/assets/pdf/papers/veil-cav25.pdf)); a February 2026 post describes Veil as combining "TLA+-style model checking with formal proofs" and says it "enables AI-powered invariant inference", without details ([Sergey, Feb 2026](https://ilyasergey.net/news/2026-02-09-post/)). Veil did not yet support liveness as of March 2026 ([SoK, Aug 2026](https://arxiv.org/pdf/2608.21935)); a December 2026 paper adds a temporal proof mode to Veil ([arXiv 2612.22330](https://arxiv.org/abs/2612.22330); see [[Liveness Proofs for Distributed Protocols]]). See [[AI-Assisted Protocol Design]] for how it is used with LLMs.
 - **IC3Syn (May 2026).** LLM-proposed blocking clauses inside IC3 over TLA+, 29 of 29 benchmarks including MongoDB's logless dynamic Raft reconfiguration, with TLAPS proofs for unbounded instances ([arXiv 2605.24619](https://arxiv.org/pdf/2605.24619)).
 - **Simpler proofs instead of bigger invariants (PLDI 2026).** Frenkel, McMillan, Padon and Shoham combine forward induction, backward induction on the reversed system and prophecy witnesses. Each step uses simpler predicates: forward-backward steps made the predicates clausal in most examples, and prophecy removed existential quantification from round-value Paxos variants and from an EPR model of Raft. The proofs are checked in mypyvy with Z3, each reported check under 4 seconds ([PACMPL 10, PLDI 2026](https://arxiv.org/pdf/2604.15266)). The authors caution that "there is no guarantee that similar simplifications will occur in other protocols."
 - **Scenario proofs (October 2026 preprint).** Ang, Pîrlea and Mathur propose proving safety over designer-written "scenarios", regex-like descriptions of representative executions, plus a coverage check; classical inductive invariants are the special case of the most permissive scenario. Case studies (ring leader election, Paxos, two-phase commit, a lock, a multi-signature protocol) are hand-written, with no tool numbers yet ([arXiv 2610.15408](https://arxiv.org/pdf/2610.15408)).
@@ -348,7 +349,7 @@ The pattern in every sound LLM pipeline is the same as in [[Loop Invariants and 
 - **Expressiveness vs. search space.** Each added quantifier, literal or alternation multiplies the candidates. DistAI is fast and complete for $\forall$ but cannot do Paxos; DuoAI and P-FOL-IC3 reach $\forall\exists$ at more cost; Vertical Paxos remains out of reach of the automatic Ivy-family tools above.
 - **Small-instance overfitting.** Learning from too small an instance yields clauses that are vacuously true, as the 1-client run above shows; I4 and IC3PO grow the instance, but IC3PO's cutoff has no convergence proof.
 - **No invariant found means nothing.** Only PDR∀ can certify that no invariant of a class exists; most tools just time out.
-- **Liveness.** Almost all of this is safety. Liveness needs ranking arguments or fairness and is largely manual (see [[Termination Analysis and Transition Invariants]] (planned)).
+- **Liveness.** Almost all of this is safety. Liveness needs ranking arguments or fairness and is largely manual; see [[Liveness Proofs for Distributed Protocols]] for liveness-to-safety in Ivy, LVR's ranking synthesis and implicit rankings, and [[Termination Analysis and Transition Invariants]] (planned).
 - **Byzantine and dynamic membership.** Basilisk is crash-fault only; threshold-automata methods in [[Parameterized Verification and Counter Abstraction]] cover Byzantine counting but not arbitrary data. Reconfiguration protocols are a common failure case (see [[Reconfiguration]]).
 - **Model vs. code.** All of these prove a model. Linking it to the implementation needs refinement proofs (IronFleet-style in Dafny), trace checking, or [[Deterministic Simulation Testing]].
 - **LLM pipelines.** Soundness rests on the final checker. Pipelines that check only finite instances (IC3Syn before its TLAPS step, likely-invariant work) produce candidates, not proofs.
@@ -410,7 +411,8 @@ The pattern in every sound LLM pipeline is the same as in [[Loop Invariants and 
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: cores that shrink CTIs and invariants.
 - [[Symmetry Reduction]] (planned): the orbit idea IC3PO uses to read off quantifiers.
 - [[Population Protocols and Chemical Reaction Networks]] (planned): another protocol class where invariants prove "for every population size".
-- [[Termination Analysis and Transition Invariants]] (planned): the liveness side this note mostly leaves out.
+- [[Liveness Proofs for Distributed Protocols]]: the liveness side this note mostly leaves out: liveness to safety in first-order logic, ranking functions, fairness and partial synchrony.
+- [[Termination Analysis and Transition Invariants]] (planned): ranking arguments for termination, the sequential core of liveness.
 - [[Formal Methods in Practice]]: TLA+, P and small-model checking in industry, the baseline these tools try to go beyond.
 - [[AI-Assisted Protocol Design]]: LLM workflows around Veil and protocol proofs.
 - [[Paxos]], [[Raft]], [[Reconfiguration]] and [[Byzantine Fault Tolerance]]: the protocols in the benchmark sets.

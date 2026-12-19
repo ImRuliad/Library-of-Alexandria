@@ -433,6 +433,7 @@ Open problems:
 - [[Petri Net Structural Reductions and Invariants]]: invariants and net reductions that settle many Petri-net queries before symbolic search.
 - [[Partial Order Reduction]]: the explicit-state answer to interleaving explosion, pruning orders of independent steps instead of compressing the state set.
 - [[LTL Model Checking and Büchi Automata]] (planned): LTL via automata products and fair-cycle detection.
+- [[Liveness Proofs for Distributed Protocols]]: fair-cycle detection lifted to infinite-state first-order models, and ranking-based alternatives.
 - [[Vector Addition Systems and Coverability]]: infinite-state Petri nets, where upward-closed sets and well-quasi-orders replace finite fixpoints.
 - [[Well-Structured Transition Systems]]: the general framework for those infinite-state fixpoints, covering lossy channels and broadcast protocols too.
 - [[Logic Equivalence Checking]]: BDDs as the first equivalence checker, then SAT sweeping.

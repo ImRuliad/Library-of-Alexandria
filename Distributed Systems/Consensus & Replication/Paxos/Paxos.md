@@ -350,6 +350,7 @@ Open problems worth tracking:
 - [[Coordination Services]] — Chubby, ZooKeeper and etcd, consensus as a service.
 - [[Deterministic Simulation Testing]] — Paxos Made Live's randomized testing, grown up.
 - [[Formal Methods in Practice]] — TLA+ and proofs for consensus protocols.
+- [[Liveness Proofs for Distributed Protocols]] — Mechanized proofs that Paxos, Multi-Paxos and Stoppable Paxos eventually decide, and the assumptions they need.
 - [[Witness Replicas]] — Cheap voters in Spanner and DynamoDB groups, and Cheap Paxos.
 - [[Reconfiguration]] — Stoppable Paxos, Vertical Paxos, matchmakers and other ways to change members.
 - [[Scaling Replicated State Machines]] — Proxy leaders, acceptor grids, relay trees and quorum reads that lift Multi-Paxos's leader bottleneck.

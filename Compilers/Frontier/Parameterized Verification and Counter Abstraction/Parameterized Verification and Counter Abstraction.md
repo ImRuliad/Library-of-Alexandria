@@ -365,7 +365,7 @@ The trade is completeness for reach: these tools handle protocols outside any de
 | Quantified invariant inference | mostly | no | finds proofs, not counterexamples, when it fails |
 | Proof assistants | no | n/a | proof-engineering cost |
 
-- **Liveness.** Counter abstraction needs hand-derived fairness, TACO does not yet check liveness, and the 2026 SoK finds liveness addressed in a minority of work ([SoK](https://arxiv.org/html/2608.21935v1)). See [[LTL Model Checking and Büchi Automata]] (planned) for the finite-state machinery these methods lean on.
+- **Liveness.** Counter abstraction needs hand-derived fairness, TACO does not yet check liveness, and the 2026 SoK finds liveness addressed in a minority of work ([SoK](https://arxiv.org/html/2608.21935v1)). See [[LTL Model Checking and Büchi Automata]] (planned) for the finite-state machinery these methods lean on. Deductive liveness proofs for unbounded protocols (liveness to safety in Ivy, ranking functions) are covered in [[Liveness Proofs for Distributed Protocols]].
 - **Order and identity.** Ring positions, process IDs used as priorities, and mailbox order all break plain counting; refinements such as ordered counter abstraction ([Rezine](https://arxiv.org/pdf/1204.0131)) and channel systems ([[Well-Structured Transition Systems]]) handle some cases at a cost.
 - **Model versus code.** Threshold automata and Ivy models are written by hand from pseudocode. BFC and Soter start from code but give up when their abstractions are too coarse (Soter's five inconclusive benchmarks). Nothing yet closes the loop from a production Byzantine implementation to a parameterized proof.
 - **Beyond symmetric rounds.** Multi-round Tendermint, DAG-based BFT protocols and dynamic committees fall outside threshold automata today ([LMCS survey](https://arxiv.org/abs/2011.14789); [SoK](https://arxiv.org/html/2608.21935v1)).
@@ -433,6 +433,7 @@ The trade is completeness for reach: these tools handle protocols outside any de
 - [[Partial Order Reduction]] and [[Symmetry Reduction]] (planned): commutativity and symmetry for a fixed number of processes.
 - [[Symbolic Model Checking]] and [[Craig Interpolation in Synthesis and Verification]]: BDDs and IC3, the engines TACO and nuXmv run on the abstracted systems.
 - [[LTL Model Checking and Büchi Automata]] (planned): the liveness machinery counter abstraction has to be made fair for.
+- [[Liveness Proofs for Distributed Protocols]]: liveness for every cluster size by deduction: liveness to safety in first-order logic, rankings, fairness and partial synchrony.
 - [[Fast-Growing Complexity Hierarchies]] (planned): why broadcast and tree-shaped systems land beyond primitive recursion.
 - [[Control-Flow Analysis for Higher-Order Programs]]: the 0-CFA style abstraction in Soter's front end.
 - [[Inductive Invariant Inference for Distributed Protocols]]: Ivy, EPR, IC3-style search, DistAI/DuoAI enumeration and Basilisk in depth, the deductive route of this note.
