@@ -422,14 +422,15 @@ Open problems:
 - [[Logic Synthesis with And-Inverter Graphs]]: the AIG flow that resubstitution plugs into, and that cleans up raw interpolants.
 - [[Exact Logic Synthesis]]: the other way to get a function from a relation, smallest-circuit search instead of proof extraction.
 - [[Logic Equivalence Checking]]: miters, SAT sweeping and the two-copy encodings used here.
-- [[Hardware Model Checking with IC3 and k-Induction]]: BMC, k-induction and IC3/PDR, the engines IMC is measured against.
+- [[Hardware Model Checking with IC3 and k-Induction]] (planned): BMC, k-induction and IC3/PDR, the engines IMC is measured against.
 - [[Sequential Logic Optimization]]: register dependencies found by interpolation feed register elimination.
 - [[Transduction and High-Effort AIG Optimization]]: rewiring with permissible functions, another consumer of SAT-proven flexibility.
 - [[Functional ECO and Patch Generation]]: rectification points and patch extraction in depth.
-- [[Interpolation-Based Software Model Checking]]: BLAST, IMPACT and CPAchecker's IMC in depth.
+- [[Interpolation-Based Software Model Checking]] (planned): BLAST, IMPACT and CPAchecker's IMC in depth.
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: the invariants and abstractions interpolants approximate.
 - [[Binary Decision Diagrams]]: exact symbolic images and reachability, the method interpolation over-approximates.
 - [[Symbolic Model Checking]]: exact BDD image computation, the monolithic method interpolation and IC3 replaced on hardware.
 - [[Program Synthesis]]: Skolem functions and functional synthesis, the general form of extracting definitions.
 - [[SAT-Based Design Debugging]]: the localization that picks the site before an interpolant builds the fix there.
+- [[Vector Addition Systems and Coverability]]: IC3 adapted to well-structured systems (IIC), with downward-closed frames and upward-closed blocked sets.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.

@@ -610,4 +610,5 @@ Open problems as of late 2026:
 - [[Loop Invariants and Hoare Logic]] — Invariant inference as a synthesis problem, from Houdini and ICE to LLM proposers.
 - [[Exact Logic Synthesis]] — Synthesis of minimum Boolean circuits from truth tables, with a SAT query per circuit size.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — What Rosette's `debug` computes, and how solver cores are shrunk, enumerated and turned into blame.
+- [[Vector Addition Systems and Coverability]] — SyPet's Petri-net model of an API, searched by reachability for call sequences.
 - [[Typed Holes and Live Programming]] — Typed holes in editors as synthesis queries: proof search, GHC refinement hole fits, livelits and LLM completion with hole context.

@@ -433,6 +433,7 @@ Open problems:
 - [[Petri Net Structural Reductions and Invariants]]: invariants and net reductions that settle many Petri-net queries before symbolic search.
 - [[Partial Order Reduction]]: the explicit-state answer to interleaving explosion, pruning orders of independent steps instead of compressing the state set.
 - [[LTL Model Checking and Büchi Automata]] (planned): LTL via automata products and fair-cycle detection.
+- [[Vector Addition Systems and Coverability]]: infinite-state Petri nets, where upward-closed sets and well-quasi-orders replace finite fixpoints.
 - [[Logic Equivalence Checking]]: BDDs as the first equivalence checker, then SAT sweeping.
 - [[Don't-Cares and Boolean Relations]]: the freedom Restrict and frontier simplification exploit.
 - [[Logic Synthesis with And-Inverter Graphs]]: the circuit representation SAT-based checkers work on.

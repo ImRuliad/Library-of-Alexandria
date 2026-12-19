@@ -407,6 +407,7 @@ Open questions in the sources: whether parallel saturation can scale on small mo
 - [[LTL Model Checking and Büchi Automata]] (planned): fair-cycle detection, the greatest-fixpoint problem saturation handles poorly.
 - [[Knowledge Compilation and Model Counting]] (planned): other canonical forms and counting.
 - [[Petri Net Structural Reductions and Invariants]]: semiflows, structural reductions and reduction equations, the stage that runs before decision diagrams.
+- [[Vector Addition Systems and Coverability]]: unbounded Petri nets, where no finite decision diagram holds the state space and coverability is the question.
 - [[Partial Order Reduction]]: stubborn sets and DPOR, which exploit the same locality of interleaved events by exploring fewer orders rather than storing sets symbolically.
 - [[Ehrhart Polynomials and Counting Integer Points]]: lattice-point counting, used to count markings after net reductions.
 - [[E-Graphs and Equality Saturation]]: a different "saturation", over equivalent programs rather than states.

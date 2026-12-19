@@ -91,7 +91,7 @@ Many questions do not need the whole set:
 
 The same idea runs through compilers. A compiler simplifies a program (dead-code elimination, block merging, constant propagation) before an expensive analysis or code generation, and the simplification must keep the meaning. Structural reductions are that simplification for nets, with "meaning" narrowed to "the answer to this property". Place invariants are the net-level cousin of the linear invariants that [[Abstract Interpretation]] finds with polyhedra and that [[Loop Invariants and Hoare Logic]] asks a programmer for.
 
-The hard part is soundness. Reachability in Petri nets (equivalently, vector addition systems) is Ackermann-complete, a result from 2021 that settled a question open for 45 years ([Czerwiński and Orlikowski](https://arxiv.org/abs/2104.13866); [Leroux](https://arxiv.org/abs/2104.12695)). Nothing structural can be complete. What it can be is fast, sound for a stated class of properties, and right on most real models.
+The hard part is soundness. Reachability in Petri nets (equivalently, [[Vector Addition Systems and Coverability|vector addition systems]]) is Ackermann-complete, a result from 2021 that settled a question open for 45 years ([Czerwiński and Orlikowski](https://arxiv.org/abs/2104.13866); [Leroux](https://arxiv.org/abs/2104.12695)). Nothing structural can be complete. What it can be is fast, sound for a stated class of properties, and right on most real models.
 
 ---
 
@@ -386,6 +386,7 @@ Paviot-Adet, Poitrenaud, Renault and Thierry-Mieg split stutter-insensitivity in
 - [[Ehrhart Polynomials and Counting Integer Points]]: counting the integer points that reduction equations describe.
 - [[LTL Model Checking and Büchi Automata]] (planned): the temporal properties that reductions must preserve.
 - [[Partial Order Reduction]]: stubborn and ample sets, the dynamic counterpart to structural reductions.
+- [[Vector Addition Systems and Coverability]]: unbounded nets, where the state equation becomes a pruning test for coverability checkers.
 - [[Binary Decision Diagrams]]: the symbolic sets behind the residual engines.
 - [[Abstract Interpretation]] and [[Loop Invariants and Hoare Logic]]: linear invariants in programs, found by polyhedra or written by hand.
 - [[Dynamically Scheduled HLS and Elastic Circuits]]: marked graphs, the Petri-net subclass used to size buffers in dataflow circuits.
