@@ -47,7 +47,7 @@ sources:
   - https://circleci.com/blog/claude-code-lsp/
   - https://www.how2shout.com/news/claude-code-v2-0-74-lsp-language-server-protocol-update.html
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -554,7 +554,8 @@ Open problems:
 - [[Abstract Interpretation]] — Static analyses that IDEs surface as diagnostics.
 - [[Persistent Compiler Caches]] — Why rust-analyzer still has no on-disk cache, and how salsa's persistence feature and Turbopack's file-system cache restart warm.
 - [[Incremental Datalog and Differential Dataflow]] — Updating whole-program Datalog analyses in milliseconds after an edit.
-- [[Grammar-Constrained Decoding]] — Planned: incremental parsing reused to constrain LLM output, the other AI use of parser tech.
+- [[Grammar-Constrained Decoding]] — Incremental parsing reused to constrain LLM output, the other AI use of parser tech.
 - [[C++ Modules]] — Why clangd and IntelliSense still call C++20 modules experimental in 2026: BMIs must match the compiler and be built before the editor can see them.
 - [[Call Graph Construction]] — The analyses behind call hierarchy and reachability questions.
 - [[Coding Agents]] — The AI & ML side: how coding agents gather repo context with grep, repo maps and language-server tools.
+- [[Typed Holes and Live Programming]] — Typed holes as an editor service: GHC hole fits, OCaml-LSP's typed-holes request, Hazel's guarantee that every editor state has a type, and ChatLSP for giving hole context to LLMs.

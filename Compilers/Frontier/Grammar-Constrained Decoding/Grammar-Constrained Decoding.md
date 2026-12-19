@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/pdf/2603.05540
   - https://arxiv.org/pdf/2608.28229
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -576,5 +576,6 @@ Results reported: compile around 10 ms vs over 1,000 ms for XGrammar on tool cal
 - [[Abstract Interpretation]] — Over-approximating whether a prefix can still succeed is the same move.
 - [[Compiler Testing and Fuzzing]] — Grammar-based generators are the classical cousin of constrained sampling.
 - [[Verified Compilers]] — Where a proven-correct grammar engine would belong.
-- [[Language Servers and IDE Tooling]] — Planned: incremental parsing of incomplete programs, the same viable-prefix problem.
+- [[Language Servers and IDE Tooling]] — Incremental parsing of incomplete programs, the same viable-prefix problem.
 - [[Regular Expression Engines]] — Regex to automaton compilation, derivatives and lazy DFAs in general.
+- [[Typed Holes and Live Programming]] — The other way to use types with models: give the model the expected type and context at a hole instead of masking tokens.

@@ -75,7 +75,7 @@ sources:
   - https://arxiv.org/pdf/2507.23726v1
   - https://arxiv.org/abs/2510.01346
 created: 2026-11-26
-updated: 2026-11-29
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -592,3 +592,4 @@ Open problems:
 - [[Normalization by Evaluation]] — How checkers decide definitional equality by evaluating terms into values and reading them back.
 - [[Loop Invariants and Hoare Logic]] — Where verification conditions come from, and how loop invariants are found.
 - [[Coverage Checking with Guards and GADTs]] — Impossible cases from indexed types, absurd patterns, and the guards that would need SMT to check.
+- [[Typed Holes and Live Programming]] — Holes as interactive goals in Agda, Idris and Lean, next to GHC's typed holes and Hazel's live evaluation around holes.
