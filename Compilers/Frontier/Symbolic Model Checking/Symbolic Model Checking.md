@@ -427,6 +427,8 @@ Open problems:
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation-based model checking, the first complete SAT method.
 - [[Hardware Model Checking with IC3 and k-Induction]] (planned): BMC, k-induction and IC3, the engines that won hardware safety.
 - [[Knowledge Compilation and Model Counting]] (planned): other canonical forms and what each makes cheap.
+- [[Saturation and Decision Diagrams for State Spaces]] (planned): saturation, MDDs, LDDs and SDDs for concurrent models in depth.
+- [[LTL Model Checking and Büchi Automata]] (planned): LTL via automata products and fair-cycle detection.
 - [[Logic Equivalence Checking]]: BDDs as the first equivalence checker, then SAT sweeping.
 - [[Don't-Cares and Boolean Relations]]: the freedom Restrict and frontier simplification exploit.
 - [[Logic Synthesis with And-Inverter Graphs]]: the circuit representation SAT-based checkers work on.
