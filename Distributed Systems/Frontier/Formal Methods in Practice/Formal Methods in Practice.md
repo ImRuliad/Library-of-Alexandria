@@ -248,6 +248,7 @@ Open problems:
 - [[Failure Models]] — specs make the assumed failures explicit
 - [[Byzantine Fault Tolerance]] — BFT protocols are notoriously hard to get right without proofs
 - [[Parameterized Verification and Counter Abstraction]] — proving a protocol for every number of nodes at once instead of a small model: cutoffs, threshold automata, quantified invariants
+- [[Inductive Invariant Inference for Distributed Protocols]] — tools that find the inductive invariant for an unbounded proof: Ivy, DistAI, DuoAI, Basilisk, endive and LLM-guided IC3
 - [[Isolation Testing]] — checking a running database's histories against its isolation claim, and a 2026 proof-based alternative
 - [[Databases on Object Storage]] — object-store log and GC protocols checked in P, TLA+, TLAPS and Fizzbee
 - [[AI-Assisted Protocol Design]] — agents that design protocols and prove them in Lean, and what their proofs found

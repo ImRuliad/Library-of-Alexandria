@@ -433,4 +433,5 @@ Open problems:
 - [[Program Synthesis]]: Skolem functions and functional synthesis, the general form of extracting definitions.
 - [[SAT-Based Design Debugging]]: the localization that picks the site before an interpolant builds the fix there.
 - [[Vector Addition Systems and Coverability]]: IC3 adapted to well-structured systems (IIC), with downward-closed frames and upward-closed blocked sets.
+- [[Inductive Invariant Inference for Distributed Protocols]]: IC3 lifted to quantified first-order invariants (PDR∀, P-FOL-IC3) and LLM-proposed blocking clauses for protocols.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.

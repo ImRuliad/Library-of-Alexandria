@@ -441,3 +441,4 @@ Open problems:
 - [[Dataflow Analysis]] and [[Abstract Interpretation]]: the same least-fixpoint iteration over lattices, with abstraction instead of exact sets.
 - [[Loop Invariants and Hoare Logic]]: inductive invariants, which a reachable set is.
 - [[Formal Methods in Practice]]: explicit-state checking with TLC in distributed systems.
+- [[Inductive Invariant Inference for Distributed Protocols]]: proofs for every cluster size, with finite-instance model checking (I4, IC3PO, endive) as a source of candidate invariants.

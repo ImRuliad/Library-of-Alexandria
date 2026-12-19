@@ -421,6 +421,7 @@ Open problems:
 - [[Leases and Fencing]] — The lease-based local reads A-GREEMENT borrows from PQL and Bodega.
 - [[Hot Keys and Cache Stampedes]] — Why A-GREEMENT gives hot keys their own write path.
 - [[Deterministic Simulation Testing]] — Testing the code that a proof of the design does not cover.
+- [[Inductive Invariant Inference for Distributed Protocols]] — Automated and LLM-guided search for the inductive invariants a protocol safety proof needs.
 - [[Isolation Testing]] — Checking histories against a consistency claim, the testing cousin of the Lean linearizability spec.
 - [[Reliability Patterns]] — Idempotent retries, the fix for Bodega's duplicate-write bug.
 - [[Cluster Scheduling]] — Borg, where AlphaEvolve's heuristic runs.

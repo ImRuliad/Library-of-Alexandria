@@ -323,7 +323,7 @@ Decision procedures need restricted models. Distributed-systems researchers more
 | [DuoAI](https://www.usenix.org/conference/osdi22/presentation/yao) (OSDI 2022) | enumerates candidates true on simulated states, then weakens or strengthens with existential candidates | more than two dozen protocols, Paxos variants over 100 times faster than earlier methods |
 | [Basilisk](https://www.usenix.org/conference/osdi25/presentation/zhang-tony) (OSDI 2025, best paper) | "provenance invariants" from static analysis of which step set each variable, without a decidable-logic restriction | 16 protocols with little or no developer help |
 
-The trade is completeness for reach: these tools handle protocols outside any decidable class, but a failure to find an invariant proves nothing.
+The trade is completeness for reach: these tools handle protocols outside any decidable class, but a failure to find an invariant proves nothing. [[Inductive Invariant Inference for Distributed Protocols]] covers these tools, their search algorithms and the 2026 LLM-guided ones in depth.
 
 **Population protocols** sit between the two routes. Anonymous agents interact in pairs and a configuration is a multiset, so they are counter systems by construction. Checking that a protocol computes an answer for every one of its infinitely many inputs is decidable but at least EXPSPACE-hard; Peregrine instead checks stronger sufficient conditions with Z3, proving majority (4 states) in 0.1 s and protocols with up to 70 states and over 2,500 transitions within an hour ([Blondin, Esparza, Jaax, Meyer](https://arxiv.org/pdf/1703.04367)).
 
@@ -435,6 +435,7 @@ The trade is completeness for reach: these tools handle protocols outside any de
 - [[LTL Model Checking and Büchi Automata]] (planned): the liveness machinery counter abstraction has to be made fair for.
 - [[Fast-Growing Complexity Hierarchies]] (planned): why broadcast and tree-shaped systems land beyond primitive recursion.
 - [[Control-Flow Analysis for Higher-Order Programs]]: the 0-CFA style abstraction in Soter's front end.
+- [[Inductive Invariant Inference for Distributed Protocols]]: Ivy, EPR, IC3-style search, DistAI/DuoAI enumeration and Basilisk in depth, the deductive route of this note.
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: inductive invariants and fixpoints, the single-process versions.
 - [[Concurrency Memory Models]] and [[Verification Under Weak Memory Models]] (planned): what breaks when the processes do not see a sequentially consistent memory.
 - [[Formal Methods in Practice]]: TLA+ and P on small instances, the industrial baseline parameterized methods try to go beyond.
