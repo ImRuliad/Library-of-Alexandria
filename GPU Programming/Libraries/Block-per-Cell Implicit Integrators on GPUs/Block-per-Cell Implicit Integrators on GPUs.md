@@ -233,7 +233,7 @@ __device__ bool block_lu(double* a, int* piv, int m) {   // a, piv in shared mem
 - **Lines 17–18:** thread $i$ subtracts $l_{ik}$ times row $k$ from its own row. All threads read the same `a[j * m + k]` at once, which shared memory serves as a broadcast without bank conflicts; writes go to consecutive addresses in column $j$ ([[Shared Memory and Bank Conflicts]]).
 - **Line 19:** the barrier that makes step $k$'s updates visible before step $k+1$ reads them.
 
-A mechanism-specific generator can replace this with straight-line code over the fixed nonzero pattern and a fixed pivot order, as KROME-X does per thread; inside a block the same code is split into one phase per elimination level of the sparse factorization, which cuts both flops and barriers ([KROME-X](https://arxiv.org/pdf/2610.28917), [[Sparse Triangular Solve Kernels]]).
+A mechanism-specific generator can replace this with work over the fixed nonzero pattern and a fixed pivot order, either as straight-line code or as constant index tables (KROME-X does the latter, one thread per cell); inside a block the same work is split into one phase per elimination level of the sparse factorization, which cuts both flops and barriers ([KROME-X](https://arxiv.org/pdf/2610.28917), [[Level-Scheduled Sparse LU Inside One Thread Block]], [[Sparse Triangular Solve Kernels]]).
 
 ### Worked Example - How Many Cells Fit on an H100 SM
 
@@ -323,7 +323,7 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 
 - **Occupancy vs footprint.** At $m = 54$ only 22% of warp slots are filled, and each block spends most of its time at barriers. Whether that hides enough latency against a per-thread solver with 100% occupancy but L2-bound matrices has not been measured on Hopper in any source found.
 - **No modern head-to-head.** The per-block vs per-thread comparisons (Stone and Davis, Sewerin and Rigopoulos, Curtis et al.) predate Volta's independent thread scheduling, large shared memory and clusters. A benchmark of all four granularities on one mechanism set would settle the middle range.
-- **Sparse block LU.** Chemistry Jacobians are sparse; a level-scheduled static-pivot LU per block would cut both flops and barriers, but its depth depends on the mechanism's elimination tree ([[Sparse Triangular Solve Kernels]]).
+- **Sparse block LU.** Chemistry Jacobians are sparse; a level-scheduled static-pivot LU per block would cut both flops and barriers, but its depth depends on the mechanism's elimination tree ([[Level-Scheduled Sparse LU Inside One Thread Block]], [[Sparse Triangular Solve Kernels]]).
 - **Keeping $J$ on chip.** CVODE rebuilds $M$ from a saved $J$ when only $\gamma$ changes; keeping $J$ in shared memory halves residency, while keeping it in global memory adds traffic at every rebuild. The right split is mechanism-dependent.
 - **Packing vs divergence.** Several cells per block raise utilization for small $m$ but share control flow again; CAMP saw iterations rise as cells per block grew ([Guzman et al.](https://arxiv.org/html/2405.17363v1)). Lane compaction between steps is one way out ([[Desynchronizing vmapped While-Loops]]).
 - **Portability.** Shared memory per block ranges from 227 KB (Hopper, data-center Blackwell) to 100 KB (consumer Blackwell), and AMD GPUs have their own LDS limits, so a design tuned for one GPU's $m$ limit can lose half its residency or more on another ([Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html), [[ROCm and HIP]]).
@@ -376,4 +376,5 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — FP32 factors with FP64 correction.
 - [[Chemical Kinetics Code Generation for GPUs]] — Generated rates, Jacobians and static-pivot LU; all assume one cell per thread today.
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, refactorization and generated static-pivot LU; the library alternative to a per-block factorization.
+- [[Level-Scheduled Sparse LU Inside One Thread Block]] — The sparse, static-pivot replacement for the dense block LU above.
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.

@@ -153,8 +153,8 @@ Static pivoting has a real accuracy cost. Świrydowicz et al. found that static 
 
 | Granularity | One system gets | Good when | Example |
 |---|---|---|---|
-| **Thread per system** | One thread; values interleaved across the batch | Small fixed pattern; straight-line generated code | Wang et al. power flow; KROME-X chemistry |
-| **Block (or warp) per system** | A thread block; factors in shared memory | Mid-size systems that fit in shared memory | [[Block-per-Cell Implicit Integrators on GPUs]]; planned [[Level-Scheduled Sparse LU Inside One Thread Block]] |
+| **Thread per system** | One thread; values interleaved across the batch | Small fixed pattern; generated index tables or straight-line code | Wang et al. power flow; KROME-X chemistry |
+| **Block (or warp) per system** | A thread block; factors in shared memory | Mid-size systems that fit in shared memory | [[Block-per-Cell Implicit Integrators on GPUs]]; [[Level-Scheduled Sparse LU Inside One Thread Block]] |
 | **Library batch** | Whatever the library schedules across the batch | General patterns, little tuning time | cuDSS uniform and non-uniform batches |
 | **Stack into one matrix** | A diagonal block of one big sparse matrix | Reusing a non-batched solver | SABLE ([Park et al.](https://arxiv.org/html/2606.07099v1)) |
 
@@ -285,7 +285,7 @@ __global__ void lu_arrow4(double* v, int B) {        // v: 10 nonzeros x B syste
 - **Line 9** stores the multipliers of $L$ where the eliminated entries were.
 - **Line 10** is the only update to the remaining matrix. An arrow ordered with the dense row last has no fill outside it, which is what minimum-degree orderings try to achieve.
 
-KROME-X generates exactly this kind of code for chemistry, switching to it when it needs "less than 10% of the floating-point operations" of dense LU; on a 655-species network the factors fill 11% of the matrix and need 73× fewer operations ([Lupi et al.](https://arxiv.org/pdf/2610.28917), [[Chemical Kinetics Code Generation for GPUs]]). The limits are code size and registers: a large pattern produces thousands of lines per thread ([[Instruction Cache and Code Size on GPUs]], [[Register Pressure and Spilling]]). Splitting the same schedule across a block instead of a thread is the planned [[Level-Scheduled Sparse LU Inside One Thread Block]].
+KROME-X applies the same idea to chemistry, though its generator writes the factor structure as constant tables that the integrator loops over rather than straight-line code ("its structure being fixed when the code is generated"), and switches to it when it needs "less than 10% of the floating-point operations" of dense LU; on a 655-species network the factors fill 11% of the matrix and need 73× fewer operations ([Lupi et al.](https://arxiv.org/pdf/2610.28917), [[Chemical Kinetics Code Generation for GPUs]]). The limits are code size and registers: a large pattern produces thousands of lines per thread ([[Instruction Cache and Code Size on GPUs]], [[Register Pressure and Spilling]]). Splitting the same schedule across a block instead of a thread is [[Level-Scheduled Sparse LU Inside One Thread Block]].
 
 ### Stacking a Batch into One Block-Diagonal Matrix
 
@@ -426,5 +426,5 @@ flowchart TD
 - [[Task-Based Runtimes for Dense Linear Algebra]] — Tree-level scheduling in multifrontal solvers.
 - [[Sparse Direct Solvers on GPUs]] — Planned: single large factorizations, supernodal vs multifrontal on GPUs.
 - [[Block Tridiagonal Solvers on GPUs]] — Planned: BlockDSS and block cyclic reduction against cuDSS.
-- [[Level-Scheduled Sparse LU Inside One Thread Block]] — Planned: a fixed sparse schedule split across one block.
+- [[Level-Scheduled Sparse LU Inside One Thread Block]] — A fixed sparse schedule split across one block, level by level.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Planned: balancing systems that finish at different times.

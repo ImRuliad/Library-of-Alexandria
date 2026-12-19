@@ -483,6 +483,7 @@ Open problems:
 - [[Algebraic Multigrid on GPUs]] — Gauss-Seidel smoothers with the same dependency structure.
 - [[HPCG and HPG-MxP Optimization]] — Symmetric Gauss-Seidel and how vendor HPCG codes reorder it.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Colorings that cut the number of levels.
+- [[Level-Scheduled Sparse LU Inside One Thread Block]] — The same level sets applied to a whole static-pivot factorization inside one block.
 - [[Sparse Matrix-Matrix Multiplication (SpGEMM) on GPUs]] — The other irregular sparse kernel with a symbolic/numeric split.
 - [[GPU-Resident Task Schedulers]] — Sync-free SpTRSV as the smallest in-GPU DAG scheduler.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spinning on other blocks needs ticket IDs or co-residency.
