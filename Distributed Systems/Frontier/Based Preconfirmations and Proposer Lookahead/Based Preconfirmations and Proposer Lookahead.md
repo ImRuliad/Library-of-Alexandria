@@ -26,6 +26,8 @@ sources:
   - https://hackmd.io/@linoscope/eip-7917-from-preconf-protocol
   - https://arxiv.org/html/2510.02947
   - https://ethresear.ch/t/future-proofing-preconfirmations/22618
+  - https://ethresear.ch/t/credibly-neutral-preconfirmation-collateral-the-preconfirmation-registry/19634
+  - https://ethresear.ch/t/preconfirmation-bidding-increased-block-values-on-holesky/20190
   - https://ethresear.ch/t/combining-preconfirmations-with-based-rollups-for-synchronous-composability/23863/1
   - https://ethresear.ch/t/measuring-validator-economics-under-preconfirmations-early-mainnet-evidence/23066
   - https://eth-fabric.github.io/website/development/l1-components/urc
@@ -156,7 +158,8 @@ timeline
 
 - **Mar 10, 2023.** Drake defines based rollups and names preconfirmations as their main missing piece, pointing to EigenLayer, inclusion lists and builder bonds as directions ([ethresear.ch](https://ethresear.ch/t/based-rollups-superpowers-from-l1-sequencing/15016)).
 - **Nov 8, 2023.** Drake's *based preconfirmations*: opt-in proposer slashing, inclusion lists so a preconfer can force its promised transactions on-chain, precedence by position in the lookahead ([ethresear.ch](https://ethresear.ch/t/based-preconfirmations/17353)).
-- **2024.** Proposals for a shared registry of preconfers lead to the Universal Registry Contract (URC), built on a proposal by Drake and a post by mteam ([Fabric](https://eth-fabric.github.io/website/development/l1-components/urc)).
+- **May 24, 2024.** mteam (Spire Labs) proposes an ETH-only `PreconfirmationRegistry` with delegation, underwriters and proposer pools ([ethresear.ch](https://ethresear.ch/t/credibly-neutral-preconfirmation-collateral-the-preconfirmation-registry/19634)); with a proposal by Drake it becomes the starting point of the Universal Registry Contract (URC) ([Fabric](https://eth-fabric.github.io/website/development/l1-components/urc)).
+- **Aug 1, 2024.** On Holesky, mev-commit 0.4.3 issued 807 preconfirmations across 415 blocks between Jul 10 and Jul 29; its blocks averaged 0.0093 ETH against 0.0044 ETH for vanilla blocks ([ethresear.ch](https://ethresear.ch/t/preconfirmation-bidding-increased-block-values-on-holesky/20190)).
 - **Mar 24, 2025.** Lin Oshitani (Nethermind) and Drake write EIP-7917, motivated in part because "Based preconfirmation protocols rely on a deterministic proposer schedule for smooth operations" ([EIP-7917](https://eips.ethereum.org/EIPS/eip-7917)).
 - **Apr 2025.** Taiko backs Commit-Boost, a validator sidecar developed with over 70 teams that "standardizes and simplifies how Ethereum L1 validators opt into preconfirmation protocols", and Fabric, a set of shared based-rollup components ([press release, Apr 15](https://www.prnewswire.com/news-releases/taiko-and-fabric--commit-boost-align-to-accelerate-preconfirmations-for-ethereums-based-rollups-302429148.html)). Nethermind describes Surge, a based-rollup template on the Taiko stack, with a public testnet ([Nethermind, Apr 24](https://www.nethermind.io/blog/surge-a-based-rollup-template-designed-for-ethereums-future)).
 - **Jun 16, 2025.** Stouka and McMenamin check preconfs against FOCIL, multiple concurrent proposers, SSLE, attester-proposer separation and ePBS ([ethresear.ch](https://ethresear.ch/t/future-proofing-preconfirmations/22618)).
@@ -328,6 +331,8 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [SoK: Preconfirmations](https://arxiv.org/html/2510.02947), Stouka, McMenamin, Oshitani, Kyriacou, Botha, IEEE ICBC 2026.
 - [Future-Proofing Preconfirmations](https://ethresear.ch/t/future-proofing-preconfirmations/22618), Stouka and McMenamin, 2025.
 - [Combining preconfirmations with based rollups for synchronous composability](https://ethresear.ch/t/combining-preconfirmations-with-based-rollups-for-synchronous-composability/23863/1), Buterin, 2026.
+- [Credibly neutral preconfirmation collateral: the Preconfirmation Registry](https://ethresear.ch/t/credibly-neutral-preconfirmation-collateral-the-preconfirmation-registry/19634), mteam, 2024.
+- [Preconfirmation bidding increased block values on Holesky](https://ethresear.ch/t/preconfirmation-bidding-increased-block-values-on-holesky/20190), 2024.
 - [Measuring validator economics under preconfirmations](https://ethresear.ch/t/measuring-validator-economics-under-preconfirmations-early-mainnet-evidence/23066), 2025.
 
 **Systems**
