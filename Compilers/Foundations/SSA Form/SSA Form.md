@@ -615,3 +615,4 @@ The biggest recent representation change was V8's. In March 2025 the V8 team des
 - [[CPS and ANF]] — The functional-compiler cousins of SSA.
 - [[Irreducible Control Flow]] — Multi-entry loops, where dominance-based reasoning and minimal SSA get harder.
 - [[Dominator Tree Algorithms]] — How the dominator tree is built (iterative, Lengauer-Tarjan, Semi-NCA) and kept up to date.
+- [[Occurrence Typing and Narrowing]] — Type checkers that attach branch facts to the old name, the type-level counterpart of SSI's per-branch renaming.

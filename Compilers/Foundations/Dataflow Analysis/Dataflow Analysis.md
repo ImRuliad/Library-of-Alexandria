@@ -588,6 +588,7 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[LLVM]] — The new pass manager's analysis caching.
 - [[MLIR]] — The composable `DataFlowSolver`.
 - [[Type Systems and Inference]] — Another fixed-point constraint problem; borrow checking sits between the two.
+- [[Occurrence Typing and Narrowing]] — Flow-sensitive typing as a forward dataflow analysis with types as the lattice (Kotlin's spec states it outright).
 - [[Vectorization]] — Needs alias and range facts to prove independence.
 - [[ML Compilers]] — Range and stride analyses over tensor IRs.
 - [[GPU Kernel Compilers]] — Index-range proofs for bounds and coalescing.
@@ -596,8 +597,8 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Verified Compilers]] — CompCert's use of Kildall's algorithm and proofs of analysis soundness.
 - [[Compiler Testing and Fuzzing]] — Catching unsound analyses before they miscompile.
 - [[Formal Methods in Practice]] — Abstract interpretation as a verification tool.
-- [[Abstract Interpretation]] — Planned: Galois connections, relational domains, widening strategies.
-- [[Pointer and Alias Analysis]] — Planned: field and flow sensitivity, cycle detection, memory SSA.
+- [[Abstract Interpretation]] — Galois connections, relational domains, widening strategies.
+- [[Pointer and Alias Analysis]] — Field and flow sensitivity, cycle detection, memory SSA.
 - [[Flow-Sensitive Borrow Checking]] — Rust's borrow checker as liveness plus loans-in-scope, and Polonius's Datalog and reachability formulations.
 - [[Incremental Datalog and Differential Dataflow]] — Keeping Datalog analysis results current after an edit: DRed, differential dataflow, DBSP, IncA and LADDDER.
 - [[Control-Flow Analysis for Higher-Order Programs]] — Interprocedural analysis when call targets are themselves data: 0CFA as set constraints, pushdown call/return matching.

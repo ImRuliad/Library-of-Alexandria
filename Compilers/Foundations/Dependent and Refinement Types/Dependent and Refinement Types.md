@@ -462,7 +462,7 @@ Error: Liquid Type Mismatch
 - **Flux** writes refinements as indices and predicates in signatures, e.g. `#[flux::sig(fn(i32[@n]) -> bool[0<n])]` ("takes as input an integer equal to n and returns a boolean equal to n > 0"). It runs as a rustc plugin on MIR, generates Horn constraints with unknowns for loop invariants, and solves them with the liquid fixpoint solver; on vector benchmarks it cut verification time by about an order of magnitude against Prusti and removed the annotations Prusti needed (up to 24% of code size, 9% on average) ([Lehmann et al., PLDI 2023](https://nilehmann.github.io/papers/pldi23-flux.pdf), [arXiv](https://arxiv.org/abs/2207.04034v2)). Its docs describe it as "a refinement type checker plugin for Rust" checked "during compilation" ([Flux docs](https://flux-rs.github.io/flux)).
 - **Verus** is an "SMT-based tool for formally verifying Rust programs" whose mode system separates specifications (not checked for linearity) from executable code and proofs, letting proofs manipulate "linearly typed permissions" for memory and concurrency ([Lattuada et al.](https://arxiv.org/abs/2303.05491v2)). The SOSP 2024 paper reports verification "3–61x faster and with less effort than the state of the art" across case studies totalling 6.1K lines of code and 31K lines of proof ([MSR](https://www.microsoft.com/en-us/research/publication/verus-a-practical-foundation-for-systems-verification/)).
 - **Dafny** is "a verification-ready programming language" that compiles to "C#, Go, Python, Java, or JavaScript" ([README](https://raw.githubusercontent.com/dafny-lang/dafny/master/README.md)); like Verus and F*, it separates ghost code from compiled code rather than using dependent types.
-- **TypeScript** narrowing is "the process of refining types to more specific types than declared" ([TS handbook](https://microsoft.github.io/TypeScript-New-Handbook/chapters/narrowing)), but only among types the checker already has (unions, literal types). It has no arithmetic predicates, so it is flow-sensitive typing rather than refinement typing; see [[Type Systems and Inference]].
+- **TypeScript** narrowing is "the process of refining types to more specific types than declared" ([TS handbook](https://microsoft.github.io/TypeScript-New-Handbook/chapters/narrowing)), but only among types the checker already has (unions, literal types). It has no arithmetic predicates, so it is flow-sensitive typing rather than refinement typing; see [[Occurrence Typing and Narrowing]] and [[Type Systems and Inference]].
 
 ## ***Where It Is Now***
 ---
@@ -581,11 +581,12 @@ Open problems:
 - [[Garbage Collection]] — Lean's reference counting with reuse as the alternative to tracing.
 - [[Reference Counting and Reuse]] — Counting Immutable Beans in depth: reset/reuse, borrow inference, and how Perceus refined them.
 - [[Abstract Interpretation]] — Predicate abstraction behind liquid inference.
+- [[Occurrence Typing and Narrowing]] — Flow-sensitive typing without arithmetic, and Typed Racket's solver-backed occurrence typing modulo theories.
 - [[E-Graphs and Equality Saturation]] — The entailment solver in Scala's refinement types.
 - [[Compiler Testing and Fuzzing]] — Multiple independent kernels as differential testing for proof checkers.
 - [[Microkernels and seL4]] — Full-OS proofs, compared with TickTock's Flux verification of Tock.
 - [[Classic Optimizations]] — Specialization, CSE and dead-code passes that LCNF runs.
-- [[Translation Validation]] — Planned: checking compiler output per run, the other road to trusting `native_decide`-style computation.
+- [[Translation Validation]] — Checking compiler output per run, the other road to trusting `native_decide`-style computation.
 - [[RL for Reasoning]] — How AlphaProof-style provers are trained against the Lean checker.
 - [[Proof Assistant Kernels]] — LCF and de Bruijn kernels, independent and verified checkers, and the 2026 Lean kernel bugs in depth.
 - [[Bounds Check Elimination]] — The compiler-analysis route to the same goal DML's types reach statically.

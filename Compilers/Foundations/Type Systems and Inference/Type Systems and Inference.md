@@ -344,7 +344,7 @@ $$
 
 **In plain English:** the unknown type fits anywhere, and function types fit if their parts fit. `int ~ ?` and `? ~ string` both hold, but `int ~ string` does not.
 
-TypeScript and Python's checkers (mypy, Pyright, ty, Pyrefly) use the `Any` half of this but **erase** types instead of inserting casts, so nothing is enforced at run time ([PEP 484](https://peps.python.org/pep-0484/); [Bierman et al.](https://gavinbierman.github.io/assets/pdf/ecoop2014.pdf)). What makes them usable on real code is *narrowing*, a [[Dataflow Analysis|dataflow analysis]] over the CFG. TypeScript calls it control flow analysis: after `typeof value === "number"`, `value` is `number` in that branch and the rest of the union in the other, and a shared literal field (`kind: "circle"`) narrows a discriminated union ([TS Handbook](https://microsoft.github.io/TypeScript-New-Handbook/chapters/narrowing)). ty builds narrowing on intersection types:
+TypeScript and Python's checkers (mypy, Pyright, ty, Pyrefly) use the `Any` half of this but **erase** types instead of inserting casts, so nothing is enforced at run time ([PEP 484](https://peps.python.org/pep-0484/); [Bierman et al.](https://gavinbierman.github.io/assets/pdf/ecoop2014.pdf)). What makes them usable on real code is *narrowing* (see [[Occurrence Typing and Narrowing]]), a [[Dataflow Analysis|dataflow analysis]] over the CFG. TypeScript calls it control flow analysis: after `typeof value === "number"`, `value` is `number` in that branch and the rest of the union in the other, and a shared literal field (`kind: "circle"`) narrows a discriminated union ([TS Handbook](https://microsoft.github.io/TypeScript-New-Handbook/chapters/narrowing)). ty builds narrowing on intersection types:
 
 ```python
 def greet(being: Person | Animal | None) -> None:
@@ -471,6 +471,7 @@ Open problems:
 - [[Lexing and Parsing]] — Produces the AST the checker walks.
 - [[Intermediate Representations]] — Typed IRs and what types survive lowering.
 - [[Dataflow Analysis]] — Flow-sensitive narrowing is a dataflow problem over the CFG.
+- [[Occurrence Typing and Narrowing]] — Typed Racket's occurrence typing, TypeScript control flow analysis, Python TypeIs, Kotlin smart casts and how facts get invalidated.
 - [[Classic Optimizations]] — Inlining and specialization that monomorphization enables.
 - [[Linking and LTO]] — Duplicate generic instances across compilation units.
 - [[Monomorphization]] — How Rust, C++, MLton, .NET, Go, Swift and GHC actually compile generic code, and what each choice costs.

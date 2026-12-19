@@ -445,7 +445,7 @@ Open problems:
 - [[Type Systems and Inference]]: the static systems these extend; tallying plays the role of unification.
 - [[Gradual Typing]]: Elixir's safe erasure and the POPL 2019 set-theoretic reading of `?`.
 - [[Higher-Order Contracts]]: the run-time checks that strong arrows let Elixir skip.
-- [[Occurrence Typing and Narrowing]] (planned): how branches refine types, the flow analysis behind `T & t` and `T & ~t`.
+- [[Occurrence Typing and Narrowing]]: how branches refine types, the flow analysis behind `T & t` and `T & ~t`.
 - [[Subtype Checking]]: the run-time side of nominal subtyping, a much cheaper question than semantic inclusion.
 - [[Bidirectional Type Checking]]: where checking against an intersection of arrows happens.
 - [[Pattern Matching Compilation]] and [[Coverage Checking with Guards and GADTs]]: patterns as sets of values, exhaustiveness as emptiness.

@@ -483,4 +483,5 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 - [[Set-Theoretic Types]]: union, intersection and negation types with semantic subtyping, the basis of Elixir's strong arrows and the POPL 2019 reading of `?`.
 - [[Effect Types]] and [[Dependent and Refinement Types]]: type systems AGT has gradualized.
 - [[Dataflow Analysis]]: the analysis behind narrowing and Elixir's guard refinement.
+- [[Occurrence Typing and Narrowing]]: how TypeScript, Python, Typed Racket and Elixir refine types along branches, and why unchecked user predicates act like casts.
 - [[Compiler Benchmarking Methodology]]: measuring all configurations of a gradual program is a benchmarking problem in its own right.
