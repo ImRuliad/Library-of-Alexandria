@@ -331,7 +331,7 @@ Block-counted logic gets shorter in wall-clock time: timelocks, governance perio
 - [[Inactivity Leak Attacks and Partition Safety]] — the $r^2$ leak rescaling worked through.
 - [[Proof-of-Stake Consensus]] — slots, epochs, committees and finality.
 - [[Fast Confirmation Rules]] and [[One-Round BFT Finality]] — faster confirmation without, or beyond, shorter slots.
-- [[Ebb-and-Flow Protocols and Dynamic Availability]] and [[Decoupled Consensus and Heartbeat Committees]] (planned) — splitting block production from finality.
+- [[Ebb-and-Flow Protocols and Dynamic Availability]] and [[Decoupled Consensus and Heartbeat Committees]] — splitting block production from finality.
 - [[Reorg-Resilient Fork Choice]] — replacing proposer boost with view-merge, whose freeze deadline would shrink with the slot.
 - [[Gossipsub and Its Successors]] — the propagation that has to fit in the shorter windows.
 - [[Based Preconfirmations and Proposer Lookahead]] — promises that shorter slots would make less urgent.

@@ -32,6 +32,10 @@ sources:
   - https://blog.lambdaclass.com/finality-in-leanconsensus-how-ethlambda-implements-3sf-mini/
   - https://arxiv.org/pdf/2510.06023
   - https://arxiv.org/pdf/2609.03063
+  - https://github.com/ethereum/EIPs/pull/12566
+  - https://github.com/NethermindEth/goldfish-destabilization
+  - https://ethereum-magicians.org/t/all-core-devs-consensus-acdc-193-december-10-2026/30538
+  - https://www.kucoin.com/news/flash/ethereum-researchers-propose-eip-8453-to-shorten-finality-time
 created: 2026-12-19
 updated: 2026-12-19
 ---
@@ -66,7 +70,7 @@ updated: 2026-12-19
 - **The dilemma.** "No blockchain can be live under dynamic participation and safe under temporary network partitions" ([Neu, Tas, Tse, 2020](https://arxiv.org/abs/2009.04987v2)). Lewis-Pye and Roughgarden prove the same shape for permissionless protocols under partial synchrony: "No protocol is both adaptive and has finality" (Thm 4.1 of [Resource Pools and the CAP Theorem](https://arxiv.org/abs/2006.10698), as quoted in the [SoK on speedy finality](https://arxiv.org/html/2512.20715v2)). It is [[CAP and PACELC|CAP]] for block production.
 - **The resolution.** Output two ledgers: an available ledger $\mathsf{LOG}_{da}$ that keeps growing as long as most *awake* validators are honest and the network is synchronous, and a finalized ledger $\mathsf{LOG}_{fin}$, always a prefix of it, that stays safe under partitions with fewer than a third of *all* validators Byzantine. During a partition the finalized ledger "falls behind"; afterwards it catches up ([Neu, Tas, Tse](https://arxiv.org/pdf/2009.04987v2)).
 - **Ethereum already has this shape.** Gasper is LMD-GHOST (available) under Casper FFG (finality), see [[Proof-of-Stake Consensus]]. But the same paper showed a *balancing attack* that keeps Gasper's fork choice split, so its available half was never provably dynamically available. Goldfish, RLMD-GHOST, TOB-SVD and Majorum are the line of replacements.
-- **Where it is now (Dec 2026).** Mainnet still runs Gasper. Ethereum Foundation researchers published Majorum (Jan 2026, finality in three slots), and two March 2026 posts argue for a fully decoupled design: a small sampled committee running a Goldfish-style "heartbeat" chain plus a separate finality gadget over the whole validator set ([Zanolini](https://ethresear.ch/t/why-ethereum-needs-a-dynamically-available-protocol/24418); [fradamt](https://ethresear.ch/t/unblocking-faster-finality-with-decoupled-consensus/24527)).
+- **Where it is now (Dec 2026).** Mainnet still runs Gasper. Ethereum Foundation researchers published Majorum (Jan 2026, finality in three slots), and two March 2026 posts argue for a fully decoupled design: a small sampled committee running a Goldfish-style "heartbeat" chain plus a separate finality gadget over the whole validator set ([Zanolini](https://ethresear.ch/t/why-ethereum-needs-a-dynamically-available-protocol/24418); [fradamt](https://ethresear.ch/t/unblocking-faster-finality-with-decoupled-consensus/24527)). That design is now the EIP-8453 draft, expected after the first post-quantum fork ([[Decoupled Consensus and Heartbeat Committees]]).
 
 ## ***The Problem***
 ---
@@ -227,7 +231,7 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 | SSF (D'Amato, Zanolini) | RLMD-GHOST | Partially synchronous gadget | One slot | Two messages per validator per slot; aggregation at scale ([SoK](https://arxiv.org/html/2512.20715v2)) |
 | 3SF | Head votes merged with FFG votes | Same vote | 3 slots | Needs fewer signatures per slot ([SoK](https://arxiv.org/html/2512.20715v2)) |
 | Majorum | TOB-SVD-style majority fork choice | FFG component in the same vote | 3 slots | Fresh (Jan 2026), proofs in appendices |
-| Decoupled heartbeat | Goldfish on a ~256 to 512 sampled committee | Separate gadget over all validators | Not given yet | Finality design still to be published |
+| Decoupled heartbeat (EIP-8453, Goldilocks) | Goldfish on a ~256 to 512 sampled committee | Separate gadget over all validators, 2/3 quorum | No official figure; reports cite at least 4× faster than Gasper | Draft spec; Oct 2026 text allowed finalization hiding, fixed Nov 10 ([[Decoupled Consensus and Heartbeat Committees]]) |
 
 ## ***Where It Is Now***
 ---
@@ -236,7 +240,7 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 - **Mainnet: unchanged.** Gasper's LMD-GHOST plus FFG with the inactivity leak as recovery, finality in 64 to 95 slots ([SoK](https://arxiv.org/html/2512.20715v2)). What happens to that design under a long partition is in [[Inactivity Leak Attacks and Partition Safety]]; the probabilistic confirmations that sit between head and finality are in [[Fast Confirmation Rules]].
 - **Majorum (Jan 7, 2026).** Five authors, four at the Ethereum Foundation, propose the three-slot ebb-and-flow protocol above, in a "generalized partially synchronous sleepy model" with $f < n/3$ as the standing assumption ([arXiv 2601.03862](https://arxiv.org/html/2601.03862v1)).
 - **The heartbeat argument (Mar 17, 2026).** Zanolini argues that the next protocol's first layer must be dynamically available: "a fast available chain — the heartbeat — produced by a small randomly-sampled committee" of about 256 validators per slot, from the Goldfish/RLMD-GHOST family, with a separate finality gadget over the full set that trails it. Post-quantum signatures (~3 KB each) make the small committee matter: 256 signatures are about 768 KB, against about 30,000 attestations per slot today ([ethresear.ch 24418](https://ethresear.ch/t/why-ethereum-needs-a-dynamically-available-protocol/24418); see [[Post-Quantum Signature Aggregation]]). A reply raised eventual state machine replication as an alternative; Zanolini answered that reordering honest blocks invites reorg MEV.
-- **Decoupled consensus (Mar 28, 2026).** fradamt argues that today "a large committee (consisting of 1/32 of the whole validator set) attests in every slot, in the critical path", tying slot time to finality time. The proposal: a ~512-seat VRF-sampled committee runs Goldfish; a Majorum prefix plus Goldfish suffix forms a stabilization gadget; FFG justification, then Majorum, then Goldfish form the full fork choice; fast confirmation at $2\Delta$ with 3/4 of the committee ([ethresear.ch 24527](https://ethresear.ch/t/unblocking-faster-finality-with-decoupled-consensus/24527)). No finality time in seconds is given yet.
+- **Decoupled consensus (Mar 28, 2026).** fradamt argues that today "a large committee (consisting of 1/32 of the whole validator set) attests in every slot, in the critical path", tying slot time to finality time. The proposal: a ~512-seat VRF-sampled committee runs Goldfish; a Majorum prefix plus Goldfish suffix forms a stabilization gadget; FFG justification, then Majorum, then Goldfish form the full fork choice; fast confirmation at $2\Delta$ with 3/4 of the committee ([ethresear.ch 24527](https://ethresear.ch/t/unblocking-faster-finality-with-decoupled-consensus/24527)). No finality time in seconds is given yet. The design became the EIP-8453 draft (Oct 21, 2026) and the Goldilocks fork-choice spec; the December 10 consensus call put it after PQ Orbit or PQ Gasper. Details in [[Decoupled Consensus and Heartbeat Committees]].
 - **leanConsensus devnets (Apr 2026).** The ethlambda client implements "3SF-mini": LMD-GHOST for the head, FFG-style justification at slot distances that are $\leq 5$, perfect squares or pronic numbers, 4-second slots and about 8 seconds to finality in the happy path ([LambdaClass, Apr 14, 2026](https://blog.lambdaclass.com/finality-in-leanconsensus-how-ethlambda-implements-3sf-mini/)). That is still the coupled design the March posts want to move past.
 - **Theory.** Optimal good-case latency for sleepy consensus has irrational thresholds (0.382 and 0.293, [arXiv 2510.06023](https://arxiv.org/pdf/2510.06023)). A September 2026 preprint gets *fully fluctuating* participation, where adversarial nodes may also sleep and corrupted nodes may return to honesty, from only a PKI and a VRF, removing a VDF assumption and the old rule that awake honest nodes must outnumber everyone *ever* corrupted ([Nieto, Efron, Neu, Ren, arXiv 2609.03063](https://arxiv.org/pdf/2609.03063)).
 
@@ -250,7 +254,7 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 - **Speed costs resilience.** One- and two-round sleepy protocols need corruption below 29% or 38% of awake stake, not 50% ([arXiv 2510.06023](https://arxiv.org/pdf/2510.06023)); [[One-Round BFT Finality]] has the partial-synchrony version of the same trade.
 - **Committees and stake.** Sampled heartbeat committees save bandwidth but have to map stake to seats ([[Weighted and Dynamic Quorums]]), hide who is on the committee, and keep enough honest members awake.
 - **No accountability for the available half.** By the 2021 impossibility, only the checkpointed prefix can be accountably safe ([[Accountability and BFT Forensics]]).
-- **Unfinished designs.** The finality gadget for the decoupled design is still to be published, and Majorum's full proofs are in appendices not yet checked by outside reviewers.
+- **Unfinished designs.** The decoupled design now has a draft EIP (EIP-8453, Oct 2026) and a Goldilocks fork-choice spec, but its committee selection, restart conditions and finality timing are still open, and on December 10, 2026 it was moved behind a simpler first post-quantum fork ([[Decoupled Consensus and Heartbeat Committees]]). Majorum's full proofs are in appendices not yet checked by outside reviewers.
 
 ## ***Resources***
 ---
@@ -291,3 +295,4 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 - [[Weighted and Dynamic Quorums]] — counting stake rather than nodes in committees.
 - [[Post-Quantum Signature Aggregation]] — why vote count per slot drives the heartbeat design.
 - [[Quick Slots and Slot Deadlines]] — shortening the slot within today's design, the change decoupling would make easier.
+- [[Decoupled Consensus and Heartbeat Committees]] — the decoupled heartbeat-plus-gadget design in depth: seats, fast confirmation, stabilization gadget, EIP-8453 and its status.

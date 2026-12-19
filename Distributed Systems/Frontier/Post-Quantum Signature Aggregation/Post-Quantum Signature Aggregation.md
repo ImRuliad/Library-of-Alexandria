@@ -38,7 +38,7 @@ sources:
   - https://rfc-editor.org/rfc/rfc8391.html
   - https://ethresear.ch/t/post-quantum-lattice-or-hash-based-one-question-two-right-answers/26003
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -402,4 +402,5 @@ The cost is less stake behind finality until stake consolidates: the note estima
 - [[Merkle Tree Certificates]]: the same signature-count problem in TLS, solved with Merkle logs instead of aggregation.
 - [[Hash-Based One-Time and Few-Time Signatures]]: the hash-based signature family in full, SLH-DSA and its limited-use sets, and state management for stateful keys.
 - [[Verifiable Delay Functions and Randomness Beacons]] and [[Secret Leader Election]]: the lotteries that pick aggregators and proposers.
+- [[Decoupled Consensus and Heartbeat Committees]]: a few hundred unaggregated signatures per slot on the heartbeat, aggregation only on the finality track (PQ-DC).
 - [[Succinct Light Clients]]: the sync committee's single BLS aggregate is what light clients and bridges check today, and it has no post-quantum replacement yet.

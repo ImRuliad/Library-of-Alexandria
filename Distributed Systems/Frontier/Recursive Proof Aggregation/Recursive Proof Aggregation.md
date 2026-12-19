@@ -46,7 +46,7 @@ sources:
   - https://blog.succinct.xyz/introducing-flock/
   - https://eips.ethereum.org/EIPS/eip-8390
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -260,7 +260,7 @@ Every proof is a few hundred KiB, so *which* proofs reach *which* nodes decides 
 - **Keep intermediate proofs local.** *This note's arithmetic:* if all 16 leaf proofs of 360 KiB were published on a global topic, every node would download about 5.6 MiB per slot before duplicates; if only the root (about 217 KiB) goes global and leaves and merges stay on subnet or point-to-point links, every node downloads one proof. In gossip every distinct message costs every subscriber at least one copy plus the duplicate overhead described in [[Gossipsub and Its Successors]], so the tree's internal edges belong on narrow topics.
 - **Semantic duplicates defeat content IDs.** Two different merges covering mostly the same signers are different bytes with nearly the same meaning. Gossipsub's hash-of-content message IDs treat them as unrelated, which is the "message identity" problem the Waggle proposal raises ([[Gossipsub and Its Successors]]).
 - **Large objects want different transport.** LambdaClass's devnet notes say the `ethp2p` stack would use "erasure-coded broadcast for large objects" and separate schemes for small ones like attestations ([LambdaClass](https://blog.lambdaclass.com/ethlambda-devnet-5-and-beyond/)); see [[Network Coding for Data Availability]] for coded broadcast.
-- **Or take aggregation off the hot path.** Devnet 6 candidates use a small "heartbeat committee" that emits head votes, which cuts bandwidth and "removes signature aggregation from the hot path" ([LambdaClass](https://blog.lambdaclass.com/ethlambda-devnet-5-and-beyond/)).
+- **Or take aggregation off the hot path.** Devnet 6 candidates use a small "heartbeat committee" ([[Decoupled Consensus and Heartbeat Committees]]) that emits head votes, which cuts bandwidth and "removes signature aggregation from the hot path" ([LambdaClass](https://blog.lambdaclass.com/ethlambda-devnet-5-and-beyond/)).
 
 ```mermaid
 sequenceDiagram
