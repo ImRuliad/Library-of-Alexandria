@@ -10,6 +10,7 @@ tags:
 status: complete
 sources:
   - https://bibtex.github.io/POPL-1986-Wand.html
+  - https://bibtex.github.io/ESOP-2003-HaackW.html
   - https://homes.cs.washington.edu/~mernst/teaching/6.883/readings/p707-lee.pdf
   - https://orbilu.uni.lu/bitstream/10993/22673/1/HW-MACS-TR-0079.pdf
   - https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf
@@ -180,7 +181,7 @@ timeline
 
 - **1986, explaining a trace.** Wand's "Finding the source of type errors" ([POPL 1986](https://bibtex.github.io/POPL-1986-Wand.html)) shows the relevant part of a failed inference trace, the approach later work cites as the starting point ([Pavlinovic et al.](https://cs.nyu.edu/~wies/publ/finding_minimum_type_error_sources.pdf)).
 - **1998, changing the order.** Lee and Yi proved the "folklore" top-down algorithm M sound and complete and showed it stops earlier on ill-typed programs than W ([TOPLAS 1998](https://homes.cs.washington.edu/~mernst/teaching/6.883/readings/p707-lee.pdf)).
-- **2003 to 2010, slicing.** Haack and Wells proposed type error slices for ML; the Heriot-Watt slicer grew to handle "most SML features" and "small projects (a few thousand lines)" ([Rahli, Wells, Kamareddine, TR 2010](https://orbilu.uni.lu/bitstream/10993/22673/1/HW-MACS-TR-0079.pdf)).
+- **2003 to 2010, slicing.** Haack and Wells proposed type error slices for ML ([ESOP 2003](https://bibtex.github.io/ESOP-2003-HaackW.html)); the Heriot-Watt slicer grew to handle "most SML features" and "small projects (a few thousand lines)" ([Rahli, Wells, Kamareddine, TR 2010](https://orbilu.uni.lu/bitstream/10993/22673/1/HW-MACS-TR-0079.pdf)).
 - **2006, heuristics at scale.** Helium, a Haskell 98 compiler "especially designed for learning" the language, built type graphs and let named heuristics vote on the culprit, measured on a course's logged compilations ([Hage and Heeren](https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf)).
 - **2007, search.** Seminal treated the checker as a black box and searched over program edits ([Lerner, Flower, Grossman, Chambers, PLDI 2007](https://homes.cs.washington.edu/~djg/papers/seminal_pldi07.pdf)).
 - **2014 to 2015, optimization.** Three POPL/OOPSLA papers in one year framed localization as choosing the best explanation: SHErrLoc's Bayesian ranking ([POPL 2014](https://www.cs.cornell.edu/andru/papers/diagnostic/)), counter-factual typing ([Chen and Erwig, POPL 2014; JFP 2018](https://par.nsf.gov/servlets/purl/10064367)) and MaxSMT minimum error sources ([OOPSLA 2014](https://cs.nyu.edu/~wies/publ/finding_minimum_type_error_sources.pdf)), followed by a fix for polymorphism blowup ([ICFP 2015](https://arxiv.org/pdf/1508.06836)) and SHErrLoc for GHC's type classes, GADTs and type families ([PLDI 2015](https://www.cs.cornell.edu/andru/papers/tc_diagnost/)).
@@ -390,6 +391,7 @@ The accuracy column mixes datasets and metrics; it shows rough standing, not a r
 **Papers**
 - Mitchell Wand, [Finding the Source of Type Errors (POPL 1986)](https://bibtex.github.io/POPL-1986-Wand.html).
 - Oukseh Lee, Kwangkeun Yi, [Proofs about a Folklore Let-Polymorphic Type Inference Algorithm (TOPLAS 1998)](https://homes.cs.washington.edu/~mernst/teaching/6.883/readings/p707-lee.pdf).
+- Christian Haack, J. B. Wells, [Type Error Slicing in Implicitly Typed Higher-Order Languages (ESOP 2003)](https://bibtex.github.io/ESOP-2003-HaackW.html).
 - Vincent Rahli, J. B. Wells, Fairouz Kamareddine, [A Constraint System for a SML Type Error Slicer (TR 2010)](https://orbilu.uni.lu/bitstream/10993/22673/1/HW-MACS-TR-0079.pdf).
 - Jurriaan Hage, Bastiaan Heeren, [Heuristics for Type Error Discovery and Recovery](https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf).
 - Benjamin Lerner, Matthew Flower, Dan Grossman, Craig Chambers, [Searching for Type-Error Messages (PLDI 2007)](https://homes.cs.washington.edu/~djg/papers/seminal_pldi07.pdf).
