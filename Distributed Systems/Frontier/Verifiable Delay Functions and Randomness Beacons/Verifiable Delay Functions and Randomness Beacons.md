@@ -52,7 +52,7 @@ sources:
   - https://eips.ethereum.org/EIPS/eip-8321
   - https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -466,4 +466,5 @@ Open problems:
 - [[Random Number Generation on GPUs]] — local pseudorandom generators, a different problem (no adversary picks the seed).
 - [[Post-Quantum Signature Aggregation]]: replacing BLS votes with leanXMSS and proof-based aggregation, the same quantum migration on the signature side.
 - [[Secret Leader Election]]: hiding who leads next; Whisk's two RANDAO-seeded selection points are where its bias bites.
+- [[Based Preconfirmations and Proposer Lookahead]]: the RANDAO-seeded proposer schedule, fixed two epochs ahead since EIP-7917.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].

@@ -41,6 +41,8 @@ sources:
   - https://github.com/ethereum/ethereum-org-website/issues/19895
   - https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051
   - https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay
+  - https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule
+  - https://ethereum.org/roadmap/glamsterdam/
   - https://eips.ethereum.org/EIPS/eip-8390
 created: 2026-11-29
 updated: 2026-12-19
@@ -366,7 +368,7 @@ Because real stake is skewed, the ticket counts are small. For Aptos (104 valida
 | System | Consensus | Status, Nov 2026 |
 |---|---|---|
 | Ethereum | Gasper (LMD-GHOST + Casper FFG) | ~823k active validators, ~43.76M ETH effective balance, avg 53.1 ETH each (Oct 22, 2026); 3% of keys (0x02 credentials) hold 41.5% of stake after consolidation ([stakefish](https://blog.stake.fish/ethereum-validator-consolidation-2026/)). Finality ~15 min ([ethereum.org](https://ethereum.org/roadmap/single-slot-finality/)) |
-| Ethereum, next fork | Glamsterdam: ePBS (EIP-7732), block-level access lists (EIP-7928) | Live on Sepolia since Oct 2026; Hoodi set for Dec 15, 2026 after an Oct postponement; no mainnet date ([The Block, Nov 27](https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051); [EF blog](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay)). No finality change |
+| Ethereum, next fork | Glamsterdam: ePBS (EIP-7732), block-level access lists (EIP-7928) | Live on Sepolia since Oct 2026; Hoodi scheduled for Dec 15, 2026 (epoch 143,616) after an Oct postponement ([The Block, Nov 27](https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051); [EF blog, Oct 22](https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay); [EF blog, Dec 1](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)); mainnet tentatively Jan 26, 2027 "if the Hoodi upgrade goes smoothly", not confirmed (ethereum.org, updated Dec 17) ([ethereum.org](https://ethereum.org/roadmap/glamsterdam/)). Under ePBS proposers can no longer safely issue preconfirmations on their own (see [[Based Preconfirmations and Proposer Lookahead]]). No finality change |
 | Ethereum, research | Single-slot finality → 3SF → Minimmit | "Finality in seconds is a long-range target (~2029) with no fork assignment yet" ([ethereum.org issue #19895](https://github.com/ethereum/ethereum-org-website/issues/19895)) |
 | CometBFT / Cosmos | Tendermint, voting power | v0.39 (Apr 14) adds libp2p networking and adaptive sync ([release](https://github.com/cometbft/cometbft/releases/tag/v0.39.0)); v0.40.0 (Jul 27) adds a post-quantum `mldsa65` validator key type ([release](https://github.com/cometbft/cometbft/releases/tag/v0.40.0)); GitHub shows no year on either, but the Jan 2026 roadmap scheduled v0.39 for early Q2 2026. v1 and v2 retracted, BLS signing and v1 performance work carried into v0.39; stack targets 500 ms blocks and 5,000 TPS ([Cosmos roadmap, Jan 2026](https://cosmos.network/blog/the-cosmos-stack-roadmap-2026)) |
 | Solana | Alpenglow Votor (stake-weighted) | Live since Oct 21, 2026; Rotor block propagation not yet live ([Helius](https://helius.dev/blog/alpenglow)); outside sample measured 404 ms median finality at the RPC edge ([Coincub, citing TokenPost](https://coincub.com/price-prediction/solanas-alpenglow-upgrade-is-live/)) |
@@ -424,6 +426,7 @@ Open problems:
 - [stakefish: validator consolidation data, Oct 2026](https://blog.stake.fish/ethereum-validator-consolidation-2026/).
 - [Blockworks: May 2023 finality incident report](https://blockworks.co/news/ethereum-devs-finality-issue).
 - [Helius: Alpenglow](https://helius.dev/blog/alpenglow) (updated Oct 26, 2026).
+- [EF blog: Glamsterdam Hoodi reschedule, Dec 1, 2026](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule); [ethereum.org: Glamsterdam](https://ethereum.org/roadmap/glamsterdam/).
 - [The Block: Glamsterdam Hoodi date, Nov 27, 2026](https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051); [Cosmos Stack roadmap 2026](https://cosmos.network/blog/the-cosmos-stack-roadmap-2026).
 
 ## ***Related Notes***
@@ -454,5 +457,6 @@ Open problems:
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
 - [[Validator Network Anonymity]] — hiding where a validator runs: attestation-subnet deanonymization, Dandelion, Tor-push, mixnets, sentry nodes and DVT.
+- [[Based Preconfirmations and Proposer Lookahead]] — based rollups and preconfirmations, and why the proposer schedule is stored in the beacon state since Fusaka (EIP-7917).
 - [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, and why a validator's one-vote-per-slot rule doubles as state management for a stateful key.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.

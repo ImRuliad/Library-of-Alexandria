@@ -51,7 +51,7 @@ sources:
   - https://hackmd.io/@goatresearch/H1G2tOCwGx
   - https://ethlabs.org/writings/pq-orbit.html
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -405,3 +405,4 @@ On pay, the EIP says "there are currently no explicit protocol rewards or penalt
 - [[Tail Latency and Hedging]] and [[Durability Modeling]]: redundancy that only helps when failures are independent.
 - [[Cluster Scheduling]]: assigning jobs to machines, here done by auction.
 - [[Succinct Light Clients]]: the readers that most benefit from paid-for proofs.
+- [[Based Preconfirmations and Proposer Lookahead]]: Taiko's other half, the whitelisted preconfers that sequence what its provers prove.

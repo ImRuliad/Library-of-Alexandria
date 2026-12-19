@@ -42,7 +42,7 @@ sources:
   - https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368
   - https://www.theblock.co/amp/post/305028/gnosis-shutter-mev
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -387,5 +387,6 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Securing Time]]: attacks on time sources widen the window an attacker can exploit.
 - [[Reliable Broadcast]]: fair ordering needs transactions to reach enough honest nodes first.
 - [[Proof-of-Stake Consensus]]: Ethereum's builders, MEV and FOCIL.
+- [[Based Preconfirmations and Proposer Lookahead]]: based rollups hand L2 ordering to L1 proposers, and preconfirmations sell early, slashable promises about it.
 - [[Accountability and BFT Forensics]]: proving misbehaviour, which ordering manipulation usually escapes.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
