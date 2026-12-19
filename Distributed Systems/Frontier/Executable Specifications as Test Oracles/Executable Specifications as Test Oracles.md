@@ -81,7 +81,7 @@ A test needs two things: an input and a way to decide whether the output is righ
 
 Three things make it worse for distributed protocols:
 
-- **Bit-exact agreement.** Ethereum has five production consensus clients that must compute identical post-states ([STEEL](https://steel.ethereum.foundation/blog/2026-06-11_specs-as-models/)). A one-bit difference is a chain split, not a cosmetic bug. See [[Proof-of-Stake Consensus]].
+- **Bit-exact agreement.** STEEL names five independent consensus clients (Prysm, Lighthouse, Teku, Lodestar, Nimbus) that must produce identical output ([STEEL](https://steel.ethereum.foundation/blog/2026-06-11_specs-as-models/)). A one-bit difference is a chain split, not a cosmetic bug. See [[Proof-of-Stake Consensus]].
 - **Majority isn't truth.** If three clients agree and two don't, the three may share a bug. Comparing implementations finds disagreement but can't assign blame ([[Differential Testing of Consensus Clients]]).
 - **Prose specs are untested programs.** ARM's architects put it bluntly about their own pseudocode: "Large specifications are as likely to contain errors as large programs" ([Reid, FMCAD 2016](https://alastairreid.github.io/papers/fmcad2016-trustworthy.pdf)). A spec nobody runs is a spec nobody has debugged.
 
