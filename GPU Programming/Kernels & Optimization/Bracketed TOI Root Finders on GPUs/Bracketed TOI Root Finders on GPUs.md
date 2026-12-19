@@ -277,7 +277,7 @@ For meshes and deformables, vertices move linearly within the step, and a vertex
 - **Conservative in floating point.** Each test uses a forward error bound; "If this condition does not hold, we conservatively assume that the zero is contained in the interval", which is where its few false positives come from.
 - **Defaults and cost.** Tolerance $\delta = 10^{-6}$ and a cap of $10^6$ checks; about 0.74 µs per vertex-face query on simulation data, "only 3× slower on average than the fastest inaccurate CCD algorithm" ([arXiv 2009.13349](https://arxiv.org/pdf/2009.13349)).
 
-Scalable CCD runs this finder on the GPU by making each interval split, not each query, a unit of work ([arXiv 2112.06300](https://arxiv.org/abs/2112.06300)); [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] (planned) covers its queues. ACCD takes the opposite route, CA with a primitive-level bound and a step shrink of $s = 0.1$ ([arXiv 2012.04457](https://arxiv.org/abs/2012.04457)).
+Scalable CCD runs this finder on the GPU by making each interval split, not each query, a unit of work ([arXiv 2112.06300](https://arxiv.org/abs/2112.06300)); [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] covers its queues. ACCD takes the opposite route, CA with a primitive-level bound and a step shrink of $s = 0.1$ ([arXiv 2012.04457](https://arxiv.org/abs/2012.04457)).
 
 ## ***Where It Is Now***
 ---
@@ -333,7 +333,7 @@ Open problems:
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Queueing queries across warps instead of one body per warp.
 - [[CUDA Memory Model and Atomics]] — Atomic minimum on float bits for cross-warp sharing.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Keeping data-dependent stops reproducible.
-- [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Planned: the GPU inclusion finder and its queues.
+- [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The GPU inclusion finder and its queues.
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres instead of root finding.
 - [[Lane Compaction Inside a Persistent Block]] — Planned: regrouping unfinished queries.
 - [[Thin-Tail Handoff in Batched Solvers]] — Planned: handing the last slow queries to another path.

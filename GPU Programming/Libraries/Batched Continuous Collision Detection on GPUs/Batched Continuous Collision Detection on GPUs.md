@@ -236,7 +236,7 @@ The TOI loop is the part that diverges: per the worked example, a grazing or rot
 
 ### Primitive-Level CCD for Meshes and Deformables
 
-For cloth, soft bodies and IPC-style solvers, CCD runs between mesh primitives (vertex-triangle and edge-edge) whose vertices move linearly, and there can be millions of pairs. Scalable CCD is the reference GPU design ([arXiv 2112.06300](https://arxiv.org/abs/2112.06300)):
+For cloth, soft bodies and IPC-style solvers, CCD runs between mesh primitives (vertex-triangle and edge-edge) whose vertices move linearly, and there can be millions of pairs. Scalable CCD is the reference GPU design ([arXiv 2112.06300](https://arxiv.org/abs/2112.06300)); [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] covers it in depth:
 
 | Part | What it does |
 |---|---|
@@ -317,4 +317,5 @@ Open problems:
 - [[Lane Compaction Inside a Persistent Block]] — Planned: regrouping unfinished TOI queries.
 - [[Thin-Tail Handoff in Batched Solvers]] — Planned: handing the last stragglers to another path.
 - [[Ghost Collisions and Internal-Edge Handling]] — Planned: stops against corners a body would have passed.
+- [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The GPU mesh CCD pipeline: STQ broad phase, interval-split narrow phase, overflow reruns.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: primitive-level contact queries for thin shells.
