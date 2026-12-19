@@ -222,7 +222,7 @@ This is the shape of Newton 1.2's pipeline: sorting "all contact arrays are reor
 | Sort and search | In flat arrays sorted by key each step | Binary search in last step's sorted keys | Newton 1.2 | One radix sort per step; deterministic order for free |
 | Hash table | In a table keyed by pair and feature | Hash probe | three-avbd | No sort, but table sizing, probing and clearing stale entries |
 
-PhysX's GPU memory config has `foundLostPairsCapacity` for "found/lost pair reports in the broad phase", which is how per-pair state can survive while the pair stays overlapping ([PxGpuDynamicsMemoryConfig](https://nvidia-omniverse.github.io/PhysX/physx/latest/_api_build/structPxGpuDynamicsMemoryConfig.html)). The sort-and-search design has a useful side effect: the sorted order is a canonical order, so it doubles as the fix for nondeterministic atomic append ([[Deterministic and Batch-Invariant Kernels]]).
+PhysX's GPU memory config has `foundLostPairsCapacity` for "found/lost pair reports in the broad phase", which is how per-pair state can survive while the pair stays overlapping ([PxGpuDynamicsMemoryConfig](https://nvidia-omniverse.github.io/PhysX/physx/latest/_api_build/structPxGpuDynamicsMemoryConfig.html)); how those reports are produced is in [[Incremental GPU Broad Phases with Found and Lost Pairs]]. The sort-and-search design has a useful side effect: the sorted order is a canonical order, so it doubles as the fix for nondeterministic atomic append ([[Deterministic and Batch-Invariant Kernels]]).
 
 ### A Matching Kernel - Sorted Keys and Binary Search
 
@@ -425,3 +425,4 @@ Open problems:
 - [[Patch Friction and Friction Anchors]] — Planned: friction per manifold instead of per point.
 - [[Velocity-Predicted Contact Matching for Sliding Contacts]] — Planned: matching against where the old point would be now.
 - [[Sweep and Prune Broad Phases on GPUs]] — The broad phase that hands pairs to the narrow phase, and PhysX's incremental GPU SAP with found and lost pairs.
+- [[Incremental GPU Broad Phases with Found and Lost Pairs]] — How PhysX's GPU broad phase produces found and lost pairs, and the sorted-key diff alternative.

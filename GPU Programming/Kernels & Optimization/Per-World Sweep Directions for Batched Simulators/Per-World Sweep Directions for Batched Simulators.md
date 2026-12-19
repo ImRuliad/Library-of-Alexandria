@@ -347,7 +347,7 @@ On a GPU this is $K$ shared-memory histograms per world (one block per world, $K
 | --- | --- | --- |
 | Full re-sort every step (MuJoCo Warp, Newton, gSaP) | None: no order is kept | Recompute every step; the cost is one small reduction |
 | Insertion sort warm-started from last frame (Genesis, classic CPU SAP) | Destroys the nearly-sorted order, so that step's sort is a cold sort | Recompute every $k$ steps, or switch only when the new score beats the old by a margin (hysteresis) |
-| Incremental SAP with found and lost pairs (PhysX GPU) | Old endpoint lists are on the old direction; a switch means a rebuild | Same as above; [[Incremental GPU Broad Phases with Found and Lost Pairs]] (planned) |
+| Incremental SAP with found and lost pairs (PhysX GPU) | Old endpoint lists are on the old direction; a switch means a rebuild | Same as above; [[Incremental GPU Broad Phases with Found and Lost Pairs]] |
 | Capped displacement along the sort axis (Newton option) | Which fast pairs can be missed changes with the direction | Keep the cap off, or pick the cap with the worst direction in mind |
 
 Two more effects of switching:
@@ -454,5 +454,5 @@ The cost grows with $n$ (one pass over the centres), while the saving grows with
 - [[Batched Continuous Collision Detection on GPUs]] — Swept boxes that make long intervals.
 - [[Kernel Fusion]] — Folding the sums into the tile-sort kernel.
 - [[CUDA Graphs]] — Keeping the step on the device.
-- [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Planned: broad phases with state across steps.
+- [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Broad phases with state across steps (PhysX eGPU).
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the BVH alternative for big dense worlds.
