@@ -44,6 +44,7 @@ sources:
   - https://hackmd.io/@nethermindclient/ByW9sX_R6
   - https://sigmaprime.io/blog/pectra-holesky-incident/
   - https://github.com/sigp/lighthouse/pull/9710
+  - https://pkg.go.dev/github.com/OffchainLabs/prysm/v6/testing/spectest/shared/common/forkchoice
   - https://github.com/ChainSafe/lodestar/pull/9761
   - https://notes.ethereum.org/@bbusa/epbs-testing
 created: 2026-12-19
@@ -206,7 +207,7 @@ timeline
 
 ### Spec Test Vectors
 
-The consensus specs are organized "by upgrade", each upgrade specifying only what it changes, and reference tests are published as release assets and nightly artifacts ([consensus-specs](https://ethereum.github.io/consensus-specs)). Each client has a runner that loads a vector (a pre-state, an input such as a block or an operation, and the expected post-state or failure) and checks its own code against it. Fork choice vectors are a sequence: an anchor state, then `tick`, `block`, `attestation` and `attester_slashing` steps, with checks on the head and checkpoints ([ethresear.ch](https://ethresear.ch/t/fork-choice-compliance-test-suites-test-generator/19954)).
+The consensus specs are organized "by upgrade", each upgrade specifying only what it changes, and reference tests are published as release assets and nightly artifacts ([consensus-specs](https://ethereum.github.io/consensus-specs)). Each client has a runner that loads a vector (a pre-state, an input such as a block or an operation, and the expected post-state or failure) and checks its own code against it. Fork choice vectors are a sequence: an anchor state, then steps such as `tick`, `block` (with a `valid` flag), `attestation`, `attester_slashing`, blobs or data columns, mocked execution `payload_status`, and `checks` that pin the expected head, justified and finalized checkpoints, proposer boost root, `get_proposer_head` and whether to override the forkchoice update ([Prysm's runner types](https://pkg.go.dev/github.com/OffchainLabs/prysm/v6/testing/spectest/shared/common/forkchoice); [ethresear.ch](https://ethresear.ch/t/fork-choice-compliance-test-suites-test-generator/19954)).
 
 Vectors are differential testing with a fixed oracle, and they are only as good as their coverage. SpecTrum counted the validity conditions ("if-premises") in a mechanized spec and found the official tests exercised both outcomes of only 46.3% of them, leaving 151 conditions uncovered ([arXiv 2608.17738](https://arxiv.org/html/2608.17738)). The EF's STEEL team applied category-partition testing to single functions: `process_proposer_slashing` had 18 of 25 scenarios covered (72%), and one added PR took it to 96%; the analysis also found a spec bug in `update_next_withdrawal_validator_index` under Gloas ([STEEL](https://steel.ethereum.foundation/blog/2026-06-11_specs-as-models/)).
 
@@ -220,7 +221,7 @@ flowchart LR
     S --> I[Random instantiation: anchor state + tick / block / attestation / slashing events]
     I --> X[Mutations: time shift, drop, duplicate, shuffle]
     X --> P[Run through pyspec to record expected heads]
-    P --> V[Vectors in the standard fork choice format + new checks step]
+    P --> V[Vectors in the standard fork choice format, plus one small optional addition]
     V --> C1[Client runner A]
     V --> C2[Client runner B]
 ```
