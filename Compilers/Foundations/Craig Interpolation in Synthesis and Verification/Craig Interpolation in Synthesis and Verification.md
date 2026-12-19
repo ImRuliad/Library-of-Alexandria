@@ -26,6 +26,7 @@ sources:
   - https://alcom.ee.ntu.edu.tw/assets/publications/iccad10-eco.pdf
   - https://www.epfl.ch/labs/lap/wp-content/uploads/2018/05/PetkovskaNov14_ConstrainedInterpolationForGuidedLogicSynthesis_ICCAD14.pdf
   - https://csaws.cs.technion.ac.il/~yvizel/files/cav2014_avy.pdf
+  - https://dblp.uni-trier.de/rec/bibtex/conf/fmcad/VizelG09
   - https://cs.utexas.edu/~hunt/FMCAD/FMCAD14/proceedings/12_cabodi.pdf
   - https://arxiv.org/pdf/2208.05046
   - https://arxiv.org/abs/2305.11667
@@ -299,7 +300,7 @@ Take eight states, initial state 0, bad state 7, and transitions $0 \to 1 \to 2 
 
 ### Interpolation Sequences, Avy and IC3
 
-- **Sequences.** Instead of splitting the unrolling once, split it after every frame. An interpolation sequence $I_1, \dots, I_k$ from one proof gives an over-approximation of the states at each depth, the basis of Vizel and Grumberg's interpolation-sequence method (FMCAD 2009), which Avy builds on.
+- **Sequences.** Instead of splitting the unrolling once, split it after every frame. An interpolation sequence $I_1, \dots, I_k$ from one proof gives an over-approximation of the states at each depth, the basis of Vizel and Grumberg's interpolation-sequence method ([FMCAD 2009, dblp record](https://dblp.uni-trier.de/rec/bibtex/conf/fmcad/VizelG09)), which Avy builds on.
 - **IC3 changed the field.** IC3/PDR builds the per-frame over-approximations itself, one small clause at a time, without unrolling. It is now the default engine; see [[Hardware Model Checking with IC3 and k-Induction]].
 - **Avy combines them.** Vizel and Gurfinkel extract a sequence interpolant from a BMC proof, then use PDR's inductive generalization to turn it into clauses and feed them into the next BMC query. On 328 HWMCC'12 and '13 industrial cases with a 900 s limit, Avy solved 100, against 87 for PDR and 88 for ABC's implementation of McMillan's interpolation, and the virtual best of the three solved at least a third more than any one ([CAV 2014](https://csaws.cs.technion.ac.il/~yvizel/files/cav2014_avy.pdf)).
 - **Incremental interpolation.** Cabodi, Palena and Pasini's guided-refinement variant beat standard interpolation on several hard Intel benchmarks, but in their own portfolio IC3 covered 47 of 116 solved problems and the interpolation variant 10 ([FMCAD 2014](https://cs.utexas.edu/~hunt/FMCAD/FMCAD14/proceedings/12_cabodi.pdf)). They name the redundancy of interpolant circuits as a central obstacle.
@@ -407,7 +408,7 @@ Open problems:
 - Ana Petkovska, David Novo, Alan Mishchenko, Paolo Ienne, [Constrained Interpolation for Guided Logic Synthesis](https://www.epfl.ch/labs/lap/wp-content/uploads/2018/05/PetkovskaNov14_ConstrainedInterpolationForGuidedLogicSynthesis_ICCAD14.pdf).
 - Friedrich Slivovsky, [Multiple Definitions from a Single Resolution Proof (CI-BD-SOQE 2026)](https://ceur-ws.org/Vol-4228/short2.pdf).
 
-**Demos in this note** are the three worked examples (the proof table, the XOR dependency and the eight-state IMC run), checked by brute-force enumeration in a short pure-Python script (Python 3, December 18 2026). No SAT solver, ABC or model checker was run: this environment cannot install them. The ECO and constrained-interpolation papers' venues (ICCAD 2010 and ICCAD 2014) are taken from their file names; the papers' own text did not state them. The rules of Pudlák's symmetric system are given as they are standardly stated; the fetched sources confirm its place in the strength order but not each rule. The FMCAD 2009 date for Vizel and Grumberg's interpolation sequences is from memory, not a fetched page.
+**Demos in this note** are the three worked examples (the proof table, the XOR dependency and the eight-state IMC run), checked by brute-force enumeration in a short pure-Python script (Python 3, December 18 2026). No SAT solver, ABC or model checker was run: this environment cannot install them. The ECO and constrained-interpolation papers' venues (ICCAD 2010 and ICCAD 2014) are taken from their file names; the papers' own text did not state them. The rules of Pudlák's symmetric system are given as they are standardly stated; the fetched sources confirm its place in the strength order but not each rule.
 
 ---
 
