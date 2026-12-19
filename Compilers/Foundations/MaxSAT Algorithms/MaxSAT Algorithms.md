@@ -467,6 +467,7 @@ Open problems and caveats:
 - [[Type Systems and Inference]]: constraint-based inference, whose failed constraint sets minimum type-error sources weigh with MaxSMT.
 - [[Type Error Localization]]: the MaxSMT, Bayesian and search-based approaches to blaming type errors.
 - [[Compiler Testing and Fuzzing]]: shrinking failing inputs, the input-side cousin of blame minimization; also how the MaxSAT Evaluation now fuzzes solvers.
+- [[Binary Decision Diagrams]]: the diagrams behind BDD-based cardinality encodings.
 - [[Exact Logic Synthesis]]: another SAT-based optimization loop that tightens a bound until UNSAT.
 - [[Superoptimization]]: SAT/SMT search for the cheapest equivalent code, the same optimize-by-repeated-solving pattern.
 - [[Craig Interpolation in Synthesis and Verification]]: the other thing to read off an UNSAT proof.

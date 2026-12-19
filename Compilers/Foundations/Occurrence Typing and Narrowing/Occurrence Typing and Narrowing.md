@@ -545,4 +545,4 @@ Open problems:
 - [[Bounds Check Elimination]]: proving index safety from earlier tests, the optimizer's version of the 2016 vector-access study.
 - [[Language Servers and IDE Tooling]]: why lazy, backward flow typing suits editors.
 - [[Type Error Localization]]: explaining why a narrowed type was not what the programmer expected.
-- [[Binary Decision Diagrams]] (planned) and [[Algebraic Subtyping]] (planned): representations and inference for the union and negation types narrowing produces.
+- [[Binary Decision Diagrams]] and [[Algebraic Subtyping]] (planned): representations and inference for the union and negation types narrowing produces.

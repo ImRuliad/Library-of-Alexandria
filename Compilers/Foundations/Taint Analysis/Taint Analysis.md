@@ -35,7 +35,7 @@ sources:
   - https://xinyi-hou.github.io/files/icse26taintp2x.pdf
   - https://arxiv.org/html/2610.03014
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -302,7 +302,7 @@ FlowDroid's answer has three parts:
 - **On-demand backward alias solver.** Whenever a tainted value is written to a heap location, it searches backwards for other names of the same object, finds `b`, and injects `b.f` into the forward solver. Both are IFDS problems; *context injection* passes the calling context between them so the hand-off does not create unrealizable paths.
 - **Activation statements.** The injected alias `b.f` stays inactive until the forward analysis passes the store that tainted it, so sink (1) is correctly ignored.
 
-Static engines that instead run a whole-program [[Pointer and Alias Analysis]] first, as Livshits and Lam did with a context-sensitive BDD-based analysis, get aliases for free but pay up front. Their 12 false positives were all in one application and came from default allocation-site naming; a one-line change to the pointer-analysis specification removed them ([USENIX Security 2005](https://www.doc.ic.ac.uk/~livshits/papers/pdf/usenixsec05.pdf)). Containers matter so much that they added special object naming for `HashMap`, `Vector` and `LinkedList`.
+Static engines that instead run a whole-program [[Pointer and Alias Analysis]] first, as Livshits and Lam did with a context-sensitive [[Binary Decision Diagrams|BDD]]-based analysis, get aliases for free but pay up front. Their 12 false positives were all in one application and came from default allocation-site naming; a one-line change to the pointer-analysis specification removed them ([USENIX Security 2005](https://www.doc.ic.ac.uk/~livshits/papers/pdf/usenixsec05.pdf)). Containers matter so much that they added special object naming for `HashMap`, `Vector` and `LinkedList`.
 
 ### The Specification Problem - Who Writes the Sources and Sinks
 
@@ -466,6 +466,7 @@ Open problems worth watching:
 - [[Datalog-Based Program Analysis]] — Livshits and Lam's PQL and CodeQL's evaluator both reduce taint to rules.
 - [[Incremental Datalog and Differential Dataflow]] — Keeping whole-repository taint results fresh on each pull request.
 - [[Abstract Interpretation]] — The general theory; a taint bit is a two-point abstract domain.
+- [[Binary Decision Diagrams]] — How bddbddb stored the context-sensitive points-to facts Livshits and Lam built on.
 - [[String Analysis]] — What it takes to check that a sanitizer really neutralizes an attack.
 - [[Sanitizers]] — Compiler run-time checkers; MSan's shadow propagation is dynamic taint by another name.
 - [[Language Servers and IDE Tooling]] — Where taint findings and traces are shown to developers.

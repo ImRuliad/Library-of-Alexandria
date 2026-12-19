@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2512.20823v1
   - https://arxiv.org/html/2505.20302v3
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -190,7 +190,7 @@ timeline
     2026 : Certified sequential sweeps, LEC as the LLM-RTL benchmark bar
 ```
 
-- **Early 1990s, BDDs.** Binary decision diagrams are canonical, so two circuits are equal if their BDDs are the same object. They blow up on multipliers and on some wide datapaths, which made pure BDD checking fragile.
+- **Early 1990s, BDDs.** [[Binary Decision Diagrams|Binary decision diagrams]] are canonical, so two circuits are equal if their BDDs are the same object. They blow up on multipliers and on some wide datapaths, which made pure BDD checking fragile.
 - **1993, exploit similarity.** Brand's IBM paper extended the range of equivalence checking by combining a test generator with a divide-and-conquer approach ([IBM Research](https://researcher.watson.ibm.com/publications/verification-of-large-synthesized-designs)). The key observation, still central, is that a synthesized netlist shares many internal equivalences with its source, and proving those first splits one hard problem into many easy ones.
 - **1997, cuts and heaps.** Kuehlmann and Krohm built BDDs for internal nets on automatically inserted *cut frontiers*, propagated the smallest BDDs first from a heap, stopped at a size limit, and controlled the **false negatives** that cuts create ([DAC 1997](https://research.ibm.com/publications/equivalence-checking-using-cuts-and-heaps)). A false negative here is a cut variable treated as free when in fact it can't take some values, so the check fails although the circuits agree.
 - **2000, sequential.** van Eijk showed how to find equivalent signal pairs across two sequential circuits by a fixpoint that uses only combinational checks, including through retiming ([TCAD 2000](https://people.eecs.berkeley.edu/~alanmi/courses/2008_290A/papers/vaneijk_tcad00.pdf)). The same year Sheeran, Singh and Stålmarck showed SAT-based induction for safety properties, with a Xilinx equivalence-checking case study ([paper](https://www.di.ens.fr/~pouzet/cours/mpri/sheeran-FMCAD00.pdf)).
@@ -507,5 +507,6 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Craig Interpolation in Synthesis and Verification]]: two-copy SAT encodings whose proofs yield ECO patches and interpolation-based model checking for sequential equivalence.
 - [[Functional ECO and Patch Generation]]: patching a signed-off netlist to a changed spec, with LEC localizing the change and signing off the patch.
 - [[Exact Logic Synthesis]]: SAT-based resynthesis of small windows, whose results the checker re-verifies on the whole design.
+- [[Binary Decision Diagrams]]: the canonical representation early LEC relied on, and why variable order made it fragile.
 - [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
 - [[SAT-Based Design Debugging]]: finding which gates or statements explain a counterexample, once a true NEQ is confirmed.

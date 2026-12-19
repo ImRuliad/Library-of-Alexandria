@@ -33,7 +33,7 @@ sources:
   - https://llvm.org/doxygen/InstCombineSimplifyDemanded_8cpp_source.html
   - https://people.eecs.berkeley.edu/~alanmi/publications
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -241,7 +241,7 @@ timeline
     2026 : ML-predicted cuts worth a DC computation (DCLOG, ASP-DAC)
 ```
 
-- **BDD era.** Through the 1990s don't-cares were computed with BDDs over the whole network. SIS's `full_simplify` used compatible ODCs; it ran about 14 times slower than windowed `mfs` and failed to finish on part of the MCNC set ([DATE 2005](https://www.arxiv.org/pdf/0710.4695)).
+- **BDD era.** Through the 1990s don't-cares were computed with [[Binary Decision Diagrams|BDDs]] over the whole network. SIS's `full_simplify` used compatible ODCs; it ran about 14 times slower than windowed `mfs` and failed to finish on part of the MCNC set ([DATE 2005](https://www.arxiv.org/pdf/0710.4695)).
 - **SAT and windows.** Mishchenko and Brayton's 2005 paper replaced global BDDs with a SAT miter in a window of a few levels around each node. SAT was about 20% faster than BDDs on 1x1 windows, more than 2x faster on 2x2 and more than 7x faster on 4x4 ([TCAD 2006](https://people.eecs.berkeley.edu/~alanmi/publications/2005/tcad05_s&s.pdf)).
 - **Interpolation.** The 2009 `mfs` paper made resubstitution itself SAT-based: once a set of divisors is proven sufficient, the new function is read off the UNSAT proof as a Craig interpolant ([FPGA 2009](https://people.eecs.berkeley.edu/~alanmi/publications/2009/fpga09_mfs.pdf)). The same year Jiang, Lin and Hung used interpolation to extract functions from relations with about 1,700 inputs and outputs, where BDDs failed on five of ten circuits ([ICCAD 2009](https://alcom.ee.ntu.edu.tw/assets/publications/iccad09-r2f.pdf)).
 - **Simulation first.** From 2020 the EPFL and Berkeley groups treated simulation signatures as an approximate care set for whole flows, calling SAT only to confirm ([arXiv 2007.02579](https://arxiv.org/pdf/2007.02579)).
@@ -472,6 +472,7 @@ Open problems:
 - [[Superoptimization]] and [[Program Synthesis]]: synthesizing code under a partial specification, the software form of a relation.
 - [[Undefined Behavior and Compiler Semantics]]: `undef` and `poison` as the compiler's external don't-cares.
 - [[Dataflow Analysis]] and [[Abstract Interpretation]]: known bits and demanded bits, the software controllability and observability facts.
+- [[Binary Decision Diagrams]]: the data structure behind global don't-care computation in the 1990s.
 - [[Classic Optimizations]]: CSE, GVN and dead-code elimination, the software resubstitution and ODC cases.
 - [[Translation Validation]]: refinement, the software feasibility rule.
 - [[SAT-Based Design Debugging]]: a free variable on a suspect line is a full don't-care; the values the solver picks there sample the fix's care set.

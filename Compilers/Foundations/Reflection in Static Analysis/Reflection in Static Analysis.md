@@ -38,7 +38,7 @@ sources:
   - https://developer.android.com/topic/performance/app-optimization/keep-rule-examples
   - https://isocpp.org/blog/2025/06/reflection-voted-into-cpp26-whole-new-language-herb-sutter
 created: 2026-12-10
-updated: 2026-12-11
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -175,7 +175,7 @@ timeline
          : Call-graph unsoundness detected without ground truth (preprint)
 ```
 
-- **2005, string constants plus casts.** Livshits, Whaley and Lam ran a context-insensitive points-to analysis in the bddbddb Datalog engine, tracked which string constants reach each `Class.forName`, followed concatenation through `StringBuffer.append`, and used a cast after `newInstance` to bound the type. Where strings came from input (`System.getProperty`, `readLine`), they asked the user for a specification ([APLAS 2005](https://www.doc.ic.ac.uk/~livshits/papers/pdf/aplas05r.pdf)).
+- **2005, string constants plus casts.** Livshits, Whaley and Lam ran a context-insensitive points-to analysis in the bddbddb Datalog engine (see [[Binary Decision Diagrams]]), tracked which string constants reach each `Class.forName`, followed concatenation through `StringBuffer.append`, and used a cast after `newInstance` to bound the type. Where strings came from input (`System.getProperty`, `readLine`), they asked the user for a specification ([APLAS 2005](https://www.doc.ic.ac.uk/~livshits/papers/pdf/aplas05r.pdf)).
 - **2011, measure instead of guess.** TamiFlex (Bodden et al., [ICSE 2011](https://2011.icse-conferences.org/content/taiming-reflection-aiding-static-analysis-presence-reflection-and-custom-class-loaders-0.html)) logged every reflective call and dumped every loaded class during real runs, then let Soot analyze that. The same year, Richards et al. showed JavaScript's version of the problem, `eval`, was used by 82 of the top 100 sites.
 - **2014 to 2015, infer from use.** Elf, Solar and Doop's reflection work all live in Datalog points-to frameworks and all add clues beyond strings. Solar added the idea that an analysis should *say where it is unsound*.
 - **2016 to 2019, other platforms and features.** DroidRA brought resolution to Android; Fourtounis and Smaragdakis modeled `invokedynamic`, lambdas and method handles in Doop ([ECOOP 2019](https://gfour.github.io/files/invokedynamic-ecoop19.pdf)).
@@ -381,6 +381,7 @@ GraalVM's equivalent of TamiFlex is the tracing agent: run the app on a normal J
 - [[Abstract Interpretation]] — The general theory behind abstract string domains like Doop's prefixes and substrings.
 - [[Escape Analysis]] — An analysis whose results change once reflective edges are recovered.
 - [[Control-Flow Analysis for Higher-Order Programs]] — The dynamic-language side: `eval`, dynamic properties.
+- [[Binary Decision Diagrams]] — The BDD-based Datalog engine (bddbddb) under the 2005 reflection analysis.
 - [[Linking and LTO]] — Link-time dead stripping, which Go's linker does with reflection markers.
 - [[Capability-Safe Code for AI Agents]] — Why safe language subsets ban reflection.
 - [[Language Servers and IDE Tooling]] — "Find usages" misses reflective callers.

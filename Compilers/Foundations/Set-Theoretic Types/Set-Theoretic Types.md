@@ -300,7 +300,7 @@ Elixir 1.20's inferred types show negation at work: `not is_map_key(x, :foo)` gi
 
 ### Representing Types: DNFs, BDDs and Lazy BDDs
 
-*A naive normal form multiplies out on every intersection; binary decision diagrams share structure but blow up on repeated unions; lazy BDDs keep unions unexpanded until a check needs them.*
+*A naive normal form multiplies out on every intersection; [[Binary Decision Diagrams|binary decision diagrams]] share structure but blow up on repeated unions; lazy BDDs keep unions unexpanded until a check needs them.*
 
 **DNF.** Intersecting two unions of $m$ and $n$ terms gives $m \cdot n$ terms. Elixir's team: DNF intersections are Cartesian products, which "can lead to exponential blow ups when performing the intersection of unions" ([Lazier BDDs, Dec 2025](https://elixir-lang.org/blog/2025/12/02/lazier-bdds-for-set-theoretic-types/)).
 
@@ -450,6 +450,7 @@ Open problems:
 - [[Bidirectional Type Checking]]: where checking against an intersection of arrows happens.
 - [[Pattern Matching Compilation]] and [[Coverage Checking with Guards and GADTs]]: patterns as sets of values, exhaustiveness as emptiness.
 - [[Regular Expression Engines]]: regular tree types generalize regular languages, and XDuce/CDuce types come from that line.
+- [[Binary Decision Diagrams]]: ROBDDs, ZDDs and how lazy BDDs and BDTs fit the family.
 - [[Logic Equivalence Checking]]: BDDs, the same data structure Elixir and CDuce use for types.
 - [[Dataflow Analysis]]: where narrowing information flows.
 - [[Type Error Localization]] and [[Compiler Diagnostics Design]] (planned): showing normalized types to people.

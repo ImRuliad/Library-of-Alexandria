@@ -44,7 +44,7 @@ sources:
   - https://www.ralfj.de/blog/2025/07/07/tree-borrows-paper.html
   - https://www.ralfj.de/blog/2025/12/22/miri.html
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -316,6 +316,7 @@ The slides' core observation is that "all the nodes in a cycle always have the s
 The [[Dataflow Analysis]] note shows Doop's four core rules (allocation, assignment, field load, field store). Two points matter here:
 
 - **Context sensitivity becomes a column.** Adding a context argument to `VarPointsTo(ctx, var, hctx, heap)` and a rule that picks the callee context (call site, receiver object, or type) turns the same rules into a k-call-site or k-object-sensitive analysis. Doop reported being more than 15x faster than the Paddle framework for 1-call-site-sensitive analysis and running deeper contexts Paddle could not ([Bravenboer and Smaragdakis, OOPSLA 2009](https://inst.eecs.berkeley.edu/~cs294-260/sp24/papers/doop.pdf)).
+- **BDDs came first.** Before Doop, Berndl et al. (PLDI 2003) and Whaley and Lam's bddbddb (PLDI 2004) evaluated these rules over [[Binary Decision Diagrams]], which share the mostly identical facts of different contexts; Paddle is that BDD-based line ([PLDI 2003](https://plg.uwaterloo.ca/~olhotak/pubs/pldi03.pdf)).
 - **Engines and budgets matter.** Soufflé compiles Datalog to parallel C++ and analyzed OpenJDK 7 in under a minute ([Soufflé](https://souffle-lang.github.io/cav-paper)). Recent work bounds how many facts a relation may hold per key to make deep context sensitivity terminate: on Doop with 2objH, Antoniadis et al. report a 23.29x average speedup while reachable application methods fell only from 62.99% to 59.96% ([OOPSLA 2025](https://yanniss.github.io/choice-oopsla25.pdf)). The [[Dataflow Analysis]] note covers incremental Datalog (LADDDER) and FlowLog.
 
 ### Type-Based Alias Analysis
@@ -671,5 +672,6 @@ Open problems:
 - [[Closed-World AOT Compilation]] — GraalVM Native Image's type-based points-to analysis, saturation and SkipFlow, used to decide what code ships.
 - [[Call Graph Construction]] — CHA, RTA, XTA and VTA, the cheaper rungs below points-to, and on-the-fly call graphs.
 - [[Reflection in Static Analysis]] — Reflection analysis runs inside points-to: string and meta-object flow.
+- [[Binary Decision Diagrams]] — The relation encoding behind Paddle and bddbddb, and why explicit Datalog overtook it.
 - [[Taint Analysis]] — Why taint needs aliases: FlowDroid's on-demand backward alias search and access-path limits.
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — In hardware synthesis, an access alias analysis cannot clear needs a load-store queue that can dwarf the circuit.
