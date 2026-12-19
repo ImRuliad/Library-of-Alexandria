@@ -262,7 +262,7 @@ Padon's thesis adds a **nesting structure** that breaks a termination argument i
 
 A single frozen set can be too coarse. In a ticket protocol where each thread in the critical section works through a task queue, a thread can loop inside the critical section decrementing a counter that is not in the frozen set, so the abstract state never changes and a spurious lasso appears: "no fixed finite abstraction is precise enough" ([arXiv 2106.00966](https://arxiv.org/pdf/2106.00966)).
 
-**Temporal prophecy** adds formulas the proof may case-split on, and fresh constants as witnesses. For the task-queue ticket protocol, the prophecy $\exists x.\ \Diamond\Box\,\mathit{critical}(x)$ splits runs in two. If some thread eventually stays in the critical section forever, a witness constant names it, its counter enters the footprint, and it must decrease in any loop. If not, every thread leaves infinitely often and the loop must change the abstract state. The prophecy formulas postpone the freeze point, strengthen the fairness the loop must satisfy, and add relations to the compared state.
+**Temporal prophecy** adds formulas the proof may case-split on, and fresh constants as witnesses (the general idea of auxiliary variables is in [[Prophecy and History Variables]] (planned)). For the task-queue ticket protocol, the prophecy $\exists x.\ \Diamond\Box\,\mathit{critical}(x)$ splits runs in two. If some thread eventually stays in the critical section forever, a witness constant names it, its counter enters the footprint, and it must decrease in any loop. If not, every thread leaves infinitely often and the loop must change the abstract state. The prophecy formulas postpone the freeze point, strengthen the fairness the loop must satisfy, and add relations to the compared state.
 
 | Protocol | Prophecy formulas | Witnesses | Lines | Ivy time |
 | --- | --- | --- | --- | --- |
@@ -358,7 +358,7 @@ Liveness of a protocol is termination of a nondeterministic program under a fair
 | Implicit rankings and timers | expresses cardinality-like measures, no fairness bookkeeping | new formalism; hints needed for existentials; small benchmark sets |
 
 - **Assumptions are trusted.** "Faults eventually stop" (Anvil), "three consecutive honest leaders" (Mysticeti), "messages arrive within $\Delta$ after GST" (IronFleet) are all stated, not proved. A proof under a false assumption is vacuous.
-- **Randomization.** Raft's randomized timeouts and randomized asynchronous consensus need probabilistic liveness ("with probability 1"), which these deterministic methods do not cover. Threshold-automata tools prove almost-sure termination for some randomized protocols ([[Parameterized Verification and Counter Abstraction]]).
+- **Randomization.** Raft's randomized timeouts and randomized asynchronous consensus need probabilistic liveness ("with probability 1"), which these deterministic methods do not cover (see [[Probabilistic Termination and Almost-Sure Liveness]] (planned)). Threshold-automata tools prove almost-sure termination for some randomized protocols ([[Parameterized Verification and Counter Abstraction]]).
 - **Automation.** No published tool infers liveness proofs for Paxos-class protocols end to end; LVR comes closest and still needs user-added variables and some invariants.
 - **Composition.** Welder shows that liveness of parts does not give liveness of the whole without rely-guarantee conditions, and its composition rule covers only acyclic dependencies.
 - **Model vs. code.** Ivy and LVR prove models. Connecting a proved model to running code needs refinement ([[Refinement Proofs from Protocol to Code]] (planned)) or testing ([[Deterministic Simulation Testing]]).
@@ -416,6 +416,8 @@ Liveness of a protocol is termination of a nondeterministic program under a fair
 - [[LTL Model Checking and Büchi Automata]] (planned): tableaux, lassos and liveness-to-safety for finite systems.
 - [[Termination Analysis and Ranking Functions]] (planned): ranking-function synthesis for sequential programs.
 - [[Loop Invariants and Hoare Logic]]: invariants and variants for single programs.
+- [[Prophecy and History Variables]] (planned): auxiliary variables, of which temporal prophecy and prophecy timers are instances.
+- [[Probabilistic Termination and Almost-Sure Liveness]] (planned): liveness with probability 1, for randomized consensus and randomized timeouts.
 - [[Effectively Propositional Logic and Decidable Fragments]] (planned): why the reduction keeps checks decidable.
 - [[Refinement Proofs from Protocol to Code]] (planned): tying a proved model to the implementation.
 - [[Formal Methods in Practice]]: safety vs liveness in industrial TLA+ use.
