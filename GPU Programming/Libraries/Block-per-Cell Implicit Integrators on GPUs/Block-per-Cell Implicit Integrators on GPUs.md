@@ -381,3 +381,4 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — The sparse, static-pivot replacement for the dense block LU above.
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Atomic cell counters, longest-first ordering by a stiffness proxy and relaunch-on-unfinished, compared.
+- [[Masked and Early-Exit Batched Solvers]] — Why one block per system makes early exit free.

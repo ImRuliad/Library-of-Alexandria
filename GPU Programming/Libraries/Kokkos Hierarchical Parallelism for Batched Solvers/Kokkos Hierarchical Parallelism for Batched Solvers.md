@@ -396,7 +396,7 @@ Open problems:
 - [[Batched Small-Matrix Linear Algebra]] — KokkosBatched beside cuBLAS, MAGMA and cuSolverDx.
 - [[Krylov Solvers on GPUs]] — CG and GMRES, including Ginkgo's batched solvers.
 - [[Batched Sparse Direct Solvers on GPUs]] — The direct alternative for shared-pattern batches.
-- [[Masked and Early-Exit Batched Solvers]] — Per-system stopping inside a team or batch (planned).
+- [[Masked and Early-Exit Batched Solvers]] — Per-system stopping inside a team or batch.
 - [[Device-Side Math Libraries (MathDx)]] — NVIDIA's in-kernel equivalent of KokkosBatched.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Tails and uneven systems across teams.
 - [[CUDA Programming Model]] — Grids, blocks and threads that teams become.

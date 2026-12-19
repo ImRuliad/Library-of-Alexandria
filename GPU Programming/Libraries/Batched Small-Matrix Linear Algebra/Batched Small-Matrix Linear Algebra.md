@@ -421,3 +421,4 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 - [[Batched Stiff Chemistry Integration on GPUs]] — Chemistry Newton matrices: MAGMA batched LU in lockstep CVODE vs per-thread static-pivot sparse LU.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — A whole stiff integrator per block, with the LU in shared memory, and how many cells fit per SM.
 - [[Batched Sparse Direct Solvers on GPUs]] — The sparse counterpart: cuDSS batches, refactorization and generated static-pivot LU.
+- [[Masked and Early-Exit Batched Solvers]] — Skipping finished matrices in batched iterative methods.

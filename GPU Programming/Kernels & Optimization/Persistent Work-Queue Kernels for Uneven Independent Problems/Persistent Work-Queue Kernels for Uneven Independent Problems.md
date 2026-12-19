@@ -404,7 +404,7 @@ flowchart TD
 - [[Batched Adaptive ODE Solvers on GPUs]] — Per-instance step control and lane divergence.
 - [[Chemical Kinetics Code Generation for GPUs]] — What runs inside each cell.
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — The per-cell linear solve whose tables a persistent block keeps.
-- [[Masked and Early-Exit Batched Solvers]] — Library-level per-system stopping (planned).
+- [[Masked and Early-Exit Batched Solvers]] — Library-level per-system stopping: masks, compaction, refill.
 - [[Kokkos Hierarchical Parallelism for Batched Solvers]] — Team mappings for batched solvers.
 - [[Warp Divergence and Warp-Level Primitives]] — Lockstep lanes, ballots and warp-aggregated atomics.
 - [[Forward Progress and Inter-Block Synchronization]] — Why independent problems avoid the deadlock risk.

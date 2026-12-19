@@ -45,7 +45,7 @@ sources:
   - https://kellerjordan.github.io/posts/muon/
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -443,3 +443,4 @@ Open problems:
 - [[ROCm and HIP]] — rocSOLVER and MAGMA on AMD.
 - [[AMD MI300A and APU Programming]] — The APU in MAGMA's tests.
 - [[Optimizers]] — Muon's Newton-Schulz orthogonalization instead of an SVD.
+- [[Masked and Early-Exit Batched Solvers]] — Masking vs compaction for matrices that converge at different speeds.

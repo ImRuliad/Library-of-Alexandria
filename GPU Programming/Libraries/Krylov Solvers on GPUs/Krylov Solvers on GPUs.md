@@ -500,3 +500,4 @@ Open problems:
 - [[Batched Stiff Chemistry Integration on GPUs]] — Matrix-free GMRES vs batched direct and Ginkgo batched Krylov inside CVODE's Newton loop for chemistry.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Ginkgo's one-block-per-system batched Krylov design and its shared-memory vector priority.
 - [[Batched Sparse Direct Solvers on GPUs]] — The direct alternative for many small systems, and a worked direct-vs-BiCGSTAB comparison.
+- [[Masked and Early-Exit Batched Solvers]] — Per-system stopping in batched Krylov solves.

@@ -457,3 +457,4 @@ The per-instance continuous adjoint is the expensive corner. In torchode's CNF b
 - [[Discrete Adjoints and Gradient Replay for ODE Ensembles]] — Planned: replaying recorded meshes for exact gradients.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-instance stiff integrators with shared-memory Newton matrices.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Scheduling instances of uneven cost: refill, longest-first by a proxy, relaunch with compaction.
+- [[Masked and Early-Exit Batched Solvers]] — The same lockstep cost in batched linear and nonlinear solvers.
