@@ -31,7 +31,7 @@ sources:
   - https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/programmatic-dependent-launch.html
   - https://docs.nvidia.com/cuda/archive/13.4.1/cuda-programming-guide/04-special-topics/cooperative-groups.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -205,7 +205,7 @@ timeline
 ```
 
 - **2010, OptiX.** NVIDIA's ray-tracing engine "implements a megakernel by linking together a set of individual user programs" and steps through them with a state machine: each program is a case in a switch, and a "virtual program counter" picks the next one. The authors note it minimizes launch overhead but can lower utilization, because register use is set by the largest program ([Parker et al., SIGGRAPH 2010](https://research.nvidia.com/sites/default/files/pubs/2010-08_OptiX-A-General/Parker10Optix.pdf)). The LLM megakernel's opcode switch is the same design.
-- **2012, persistent threads.** Gupta, Stuart and Owens (UC Davis) formalized the style and its four uses: avoiding CPU round trips, load balancing, producer-consumer locality, and global synchronization. Global synchronization gave a consistent 2 to 2.5x over relaunching, but the authors concluded persistent threads are "not a guaranteed winner" and flagged deadlock, atomic contention and debugging cost ([Gupta et al.](https://escholarship.org/content/qt3j76d3td/qt3j76d3td.pdf)).
+- **2012, persistent threads.** Gupta, Stuart and Owens (UC Davis) formalized the style and its four uses: avoiding CPU round trips, load balancing, producer-consumer locality, and global synchronization. Global synchronization gave a consistent 2 to 2.5x over relaunching, but the authors concluded persistent threads are "not necessarily an out-right winner" and flagged deadlock, atomic contention and debugging cost ([Gupta et al.](https://escholarship.org/content/qt3j76d3td/qt3j76d3td.pdf)).
 - **2013, "Megakernels Considered Harmful".** Laine, Karras and Aila (NVIDIA) argued that "simply porting a large CPU program into an equally large GPU kernel is generally not a good approach", because divergent control flow and "high register usage that lessens the latency-hiding capability" hurt. Their wavefront path tracer splits the work into specialized kernels with queues between them ([Laine et al., HPG 2013](https://research.nvidia.com/publication/2013-07_megakernels-considered-harmful-wavefront-path-tracing-gpus)). Those costs still apply; LLM decode avoids most of the divergence because all SMs run the same few dense ops.
 - **2019 to 2023, fused transformer kernels.** NVIDIA's FasterTransformer (1.0 in July 2019) shipped hand-fused CUDA kernels for encoders and decoders, later fused multi-head attention; development moved to TensorRT-LLM ([FasterTransformer](https://github.com/NVIDIA/FasterTransformer)). This is fusion *within* a layer ([[Kernel Fusion]]); a decode step was still dozens of kernels.
 - **May 2025, "Look Ma, No Bubbles!"** Hazy Research (Stanford) ran all of Llama-3.2-1B's forward pass as one kernel and reported the first sub-millisecond forward pass for a 16-bit 1B+ model on a GPU ([Hazy Research](https://hazyresearch.stanford.edu/blog/2025-05-27-no-bubbles)).
@@ -467,3 +467,4 @@ Open problems:
 - [[GPU-Resident Task Schedulers]] — The scheduler half of a megakernel in general: count-down DAGs, ready queues, fork-join, Work Graphs, and when it beats CUDA Graphs.
 - [[NCCL Device API and GPU-Initiated Networking]] — Communication as callable device primitives inside NCCL.
 - [[GPU-Resident Control Loops]] — The serving loop around a megakernel when the host steps out entirely.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Persistent threads and path regeneration applied to piles of independent problems.

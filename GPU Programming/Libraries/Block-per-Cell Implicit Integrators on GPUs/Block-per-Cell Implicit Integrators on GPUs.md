@@ -293,7 +293,7 @@ On GPUs, "the Kokkos team size and vector size are cast as the x and y dimension
 Block-per-cell turns per-lane divergence into per-block imbalance, which the hardware scheduler handles well: a finished block's slot is refilled by the next waiting block. Two effects remain:
 
 - **The tail.** When the last few stiff cells run, most SMs sit idle. Launching the expected-hardest cells first (sort by a stiffness proxy such as last step's Newton count or temperature) shortens the tail ([[Segmented Reductions and Sorts on GPUs]]).
-- **Persistent blocks.** A grid sized to the resident limit, with blocks pulling cell indices from an atomic counter, avoids re-launch costs and lets a block keep mechanism tables in shared memory across cells ([[Persistent Kernels and Stream-K]], [[Work Stealing and Dynamic Load Balancing]]).
+- **Persistent blocks.** A grid sized to the resident limit, with blocks pulling cell indices from an atomic counter, avoids re-launch costs and lets a block keep mechanism tables in shared memory across cells ([[Persistent Kernels and Stream-K]], [[Work Stealing and Dynamic Load Balancing]], [[Persistent Work-Queue Kernels for Uneven Independent Problems]]).
 
 Stone and Davis's crossover is the same effect seen from the other side: with few cells (around $10^3$) a per-block design fills the GPU and per-thread cannot; with many (above about $10^4$) per-thread has enough cells to hide its latency ([Curtis et al.](https://ar5iv.labs.arxiv.org/html/1607.03884)).
 
@@ -378,3 +378,4 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, refactorization and generated static-pivot LU; the library alternative to a per-block factorization.
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — The sparse, static-pivot replacement for the dense block LU above.
 - [[Desynchronizing vmapped While-Loops]] — Planned: regrouping lanes with different trip counts.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Atomic cell counters, longest-first ordering by a stiffness proxy and relaunch-on-unfinished, compared.

@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/pdf/2407.00044
   - https://arxiv.org/pdf/2408.11417
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -452,3 +452,4 @@ Open problems and pitfalls:
 - [[GPU-Resident Control Loops]] — Persistent kernels as never-ending serving and sensor loops that poll for input.
 - [[Rounding-Error Analysis for GPU Kernels]] — How split-K changes each dot product's error bound (it tightens it).
 - [[Merge Path Partitioning]] — The same equal-work split with fix-up, for irregular items found by binary search.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Persistent blocks and warps for independent problems of unknown cost: the tail when items are not tiles.

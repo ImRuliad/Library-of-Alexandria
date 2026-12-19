@@ -335,7 +335,7 @@ Before per-cell BDF was practical, GPU codes avoided its variable Newton loop:
 | **Explicit adaptive, bulk-sparse** | Run all cells for a few substeps, then only the unfinished ones once fewer than $10^4$ remain | Explicit stability limits; accepts some warp divergence in exchange for fewer launches; up to 6× on the chemistry routine over earlier GPU versions on H100 ([Carreon et al.](https://arxiv.org/html/2510.23993v2)) |
 | **SD-SEULEX** (extrapolated linearly implicit Euler) | Analytic sparse Jacobians from a pre-stored interpreter | 75–180× over one CPU core in reactor tests; 6.32–8.53× globally inside OpenFOAM with one GPU serving 8 CPU ranks ([Cai et al.](https://www.sciencedirect.com/science/article/abs/pii/S0016236125033538)) |
 
-The bulk-sparse idea is a lightweight form of the lane compaction discussed in [[Recursive and Adaptive Algorithms on GPUs]] and [[Work Stealing and Dynamic Load Balancing]].
+The bulk-sparse idea is a lightweight form of the lane compaction discussed in [[Recursive and Adaptive Algorithms on GPUs]] and [[Work Stealing and Dynamic Load Balancing]]; [[Persistent Work-Queue Kernels for Uneven Independent Problems]] compares it with persistent cell queues and lane refill.
 
 ### Worked Example - Lockstep vs Per-Cell on a Long-Tailed Batch
 
@@ -450,3 +450,4 @@ The bulk-sparse idea is a lightweight form of the lane compaction discussed in [
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-cell integrators with shared-memory Newton matrices for 50 to 200 species.
 - [[Chemical Kinetics Code Generation for GPUs]] — CEPTR, pyJac, KinetiX, ChemGen, Pyrometheus and KROME-X: generated rates and Jacobians, and their register and code-size limits.
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, cuSolverSp/Rf deprecation and the direct-vs-iterative choice for Newton matrices.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Persistent cell queues, lane refill and bulk-sparse relaunch, with a toy model of what each saves.

@@ -39,7 +39,7 @@ sources:
   - https://sciml.ai/news/2019/05/09/GPU
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -456,3 +456,4 @@ The per-instance continuous adjoint is the expensive corner. In torchode's CNF b
 - [[Batched Stiff Chemistry Integration on GPUs]] — Per-cell BDF vs lockstep CVODE in combustion and astrochemistry, layouts and batched solvers.
 - [[Discrete Adjoints and Gradient Replay for ODE Ensembles]] — Planned: replaying recorded meshes for exact gradients.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Warp- and block-per-instance stiff integrators with shared-memory Newton matrices.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Scheduling instances of uneven cost: refill, longest-first by a proxy, relaunch with compaction.

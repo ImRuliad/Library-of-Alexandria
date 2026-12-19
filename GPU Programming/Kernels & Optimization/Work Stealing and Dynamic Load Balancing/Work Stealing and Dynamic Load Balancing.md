@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -247,7 +247,7 @@ Line by line:
 - **Inner loop:** lanes split the chunk so global loads stay coalesced ([[Memory Coalescing]]).
 - **Host reset:** the counter must be zeroed before every launch, a cost the Triton CLC tutorial notes "may cancel the benefit for reasonably balanced workloads" ([Triton](https://triton-lang.org/main/getting-started/tutorials/gluon/cluster-launch-control.html)).
 
-Sorting the list by cost first turns this into LPT. FlashAttention-3's dynamic persistent scheduler is this pattern at tile granularity, with a producer thread claiming the next tile ([[Persistent Kernels and Stream-K]]).
+Sorting the list by cost first turns this into LPT; for batches of independent solver problems (chemistry cells, ODE instances, ray paths), where costs must be guessed from a proxy, see [[Persistent Work-Queue Kernels for Uneven Independent Problems]]. FlashAttention-3's dynamic persistent scheduler is this pattern at tile granularity, with a producer thread claiming the next tile ([[Persistent Kernels and Stream-K]]).
 
 ### Queues That Grow - Push, Pop and Termination
 
@@ -463,3 +463,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Recursive and Adaptive Algorithms on GPUs]] — Quicksort, tree builds, adaptive integration and AMR: the main sources of generated work.
 - [[Segmented Reductions and Sorts on GPUs]] — Binning and merge path applied to segmented reductions and sorts.
 - [[Merge Path Partitioning]] — Merge path and load-balancing search, the static schedule in depth.
+- [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Atomic counters, lane refill, proxy-ordered LPT and relaunch-on-unfinished for piles of independent problems.
