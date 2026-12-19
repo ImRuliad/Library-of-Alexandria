@@ -321,3 +321,4 @@ Open problems:
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: margins for thin shells and cloth.
 - [[Unit-Free Stiffness Ramps and Parameter Scaling in Physics Solvers]] — Planned: unit choices for solver parameters.
 - [[Batched Continuous Collision Detection on GPUs]] — Sweeps and time-of-impact stops for the fast bodies that margins miss.
+- [[Sweep and Prune Broad Phases on GPUs]] — Where inflated and swept intervals enter the broad phase.

@@ -51,7 +51,7 @@ sources:
   - https://github.com/nvidia/cccl
   - https://insidehpc.com/2022/03/omnisci-rebrands-as-heavy-ai/
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -491,3 +491,4 @@ Open problems:
 - [[Merge Path Partitioning]] — Diagonal search, two-level GPU partitioning and load-balancing search in depth.
 - [[Register Sorting Networks and Small Sorts]] — Bitonic and merge networks in registers over warp shuffles; the small-sort tier and top-k core.
 - [[Group-By Aggregation Kernels on GPUs]] — Hash, sort and partition group-by built on these tables and sorts.
+- [[Sweep and Prune Broad Phases on GPUs]] — A radix or segmented sort along one axis, then a count-scan-expand sweep, as a collision broad phase.

@@ -240,7 +240,7 @@ For cloth, soft bodies and IPC-style solvers, CCD runs between mesh primitives (
 
 | Part | What it does |
 |---|---|
-| Broad phase, "Sweep and Tiniest Queue" | Built on sweep and prune: pick the axis along which box centres vary most, sort along it, queue pairs that overlap on that axis, test the other two axes; blocks of 32 queries use shared memory, and queues are preallocated |
+| Broad phase, "Sweep and Tiniest Queue" | Built on [[Sweep and Prune Broad Phases on GPUs|sweep and prune]]: pick the axis along which box centres vary most, sort along it, queue pairs that overlap on that axis, test the other two axes; blocks of 32 queries use shared memory, and queues are preallocated |
 | Narrow phase, GPU Tight Inclusion | Interval-based root finding that parallelizes "over interval splits instead of queries"; intervals go through alternating input and output queues, appended with `atomicAdd`, with a mutex updating the global TOI |
 | Overflow | If the broad-phase output does not fit, split the boxes into two batches and restart; if the narrow-phase queue overflows, rerun "using half of the pairs" |
 | Safety | Both phases are conservative: false positives allowed, no misses; a minimum separation of 0.2 times the starting distance avoids zero TOI |
@@ -319,3 +319,4 @@ Open problems:
 - [[Ghost Collisions and Internal-Edge Handling]] — Planned: stops against corners a body would have passed.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The GPU mesh CCD pipeline: STQ broad phase, interval-split narrow phase, overflow reruns.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: primitive-level contact queries for thin shells.
+- [[Sweep and Prune Broad Phases on GPUs]] — Sort-along-one-axis broad phases, and why long swept intervals are the hard case.

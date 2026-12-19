@@ -424,3 +424,4 @@ Open problems:
 - [[Speculative Contacts and Contact Margins on GPUs]] — Points with positive separation, margins, and how they interact with matching.
 - [[Patch Friction and Friction Anchors]] — Planned: friction per manifold instead of per point.
 - [[Velocity-Predicted Contact Matching for Sliding Contacts]] — Planned: matching against where the old point would be now.
+- [[Sweep and Prune Broad Phases on GPUs]] — The broad phase that hands pairs to the narrow phase, and PhysX's incremental GPU SAP with found and lost pairs.

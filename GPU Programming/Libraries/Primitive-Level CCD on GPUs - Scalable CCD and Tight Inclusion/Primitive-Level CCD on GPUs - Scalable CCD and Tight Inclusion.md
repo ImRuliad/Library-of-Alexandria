@@ -166,7 +166,7 @@ Each part, from the paper ([arXiv 2112.06300](https://arxiv.org/pdf/2112.06300))
 
 ### Broad Phase - Sweep and Tiniest Queue
 
-Classic sweep and prune sorts boxes along one axis and, for each box $i$, walks forward through later boxes $j$ until box $j$ starts after box $i$ ends. On a GPU, a thread per box would walk a different number of steps, so a few boxes in crowded regions would stall their warps.
+Classic [[Sweep and Prune Broad Phases on GPUs|sweep and prune]] sorts boxes along one axis and, for each box $i$, walks forward through later boxes $j$ until box $j$ starts after box $i$ ends. On a GPU, a thread per box would walk a different number of steps, so a few boxes in crowded regions would stall their warps.
 
 STQ turns the walk into rounds ([paper](https://arxiv.org/pdf/2112.06300)):
 
@@ -351,4 +351,4 @@ Open problems:
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the BVHs that GPU IPC solvers use instead.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: discrete proximity queries for thin shells.
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres and RT-core CCD for robots.
-- [[Sweep and Prune Broad Phases on GPUs]] — Planned: axis choice, cursors and incremental re-sorts.
+- [[Sweep and Prune Broad Phases on GPUs]] — Axis choice, count-scan-expand sweeps, subdivision and incremental re-sorts.
