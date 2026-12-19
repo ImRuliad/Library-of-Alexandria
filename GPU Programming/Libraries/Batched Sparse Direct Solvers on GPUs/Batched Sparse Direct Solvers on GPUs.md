@@ -424,5 +424,7 @@ flowchart TD
 - [[Floating-Point Emulation on Tensor Cores]] — cuDSS 1.0's opt-in FP64 emulation.
 - [[ROCm and HIP]] — rocSOLVER's refactorization on AMD.
 - [[Task-Based Runtimes for Dense Linear Algebra]] — Tree-level scheduling in multifrontal solvers.
+- [[Sparse Direct Solvers on GPUs]] — Planned: single large factorizations, supernodal vs multifrontal on GPUs.
+- [[Block Tridiagonal Solvers on GPUs]] — Planned: BlockDSS and block cyclic reduction against cuDSS.
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — Planned: a fixed sparse schedule split across one block.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Planned: balancing systems that finish at different times.
