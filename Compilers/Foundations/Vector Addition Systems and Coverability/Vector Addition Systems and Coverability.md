@@ -131,7 +131,7 @@ Order configurations componentwise: $x \le y$ iff $x_i \le y_i$ for all $i$. Two
 1. **Monotonicity.** If $x \le y$ and $x \to x'$, then $y \to y + (x' - x) \ge x'$. Extra tokens never hurt: whatever a small configuration can do, a larger one can do too and stays larger.
 2. **Well-quasi-order.** $(\mathbb{N}^d, \le)$ is a **wqo**: every infinite sequence $x_1, x_2, \dots$ has $i < j$ with $x_i \le x_j$. This is **Dickson's lemma**. Equivalently, there are no infinite "bad" sequences and no infinite antichains.
 
-A transition system with a wqo and monotone steps is a **well-structured transition system** (WSTS). Petri nets (with Dickson's lemma) and lossy channel systems (with Higman's lemma on subwords) are the standard examples ([Abdulla, tutorial](https://user.it.uu.se/~parosha/tutorials/bsl10.pdf)).
+A transition system with a wqo and monotone steps is a **[[Well-Structured Transition Systems|well-structured transition system]]** (WSTS). Petri nets (with Dickson's lemma) and lossy channel systems (with Higman's lemma on subwords) are the standard examples ([Abdulla, tutorial](https://user.it.uu.se/~parosha/tutorials/bsl10.pdf)).
 
 ### Upward- and Downward-Closed Sets
 
@@ -384,6 +384,7 @@ Details worth knowing from each:
 
 *The finite-state Petri-net techniques this extends to infinite state, the fixpoint analyses it resembles, and the program analyses that produce counter systems.*
 
+- [[Well-Structured Transition Systems]]: the general wqo framework this note's algorithms are instances of, with lossy channels, broadcast protocols, reset nets and their much higher complexity.
 - [[Petri Net Structural Reductions and Invariants]]: the incidence matrix, state equation and place invariants that coverability tools use for pruning.
 - [[Partial Order Reduction]]: interleaving reduction for bounded systems; unbounded ones need the methods here.
 - [[Saturation and Decision Diagrams for State Spaces]] and [[Symbolic Model Checking]]: symbolic state-space methods for bounded nets.

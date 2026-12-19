@@ -393,3 +393,4 @@ Paviot-Adet, Poitrenaud, Renault and Thierry-Mieg split stutter-insensitivity in
 - [[Sea of Nodes]]: an IR whose control semantics is described as a token game like a Petri net.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] and [[MaxSAT Algorithms]]: other uses of SAT and SMT solvers as proof engines.
 - [[Formal Methods in Practice]]: explicit-state checking and state explosion in distributed protocols.
+- [[Well-Structured Transition Systems]]: Petri nets with resets and transfers, broadcast protocols and lossy channels, where coverability stays decidable through well-quasi-orders.
