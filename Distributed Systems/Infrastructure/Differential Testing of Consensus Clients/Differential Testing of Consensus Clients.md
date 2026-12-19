@@ -106,7 +106,7 @@ updated: 2026-12-19
 
 For most inputs nobody can write down the expected output by hand; that is the *oracle problem*. William McKeeman's 1998 *Digital Technical Journal* paper named the workaround: give the same input to several "similar applications" and treat a difference as a bug candidate ([Wikipedia](https://en.wikipedia.org/wiki/Differential_testing)). Compilers made it famous (Csmith, EMI; see [[Compiler Testing and Fuzzing]]), and GPU stacks use it the same way ([[Differential Testing and Fuzzing of GPU Compilers and Libraries]]).
 
-Ethereum has an unusual advantage: an **executable reference**. The consensus specs are markdown with Python code blocks that build into a runnable "pyspec", and every client must pass test vectors generated from it ([consensus-specs](https://ethereum.github.io/consensus-specs); [STEEL, Jun 2026](https://steel.ethereum.foundation/blog/2026-06-11_specs-as-models/)). So there are two kinds of comparison:
+Ethereum has an unusual advantage: an **executable reference** (see [[Executable Specifications as Test Oracles]]). The consensus specs are markdown with Python code blocks that build into a runnable "pyspec", and every client must pass test vectors generated from it ([consensus-specs](https://ethereum.github.io/consensus-specs); [STEEL, Jun 2026](https://steel.ethereum.foundation/blog/2026-06-11_specs-as-models/)). So there are two kinds of comparison:
 
 | Comparison | Oracle | Finds | Misses |
 |---|---|---|---|
@@ -371,6 +371,7 @@ A divergence is a lead, not a verdict. The usual triage order:
 - [[Byzantine Fault Tolerance]] — correlated failures and why diversity isn't independence.
 - [[Deterministic Simulation Testing]] — whole-system simulation, the Antithesis approach.
 - [[Fault Injection and Chaos Engineering]] — Attacknet-style faults and blast radius.
+- [[Executable Specifications as Test Oracles]] — how the pyspec and EELS are built, filled into vectors, and checked for coverage.
 - [[Formal Methods in Practice]] — executable specs, models and trace checking.
 - [[Mechanized Language Specifications]] — SpecTec, the DSL SpecTrum uses to make the consensus spec's validity conditions explicit (Compilers).
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — agents that generate hypotheses and triage findings.

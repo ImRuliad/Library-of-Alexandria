@@ -186,7 +186,7 @@ The lesson: write the spec before the code and fix mismatches immediately. Davis
 
 ### Full Proofs
 
-At the top of the spectrum, the code itself is proven. IronFleet combined TLA-style refinement with [[Loop Invariants and Hoare Logic|Hoare-logic]] verification to prove a Paxos library and sharded store correct, aiming to move distributed systems from "tested" to "correct" ([Microsoft Research](https://www.microsoft.com/en-us/research/publication/ironfleet-proving-practical-distributed-systems-correct/)). At AWS, Cedar's authorization engine is written in Dafny and checked against its Rust code by differential testing, Kani verified Firecracker's virtio security boundary, and HOL Light proved RSA optimizations on Graviton 2 correct, optimizations that improved throughput up to 94% ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)).
+At the top of the spectrum, the code itself is proven. IronFleet combined TLA-style refinement with [[Loop Invariants and Hoare Logic|Hoare-logic]] verification to prove a Paxos library and sharded store correct, aiming to move distributed systems from "tested" to "correct" ([Microsoft Research](https://www.microsoft.com/en-us/research/publication/ironfleet-proving-practical-distributed-systems-correct/)). At AWS, Cedar's authorization engine is written in Dafny and checked against its Rust code by differential testing (the team later moved the model to Lean; see [[Executable Specifications as Test Oracles]]), Kani verified Firecracker's virtio security boundary, and HOL Light proved RSA optimizations on Graviton 2 correct, optimizations that improved throughput up to 94% ([ACM Queue](https://queue.acm.org/detail.cfm?id=3712057)).
 
 ## ***Where It Is Now***
 
@@ -237,6 +237,7 @@ Open problems:
 ## Related Notes
 
 - [[Deterministic Simulation Testing]] — testing the code where formal methods check the design
+- [[Executable Specifications as Test Oracles]] — specs run as reference implementations to generate tests; TLA+ trace validation
 - [[Raft]] — etcd Raft and RedisRaft are SysMoBench targets
 - [[Paxos]] — IronFleet proved a Paxos library correct
 - [[Distributed Transactions]] — modeling Aurora's commit protocol saved half a round trip

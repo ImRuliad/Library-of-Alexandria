@@ -311,7 +311,7 @@ The last rung is mainnet itself. After Pectra's mainnet fork finalized on May 7,
 - [[Differential Testing of Consensus Clients]] — the input-level tests that run before and alongside devnets and shadow forks.
 - [[Non-Finality Resilience Testing]] — the Holesky 2025 incident and the non-finality devnets in detail.
 - [[Shadow Traffic and Differential Testing]] — (planned) the web-service cousin of a shadow fork: real requests through new code.
-- [[Executable Specifications as Test Oracles]] — (planned) the pyspec and EELS that generate the tests run before any devnet.
+- [[Executable Specifications as Test Oracles]] — the pyspec and EELS that generate the tests run before any devnet.
 - [[Fault Injection and Chaos Engineering]] — Attacknet-style faults on devnets.
 - [[Deterministic Simulation Testing]] — finding rare triggers that time on a testnet misses.
 - [[Change Risk and Deployment Analytics]] — measuring how risky a change is before it ships.
