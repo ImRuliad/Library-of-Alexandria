@@ -399,3 +399,4 @@ Open problems:
 - [[Lane-Capped Coloring and Round Packing]] — Rounds capped at $W$ items: bounds, wrap-around and repair under the cap.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — Physics solvers whose contact graphs change every step: keep, recolor or overflow.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — AVBD runs an incremental greedy recoloring of the body-contact graph every step.
+- [[GPU Rigid-Body Contact Manifolds and Persistence]] — New and broken contact lists, the input for local recoloring in physics.

@@ -292,7 +292,7 @@ $$
 - **Warm start.** $k_j^{(0)} = \max(\gamma k_j^{t}, k_{\text{start}})$ and $\lambda_j^{(0)} = \alpha\gamma\lambda_j^{t}$ with $\gamma = 0.99$. A resting contact starts each step with $0.95 \times 0.99 \approx 94\%$ of last step's force, and the first dual updates restore the rest (this note's arithmetic). With warm starting, the stiffness-ratio test reached the reference in a single iteration; $\gamma = 0$ "fails to accumulate tension".
 - **Why λ is scaled by α too.** Force used to correct old error should not carry into the next step, or the system gains energy over time.
 
-Warm starting needs per-contact identity across steps: the narrow phase must match this step's contact points to last step's so it can carry $\lambda$ and $k$, the same persistent-manifold machinery that sequential-impulse engines use for accumulated impulses ([Catto 2006](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf)).
+Warm starting needs per-contact identity across steps: the narrow phase must match this step's contact points to last step's so it can carry $\lambda$ and $k$, the same persistent-manifold machinery that sequential-impulse engines use for accumulated impulses ([Catto 2006](https://box2d.org/files/ErinCatto_SequentialImpulses_GDC2006.pdf); see [[GPU Rigid-Body Contact Manifolds and Persistence]]). In Newton 1.2 this is opt-in: `SolverVBD`'s `rigid_contact_history` defaults to `False` and needs `CollisionPipeline(contact_matching="latest")` to restore $\lambda$, $k$ and sticky anchors ([1.2 docs](https://newton-physics.github.io/newton/1.2.0/api/_generated/newton.solvers.SolverVBD.html)).
 
 ### Coloring a Contact Graph Every Step
 
@@ -417,4 +417,4 @@ Open problems:
 - [[GPU-Parallel Equitable and Balanced Coloring]] — Planned: balanced recoloring on the device.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: broad and narrow phase on the GPU.
 - [[Jacobi Solvers That Converge Like Gauss-Seidel]] — Planned: dropping the colors altogether.
-- [[GPU Rigid-Body Contact Manifolds and Persistence]] — Planned: matching contact points across steps for warm starting.
+- [[GPU Rigid-Body Contact Manifolds and Persistence]] — Matching contact points across steps so λ and k can be warm-started.
