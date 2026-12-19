@@ -36,7 +36,7 @@ sources:
   - https://github.com/swiftlang/swift/blob/main/docs/Generics/chapters/conformances.tex
   - https://forums.swift.org/t/the-requirement-machine-a-new-generics-implementation-based-on-term-rewriting/55601
 created: 2026-12-11
-updated: 2026-12-11
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -303,7 +303,7 @@ Compared with the old design ([significant changes](https://rustc-dev-guide.rust
 - **Nested goals are evaluated eagerly** inside the query instead of being handed back to a caller's worklist, and they are always iterated to a fixpoint.
 - **Alias equality is deferred.** Relating `<T as Iterator>::Item` to another type emits an `AliasRelate` goal that waits until the alias can be normalized, instead of normalizing eagerly. That is what fixes associated types under binders.
 - **Normalization is a function.** `NormalizesTo` goals compute *the* normalized type into a fresh inference variable rather than checking against an expected type.
-- **Diagnostics come from proof trees** built lazily on the error path, so the common, successful path doesn't pay for error bookkeeping. The guide still calls this "not yet fully fleshed out and somewhat hacky".
+- **Diagnostics come from proof trees** built lazily on the error path, so the common, successful path doesn't pay for error bookkeeping. The guide still calls this "not yet fully fleshed out and somewhat hacky". How the `BestObligation` walk picks the obligation to blame is covered in [[Type Error Localization]].
 
 ### Canonicalization
 
@@ -505,3 +505,4 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 - [[Datalog-Based Program Analysis]]: logic programming with guaranteed termination, used for analyses.
 - [[ML Module Systems and Abstract Types]]: explicit implementations instead of resolved ones.
 - [[Dependent and Refinement Types]]: when type-level computation becomes full proof search.
+- [[Type Error Localization]]: choosing which failed constraint or obligation to report.

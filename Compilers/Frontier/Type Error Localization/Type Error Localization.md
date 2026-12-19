@@ -231,7 +231,7 @@ None of these remove order bias; they move it to a place users usually find more
 | Unifier vertex | Report all clashing locations around a shared type variable instead of one |
 | First come, first blamed | Final tie-breaker: earliest constraint in list order |
 
-- **Result.** In the course logs, the application heuristic was the most decisive selector ([Hage and Heeren](https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf)). A later Utrecht master's thesis, [Type error diagnosis for OutsideIn(X) in Helium](https://studenttheses.uu.nl/handle/20.500.12932/32976), takes the approach toward OutsideIn(X), the constraint framework GHC's checker is built on (title only checked, not read).
+- **Result.** In the course logs, the application heuristic was the most decisive selector ([Hage and Heeren](https://cs.ou.nl/members/bastiaan/hh06heuristics.pdf)). A later Utrecht master's thesis, [Type error diagnosis for OutsideIn(X) in Helium](https://studenttheses.uu.nl/handle/20.500.12932/32976), takes the approach toward OutsideIn(X), the constraint framework GHC's checker is built on.
 
 ### Seminal: Edit the Program, Ask the Checker
 

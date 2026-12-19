@@ -78,7 +78,7 @@ updated: 2026-12-19
 - **Three ways to prove optimality.** *Linear SAT-UNSAT search* keeps finding cheaper models until "cost < best" is unsatisfiable. *Core-guided* search (Fu-Malik, msu3, OLL, RC2) raises a lower bound by relaxing one unsatisfiable core at a time. *Implicit hitting set* search (MaxHS) alternates a SAT solver that finds cores with an integer-programming solver that picks the cheapest set of soft clauses hitting all of them ([Bacchus and Järvisalo, AAAI-16 tutorial](https://www.cs.helsinki.fi/group/coreo/aaai16-tutorial/aaai16-maxsat-tutorial.pdf)).
 - **Weights need care.** Core-guided solvers split clause weights and work through *strata* of high weights first; when weights form a strict hierarchy (Boolean lexicographic optimization, BLO) the problem decomposes into a sequence of simpler ones ([Marques-Silva et al., AMAI 2011](https://www.mancoosi.org/papers/amai11.pdf); [Berg and Järvisalo, CP 2017](https://www.cs.helsinki.fi/u/jezberg/papers/CP2017_Berg_Jarvisalo.pdf)).
 - **When you can't wait.** Incomplete (anytime) solvers combine stochastic local search with SAT-based upper-bound search; in the 2024 MaxSAT Evaluation every anytime category was won by such hybrids ([MSE 2024 results talk](https://maxsat-evaluations.github.io/2024/mse24-talk.pdf)).
-- **Where compilers meet it.** Fault localization (BugAssist), minimum type-error sources (MaxSMT), [[SAT-Based Design Debugging]], and optimal package and dependency resolution are all MaxSAT or weighted MaxSAT problems.
+- **Where compilers meet it.** Fault localization (BugAssist), minimum type-error sources (MaxSMT, see [[Type Error Localization]]), [[SAT-Based Design Debugging]], and optimal package and dependency resolution are all MaxSAT or weighted MaxSAT problems.
 - **Late 2026.** The MaxSAT Evaluation ran its 20th edition with results at SAT 2026 (FLoC). Technion reports its new solver Aperture took first place in 4 of 6 anytime categories; Ruben Martins received the evaluation's Onion Core award for Open-WBO. Exact-track winners for 2026 were not confirmed for this note ([Technion](https://dds.technion.ac.il/news/outstanding-global-achievement-for-student-yam-slonimsky-at-maxsat-2026/); [FLoC awards](https://www.floc26.org/competitions/FLoC_Competition_Awards.pdf)).
 
 ---
@@ -465,7 +465,7 @@ Open problems and caveats:
 - [[SAT-Based Design Debugging]]: partial MaxSAT formulations for blaming gates, and why msu solvers did well on them.
 - [[Functional ECO and Patch Generation]]: the step after localization, where MaxSAT-chosen rectification points become patches.
 - [[Type Systems and Inference]]: constraint-based inference, whose failed constraint sets minimum type-error sources weigh with MaxSMT.
-- [[Type Error Localization]]: the MaxSMT, Bayesian and search-based approaches to blaming type errors (planned).
+- [[Type Error Localization]]: the MaxSMT, Bayesian and search-based approaches to blaming type errors.
 - [[Compiler Testing and Fuzzing]]: shrinking failing inputs, the input-side cousin of blame minimization; also how the MaxSAT Evaluation now fuzzes solvers.
 - [[Exact Logic Synthesis]]: another SAT-based optimization loop that tightens a bound until UNSAT.
 - [[Superoptimization]]: SAT/SMT search for the cheapest equivalent code, the same optimize-by-repeated-solving pattern.

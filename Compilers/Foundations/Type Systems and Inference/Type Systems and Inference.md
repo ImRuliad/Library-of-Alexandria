@@ -434,7 +434,7 @@ Each project's numbers come from its own benchmarks, measured at different times
 
 Open problems:
 
-- **Error messages.** Constraint solvers know *that* constraints conflict, not which one the programmer got wrong. Rust lists diagnostics as unfinished work for the new solver ([Rust Blog](https://blog.rust-lang.org/2026/08/21/enabling-next-solver-on-nightly/)); Swift's new pruning doesn't yet reach its diagnostic mode.
+- **Error messages.** Constraint solvers know *that* constraints conflict, not which one the programmer got wrong; [[Type Error Localization]] covers the research answers (slicing, MaxSMT minimum error sources, SHErrLoc, learned blame). Rust lists diagnostics as unfinished work for the new solver ([Rust Blog](https://blog.rust-lang.org/2026/08/21/enabling-next-solver-on-nightly/)); Swift's new pruning doesn't yet reach its diagnostic mode.
 - **Predictable performance.** Worst cases are exponential (HM, overloads, trait search), so compilers ship counters, depth limits and heuristics that make acceptance depend on implementation details.
 - **Incrementality.** Language servers re-check on every keystroke; ty and Pyrefly were designed around this, and TypeScript's parallel checker had to guarantee deterministic file partitioning.
 - **Soundness debt.** Rust still has known type-system unsoundness that the new solver is meant to unblock fixing; TypeScript and Python checkers trade soundness for adoption, and different Python checkers can disagree on the same code.
@@ -499,3 +499,4 @@ Open problems:
 - [[ML Module Systems and Abstract Types]] — The module layer on top of Hindley-Milner: signatures, abstract types, applicative and generative functors, F-ing modules.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — Type error localization as MaxSMT: minimum error sources, SHErrLoc, and the MUS/MCS duality behind them.
 - [[MaxSAT Algorithms]] — The weighted MaxSAT and MaxSMT solvers that compute minimum type-error sources.
+- [[Type Error Localization]] — Which constraint to blame when inference fails: W versus M, slicing, Helium, Seminal, MaxSMT, SHErrLoc, learned localizers, and how rustc, GHC and Swift choose.
