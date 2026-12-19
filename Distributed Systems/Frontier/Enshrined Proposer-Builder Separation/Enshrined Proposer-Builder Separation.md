@@ -412,4 +412,5 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Gossipsub and Its Successors]] — the gossip layer carrying bids, payloads and PTC votes.
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — protecting the proposer, who still picks the bid.
 - [[Accountability and BFT Forensics]] — slashing evidence; the PTC equivocation that ePBS leaves unpunished.
-- Planned: [[Restaking and Shared Security]], [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
+- [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
+- Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

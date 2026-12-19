@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/pdf/2305.02498
   - https://arxiv.org/pdf/2204.08670
 created: 2026-11-29
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -321,7 +321,7 @@ flowchart LR
 - **Ethereum** slashes double votes and surround votes under Casper FFG's rules, with penalties that scale with how much stake was slashed together; see [[Proof-of-Stake Consensus#Slashing: Turning Evidence Into Punishment|Proof-of-Stake Consensus]] for the numbers.
 - **Babylon (Bitcoin staking)** has no smart contracts to slash with, so it makes the evidence *be* the punishment. Validators sign with *extractable one-time signatures* (EOTS): a Schnorr variant where the nonce for each height is committed in advance. Signing two conflicting blocks at the same height reuses the nonce, and anyone can solve for the secret key from the two signatures. With the key exposed, anyone can complete a pre-signed Bitcoin slashing transaction that burns the stake ([Dong et al., arXiv 2408.01896](https://arxiv.org/pdf/2408.01896)).
 
-The timing constraint is the same everywhere: stake must stay locked longer than it takes evidence to surface and be included. That is why Ethereum caps exit churn and Cosmos ties evidence age to the unbonding period, and why [[Proof-of-Stake Consensus#Nothing at Stake, Long-Range Attacks and Weak Subjectivity|weak subjectivity]] exists for keys whose stake is already gone.
+The timing constraint is the same everywhere: stake must stay locked longer than it takes evidence to surface and be included. That is why Ethereum caps exit churn and Cosmos ties evidence age to the unbonding period, and why [[Proof-of-Stake Consensus#Nothing at Stake, Long-Range Attacks and Weak Subjectivity|weak subjectivity]] exists for keys whose stake is already gone. Restaking platforms make the same choice: EigenLayer keeps queued withdrawals slashable for about 14 days, and a Symbiotic vault guarantees a captured stake snapshot for one epoch ([[Restaking and Shared Security]]).
 
 ### Accountable Liveness
 
@@ -428,4 +428,5 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 - [[Merkle Tree Certificates]] — cosigners that refuse inconsistent log views, the split-view form of equivocation
 - [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
 - [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
+- [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

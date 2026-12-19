@@ -132,7 +132,7 @@ Drake's two slashing conditions for a preconfer ([Drake, Nov 2023](https://ethre
 - **Liveness fault:** the preconfer's slot was missed and the promised transaction wasn't included. The penalty is agreed between user and preconfer, priced from the chance of an accidental miss and the tip.
 - **Safety fault:** the slot was produced but conflicts with the promise. "Safety faults are fully slashable since honest preconfers should never trigger safety faults."
 
-Slashing needs collateral the preconfer can lose and evidence anyone can check, the same pattern as [[Accountability and BFT Forensics]]. Drake assumed EigenLayer-style restaking; the SoK warns that reusing stake across protocols risks cascading slashes and that dedicated collateral is safer ([SoK](https://arxiv.org/html/2510.02947)).
+Slashing needs collateral the preconfer can lose and evidence anyone can check, the same pattern as [[Accountability and BFT Forensics]]. Drake assumed EigenLayer-style [[Restaking and Shared Security|restaking]]; the SoK warns that reusing stake across protocols risks cascading slashes and that dedicated collateral is safer ([SoK](https://arxiv.org/html/2510.02947)).
 
 ## ***How We Got Here***
 
@@ -359,4 +359,5 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Proving Markets and Prover Incentives]] — Taiko's provers, the other half of a based rollup.
 - [[Succinct Light Clients]] — how a contract or wallet learns which beacon state to prove against.
 - [[Enshrined Proposer-Builder Separation]] — EIP-7732: builders build the payload in-protocol, which is why proposer preconfs need builders bound to them.
-- Planned: [[Restaking and Shared Security]], [[Synchronous Composability Across Rollups]], [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
+- [[Restaking and Shared Security]] — reusing stake as collateral, cascading slashes, and why the URC takes ETH only.
+- Planned: [[Synchronous Composability Across Rollups]], [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

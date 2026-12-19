@@ -397,7 +397,7 @@ The trend in both: give up some fault tolerance (20% instead of 33%) to finalize
 
 Open problems:
 
-- **Stake is not independence.** The $1/3$ bound assumes Byzantine stake is independent. Liquid-staking pools, exchanges, a dominant client or one cloud region can put more than a third of stake behind one failure mode; see the correlated-failure discussion in [[Byzantine Fault Tolerance]] and [[Zonal Isolation and Cell-Based Architecture]].
+- **Stake is not independence.** The $1/3$ bound assumes Byzantine stake is independent. Liquid-staking pools, exchanges, a dominant client or one cloud region can put more than a third of stake behind one failure mode; see the correlated-failure discussion in [[Byzantine Fault Tolerance]] and [[Zonal Isolation and Cell-Based Architecture]]. Restaking adds another: the same stake and operators back other services, so one service's slash or bug can reach the base layer ([[Restaking and Shared Security]]).
 - **Faster finality at scale.** Seconds-level finality with hundreds of thousands of validators needs both a one-round protocol and aggregation that keeps up; Ethereum's own target is around 2029 ([ethereum.org issue](https://github.com/ethereum/ethereum-org-website/issues/19895)).
 - **Accountability for liveness.** Slashing proves equivocation; it cannot prove censorship or withheld votes, which is why the inactivity leak penalizes absence statistically rather than by evidence.
 - **Weighted cryptography.** Threshold signatures, randomness and erasure-coded dissemination over stake are still approximated by weight reduction, with no algorithm guaranteed near-optimal in the worst case ([Zinovyev, DISC 2025](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.DISC.2025.43)).
@@ -456,6 +456,7 @@ Open problems:
 - [[Post-Quantum Signature Aggregation]] — replacing BLS votes with leanXMSS and STARK aggregation, or with fewer voters (pq-orbit).
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
+- [[Restaking and Shared Security]] — reusing the same stake for other services (EigenLayer, Symbiotic, Cosmos Interchain Security) and cascading slashes.
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
 - [[Validator Network Anonymity]] — hiding where a validator runs: attestation-subnet deanonymization, Dandelion, Tor-push, mixnets, sentry nodes and DVT.
