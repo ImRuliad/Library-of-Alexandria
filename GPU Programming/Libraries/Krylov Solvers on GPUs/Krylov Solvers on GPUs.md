@@ -473,6 +473,7 @@ Open problems:
 ---
 *Krylov solvers sit on top of sparse kernels and reductions, and next to the dense and mixed-precision solvers they complement.*
 
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — Kokkos Kernels batched CG and GMRES with several systems per team.
 - [[Sparse Linear Algebra on GPUs]] — SpMV, SpTRSV, cuSPARSE, cuDSS and AMGX: the kernels every iteration calls.
 - [[Algebraic Multigrid on GPUs]] — The preconditioner that keeps iteration counts flat on elliptic problems: setup, smoothers and coarse levels.
 - [[Incomplete Factorization Preconditioners on GPUs]] — ILU/IC on GPUs: level scheduling, multicoloring, ParILU/ParILUT, Jacobi and ISAI triangular solves.

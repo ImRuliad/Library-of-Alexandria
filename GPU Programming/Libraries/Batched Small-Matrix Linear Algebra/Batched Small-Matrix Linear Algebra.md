@@ -312,7 +312,7 @@ Which routine lives where is a historical accident worth knowing:
 | cuSOLVER | `potrfBatched`, `potrsBatched`, `gesvdjBatched`, `gesvdaStridedBatched`, `syevjBatched`, `XsyevBatched` | `potrsBatched` "only supports `nrhs == 1`" ([PyTorch PR](https://app.semanticdiff.com/gh/strisunshinewentingwang/pytorch/commit/bcdcf347cb0b2998dca866c1409bf0f0ca371550)); SVDJ batched is for $m, n \le 32$; SYEV batched arrived in CUDA 12.6 U2 ([NVIDIA, SC24](https://icl.utk.edu/bblas/sc24/files/2-sc24-batch-linear-algebra-bof-nvidia.pdf)); sparse `csrqrBatched` and the `cusolverRfBatch*` refactorization routines are deprecated ([cuSOLVER 13.5](https://docs.nvidia.com/cuda/cusolver/contents.html)) |
 | MAGMA | Fixed-size and vbatched LU, Cholesky, QR, triangular solves, band LU, Jacobi SVD, plus batched BLAS | The broadest set; runs on CUDA and ROCm ([MAGMA](https://icl.utk.edu/magma/)) |
 | rocSOLVER / hipSOLVER | `_batched` and `_strided_batched` forms of most LAPACK routines | Tuning constants such as panel switch sizes "also appl[y] to the corresponding batched and strided-batched routines"; small SYEVJ runs as a single kernel up to size 64 ([rocSOLVER 3.38](https://rocm.docs.amd.com/projects/rocSOLVER/en/latest/reference/tuning.html)); see [[ROCm and HIP]] |
-| Kokkos Kernels | KokkosBatched Serial, Team and TeamVector functors | Called *inside* a `parallel_for`; GETRF and GETRS are Serial only ([Kokkos Kernels](https://kokkos.org/kokkos-kernels/docs/API/batched/dense-index.html)) |
+| Kokkos Kernels | KokkosBatched Serial, Team and TeamVector functors | Called *inside* a `parallel_for`; GETRF and GETRS are Serial only ([Kokkos Kernels](https://kokkos.org/kokkos-kernels/docs/API/batched/dense-index.html), [[Kokkos Hierarchical Parallelism for Batched Solvers]]) |
 
 Frameworks hide the choice. PyTorch's batched `cholesky_solve`, for example, uses MAGMA when it is installed and falls back to `cusolverDn<T>potrsBatched` for single-right-hand-side batches when it is not ([PyTorch PR](https://app.semanticdiff.com/gh/strisunshinewentingwang/pytorch/commit/bcdcf347cb0b2998dca866c1409bf0f0ca371550)).
 
@@ -393,6 +393,7 @@ The performance page is a compact checklist for any batched kernel: launch enoug
 ---
 *Batched linear algebra borrows its kernels from GEMM and register-level tuning, and feeds sparse solvers, preconditioners and fused application kernels.*
 
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — KokkosBatched Serial, Team and TeamVector inside Kokkos team kernels.
 - [[Device-Side Math Libraries (MathDx)]] — cuSolverDx and cuBLASDx, for batched solves inside your own kernel.
 - [[Batched Eigenvalue and SVD Solvers on GPUs]] — Batched Jacobi eigensolvers and SVDs, the 32 limit and MAGMA's batch SVD.
 - [[cuBLAS and cuDNN]] — Batched, strided and grouped GEMM, and cuBLAS's batched LU and QR.

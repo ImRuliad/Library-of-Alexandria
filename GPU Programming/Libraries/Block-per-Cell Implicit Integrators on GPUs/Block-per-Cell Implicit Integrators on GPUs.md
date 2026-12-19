@@ -36,6 +36,7 @@ sources:
   - https://sundials.readthedocs.io/en/v7.8.0/cvode/Mathematics_link.html
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html
   - https://egusphere.copernicus.org/preprints/2026/egusphere-2026-2389/egusphere-2026-2389-manuscript-version7.pdf
+  - https://www.osti.gov/servlets/purl/2224192
 created: 2026-12-18
 updated: 2026-12-19
 ---
@@ -72,7 +73,7 @@ updated: 2026-12-19
 - **The gap it fills.** One thread per cell works when a cell's state fits in registers; host-driven lockstep batches work for any size but every cell in a batch follows the stiffest one. In between, roughly 50 to 200 species, a dense FP64 Newton matrix is 23 KB to 320 KB: far too big for a thread, small enough for one block's 227 KB of shared memory on Hopper ([[Batched Stiff Chemistry Integration on GPUs]], [Compute Capabilities](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html)).
 - **Old idea, mixed record.** Stone and Davis found a per-block integrator peaked near $10^3$ independent problems while per-thread won from about $10^4$; Sewerin and Rigopoulos's 2015 per-block Radau5 handled mechanisms "of up to about 200 species without losing occupancy" but was at best slower than a 16-thread CPU on the hardware of the day ([Curtis et al.](https://ar5iv.labs.arxiv.org/html/1607.03884), [Sewerin & Rigopoulos](https://spiral.imperial.ac.uk/handle/10044/1/18757)).
 - **The linear-solver half is now standard.** Ginkgo's batched iterative solvers map "one batch entry to one thread block", run the whole solve in one kernel, keep the matrix in global memory and put the most-used vectors in shared memory; they are in SUNDIALS since v7.5.0 ([Kashi et al.](https://hpcg.icl.utk.edu/files/publications/2022/icl-utk-1608-2022.pdf), [release notes](https://groups.google.com/g/sundials-users/c/p2GYVlDuOBk)). An atmospheric-chemistry BiCG with one cell per block ran 35× a single CPU core and beat 40 MPI ranks ([Guzman et al.](https://arxiv.org/html/2405.17363v1)).
-- **The full integrator exists in Kokkos.** Sandia's Tines and TChem run a team-parallel Newton solver and TrBDF2 integrator per problem, with Kokkos team size and vector length becoming the CUDA block's x and y dimensions; on an H100 a 16 × 32 block was best ([Tines](https://github.com/sandialabs/tines), [TChem-atm](https://gmd.copernicus.org/articles/19/1281/2026/gmd-19-1281-2026.pdf)).
+- **The full integrator exists in Kokkos.** Sandia's Tines and TChem run a team-parallel Newton solver and TrBDF2 integrator per problem, with each Kokkos team becoming one CUDA block (vector lanes on `threadIdx.x`, team threads on `threadIdx.y`); on an H100 a team of 16 threads with vector length 32 was best ([Tines](https://github.com/sandialabs/tines), [TChem-atm](https://gmd.copernicus.org/articles/19/1281/2026/gmd-19-1281-2026.pdf), [Gayatri et al.](https://www.osti.gov/servlets/purl/2224192), [[Kokkos Hierarchical Parallelism for Batched Solvers]]).
 - **The arithmetic that decides it.** On an H100 SM, a 54-equation FP64 cell needs about 29 KB of shared memory, so 7 cells (14 warps, 22% occupancy) fit; a 112-equation cell fits only 2. Between barriers each thread does only about 15 flops of a 54 × 54 LU, so latency, not arithmetic, sets the speed (worked below).
 
 ## ***The Problem***
@@ -286,7 +287,7 @@ For small $m$, a whole block per cell wastes threads (the $m = 20$ row above use
 
 Sandia's Tines provides batch parallelism over many samples and "Kokkos nested team-level parallelism to solve a single instance of the problem", including "A team-parallel Newton solver" and an L-stable TrBDF2 integrator in which "each sample can adjust its own time step size" ([Tines](https://github.com/sandialabs/tines)). Jacobians are forward differences by default or analytic through Sacado automatic differentiation ([Tines](https://github.com/sandialabs/tines)).
 
-On GPUs, "the Kokkos team size and vector size are cast as the x and y dimension of each CUDA block", so a team is a block. TChem-atm v2.0.0 found a team size of 16 and vector length of 32 best on an H100 and 64 × 16 on an MI250X, with the best H100 setting "within a factor of 2 faster than the Kokkos:AUTO configuration"; right-hand-side evaluation at $10^6$ particles ran 2.3× (H100) and 5× (MI250X) faster than an EPYC 7763 node ([TChem-atm](https://gmd.copernicus.org/articles/19/1281/2026/gmd-19-1281-2026.pdf), [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]]). The paper reports no shared-memory layout for the Newton matrix and lists "improved memory layout" as future work.
+On GPUs a team is a block. TChem-atm describes the team size and vector size as "cast as the x and y dimension of each CUDA block", but in the Kokkos backend itself vector lanes are `threadIdx.x` and team threads `threadIdx.y` ([Gayatri et al.](https://www.osti.gov/servlets/purl/2224192)), so a team of 16 with vector length 32 is a 512-thread block of 16 full warps ([[Kokkos Hierarchical Parallelism for Batched Solvers]]). TChem-atm v2.0.0 found a team size of 16 and vector length of 32 best on an H100 and team 64 × vector 16 on an MI250X (CVODE-GMRES, 1,000 particles), with the best H100 setting "within a factor of 2 faster than the Kokkos:AUTO configuration"; right-hand-side evaluation at $10^6$ particles ran 2.3× (H100) and 5× (MI250X) faster than an EPYC 7763 node ([TChem-atm](https://gmd.copernicus.org/articles/19/1281/2026/gmd-19-1281-2026.pdf), [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]]). The paper reports no shared-memory layout for the Newton matrix and lists "improved memory layout" as future work.
 
 ### Scheduling Uneven Cells
 
@@ -351,6 +352,7 @@ Stone and Davis's crossover is the same effect seen from the other side: with fe
 ---
 *The chemistry and ODE notes give the context; the hardware notes explain the budget this design lives inside.*
 
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — Team size, vector length and scratch levels for team-per-cell solvers.
 - [[Batched Stiff Chemistry Integration on GPUs]] — Lockstep CVODE vs per-thread BDF for reacting flows; this note fills its middle-size gap.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Joint, lockstep and per-thread batching for any ODE.
 - [[Batched Small-Matrix Linear Algebra]] — Per-thread, per-block and blocked batched factorizations.

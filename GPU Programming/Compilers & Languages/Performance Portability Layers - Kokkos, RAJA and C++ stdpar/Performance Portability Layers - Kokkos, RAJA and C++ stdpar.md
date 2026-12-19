@@ -54,7 +54,7 @@ sources:
   - https://sc25.supercomputing.org/proceedings/posters/poster_files/post124s2-file2.pdf
   - https://arxiv.org/pdf/2610.41313
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -293,7 +293,7 @@ Change one CMake option (`-DKokkos_ENABLE_HIP=ON` instead of CUDA) and the same 
 
 ### Kokkos Hierarchical Parallelism and Scratch
 
-`TeamPolicy` launches a league of teams, each with a fixed number of threads; on CUDA and HIP a team is a thread block. Inside, `TeamThreadRange` splits work over a team's threads and `ThreadVectorRange` over vector lanes (on GPUs, a slice of a warp). Teams get **scratch memory**: level 0 is the GPU's shared memory ([[Shared Memory and Bank Conflicts]]) and level 1 is a slower, larger per-team buffer. Kokkos 5.2 allowed CUDA level-0 requests above 48 kB and raised the level-1 maximum from 20 MB to 80 MB per team ([changelog](https://raw.githubusercontent.com/kokkos/kokkos/develop/CHANGELOG.md)).
+`TeamPolicy` launches a league of teams, each with a fixed number of threads; on CUDA and HIP a team is a thread block. Inside, `TeamThreadRange` splits work over a team's threads and `ThreadVectorRange` over vector lanes (on GPUs, a slice of a warp). On CUDA and HIP, team threads are `threadIdx.y` and vector lanes `threadIdx.x`; for batched solvers built this way see [[Kokkos Hierarchical Parallelism for Batched Solvers]]. Teams get **scratch memory**: level 0 is the GPU's shared memory ([[Shared Memory and Bank Conflicts]]) and level 1 is a slower, larger per-team buffer. Kokkos 5.2 allowed CUDA level-0 requests above 48 kB and raised the level-1 maximum from 20 MB to 80 MB per team ([changelog](https://raw.githubusercontent.com/kokkos/kokkos/develop/CHANGELOG.md)).
 
 `MDRangePolicy` tiles a 2-D to 6-D index space; 5.1 "overhauled MDRangePolicy implementations" for GPU performance ([OLCF briefing](https://www.olcf.ornl.gov/?p=49361466)) and 5.3 enlarged the reduction grid for it on CUDA and HIP. `Kokkos::Experimental::Graph` builds a DAG of kernels that the CUDA and HIP backends launch as a native graph ([[CUDA Graphs]]); 5.0 changed graphs to submit on the default execution space when none is given.
 
@@ -485,6 +485,7 @@ Open problems:
 
 *The native models these layers sit on, the memory systems that decide how well they run, and the kernels where portable code still struggles.*
 
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — TeamPolicy, scratch levels and KokkosBatched applied to batched solvers.
 - [[OpenMP Target Offload and Zero-Copy]] — The directive-based alternative, with the same copy-vs-zero-copy question.
 - [[OpenMP Compilation]] — How Clang and GCC lower offload regions, a backend for Kokkos and RAJA on CPUs.
 - [[ROCm and HIP]] — The AMD backend, XNACK and target IDs that hipstdpar depends on.

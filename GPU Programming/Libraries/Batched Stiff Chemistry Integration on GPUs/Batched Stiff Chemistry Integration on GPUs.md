@@ -418,6 +418,7 @@ The bulk-sparse idea is a lightweight form of the lane compaction discussed in [
 ---
 *The general batching models live in the ODE note; the linear algebra, divergence and determinism notes explain the costs each design pays.*
 
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — How TChem and Tines map cells to Kokkos teams, and the H100 and MI250X tuning.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Joint vs lockstep vs per-thread batching for any ODE, including stiff Rosenbrock kernels.
 - [[Batched Small-Matrix Linear Algebra]] — MAGMA and cuBLAS batched LU behind the lockstep design.
 - [[Sparse Linear Algebra on GPUs]] — Sparse formats and direct solvers for chemistry Jacobians.

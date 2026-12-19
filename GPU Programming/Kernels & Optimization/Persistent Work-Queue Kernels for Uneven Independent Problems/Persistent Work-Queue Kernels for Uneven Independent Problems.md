@@ -405,7 +405,7 @@ flowchart TD
 - [[Chemical Kinetics Code Generation for GPUs]] — What runs inside each cell.
 - [[Level-Scheduled Sparse LU Inside One Thread Block]] — The per-cell linear solve whose tables a persistent block keeps.
 - [[Masked and Early-Exit Batched Solvers]] — Library-level per-system stopping (planned).
-- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — Team mappings for batched solvers (planned).
+- [[Kokkos Hierarchical Parallelism for Batched Solvers]] — Team mappings for batched solvers.
 - [[Warp Divergence and Warp-Level Primitives]] — Lockstep lanes, ballots and warp-aggregated atomics.
 - [[Forward Progress and Inter-Block Synchronization]] — Why independent problems avoid the deadlock risk.
 - [[CUDA Graphs]] — WHILE nodes for device-side relaunch loops.
