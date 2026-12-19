@@ -129,7 +129,7 @@ In proof of work, each block on top costs energy, so depth measures attack cost.
 
 ### Proposer Boost and the Synchrony Bound
 
-[[Proof-of-Stake Consensus|LMD-GHOST]] adds a temporary *proposer boost* to a timely block: 40% of one slot's committee weight. It was 70% in the first implementation (Nov 2021), cut to 33% in May 2022 and raised to 40% a few days later after an off-by-one fix; too high makes ex-post reorgs easy, too low makes ex-ante reorgs and balancing attacks easy ([eth2book](https://eth2book.info/latest/part3/forkchoice/phase0/)). A confirmation rule has to assume the next proposer's boost might be thrown behind a rival, so the boost appears in the threshold.
+[[Proof-of-Stake Consensus|LMD-GHOST]] adds a temporary *proposer boost* to a timely block: 40% of one slot's committee weight. It was 70% in the first implementation (Nov 2021), cut to 33% in May 2022 and raised to 40% a few days later after an off-by-one fix; too high makes ex-post reorgs easy, too low makes ex-ante reorgs and balancing attacks easy ([eth2book](https://eth2book.info/latest/part3/forkchoice/phase0/)). A confirmation rule has to assume the next proposer's boost might be thrown behind a rival, so the boost appears in the threshold. The attacks behind the boost and its honest-reorg use are in [[Proposer Boost and Reorg Attacks]].
 
 Timing: attesters vote 4 seconds into a 12-second slot. If those votes reach every honest node by the end of the slot, the network delay is under 8 seconds; that is FCR's synchrony assumption ([EF research page](https://consensus.ethereum.foundation/themes/fast-confirmation)).
 
@@ -351,6 +351,7 @@ No rollup, exchange or Circle product was found to have adopted it. Circle's 202
 - [[Failure Models]] — synchrony, partial synchrony and what each assumption buys.
 - [[CAP and PACELC]] — the availability-versus-safety split behind ebb-and-flow protocols.
 - [[Accountability and BFT Forensics]] — why finality violations are slashable and fast confirmations are not.
+- [[Proposer Boost and Reorg Attacks]] — the 40% boost in the threshold, and the reorgs it prevents and enables.
 - [[Enshrined Proposer-Builder Separation]] — Gloas, payload bids and the two-slot slowdown.
 - [[Based Preconfirmations and Proposer Lookahead]] — sub-slot promises from proposers, a different kind of fast confirmation.
 - [[Intent-Based Interop and Solvers]] — solvers pricing reorg risk on deposits.

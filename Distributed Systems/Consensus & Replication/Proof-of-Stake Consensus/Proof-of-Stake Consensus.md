@@ -292,7 +292,7 @@ $$
 
 **Timing:** slot = 12 s, epoch = 32 slots = 6.4 min. Finalizing takes two epochs, 12.8 minutes in-protocol, pipelined so a checkpoint can finalize every 6.4 minutes ([eth2book](https://eth2book.info/latest/part2/consensus/casper_ffg)); ethereum.org quotes "about 15 minutes" end to end ([ethereum.org](https://ethereum.org/roadmap/single-slot-finality/)).
 
-**Plausible liveness:** with at least two thirds of stake honest, a new block can always be finalized without anyone being slashed, whatever happened before ([Gasper, Theorem 6.1](https://arxiv.org/pdf/2003.03052)). The fork choice has weaker guarantees: the ebb-and-flow paper showed a *balancing attack* in which an adversary controlling message delays keeps honest validators split between two branches so neither reaches two thirds, halting finality ([Neu, Tas, Tse](https://arxiv.org/pdf/2009.04987)).
+**Plausible liveness:** with at least two thirds of stake honest, a new block can always be finalized without anyone being slashed, whatever happened before ([Gasper, Theorem 6.1](https://arxiv.org/pdf/2003.03052)). The fork choice has weaker guarantees: the ebb-and-flow paper showed a *balancing attack* in which an adversary controlling message delays keeps honest validators split between two branches so neither reaches two thirds, halting finality ([Neu, Tas, Tse](https://arxiv.org/pdf/2009.04987)). Ethereum's patch for this and for cheap withholding reorgs is proposer boost; see [[Proposer Boost and Reorg Attacks]].
 
 ### Committees: Not Everyone Votes on Everything
 
@@ -465,3 +465,4 @@ Open problems:
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's ePBS: builders as a staked role, the Payload Timeliness Committee and full/empty fork choice.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
 - [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.
+- [[Proposer Boost and Reorg Attacks]] — ex-ante and ex-post reorgs, why the boost is 40%, honest reorgs of late blocks and timing games.

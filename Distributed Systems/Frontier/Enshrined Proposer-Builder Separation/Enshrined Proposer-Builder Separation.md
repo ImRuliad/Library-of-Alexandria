@@ -406,6 +406,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 *Where ePBS sits: the consensus it changes, the ordering market it reshapes, the data it makes room for, and the preconfirmations it complicates.*
 
 - [[Proof-of-Stake Consensus]] — slots, attestations, LMD-GHOST and Glamsterdam's place on the roadmap.
+- [[Proposer Boost and Reorg Attacks]] — the 3 s attestation deadline, boost withheld after proposer equivocation, and honest reorgs under Gloas.
 - [[Fair Ordering]] — MEV, why block order is worth money, and FOCIL inclusion lists, the censorship half ePBS leaves out.
 - [[Based Preconfirmations and Proposer Lookahead]] — why proposer preconfs break once builders build in-protocol.
 - [[Data Availability Sampling]] — the blob scaling that the longer propagation window unlocks.

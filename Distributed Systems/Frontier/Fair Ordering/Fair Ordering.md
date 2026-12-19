@@ -394,3 +394,4 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Synchronous Composability Across Rollups]]: one builder ordering L1 and several rollups at once, and the cross-domain MEV that creates.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
 - [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.
+- [[Proposer Boost and Reorg Attacks]]: timing games, where proposers delay blocks to capture more MEV, and the honest reorgs that limit them.
