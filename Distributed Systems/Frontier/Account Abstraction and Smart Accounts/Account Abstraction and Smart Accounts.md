@@ -85,7 +85,7 @@ updated: 2026-12-19
 
 - **The distributed-systems problem:** a node that admits a transaction to its mempool is betting it will pay. If validity depends on arbitrary code and shared state, one cheap state change can invalidate thousands of pending transactions after every node has spent CPU simulating them (ERC-7562's "mass invalidation attack"). Every design here is an answer to that.
 - **ERC-4337** (Final; created 2021) does it without a fork: users send **UserOperations** to an alternative mempool, **bundlers** pack them into ordinary transactions to a singleton **EntryPoint** contract, which runs a validation loop and then an execution loop. **ERC-7562** restricts what validation code may touch and adds stake plus reputation so bundlers can throttle and ban misbehaving factories and paymasters.
-- **EIP-7702** (live since Pectra, May 7, 2025) lets an existing key-controlled account point its code at a contract. It brought smart-account features to existing addresses, and also a new phishing primitive: one study counted 69.88% of 6.9 million delegations through February 2026 as going to "sweeper" contracts ([Li et al.](https://arxiv.org/pdf/2610.41153)).
+- **EIP-7702** (live since Pectra, May 7, 2025) lets an existing key-controlled account point its code at a contract. It brought smart-account features to existing addresses, and also a new phishing primitive: one study counted 69.88% of 6.68 million valid mainnet delegations (May 2025 to March 2026) as going to "sweeper" contracts ([Li et al.](https://arxiv.org/pdf/2610.41153)); see [[EIP-7702 Delegation Phishing and Wallet Defenses]].
 - **Native AA** moves the pipeline into the protocol. EIP-7701 was withdrawn as "Superseded by EIP-8141"; **EIP-8141 Frame Transactions** (type `0x06`, up to 64 frames, a new `APPROVE` opcode) is scheduled for the Hegotá fork and is its headliner.
 - **As of December 19, 2026:** ERC-4337 counts about 1.22 billion UserOperations and about 62.9 million accounts by mid-2026, with roughly 90 to 99% of monthly volume gas-sponsored ([ZeroDev, Aug 2026](https://www.zerodev.app/blogs/erc-4337-final-not-finished)); Hegotá is "In planning", with the EF favouring Q1 2027 and ethereum.org's status box saying Q2 2027 ([ethereum.org](https://ethereum.org/roadmap/hegota/)); Base's competing EIP-8130 means wallets may face two native formats.
 
@@ -282,7 +282,7 @@ EIP-7702 adds transaction type `0x04` with an **authorization list**; each tuple
 - **No initcode.** Delegation sets code but not storage, so an account's setup call can be front-run unless it verifies the EOA's signature; and re-delegating to a different contract can collide with old storage, which is why the EIP suggests ERC-7201 namespaced storage.
 - **ERC-4337 integration.** A UserOp can carry an `eip7702Auth` tuple and mark `initCode` with the factory value `0x7702`; the bundler puts the tuple in a type-4 transaction ([ERC-4337](https://eips.ethereum.org/EIPS/eip-4337)).
 
-**The phishing record.** One signature now hands over "unconditional and persistent execution control over the account", and ERC-4337 lets an attacker trigger the delegated code remotely and repeatedly ([Qi et al., Dec 2025](https://arxiv.org/html/2512.12174)). Li et al. measured May 1, 2025 to March 1, 2026: 6,922,781 delegations, of which 4,668,209 (69.88%) went to sweeper contracts that forward any incoming ETH to an attacker; 607,694 accounts delegated to sweepers. Yet the measured haul was small: 20,443 attack transactions from 508 sweepers against 5,745 victims netted 122.98 ETH, against 48.14 ETH spent on delegation fees ([Li et al.](https://arxiv.org/pdf/2610.41153)). That pattern fits sweepers being pointed mostly at keys that were already compromised, waiting for anyone to send them ETH (my reading, not the paper's claim).
+**The phishing record.** One signature now hands over "unconditional and persistent execution control over the account", and ERC-4337 lets an attacker trigger the delegated code remotely and repeatedly ([Qi et al., Dec 2025](https://arxiv.org/html/2512.12174)). Li et al. measured May 1, 2025 to March 1, 2026: 6,922,781 delegations detected, 6,680,498 of them valid, of which 4,668,209 (69.88% of valid) went to sweeper contracts that forward any incoming ETH to an attacker; 607,694 accounts delegated to sweepers. Yet the measured haul was small: 20,443 attack transactions from 508 sweepers against 5,745 victims netted 122.98 ETH, against 48.14 ETH spent on delegation fees ([Li et al.](https://arxiv.org/pdf/2610.41153)). The paper names leaked private keys as the primary vector: sweepers are pointed mostly at keys that were already compromised, waiting for anyone to send them ETH. The attack, its economics and the wallet-side defences are in [[EIP-7702 Delegation Phishing and Wallet Defenses]].
 
 ### Native Account Abstraction, EIP-7701 to EIP-8141
 
@@ -358,7 +358,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 - **Validation vs reality.** Bundlers simulate, then submit; a staked entity can detect simulation and act differently on chain, so ERC-7562 needs whole-bundle simulation and reputation as a backstop. This is the classic time-of-check vs time-of-use gap, bounded rather than closed.
 - **Sponsorship is a trust and DoS surface.** Paymasters that settle after execution can be drained; ERC-20 paymasters need prices and atomic token transfers (an EIP-8141 thread asks for "atomic frame groups" for this). With 90%+ of volume sponsored, the paymaster set is effectively an admission gate.
 - **Concentration.** A permissionless bundler market with a shared mempool exists, but production traffic sits with few operators and chains. Whether bundler-run liquidity providers concentrate cross-chain fills is an open EIL question too.
-- **7702's persistent key and persistent delegation.** Users can't retire the old key, and a single malicious signature persists until revoked; chain-ID-0 authorizations spread it across chains. Wallet UIs, not the protocol, carry the defence.
+- **7702's persistent key and persistent delegation.** Users can't retire the old key, and a single malicious signature persists until revoked; chain-ID-0 authorizations spread it across chains. Wallet UIs, not the protocol, carry the defence ([[EIP-7702 Delegation Phishing and Wallet Defenses]]).
 - **Fragmentation.** Four live or planned formats (ERC-4337 versions, 7702, 8141, 8130) mean wallets and bundlers support several validation paths. shemnon warned in March 2026 that 8141 is becoming a "kitchen sink" EIP.
 - **Atomicity across chains.** One signature can authorize N chains, but inclusion is per chain. Cross-chain atomic execution needs [[Synchronous Composability Across Rollups]] or an escrow design like [[Intent-Based Interop and Solvers|intents]].
 - **Post-quantum migration** is the long-term reason for native AA: frames let an account change its signature scheme without a new address, but hash-based signatures are large and slow to verify, which presses directly on `MAX_VERIFY_GAS` (see [[Post-Quantum Signature Aggregation]]).
@@ -389,7 +389,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 
 **Security and measurement**
 - [OtterSec, ERC-4337 paymasters: better UX, hidden risks](https://osec.io/blog/paymasters-evm) (Dec 2, 2025)
-- [Qi, Wang, Chen, Li and Zhu, EIP-7702 Phishing Attack](https://arxiv.org/html/2512.12174) (Dec 2025)
+- [Qi, Wang, Li, Zhu and Chen, EIP-7702 Phishing Attack](https://arxiv.org/html/2512.12174) (Dec 2025)
 - [Li et al., Who Swept My ETH? EIP-7702-Based Ether Redirection Attacks](https://arxiv.org/pdf/2610.41153) (data May 2025 to Mar 2026)
 - [ZeroDev, ERC-4337: Final, Not Finished](https://www.zerodev.app/blogs/erc-4337-final-not-finished) (Aug 12, 2026; BundleBear data)
 - [Dune, Wallet Report v2](https://dune.com/blog/wallet-report-v2) (2025)
@@ -404,6 +404,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 
 - [[Intent-Based Interop and Solvers]] — EIL's vouchers and CrossChainPaymaster run on ERC-4337 accounts.
 - [[Synchronous Composability Across Rollups]] — uses EIP-7702 delegation for L2-to-L1 calls; the atomic alternative to multichain signatures.
+- [[EIP-7702 Delegation Phishing and Wallet Defenses]] — sweeper contracts, chain-ID-0 replay, the revocation race and wallet-side defences.
 - [[Database Admission Control]] — bounding work before you know a request will pay, the problem ERC-7562 solves for mempools.
 - [[Rate Limiting]] — throttling and banning by observed behaviour, as the reputation system does.
 - [[Gossip and Membership]] and [[Gossipsub and Its Successors]] — how the shared mempool spreads operations.
