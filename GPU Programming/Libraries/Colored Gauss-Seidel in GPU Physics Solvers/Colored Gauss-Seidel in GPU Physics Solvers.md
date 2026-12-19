@@ -403,3 +403,4 @@ Open problems:
 - [[Jacobi Solvers That Converge Like Gauss-Seidel]] — Planned: JGS2, A-Jacobi and Anderson acceleration for GPU elastodynamics.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH refit, offset geometric contact and collision buffers.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Matching contacts across steps so a sweep can start from last step's forces.
+- [[Batched Continuous Collision Detection on GPUs]] — Time-of-impact sweeps on the GPU, the CCD step in the VBD loop above.

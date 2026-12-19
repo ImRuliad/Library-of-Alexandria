@@ -435,3 +435,4 @@ Open problems:
 - [[Desynchronizing vmapped While-Loops]] — Compiler rewrites of lockstep loops (planned).
 - [[Batched Interior-Point Methods on GPUs]] — Batched KKT solves with per-instance convergence.
 - [[GPU Power-Flow Solvers]] — Batched Newton-Raphson on power grids; gpusim2grid's fixed iteration count.
+- [[Batched Continuous Collision Detection on GPUs]] — Time-of-impact root finders, another batched loop with uneven iteration counts.

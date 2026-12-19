@@ -284,7 +284,7 @@ The 27x line is why the Newton default is worth checking for scenes of many smal
 
 Open problems:
 
-- **A GPU sweep that batches.** A parallel conservative-advancement or TOI stage for the few fast bodies, run after the main solve, is the obvious missing piece; none of the engines checked documents one on GPU (this note's observation).
+- **A GPU sweep that batches.** A parallel conservative-advancement or TOI stage for the few fast bodies, run after the main solve, is the obvious missing piece; none of the engines checked documents one on GPU (this note's observation). [[Batched Continuous Collision Detection on GPUs]] sketches how Box2D v3's fast-body stage maps to warps.
 - **Ghost detection.** A speculative contact whose closest feature would not be hit could be dropped by a short sweep of the two features, at the cost of more narrow-phase work.
 - **Buffer sizing.** Speed-scaled margins make the contact count depend on how fast things move, so a quiet scene sized for its buffers can overflow when something is thrown.
 - **Consistent units.** Box2D scales its distances by `b2_lengthUnitsPerMeter`; Newton's 0.1 m default and PhysX's metric-scaled 0.02 are absolute lengths, so scenes in other units need retuning. See [[Unit-Free Stiffness Ramps and Parameter Scaling in Physics Solvers]] for the same problem with stiffness.
@@ -320,4 +320,4 @@ Open problems:
 - [[Patch Friction and Friction Anchors]] — Planned: friction per manifold instead of per point.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: margins for thin shells and cloth.
 - [[Unit-Free Stiffness Ramps and Parameter Scaling in Physics Solvers]] — Planned: unit choices for solver parameters.
-- [[Batched Continuous Collision Detection on GPUs]] — Planned: sweeps and conservative advancement for the few fast bodies.
+- [[Batched Continuous Collision Detection on GPUs]] — Sweeps and time-of-impact stops for the fast bodies that margins miss.

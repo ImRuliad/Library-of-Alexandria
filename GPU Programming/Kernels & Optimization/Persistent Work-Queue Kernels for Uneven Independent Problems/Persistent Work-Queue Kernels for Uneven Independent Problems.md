@@ -415,3 +415,4 @@ flowchart TD
 - [[Recursive and Adaptive Algorithms on GPUs]] — Frontier compaction, the same pattern for generated work.
 - [[Memory Coalescing]] — What refill and index maps cost.
 - [[Deterministic and Batch-Invariant Kernels]] — When dynamic assignment changes results and when it does not.
+- [[Batched Continuous Collision Detection on GPUs]] — Per-body time-of-impact queries, a small uneven batch that suits a work queue.
