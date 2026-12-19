@@ -150,7 +150,7 @@ $$
 |---|---|---|---|
 | **Soft confirmation** | The rollup's sequencer | Milliseconds (Flashblocks: 200 ms) | The sequencer changing its mind |
 | **Confirmed / finalized ordering** | The shared sequencer's or confirmation layer's BFT quorum | Seconds, sub-second in 2026 | A safety failure of that quorum (more than a third faulty) |
-| **Settled** | Ethereum, after the batch is posted and finalized (and, for optimistic rollups, the challenge window) | ~15 minutes to days | Ethereum itself |
+| **Settled** | Ethereum, after the batch is posted and finalized (and, for optimistic rollups, the [[Optimistic Oracles and Challenge Windows#Rollup Fault Proofs, the Same Pattern With Days\|challenge window]]) | ~15 minutes to days | Ethereum itself |
 
 The middle row is the product a shared sequencer actually sells. Arbitrum's blog describes Espresso giving chains "confirmations in ~5 seconds" against Ethereum's "up to 15 minutes or more" ([Arbitrum blog, Jul 2025](https://blog.arbitrum.io/how-espresso-powers-arbitrum-chains/)). For how preconfirmations fill the first row on based rollups, see [[Based Preconfirmations and Proposer Lookahead]].
 
@@ -427,4 +427,5 @@ $$
 - [[Restaking and Shared Security]] — another way rollups and services share one validator set.
 - [[Confidential Computing]] — the TEE batch poster's trust base.
 - [[Intent-Based Interop and Solvers]] — cross-rollup transfers without shared ordering: solvers front funds and settle later.
+- [[Optimistic Oracles and Challenge Windows]] — fault-proof windows (OP Stack, BoLD) and ETHBEAT's 5-day Stage 1 minimum.
 - Planned: [[Cross-Chain Bridge Security]].

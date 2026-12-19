@@ -292,7 +292,7 @@ A **vault** holds one collateral token (any ERC-20). A **network** is the servic
 |---|---|
 | Delegator | From most to least shared: **FullRestake** (the same stake counts across multiple networks and operators), **NetworkRestake** (stake shared across networks, split among operators by shares), **OperatorSpecific** (one operator, several networks), **OperatorNetworkSpecific** (one operator, one network: no restaking) ([vault docs](https://docs.symbiotic.fi/core-modules/vaults); [DeepWiki on symbioticfi/core](https://deepwiki.com/symbioticfi/core/1.2-system-components)) |
 | Slasher | None; **instant** (request executes in one step); **veto** (request, then a veto window, then execution) |
-| Resolver | Per network, one or none: a committee or a dispute system such as UMA, Kleros or reality.eth that can cancel a slash. A resolver that does nothing counts as approving ([resolver docs](https://docs.symbiotic.fi/core-modules/resolvers)) |
+| Resolver | Per network, one or none: a committee or a dispute system such as UMA (see [[Optimistic Oracles and Challenge Windows\|optimistic oracles]]), Kleros or reality.eth that can cancel a slash. A resolver that does nothing counts as approving ([resolver docs](https://docs.symbiotic.fi/core-modules/resolvers)) |
 | Burner | Burns, redistributes, sends to a treasury or insurance pool |
 
 The epoch is the guarantee. A network captures an operator's stake at time $t$; that amount stays slashable until $t$ plus one epoch. Withdrawals take between one and two epochs, and withdrawn funds stay slashable until the following epoch ends. A slash cannot exceed what remains of the captured amount after earlier slashes against the same snapshot, and "Across restaking Networks, one Network's slash can reduce what remains for the others" ([vault docs](https://docs.symbiotic.fi/core-modules/vaults); [slasher docs](https://docs.symbiotic.fi/modules/vault/slasher)). That last sentence is the cascade risk, kept but bounded: a vault that chooses restaking delegation accepts it.
@@ -432,4 +432,5 @@ Open problems:
 - [[Data Availability Sampling]] — the job EigenDA, the first restaked service, does.
 - [[Zonal Isolation and Cell-Based Architecture]] — the same isolation-versus-efficiency trade-off in infrastructure: shared capacity is cheap until one failure spreads.
 - [[Intent-Based Interop and Solvers]] — solver bonds (CoW) and EIL's per-network L1 stake, and Across's UMA-arbitrated bundles.
+- [[Optimistic Oracles and Challenge Windows]] — UMA's bonded proposals and token-holder vote, one of the resolvers a Symbiotic network can pick.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]], [[Liquid Staking and Stake Concentration]], [[Subjective Slashing and Dispute Resolution]].

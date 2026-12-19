@@ -237,7 +237,7 @@ The point of resource locks is the original ERC-7683's weakness: its interface "
 
 | Approach | How the origin learns of the fill | Latency to repay solver | Who you trust | Example |
 |---|---|---|---|---|
-| **Optimistic claim** | A proposer posts a batch of fills; anyone can dispute within a window | The window (about 1 to 2 hours) | At least one honest watcher plus the dispute oracle | Across with UMA |
+| **Optimistic claim** | A proposer posts a batch of fills; anyone can dispute within a window | The window (about 1 to 2 hours) | At least one honest watcher plus the dispute oracle (see [[Optimistic Oracles and Challenge Windows]]) | Across with UMA |
 | **Message oracle** | A cross-chain messaging protocol relays "fill payload valid" | Seconds to minutes, per the oracle | The messaging protocol's validators or proofs | OIF with Hyperlane; LI.FI with Polymer, Wormhole, CCIP, Axelar |
 | **Settlement chain** | An oracle attests deposit and fill to a dedicated chain where balances accrue | Real-time accrual, batched withdrawal | The oracle and the settlement chain's operators | Relay |
 | **Voucher (atomic swap)** | No proof: one signature both claims on A and releases on B | About one block per chain | Disputes go to L1; reorgs remain | EIL |
@@ -251,10 +251,10 @@ Across is the clearest working example of the optimistic row ([Across docs](http
 - **SpokePools** on each chain take deposits. "Relayers give out short-term token loans to Users in exchange for fees."
 - **The HubPool**, "a single liquidity pool on Ethereum Mainnet", holds LP capital and executes repayments.
 - **The dataworker** (run by Risk Labs) scans all SpokePools "Periodically (e.g., every hour)" and builds a **root bundle**: block ranges per chain plus Merkle roots for pool rebalancing, relayer refunds and slow relays. Each bundle starts at the previous one's end block plus one.
-- **Optimistic acceptance.** The bundle is posted to the HubPool with a bond; "A short challenge window opens (typically one hour for Across)"; undisputed bundles are "optimistically considered valid". Only a dispute goes to UMA, which "penalizes incorrect assertions by slashing the proposer's bond" after a token-holder vote (the DVM). Across's 2023 post said disputes were rare, "only five raised over a quarterly period".
+- **Optimistic acceptance.** The bundle is posted to the HubPool with a bond; "A short challenge window opens (typically one hour for Across)"; undisputed bundles are "optimistically considered valid". Only a dispute goes to UMA, which "penalizes incorrect assertions by slashing the proposer's bond" after a token-holder vote (the DVM; see [[Optimistic Oracles and Challenge Windows#The DVM Vote|the DVM vote]]). Across's 2023 post said disputes were rare, "only five raised over a quarterly period".
 - **Repayment anywhere.** "Relayers have the option to request repayment on any chain", because the LP pool absorbs the imbalance; pools are later rebalanced through canonical bridges.
 
-The challenge window is stated differently by source: 120 minutes in Across's 2023 post, "typically one hour" in UMA's 2025 case study, and the February 2026 paper measured Across refunds at a median of more than two hours, describing a "2-hour fraud-proof window" ([Augusto et al.](https://arxiv.org/pdf/2602.17805)). Repayment includes waiting for the next hourly bundle as well as the window, which likely explains why measured delays exceed either figure (my reading).
+The challenge window is stated differently by source: 120 minutes in Across's 2023 post, "typically one hour" in UMA's 2025 case study, and the February 2026 paper measured Across refunds at a median of more than two hours, describing a "2-hour fraud-proof window" ([Augusto et al.](https://arxiv.org/pdf/2602.17805)). Repayment includes waiting for the next hourly bundle as well as the window, which likely explains why measured delays exceed either figure (my reading). Across's own forum shows the window moving from 120 to 90 to 60 minutes; how it was chosen, and what it costs relayers in float, is in [[Optimistic Oracles and Challenge Windows#Across, Hourly Root Bundles|Optimistic Oracles and Challenge Windows]].
 
 The amortization is the point: one bundle repays many fills, so the destination-side cost per transfer stays small. The cost is that relayers carry every fill for the whole repayment delay.
 
@@ -416,6 +416,7 @@ where $p_{\text{reorg}}(k)$ is the chance a deposit $k$ blocks deep disappears a
 *The synchronous alternative and the sequencing notes beside this one, the transaction and idempotency theory underneath, and the market-structure notes that explain why solvers concentrate.*
 
 - [[Synchronous Composability Across Rollups]] — the other path: one transaction across chains, at the cost of realtime proving.
+- [[Optimistic Oracles and Challenge Windows]] — UMA's oracle and DVM behind Across's bundles, and how challenge windows are sized.
 - [[Account Abstraction and Smart Accounts]] — ERC-4337 UserOps, paymasters and EIP-7702, which EIL is built on.
 - [[Shared Sequencers]] — coordinated inclusion across rollups, which intents avoid needing.
 - [[Distributed Transactions]] — atomic commit, and why intents settle for escrow plus optimistic checks instead.
