@@ -313,7 +313,7 @@ Status: the CCS 2026 version of the Walrus paper (arXiv v4) no longer describes 
 
 ### Committees Instead of Sampling
 
-Not every availability layer samples. EigenDA V2 Reed-Solomon codes each blob into 8,192 chunks, any 1,024 of which rebuild it; operators download their chunks, check them against a KZG commitment, and sign; a blob is confirmed once operators holding 55% of stake (the default) have signed, and chunks are kept for two weeks ([Eigen Labs, Sep 2025](https://www.eigenlabs.org/blog/eigenda-v2-core-architecture/)). That is a committee attestation: a client trusts that enough stake is honest, rather than checking for itself. Celestia's Fibre (mainnet since October 2026) works the same way: users send ZODA-encoded pieces to validators and post their signatures, and the blob is recoverable from any one third of honest validators ([Celestia blog](https://blog.celestia.org/introducing-fibre-1tb-s-of-blockspace/)). The difference from DAS is who can verify. With DAS, a node outside the committee gets its own probabilistic guarantee.
+Not every availability layer samples. EigenDA V2 Reed-Solomon codes each blob into 8,192 chunks, any 1,024 of which rebuild it; operators download their chunks, check them against a KZG commitment, and sign; a blob is confirmed once operators holding 55% of stake (the default) have signed, and chunks are kept for two weeks ([Eigen Labs, Sep 2025](https://www.eigenlabs.org/blog/eigenda-v2-core-architecture/)). That is a committee attestation: a client trusts that enough stake is honest, rather than checking for itself. That stake is restaked through EigenLayer (see [[Restaking and Shared Security]]). Celestia's Fibre (mainnet since October 2026) works the same way: users send ZODA-encoded pieces to validators and post their signatures, and the blob is recoverable from any one third of honest validators ([Celestia blog](https://blog.celestia.org/introducing-fibre-1tb-s-of-blockspace/)). The difference from DAS is who can verify. With DAS, a node outside the committee gets its own probabilistic guarantee.
 
 ### The Designs Side by Side
 
@@ -412,4 +412,5 @@ Open problems:
 - [[Durability Modeling]] — How storage systems turn redundancy and repair into a durability number, the non-adversarial counterpart of availability sampling.
 - [[Succinct Light Clients]]: how a light client learns which header is final, the question that comes before sampling its data.
 - [[Enshrined Proposer-Builder Separation]]: ePBS moves blob propagation off the attestation deadline, the change blob increases wait on.
+- [[Restaking and Shared Security]]: where EigenDA's operator stake comes from, and what happens when that stake also backs other services.
 - Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]].
