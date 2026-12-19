@@ -388,6 +388,7 @@ Details worth knowing from each:
 - [[Partial Order Reduction]]: interleaving reduction for bounded systems; unbounded ones need the methods here.
 - [[Saturation and Decision Diagrams for State Spaces]] and [[Symbolic Model Checking]]: symbolic state-space methods for bounded nets.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation and IC3, which IIC adapts to well-structured systems.
+- [[Hardware Model Checking with IC3 and k-Induction]] (planned): IC3/PDR on finite-state hardware, the original setting of IIC's algorithm.
 - [[Net Unfoldings and Event Structures]] (planned): concurrency-aware exploration of bounded nets.
 - [[Symmetry Reduction]] (planned): the finite-state cousin of counter abstraction, which also forgets thread identities.
 - [[LTL Model Checking and Büchi Automata]] (planned): liveness, which for VASS needs reachability-level machinery.
