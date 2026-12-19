@@ -261,7 +261,7 @@ Petri nets move a fixed number of tokens. Three extensions move or destroy **all
 
 The lesson is that **a zero test is fatal, but a reset is not**. A reset forgets how many tokens there were without asking, and forgetting is monotone. A zero test (as in Minsky machines) asks, and a bigger state would answer differently, so compatibility breaks.
 
-Broadcast protocols are the bridge to parameterised verification: a protocol for $n$ identical processes, checked for every $n$ at once, is a single WSTS after counter abstraction (see [[Parameterized Verification and Counter Abstraction]] (planned)). The generalised Karp-Miller procedure does **not** terminate on transfer nets and broadcast protocols ([Blondin et al.](https://arxiv.org/pdf/1710.07258)), which is one reason backward algorithms dominate there.
+Broadcast protocols are the bridge to parameterised verification: a protocol for $n$ identical processes, checked for every $n$ at once, is a single WSTS after counter abstraction (see [[Parameterized Verification and Counter Abstraction]]). The generalised Karp-Miller procedure does **not** terminate on transfer nets and broadcast protocols ([Blondin et al.](https://arxiv.org/pdf/1710.07258)), which is one reason backward algorithms dominate there.
 
 ### Forward Analysis with Ideals: Completions and Clovers
 
@@ -433,7 +433,7 @@ flowchart TD
 
 - [[Vector Addition Systems and Coverability]]: the Petri-net instance, with Dickson's lemma, Karp-Miller, backward minimal bases and tight bounds.
 - [[Petri Net Structural Reductions and Invariants]]: linear-algebra pruning for (mostly bounded) Petri nets.
-- [[Parameterized Verification and Counter Abstraction]] (planned): broadcast protocols and threshold automata for any number of processes.
+- [[Parameterized Verification and Counter Abstraction]]: broadcast protocols and threshold automata for any number of processes.
 - [[Symbolic Model Checking]] and [[Saturation and Decision Diagrams for State Spaces]]: finite-state fixpoints that WSTS generalise.
 - [[Craig Interpolation in Synthesis and Verification]]: IC3, which has an adaptation to well-structured systems.
 - [[LTL Model Checking and Büchi Automata]] (planned): liveness, which WSTS theory mostly cannot decide.

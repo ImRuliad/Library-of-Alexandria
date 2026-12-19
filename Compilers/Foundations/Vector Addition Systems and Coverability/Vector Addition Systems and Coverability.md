@@ -86,7 +86,7 @@ updated: 2026-12-19
 
 Picture a server that spawns a new worker thread per request. Each worker runs the same code with finitely many local states (idle, waiting for the lock, in the critical section). Explicit-state model checking, even with [[Partial Order Reduction]], needs a fixed number of threads; [[Symbolic Model Checking]] and [[Saturation and Decision Diagrams for State Spaces]] need a finite state space. With unbounded spawning there is neither.
 
-The fix is **counter abstraction**: forget which thread is which and keep one counter per local state, plus the shared state. "Thread moves from idle to critical when the lock is free" becomes "subtract 1 from `idle` and `lock`, add 1 to `crit`". The result is a VASS, and the property "no two threads in the critical section" becomes "no reachable configuration has `crit` $\ge 2$". That is coverability, because it asks about every configuration **above** a threshold, not about one exact vector.
+The fix is **counter abstraction** (the wider story, with cutoffs and threshold automata, is in [[Parameterized Verification and Counter Abstraction]]): forget which thread is which and keep one counter per local state, plus the shared state. "Thread moves from idle to critical when the lock is free" becomes "subtract 1 from `idle` and `lock`, add 1 to `crit`". The result is a VASS, and the property "no two threads in the critical section" becomes "no reachable configuration has `crit` $\ge 2$". That is coverability, because it asks about every configuration **above** a threshold, not about one exact vector.
 
 The same move appears for message passing (count messages of each kind in each mailbox and forget their order) and for asynchronous programs (count pending tasks of each kind). It is how D'Osualdo, Kochems and Ong verify Erlang ([arXiv 1303.2201](https://arxiv.org/pdf/1303.2201)) and how Ganty and Majumdar decide safety of asynchronous programs ([TOPLAS](https://arxiv.org/pdf/1011.0551)).
 
@@ -391,6 +391,7 @@ Details worth knowing from each:
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation and IC3, which IIC adapts to well-structured systems.
 - [[Hardware Model Checking with IC3 and k-Induction]] (planned): IC3/PDR on finite-state hardware, the original setting of IIC's algorithm.
 - [[Net Unfoldings and Event Structures]] (planned): concurrency-aware exploration of bounded nets.
+- [[Parameterized Verification and Counter Abstraction]]: the wider problem of verifying any number of processes, with cutoffs, truncated counters and threshold automata.
 - [[Symmetry Reduction]] (planned): the finite-state cousin of counter abstraction, which also forgets thread identities.
 - [[LTL Model Checking and Büchi Automata]] (planned): liveness, which for VASS needs reachability-level machinery.
 - [[Dataflow Analysis]] and [[Abstract Interpretation]]: fixpoints, widening, and why wqo-based iteration terminates without it.

@@ -413,4 +413,5 @@ Two trends stand out. Research CFA has moved from inventing new hierarchies to *
 - [[Call Graph Construction]] — The object-oriented side of the same problem: CHA, RTA, VTA, and recall studies of real tools.
 - [[Reflection in Static Analysis]] — Reflection, `eval` and string-named members, the dynamic features that break CFA soundness.
 - [[Vector Addition Systems and Coverability]] — Soter builds a counter system for Erlang from a 0-CFA-like analysis, then checks safety by coverability.
+- [[Parameterized Verification and Counter Abstraction]] — Soter in the wider setting of verifying programs with any number of processes.
 - [[Environment Machines]] — The CEK and CESK machines that abstracting abstract machines starts from, and where they come from.
