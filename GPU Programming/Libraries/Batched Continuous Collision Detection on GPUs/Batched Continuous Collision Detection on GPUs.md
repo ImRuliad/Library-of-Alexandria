@@ -228,7 +228,7 @@ The candidate list for each body comes from a swept bound: the union of the star
 
 The TOI loop is the part that diverges: per the worked example, a grazing or rotating hit can take seven times as many iterations as a head-on one. Batched-solver techniques from other vault notes apply directly (this note's mapping):
 
-- **Bracketed root finding instead of plain CA.** Box2D's secant and bisection mix bounds the work at 50 root iterations per axis instead of letting CA crawl ([distance.c](https://docs.rs/crate/box2d_sys/0.2.1/source/box2d/src/distance.c)).
+- **Bracketed root finding instead of plain CA.** Box2D's mix of false position (commented "Secant rule" in the code, though it uses the bracket ends) and bisection bounds the work at 50 root iterations per axis instead of letting CA crawl ([distance.c](https://docs.rs/crate/box2d_sys/0.2.1/source/box2d/src/distance.c)); see [[Bracketed TOI Root Finders on GPUs]].
 - **Iteration caps with a safe answer.** Box2D's TOI reports a failed state at 20 outer iterations; a batched version can stop at the current lower bound, which is always safe to move to, and leave the rest to the next step's contacts ([[Masked and Early-Exit Batched Solvers]]).
 - **Work queues for the tail.** Put (body, candidate) pairs in a queue and let warps pull new pairs as lanes finish, as in [[Persistent Work-Queue Kernels for Uneven Independent Problems]], then reduce TOIs per body with an atomic minimum on the float bits ([[CUDA Memory Model and Atomics]]).
 - **Regroup the stragglers.** After a few iterations, compact the unfinished queries into full warps ([[Lane Compaction Inside a Persistent Block]]) or hand the last few to a slower, simpler path ([[Thin-Tail Handoff in Batched Solvers]]).
@@ -306,6 +306,7 @@ Open problems:
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — The main solve this stage runs after.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Another solver that relies on contacts, not sweeps.
 - [[Warp Divergence and Warp-Level Primitives]] — Why grazing hits slow a whole warp, and warp-wide minimums.
+- [[Bracketed TOI Root Finders on GPUs]] — The root finder inside each TOI query, caps and best-TOI sharing.
 - [[Masked and Early-Exit Batched Solvers]] — Iteration caps and finished lanes in batched loops.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Pulling (body, candidate) pairs from a queue.
 - [[Parallel Reduction and Scan]] — Compacting the fast-body list.
