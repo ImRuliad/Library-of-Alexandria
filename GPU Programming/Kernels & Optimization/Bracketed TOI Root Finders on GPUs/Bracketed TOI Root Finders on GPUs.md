@@ -337,3 +337,4 @@ Open problems:
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres instead of root finding.
 - [[Lane Compaction Inside a Persistent Block]] — Planned: regrouping unfinished queries.
 - [[Thin-Tail Handoff in Batched Solvers]] — Planned: handing the last slow queries to another path.
+- [[Collision-Free Line Searches in GPU IPC]] — Where TOI bounds cap every Newton step in IPC.

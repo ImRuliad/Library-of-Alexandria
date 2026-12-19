@@ -129,7 +129,7 @@ Scalable CCD chooses $d$ per query from the starting distance $d_0$ between the 
 
 - **Cubic solvers on early GPUs (about 2011).** Collision-Streams (Tang, Manocha, Lin and Tong) split each triangle pair into up to 15 elementary tests (6 vertex-face, 9 edge-edge), culled them with feature bounding volumes and "non-penetration filters", and solved the cubics with Newton iteration; it took "4.4ms and 10ms per frame" on a funnel scene on a GTX 480 and GTX 285 ([Collision-Streams](https://gamma.cs.unc.edu/CSTREAMS/i3d.pdf)). Fast, but built on the cubic method whose spurious-root filtering the 2021 benchmark found hard to get right.
 - **2021, Tight Inclusion.** Wang, Ferguson, Schneider, Jiang, Attene and Panozzo released a large benchmark and the inclusion-based method, published in ACM Transactions on Graphics 40(5), article 188; "Our conservative CCD never misses collisions", with "an explicit trade-off between runtime efficiency and the number of false positives reported" ([project page](https://continuous-collision-detection.github.io/tight_inclusion); [dataset](https://archive.nyu.edu/handle/2451/61518)).
-- **2021, ACCD.** Codimensional IPC introduced additive CCD, conservative advancement on primitives with a step shrink of $s = 0.1$, which is simple and fast ([arXiv 2012.04457](https://arxiv.org/abs/2012.04457)); see [[Batched Continuous Collision Detection on GPUs]].
+- **2021, ACCD.** Codimensional IPC introduced additive CCD, conservative advancement on primitives that stops once a pair's gap falls to $s = 0.1$ of its starting value, which is simple and fast ([arXiv 2012.04457](https://arxiv.org/abs/2012.04457)); see [[Batched Continuous Collision Detection on GPUs]].
 - **Dec 2021, Scalable CCD on arXiv.** The first version was titled "Scalable and Conservative Continuous Collision Detection for GPU" ([v2](https://arxiv.org/html/2112.06300v2)); later versions became "Time of Impact Dataset for Continuous Collision Detection and a Scalable Conservative Algorithm", adding an exact-TOI benchmark and testing 13 algorithms ([arXiv 2112.06300](https://arxiv.org/abs/2112.06300)).
 - **2023 to 2026, GPU IPC solvers.** GIPC adopted ACCD as "a numerically stable scheme" that "improves efficiency in our parallel implementation on the GPU", with a BVH that "follows Karras [2012]" ([GIPC](https://arxiv.org/pdf/2308.09400)); StiffGIPC and AGIPC followed, the latter with "a stack-less BVH traversal" ([AGIPC](https://arxiv.org/pdf/2605.04773)).
 - **June 2025 to Aug 2026.** Scalable CCD reached arXiv v5 (June 6, 2025); its project page still lists it "In submission" and was last updated Aug 5, 2026 ([project page](https://continuous-collision-detection.github.io/scalable_ccd)).
@@ -276,7 +276,7 @@ Scalable CCD was tested inside IPC in PolyFEM (numbers from the paper's Table 2,
 | Five cubes | 34.3 s | 5.88 s | 4.78x (36.0 s to 7.52 s) |
 | Mat twist | 7.92 s | 2.60 s | 1.08x |
 
-The text gives the same two runs as "4.5×" and "only 8%" faster, slightly different from its table. For the mat twist, the elastic solve dominates, which matches the authors' limitation that for dense meshes "the speedup provided when using our method becomes less prominent".
+How the bound is computed, reused and folded into termination on the GPU is in [[Collision-Free Line Searches in GPU IPC]]. The text gives the same two runs as "4.5×" and "only 8%" faster, slightly different from its table. For the mat twist, the elastic solve dominates, which matches the authors' limitation that for dense meshes "the speedup provided when using our method becomes less prominent".
 
 CCD-only speedups over BVH plus CPU parallel Tight Inclusion, per benchmark scene ([paper](https://arxiv.org/pdf/2112.06300)):
 
@@ -352,3 +352,4 @@ Open problems:
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: discrete proximity queries for thin shells.
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres and RT-core CCD for robots.
 - [[Sweep and Prune Broad Phases on GPUs]] — Axis choice, count-scan-expand sweeps, subdivision and incremental re-sorts.
+- [[Collision-Free Line Searches in GPU IPC]] — How the per-pair TOI becomes IPC's global step bound, and what it costs.
