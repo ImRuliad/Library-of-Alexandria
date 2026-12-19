@@ -309,7 +309,7 @@ $$
 \mathrm{Img}(S)(\vec{x}') = \exists \vec{x}.\; S(\vec{x}) \wedge T(\vec{x}, \vec{x}')
 $$
 
-then rename $\vec{x}'$ back to $\vec{x}$ ([[Symbolic Model Checking]] covers partitioned relations, quantification scheduling, frontiers and saturation). Reachability iterates $R_0 = I$, $R_{i+1} = R_i \vee \mathrm{Img}(R_i)$ until $R_{i+1} = R_i$, which is a pointer comparison. In plain English: start from the initial states, keep adding every state one step away, stop when nothing new appears. Burch et al. built CTL model checking, LTL satisfiability, observational equivalence and $\omega$-automata language containment on this machinery ([LICS 1990](https://lics.siglog.org/1990/BurchClarkeMcMillan-Symbolicmodelchecki.html)). Bryant's survey reports systems "with over $10^{20}$ states" analyzed this way ([1992](https://apps.dtic.mil/sti/tr/pdf/ADA253822.pdf)).
+then rename $\vec{x}'$ back to $\vec{x}$ ([[Symbolic Model Checking]] covers partitioned relations, quantification scheduling and frontiers; [[Saturation and Decision Diagrams for State Spaces]] covers saturation). Reachability iterates $R_0 = I$, $R_{i+1} = R_i \vee \mathrm{Img}(R_i)$ until $R_{i+1} = R_i$, which is a pointer comparison. In plain English: start from the initial states, keep adding every state one step away, stop when nothing new appears. Burch et al. built CTL model checking, LTL satisfiability, observational equivalence and $\omega$-automata language containment on this machinery ([LICS 1990](https://lics.siglog.org/1990/BurchClarkeMcMillan-Symbolicmodelchecki.html)). Bryant's survey reports systems "with over $10^{20}$ states" analyzed this way ([1992](https://apps.dtic.mil/sti/tr/pdf/ADA253822.pdf)).
 
 In synthesis the same survey lists equivalence checking of combinational and sequential circuits, design-error correction, test generation and **don't-care computation**. The vault's [[Don't-Cares and Boolean Relations]] note tells how global BDD don't-cares became windowed SAT, and [[Logic Equivalence Checking]] how BDD sweeping gave way to SAT sweeping on [[Logic Synthesis with And-Inverter Graphs|AIGs]]. On the verification side, [[Craig Interpolation in Synthesis and Verification]] covers interpolation-based model checking, which over-approximates images instead of computing them exactly as BDD reachability does.
 
@@ -355,7 +355,7 @@ Laurent and Nguyễn's SSTT library takes another route: **binary decision trees
 | Complement-edge BDD | negation bit on edges | general-purpose packages | Brace et al. 1990; OxiDD BCDD |
 | ZDD | delete node when high = 0 | sparse set families, path enumeration | Minato 1993 |
 | MTBDD | leaves hold values, not just 0/1 | functions with non-Boolean results | Sylvan, OxiDD |
-| LDD (list DD) | multi-valued, list-shaped levels | symbolic model checking of integer vectors | Sylvan |
+| LDD (list DD) | multi-valued, list-shaped levels | symbolic model checking of integer vectors ([[Saturation and Decision Diagrams for State Spaces]]) | Sylvan |
 | Lazy BDD | extra unexpanded-union branch | set-theoretic types (CDuce, Elixir) | Elixir 2025 |
 | BDT (SSTT) | no forced sharing, lattice leaves | set-theoretic types | Laurent and Nguyễn 2026 |
 | SDD | decomposition over a variable tree | knowledge compilation | Darwiche 2011 (via Minato 2013) |
@@ -436,6 +436,7 @@ Open problems:
 - [[Don't-Cares and Boolean Relations]]: global BDD don't-cares and their windowed SAT successors.
 - [[Logic Synthesis with And-Inverter Graphs]]: the non-canonical representation that displaced BDDs in synthesis.
 - [[Symbolic Model Checking]]: CTL and reachability as BDD fixpoints, image computation, and where decision diagrams still win.
+- [[Saturation and Decision Diagrams for State Spaces]]: multi-valued, list and set decision diagrams for concurrent models, and the saturation iteration order.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation-based model checking as the alternative to exact BDD images.
 - [[Pointer and Alias Analysis]]: the analyses Paddle and bddbddb computed, now done in explicit Datalog.
 - [[Incremental Datalog and Differential Dataflow]]: today's Datalog engines for program analysis.

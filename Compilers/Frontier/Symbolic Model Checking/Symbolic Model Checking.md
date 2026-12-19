@@ -311,9 +311,11 @@ Exploration order matters:
 | Chaining | apply groups one after another within an iteration | less | significantly faster than parallel BFS |
 | Saturation (Ciardo et al.) | fire all local transitions at the bottom levels to a fixpoint before moving up | hardest to parallelize | significantly faster than chaining |
 
-The paper's explanation is that saturation keeps intermediate decision diagrams smaller than breadth-first exploration does. Van Dijk, Meijer and van de Pol parallelized it in Sylvan with Lace work stealing and lock-free learning of transitions. On 16 cores the cumulative speedup was 5.9x to 7.9x depending on variable order, though only 1.8x averaged per model; on 48 cores individual models reached 32.5x (pre-learned) and 52.2x (on the fly). With one worker it solved 388 models in 20 minutes against 375 for Meddly's sequential saturation ([TACAS 2019](https://ris.utwente.nl/ws/files/167913726/Dijk2019_Chapter_Multi_coreOn_The_FlySaturation.pdf)).
+The paper's explanation is that saturation keeps intermediate decision diagrams smaller than breadth-first exploration does. Van Dijk, Meijer and van de Pol parallelized it in Sylvan with Lace work stealing and lock-free learning of transitions. On 16 cores the cumulative speedup was 4.7x to 7.9x depending on variable order and on whether relations were learned on the fly, though only 1.8x averaged per model; on 48 cores individual models reached 32.5x (pre-learned) and 52.2x (on the fly). With one worker it solved 388 models in 20 minutes against 375 for Meddly's sequential saturation ([TACAS 2019](https://ris.utwente.nl/ws/files/167913726/Dijk2019_Chapter_Multi_coreOn_The_FlySaturation.pdf)).
 
 The states are vectors of small integers, so LTSmin uses **list decision diagrams** (LDDs, multi-valued) as well as BDDs. The compression can be striking: for a Connect Four model, "all 1.75 billion states, divided over 480 BFS levels, are stored in about 1 million MDD nodes", computed within two minutes on 48 cores, and a 6x5 board's $9.78 \times 10^9$ states fit in 41,239 nodes, explored in 2.6 seconds ([TACAS 2015](https://link.springer.com/content/pdf/10.1007/978-3-662-46681-0_61.pdf)).
+
+[[Saturation and Decision Diagrams for State Spaces]] covers the saturation algorithm itself, the MDD, LDD and SDD families, and the variable-order heuristics in depth.
 
 ### External Memory and Probabilistic Models
 
@@ -427,7 +429,7 @@ Open problems:
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation-based model checking, the first complete SAT method.
 - [[Hardware Model Checking with IC3 and k-Induction]] (planned): BMC, k-induction and IC3, the engines that won hardware safety.
 - [[Knowledge Compilation and Model Counting]] (planned): other canonical forms and what each makes cheap.
-- [[Saturation and Decision Diagrams for State Spaces]] (planned): saturation, MDDs, LDDs and SDDs for concurrent models in depth.
+- [[Saturation and Decision Diagrams for State Spaces]]: saturation, MDDs, LDDs and SDDs for concurrent models in depth.
 - [[LTL Model Checking and Büchi Automata]] (planned): LTL via automata products and fair-cycle detection.
 - [[Logic Equivalence Checking]]: BDDs as the first equivalence checker, then SAT sweeping.
 - [[Don't-Cares and Boolean Relations]]: the freedom Restrict and frontier simplification exploit.

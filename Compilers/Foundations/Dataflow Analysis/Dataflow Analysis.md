@@ -43,7 +43,7 @@ sources:
   - https://gcc.gnu.org/gcc-16/changes.html
   - https://gcc.gnu.org/pipermail/gcc-announce/2026/000190.html
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -598,6 +598,7 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Compiler Testing and Fuzzing]] — Catching unsound analyses before they miscompile.
 - [[Formal Methods in Practice]] — Abstract interpretation as a verification tool.
 - [[Abstract Interpretation]] — Galois connections, relational domains, widening strategies.
+- [[Saturation and Decision Diagrams for State Spaces]] — The same least fixpoint over sets of states, where the iteration order decides memory use.
 - [[Pointer and Alias Analysis]] — Field and flow sensitivity, cycle detection, memory SSA.
 - [[Flow-Sensitive Borrow Checking]] — Rust's borrow checker as liveness plus loans-in-scope, and Polonius's Datalog and reachability formulations.
 - [[Incremental Datalog and Differential Dataflow]] — Keeping Datalog analysis results current after an edit: DRed, differential dataflow, DBSP, IncA and LADDDER.

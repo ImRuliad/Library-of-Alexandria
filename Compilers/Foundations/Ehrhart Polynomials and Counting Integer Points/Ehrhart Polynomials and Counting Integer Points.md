@@ -41,7 +41,7 @@ sources:
   - https://link.springer.com/article/10.1007/s10589-024-00632-1
   - https://arxiv.org/pdf/2605.22378
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -446,6 +446,7 @@ Data-movement *lower bounds* need cardinality reasoning too, but of a different 
 - [[Worst-Case Execution Time Analysis]]: the main consumer of sound loop counts in real-time systems.
 - [[Amortized Resource Analysis]]: type-based cost bounds for programs outside the affine fragment.
 - [[Abstract Interpretation]]: convex polyhedra as an abstract domain, the same objects used for approximation instead of exact counting.
+- [[Saturation and Decision Diagrams for State Spaces]]: counting Petri-net markings by net reductions plus lattice-point counting (LattE or native) in TINA's tedd.
 - [[Data Layout Optimization]] and [[Vectorization]]: transformations whose payoff depends on footprints and access counts.
 - [[Cache Partitioning and Memory Bandwidth Regulation]]: per-nest footprints from polyhedral analysis drive partitioning decisions.
 - [[Microarchitectural Performance Models]] and [[ML-Guided Optimization]]: the cost models that analytical counts feed or compete with.

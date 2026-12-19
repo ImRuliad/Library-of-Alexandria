@@ -46,7 +46,7 @@ sources:
   - https://isa-afp.org/entries/Equality_Saturation_Checker.html
   - https://arxiv.org/abs/2510.09932
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -453,6 +453,7 @@ Open problems as of late 2026:
 - [[Intermediate Representations]] — Sea of nodes, PEGs and the IR shape behind Cranelift's aegraph.
 - [[SSA Form]] — The value-based view that e-graphs extend; elaboration rebuilds SSA.
 - [[Dataflow Analysis]] — Lattices and fixpoints, the basis of e-class analyses.
+- [[Saturation and Decision Diagrams for State Spaces]] — A different "saturation": closing sets of reachable states level by level in model checking.
 - [[Superoptimization]] — Denali and other searches for the optimal instruction sequence.
 - [[Instruction Selection]] — ISLE lowering rules and saturation-based selection (ACT).
 - [[MLIR]] — Where the eqsat dialect lives.
