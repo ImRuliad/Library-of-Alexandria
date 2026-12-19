@@ -360,7 +360,7 @@ On pay, the EIP says "there are currently no explicit protocol rewards or penalt
 - **Rewarding work, not usefulness.** *This note's question:* PoVW pays for cycles proven. The sources read do not say what stops a prover from requesting and proving its own jobs to collect emissions, beyond the cost of the fees it pays itself.
 - **Hardware decentralization.** Ethproofs funds two-GPU on-prem rigs and caps capex at $100K and power at 10 kW precisely so proving does not drift to cloud datacenters ([Ethproofs](https://ethproofs.org/blog/the-ethproofs-on-prem-proving-initiative-updated-real-time-proving-grants)). Whether anyone runs such rigs without grants is unknown; EIP-8025 itself warns that the set of provers "may become more concentrated" ([EIP-8025](https://eips.ethereum.org/EIPS/eip-8025)).
 - **Who pays on Ethereum.** Builder, users through fees, or issuance: Julian rejects issuance; EIP-8292 leaves aggregator pay open; no mandatory-proof design is scheduled. This is the largest open question in the topic.
-- **Demand-side light clients.** Succinct proofs make the cheapest possible verifier, which is why light clients are the natural buyers of proofs; see the planned [[Succinct Light Clients]].
+- **Demand-side light clients.** Succinct proofs make the cheapest possible verifier, which is why light clients are the natural buyers of proofs; see [[Succinct Light Clients]]. EIP-8390 (draft) would make this concrete on Ethereum by removing the paid sync committee and relying on off-chain finality proofs that nobody is paid to make.
 
 ## ***Resources***
 
@@ -404,4 +404,4 @@ On pay, the EIP says "there are currently no explicit protocol rewards or penalt
 - [[Data Availability Sampling]]: the other new resource a rollup-heavy Ethereum must price.
 - [[Tail Latency and Hedging]] and [[Durability Modeling]]: redundancy that only helps when failures are independent.
 - [[Cluster Scheduling]]: assigning jobs to machines, here done by auction.
-- [[Succinct Light Clients]] (planned): the readers that most benefit from paid-for proofs.
+- [[Succinct Light Clients]]: the readers that most benefit from paid-for proofs.

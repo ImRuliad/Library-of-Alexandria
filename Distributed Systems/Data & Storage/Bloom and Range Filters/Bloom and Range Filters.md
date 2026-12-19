@@ -44,7 +44,7 @@ sources:
   - https://people.cs.umass.edu/%7Eramesh/Site/HOME_files/CCRpaper_1.pdf
   - https://bitcoinops.org/en/topics/compact-block-filters/
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -375,7 +375,7 @@ sequenceDiagram
 - **Caches.** Summary Cache's proxies exchanged counting Bloom filters of their contents ([Fan et al.](https://pages.cs.wisc.edu/~cao/papers/summarycache.html)). Akamai found "nearly three-quarters of the objects were accessed only once" in one cluster, so it used a Bloom filter to cache an object only on its second request within a window; disk writes fell from 10,209 to 5,738 per second and byte hit rate rose from about 74% to 83% ([Maggs and Sitaraman, SIGCOMM CCR 2015](https://people.cs.umass.edu/%7Eramesh/Site/HOME_files/CCRpaper_1.pdf)). The same trick protects caches from scan pollution; see [[Hot Keys and Cache Stampedes]].
 - **Set reconciliation.** Invertible Bloom lookup tables let two replicas find the keys they disagree on in one round, with a message proportional to the difference, not the data; see [[Set Reconciliation]] and [[Anti-Entropy and Repair]].
 - **Exactly-once dedup.** Google's MillWheel checked each record ID against stored IDs with a Bloom filter as the fast path ([[Stream Processing]]).
-- **Light clients and privacy.** Bitcoin's original BIP 37 had a light client send a Bloom filter of its addresses to a full node, which leaked what it was interested in. BIP 157/158 reversed the direction: full nodes build a Golomb-coded set for each block and clients test them locally, trading more bandwidth for privacy ([Bitcoin Optech](https://bitcoinops.org/en/topics/compact-block-filters/)). A filter you send to someone else reveals the set it summarizes, to about the precision of its false-positive rate.
+- **Light clients and privacy.** Bitcoin's original BIP 37 had a [[Succinct Light Clients|light client]] send a Bloom filter of its addresses to a full node, which leaked what it was interested in. BIP 157/158 reversed the direction: full nodes build a Golomb-coded set for each block and clients test them locally, trading more bandwidth for privacy ([Bitcoin Optech](https://bitcoinops.org/en/topics/compact-block-filters/)). A filter you send to someone else reveals the set it summarizes, to about the precision of its false-positive rate.
 
 A filter shipped to another node is a snapshot. Keys added at the source after it was built are false negatives at the receiver until the next update, so shipped filters are safe only as hints (Summary Cache, joins built per query) or over immutable data (Parquet files, SSTables).
 

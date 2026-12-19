@@ -103,7 +103,7 @@ updated: 2026-12-18
 
 In a crash-fault system like [[Raft]], a committed entry is on a majority of servers by construction. In an open network with [[Byzantine Fault Tolerance|Byzantine]] block producers, a producer can sign a header that commits to data (a Merkle root or polynomial commitment) and simply never send the data. Three things break at once:
 
-- **Validity checks:** a light client that trusts fraud proofs from full nodes is safe only if full nodes can see the data to find the fraud. Hidden data cannot be proven fraudulent ([Al-Bassam et al.](https://arxiv.org/abs/1809.09044v5)).
+- **Validity checks:** a [[Succinct Light Clients|light client]] that trusts fraud proofs from full nodes is safe only if full nodes can see the data to find the fraud. Hidden data cannot be proven fraudulent ([Al-Bassam et al.](https://arxiv.org/abs/1809.09044v5)).
 - **Liveness of rollups:** a rollup that posts its transactions to a base layer needs them retrievable so that anyone can rebuild its state and exit. Withheld rollup data can freeze funds.
 - **Attribution:** withholding is not a provable fault. If node A says "the producer never sent me chunk 7" and the producer then publishes chunk 7, an observer cannot tell who lied. That is why availability has to be checked *before* a block is accepted, not punished afterwards.
 
@@ -407,4 +407,5 @@ Open problems:
 - [[Proofs of Storage and Retrievability]]: PDP, PoR, Filecoin PoRep and PoSt, and why storage challenges usually lean on timing.
 - [[Fair Ordering]]: mempool design, which decides how many blobs nodes already hold.
 - [[Durability Modeling]] — How storage systems turn redundancy and repair into a durability number, the non-adversarial counterpart of availability sampling.
+- [[Succinct Light Clients]]: how a light client learns which header is final, the question that comes before sampling its data.
 - Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]].

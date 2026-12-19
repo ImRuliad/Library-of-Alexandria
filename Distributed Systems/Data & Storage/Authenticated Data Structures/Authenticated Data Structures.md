@@ -34,7 +34,7 @@ sources:
   - https://www.infoq.com/news/2024/07/aws-kill-qldb
   - https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -95,7 +95,7 @@ The setting shows up across distributed systems:
 
 - **Replicated directories and CDNs**, where a trusted source pushes data to many untrusted responders close to users ([Tamassia](https://worm-blossom.github.io/bab/assets/references/tamassia2003authenticated.pdf)).
 - **Outsourced storage**, where a client keeps a tiny digest and the cloud keeps the data, as in [[Proofs of Storage and Retrievability]].
-- **Blockchains and light clients**, where a node that doesn't store the state checks a single account against a state root agreed on by [[Byzantine Fault Tolerance|Byzantine consensus]].
+- **Blockchains and [[Succinct Light Clients|light clients]]**, where a node that doesn't store the state checks a single account against a state root agreed on by [[Byzantine Fault Tolerance|Byzantine consensus]].
 - **Transparency logs**, where everyone must see the same append-only history; the log-specific side is in the planned [[Tamper-Evident Logs and Auditing]].
 
 ## ***Foundations***
@@ -399,4 +399,5 @@ Open problems:
 - [[Integrity Measurement and IPE]] (Operating Systems): dm-verity and fs-verity, Merkle trees over disk blocks.
 - [[Copy-on-Write File Systems]] (Operating Systems): ZFS and Btrfs block pointers as a Merkle tree.
 - [[Build Systems]] (Compilers): Merkle roots of input trees as cache keys.
+- [[Succinct Light Clients]]: how a light client comes to trust the header whose state root these proofs check.
 - Planned: [[Content-Addressed Storage]] (prolly trees, chunking, merging data), [[Tamper-Evident Logs and Auditing]] (append-only logs, consistency proofs, witnesses).

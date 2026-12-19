@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/pdf/2305.02498
   - https://arxiv.org/pdf/2204.08670
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -427,4 +427,5 @@ Their resolution is an **accountability gadget**: run a dynamically available ch
 - [[Deterministic Simulation Testing]] — Twins-style Byzantine testing used to exercise forensic modules
 - [[Merkle Tree Certificates]] — cosigners that refuse inconsistent log views, the split-view form of equivocation
 - [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
+- [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

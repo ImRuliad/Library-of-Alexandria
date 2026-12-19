@@ -41,8 +41,9 @@ sources:
   - https://github.com/ethereum/ethereum-org-website/issues/19895
   - https://www.theblock.co/news/ecosystems/2026-11-27-ethereum-devs-schedule-glamsterdam-upgrade-hoodi-447051
   - https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay
+  - https://eips.ethereum.org/EIPS/eip-8390
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-18
 ---
 
 ## Table Of Contents
@@ -299,7 +300,7 @@ $$
 - Up to 64 committees per slot, 32 slots per epoch, so the whole set votes once every 6.4 minutes.
 - Target committee size is 128. Analysis showed 109 members suffice for a $2^{-40}$ capture risk; 128 is the next power of two.
 - Membership is fixed at the start of the epoch by the active set and a RANDAO seed from the start of the previous epoch. How RANDAO is mixed, and how much a proposer holding the last slots of an epoch can bias it, is in [[Verifiable Delay Functions and Randomness Beacons]].
-- A separate sync committee serves light clients and lasts 256 epochs (a little over 27 hours).
+- A separate sync committee of 512 validators serves light clients and lasts 256 epochs (a little over 27 hours). It has no slashing condition, and a draft EIP-8390 (August 2026) would remove it in favour of proofs of full-set finality; see [[Succinct Light Clients]].
 
 Committees spread *messages*, not *weight*: FFG justification still needs two thirds of total stake, summed across all of an epoch's committees. The light-client sync committee is the one place where a small sample really stands in for the whole.
 
@@ -453,3 +454,4 @@ Open problems:
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
 - [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, and why a validator's one-vote-per-slot rule doubles as state management for a stateful key.
+- [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.

@@ -44,6 +44,7 @@ sources:
   - https://docs.succinct.xyz/docs/sp1/hypercube/shards
   - https://hackmd.io/@willcorcoran/S1A840ZMZg
   - https://blog.succinct.xyz/introducing-flock/
+  - https://eips.ethereum.org/EIPS/eip-8390
 created: 2026-12-12
 updated: 2026-12-18
 ---
@@ -341,7 +342,7 @@ $$\text{max trees} = (\log_2 \text{capacity} + 1)(\text{work delay} + 1) + 1 \qq
 - **Prover hardware.** leanVM's leaf proof used 8.6 GiB of memory on a high-end laptop ([leanVM README](https://github.com/leanEthereum/leanVM)). If aggregation needs more than ordinary validator hardware, a few well-equipped aggregators carry the network; proofs stay publicly checkable, so the risk is to liveness rather than safety ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)).
 - **Who pays.** Mina makes proving a paid market and lets blocks go empty when work is missing ([Mina docs](https://docs.minaprotocol.com/mina-protocol/scan-state)); Ethereum's aggregators are an unpaid duty today, and EIP-8292 has "no explicit protocol rewards or penalties for aggregators" ([EIP-8292](https://eips.ethereum.org/EIPS/eip-8292)). Paying for merges invites fee competition and centralization; not paying relies on altruism plus redundancy. See [[Proving Markets and Prover Incentives]] for the markets and duties that answer this.
 - **Moving foundations.** Hash, field and parameters changed during 2026 (Poseidon over KoalaBear to Keccak and a binary tower), so benchmarks do not carry across branches.
-- **Light clients.** The survey found no written lean-route design for light clients or the sync committee ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)), although a light client is exactly the reader that benefits most from one recursive proof, as Mina shows.
+- **Light clients.** The survey found no written lean-route design for light clients or the sync committee, and notes that the block-level proof could serve them but at 128 to 377 KiB plus a STARK verifier instead of 96 bytes and one pairing ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)). Separately, draft EIP-8390 (August 2026) would remove the BLS sync committee in favour of off-chain proofs of full-set FFG finality ([EIP-8390](https://eips.ethereum.org/EIPS/eip-8390)). A light client is exactly the reader that benefits most from one recursive proof, as Mina shows; see [[Succinct Light Clients]].
 
 ## ***Resources***
 
@@ -391,3 +392,4 @@ $$\text{max trees} = (\log_2 \text{capacity} + 1)(\text{work delay} + 1) + 1 \qq
 - [[Collective Communication]] and [[In-Network Computing]]: reduction trees in datacenters.
 - [[Tail Latency and Hedging]]: late branches and redundant aggregators.
 - [[Proving Markets and Prover Incentives]]: who runs the tree's leaves and merges, who pays them, and what happens when nobody does.
+- [[Succinct Light Clients]]: the readers of one recursive proof, from Mina to ZK bridges and Ethereum's sync committee.
