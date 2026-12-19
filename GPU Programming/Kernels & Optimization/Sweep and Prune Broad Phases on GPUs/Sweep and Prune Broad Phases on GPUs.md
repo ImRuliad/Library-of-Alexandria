@@ -42,6 +42,8 @@ sources:
   - https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/advanced_topics/collision_contacts_forces.html
   - https://deepwiki.com/bulletphysics/bullet3/7.4-opencl-gpu-acceleration
   - https://arxiv.org/abs/2402.14801v3
+  - https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_driver.c
+  - https://github.com/newton-physics/newton/blob/main/newton/_src/geometry/broad_phase_sap.py
 created: 2026-12-19
 updated: 2026-12-19
 ---
@@ -184,15 +186,16 @@ This is the shape of MuJoCo Warp's `sap_broadphase`: `sap_project`, a sort, `sap
 | --- | --- | --- |
 | Axis with largest variance of centres | STQ ([paper](https://arxiv.org/pdf/2112.06300)); gSaP above 64K objects ([paper](https://graphics.ewha.ac.kr/projects/details/gSaP/gSaP.pdf)) | One parallel reduction for three variances; "smallest possible queue among the three axes if the data is uniformly distributed" (STQ) |
 | First principal component (PCA) | gSaP up to 64K objects | 3×3 covariance from a scan, eigenvector by Jacobi; 3% of time at 64K, and "more than three times" faster overall than sweeping $x$ ([paper](https://graphics.ewha.ac.kr/projects/details/gSaP/gSaP.pdf)) |
-| Fixed "random" direction | MuJoCo Warp (`wp.vec3(0.5935, 0.7790, 0.1235)`, normalized, "random fixed direction", with a `TODO(team): direction`) ([source](https://mujoco.readthedocs.io/en/3.11.0/_modules/mujoco_warp/_src/collision_driver.html)); Newton projects "along a fixed axis" ([API](https://newton-physics.github.io/newton/api/_generated/newton.geometry.BroadPhaseSAP.html)) | Free; a skewed direction avoids the worst case of many objects sharing one world coordinate, such as robots lined up in a row (this note's reading of why) |
+| Fixed "random" direction | MuJoCo Warp (`wp.vec3(0.5935, 0.7790, 0.1235)`, normalized, "random fixed direction", with a `TODO(team): direction` in 3.11; current source keeps the constant without the TODO) ([source](https://mujoco.readthedocs.io/en/3.11.0/_modules/mujoco_warp/_src/collision_driver.html)); Newton projects "along a fixed axis" ([API](https://newton-physics.github.io/newton/api/_generated/newton.geometry.BroadPhaseSAP.html)), the same vector under `# TODO: Choose an optimal direction` ([source](https://github.com/newton-physics/newton/blob/main/newton/_src/geometry/broad_phase_sap.py)) | Free; a skewed direction avoids the worst case of many objects sharing one world coordinate, such as robots lined up in a row (this note's reading of why) |
 | Fixed $x$ axis | Genesis ("currently X") ([docs](https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/advanced_topics/collision_contacts_forces.html)) | Free; bad if the scene is flat in $x$ |
+| Covariance-aligned frame every step | MuJoCo CPU: `mju_eig3` up to 3.x; shifted one-pass covariance and power iteration from 4.1.0 (Dec 2026) ([source](https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_driver.c)) | One pass over geom centres; sweeps the main axis and filters boxes on the other two frame axes; see [[Per-World Sweep Directions for Batched Simulators]] |
 | Swap axis when partitions get unbalanced | Capannini & Larsson (CPU) ([paper](https://diglib.eg.org/bitstream/handle/10.2312/pgv20161177/001-010.pdf)) | $O(n)$ boundary recompute; kept a plane-cluster test at about 40 ms per frame where the fixed axis slowed sharply |
 
 **Variance in one line.** For axis $a$ with centres $c_{i,a}$:
 
 $$\operatorname{Var}_a = \frac{1}{n}\sum_i c_{i,a}^2 - \Big(\frac{1}{n}\sum_i c_{i,a}\Big)^2 .$$
 
-Two sums per axis, so one reduction of six numbers picks the axis ([[Parallel Reduction and Scan]]). Use a shifted or two-pass form in FP32 if coordinates are large, because the subtraction can cancel badly ([[Numerics of Normalization and Softmax Kernels]] has the same issue for variance).
+Two sums per axis, so one reduction of six numbers picks the axis ([[Parallel Reduction and Scan]]). [[Per-World Sweep Directions for Batched Simulators]] works out how much a per-world direction saves in batched simulators, and where most variance is the wrong choice. Use a shifted or two-pass form in FP32 if coordinates are large, because the subtraction can cancel badly ([[Numerics of Normalization and Softmax Kernels]] has the same issue for variance).
 
 ### Sorting - One Big Sort or Many Small Ones
 
@@ -320,7 +323,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 
 *As of December 2026, SAP is the default "large scene" broad phase in the Warp-based robotics simulators, an incremental SAP sits behind PhysX's GPU broad phase, and BVHs remain the choice for meshes, cloth and GPU IPC.*
 
-- **MuJoCo Warp (3.10 to 3.11 docs, read Dec 2026).** `BroadphaseType` is `NXN`, `SAP_TILE` or `SAP_SEGMENTED`; the loader picks NxN under 250,000 filtered pairs, then tile sort under 1,000 geoms, then segmented sort ([io.py](https://mujoco.readthedocs.io/en/3.10.0/_modules/mujoco_warp/_src/io.html)). The sweep direction is still a fixed constant with a `TODO` ([driver](https://mujoco.readthedocs.io/en/3.11.0/_modules/mujoco_warp/_src/collision_driver.html)). Intervals come from bounding spheres plus margins, and with speculative contacts enabled they are widened by each geom's projected displacement ([[Speculative Contacts and Contact Margins on GPUs]]).
+- **MuJoCo Warp (3.10 to 3.11 docs, read Dec 2026).** `BroadphaseType` is `NXN`, `SAP_TILE` or `SAP_SEGMENTED`; the loader picks NxN under 250,000 filtered pairs, then tile sort under 1,000 geoms, then segmented sort ([io.py](https://mujoco.readthedocs.io/en/3.10.0/_modules/mujoco_warp/_src/io.html)). The sweep direction is still a fixed constant; 3.11 marked it `TODO`, and the current source keeps the constant without the comment ([driver](https://mujoco.readthedocs.io/en/3.11.0/_modules/mujoco_warp/_src/collision_driver.html); [[Per-World Sweep Directions for Batched Simulators]]). Intervals come from bounding spheres plus margins, and with speculative contacts enabled they are widened by each geom's projected displacement ([[Speculative Contacts and Contact Margins on GPUs]]).
 - **Newton (1.9, Dec 2026).** Broad phase modes `"nxn"`, `"sap"` and `"explicit"`; default is EXPLICIT (precomputed pairs); docs say NxN suits "<100 shapes per world" and SAP "larger scenes with spatial coherence", with AABBs expanded by `margin + gap` ([1.9 docs](https://newton-physics.github.io/newton/1.9.0/concepts/collisions.html)). An earlier docs build listed a `sort_type` of SEGMENTED or TILE ([mirror](https://shi-eric.github.io/newton/api/_generated/newton.geometry.BroadPhaseSAP.html)); the current API page lists only `sweep_thread_count_multiplier` among tuning defaults ([API](https://newton-physics.github.io/newton/api/_generated/newton.geometry.BroadPhaseSAP.html)).
 - **PhysX 5.** CPU choices are SAP ("3-axes sweep-and-prune"), MBP, ABP and PABP; `eGPU` is a GPU incremental SAP and can be paired with CPU or GPU dynamics ([enum](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/_api_build/structPxBroadPhaseType.html); [GPU guide](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/GPURigidBodies.html)).
 - **Genesis (0.4.3 docs).** Insertion-sort SAP on the $x$ axis with warm start, a per-environment cap of 4,096 broad-phase pairs by default, and hibernated bodies skipped ([docs](https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/advanced_topics/collision_contacts_forces.html)).
@@ -349,7 +352,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 
 **Open problems.**
 
-- **Picking the direction automatically.** MuJoCo Warp's fixed direction is marked `TODO`; PCA helped gSaP up to 64K objects, and above that gSaP fell back to the best of $x$, $y$, $z$ because PCA's benefit "is becoming less significant" ([paper](https://graphics.ewha.ac.kr/projects/details/gSaP/gSaP.pdf)). A per-world direction for batched sims costs one tiny reduction per world; this note did not find an engine that does it.
+- **Picking the direction automatically.** MuJoCo Warp's fixed direction is marked `TODO`; PCA helped gSaP up to 64K objects, and above that gSaP fell back to the best of $x$, $y$, $z$ because PCA's benefit "is becoming less significant" ([paper](https://graphics.ewha.ac.kr/projects/details/gSaP/gSaP.pdf)). A per-world direction for batched sims costs one tiny reduction per world; this note did not find a batched GPU engine that does it, though CPU MuJoCo fits a frame every step ([[Per-World Sweep Directions for Batched Simulators]]).
 - **Coherence on the GPU.** Insertion sort's $O(n + s)$ is sequential; PhysX's incremental GPU SAP is closed about its internals; full re-sorts throw coherence away ([[#Reusing Last Step's Order|above]]).
 - **Output size.** Count-scan-expand knows the candidate total $W$ but not the hit total; engines cap the output and drop the rest (PhysX discards overflow; MuJoCo Warp drops past `naconmax`; Genesis caps at 4,096 per environment). Silent drops are a correctness risk; check the counters.
 - **Very large objects.** A box that spans the scene has $c_i \approx n$. Count-scan-expand handles the work, but every one of those $n$ candidates still reaches the filter; engines special-case planes and static geometry instead.
@@ -397,6 +400,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 *The collision notes use this broad phase; the kernel notes cover the sort, scan and load-balanced search it is built from.*
 
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — STQ, the round-based SAP, in full.
+- [[Per-World Sweep Directions for Batched Simulators]] — Choosing the sweep direction per world: PCA, histograms and costs.
 - [[Batched Continuous Collision Detection on GPUs]] — Swept boxes that feed a broad phase.
 - [[Speculative Contacts and Contact Margins on GPUs]] — Why broad-phase boxes are inflated by margin and gap.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Found and lost pairs and per-pair contact state.
