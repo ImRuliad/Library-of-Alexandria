@@ -503,3 +503,4 @@ Open problems:
 - [[Type Error Localization]] — Which constraint to blame when inference fails: W versus M, slicing, Helium, Seminal, MaxSMT, SHErrLoc, learned localizers, and how rustc, GHC and Swift choose.
 - [[Gradual Typing]] — The unknown type in depth: consistency, casts and blame, the gradual guarantee, Abstracting Gradual Typing, deep vs shallow vs erased semantics, and cast performance.
 - [[Typed Holes and Live Programming]] — Giving incomplete programs types: holes with the unknown type, Hazel's marked lambda calculus and evaluation around holes.
+- [[Higher-Order Contracts]] — Run-time promises at interfaces: wrappers for functions, the even-odd blame rule, chaperones, and contracts vs types.

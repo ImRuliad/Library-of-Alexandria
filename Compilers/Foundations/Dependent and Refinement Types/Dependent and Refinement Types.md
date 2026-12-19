@@ -594,3 +594,4 @@ Open problems:
 - [[Loop Invariants and Hoare Logic]] — Where verification conditions come from, and how loop invariants are found.
 - [[Coverage Checking with Guards and GADTs]] — Impossible cases from indexed types, absurd patterns, and the guards that would need SMT to check.
 - [[Typed Holes and Live Programming]] — Holes as interactive goals in Agda, Idris and Lean, next to GHC's typed holes and Hazel's live evaluation around holes.
+- [[Higher-Order Contracts]] — Manifest contracts: refinements checked by run-time casts with blame instead of proofs.

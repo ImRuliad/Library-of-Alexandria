@@ -371,3 +371,4 @@ Library hardening only checks code that goes through the library. Two Clang feat
 - [[Hardware Memory Safety]] — CHERI and MTE, bounds and tags in hardware.
 - [[Kernel Security Hardening]] — The OS-side counterpart, with its own bounds-check and fortify machinery.
 - [[LLVM]] — Home of libc++, Safe Buffers and `-fbounds-safety`.
+- [[Higher-Order Contracts]] — Where C++26's first-order `pre`/`post` sit among contract systems, and what higher-order ones add.

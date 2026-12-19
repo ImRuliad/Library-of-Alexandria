@@ -167,7 +167,7 @@ This is the root of every performance story later in this note: proxies allocate
 
 *When a cast fails, the error should name the boundary whose promise was broken, and a well-typed side should never be the one named.*
 
-Contracts in Racket already tracked blame; Wadler and Findler's *blame calculus* brought it to gradual types ([ESOP 2009](https://users.cs.northwestern.edu/~robby/pubs/papers/esop2009-wf.pdf)). Each cast $\langle T \Leftarrow S \rangle^{p}$ can fail two ways:
+[[Higher-Order Contracts|Contracts]] in Racket already tracked blame; Wadler and Findler's *blame calculus* brought it to gradual types ([ESOP 2009](https://users.cs.northwestern.edu/~robby/pubs/papers/esop2009-wf.pdf)). Each cast $\langle T \Leftarrow S \rangle^{p}$ can fail two ways:
 
 - **Positive blame $p$:** the term inside the cast produced a bad value (the untyped function returned a string).
 - **Negative blame $\bar{p}$:** the context misused it (someone called the typed function with a string).
@@ -208,7 +208,7 @@ const r = g("1");        // type checks; at run time JavaScript computes "1" + 1
 
 `r` holds the string `"11"` while `inc`'s signature promised a number. The error surfaces later, far from its cause.
 
-**Typed Racket, Deep (default).** The type becomes a higher-order contract at the module boundary ([docs](https://docs.racket-lang.org/ts-reference/behavior-of-types.html)):
+**Typed Racket, Deep (default).** The type becomes a [[Higher-Order Contracts|higher-order contract]] at the module boundary ([docs](https://docs.racket-lang.org/ts-reference/behavior-of-types.html)):
 
 ```racket
 #lang typed/racket            ; Deep: also #lang typed/racket/deep
@@ -479,6 +479,7 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 - [[Dynamic Value Representation]]: the tags first-order casts check.
 - [[JIT Compilation]] and [[Deoptimization and Speculation]]: how Pycket and Static Python's JIT remove cast overhead.
 - [[Hidden Classes and Elements Kinds]]: the object-shape trick Pycket applies to Racket's chaperones.
+- [[Higher-Order Contracts]]: the wrappers, blame rules, chaperones and collapsible contracts that Deep Typed Racket compiles types into.
 - [[Effect Types]] and [[Dependent and Refinement Types]]: type systems AGT has gradualized.
 - [[Dataflow Analysis]]: the analysis behind narrowing and Elixir's guard refinement.
 - [[Compiler Benchmarking Methodology]]: measuring all configurations of a gradual program is a benchmarking problem in its own right.
