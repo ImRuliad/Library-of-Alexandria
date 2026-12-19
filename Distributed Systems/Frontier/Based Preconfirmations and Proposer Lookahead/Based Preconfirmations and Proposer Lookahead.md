@@ -106,7 +106,7 @@ A preconfirmation is only as good as the party making it. The natural party is t
 | Sequencing model | Who orders L2 transactions | Fast confirmations | What can go wrong |
 |---|---|---|---|
 | Centralized sequencer | One operator (most rollups today) | Yes, trusted | Censorship, downtime; needs an escape hatch |
-| Decentralized sequencer set | The rollup's own election or consensus | Yes, if the set agrees | A second consensus to secure |
+| Decentralized sequencer set | The rollup's own election or consensus, or a [[Shared Sequencers|shared sequencer]] serving many rollups | Yes, if the set agrees | A second consensus to secure |
 | **Based** | Ethereum's L1 proposer (with its builders) | Only with preconfirmations | L1 latency; L1 MEV dynamics apply |
 
 The SoK frames "based" as a choice of L2 proposer election: based L2s delegate proposing to L1 proposers, non-based L2s run their own election, and single-proposer L2s are centralized sequencers ([SoK](https://arxiv.org/html/2510.02947)). Nethermind's Surge, a template on the Taiko stack, is "based" in the plain sense: "Based rollups solve this problem by removing the centralized sequencer altogether" ([Nethermind, Apr 2025](https://www.nethermind.io/blog/surge-a-based-rollup-template-designed-for-ethereums-future)).
@@ -360,5 +360,6 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Succinct Light Clients]] — how a contract or wallet learns which beacon state to prove against.
 - [[Enshrined Proposer-Builder Separation]] — EIP-7732: builders build the payload in-protocol, which is why proposer preconfs need builders bound to them.
 - [[Restaking and Shared Security]] — reusing stake as collateral, cascading slashes, and why the URC takes ETH only.
+- [[Shared Sequencers]] — the non-L1 way to share ordering: Espresso, Astria (shut down Dec 2025) and Compose.
 - [[Synchronous Composability Across Rollups]] — atomic calls between L1 and rollups: SCOPE buys a top-of-block preconfirmation, Buterin's design hands the rollup to L1 builders at slot end, the Ethereum Economic Zone's first mainnet transaction (Oct 2026).
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

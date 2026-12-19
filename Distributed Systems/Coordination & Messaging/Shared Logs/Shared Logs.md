@@ -31,7 +31,7 @@ sources:
   - https://www.warpstream.com/blog/the-art-of-being-lazy-log-lower-latency-and-higher-availability-with-delayed-sequencing
   - https://knowledge.broadcom.com/external/article/378470
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -464,6 +464,7 @@ Open problems:
 - [[Disaggregated Systems]] — The same split of a small ordering tier over a big storage tier.
 - [[Distributed Transactions]] — What Tango's log-ordered transactions avoid.
 - [[Deterministic Transactions]] — Agreeing on order first, then executing deterministically.
+- [[Shared Sequencers]] — The same pattern across blockchain rollups: one BFT-ordered log of bytes, each rollup executing its own namespace.
 - [[Materialized Views and Derived Data]] — State derived by replaying a log.
 - [[Databases on Object Storage]] — Sequencer-based commit designs on S3.
 - [[Object Storage]] — The storage device under Conflux and diskless logs.
