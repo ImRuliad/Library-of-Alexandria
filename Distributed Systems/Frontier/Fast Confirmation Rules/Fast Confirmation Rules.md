@@ -230,7 +230,7 @@ stateDiagram-v2
     [*] --> Finalized: node starts (confirmed root = finalized)
     Finalized --> Confirmed: next canonical block passes the threshold
     Confirmed --> Confirmed: each slot, advance to latest passing descendant
-    Confirmed --> Finalized: confirmed block older than previous epoch,\nnot canonical, or fails epoch-start recheck
+    Confirmed --> Finalized: confirmed block older than previous epoch, not canonical, or fails epoch-start recheck
     Finalized --> Justified: epoch start, observed justified checkpoint qualifies
     Justified --> Confirmed: descendants pass again
 ```
