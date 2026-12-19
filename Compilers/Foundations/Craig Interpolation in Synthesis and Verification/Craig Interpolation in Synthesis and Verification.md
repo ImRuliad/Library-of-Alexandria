@@ -282,7 +282,7 @@ flowchart TD
 ```
 
 - **Soundness.** A fixpoint $R$ contains $I$, is closed under $T$ and avoids $F$, so the property holds at every depth. McMillan proves that for every system some $k$ (at most the reverse depth) makes the loop terminate, and observes it often stops at $k$ much smaller than that.
-- **Why interpolants converge fast.** Exact images grow one step per iteration, as [[Binary Decision Diagrams|BDD]] reachability does. Interpolants generalize, keeping only what the proof needed to rule out a bug within $k$ steps, so they often jump straight to an invariant.
+- **Why interpolants converge fast.** Exact images grow one step per iteration, as [[Binary Decision Diagrams|BDD]] reachability in [[Symbolic Model Checking]] does. Interpolants generalize, keeping only what the proof needed to rule out a bug within $k$ steps, so they often jump straight to an invariant.
 - **Results.** PicoJava II: 19 of 20 properties, versus 18 for proof-based abstraction and none for BDDs, with interpolation winning 16 head-to-head and by two orders of magnitude in five or six cases ([CAV 2003](https://ai.dmi.unibas.ch/research/reading_group/mcmillan-cav2003.pdf)).
 
 ### Worked Example: Weak Versus Strong Interpolants in IMC
@@ -429,6 +429,7 @@ Open problems:
 - [[Interpolation-Based Software Model Checking]]: BLAST, IMPACT and CPAchecker's IMC in depth.
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: the invariants and abstractions interpolants approximate.
 - [[Binary Decision Diagrams]]: exact symbolic images and reachability, the method interpolation over-approximates.
+- [[Symbolic Model Checking]]: exact BDD image computation, the monolithic method interpolation and IC3 replaced on hardware.
 - [[Program Synthesis]]: Skolem functions and functional synthesis, the general form of extracting definitions.
 - [[SAT-Based Design Debugging]]: the localization that picks the site before an interpolant builds the fix there.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.

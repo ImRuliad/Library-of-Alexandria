@@ -411,7 +411,7 @@ while (i < 100) i = i + 1;
 | 3 | $[0,2]$ | stable |
 | ... | never stabilizes | |
 
-Widening jumps an unstable bound straight to infinity, guaranteeing termination at the cost of precision; a later *narrowing* pass can use the exit test `i < 100` to recover $[0,100]$. Clang's dataflow framework exposes this directly: a lattice may provide `widen`, which "replaces the lattice element with an approximation that can reach a fixed point more quickly", and the framework falls back to equality checking when it is absent ([Clang doxygen](https://clang.llvm.org/doxygen/DataflowAnalysis_8h_source.html)). The planned [[Abstract Interpretation]] note goes deeper on Galois connections and relational domains.
+Widening jumps an unstable bound straight to infinity, guaranteeing termination at the cost of precision; a later *narrowing* pass can use the exit test `i < 100` to recover $[0,100]$. Clang's dataflow framework exposes this directly: a lattice may provide `widen`, which "replaces the lattice element with an approximation that can reach a fixed point more quickly", and the framework falls back to equality checking when it is absent ([Clang doxygen](https://clang.llvm.org/doxygen/DataflowAnalysis_8h_source.html)). The [[Abstract Interpretation]] note goes deeper on Galois connections and relational domains.
 
 ### Interprocedural Analysis
 
@@ -444,7 +444,7 @@ r = p;   r = q;
 // Steensgaard: p, q, r unified  ->  pts(p)=pts(q)=pts(r)={a,b}
 ```
 
-Steensgaard notes Andersen's analysis "allows an abstract location to be a member of non-identical sets", while his own types each variable with a single set, giving almost-linear time but results "often not as accurate" as flow-sensitive analyses ([Steensgaard](https://www.cs.cornell.edu/courses/cs711/2005fa/papers/steensgaard-popl96.pdf)). Hardekopf and Lin's point was that inclusion-based analysis scales once you shrink the constraint graph by collapsing cycles (lazy and hybrid cycle detection), reaching over a million lines ([Hardekopf and Lin](https://cs.utexas.edu/~lin/papers/pldi07.pdf)). LLVM-style compilers consume this as an alias-analysis query interface that other analyses depend on, which is why invalidating alias results ripples (see [[#LLVM and Clang|LLVM and Clang]]). The planned [[Pointer and Alias Analysis]] note covers field sensitivity, flow-sensitive variants and memory SSA.
+Steensgaard notes Andersen's analysis "allows an abstract location to be a member of non-identical sets", while his own types each variable with a single set, giving almost-linear time but results "often not as accurate" as flow-sensitive analyses ([Steensgaard](https://www.cs.cornell.edu/courses/cs711/2005fa/papers/steensgaard-popl96.pdf)). Hardekopf and Lin's point was that inclusion-based analysis scales once you shrink the constraint graph by collapsing cycles (lazy and hybrid cycle detection), reaching over a million lines ([Hardekopf and Lin](https://cs.utexas.edu/~lin/papers/pldi07.pdf)). LLVM-style compilers consume this as an alias-analysis query interface that other analyses depend on, which is why invalidating alias results ripples (see [[#LLVM and Clang|LLVM and Clang]]). The [[Pointer and Alias Analysis]] note covers field sensitivity, flow-sensitive variants and memory SSA.
 
 ### Analyses Written in Datalog
 
@@ -606,3 +606,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Loop-Nesting Forests]] — The loop structure that decides iteration order and how fast a solver converges.
 - [[Taint Analysis]] — Sources, sinks and sanitizers as a gen/kill problem, and IFDS as its standard interprocedural solver.
 - [[Dominator Tree Algorithms]] — Dominators as a dataflow problem, and the faster non-iterative algorithms compilers use instead.
+- [[Symbolic Model Checking]] — The same fixpoint iteration over exact sets of states stored as BDDs: reachability and CTL as least and greatest fixpoints.

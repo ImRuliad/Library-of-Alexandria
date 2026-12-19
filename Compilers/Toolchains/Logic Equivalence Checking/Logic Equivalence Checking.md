@@ -163,7 +163,7 @@ $$
 \forall n.\;\; \forall x_0 \dots x_n.\;\; \text{out}_G(s^G_0, x_0 \dots x_n) = \text{out}_R(s^R_0, x_0 \dots x_n)
 $$
 
-*In plain English: from reset, any input sequence of any length gives the same outputs on both sides.* This is a safety property ("the miter never fires"), so the whole toolbox of hardware model checking applies to it. It is also much harder, because it needs reasoning about reachable states, not one cycle of logic.
+*In plain English: from reset, any input sequence of any length gives the same outputs on both sides.* This is a safety property ("the miter never fires"), so the whole toolbox of hardware model checking applies to it, from BDD reachability ([[Symbolic Model Checking]]) to SAT-based induction. It is also much harder, because it needs reasoning about reachable states, not one cycle of logic.
 
 Production LEC is CEC plus enough sequential tricks to restore the register correspondence. Full SEC is used where the designs really differ in their state, as with retiming, or when comparing two independently written RTL designs, as in LLM benchmarks.
 
@@ -502,6 +502,7 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Loop Invariants and Hoare Logic]]: IC3/PDR and inductive invariants on the software side.
 - [[MLIR]]: the infrastructure under CIRCT's `circt-lec`.
 - [[Reward Hacking in Code Benchmarks]]: why the checker defines what a benchmark score means.
+- [[Symbolic Model Checking]]: BDD reachability on product machines, the first way sequential equivalence was checked.
 - [[Formal Methods in Practice]]: model checking in industry, from the Distributed Systems side of the vault.
 - [[Logic Synthesis with And-Inverter Graphs]]: the optimizer LEC checks, on the same AIG IR, with `&fraig` reused as a synthesis pass.
 - [[Craig Interpolation in Synthesis and Verification]]: two-copy SAT encodings whose proofs yield ECO patches and interpolation-based model checking for sequential equivalence.

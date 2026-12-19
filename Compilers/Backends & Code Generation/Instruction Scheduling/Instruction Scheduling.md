@@ -613,7 +613,7 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [[LLVM]] — MachineScheduler, MachinePipeliner, TableGen models and llvm-mca.
 - [[SSA Form]] — Why pre-RA dependence DAGs have almost no anti or output edges.
 - [[Dataflow Analysis]] — Liveness, which register-pressure tracking is built on.
-- [[Pointer and Alias Analysis]] — Planned: decides which memory edges the DAG must keep.
+- [[Pointer and Alias Analysis]] — decides which memory edges the DAG must keep.
 - [[Profile-Guided Optimization]] — Planned: trace and superblock selection need branch profiles.
 - [[Vectorization]] — Vector instructions bring their own latencies and resource classes into the model.
 - [[GPU Kernel Compilers]] — Scheduling for occupancy, dual issue and latency hiding on GPUs.
