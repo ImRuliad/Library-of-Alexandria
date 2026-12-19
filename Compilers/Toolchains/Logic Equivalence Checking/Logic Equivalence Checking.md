@@ -342,7 +342,7 @@ A bounded check of depth 1 already finds the difference: in the first cycle afte
 
 ### Don't-Cares and X Values
 
-RTL often says "I don't care": `default: y = 'x;` in a case statement, or a register with no reset. Synthesis may pick any value for those bits. So equivalence must be one-directional: the netlist is allowed to be *more defined* than the RTL, never different where the RTL is defined.
+RTL often says "I don't care": `default: y = 'x;` in a case statement, or a register with no reset. Synthesis may pick any value for those bits. So equivalence must be one-directional: the netlist is allowed to be *more defined* than the RTL, never different where the RTL is defined. These are external don't-cares in the synthesis sense; how optimizers derive and use internal ones is in [[Don't-Cares and Boolean Relations]].
 
 EQY makes this explicit. It reads the gold design with three-valued semantics (0, 1, X), reads the gate design with two-valued semantics where every X becomes an unconstrained value, and calls the result "a form of safe-replacement equivalence": every behaviour the gate can show must be one the gold allows, so properties proven on gold hold on gate ([EQY x-propagation](https://yosyshq.readthedocs.io/projects/eqy/en/latest/xprop.html)). This is the hardware form of *refinement*, the same notion [[Translation Validation]] uses when an LLVM optimization may replace `undef` or poison with any value. Cadence lists X-assignments among the typical causes of aborts ([Cadence, 2026](https://community.cadence.com/cadence_blogs_8/b/di/posts/mastering-advanced-debug-in-conformal-lec-mapping-to-ai-driven-abort-resolution)).
 
@@ -505,3 +505,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Formal Methods in Practice]]: model checking in industry, from the Distributed Systems side of the vault.
 - [[Logic Synthesis with And-Inverter Graphs]]: the optimizer LEC checks, on the same AIG IR, with `&fraig` reused as a synthesis pass.
 - [[Exact Logic Synthesis]]: SAT-based resynthesis of small windows, whose results the checker re-verifies on the whole design.
+- [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
