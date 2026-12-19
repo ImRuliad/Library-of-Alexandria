@@ -516,6 +516,7 @@ The Ikaros numbers line up with the theory: GHC's constraint-based checker, with
 
 - [[Pattern Matching Compilation]] — The base algorithm: clause matrices, usefulness, decision trees, and how each compiler lowers matches.
 - [[Algebraic Data Type Representation]] — Uninhabited variants and niches: the same emptiness question at the layout level.
+- [[Set-Theoretic Types]] — Patterns as sets of values: exhaustiveness and redundancy become emptiness checks on `input & ~covered`.
 - [[Type Systems and Inference]] — GADTs, type equations and the solver the coverage checker calls.
 - [[Dependent and Refinement Types]] — Where arithmetic guards could be reasoned about with SMT; indexed types and absurd patterns.
 - [[Proof Assistant Kernels]] — Why total, covering definitions are required when programs are proofs.

@@ -86,7 +86,7 @@ updated: 2026-12-19
 - **The run-time question.** When a value crosses from untyped into typed code, does anything check it? *Sound* gradual languages insert casts (Typed Racket, Reticulated Python, Static Python). *Optional* type systems erase types and check nothing (TypeScript, mypy, Pyright). TypeScript's designers chose this on purpose: its type system "is not statically sound by design" ([Bierman, Abadi & Torgersen, ECOOP 2014](https://gavinbierman.github.io/assets/pdf/ecoop2014.pdf)).
 - **Blame and the guarantee.** A failed cast names the boundary responsible, and the *blame theorem* says it is never the more precisely typed side ([Wadler & Findler, ESOP 2009](https://users.cs.northwestern.edu/~robby/pubs/papers/esop2009-wf.pdf)). The *gradual guarantee* says removing annotations never adds static errors and never changes a program's result except to remove cast failures ([Siek et al., SNAPL 2015](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.SNAPL.2015.274)).
 - **The price.** Sound casts on higher-order values can be ruinous: in Typed Racket in 2016, only 10.5% of 75,844 mixed configurations ran within 3x of untyped ([Takikawa et al., POPL 2016](https://www.ccs.neu.edu/home/asumu/slides/popl-2016-01-21.pdf)). A decade of work (coercions, transient checks, JITs, mixing deep and shallow types) has cut the median worst case to about 3x ([Greenman, PLDI 2022](https://par.nsf.gov/servlets/purl/10331159)).
-- **In December 2026.** TypeScript 7 and the Python checkers keep erasure; Typed Racket offers Deep, Shallow and Optional modes; Elixir 1.20 (June 2026) ships a gradual set-theoretic type system that stays sound without inserting checks.
+- **In December 2026.** TypeScript 7 and the Python checkers keep erasure; Typed Racket offers Deep, Shallow and Optional modes; Elixir 1.20 (June 2026) ships a gradual [[Set-Theoretic Types|set-theoretic]] type system that stays sound without inserting checks.
 
 ---
 
@@ -372,7 +372,7 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 
 ### Elixir: Safe Erasure
 
-*Elixir's type system, designed with Castagna and Duboc, combines gradual typing with set-theoretic types and stays sound without inserting any checks.*
+*Elixir's type system, designed with Castagna and Duboc, combines gradual typing with [[Set-Theoretic Types|set-theoretic types]] and stays sound without inserting any checks.*
 
 - **`dynamic()` is a range, not a wildcard.** It can be intersected with static types (`dynamic() and number()`), and it narrows as code uses a value. "Elixir will only emit a typing violation if the supplied types and the accepted types are disjoint", so reported errors are ones guaranteed to fail ([Elixir 1.20 release post](https://elixir-lang.org/blog/2026/06/03/elixir-v1-20-0-released)).
 - **Strong arrows.** A function is *strong* if it "can be statically proven that, when evaluated on values outside of its input types (i.e. its domain), it will error". The checker negates the domain (set-theoretic types make the complement computable), checks the body, and if the result is `none()` or inside the declared output, callers from untyped code can trust the return type with no cast ([strong arrows post](https://elixir-lang.org/blog/2023/09/20/strong-arrows-gradual-typing/)).
@@ -440,7 +440,7 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 - Ronald Garcia, Alison M. Clark, Éric Tanter, [Abstracting Gradual Typing, POPL 2016](https://popl16.sigplan.org/details/POPL-2016-papers/59/Abstracting-Gradual-Typing) ([Tanter's slides](https://pleiad.cl/_media/people/etanter/agt.pdf)).
 - Max S. New, Amal Ahmed, [Graduality from Embedding-Projection Pairs (extended version)](https://arxiv.org/pdf/1807.02786).
 - Matías Toro, Elizabeth Labrada, Éric Tanter, [Gradual Parametricity, Revisited, POPL 2019](https://arxiv.org/abs/1807.04596v3).
-- Giuseppe Castagna, Victor Lanvin, Tommaso Petrucciani, Jeremy G. Siek, Gradual Typing: A New Perspective, POPL 2019 (set-theoretic gradual typing; listed in the [gradual typing bibliography](https://samth.github.io/gradual-typing-bib)).
+- Giuseppe Castagna, Victor Lanvin, Tommaso Petrucciani, Jeremy G. Siek, [Gradual Typing: A New Perspective, POPL 2019](https://www.irif.fr/~gc/papers/popl19.pdf) (set-theoretic gradual typing; listed in the [gradual typing bibliography](https://samth.github.io/gradual-typing-bib)).
 
 **Performance**
 - Asumu Takikawa, Daniel Feltey, Ben Greenman, Max S. New, Jan Vitek, Matthias Felleisen, [Is Sound Gradual Typing Dead?, POPL 2016](https://popl16.sigplan.org/details/POPL-2016-papers/19/Is-Sound-Gradual-Typing-Dead-) ([talk slides](https://www.ccs.neu.edu/home/asumu/slides/popl-2016-01-21.pdf)).
@@ -480,6 +480,7 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 - [[JIT Compilation]] and [[Deoptimization and Speculation]]: how Pycket and Static Python's JIT remove cast overhead.
 - [[Hidden Classes and Elements Kinds]]: the object-shape trick Pycket applies to Racket's chaperones.
 - [[Higher-Order Contracts]]: the wrappers, blame rules, chaperones and collapsible contracts that Deep Typed Racket compiles types into.
+- [[Set-Theoretic Types]]: union, intersection and negation types with semantic subtyping, the basis of Elixir's strong arrows and the POPL 2019 reading of `?`.
 - [[Effect Types]] and [[Dependent and Refinement Types]]: type systems AGT has gradualized.
 - [[Dataflow Analysis]]: the analysis behind narrowing and Elixir's guard refinement.
 - [[Compiler Benchmarking Methodology]]: measuring all configurations of a gradual program is a benchmarking problem in its own right.

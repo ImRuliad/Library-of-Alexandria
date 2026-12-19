@@ -533,6 +533,7 @@ Scala extractors (`unapply`) and Python class patterns call user code, so a comp
 
 - [[Algebraic Data Type Representation]] — How the tag the match switches on is stored: OCaml blocks, Rust niches, Swift spare bits, GHC pointer tags.
 - [[Subtype Checking]] — Each `instanceof` in a Java or Scala pattern chain is one of these checks; why failing checks dominate.
+- [[Set-Theoretic Types]] — CDuce and Elixir type each clause with the input minus what earlier clauses caught.
 - [[Virtual and Interface Dispatch]] — The other way to pick code by class: one indirect call instead of a chain of tests.
 - [[Branch Lowering and If-Conversion]] — How the `switch` on a tag becomes a jump table, bit test or compare tree.
 - [[Jump Threading]] — The kind of pass that removes the re-tests a backtracking automaton leaves behind.

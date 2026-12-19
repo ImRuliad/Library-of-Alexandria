@@ -454,6 +454,7 @@ The fight in 2026 was over **who chooses the semantic**. Because the build picks
 - [[Type Systems and Inference]]: the static systems contracts complement.
 - [[Dependent and Refinement Types]]: manifest contracts are refinement types with run-time casts.
 - [[Subtype Checking]]: the contravariance that the even-odd blame rule mirrors.
+- [[Set-Theoretic Types]]: Elixir's strong arrows use negation types to prove that no wrapper is needed at a boundary.
 - [[Typestate and Session Types]]: static protocols; temporal and trace contracts check the same kind of rule at run time.
 - [[Effect Types]]: the static side of effect-handler contracts.
 - [[Control-Flow Analysis for Higher-Order Programs]] and [[Abstract Interpretation]]: the analysis family behind soft contract verification.

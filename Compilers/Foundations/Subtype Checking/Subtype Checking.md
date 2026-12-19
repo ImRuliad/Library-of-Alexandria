@@ -532,4 +532,5 @@ Open problems:
 - [[Pattern Matching Compilation]] — How `switch` and `match` become ordered chains of these tests, and why Java's `typeSwitch` is a linear `instanceof` run.
 - [[Generic Variance and Reified Casts]] — Which casts exist in the first place: covariant array stores, javac's inserted `checkcast`s for erased generics, and .NET's variant interface casts.
 - [[Runtime Type Metadata and Reflection]] — The type records these checks read, from Itanium typeinfo to HotSpot's Klass and Go's `abi.Type`.
+- [[Set-Theoretic Types]] — Static subtyping as set inclusion over unions, intersections and negations, decided by emptiness checks rather than tag tests.
 - [[Higher-Order Contracts]] — Function contracts flip blame at argument positions, the run-time twin of contravariant subtyping.

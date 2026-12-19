@@ -406,7 +406,7 @@ Lower down the types get simpler but don't vanish: [[LLVM]] IR and [[MLIR]] valu
 |---|---|---|
 | Status, Nov 2026 | Beta since Dec 16, 2025; "currently in beta" with no stable API; release 0.0.110 on Nov 25, 2026 ([GitHub](https://github.com/astral-sh/ty/), [release](https://github.com/astral-sh/ty/releases/tag/0.0.110)) | 1.0 on May 12, 2026 ([Pyrefly blog](https://pyrefly.org/blog/v1.0/)) |
 | Speed claims | 10x to 60x faster than mypy and Pyright uncached; 4.7 ms to re-check after an edit in PyTorch ([Astral](https://astral.sh/blog/ty)) | PyTorch full check 34% faster than its beta; 19 ms after an edit, down from 2.4 s |
-| Type-system notes | First-class intersection types, intersection-based narrowing, reachability via inference ([ty docs](https://docs.astral.sh/ty/features/type-system/)) | Shared engine for CLI and IDE; `pyrefly infer` drafts annotations; experimental tensor-shape checking |
+| Type-system notes | First-class [[Set-Theoretic Types|intersection types]], intersection-based narrowing, reachability via inference ([ty docs](https://docs.astral.sh/ty/features/type-system/)) | Shared engine for CLI and IDE; `pyrefly infer` drafts annotations; experimental tensor-shape checking |
 | Users named | Astral's own projects | Instagram, PyTorch, NumPy, JAX |
 
 Each project's numbers come from its own benchmarks, measured at different times, so compare with care.
@@ -489,6 +489,7 @@ Open problems:
 - [[Region-Based Memory Management]] — Region inference builds on HM with region variables, effects and polymorphic recursion.
 - [[Linear and Uniqueness Types]] — Substructural types: dropping contraction and weakening to track ownership, moves and in-place update.
 - [[Binary Lifting and Decompilation]] — Type inference run backwards on machine code: Retypd's subtyping constraints and learned type recovery.
+- [[Set-Theoretic Types]] — Union, intersection and negation types with subtyping as set inclusion: CDuce, Elixir, Luau and ty.
 - [[Subtype Checking]] — The run-time side of nominal subtyping: how `instanceof` and casts are answered in a few instructions.
 - [[Swift Witness Tables and Resilience]] — Dictionary passing extended to layout: how Swift compiles protocols and associated types without specializing.
 - [[Pattern Matching Compilation]] — Compiling matches on algebraic data types and sealed hierarchies, and checking them for exhaustiveness.
