@@ -321,7 +321,7 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 
 ---
 
-*Proposer boost is a patch that trades one attack surface for another and assumes most validators are online. Honest reorgs discipline late proposers but also make network slowness costlier. The clean fix, a fork choice that is reorg-resilient by construction, is still research.*
+*Proposer boost is a patch that trades one attack surface for another and assumes most validators are online. Honest reorgs discipline late proposers but also make network slowness costlier. The clean fix, a fork choice that is [[Reorg-Resilient Fork Choice|reorg-resilient by construction]], is still research.*
 
 | Design | Fixes | Costs |
 |---|---|---|
@@ -391,3 +391,4 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 - [[Differential Testing of Consensus Clients]] — how clients are tested to make identical fork-choice decisions, and the cases (future attestations) where they didn't.
 - [[Quick Slots and Slot Deadlines]] — EIP-8198, which would shrink every deadline here by a sixth.
 - [[Inactivity Leak Attacks and Partition Safety]] — the bouncing attack on justification and the leak-driven attacks that end in conflicting finality.
+- [[Reorg-Resilient Fork Choice]] — view-merge, Goldfish, RLMD-GHOST, available attestation and 2-Prop compared, and the FFG-filter attacks.

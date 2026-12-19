@@ -199,7 +199,7 @@ $$
 \pi < \eta \quad\text{(safety through asynchrony)}\qquad \text{vs.}\qquad \gamma < \beta \quad\text{(churn per } \eta \text{ rounds below the fault budget)}
 $$
 
-*In words:* the longer you remember votes, the longer an outage you survive, and the less able you are to follow validators that come and go. **Example.** With $\eta = 4$ rounds, a 3-round network stall is safe; a 5-round stall is not. And if a third of the validators that voted in the last 4 rounds have since gone to sleep, the protocol can stop making progress even with no Byzantine validators at all. Fork-choice details (view-merge, proposer boost's replacements) belong to the planned [[Reorg-Resilient Fork Choice]] note.
+*In words:* the longer you remember votes, the longer an outage you survive, and the less able you are to follow validators that come and go. **Example.** With $\eta = 4$ rounds, a 3-round network stall is safe; a 5-round stall is not. And if a third of the validators that voted in the last 4 rounds have since gone to sleep, the protocol can stop making progress even with no Byzantine validators at all. Fork-choice details (view-merge, proposer boost's replacements) are in [[Reorg-Resilient Fork Choice]].
 
 ### Deterministic Sleepy Consensus: TOB-SVD and Majorum
 
@@ -285,7 +285,7 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 - [[Accountability and BFT Forensics]] — accountability gadgets and why available chains can't name culprits.
 - [[Fast Confirmation Rules]] — confirmations between the available head and finality.
 - [[Proposer Boost and Reorg Attacks]] — Ethereum's patches for balancing and withholding attacks.
-- [[Reorg-Resilient Fork Choice]] — view-merge, Goldfish and RLMD-GHOST as fork-choice designs (planned).
+- [[Reorg-Resilient Fork Choice]] — view-merge, Goldfish and RLMD-GHOST as fork-choice designs, and the bouncing attack on the FFG filter.
 - [[One-Round BFT Finality]] — the classic-BFT version of trading resilience for speed.
 - [[Failure Models]] — synchrony, partial synchrony and what each assumption buys.
 - [[Weighted and Dynamic Quorums]] — counting stake rather than nodes in committees.

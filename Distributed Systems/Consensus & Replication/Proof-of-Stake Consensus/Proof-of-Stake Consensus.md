@@ -468,6 +468,7 @@ Open problems:
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
 - [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.
 - [[Proposer Boost and Reorg Attacks]] — ex-ante and ex-post reorgs, why the boost is 40%, honest reorgs of late blocks and timing games.
+- [[Reorg-Resilient Fork Choice]] — the bouncing attack, unrealized justification, and view-merge as proposer boost's replacement.
 - [[Differential Testing of Consensus Clients]] — spec vectors, differential fuzzing and mainnet replay that keep six consensus clients agreeing, and the stake thresholds that make a divergence costly.
 - [[Non-Finality Resilience Testing]] — what long non-finality does to clients (Holesky 2025, state growth past 1 TB), the inactivity leak's timescales, and the non-finality devnets and scenarios that test it.
 - [[Inactivity Leak Attacks and Partition Safety]] — how the leak turns a long partition into conflicting finality, and the Byzantine strategies that speed it up.

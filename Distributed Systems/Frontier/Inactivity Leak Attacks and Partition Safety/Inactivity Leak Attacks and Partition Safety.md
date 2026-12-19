@@ -280,7 +280,7 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 - **Exit queue versus the model.** The paper treats ejection as instant. Under the current rate-limited exit queue, uneven splits take longer to break and the over-one-third attack's jump is smoothed; nobody has redone the analysis with the queue (this note's reading).
 - **Detecting a partition.** A client can't tell "they're offline" from "we're cut off". A rule such as "stop finalizing on a leak-only supermajority" would sacrifice the recovery the leak exists for. The 2018 thread suggested a hard-coded waiting period or a hard fork instead ([ethresear.ch](https://ethresear.ch/t/explaining-the-liveness-guarantee/4228)).
 - **Accountability for leak-driven finality.** Accountable safety covers a fixed set; there is no slashing rule that blames a validator for finalizing on a branch whose other side was drained. Making the leak itself accountable is open ([[Accountability and BFT Forensics]]).
-- **Bouncing under today's fork choice.** The probabilistic bouncing analysis assumes a rule the spec no longer has; its odds under unrealized justification are not worked out in the sources read.
+- **Bouncing under today's fork choice.** The probabilistic bouncing analysis assumes a rule the spec no longer has; its odds under unrealized justification are not worked out in the sources read (see [[Reorg-Resilient Fork Choice#Does Today's Filter Close Bouncing?|Reorg-Resilient Fork Choice]]).
 
 ## ***Resources***
 ---
@@ -323,3 +323,4 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) how nodes pick a side after double finality.
 - [[Reconfiguration]] — validator-set change, the root of why accountability fails here.
 - [[Succinct Light Clients]] — clients that trust finality and would follow either branch.
+- [[Reorg-Resilient Fork Choice]] — the bouncing attack, the removed safe-slots window and unrealized justification in detail.
