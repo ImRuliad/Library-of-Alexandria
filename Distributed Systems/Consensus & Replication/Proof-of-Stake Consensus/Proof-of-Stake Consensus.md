@@ -466,3 +466,4 @@ Open problems:
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
 - [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.
 - [[Proposer Boost and Reorg Attacks]] — ex-ante and ex-post reorgs, why the boost is 40%, honest reorgs of late blocks and timing games.
+- [[Differential Testing of Consensus Clients]] — spec vectors, differential fuzzing and mainnet replay that keep six consensus clients agreeing, and the stake thresholds that make a divergence costly.

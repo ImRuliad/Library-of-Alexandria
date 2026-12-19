@@ -32,7 +32,7 @@ sources:
   - https://arxiv.org/html/2604.14437v1
   - https://arxiv.org/html/2601.08998v1
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -347,3 +347,4 @@ The Ethereum Foundation's Protocol Security team describes the same economics fr
 - [[Reward Hacking in Code Benchmarks]] — Why "hacked" bugs need client-visible reproduction (AI & ML).
 - [[Prompt Injection and Agent Security]] — Risks of agents reading untrusted repository content (AI & ML).
 - [[Compiler Testing and Fuzzing]] — The same generator-plus-oracle idea for compilers.
+- [[Differential Testing of Consensus Clients]] — differential fuzzers for Ethereum clients (Forky, SpecTrum) and APIDiffer's LLM filter for false positives.

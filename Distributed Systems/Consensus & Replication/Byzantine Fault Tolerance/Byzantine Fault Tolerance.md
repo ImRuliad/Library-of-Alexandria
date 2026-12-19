@@ -21,7 +21,7 @@ sources:
   - https://www.arxiv.org/pdf/2510.01216
   - https://brooker.co.za/blog/2020/10/05/consensus/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -275,3 +275,4 @@ Open problems:
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agora's HotStuff safety bugs, such as lock amnesia after restart.
 - [[Data Availability Sampling]] — Data withholding as a Byzantine fault that can't be proven after the fact, checked by erasure coding plus random sampling.
 - [[Proofs of Storage and Retrievability]] — Storage providers paid per byte as Byzantine provers; Walrus uses $2f+1$ quorums instead of deadlines to catch deleted data.
+- [[Differential Testing of Consensus Clients]] — independent client implementations as N-version programming, and why their failures are correlated (Knight and Leveson).

@@ -18,7 +18,7 @@ sources:
   - https://brink.dev/blog/2026/06/25/bedrock-deterministic-hypervisor/
   - https://s2.dev/blog/dst
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -234,3 +234,4 @@ Open problems:
 - [[Fault Injection and Chaos Engineering]] — fault injection on real clusters and in production, and targeted injectors like CrashTuner and Legolas
 - [[Crash Consistency]] — the crash states a simulated disk must be able to produce, and testers like ALICE, CrashMonkey and LazyFS
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that write the hypotheses, workloads and generators a simulator runs, and what they found in 2026.
+- [[Differential Testing of Consensus Clients]] — comparing independent Ethereum clients and an executable spec on the same inputs; Antithesis tested the Merge as a whole-system simulation.

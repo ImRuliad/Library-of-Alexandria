@@ -416,3 +416,4 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
+- [[Differential Testing of Consensus Clients]] — Gloas fork choice compliance tests, the Lodestar PTC signature gap they missed, and the multi-client ePBS scenarios.

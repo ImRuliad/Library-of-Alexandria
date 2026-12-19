@@ -55,7 +55,7 @@ sources:
   - https://www.fma.gv.at/en/dora-digital-operational-resilience/
   - https://aws.amazon.com/blogs/industries/dora-scenario-testing-with-aws-fault-injection-service/
 created: 2026-11-28
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -513,3 +513,4 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[Fleet Health and Hardware Screening]] — Burn-in, health checks and quarantine of faulty hardware.
 - [[Service Discovery]] — The empty and stale discovery results worth injecting.
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that turn attack hypotheses into failing tests (Agora) or write models for a model checker (Specula).
+- [[Differential Testing of Consensus Clients]] — Ethereum's multi-client test stack (Hive, Kurtosis, Attacknet, shadow forks) and what output comparison can't catch.

@@ -20,7 +20,7 @@ sources:
   - https://arxiv.org/pdf/2610.30114
   - https://software.imdea.org/news/2026/10-28-accord/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -253,3 +253,4 @@ Open problems:
 - [[Verified Database Isolation]] — proofs and model checks aimed at transaction isolation: VerIso, vMVCC, the Aarhus free theorem, MongoDB's TLA+
 - [[Mechanized Language Specifications]] — the same spec-as-oracle idea for programming languages: SpecTec, a-mir-formality, K
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Specula's agent-written, trace-validated TLA+ specs and the bugs model checking found with them.
+- [[Differential Testing of Consensus Clients]] — Ethereum's executable pyspec as a test oracle, generated fork choice suites and SpecTrum's mechanized-spec fuzzing.
