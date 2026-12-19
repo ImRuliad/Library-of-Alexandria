@@ -41,7 +41,7 @@ sources:
   - https://raw.githubusercontent.com/ipfs/kubo/master/docs/changelogs/v0.42.md
   - https://docs.rs/crate/discv5/0.11.0
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -324,7 +324,7 @@ Sources: [paper](https://pdos.csail.mit.edu/6.824/papers/kademlia.pdf), [BEP 5](
 - **IPFS Amino DHT.** About 23,000 to 25,000 distinct server IPs and about 400,000 client nodes seen per week in May and June 2026, after a spike to about 525,000 clients in late April; average lookup just above 0.3 s ([ProbeLab, Jul 2026](https://discuss.ipfs.tech/t/probelab-s-notable-ipfs-performance-results-week-29-2026/20276); [Apr 2026](https://discuss.ipfs.tech/t/probelabs-notable-ipfs-performance-results-week-18-2026/20107)). Optimistic provide, default since Kubo 0.39.0, brought publishes under a second ([ProbeLab, Mar 2026](https://probelab.io/blog/optimistic-provide/)). Kubo 0.42 added `ipfs provide once`, per-peer timeouts on provider sends so one dead peer cannot stall a reprovide cycle (go-libp2p-kad-dht 0.40.0), and clearer settings for turning reproviding off ([changelog](https://raw.githubusercontent.com/ipfs/kubo/master/docs/changelogs/v0.42.md)).
 - **Ethereum execution layer.** Geth (1.14.9+), Nimbus and Erigon (3.3.3+) run discv5 by default; Besu, Nethermind and Reth support it but had it off in their releases. The tracker set January 2026 deadlines for support and default-on, with discv4 off by default by Glamsterdam ([EL discv5 tracker](https://notes.ethereum.org/@cskiraly/el-discovery-v5-tracker)). Moving off discv4 also moves away from the table that the 2018, 2019 and 2025 attacks targeted, though the 2025 attack's DNS-list and inbound-slot steps do not depend on the discovery protocol ([Shi et al.](https://arxiv.org/pdf/2601.16560)).
 - **Ethereum consensus layer.** discv5 with `cgc` and `nfd` in ENRs is how PeerDAS nodes find custody peers since Fusaka (December 2025) ([Fulu p2p spec](https://ethereum.github.io/consensus-specs/specs/fulu/p2p-interface)). Topic advertisement remains a draft, so subnet discovery is still crawl-and-filter. The Rust discv5 crate used by Lighthouse released 0.11.0 in June and 0.12.0 in September 2026 ([docs.rs](https://docs.rs/crate/discv5/0.11.0)).
-- **Bitcoin.** Bitcoin Core 31.0 (April 19, 2026) ships embedded asmap data, still opt-in (`-asmap`), and adds `-privatebroadcast` to send your own transactions only over Tor or I2P, one connection per transaction ([31.0 notes](https://bitcoincore.org/en/releases/31.0/)).
+- **Bitcoin.** Bitcoin Core 31.0 (April 19, 2026) ships embedded asmap data, still opt-in (`-asmap`), and adds `-privatebroadcast` to send your own transactions only over Tor or I2P, one connection per transaction ([31.0 notes](https://bitcoincore.org/en/releases/31.0/)); compare Dandelion in [[Validator Network Anonymity#Dandelion and Dandelion++|Validator Network Anonymity]].
 - **Research.** Active Sybil attacks against DHT detection (2025) and the Geth discv4 eclipse (2025) are the newest results on the attack side; region-wide storage and disjoint paths are the newest on the defence side ([de Moura Netto et al.](https://arxiv.org/html/2505.01139v1); [Shi et al.](https://arxiv.org/pdf/2601.16560)).
 
 ## ***Trade-offs & Open Problems***
@@ -402,4 +402,5 @@ Sources: [paper](https://pdos.csail.mit.edu/6.824/papers/kademlia.pdf), [BEP 5](
 - [[Proof-of-Stake Consensus]]: what an eclipsed validator loses.
 - [[Virtual Actors]]: Orleans's one-hop DHT inside a trusted cluster.
 - [[Learned Indexes]]: LEAD, a learned order-preserving hash for a Chord-style DHT.
-- Planned: [[Validator Network Anonymity]], [[NAT Traversal and Hole Punching]], [[Transaction Relay and Mempool Sync]].
+- [[Validator Network Anonymity]]: what discovery and gossip metadata reveal about validators, and the defences.
+- Planned: [[NAT Traversal and Hole Punching]], [[Transaction Relay and Mempool Sync]].

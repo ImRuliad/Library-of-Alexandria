@@ -43,7 +43,7 @@ sources:
   - https://blog.ethereum.org/2026/10/22/glamsterdam-hoodi-delay
   - https://eips.ethereum.org/EIPS/eip-8390
 created: 2026-11-29
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -453,5 +453,6 @@ Open problems:
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
+- [[Validator Network Anonymity]] — hiding where a validator runs: attestation-subnet deanonymization, Dandelion, Tor-push, mixnets, sentry nodes and DVT.
 - [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, and why a validator's one-vote-per-slot rule doubles as state management for a stateful key.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.

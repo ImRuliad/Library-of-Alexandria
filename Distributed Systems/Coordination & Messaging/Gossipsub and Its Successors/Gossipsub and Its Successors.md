@@ -36,7 +36,7 @@ sources:
   - https://specs.optimism.io/protocol/rollup-node-p2p.html
   - https://coinranking.com/news/ethereum-targets-january-26-glamsterdam-mainnet-hoodi-test-december
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -398,6 +398,7 @@ Open problems:
 - [[Proof-of-Stake Consensus]] and [[Byzantine Fault Tolerance]]: the protocols whose votes and blocks ride on gossipsub.
 - [[Recursive Proof Aggregation]]: aggregate proofs merged up a tree across subnets, and what that costs in gossip bandwidth.
 - [[Secret Leader Election]]: attestation traffic on the P2P layer lets observers map validators to IPs, which is what makes a public proposer schedule a DoS target.
+- [[Validator Network Anonymity]]: how attestation subnets reveal a message's origin, and anonymous-publishing add-ons (Tor-push, Dandelion++, SPREAD).
 - [[LLM Agents for Bug Hunting in Distributed Systems]]: the 2026 gossipsub CVE.
 - [[Tail Latency and Hedging]]: the same latency-versus-redundant-work trade in request serving.
 - Planned: [[Erasure-Coded Block Propagation]].

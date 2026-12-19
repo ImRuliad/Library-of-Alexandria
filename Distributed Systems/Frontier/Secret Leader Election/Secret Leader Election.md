@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/abs/2409.04366v2
   - https://www.usenix.org/conference/usenixsecurity25/presentation/heimbach
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -95,7 +95,7 @@ Most [[Proof-of-Stake Consensus]] protocols, and many classic [[Byzantine Fault 
 
 The attack Ethereum worries about ([ethereum.org](https://ethereum.org/roadmap/secret-leader-election/); [EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)):
 
-1. Map validator keys to IP addresses. This is practical: four listening nodes over three days deanonymized more than 15% of Ethereum validators from attestation traffic ([Heimbach et al., USENIX Security 2025](https://arxiv.org/abs/2409.04366v2)).
+1. Map validator keys to IP addresses. This is practical: four listening nodes over three days deanonymized more than 15% of Ethereum validators from attestation traffic ([Heimbach et al., USENIX Security 2025](https://arxiv.org/abs/2409.04366v2); how it works in [[Validator Network Anonymity#How Validators Get Located|Validator Network Anonymity]]).
 2. Read the public schedule (the next two epochs, about 12.8 minutes, on Ethereum since [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917)).
 3. Flood each upcoming proposer for the few seconds around its slot. The slot is missed; the next proposer (perhaps the attacker) collects the extra fees and MEV of two slots.
 
@@ -153,7 +153,7 @@ Several leaders per slot means competing blocks and more work for the fork-choic
 | A shuffled crowd | Blind each candidate's identity, shuffle many times, pick a position | Whisk, BEHG's DDH scheme |
 | Anonymous credentials | Prove "I am one of the validators" with a ring signature or ring VRF; submit through an anonymity network | Sassafras |
 | Encrypted computation | Run the election inside threshold FHE so nobody sees intermediate values | BEHG's TFHE scheme, Homomorphic Sortition, Qelect, Relect |
-| The network | Hide the leader's IP rather than its identity (Dandelion, mixnets, sentry nodes) | Out-of-protocol mitigations ([EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)) |
+| The network | Hide the leader's IP rather than its identity (Dandelion, Tor, mixnets, sentry nodes) | Out-of-protocol mitigations; see [[Validator Network Anonymity]] |
 
 The first three hide *who* the leader is. The last hides *where* it is, which is enough against DoS but not against bribery or targeted censorship by other means.
 
@@ -266,7 +266,7 @@ $$
 
 *Reading:* $s$ slots, $v$ authorities, $a$ attempts each, redundancy $r$; on average $a \cdot v \cdot T = r \cdot s$ tickets pass, so there are about $r$ times as many valid tickets as slots. *Example:* $v = 1{,}000$, $a = 3$, $s = 600$, $r = 2$ gives $T = 1200/3000 = 0.4$ and about 1,200 valid tickets for 600 slots; the RFC estimates the chance of fewer than 600 at about $4 \cdot 10^{-13}$.
 
-Valid tickets are sorted on-chain and assigned outside-in (lowest, highest, next lowest, …). The slot owner claims it by sealing its block with a plain (non-ring) VRF signature from its authority key over the same ticket input; verifiers check that the signed output equals the ticket ID stored for that slot, which reveals the owner only at that moment. Tickets are handed to the next epoch's authorities ("relayers") to submit, because submitting directly would leak the sender's IP; the RFC leaves a mixnet to future work. Empty slots fall back to a public, hash-chosen authority. Whisk's authors noted Sassafras's anonymity set is the whole validator set, but that it depends on a network anonymity layer and (in its 2022 proof of concept) a trusted setup ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
+Valid tickets are sorted on-chain and assigned outside-in (lowest, highest, next lowest, …). The slot owner claims it by sealing its block with a plain (non-ring) VRF signature from its authority key over the same ticket input; verifiers check that the signed output equals the ticket ID stored for that slot, which reveals the owner only at that moment. Tickets are handed to the next epoch's authorities ("relayers") to submit, because submitting directly would leak the sender's IP; the RFC leaves a mixnet to future work (a Substrate mixnet for transaction submission exists; see [[Validator Network Anonymity#Mixnets|mixnets]]). Empty slots fall back to a public, hash-chosen authority. Whisk's authors noted Sassafras's anonymity set is the whole validator set, but that it depends on a network anonymity layer and (in its 2022 proof of concept) a trusted setup ([ethresear.ch](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)).
 
 ### Homomorphic Sortition and FHE Elections
 
@@ -324,14 +324,14 @@ Whisk's security rests on DDH, which a quantum computer breaks ([EF Cryptography
 | Shuffle-based SSLE | Exactly one leader; cheap crypto | Public candidate set amplifies DoS; big blocks and state; RANDAO grinding at selection points; not PQ |
 | Ring-VRF tickets | Whole-set anonymity | Needs anonymous submission; curve-based |
 | FHE-based SSLE | Whole-set anonymity; PQ possible | Seconds to days of compute; threshold-key setup |
-| Network anonymity only | No consensus change | Dandelion variants too weak for Ethereum; mixnets add latency ([EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)) |
+| Network anonymity only | No consensus change | Dandelion variants too weak for Ethereum ([EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)); Tor and mixnets add latency ([[Validator Network Anonymity]]) |
 
 Open problems:
 
 - **Protocol features that need a known proposer.** SSLE makes it impossible to penalise missed proposals and blocks designs where the proposer speaks first, such as broadcasting an inclusion list ([Whisk drawbacks](https://ethresear.ch/t/whisk-a-practical-shuffle-based-ssle-protocol-for-ethereum/11763)); builders can't pre-register a fee recipient, and explorers can't attribute missed slots ([EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)). Preconfirmations rely on the opposite. How to keep both is open.
 - **Sizing the anonymity set against a real attacker.** Burianová et al. argue a public set smaller than the validator set must be sized against a realistic attacker budget; the right size for mainnet, and whether shuffling can stay safe at larger candidate lists, is unresolved ([ETHReS 2026](https://ceur-ws.org/Vol-4353/paper7.pdf); [EIP-7441](https://eips.ethereum.org/EIPS/eip-7441)).
 - **Post-quantum and practical at once.** Lattice schemes work for thousands of parties in seconds but not for a million validators at 12-second (or shorter) slots; isogeny shuffles lack zero-knowledge proofs.
-- **Validators are not nodes.** The protocol hides validators, but the attacker targets IP addresses; when many validators share a node, the effective anonymity set shrinks (8,192 validators to about 2,108 nodes in Whisk's estimate). Validator deanonymization from P2P traffic is already practical ([Heimbach et al.](https://arxiv.org/abs/2409.04366v2)).
+- **Validators are not nodes.** The protocol hides validators, but the attacker targets IP addresses; when many validators share a node, the effective anonymity set shrinks (8,192 validators to about 2,108 nodes in Whisk's estimate). Validator deanonymization from P2P traffic is already practical ([Heimbach et al.](https://arxiv.org/abs/2409.04366v2)), and a hidden proposer's own earlier attestations can locate its node ([[Validator Network Anonymity#How It Combines With Secret Leader Election|Validator Network Anonymity]]).
 - **Grinding at the selection points.** Any SSLE seeded by a biasable beacon inherits its bias; Whisk concentrates it into two moments a day that are worth bribing for. An unbiasable beacon ([[Verifiable Delay Functions and Randomness Beacons]]) would close it.
 - **Network layer studies.** Existing simulations omit the P2P layer, so eclipse and timing attacks against hidden leaders haven't been measured ([ETHReS 2026](https://ceur-ws.org/Vol-4353/paper7.pdf)).
 
@@ -378,5 +378,6 @@ Open problems:
 - [[Byzantine Fault Tolerance]], [[Asynchronous Consensus]] and [[One-Round BFT Finality]] — leader-based protocols whose leaders are DoS targets.
 - [[Fair Ordering]] — the ordering power a skipped leader hands to the next one.
 - [[Leaderless Consensus]] — avoiding a single leader altogether.
-- Planned: [[Validator Network Anonymity]] (hiding the leader's IP instead of its identity), [[Based Preconfirmations and Proposer Lookahead]] (why Ethereum's schedule got more public), [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
+- [[Validator Network Anonymity]] — hiding the leader's IP instead of its identity: the subnet deanonymization attack, Dandelion, Tor-push, mixnets, SPREAD, sentries and DVT.
+- Planned: [[Based Preconfirmations and Proposer Lookahead]] (why Ethereum's schedule got more public), [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Peer Discovery and Kademlia DHTs]]: how validators find peers, and its [[Peer Discovery and Kademlia DHTs#Eclipse Attacks and Peer Selection|eclipse attacks and peer selection]] section.

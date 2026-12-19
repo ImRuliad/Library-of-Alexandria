@@ -53,7 +53,7 @@ sources:
   - https://blog.celestia.org/introducing-fibre-1tb-s-of-blockspace/
   - https://cryptobriefing.com/celestia-activates-fibre-validator-uploads-rollups/
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -225,7 +225,7 @@ PeerDAS (EIP-7594, Final) keeps one-dimensional coding but turns the slot's blob
 
 - **Rows are blobs.** Each blob's 4,096 values are extended to 8,192 and cut into 128 cells, so a cell is 64 field elements, 2 KiB.
 - **Columns are the unit of networking.** Column $j$ holds cell $j$ of every blob in the block and is gossiped on subnet $j$ (128 subnets, column index modulo 128) as a `DataColumnSidecar` with its cells, the blobs' commitments, one KZG proof per cell and a Merkle inclusion proof of the commitments into the signed block header ([Fulu p2p spec](https://ethereum.github.io/consensus-specs/specs/fulu/p2p-interface)).
-- **Custody.** A node's custody columns are a deterministic function of its node ID, so anyone can compute who should hold what. A node with no validators custodies at least 4; a node with validators custodies one per 32 ETH of attached effective balance, at least 8 and at most all 128, and never lowers its advertised count once raised ([Fulu validator spec](https://ethereum.github.io/consensus-specs/specs/fulu/validator)). A node with 4,096 ETH or more attached is therefore a *supernode* holding every column ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). The count is advertised in the node's ENR under the key `cgc`, which is how peers find custodians through discv5 ([Fulu p2p spec](https://ethereum.github.io/consensus-specs/specs/fulu/p2p-interface); see [[Peer Discovery and Kademlia DHTs]]).
+- **Custody.** A node's custody columns are a deterministic function of its node ID, so anyone can compute who should hold what. A node with no validators custodies at least 4; a node with validators custodies one per 32 ETH of attached effective balance, at least 8 and at most all 128, and never lowers its advertised count once raised ([Fulu validator spec](https://ethereum.github.io/consensus-specs/specs/fulu/validator)). A node with 4,096 ETH or more attached is therefore a *supernode* holding every column ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)). The count is advertised in the node's ENR under the key `cgc`, which is how peers find custodians through discv5 ([Fulu p2p spec](https://ethereum.github.io/consensus-specs/specs/fulu/p2p-interface); see [[Peer Discovery and Kademlia DHTs]]). Because the count scales with stake, it also hints at how much stake a node runs (see [[Validator Network Anonymity#Other Leaks|Validator Network Anonymity]]).
 - **Sampling.** Each slot a node gets at least 8 columns, its custody columns included, and asks peers for any that did not arrive on gossip. If they all arrive and verify, it treats the block's data as available, and only then may a validator vote for the block (same source).
 - **Reconstruction.** Anyone with 64 of the 128 columns rebuilds the rest and republishes them, healing gaps ([ethereum.org](https://ethereum.org/en/roadmap/fusaka/peerdas/)).
 - **Cell proofs move to the sender.** Computing 128 proofs per blob is expensive, so since Fusaka the blob transaction's network wrapper (version 1) carries all `CELLS_PER_EXT_BLOB` cell proofs per blob, computed by the sender, and receivers batch-verify them ([EIP-7594](https://eips.ethereum.org/EIPS/eip-7594)).
@@ -393,6 +393,7 @@ Open problems:
 *The code comes from the storage notes, the adversary from the Byzantine notes, and the dissemination from the gossip notes.*
 
 - [[Peer Discovery and Kademlia DHTs]]: finding custody peers through discv5 and ENR `cgc` fields.
+- [[Validator Network Anonymity]]: what `cgc` and other node metadata reveal about validators.
 - [[Erasure Coding]]: Reed-Solomon, MDS codes, repair cost; a short PeerDAS and Walrus summary that points here.
 - [[Erasure Code Commitments]]: KZG cells, FRIDA, ZODA and newer schemes that bind samples to one codeword, and why repairability decides which one ships.
 - [[Network Coding for Data Availability]]: sampling random combinations of uncoded data instead of fixed codeword positions (RLNC), and RLNC block propagation.
