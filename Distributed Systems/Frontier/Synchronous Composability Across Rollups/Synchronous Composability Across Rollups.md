@@ -329,8 +329,8 @@ $$
 Two large efforts deliberately give up synchrony:
 
 - **OP Stack interop (Lagoon).** A message is two transactions: an *initiating message* (any log on a chain in the destination's dependency set) and an *executing message* that claims it through the `CrossL2Inbox` predeploy, declared in an EIP-2930 access list so nodes can drop unprovable claims ([OP docs](https://docs.optimism.io/op-stack/interop/explainer.md)). Safety is shared: "a block is only safe once every initiating message it depends on has itself reached the same safety level", so "if the safe head lags on either chain, it lags on both" ([interop prep](https://docs.optimism.io/notices/interop-prep.md)). If a chain accepts *unsafe* messages and a peer sequencer equivocates, "the executing-message blocks are reorged out and replaced with deposit-only blocks". That's the reorg-coupling ingredient, without the synchronous call.
-- **Ethereum Interop Layer (EIL).** Built on ERC-4337: users "initiate and settle cross-L2 actions directly from their wallets, not through relayers or solvers", with liquidity providers who "never interact directly with users" ([EF blog](https://blog.ethereum.org/2025/11/18/eil)). It is about one signature for a multi-chain action, not one atomic execution.
-- **Intents.** "asynchronous in time but atomic in outcome": a solver fronts the liquidity and is repaid later. Fine for swaps and bridging; weak for flash loans, liquidations or anything that reads state mid-execution ([Muroch](https://ethresear.ch/t/synchronous-composability-vs-intents-two-paths-to-ethereum-wide-interop/23426)).
+- **Ethereum Interop Layer (EIL).** Built on ERC-4337 (mechanics in [[Intent-Based Interop and Solvers#EIL, Atomic Swaps Inside the Wallet|Intent-Based Interop]]): users "initiate and settle cross-L2 actions directly from their wallets, not through relayers or solvers", with liquidity providers who "never interact directly with users" ([EF blog](https://blog.ethereum.org/2025/11/18/eil)). It is about one signature for a multi-chain action, not one atomic execution.
+- **[[Intent-Based Interop and Solvers|Intents]].** "asynchronous in time but atomic in outcome": a solver fronts the liquidity and is repaid later. Fine for swaps and bridging; weak for flash loans, liquidations or anything that reads state mid-execution ([Muroch](https://ethresear.ch/t/synchronous-composability-vs-intents-two-paths-to-ethereum-wide-interop/23426)).
 
 ### The Designs Side by Side
 
@@ -435,4 +435,5 @@ Two large efforts deliberately give up synchrony:
 - [[Proof-of-Stake Consensus]] — slots, reorgs and finality that set the deadline.
 - [[Restaking and Shared Security]] — another way rollups share one security budget.
 - [[Confidential Computing]] — the TEEs used as interim realtime provers.
+- [[Intent-Based Interop and Solvers]] — the asynchronous path that ships today: solvers, ERC-7683, the OIF and EIL.
 - Planned: [[Cross-Chain Bridge Security]], [[Execution Tickets and Attester-Proposer Separation]].

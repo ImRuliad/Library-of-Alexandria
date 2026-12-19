@@ -426,4 +426,5 @@ $$
 - [[Recursive Proof Aggregation]] — one proof over many rollups' blocks, as Compose's settlement needs.
 - [[Restaking and Shared Security]] — another way rollups and services share one validator set.
 - [[Confidential Computing]] — the TEE batch poster's trust base.
-- Planned: [[Intent-Based Interop and Solvers]], [[Cross-Chain Bridge Security]].
+- [[Intent-Based Interop and Solvers]] — cross-rollup transfers without shared ordering: solvers front funds and settle later.
+- Planned: [[Cross-Chain Bridge Security]].

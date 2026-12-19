@@ -38,7 +38,7 @@ sources:
   - https://brooker.co.za/blog/2014/11/15/exactly-once/
   - https://arxiv.org/pdf/2611.23353
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -398,3 +398,4 @@ Stripe also warns to "Avoid using sensitive data (for example, email addresses o
 - [[Global ID Generation]] — Where unique operation IDs come from.
 - [[Failure Models]] — Why a lost reply and a crashed server look the same.
 - [[Leases and Fencing]] — Epochs that fence zombie producers and workers.
+- [[Intent-Based Interop and Solvers]] — Fill and deposit replay prevention in cross-chain intent contracts.

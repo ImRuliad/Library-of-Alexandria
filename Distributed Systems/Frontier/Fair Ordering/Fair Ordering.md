@@ -393,3 +393,4 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Shared Sequencers]]: one ordering service for many rollups, and why it makes latency races more wasteful under first-come ordering.
 - [[Synchronous Composability Across Rollups]]: one builder ordering L1 and several rollups at once, and the cross-domain MEV that creates.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
+- [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.

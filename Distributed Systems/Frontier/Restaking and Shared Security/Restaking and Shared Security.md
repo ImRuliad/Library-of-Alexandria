@@ -431,4 +431,5 @@ Open problems:
 - [[Byzantine Fault Tolerance]] — the thresholds ($\alpha$) a restaked service inherits.
 - [[Data Availability Sampling]] — the job EigenDA, the first restaked service, does.
 - [[Zonal Isolation and Cell-Based Architecture]] — the same isolation-versus-efficiency trade-off in infrastructure: shared capacity is cheap until one failure spreads.
+- [[Intent-Based Interop and Solvers]] — solver bonds (CoW) and EIL's per-network L1 stake, and Across's UMA-arbitrated bundles.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]], [[Liquid Staking and Stake Concentration]], [[Subjective Slashing and Dispute Resolution]].
