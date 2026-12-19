@@ -238,7 +238,7 @@ $$
 
 *In plain English:* the source chain recorded every request it sent and every answer it used; the destination recorded every request it received and every answer it produced. If both lists match, in order, the answers the source pre-trusted were the real ones, so the optimistic execution was correct. Any difference means the sequencer lied or the state changed, and "the entire bundle reverts, rolling back the L1 and rollup states" ([ethresear.ch](https://ethresear.ch/t/scope-synchronous-composability-protocol-for-ethereum/22978)).
 
-For L1 calls, everything (L1 calls, blob submission, proof verification) goes into **one L1 transaction**, so L1's own atomicity rolls everything back. The sequencer gets a stable L1 view by buying a top-of-block preconfirmation from the next L1 proposer only "for the moments they're composing"; otherwise it runs as an ordinary sequenced rollup ([Fabric](https://eth-fabric.github.io/website/education/composability/scope)). L1-to-L2 calls need validity proofs inside the same slot, because "the L2 must consume L1 state, it must simulate and settle within the same L1 slot"; L2-to-L2 calls don't. L2-to-L1 calls use EIP-7702 delegation so a bundler can wrap the user's signed payload into the L1 transaction.
+For L1 calls, everything (L1 calls, blob submission, proof verification) goes into **one L1 transaction**, so L1's own atomicity rolls everything back. The sequencer gets a stable L1 view by buying a top-of-block preconfirmation from the next L1 proposer only "for the moments they're composing"; otherwise it runs as an ordinary sequenced rollup ([Fabric](https://eth-fabric.github.io/website/education/composability/scope)). L1-to-L2 calls need validity proofs inside the same slot, because "the L2 must consume L1 state, it must simulate and settle within the same L1 slot"; L2-to-L2 calls don't. L2-to-L1 calls use [[Account Abstraction and Smart Accounts#EIP-7702, Code on an Existing Key|EIP-7702 delegation]] so a bundler can wrap the user's signed payload into the L1 transaction.
 
 ### Worked Example, A SCOPE Call That Settles and One That Reverts
 
@@ -329,7 +329,7 @@ $$
 Two large efforts deliberately give up synchrony:
 
 - **OP Stack interop (Lagoon).** A message is two transactions: an *initiating message* (any log on a chain in the destination's dependency set) and an *executing message* that claims it through the `CrossL2Inbox` predeploy, declared in an EIP-2930 access list so nodes can drop unprovable claims ([OP docs](https://docs.optimism.io/op-stack/interop/explainer.md)). Safety is shared: "a block is only safe once every initiating message it depends on has itself reached the same safety level", so "if the safe head lags on either chain, it lags on both" ([interop prep](https://docs.optimism.io/notices/interop-prep.md)). If a chain accepts *unsafe* messages and a peer sequencer equivocates, "the executing-message blocks are reorged out and replaced with deposit-only blocks". That's the reorg-coupling ingredient, without the synchronous call.
-- **Ethereum Interop Layer (EIL).** Built on ERC-4337 (mechanics in [[Intent-Based Interop and Solvers#EIL, Atomic Swaps Inside the Wallet|Intent-Based Interop]]): users "initiate and settle cross-L2 actions directly from their wallets, not through relayers or solvers", with liquidity providers who "never interact directly with users" ([EF blog](https://blog.ethereum.org/2025/11/18/eil)). It is about one signature for a multi-chain action, not one atomic execution.
+- **Ethereum Interop Layer (EIL).** Built on [[Account Abstraction and Smart Accounts|ERC-4337]] (mechanics in [[Intent-Based Interop and Solvers#EIL, Atomic Swaps Inside the Wallet|Intent-Based Interop]]): users "initiate and settle cross-L2 actions directly from their wallets, not through relayers or solvers", with liquidity providers who "never interact directly with users" ([EF blog](https://blog.ethereum.org/2025/11/18/eil)). It is about one signature for a multi-chain action, not one atomic execution.
 - **[[Intent-Based Interop and Solvers|Intents]].** "asynchronous in time but atomic in outcome": a solver fronts the liquidity and is repaid later. Fine for swaps and bridging; weak for flash loans, liquidations or anything that reads state mid-execution ([Muroch](https://ethresear.ch/t/synchronous-composability-vs-intents-two-paths-to-ethereum-wide-interop/23426)).
 
 ### The Designs Side by Side
@@ -434,6 +434,7 @@ Two large efforts deliberately give up synchrony:
 - [[Data Availability Sampling]] — where the composed rollups post their data.
 - [[Proof-of-Stake Consensus]] — slots, reorgs and finality that set the deadline.
 - [[Restaking and Shared Security]] — another way rollups share one security budget.
+- [[Account Abstraction and Smart Accounts]] — ERC-4337 bundling and EIP-7702 delegation that SCOPE's L2-to-L1 calls and EIL rely on.
 - [[Confidential Computing]] — the TEEs used as interim realtime provers.
 - [[Intent-Based Interop and Solvers]] — the asynchronous path that ships today: solvers, ERC-7683, the OIF and EIL.
 - Planned: [[Cross-Chain Bridge Security]], [[Execution Tickets and Attester-Proposer Separation]].
