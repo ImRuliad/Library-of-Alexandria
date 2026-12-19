@@ -30,6 +30,7 @@ sources:
   - https://arxiv.org/html/2605.14103v1
   - https://arxiv.org/pdf/2611.03012
   - https://scholarsmine.mst.edu/ele_comeng_facwork/2662
+  - https://scholarsmine.mst.edu/ele_comeng_facwork/2663
   - https://developer.nvidia.com/blog/nvidia-cudss-library-removes-barriers-to-optimizing-the-us-power-grid
   - https://arxiv.org/pdf/2510.12897v2
   - https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf
@@ -67,7 +68,7 @@ updated: 2026-12-19
 
 - **The math:** AC power flow is a nonlinear system with one or two equations per bus. Newton-Raphson solves it in about 3 to 6 iterations, each one a sparse Jacobian assembly and a sparse linear solve.
 - **The GPU shape:** one grid gives a sparse system of a few hundred to about 140,000 unknowns, too small to fill a GPU alone. Many scenarios on the same grid give a batch of systems with an identical pattern, which is what GPUs and [[Batched Sparse Direct Solvers on GPUs]] are good at.
-- **Main designs (2017 to 2026):** batch QR (Zhou et al., 2017); one-thread-per-case left-looking LU refactorization (Wang et al., 2021); Krylov with block-Jacobi preconditioning (ExaPF, 2020); block-diagonal stacking into cuDSS (ExaPF's `BlockPolarForm`, SABLE, gpusim2grid, 2024 to 2026); and a shared reference inverse with low-rank outage corrections (Hunkemöller et al., 2026).
+- **Main designs (2017 to 2026):** batch QR and batch LU (Zhou et al., 2017); one-thread-per-case left-looking LU refactorization (Wang et al., 2021); Krylov with block-Jacobi preconditioning (ExaPF, 2020); block-diagonal stacking into cuDSS (ExaPF's `BlockPolarForm`, SABLE, gpusim2grid, 2024 to 2026); and a shared reference inverse with low-rank outage corrections (Hunkemöller et al., 2026).
 - **Mixed precision:** SABLE keeps Jacobian values, mismatches and the convergence test in FP64 and runs the sparse LU solves in FP32, with no change in iteration count beyond one ([SABLE](https://arxiv.org/html/2606.07099v1)).
 - **Where it stands (Dec 2026):** the largest open benchmark (14 to 70,000 buses) finds the cuDSS-based gpusim2grid "tracks lightsim2grid", a multi-core CPU solver, matching it on the largest grids and trailing it on the four or five smallest, and finds no evidence that GNN surrogates are yet competitive for power flow ([Donnot et al.](https://arxiv.org/pdf/2610.27930)).
 
@@ -139,14 +140,14 @@ The batch axis is the only one big enough to fill a GPU. This is the same conclu
 ```mermaid
 timeline
     title GPU power flow, 2017 to 2026
-    2017 : Zhou et al. batch QR for N-1 ACPF on a K20C
+    2017 : Zhou et al. batch QR for N-1 ACPF on a K20C ; Zhou et al. batch LU, up to 76x vs KLU
     2020 : ExaPF.jl - Newton fully on GPU, AD Jacobian, BiCGSTAB + block-Jacobi
     2021 : Wang et al. one-thread-per-case LU refactorization, over 100x vs pandapower
     2024 : cuDSS factors ACOPF KKT systems (MadNLP), 30x on factorization
     2026 : JAX vmap + GMRES (May) ; SABLE FP32 LU in cuDSS (Jun) ; gpusim2grid benchmark (Oct) ; low-rank N-1 on H100
 ```
 
-- **2017, batching across contingencies.** Zhou et al. solved N-1 AC power flows as a batch, with GPU Jacobian generation and a batch-QR solver that packs many QR tasks into one larger problem for parallelism and coalesced access. On a K20C and an 8,503-bus system they reported up to 57.6× over single-CPU UMFPACK and about 4× over multi-core KLU ([Zhou et al., IEEE TSG 2017](https://scholarsmine.mst.edu/ele_comeng_facwork/2662)).
+- **2017, batching across contingencies.** Zhou et al. solved N-1 AC power flows as a batch, with GPU Jacobian generation and a batch-QR solver that packs many QR tasks into one larger problem for parallelism and coalesced access. On a K20C and an 8,503-bus system they reported up to 57.6× over single-CPU UMFPACK and about 4× over multi-core KLU ([Zhou et al., IEEE TSG 2017](https://scholarsmine.mst.edu/ele_comeng_facwork/2662)). A companion letter the same year did the same with LU, grouping many factorizations "into one larger problem", up to 76× faster than KLU ([Zhou et al., IEEE TPWRS 2017](https://scholarsmine.mst.edu/ele_comeng_facwork/2663)); [[Level-Scheduled Sparse LU Inside One Thread Block]] places it in the history of fixed-pattern GPU LU.
 - **2020, ExaPF.jl.** An Argonne-led team ran Newton fully on the GPU in Julia, with residuals written in KernelAbstractions.jl, the Jacobian from ForwardDiff.jl compressed by graph coloring, and BiCGSTAB from Krylov.jl with a METIS-partitioned block-Jacobi preconditioner (blocks near 64 × 64, inverted with batched cuBLAS). CPU UMFPACK was still fastest on all four test cases; BiCGSTAB took about 80% of the GPU runtime ([Schanen et al.](https://www.gerad.ca/fr/papers/2836.pdf)).
 - **2021, one pattern, one pivot order.** Wang, Wende-von Berg and Braun (Fraunhofer IEE, pandapower) refactored many Jacobians with a left-looking Gilbert-Peierls LU, using AMD ordering and pivoting chosen once, then reused for every case. They report "a speed-up of over x100" against pandapower, on CPU and GPU ([Wang et al.](https://ar5iv.arxiv.org/html/2101.02270)).
 - **2024, cuDSS arrives for grid optimization.** NVIDIA and the ExaModels and MadNLP developers replaced HSL MA27 with cuDSS inside MadNLP for AC optimal power flow on the ~70,000-node Eastern Interconnection: factorization and solve 30× faster, the whole solve "more than a 10x speedup" over an EPYC 7443 implementation ([NVIDIA blog, Nov 2024](https://developer.nvidia.com/blog/nvidia-cudss-library-removes-barriers-to-optimizing-the-us-power-grid)).
@@ -229,13 +230,13 @@ SABLE's breakdown is a useful warning: most of its gain over ExaPF comes from as
 
 | Approach | Batch layout | Precision | Strength | Weakness | Example |
 |---|---|---|---|---|---|
-| **Batch QR** | Many QR tasks packed into one problem | FP64 | No pivoting worries | More flops than LU | Zhou et al. 2017 |
+| **Batch QR or batch LU** | Many factorization tasks packed into one problem | Not stated on the abstract pages | Higher parallelism and coalesced access | QR costs more flops than LU | Zhou et al. 2017 (TSG, TPWRS) |
 | **One thread per case, G-P LU refactorization** | Values interleaved across the batch; pivot order fixed by a first KLU factorization | FP64 ("numerical stability needed in LU refactorization") | No divergence; fully static index tables | Needs large batches to fill the GPU; topology change means new setup; KLU fallback for failures | Wang et al. 2021 |
 | **Krylov + preconditioner** | One big or many small systems; SpMV and dot products | FP64 | No factorization, low memory, portable (the JAX authors chose GMRES because "JAX's sparse support is less mature") | Iteration counts depend on conditioning; the PEGASE cases were "artificially created" and hard | ExaPF 2020 (BiCGSTAB + block-Jacobi), JAX 2026 (GMRES + fast-decoupled preconditioner) |
 | **Block-diagonal stack into cuDSS** | $B$ Jacobians on the diagonal of one $BN \times BN$ matrix; symbolic analysis once | FP64, or FP32 factor + FP64 residual | Reuses a production supernodal solver; zero-copy with PyTorch/CuPy | CUDA only; batch-size cliffs and silent failures reported in 2026 | ExaPF `BlockPolarForm`, SABLE, gpusim2grid |
 | **Shared reference inverse + low-rank outages** | Dense $J_0^{-1}$ once; each line outage is a rank-4 Woodbury update; inner Neumann or BiCGSTAB | FP32 inverse with TF32 Tensor Core GEMMs; FP64 Newton and correction | No per-outage factorization; dense GEMMs instead of sparse triangular solves | $O(N^2)$ memory (about 1 GB in FP32 for PEGASE 9241); Neumann diverges on about 10% of outages | Hunkemöller et al. 2026 |
 
-Sources: [Zhou et al.](https://scholarsmine.mst.edu/ele_comeng_facwork/2662), [Wang et al.](https://ar5iv.arxiv.org/html/2101.02270), [Schanen et al.](https://www.gerad.ca/fr/papers/2836.pdf), [Zhou, Cope, Foerster & Morstyn](https://arxiv.org/html/2605.14103v1), [ExaPF batch tutorial](https://exanauts.github.io/ExaPF.jl/dev/tutorials/batch_evaluation), [SABLE](https://arxiv.org/html/2606.07099v1), [Donnot et al.](https://arxiv.org/pdf/2610.27930), [Hunkemöller et al.](https://arxiv.org/pdf/2611.03012).
+Sources: [Zhou et al.](https://scholarsmine.mst.edu/ele_comeng_facwork/2662), [Zhou et al. LU](https://scholarsmine.mst.edu/ele_comeng_facwork/2663), [Wang et al.](https://ar5iv.arxiv.org/html/2101.02270), [Schanen et al.](https://www.gerad.ca/fr/papers/2836.pdf), [Zhou, Cope, Foerster & Morstyn](https://arxiv.org/html/2605.14103v1), [ExaPF batch tutorial](https://exanauts.github.io/ExaPF.jl/dev/tutorials/batch_evaluation), [SABLE](https://arxiv.org/html/2606.07099v1), [Donnot et al.](https://arxiv.org/pdf/2610.27930), [Hunkemöller et al.](https://arxiv.org/pdf/2611.03012).
 
 Notes on each:
 
@@ -336,6 +337,7 @@ That is the paper's 253.4×. But the baseline matters. In Donnot et al.'s benchm
 - Zhou, Cope, Foerster, Morstyn, [JAX-Based Batched AC Power Flow for GPU Acceleration and AI Ecosystem Integration](https://arxiv.org/html/2605.14103v1), May 2026.
 - Hunkemöller, Westerbeck, van Dijk, Schewe, Witthaut, [Low-rank corrections to a shared reference Jacobian for GPU-parallel AC N-1 contingency analysis](https://arxiv.org/pdf/2611.03012), 2026.
 - Zhou et al., [GPU-Accelerated Batch-ACPF Solution for N-1 Static Security Analysis](https://scholarsmine.mst.edu/ele_comeng_facwork/2662), IEEE Trans. Smart Grid, 2017.
+- Zhou et al., [GPU-based Batch LU-Factorization Solver for Concurrent Analysis of Massive Power Flows](https://scholarsmine.mst.edu/ele_comeng_facwork/2663), IEEE Trans. Power Systems, 2017.
 - NVIDIA, [NVIDIA cuDSS Library Removes Barriers to Optimizing the US Power Grid](https://developer.nvidia.com/blog/nvidia-cudss-library-removes-barriers-to-optimizing-the-us-power-grid), Nov 2024.
 - Johnson, Lauinger, Shin, Pacaud, [ExaModelsPower.jl](https://arxiv.org/pdf/2510.12897v2): GPU OPF modeling on MadNLP and cuDSS.
 - NVIDIA, [Ada GPU Architecture whitepaper](https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf): RTX 4090 FP32 and FP64 rates.

@@ -434,4 +434,4 @@ Open problems:
 - [[Forward Progress and Inter-Block Synchronization]] — Why blocks can exit but not wait on each other.
 - [[Desynchronizing vmapped While-Loops]] — Compiler rewrites of lockstep loops (planned).
 - [[Batched Interior-Point Methods on GPUs]] — Batched KKT solves with per-instance convergence (planned).
-- [[GPU Power-Flow Solvers]] — Batched Newton-Raphson on power grids (planned).
+- [[GPU Power-Flow Solvers]] — Batched Newton-Raphson on power grids; gpusim2grid's fixed iteration count.

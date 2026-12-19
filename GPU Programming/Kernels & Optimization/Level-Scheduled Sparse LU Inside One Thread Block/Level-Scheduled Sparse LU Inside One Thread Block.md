@@ -349,6 +349,7 @@ In a block kernel, the pivot check is one comparison per divide plus a block-wid
 ---
 *The batched and block-per-cell notes give the setting; the triangular-solve note covers the same level-scheduling ideas for the solve phase.*
 
+- [[GPU Power-Flow Solvers]] — Batched Newton power flow, where a shared level schedule runs across many cases.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — The dense block LU this note replaces, and where it sits in a BDF integrator.
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform batches, refactorization and per-thread generated LU.
 - [[Chemical Kinetics Code Generation for GPUs]] — Generators that would emit these schedules.
