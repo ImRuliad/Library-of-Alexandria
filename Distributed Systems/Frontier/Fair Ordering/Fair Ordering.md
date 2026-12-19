@@ -390,4 +390,5 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Enshrined Proposer-Builder Separation]]: Ethereum's builder market moved in-protocol (EIP-7732); FOCIL is its censorship-resistance complement.
 - [[Based Preconfirmations and Proposer Lookahead]]: based rollups hand L2 ordering to L1 proposers, and preconfirmations sell early, slashable promises about it.
 - [[Accountability and BFT Forensics]]: proving misbehaviour, which ordering manipulation usually escapes.
+- [[Synchronous Composability Across Rollups]]: one builder ordering L1 and several rollups at once, and the cross-domain MEV that creates.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.

@@ -435,3 +435,4 @@ Sources as in the subsections above. The post-quantum column is the signatures a
 - [[Bloom and Range Filters]]: compact block filters, the privacy side of Bitcoin light clients.
 - [[Merkle Tree Certificates]] and [[Tamper-Evident Logs and Auditing]] (planned): the same "trust one signed root, check a path" pattern outside blockchains.
 - [[Execution Proofs and Stateless Validation]] (planned): validators checking execution proofs instead of re-executing.
+- [[Synchronous Composability Across Rollups]]: the synchronous alternative to verifying another chain's header after the fact.

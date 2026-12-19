@@ -413,4 +413,5 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — protecting the proposer, who still picks the bid.
 - [[Accountability and BFT Forensics]] — slashing evidence; the PTC equivocation that ePBS leaves unpunished.
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
+- [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

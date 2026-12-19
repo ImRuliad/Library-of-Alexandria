@@ -329,3 +329,4 @@ Open problems worth tracking:
 - [[Durable Execution]] — Runtimes that run sagas as ordinary code and guarantee the compensations run after a crash.
 - [[Actor-Oriented Databases]] — 2PL and 2PC adapted to actor state on cloud storage, with early lock release to beat 20 ms storage writes.
 - [[Interactive Transactions in Deterministic Databases]] — Why deterministic designs that skip 2PC can't accept client-driven, multi-round transactions.
+- [[Synchronous Composability Across Rollups]] — Atomic transactions across blockchains: a coordinator simulates, and an L1 proof check validates or aborts the whole bundle.
