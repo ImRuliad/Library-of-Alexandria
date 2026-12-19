@@ -42,7 +42,7 @@ sources:
   - https://arxiv.org/pdf/2609.25624v1
   - https://www.nvidia.com/en-eu/data-center/h200/
 created: 2026-11-29
-updated: 2026-12-13
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -515,3 +515,4 @@ Open problems:
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Why reproducible sums matter most when they feed a comparison, and certified decisions as a cheaper alternative.
 - [[Group-By Aggregation Kernels on GPUs]] — Float SUM and MEAN by key, where atomics make results order-dependent.
 - [[Certified Floating-Point Decisions on GPUs]] — Filters that decide a sum's sign without a reproducible sum, falling back to one only when too close to call.
+- [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Fixing the order of scatter-adds by scheduling instead of order-free arithmetic.

@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/pdf/2611.39501
   - https://arxiv.org/html/2309.11488v2
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -324,7 +324,7 @@ flowchart TB
 - **Aggregation AMG.** MIS-2 roots (CUSP, Kokkos/MueLu) or matchings (AmgX, BootCMatchG).
 - **Smoothers and preconditioners.** Multicolor Gauss-Seidel and multicolor ILU apply one color at a time ([[Incomplete Factorization Preconditioners on GPUs]], [[Sparse Triangular Solve Kernels]]). Kokkos Kernels also colors *clusters* of vertices (built with MIS-2) for cluster multicolor Gauss-Seidel, which cut iterations by about 5% in the MIS-2 paper's tests.
 - **Graph partitioning.** Matching-based coarsening is the first phase of multilevel partitioners like Jet, which in turn decide how distributed and multi-GPU solvers split work.
-- **Race-free updates in general.** Coloring the conflict graph of a set of tasks lets each color run without atomics; graph-task runtimes ran coloring itself as a relaxed-dependency workload ([[Work Stealing and Dynamic Load Balancing]], [[GPU-Resident Task Schedulers]]).
+- **Race-free updates in general.** Coloring the conflict graph of a set of tasks lets each color run without atomics, and in a fixed order, which makes scatter-adds bitwise reproducible ([[Deterministic Scatter-Adds by Conflict-Free Scheduling]]); graph-task runtimes ran coloring itself as a relaxed-dependency workload ([[Work Stealing and Dynamic Load Balancing]], [[GPU-Resident Task Schedulers]]).
 
 ### Libraries
 
@@ -429,3 +429,4 @@ Open problems:
 - [[Multi-GPU Communication - NVLink and NCCL]] — The communication that dominates multi-GPU coloring and matching.
 - [[Sorting and Hashing on GPUs]] — The hash functions behind fixed pseudo-random priorities.
 - [[Register Allocation]] — The compiler's graph-coloring problem, solved sequentially and for a different goal.
+- [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Using colors as rounds for race-free, bitwise-reproducible scatter-adds, and the hub floor on round count.

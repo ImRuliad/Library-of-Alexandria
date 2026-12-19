@@ -468,3 +468,4 @@ Open problems:
 - [[Register Sorting Networks and Small Sorts]] — reg-sort, warp merge sort and in-register transposes for the short-segment tier.
 - [[Group-By Aggregation Kernels on GPUs]] — Sort-then-segmented-reduce group-by versus hash and partition strategies.
 - [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Overlapping segments: summing reaction rates into species by scatter, gather or matrix product.
+- [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Conflict-free rounds versus gather and sort-then-reduce for deterministic scatter-adds.

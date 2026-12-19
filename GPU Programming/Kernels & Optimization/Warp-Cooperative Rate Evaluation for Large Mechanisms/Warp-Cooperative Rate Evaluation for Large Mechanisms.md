@@ -239,7 +239,7 @@ A real kernel adds reverse rates (reading $e_k$ from a second shared array fille
 
 Worked comparison for GRI-Mech 3.0, assuming $s = 4$ species per reaction (this note's assumption, not a count of the real mechanism): scatter or gather performs about $4 \times 325 = 1{,}300$ additions per cell, while a dense $\nu q$ performs $53 \times 325 = 17{,}225$, about 13× more. *Reading it: the matrix form only wins if its arithmetic runs much faster than the irregular forms, which is the bet the Barwey & Raman formulation makes across many cells, and which Carreon et al. found did not hold on "small grids" ([Carreon et al.](https://arxiv.org/html/2510.23993v2)).*
 
-Making scatter deterministic without giving up its simplicity: assign reactions to rounds so that no two reactions in one round share a species. Then each round's updates go to distinct addresses and can be plain stores in a fixed order. The catch is that the number of rounds is at least the number of reactions of the busiest species, which for a hub radical can be far more than $\lceil N_R/32 \rceil$ (this note's reasoning; no published chemistry code using this was found). mallard instead uses reductions in a fixed order for each lane count ([mallard PR 119](https://github.com/MatthewBonanni/mallard/pull/119)).
+Making scatter deterministic without giving up its simplicity: assign reactions to rounds so that no two reactions in one round share a species. Then each round's updates go to distinct addresses and can be plain stores in a fixed order. The catch is that the number of rounds is at least the number of reactions of the busiest species, which for a hub radical can be far more than $\lceil N_R/32 \rceil$ (this note's reasoning; no published chemistry code using this was found). [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] works through the round bounds and splitting hub species into private copies. mallard instead uses reductions in a fixed order for each lane count ([mallard PR 119](https://github.com/MatthewBonanni/mallard/pull/119)).
 
 ### Worked Example - Lane Utilization by Mechanism
 
@@ -388,3 +388,4 @@ The rate function is rarely the whole kernel. In an implicit integrator the Newt
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Scheduling cells of uneven cost.
 - [[ROCm and HIP]] — 64-lane wavefronts.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — One source for thread and team mappings.
+- [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Conflict-free rounds for the reaction-to-species sum, with hub splitting and round bounds.

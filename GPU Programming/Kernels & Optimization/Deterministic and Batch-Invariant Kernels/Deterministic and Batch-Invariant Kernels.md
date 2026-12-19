@@ -38,7 +38,7 @@ sources:
   - https://people.eecs.berkeley.edu/~demmel/ma221_Fall23/B20_Repro_BLAS_SIAMNews18.pdf
   - https://iclr.cc/virtual/2026/poster/10008616
 created: 2026-11-28
-updated: 2026-12-11
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -442,3 +442,4 @@ Open problems:
 - [[Deterministic Control Flow from Floating-Point Reductions]] — When a reduction feeds a branch, stopping test or argmax: agreement, reproducible inputs and certified decisions.
 - [[Group-By Aggregation Kernels on GPUs]] — Deterministic options for scatter-add and group-by aggregates.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Batch invariance for adaptive control flow: per-instance step control vs one norm over the batch.
+- [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Coloring scatter-adds into conflict-free rounds as a deterministic alternative to atomics.
