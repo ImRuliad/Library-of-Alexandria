@@ -356,7 +356,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 | Gossip bid path | Permissionless floor for any builder | Neuder expects it unused; direct connections favour big builders |
 | Keep trusted `execution_payment` | Builders can bid above their stake | Relays and reputation survive; the trust problem is optional, not gone |
 
-- **Free option.** Penalties deter withholding but raise the bar for new builders; a shorter window reduces it but eats into the execution and blob time ePBS was meant to create ([arXiv 2509.24849](https://arxiv.org/html/2509.24849)).
+- **Free option.** Penalties deter withholding but raise the bar for new builders; a shorter window reduces it but eats into the execution and blob time ePBS was meant to create ([arXiv 2509.24849](https://arxiv.org/html/2509.24849)). Shorter slots would shrink it too: with the same bps at 10 s the payload deadline is 5 s ([[Quick Slots and Slot Deadlines]]).
 - **Honest refusal vs abuse.** Builders have legitimate reasons to withhold (a weak beacon block), so circuit breakers that punish withholding can punish the wrong thing ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)).
 - **Auction format.** Authenticated, direct bids may make the auction sealed; open auctions leak information to rivals, sealed ones favour builders with private order flow ([Flashbots Collective](https://collective.flashbots.net/t/trustless-payments-and-relays/5761)).
 - **Concentration.** Builder concentration is already high (preconfirmation research cites three builders winning over 90% of auctions, see [[Based Preconfirmations and Proposer Lookahead]]); simulations suggest ePBS raises profit inequality ([arXiv 2601.12989](https://arxiv.org/abs/2601.12989)).
@@ -407,6 +407,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 
 - [[Proof-of-Stake Consensus]] — slots, attestations, LMD-GHOST and Glamsterdam's place on the roadmap.
 - [[Proposer Boost and Reorg Attacks]] — the 3 s attestation deadline, boost withheld after proposer equivocation, and honest reorgs under Gloas.
+- [[Quick Slots and Slot Deadlines]] — what these bps deadlines become at 10 s slots, and why that change was set aside.
 - [[Fair Ordering]] — MEV, why block order is worth money, and FOCIL inclusion lists, the censorship half ePBS leaves out.
 - [[Based Preconfirmations and Proposer Lookahead]] — why proposer preconfs break once builders build in-protocol.
 - [[Data Availability Sampling]] — the blob scaling that the longer propagation window unlocks.

@@ -290,3 +290,4 @@ Neu, Tas and Tse also proved that a dynamically available protocol cannot be acc
 - [[Failure Models]] — synchrony, partial synchrony and what each assumption buys.
 - [[Weighted and Dynamic Quorums]] — counting stake rather than nodes in committees.
 - [[Post-Quantum Signature Aggregation]] — why vote count per slot drives the heartbeat design.
+- [[Quick Slots and Slot Deadlines]] — shortening the slot within today's design, the change decoupling would make easier.

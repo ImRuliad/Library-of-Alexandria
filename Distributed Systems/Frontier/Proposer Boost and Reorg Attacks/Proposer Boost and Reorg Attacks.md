@@ -315,7 +315,7 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 
 **The deadline debate for ePBS.** Moving attestations to 3 s would leave about 16% of today's surviving slot-0 blocks "seen late", and 2 s about 61%. CPerezz recommends about 3 s now and 2 s only after the slow local-build path is fixed; Terence proposed 3 s at slot 0 and 2 s elsewhere ([ethresear.ch, Jul 2026](https://ethresear.ch/t/is-the-slot-0-reorg-cost-fixable-epbs-attestation-deadline-study/25338)). The Gloas config went with 3 s (2500 bps) ([mainnet config](https://github.com/ethereum/consensus-specs/blob/master/configs/mainnet.yaml)).
 
-**Next.** Glamsterdam forked Hoodi on Dec 15, 2026 and is targeted for mainnet on Jan 26, 2027 (see [[Enshrined Proposer-Builder Separation]]). EIP-8198 "Quick Slots" (Draft, Mar 2026) would cut slots to 10 s at the Heze fork while keeping every deadline, including `PROPOSER_REORG_CUTOFF_BPS`, in basis points, which shrinks each window by a sixth ([EIP-8198](https://eips.ethereum.org/EIPS/eip-8198)). View-merge does not appear in the Gloas fork choice.
+**Next.** Glamsterdam forked Hoodi on Dec 15, 2026 and is targeted for mainnet on Jan 26, 2027 (see [[Enshrined Proposer-Builder Separation]]). EIP-8198 "Quick Slots" (Draft, Mar 2026) would cut slots to 10 s while keeping every deadline, including `PROPOSER_REORG_CUTOFF_BPS`, in basis points, which shrinks each window by a sixth: the reorg cutoff would move from 2 s to about 1.67 s ([EIP-8198](https://eips.ethereum.org/EIPS/eip-8198)). It was moved out of Hegotá on Nov 12, 2026, and has no fork; see [[Quick Slots and Slot Deadlines]]. View-merge does not appear in the Gloas fork choice.
 
 ## ***Trade-offs & Open Problems***
 
@@ -389,4 +389,5 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 - [[One-Round BFT Finality]] — finality in seconds, which would shrink the window reorgs matter in.
 - [[Intent-Based Interop and Solvers]] and [[Synchronous Composability Across Rollups]] — systems that carry L1 reorg risk.
 - [[Differential Testing of Consensus Clients]] — how clients are tested to make identical fork-choice decisions, and the cases (future attestations) where they didn't.
+- [[Quick Slots and Slot Deadlines]] — EIP-8198, which would shrink every deadline here by a sixth.
 - [[Inactivity Leak Attacks and Partition Safety]] — the bouncing attack on justification and the leak-driven attacks that end in conflicting finality.

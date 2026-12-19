@@ -318,6 +318,6 @@ The last rung is mainnet itself. After Pectra's mainnet fork finalized on May 7,
 - [[Proof-of-Stake Consensus]] — the validator lifecycle, churn and finality the testnets exercise.
 - [[Inactivity Leak Attacks and Partition Safety]] — the leak that filled Holesky's exit queue.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's headline change, the fork on this ladder in 2026.
-- [[Quick Slots and Slot Deadlines]] — (planned) the next timing change that will need the same ladder.
+- [[Quick Slots and Slot Deadlines]] — the next timing change that will need the same ladder.
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) checkpoint sync, which shadow fork nodes use to start.
 - [[Reconfiguration]] — changing a replicated system's membership or rules while it runs.

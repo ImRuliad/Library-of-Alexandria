@@ -446,6 +446,7 @@ Open problems:
 - [[Leaderless Consensus]] — DAG protocols used by newer PoS chains.
 - [[Parallel State Machine Replication]] — executing the decided blocks in parallel (Block-STM).
 - [[Gossip and Membership]] — how votes and blocks spread through the validator network.
+- [[Quick Slots and Slot Deadlines]] — shortening Ethereum's 12 s slot and what rescales with it.
 - [[Gossipsub and Its Successors]] — the pub/sub layer Ethereum's votes, blocks and blob columns travel on.
 - [[Accountability and BFT Forensics]] — how culprits are proven after a safety violation, which protocols support it, and accountable liveness.
 - [[Erasure Coding]] — weight qualification for erasure-coded dissemination.

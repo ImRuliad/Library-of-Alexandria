@@ -329,7 +329,7 @@ Non-finality tests can't compare a client's output with an oracle the way [[Diff
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) safe anchors, including unfinalized ones.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam, the fork whose devnets ran the 2026 tests.
 - [[Proposer Boost and Reorg Attacks]] — the fork choice rules that keep blocks flowing without finality.
-- [[Quick Slots and Slot Deadlines]] — (planned) shorter slots and what they do to outage arithmetic.
+- [[Quick Slots and Slot Deadlines]] — shorter slots and what they do to outage arithmetic.
 - [[Accountability and BFT Forensics]] — why absence is penalized statistically by the leak.
 - [[Weighted and Dynamic Quorums]] — the leak as a dynamic quorum.
 - [[Safe Configuration Rollout]] — the shared config error that started Holesky.

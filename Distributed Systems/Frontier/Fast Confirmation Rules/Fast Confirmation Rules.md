@@ -354,6 +354,7 @@ No rollup, exchange or Circle product was found to have adopted it. Circle's 202
 - [[Proposer Boost and Reorg Attacks]] — the 40% boost in the threshold, and the reorgs it prevents and enables.
 - [[Enshrined Proposer-Builder Separation]] — Gloas, payload bids and the two-slot slowdown.
 - [[Based Preconfirmations and Proposer Lookahead]] — sub-slot promises from proposers, a different kind of fast confirmation.
+- [[Quick Slots and Slot Deadlines]] — shorter slots, which would shorten every confirmation measured in slots.
 - [[Intent-Based Interop and Solvers]] — solvers pricing reorg risk on deposits.
 - [[Synchronous Composability Across Rollups]] — rollups that must reorg with L1.
 - [[Optimistic Oracles and Challenge Windows]] — where faster L1 confirmation does and doesn't shorten windows.
