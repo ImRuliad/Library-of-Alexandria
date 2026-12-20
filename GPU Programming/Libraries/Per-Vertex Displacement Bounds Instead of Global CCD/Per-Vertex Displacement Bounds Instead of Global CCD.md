@@ -280,7 +280,7 @@ A rigid body's vertices follow curves under rotation, $\phi_i(t) = R(\theta + t\
 |---|---|---|
 | Per-vertex ball (OGC) | No CCD in the loop; one coalesced clamp kernel; no TOI locking | Damps sliding; near-deadlock when close; motion per detection under half the gap |
 | Per-pair plane (Planar-DAT) | Sliding and separating motion untouched; 265x more displacement than global CCD in its test | More pairs to process; ball fallback beyond $r_q$; plane placement depends on current motion |
-| Convex region (CCFR) | Keeps the intended direction where it can | Per-vertex projection solve (Plesník's finite method); CPU only so far |
+| Convex region (CCFR) | Keeps the intended direction where it can | Per-vertex projection solve (Plesník's finite method; see [[Warp-Friendly Projection onto Small Polytopes]]); CPU only so far |
 | Global CCD step (IPC) | Full steps in sparse scenes; exact time of impact | One pair slows everyone ([[Collision-Free Line Searches in GPU IPC]]) |
 | Adaptive re-detection (1% rule) | Detects only when bounds bind | Host readback each iteration and a split graph if the host decides; an IF node keeps it in one graph ([[Keeping Solver Control Decisions in One CUDA Graph]]) |
 | Fixed re-detection (every $k$) | Whole step in one graph | Tuned by hand; may detect too often or too late |
@@ -327,5 +327,6 @@ Open problems:
 - [[CUDA Graphs]] — Conditional nodes that could keep the 1% test on the GPU.
 - [[GPU-Resident Control Loops]] — Keeping solver control decisions on the device.
 - [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter as an IF node vs DAT's fixed schedule.
+- [[Warp-Friendly Projection onto Small Polytopes]] — Projecting a move onto a vertex's polytope of planes on a GPU.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH queries and collision buffers behind the bounds.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Planned: the other route around a global step.

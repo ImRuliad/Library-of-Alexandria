@@ -42,7 +42,7 @@ sources:
   - https://docs.nvidia.com/nsight-compute/ProfilingGuide
   - https://forums.developer.nvidia.com/t/nsight-compute-profiling-divergent-branch-measurement-standards/308258
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -367,3 +367,4 @@ Open problems:
 - [[Uniform Registers and the Uniform Datapath]] — What the compiler does with values it proves uniform across the warp.
 - [[Certified Floating-Point Decisions on GPUs]] — Ballot-and-compact so a rare exact fallback does not stall whole warps.
 - [[Batched Adaptive ODE Solvers on GPUs]] — Per-thread ODE solvers where each lane accepts or rejects its own steps and a warp waits for its slowest lane.
+- [[Warp-Friendly Projection onto Small Polytopes]] — Warp votes between fixed tiers so a per-thread projection runs the hard cases only when some lane needs them.

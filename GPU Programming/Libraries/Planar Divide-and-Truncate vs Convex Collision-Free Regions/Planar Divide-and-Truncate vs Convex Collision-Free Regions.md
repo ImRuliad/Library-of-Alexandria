@@ -111,7 +111,7 @@ Projection is the closest feasible point, so it keeps at least as much of the mo
 ---
 *Per-vertex safety started as a single global distance in 2020, became a per-vertex ball in OGC in 2025, and split in 2026 into two polytope methods from different groups: DAT from the OGC authors at NVIDIA and Utah for GPUs, and CCFR from Kyoto and Tokyo for position-based dynamics on CPUs.*
 
-- **1967, Bregman.** Successive projection onto convex sets, the method CCFR contrasts its own projection with, because it "can zigzag" ([CCFR](https://arxiv.org/pdf/2607.26901)).
+- **1967, Bregman.** Successive projection onto convex sets, the method CCFR contrasts its own projection with, because such corrections "can suffer from slow convergence or 'zigzagging' behavior" ([CCFR](https://arxiv.org/pdf/2607.26901)).
 - **1986, Boyle and Dykstra.** Dykstra's alternating projection, the projection DAT uses as its "DAP" baseline ([DAT, Appendix B](https://arxiv.org/html/2604.15513)).
 - **2007, Plesník.** "Finding the orthogonal projection of a point onto an affine subspace", Linear Algebra and its Applications 422(2), a direct method that CCFR adapts ([MaRDI record](https://portal.mardi4nfdi.de/wiki/Item:Q874996); [CCFR references](https://arxiv.org/pdf/2607.26901)).
 - **2020, Wu, Wu, Yang and Wang.** A per-update displacement cap for GPU cloth, the safety argument OGC reuses ([[Per-Vertex Displacement Bounds Instead of Global CCD]]).
@@ -345,7 +345,7 @@ DAT's benchmark: 10 meshes of 3,000 triangles, 100 random deformations each at 1
 Open problems:
 
 - **A same-scene test.** No published run compares Planar-DAT and CCFR on one scene, solver and machine.
-- **Projection on a GPU.** Whether a warp-friendly projection (fixed small active set, closed forms for one to three planes, like `project2` above) beats truncation per unit of time is untested; DAT's Dykstra result says a naive projection does not (this note's suggestion).
+- **Projection on a GPU.** Whether a warp-friendly projection (fixed small active set, closed forms for one to three planes, like `project2` above; see [[Warp-Friendly Projection onto Small Polytopes]]) beats truncation per unit of time is untested; DAT's Dykstra result says a naive projection does not (this note's suggestion).
 - **Hybrid.** Truncation along the projected direction, or projection only for vertices whose $t_v$ fell below a threshold, would keep DAT's parallel structure (this note's suggestion).
 - **Convergence.** Neither method proves the solver converges with the truncation or projection in the loop; DAT notes truncation "does not preserve momentum or energy" if stopped early.
 - **Floating point.** Newton's certified separators and float32 band are the only explicit treatment; CCFR names single precision as an open challenge ([[Certified Floating-Point Decisions on GPUs]]).
@@ -377,6 +377,7 @@ Open problems:
 - [[Certified Floating-Point Decisions on GPUs]] — Turning margins like $\gamma_r$ and Newton's float32 band into proven bounds.
 - [[CUDA Memory Model and Atomics]] — `atomicMin` on float bits for $t_v$.
 - [[Warp Divergence and Warp-Level Primitives]] — Why a per-vertex projection loop diverges.
+- [[Warp-Friendly Projection onto Small Polytopes]] — Exact closed-form projection onto one to three planes per thread, and where shortcuts fail.
 - [[CUDA Graphs]] — DAT's fixed schedule fits one graph.
 - [[GPU-Resident Control Loops]] — Keeping detection decisions on the device.
 - [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter vs DAT's fixed schedule, and conditional nodes.
