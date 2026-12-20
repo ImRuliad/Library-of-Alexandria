@@ -30,7 +30,7 @@ sources:
   - https://spirimirror.github.io/libuipc-doc/specification/scene_config/
   - https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -66,7 +66,7 @@ updated: 2026-12-19
 - **Stop short on purpose.** IPC's CCD targets a distance of $(1 - c)\,d_c$ with $c = 0.8$, so a pair may close at most 80% of its current gap per step ([IPC supplement](https://courant.nyu.edu/gcl/papers/2020-IPC-A-Technical.pdf)); additive CCD (ACCD) stops once the gap falls to $s = 0.1$ of its starting value ([Codimensional IPC](https://arxiv.org/pdf/2012.04457)).
 - **GPU shape.** Refit a BVH over boxes swept from $x$ to $x + p$, run ACCD per candidate pair in its own thread, and take the minimum with a warp shuffle and one atomic per warp. GIPC, StiffGIPC and AGIPC all follow this outline with linear BVHs ([GIPC](https://arxiv.org/pdf/2308.09400); [AGIPC](https://arxiv.org/pdf/2605.04773)).
 - **What it costs.** In AGIPC's Table 1, CCD is about 3% to 19% of total time ([AGIPC](https://arxiv.org/pdf/2605.04773), shares computed from the table). The larger cost is "TOI locking": one close pair shrinks the whole mesh's step, so Newton needs many more iterations ([Zheng, Luo and Li](https://arxiv.org/html/2512.12151v2)).
-- **Where it is now (Dec 2026).** The 2025 and 2026 work attacks the locking rather than the kernel: per-vertex bounds instead of a global step (OGC), barrier-free solvers that call CCD less often, cumulative-step termination in libuipc, and per-environment bounds for batched robot rollouts (B-IPC, Nov 2026).
+- **Where it is now (Dec 2026).** The 2025 and 2026 work attacks the locking rather than the kernel: [[Per-Vertex Displacement Bounds Instead of Global CCD|per-vertex bounds]] instead of a global step (OGC), barrier-free solvers that call CCD less often, cumulative-step termination in libuipc, and per-environment bounds for batched robot rollouts (B-IPC, Nov 2026).
 
 ## ***The Problem***
 ---
@@ -304,7 +304,7 @@ xychart-beta
 | One CCD per iteration, swept boxes | Backtracking needs only discrete queries | Swept boxes are larger, so more candidates |
 | Rebuild BVH per backtrack | Simple | Reported as large line-search overhead in GIPC |
 | Refit and front tracking | Reuses work across iterations | Quality decay; fronts cost memory |
-| Per-vertex bounds (OGC) | No global locking | Truncation changes the step; needs its own convergence argument |
+| Per-vertex bounds (OGC; [[Per-Vertex Displacement Bounds Instead of Global CCD]]) | No global locking | Truncation changes the step; needs its own convergence argument |
 
 Open problems:
 
@@ -350,4 +350,5 @@ Open problems:
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact, as in barrier-free IPC.
 - [[Speculative Contacts and Contact Margins on GPUs]] — The rigid-body alternative to stopping at CCD.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the LBVHs these solvers refit.
+- [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate: per-vertex limits instead of one CCD step.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: OGC bounds and BVH refit for thin shells.
