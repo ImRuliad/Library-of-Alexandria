@@ -376,3 +376,4 @@ The pattern of 2026's bugs is consistent: the main hash was already keyed, and t
 - [[Tail Latency and Hedging]] — How one slowed node shows up in a fan-out's p99.
 - [[LSM Trees]] — Where filter false positives turn into extra disk reads.
 - [[Sorting and Hashing on GPUs]] — Hash tables at GPU scale (GPU Programming area).
+- [[Address Poisoning and Lookalike Addresses]] — Grinding keys for lookalike addresses: a many-target search where cheap hashing is the attacker's tool.

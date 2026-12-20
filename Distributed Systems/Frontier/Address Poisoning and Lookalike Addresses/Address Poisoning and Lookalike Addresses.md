@@ -366,7 +366,7 @@ The catch is coverage: the check only knows counterparties the wallet has seen. 
 - [[Stablecoin Freezes and Issuer Blacklists]] — the race between issuer freezes and the attacker's swap out of USDT.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that complement lookalike warnings.
 - [[Account Abstraction and Smart Accounts]] — smart accounts that could enforce allowlists on sends.
-- [[Intent-Based Interop and Solvers]] — where interoperable addresses (ERC-7930 and ERC-7828) come from.
+- [[Intent-Based Interop and Solvers]] — ERC-7683 intents, which build on the ERC-7930 interoperable addresses that ERC-7828 names wrap.
 - [[Adversarial Inputs to Data Structures]] — other attacks built on cheap hashing and many-target search.
 - [[Verifiable Delay Functions and Randomness Beacons]] — the slow-to-compute functions proposed to make address grinding expensive.
 - [[Fast Confirmation Rules]] — how quickly a mistaken transfer becomes irreversible.

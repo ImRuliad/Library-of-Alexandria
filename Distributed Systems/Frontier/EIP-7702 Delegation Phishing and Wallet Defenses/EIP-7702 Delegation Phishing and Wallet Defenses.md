@@ -316,6 +316,7 @@ The register has two writers with the same credential, so there is no stable sta
 *Where the feature comes from, the systems that run the delegated code, and the general ideas (fencing, ordering, broken invariants) this case illustrates.*
 
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
+- [[Address Poisoning and Lookalike Addresses]] — the other large wallet-phishing class, which tricks a send rather than a signature.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper detections, labels and shared blocklists are produced and reach wallets.
 - [[Bundler and Paymaster Markets]] — who runs the EntryPoint pipeline that enables remote triggering.
 - [[Synchronous Composability Across Rollups]] — uses 7702 delegation for cross-chain calls, so inherits its trust model.
