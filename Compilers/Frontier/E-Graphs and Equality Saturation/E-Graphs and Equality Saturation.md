@@ -164,7 +164,7 @@ timeline
     2026 : egglog 2.0, Fallin aegraph retrospective, optimistic analyses
 ```
 
-- **Provers.** Nelson and Oppen's congruence closure became the equality reasoning in the Simplify theorem prover, which called the structure an *E-graph* and used it with pattern matching ("matching" over equivalence classes, now *e-matching*) to instantiate quantifiers ([Detlefs, Nelson & Saxe, JACM 2005](https://doi.org/10.1145/1066100.1066102)). SMT solvers such as Z3 inherited this; [[Effectively Propositional Logic and Decidable Fragments]] covers how E-matching sits beside model-based instantiation and when either is complete.
+- **Provers.** Nelson and Oppen's congruence closure became the equality reasoning in the Simplify theorem prover, which called the structure an *E-graph* and used it with pattern matching ("matching" over equivalence classes, now *e-matching*) to instantiate quantifiers ([Detlefs, Nelson & Saxe, JACM 2005](https://doi.org/10.1145/1066100.1066102)). SMT solvers such as Z3 inherited this; [[SMT Quantifier Instantiation and Triggers]] covers triggers, matching loops and how solvers make e-matching fast, and [[Effectively Propositional Logic and Decidable Fragments]] covers how E-matching sits beside model-based instantiation and when either is complete.
 - **Denali (2002).** Joshi, Nelson and Randall built a *goal-directed superoptimizer*: fill an e-graph with machine-level identities for a code fragment, then use a SAT solver to find the shortest Alpha instruction sequence it contains ([Joshi, Nelson & Randall, PLDI 2002](https://people.csail.mit.edu/randall/papers/abstracts/denali.html)). See [[Superoptimization]].
 - **Equality saturation (2009).** Tate, Stepp, Tatlock and Lerner applied the idea to whole programs. They represent a function as a *Program Expression Graph* (PEG), a value-based IR with loop operators, build an *E-PEG* by saturating with axioms, and pick a result with a global profitability heuristic; the Peggy tool did this for Java bytecode ([Tate et al., POPL 2009](https://cseweb.ucsd.edu/~rtate/publications/eqsat/); journal version [LMCS 2011](https://arxiv.org/abs/1012.1802)).
 - **egg (2021).** Willsey et al. made e-graphs fast and reusable: *rebuilding* (amortized invariant repair) and *e-class analyses* (domain facts attached to classes), shown on three previously published applications ([Willsey et al., POPL 2021](https://arxiv.org/abs/2004.03082v3)). It became the default substrate for research tools.
@@ -457,6 +457,7 @@ Open problems as of late 2026:
 - [[Superoptimization]] — Denali and other searches for the optimal instruction sequence.
 - [[Instruction Selection]] — ISLE lowering rules and saturation-based selection (ACT).
 - [[MLIR]] — Where the eqsat dialect lives.
+- [[SMT Quantifier Instantiation and Triggers]] — E-matching's original job: instantiating quantifiers in SMT solvers, with triggers and matching loops.
 - [[ML Compilers]] — Tensor-graph rewriting in Tensat and successors.
 - [[WebAssembly]] — Wasmtime, the main user of Cranelift's mid-end.
 - [[ML-Guided Optimization]] — Learned and LLM guidance for rule search.

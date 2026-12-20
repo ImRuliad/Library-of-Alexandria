@@ -403,6 +403,7 @@ The pattern in every sound LLM pipeline is the same as in [[Loop Invariants and 
 
 *The single-program versions of the same idea, the model-checking engines the search borrows, and the distributed-systems notes whose protocols are the benchmarks.*
 
+- [[SMT Quantifier Instantiation and Triggers]]: how Z3 instantiates quantifiers outside EPR, and why it can diverge there.
 - [[Effectively Propositional Logic and Decidable Fragments]]: the logic behind Ivy's checks, the quantifier alternation graph, how Z3 and cvc5 instantiate quantifiers, and what happens outside the fragment.
 - [[Parameterized Verification and Counter Abstraction]]: decision procedures for "every $n$", and the short version of this note's deductive route.
 - [[Loop Invariants and Hoare Logic]]: inductive invariants for loops, Houdini, ICE learning, PDR over Horn clauses and LLM proposers.

@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/html/2406.03003v1
   - https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-19
 ---
 
 ## Table Of Contents
@@ -504,7 +504,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 | Human-written (Dafny, Verus) | No | Anything |
 
 - **Inductive vs true.** Most of the effort goes into strengthening invariants that are true but not inductive. Quantified invariants over arrays and heaps (`forall k :: 0 <= k < i ==> a[k] <= a[i]`) are the hardest case for every method, and heap-shaped invariants need [[Separation Logic]].
-- **Solver instability.** Non-linear arithmetic and quantifiers are handled by heuristics, so a proof that passes today can time out after a solver upgrade or a harmless edit. This is a known pain in Verus and Dafny projects ([[Formally Verified OS Components]] discusses proof stability).
+- **Solver instability.** Non-linear arithmetic and quantifiers are handled by heuristics ([[SMT Quantifier Instantiation and Triggers|triggers and E-matching]] for quantifiers), so a proof that passes today can time out after a solver upgrade or a harmless edit. This is a known pain in Verus and Dafny projects ([[Formally Verified OS Components]] discusses proof stability).
 - **Modeling the machine.** Proofs over mathematical integers say nothing about 32-bit overflow; Hoare saw this in 1969. Verifiers must choose bit-vector or bounded-integer semantics, and floating point is worse (see [[Floating-Point Semantics]] and [[Undefined Behavior and Compiler Semantics]]).
 - **Trusting the pipeline.** A bug in the VC generator or the solver can make a wrong program "verify." Verified VC generators (the CPP 2026 Dafny work) and proof-producing solvers attack this; see [[Proof Assistant Kernels]] for the small-trusted-core alternative.
 - **The specification gap.** A verifier proves the code meets the spec, not that the spec is what anyone wanted. With LLMs writing both code and specs, this becomes the weak link, the same issue as statement fidelity in [[Autoformalization]] and test-oracle weakness in [[Reward Hacking in Code Benchmarks]].
@@ -564,6 +564,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Verified Compilers]] — CompCert, CakeML, and the verified Dafny VC generator.
 - [[Dependent and Refinement Types]] — Refinement checkers generate VCs; liquid inference finds invariants.
 - [[Program Synthesis]] — Invariant inference as synthesis against a logical spec.
+- [[SMT Quantifier Instantiation and Triggers]] — How the solver uses quantified invariants and axioms, and why proofs become unstable.
 - [[Proof Assistant Kernels]] — The small-trusted-core alternative to trusting a VC generator and solver.
 - [[Undefined Behavior and Compiler Semantics]] — What the verifier's model of the machine must agree with.
 - [[Floating-Point Semantics]] — Why proofs over reals do not transfer to floats.
