@@ -143,7 +143,7 @@ flowchart TD
 
 $$\delta_v = \max(-\Delta x_v \cdot n,\ 0), \qquad \delta_t = \max(\Delta x_a \cdot n,\ \Delta x_b \cdot n,\ \Delta x_c \cdot n,\ 0)$$
 
-with $n$ pointing from the triangle to the vertex and $a, b, c$ the triangle's corners ([DAT, Eqs. 9 and 10](https://arxiv.org/html/2604.15513)). The paper's intent is that "the available room on each side is proportional to the normal components of the displacements", with $\lambda = 0.5$ when neither side approaches. Newton implements it as: measure from the triangle, $\lambda = \delta_t/(\delta_v + \delta_t)$, plane at distance $\lambda g$ from the triangle, so the triangle gets $\lambda g$ and the vertex $(1 - \lambda) g$ ([Newton `place_dat_division_plane`](https://raw.githubusercontent.com/newton-physics/newton/main/newton/_src/solvers/vbd/rigid_vbd_kernels.py)). The printed Eq. 11 measures from the vertex and reads $\delta_t/(\delta_v + \delta_v)$; taken literally it would give the vertex room in proportion to the triangle's approach, so this note follows the stated intent and the code. Newton also clamps $\lambda$ to $[0.05, 0.95]$, keeps a float32 band of at least $\max(10^{-6}, 4\,\varepsilon_{32}\,\text{scale})$ on each side, and leaves pairs with no strict separating plane unconstrained for that pass so contact forces can push them apart.
+with $n$ pointing from the triangle to the vertex and $a, b, c$ the triangle's corners ([DAT, Eqs. 9 and 10](https://arxiv.org/html/2604.15513)). The paper's intent is that "the available room on each side is proportional to the normal components of the displacements", with $\lambda = 0.5$ when neither side approaches. Newton implements it as: measure from the triangle, $\lambda = \delta_t/(\delta_v + \delta_t)$, plane at distance $\lambda g$ from the triangle, so the triangle gets $\lambda g$ and the vertex $(1 - \lambda) g$ ([Newton `place_dat_division_plane`](https://raw.githubusercontent.com/newton-physics/newton/main/newton/_src/solvers/vbd/rigid_vbd_kernels.py)). The printed Eq. 11 measures from the vertex and reads $\delta_t/(\delta_v + \delta_v)$; taken literally it would give the vertex room in proportion to the triangle's approach, so this note follows the stated intent and the code. Newton also clamps $\lambda$ to $[0.05, 0.95]$, keeps a float32 band of at least $\max(10^{-6}, 4\,\varepsilon_{32}\,\text{scale})$ on each side, and leaves soft self-contact pairs with no strict separating plane unconstrained for that pass so contact forces can push them apart; rigid-soft rows with no certified plane are frozen instead ([[Certified Separating Planes in Float32]]).
 
 In plain words: the side that is moving in gets the room; a side standing still keeps 5%.
 
@@ -348,7 +348,7 @@ Open problems:
 - **Projection on a GPU.** Whether a warp-friendly projection (fixed small active set, closed forms for one to three planes, like `project2` above; see [[Warp-Friendly Projection onto Small Polytopes]]) beats truncation per unit of time is untested; DAT's Dykstra result says a naive projection does not (this note's suggestion).
 - **Hybrid.** Truncation along the projected direction, or projection only for vertices whose $t_v$ fell below a threshold, would keep DAT's parallel structure (this note's suggestion).
 - **Convergence.** Neither method proves the solver converges with the truncation or projection in the loop; DAT notes truncation "does not preserve momentum or energy" if stopped early.
-- **Floating point.** Newton's certified separators and float32 band are the only explicit treatment; CCFR names single precision as an open challenge ([[Certified Floating-Point Decisions on GPUs]]).
+- **Floating point.** Newton's certified separators and float32 band are the only explicit treatment; CCFR names single precision as an open challenge ([[Certified Separating Planes in Float32]]; [[Certified Floating-Point Decisions on GPUs]]).
 - **Control flow.** CCFR runs on the CPU and detects in every iteration, so it makes no detection decision; DAT gave up OGC's adaptive 1% rule because, as DAT puts it, the check "requires CPU involvement". A conditional IF node can keep that decision on the GPU inside one graph ([[Keeping Solver Control Decisions in One CUDA Graph]]).
 
 ## ***Resources***
@@ -375,6 +375,7 @@ Open problems:
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Exact per-pair CCD for comparison.
 - [[Bracketed TOI Root Finders on GPUs]] — Bisection like DAT's for curved rigid paths.
 - [[Certified Floating-Point Decisions on GPUs]] — Turning margins like $\gamma_r$ and Newton's float32 band into proven bounds.
+- [[Certified Separating Planes in Float32]] — How Newton certifies each VT and EE plane in float32, its candidate-axis sweep and band.
 - [[CUDA Memory Model and Atomics]] — `atomicMin` on float bits for $t_v$.
 - [[Warp Divergence and Warp-Level Primitives]] — Why a per-vertex projection loop diverges.
 - [[Warp-Friendly Projection onto Small Polytopes]] — Exact closed-form projection onto one to three planes per thread, and where shortcuts fail.

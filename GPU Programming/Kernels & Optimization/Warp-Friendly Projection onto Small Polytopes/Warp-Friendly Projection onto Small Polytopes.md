@@ -381,7 +381,7 @@ Open problems:
 - [[Register Pressure and Spilling]] — Keeping plane arrays in registers.
 - [[Roofline Model and Arithmetic Intensity]] — Why the pass is memory-bound.
 - [[Certified Floating-Point Decisions on GPUs]] — Ballot-and-compact and certified sign tests.
-- [[Certified Separating Planes in Float32]] — Planned: robust planes for the polytopes.
+- [[Certified Separating Planes in Float32]] — How Newton checks each plane against whole primitives in float32 before using it.
 - [[Segmented Reductions and Sorts on GPUs]] — Gathering per-pair data per vertex.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Contact sets that feed rigid solvers.
 - [[Collision-Free Line Searches in GPU IPC]] — The global-step alternative to per-vertex regions.

@@ -30,7 +30,7 @@ sources:
   - https://doc.cgal.org/4.8/Kernel_23/classCGAL_1_1Filtered__kernel.html
   - https://docs.nvidia.com/cuda/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__DOUBLE.html
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -464,6 +464,7 @@ Open problems:
 
 - [[Rounding-Error Analysis for GPU Kernels]] — Unit roundoff, $\gamma_n$ and the tree-depth bounds used here.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Certified threshold tests for stopping rules and one-shot decisions.
+- [[Certified Separating Planes in Float32]] — A float32 sign test on a support gap, with a coordinate-scaled band, used for collision planes.
 - [[Reproducible Floating-Point Summation]] — Binned and exact sums for the fallback path.
 - [[Deterministic and Batch-Invariant Kernels]] — Why writing results by index keeps a compacted fallback deterministic.
 - [[Warp Divergence and Warp-Level Primitives]] — Ballot, popc and the cost of a divergent exact path.
