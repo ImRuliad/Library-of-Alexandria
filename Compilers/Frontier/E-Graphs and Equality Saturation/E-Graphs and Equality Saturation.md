@@ -9,7 +9,7 @@ tags:
 status: complete
 sources:
   - https://web.eecs.umich.edu/~weimerw/2011-6610/reading/nelson-oppen-congruence.pdf
-  - https://courses.cs.washington.edu/courses/cse599f/06sp/papers/p365-detlefs.pdf
+  - https://doi.org/10.1145/1066100.1066102
   - https://people.csail.mit.edu/randall/papers/abstracts/denali.html
   - https://cseweb.ucsd.edu/~rtate/publications/eqsat/
   - https://arxiv.org/abs/1012.1802
@@ -164,7 +164,7 @@ timeline
     2026 : egglog 2.0, Fallin aegraph retrospective, optimistic analyses
 ```
 
-- **Provers.** Nelson and Oppen's congruence closure became the equality reasoning in the Simplify theorem prover, which called the structure an *E-graph* and used it with pattern matching ("matching" over equivalence classes, now *e-matching*) to instantiate quantifiers ([Detlefs, Nelson & Saxe, JACM 2005](https://courses.cs.washington.edu/courses/cse599f/06sp/papers/p365-detlefs.pdf)). SMT solvers such as Z3 inherited this.
+- **Provers.** Nelson and Oppen's congruence closure became the equality reasoning in the Simplify theorem prover, which called the structure an *E-graph* and used it with pattern matching ("matching" over equivalence classes, now *e-matching*) to instantiate quantifiers ([Detlefs, Nelson & Saxe, JACM 2005](https://doi.org/10.1145/1066100.1066102)). SMT solvers such as Z3 inherited this; [[Effectively Propositional Logic and Decidable Fragments]] covers how E-matching sits beside model-based instantiation and when either is complete.
 - **Denali (2002).** Joshi, Nelson and Randall built a *goal-directed superoptimizer*: fill an e-graph with machine-level identities for a code fragment, then use a SAT solver to find the shortest Alpha instruction sequence it contains ([Joshi, Nelson & Randall, PLDI 2002](https://people.csail.mit.edu/randall/papers/abstracts/denali.html)). See [[Superoptimization]].
 - **Equality saturation (2009).** Tate, Stepp, Tatlock and Lerner applied the idea to whole programs. They represent a function as a *Program Expression Graph* (PEG), a value-based IR with loop operators, build an *E-PEG* by saturating with axioms, and pick a result with a global profitability heuristic; the Peggy tool did this for Java bytecode ([Tate et al., POPL 2009](https://cseweb.ucsd.edu/~rtate/publications/eqsat/); journal version [LMCS 2011](https://arxiv.org/abs/1012.1802)).
 - **egg (2021).** Willsey et al. made e-graphs fast and reusable: *rebuilding* (amortized invariant repair) and *e-class analyses* (domain facts attached to classes), shown on three previously published applications ([Willsey et al., POPL 2021](https://arxiv.org/abs/2004.03082v3)). It became the default substrate for research tools.
@@ -418,7 +418,7 @@ Open problems as of late 2026:
 **Primary papers**
 - [Fast Decision Procedures Based on Congruence Closure](https://web.eecs.umich.edu/~weimerw/2011-6610/reading/nelson-oppen-congruence.pdf): Nelson and Oppen, JACM 1980.
 - [Denali: A Goal-directed Superoptimizer](https://people.csail.mit.edu/randall/papers/abstracts/denali.html): Joshi, Nelson and Randall, PLDI 2002.
-- [Simplify: A Theorem Prover for Program Checking](https://courses.cs.washington.edu/courses/cse599f/06sp/papers/p365-detlefs.pdf): Detlefs, Nelson and Saxe, JACM 2005.
+- [Simplify: A Theorem Prover for Program Checking](https://doi.org/10.1145/1066100.1066102): Detlefs, Nelson and Saxe, JACM 2005.
 - [Equality Saturation: A New Approach to Optimization](https://cseweb.ucsd.edu/~rtate/publications/eqsat/): Tate, Stepp, Tatlock and Lerner, POPL 2009; [LMCS 2011 version](https://arxiv.org/abs/1012.1802).
 - [egg: Fast and Extensible Equality Saturation](https://arxiv.org/abs/2004.03082v3): Willsey et al., POPL 2021.
 - [Relational E-Matching](https://arxiv.org/abs/2108.02290v2): Zhang et al., POPL 2022.

@@ -177,7 +177,7 @@ timeline
 
 **Proofs over real code (2015).** IronFleet proved that "if a client repeatedly sends a request to all replicas, it eventually receives a reply" for a Multi-Paxos library, under assumptions including that "eventually, any message sent between replicas in Q and/or the client arrive within ∆". It embedded TLA in Dafny and proved 40 basic TLA rules there ([SOSP 2015](https://www.microsoft.com/en-us/research/wp-content/uploads/2015/10/ironfleet.pdf)).
 
-**Decidable reductions (2018 to 2020).** Padon, Hoenicke, Losa, Podelski, Sagiv and Shoham reduced first-order liveness to first-order safety, kept the checks in EPR, and proved Paxos, Multi-Paxos and Stoppable Paxos liveness in Ivy ([POPL 2018](https://www.wisdom.weizmann.ac.il/~padon/reducing-liveness-to-safety-in-first-order-logic/)). Temporal prophecy made the reduction more precise ([arXiv 2106.00966](https://arxiv.org/pdf/2106.00966)), Berkovits et al. used it for threshold-based Byzantine protocols ([CAV 2019](https://arxiv.org/pdf/1905.07805)), and Ivy exposed it as the `l2s` tactic ([CAV 2020](https://www.wisdom.weizmann.ac.il/~padon/ivy-cav2020.pdf)).
+**Decidable reductions (2018 to 2020).** Padon, Hoenicke, Losa, Podelski, Sagiv and Shoham reduced first-order liveness to first-order safety, kept the checks in [[Effectively Propositional Logic and Decidable Fragments|EPR]], and proved Paxos, Multi-Paxos and Stoppable Paxos liveness in Ivy ([POPL 2018](https://www.wisdom.weizmann.ac.il/~padon/reducing-liveness-to-safety-in-first-order-logic/)). Temporal prophecy made the reduction more precise ([arXiv 2106.00966](https://arxiv.org/pdf/2106.00966)), Berkovits et al. used it for threshold-based Byzantine protocols ([CAV 2019](https://arxiv.org/pdf/1905.07805)), and Ivy exposed it as the `l2s` tactic ([CAV 2020](https://www.wisdom.weizmann.ac.il/~padon/ivy-cav2020.pdf)).
 
 **Rankings and systems (2024 to 2026).** LVR synthesized ranking functions automatically; implicit rankings and then prophecy timers made rankings expressible in first-order logic; Anvil and Welder used IronFleet's TLA-in-a-verifier approach on Kubernetes controllers in Verus; LLM agents began attempting temporal proofs.
 
@@ -418,7 +418,7 @@ Liveness of a protocol is termination of a nondeterministic program under a fair
 - [[Loop Invariants and Hoare Logic]]: invariants and variants for single programs.
 - [[Prophecy and History Variables]] (planned): auxiliary variables, of which temporal prophecy and prophecy timers are instances.
 - [[Probabilistic Termination and Almost-Sure Liveness]] (planned): liveness with probability 1, for randomized consensus and randomized timeouts.
-- [[Effectively Propositional Logic and Decidable Fragments]] (planned): why the reduction keeps checks decidable.
+- [[Effectively Propositional Logic and Decidable Fragments]]: why the reduction keeps checks decidable.
 - [[Refinement Proofs from Protocol to Code]] (planned): tying a proved model to the implementation.
 - [[Formal Methods in Practice]]: safety vs liveness in industrial TLA+ use.
 - [[Reconciliation and Control Loops]]: Anvil's Eventually Stable Reconciliation explained.

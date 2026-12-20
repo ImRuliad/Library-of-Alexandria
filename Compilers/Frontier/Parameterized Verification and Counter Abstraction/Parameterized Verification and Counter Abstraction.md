@@ -437,6 +437,7 @@ The trade is completeness for reach: these tools handle protocols outside any de
 - [[Fast-Growing Complexity Hierarchies]] (planned): why broadcast and tree-shaped systems land beyond primitive recursion.
 - [[Control-Flow Analysis for Higher-Order Programs]]: the 0-CFA style abstraction in Soter's front end.
 - [[Inductive Invariant Inference for Distributed Protocols]]: Ivy, EPR, IC3-style search, DistAI/DuoAI enumeration and Basilisk in depth, the deductive route of this note.
+- [[Effectively Propositional Logic and Decidable Fragments]]: the decidable first-order fragment those deductive checks are kept in, and why threshold arithmetic falls outside it.
 - [[Loop Invariants and Hoare Logic]] and [[Abstract Interpretation]]: inductive invariants and fixpoints, the single-process versions.
 - [[Concurrency Memory Models]] and [[Verification Under Weak Memory Models]] (planned): what breaks when the processes do not see a sequentially consistent memory.
 - [[Formal Methods in Practice]]: TLA+ and P on small instances, the industrial baseline parameterized methods try to go beyond.
