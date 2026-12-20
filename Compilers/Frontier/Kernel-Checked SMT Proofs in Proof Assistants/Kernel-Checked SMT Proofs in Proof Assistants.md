@@ -454,7 +454,7 @@ Open problems:
 - [[Proof Assistant Kernels]]: the LCF and de Bruijn designs, and kernel computation used by reflection.
 - [[Proof Stability in Auto-Active Verifiers]]: why trusting and re-running Z3 makes proofs brittle, and what stored certificates and hints fix.
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, which `grind` runs natively and which reconstruction struggles with.
-- [[Clausal Proof Checking for SAT]] (planned): DRAT and LRAT, the formats behind `bv_decide`.
+- [[Clausal Proof Checking for SAT]]: DRAT and LRAT, the formats behind `bv_decide`, and the other verified LRAT checkers (cake_lpr, ACL2, Coq).
 - [[Linear Arithmetic in SMT Solvers]] (planned): where the Farkas coefficients in `la_generic` steps come from.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: shrinking the fact lists hammers hand to `metis`.
 - [[Effectively Propositional Logic and Decidable Fragments]] and [[Inductive Invariant Inference for Distributed Protocols]]: Veil and the cost of replay in Lean.

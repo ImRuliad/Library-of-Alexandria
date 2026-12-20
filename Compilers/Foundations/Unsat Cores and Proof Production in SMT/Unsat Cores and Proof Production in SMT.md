@@ -158,7 +158,7 @@ $$
 F \wedge \neg C \;\vdash_{\mathrm{UP}}\; \bot
 $$
 
-*In words: assume every literal of $C$ is false, run unit propagation, and you hit a conflict.* DRAT is the standard SAT format of clause additions and deletions built on this idea, and it extends the older DRUP ([Hitarth, Codel, Lachnitt, Dutertre, FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200775/1/Hitharth-2024-Extending%20DRAT%20to%20SMT-vor.pdf)); LRAT adds hints naming the clauses each step uses so a formally verified checker can run fast ([Cruz-Filipe et al., CADE 2017](https://arxiv.org/pdf/1612.02353)). DRAT's stronger RAT rule is unsound once theories are involved: a clause can be RAT and still make a theory-satisfiable formula unsatisfiable, so SMT extensions allow only RUP ([FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200775/1/Hitharth-2024-Extending%20DRAT%20to%20SMT-vor.pdf)).
+*In words: assume every literal of $C$ is false, run unit propagation, and you hit a conflict.* [[Clausal Proof Checking for SAT|DRAT]] is the standard SAT format of clause additions and deletions built on this idea, and it extends the older DRUP ([Hitarth, Codel, Lachnitt, Dutertre, FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200775/1/Hitharth-2024-Extending%20DRAT%20to%20SMT-vor.pdf)); LRAT adds hints naming the clauses each step uses so a formally verified checker can run fast ([Cruz-Filipe et al., CADE 2017](https://arxiv.org/pdf/1612.02353)). DRAT's stronger RAT rule is unsound once theories are involved: a clause can be RAT and still make a theory-satisfiable formula unsatisfiable, so SMT extensions allow only RUP ([FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200775/1/Hitharth-2024-Extending%20DRAT%20to%20SMT-vor.pdf)).
 
 **Theory steps.** Each lemma needs a reason. For linear real arithmetic the standard certificate is Farkas' lemma: if constraints $a_i \cdot x \le b_i$ and nonnegative multipliers $\lambda_i$ satisfy
 
@@ -572,6 +572,7 @@ Open problems:
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: turning a solver's core into a minimal or minimum one; MUS/MCS duality and enumeration.
 - [[Proof Stability in Auto-Active Verifiers]]: cores as the relevance oracle behind Shake, Axolocl and F\* hints.
 - [[SMT Quantifier Instantiation and Triggers]]: the instances a core doesn't show.
+- [[Clausal Proof Checking for SAT]]: the pure-SAT side: DRUP, DRAT, LRAT, backward checking, verified checkers, and why only RUP survives in SMT.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: Isabelle, Lean and Coq replaying solver proofs in a small kernel.
 - [[Proof Assistant Kernels]]: what a small trusted kernel is and why replaying into one removes the solver from the trusted base.
 - [[Effectively Propositional Logic and Decidable Fragments]]: fragments where cores and proofs stay finite and simple.
