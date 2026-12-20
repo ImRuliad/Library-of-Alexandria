@@ -51,7 +51,7 @@ sources:
   - https://docs.sel4.systems/projects/sel4/verified-configurations.html
   - https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -535,3 +535,4 @@ Open problems as of late 2026:
 - [[Constant-Time Code Generation]] — Constant-time-preserving CompCert and Jasmin: compilers proven not to add timing leaks.
 - [[Binary Lifting and Decompilation]] — Lifting and decompiling machine code, the unverified relative of seL4's proof-producing decompiler.
 - [[Loop Invariants and Hoare Logic]] — What a VC generator computes: weakest preconditions over invariant-annotated loops.
+- [[Proof Stability in Auto-Active Verifiers]] — The engineering cost of compiler and systems proofs built on SMT rather than a kernel.

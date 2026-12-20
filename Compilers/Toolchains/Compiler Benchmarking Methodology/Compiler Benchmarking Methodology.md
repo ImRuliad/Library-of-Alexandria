@@ -41,7 +41,7 @@ sources:
   - https://arxiv.org/pdf/2401.16690
   - https://www.tomshardware.com/pc-components/cpus/spec-invalidates-2600-intel-cpu-benchmarks-says-companys-compiler-used-unfair-optimizations-that-boosted-performance
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -471,3 +471,4 @@ Open problems:
 - [[Virtual Memory and Paging]] — Huge pages and address-space layout as sources of variance.
 - [[NUMA]] — Memory placement as a hidden variable on multi-socket machines.
 - [[Tail Latency and Hedging]] — Why server benchmarks report percentiles, not just means.
+- [[Proof Stability in Auto-Active Verifiers]] — The same repeated-runs discipline for SMT proofs: mutants, success rates and resource-count variance.

@@ -44,7 +44,7 @@ sources:
   - https://groups.google.com/g/constraints/c/Rv7HQ6kzd1o
   - https://jar-ben.github.io/papers/dissertationRevised.pdf
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -467,5 +467,6 @@ Open problems and caveats:
 - [[Compiler Testing and Fuzzing]]: delta debugging, the input-side cousin of MUS extraction.
 - [[Dependent and Refinement Types]]: SMT-backed checkers whose failed goals need the same explanations.
 - [[Formal Methods in Practice]]: the SMT solvers and verifiers (Dafny, Verus, F\*) that report unsat cores.
+- [[Proof Stability in Auto-Active Verifiers]]: unsat cores as the relevance oracle behind context pruning (Shake), proof localization and F* hints.
 - [[LLM-Based RTL Debugging and Repair]]: the LLM localizers that skip this machinery entirely.
 - [[DQBF and Skolem Function Synthesis]]: the quantified form of "is there a fix at these sites".

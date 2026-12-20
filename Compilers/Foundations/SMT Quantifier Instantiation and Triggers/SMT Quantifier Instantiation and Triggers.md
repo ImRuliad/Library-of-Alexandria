@@ -40,7 +40,7 @@ sources:
   - https://dafny.org/dafny/DafnyRef/DafnyRef
   - http://jamesrwilcox.com/modularity-for-decidability.pdf
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -80,7 +80,7 @@ updated: 2026-12-19
 - **The trade.** A trigger that is too restrictive never fires and the proof fails for no visible reason ([Bugariu et al., FAC 2023](https://alebugariu.github.io/assets/pdf/papers/BugariuTerGabrielyanMueller23.pdf)). A trigger that is too liberal floods the solver, and one whose instances create new matches forms a **matching loop**. Verus's guide puts it plainly: "Triggers are the way to program the SMT solver's quantifier instantiations" ([Verus guide](https://verus-lang.github.io/verus/guide/multitriggers.html)).
 - **The other strategies.** Solvers combine E-matching with **conflict-based** instantiation (find an instance that contradicts the current state), **model-based** instantiation (MBQI: build a candidate model, look for a counterexample to the quantifier), **enumerative** and **syntax-guided** instantiation, which need no triggers ([Reynolds et al., FMCAD 2014](https://homepage.cs.uiowa.edu/~tinelli/papers/ReyTD-FMCAD-14.pdf); [Ge, de Moura, CAV 2009](https://link.springer.com/content/pdf/10.1007/978-3-642-02658-4_25.pdf)).
 - **Who chooses triggers.** Dafny, Verus and F* select triggers in the verifier, at the source level, and tell the user what they picked, because the solver's own choice over a big encoded query was a main cause of instability ([Leino, Pit-Claudel, CAV 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/krml253.pdf)).
-- **As of December 2026**, the work is about instability and context size more than new algorithms: Mariposa measured that 2.6% of queries from six Dafny and F* projects are unstable on the latest Z3 ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)); Cazamariposas pins most unstable queries on one quantifier and repairs about 70% ([Zhou et al., 2025](https://www.andrew.cmu.edu/user/bparno/papers/cazamariposas.pdf)); Verus studies "tunable automation" ([Bai, Hawblitzel, Lattuada, 2025](https://arxiv.org/pdf/2512.03926)); and Z3 5.3 adds a higher-order quantifier solver ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
+- **As of December 2026**, the work is about instability and context size more than new algorithms: Mariposa measured that 2.6% of queries from six Dafny and F* projects are unstable on the latest Z3 ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)); Cazamariposas pins most unstable queries on one quantifier and repairs about 70% ([Zhou et al., 2025](https://www.andrew.cmu.edu/user/bparno/papers/cazamariposas.pdf)), covered in depth in [[Proof Stability in Auto-Active Verifiers]]; Verus studies "tunable automation" ([Bai, Hawblitzel, Lattuada, 2025](https://arxiv.org/pdf/2512.03926)); and Z3 5.3 adds a higher-order quantifier solver ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 
 ---
 
@@ -422,7 +422,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 
 - **Failures are hard to explain.** "Unknown" from E-matching means "no trigger fired", not "this is false". Synthesizing the missing term helps on a minority of files today ([FAC 2023](https://alebugariu.github.io/assets/pdf/papers/BugariuTerGabrielyanMueller23.pdf)).
 - **Loop detection is syntactic.** Dafny's check compares each candidate trigger with the terms in that quantifier's own body ([CAV 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/krml253.pdf)); loops that run through several quantifiers or through equalities show up only in solver traces, which is what the Axiom Profiler's 28 new loops were.
-- **Stability across solver versions.** Mariposa found three of six projects notably less stable on newer Z3 versions, so upgrading the solver can break proofs that used to pass ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)).
+- **Stability across solver versions.** Mariposa found three of six projects notably less stable on newer Z3 versions, so upgrading the solver can break proofs that used to pass (how projects pin solvers and migrate is in [[Proof Stability in Auto-Active Verifiers]]) ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)).
 - **Arithmetic inside patterns.** Triggers cannot contain arithmetic, so facts like "for all i, s[i] <= s[i+1]" need re-encoding; nonlinear arithmetic adds its own heuristics.
 - **Higher-order quantifiers.** As verifiers encode closures and lambdas, solvers need higher-order matching; Z3 5.3's new engine is early.
 
@@ -476,6 +476,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
+- [[Proof Stability in Auto-Active Verifiers]]: measuring, explaining and fixing proofs that flip after harmless edits or solver upgrades.
 - [[Effectively Propositional Logic and Decidable Fragments]]: staying in a fragment where instantiation always terminates, and benchmark numbers for E-matching, MBQI and enumeration.
 - [[E-Graphs and Equality Saturation]]: the e-graph and e-matching, used for rewriting instead of instances.
 - [[Loop Invariants and Hoare Logic]]: the verification conditions whose quantified invariants need triggers.

@@ -548,3 +548,4 @@ Two details from the tools' own documentation:
 - [[Reproducible Builds]]: pinning toolchains so outputs don't depend on the build environment.
 - [[Autoformalization]] and [[Reward Hacking in Code Benchmarks]]: machine-written proofs that pass once.
 - [[Formal Methods in Practice]]: industrial use of Dafny and other verifiers.
+- [[Formally Verified OS Components]]: Dafny and Verus proofs of systems code, the projects whose queries fill the stability benchmarks.
