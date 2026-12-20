@@ -404,6 +404,7 @@ Open problems:
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — AVBD's dual step, per-body 6x6 solves, joints and stacking.
 - [[Jacobi Solvers That Converge Like Gauss-Seidel]] — Planned: JGS2, A-Jacobi and Anderson acceleration for GPU elastodynamics.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate bounds that make VBD penetration-free.
+- [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Planar division planes in VBD vs convex-region projection in XPBD.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH refit, offset geometric contact and collision buffers.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Matching contacts across steps so a sweep can start from last step's forces.
 - [[Batched Continuous Collision Detection on GPUs]] — Time-of-impact sweeps on the GPU, the CCD step in the VBD loop above.
