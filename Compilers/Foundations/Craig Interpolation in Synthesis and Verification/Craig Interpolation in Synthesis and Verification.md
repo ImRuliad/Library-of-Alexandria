@@ -35,7 +35,7 @@ sources:
   - https://ceur-ws.org/Vol-4228/short2.pdf
   - https://hwmcc.github.io/2025
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -435,3 +435,4 @@ Open problems:
 - [[Vector Addition Systems and Coverability]]: IC3 adapted to well-structured systems (IIC), with downward-closed frames and upward-closed blocked sets.
 - [[Inductive Invariant Inference for Distributed Protocols]]: IC3 lifted to quantified first-order invariants (PDR∀, P-FOL-IC3) and LLM-proposed blocking clauses for protocols.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.
+- [[Unsat Cores and Proof Production in SMT]]: the refutation proofs SMT solvers emit, which interpolation reads.

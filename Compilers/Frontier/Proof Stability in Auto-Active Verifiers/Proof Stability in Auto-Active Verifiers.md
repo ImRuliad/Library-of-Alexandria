@@ -234,7 +234,7 @@ $$
 \text{relevance}(q) = \frac{|\text{core}(q)|}{|\text{assertions}(q)|} \times 100\%
 $$
 
-*In words: what fraction of what we sent the solver did the proof actually use?* Medians range from 0.06% (DICE* in F*) to 3.76% (vWasm in F*) ([Shake](https://www.andrew.cmu.edu/user/bparno/papers/shake.pdf)). Feeding the solver only the core assertions kept 99.5% of stable queries stable (15,042 of 15,110) and made 78.3% of unstable queries stable (427 of 545) ([CMU blog](https://www.cs.cmu.edu/~csd-phd-blog/2024/mariposa/)). Unsat cores are a good diagnostic tool here, though not a perfect oracle, because solvers don't guarantee minimal cores ([[Minimal Unsatisfiable Subsets and Correction Sets]]).
+*In words: what fraction of what we sent the solver did the proof actually use?* Medians range from 0.06% (DICE* in F*) to 3.76% (vWasm in F*) ([Shake](https://www.andrew.cmu.edu/user/bparno/papers/shake.pdf)). Feeding the solver only the core assertions kept 99.5% of stable queries stable (15,042 of 15,110) and made 78.3% of unstable queries stable (427 of 545) ([CMU blog](https://www.cs.cmu.edu/~csd-phd-blog/2024/mariposa/)). [[Unsat Cores and Proof Production in SMT|Unsat cores]] are a good diagnostic tool here, though not a perfect oracle, because solvers don't guarantee minimal cores ([[Minimal Unsatisfiable Subsets and Correction Sets]]).
 
 **Shake** approximates the core without a proof ([FMCAD 2024](https://www.andrew.cmu.edu/user/bparno/papers/shake.pdf)):
 
@@ -538,6 +538,7 @@ Two details from the tools' own documentation:
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, triggers, matching loops and the solver-side view of instability; read first.
 - [[Effectively Propositional Logic and Decidable Fragments]]: staying in a fragment where the solver terminates predictably.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: unsat cores, the oracle behind relevance ratios, Shake's oracle mode, Axolocl and F* hints.
+- [[Unsat Cores and Proof Production in SMT]]: how Z3 and cvc5 produce the cores these tools reuse, and the proof formats and checkers behind kernel-checked SMT.
 - [[Loop Invariants and Hoare Logic]]: the verification conditions whose quantified invariants cause much of this.
 - [[Dependent and Refinement Types]]: refinement checkers that keep queries quantifier-free.
 - [[Verified Compilers]] and [[Translation Validation]]: compiler proofs built on SMT that pay this cost.

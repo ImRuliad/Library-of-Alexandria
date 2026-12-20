@@ -38,7 +38,7 @@ sources:
   - https://tptp.org/CASC/30/WWWFiles/ResultsSummary.html
   - https://smt-comp.github.io/2025/results/uf-single-query
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -413,5 +413,6 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] and [[Craig Interpolation in Synthesis and Verification]]: explanations that apply once a problem is propositional.
 - [[Proof Assistant Kernels]]: the trusted checker Veil falls back to outside the fragment.
 - [[Translation Validation]] and [[Superoptimization]]: compiler uses of SMT that avoid quantifiers by design.
+- [[Unsat Cores and Proof Production in SMT]]: how solvers report cores and emit checkable proofs of an UNSAT answer.
 - [[Prophecy and History Variables]] (planned) and [[Refinement Proofs from Protocol to Code]] (planned): removing existentials from invariants, and tying EPR models to code.
 - [[Formal Methods in Practice]], [[Paxos]] and [[Raft]]: the protocols these proofs cover and how industry checks them.

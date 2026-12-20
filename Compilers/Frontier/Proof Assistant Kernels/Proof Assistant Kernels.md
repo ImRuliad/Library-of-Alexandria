@@ -34,7 +34,7 @@ sources:
   - https://openwall.com/lists/oss-security/2026/10/26/8
   - https://www.mankier.com/1/rocqchk
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -317,6 +317,7 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[Dependent and Refinement Types]] — The type theory these kernels check, Lean's compiler, `native_decide`, and the first account of the 2026 bug.
 - [[Verified Compilers]] — CakeML, the verified compiler that lets Candle and Jitawa reach machine code.
 - [[Translation Validation]] — Checking each run instead of proving the tool; independent kernels are the same idea for proofs.
+- [[Unsat Cores and Proof Production in SMT]] — SMT solver proofs (CPC, Alethe, Z3 proof logs) that Isabelle and Lean replay in their kernels.
 - [[Compiler Testing and Fuzzing]] — Differential testing, the method behind running several kernels.
 - [[Type Systems and Inference]] — Type checking and unification, the core of every kernel.
 - [[Undefined Behavior and Compiler Semantics]] — Why memory corruption in a C++ kernel is a soundness bug.

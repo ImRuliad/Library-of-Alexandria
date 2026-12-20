@@ -477,6 +477,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
 - [[Proof Stability in Auto-Active Verifiers]]: measuring, explaining and fixing proofs that flip after harmless edits or solver upgrades.
+- [[Unsat Cores and Proof Production in SMT]]: unsat cores that name quantified axioms but not their instances, and the `inst` steps in Z3 proof logs and cvc5 proofs.
 - [[Effectively Propositional Logic and Decidable Fragments]]: staying in a fragment where instantiation always terminates, and benchmark numbers for E-matching, MBQI and enumeration.
 - [[E-Graphs and Equality Saturation]]: the e-graph and e-matching, used for rewriting instead of instances.
 - [[Loop Invariants and Hoare Logic]]: the verification conditions whose quantified invariants need triggers.

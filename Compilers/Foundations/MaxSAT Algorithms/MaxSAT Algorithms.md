@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/pdf/1011.1589
   - https://cs.nyu.edu/~wies/publ/finding_minimum_type_error_sources.pdf
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -471,4 +471,5 @@ Open problems and caveats:
 - [[Exact Logic Synthesis]]: another SAT-based optimization loop that tightens a bound until UNSAT.
 - [[Superoptimization]]: SAT/SMT search for the cheapest equivalent code, the same optimize-by-repeated-solving pattern.
 - [[Craig Interpolation in Synthesis and Verification]]: the other thing to read off an UNSAT proof.
+- [[Unsat Cores and Proof Production in SMT]]: how the cores that core-guided algorithms relax are extracted, and why they come out non-minimal.
 - [[Formal Methods in Practice]]: SMT solvers and verifiers whose optimization modes expose MaxSMT.

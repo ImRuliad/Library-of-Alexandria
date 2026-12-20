@@ -111,7 +111,7 @@ Many compiler and verification tasks end with an unsatisfiable formula:
 - **What to change?** What is the least I must give up to make the rest consistent? That gives a bug location, a blamed program expression, or a repair site. That is an **MCS**.
 - **What is the best fix?** Among all ways to restore consistency, which one breaks the fewest (or cheapest) constraints? That is **MaxSAT**, and the answer is a minimum MCS.
 
-A raw unsat core, the set of assertions a solver happened to use, answers the first question only roughly. It is guaranteed to be unsatisfiable but not minimal, so it can blame constraints that play no part in the conflict ([Programming Z3](https://theory.stanford.edu/~nikolaj/programmingz3.html): "By default solvers do not return minimal cores").
+A raw unsat core, the set of assertions a solver happened to use (how solvers extract it is in [[Unsat Cores and Proof Production in SMT]]), answers the first question only roughly. It is guaranteed to be unsatisfiable but not minimal, so it can blame constraints that play no part in the conflict ([Programming Z3](https://theory.stanford.edu/~nikolaj/programmingz3.html): "By default solvers do not return minimal cores").
 
 ---
 
@@ -468,5 +468,6 @@ Open problems and caveats:
 - [[Dependent and Refinement Types]]: SMT-backed checkers whose failed goals need the same explanations.
 - [[Formal Methods in Practice]]: the SMT solvers and verifiers (Dafny, Verus, F\*) that report unsat cores.
 - [[Proof Stability in Auto-Active Verifiers]]: unsat cores as the relevance oracle behind context pruning (Shake), proof localization and F* hints.
+- [[Unsat Cores and Proof Production in SMT]]: where a solver's core comes from (assumption literals or proof leaves), why it isn't minimal, and the proofs that certify an UNSAT answer.
 - [[LLM-Based RTL Debugging and Repair]]: the LLM localizers that skip this machinery entirely.
 - [[DQBF and Skolem Function Synthesis]]: the quantified form of "is there a fix at these sites".
