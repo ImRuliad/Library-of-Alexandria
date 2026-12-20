@@ -191,9 +191,9 @@ cvc5 makes granularity a setting. `proof-granularity` runs from `macro` ("Allow 
 ```mermaid
 timeline
     title Unsat cores and proofs in SMT
+    2007 : Small cores by lemma lifting (Cimatti, Griggio, Sebastiani, SAT)
     2008 : Z3 proof terms (de Moura and Bjørner)
     2010 : Isabelle reconstructs Z3 proofs (Böhme and Weber, ITP)
-    2007 : Small cores by lemma lifting (Cimatti, Griggio, Sebastiani, SAT)
     2011 : SMTCoq (CPP) : veriT proof format proposal (PxTP)
     2017 : LRAT verified SAT proof checking (CADE)
     2021 : Alethe named as a generic SMT proof format
@@ -572,7 +572,7 @@ Open problems:
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: turning a solver's core into a minimal or minimum one; MUS/MCS duality and enumeration.
 - [[Proof Stability in Auto-Active Verifiers]]: cores as the relevance oracle behind Shake, Axolocl and F\* hints.
 - [[SMT Quantifier Instantiation and Triggers]]: the instances a core doesn't show.
-- [[Kernel-Checked SMT Proofs in Proof Assistants]] (planned): Isabelle, Lean and Coq replaying solver proofs in a small kernel.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]]: Isabelle, Lean and Coq replaying solver proofs in a small kernel.
 - [[Proof Assistant Kernels]]: what a small trusted kernel is and why replaying into one removes the solver from the trusted base.
 - [[Effectively Propositional Logic and Decidable Fragments]]: fragments where cores and proofs stay finite and simple.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolants computed from refutation proofs.

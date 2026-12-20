@@ -489,3 +489,4 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 - [[Verified Compilers]], [[Translation Validation]] and [[Proof Assistant Kernels]]: where SMT-backed proofs meet compilers, and the kernel-checked alternative.
 - [[Refinement Proofs from Protocol to Code]] (planned): IronFleet-style Dafny and Verus proofs that live with trigger tuning.
 - [[Formally Verified OS Components]] and [[Formal Methods in Practice]]: Verus and Dafny projects where proof stability is an engineering cost.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying solver proofs in Isabelle and Lean, and `grind`'s in-kernel E-matching.

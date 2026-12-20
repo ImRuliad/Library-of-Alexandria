@@ -596,3 +596,4 @@ Open problems:
 - [[Coverage Checking with Guards and GADTs]] — Impossible cases from indexed types, absurd patterns, and the guards that would need SMT to check.
 - [[Typed Holes and Live Programming]] — Holes as interactive goals in Agda, Idris and Lean, next to GHC's typed holes and Hazel's live evaluation around holes.
 - [[Higher-Order Contracts]] — Manifest contracts: refinements checked by run-time casts with blame instead of proofs.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]] — Using SMT solvers from Lean, Isabelle and Rocq without trusting them: lean-smt, `bv_decide`, SMTCoq.

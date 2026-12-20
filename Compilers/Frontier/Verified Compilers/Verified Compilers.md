@@ -536,3 +536,4 @@ Open problems as of late 2026:
 - [[Binary Lifting and Decompilation]] — Lifting and decompiling machine code, the unverified relative of seL4's proof-producing decompiler.
 - [[Loop Invariants and Hoare Logic]] — What a VC generator computes: weakest preconditions over invariant-annotated loops.
 - [[Proof Stability in Auto-Active Verifiers]] — The engineering cost of compiler and systems proofs built on SMT rather than a kernel.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]] — SMT automation checked by a proof assistant's kernel, including the `bv_decide` pipeline behind the LLVM rewrite proofs.

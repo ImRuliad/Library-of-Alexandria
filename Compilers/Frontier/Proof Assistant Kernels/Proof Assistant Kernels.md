@@ -332,3 +332,4 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[ML Module Systems and Abstract Types]] — Sealing and abstract types, the language feature the LCF `thm` type relies on.
 - [[Normalization by Evaluation]] — The evaluate-then-read-back algorithm behind `vm_compute`, `native_compute` and NbE-based checkers like McTT.
 - [[Environment Machines]] — The ZAM that Rocq's virtual machine is derived from, and the other classic λ-calculus machines.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]] — How Isabelle, Lean and Rocq replay or certify SMT solver proofs in these kernels: `smt`, lean-smt, SMTCoq, `bv_decide`.

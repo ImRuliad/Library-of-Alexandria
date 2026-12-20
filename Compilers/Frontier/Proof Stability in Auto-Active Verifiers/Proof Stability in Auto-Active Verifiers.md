@@ -550,3 +550,4 @@ Two details from the tools' own documentation:
 - [[Autoformalization]] and [[Reward Hacking in Code Benchmarks]]: machine-written proofs that pass once.
 - [[Formal Methods in Practice]]: industrial use of Dafny and other verifiers.
 - [[Formally Verified OS Components]]: Dafny and Verus proofs of systems code, the projects whose queries fill the stability benchmarks.
+- [[Kernel-Checked SMT Proofs in Proof Assistants]]: the interactive side of the same solvers, where stored certificates and hint-based proofs take the solver out of the build.
