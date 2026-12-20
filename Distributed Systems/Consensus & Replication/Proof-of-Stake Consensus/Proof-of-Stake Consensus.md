@@ -306,7 +306,7 @@ $$
 - Membership is fixed at the start of the epoch by the active set and a RANDAO seed from the start of the previous epoch. How RANDAO is mixed, and how much a proposer holding the last slots of an epoch can bias it, is in [[Verifiable Delay Functions and Randomness Beacons]].
 - A separate sync committee of 512 validators serves light clients and lasts 256 epochs (a little over 27 hours). It has no slashing condition, and a draft EIP-8390 (August 2026) would remove it in favour of proofs of full-set finality; see [[Succinct Light Clients]].
 
-Committees spread *messages*, not *weight*: FFG justification still needs two thirds of total stake, summed across all of an epoch's committees. The light-client sync committee is the one place where a small sample really stands in for the whole.
+Committees spread *messages*, not *weight*: FFG justification still needs two thirds of total stake, summed across all of an epoch's committees. The light-client sync committee is the one place where a small sample really stands in for the whole. Designs that let only *part* of the stake vote, and the safety cost of rotating it, are in [[Orbit and Validator Set Rotation]].
 
 ### Slashing: Turning Evidence Into Punishment
 
@@ -456,6 +456,7 @@ Open problems:
 - [[Fair Ordering]] — MEV, encrypted mempools, Arbitrum's sequencer auctions and FOCIL inclusion lists.
 - [[Data Availability Sampling]] — Ethereum's PeerDAS: validators sample blob columns and vote only for blocks whose data is available.
 - [[Post-Quantum Signature Aggregation]] — replacing BLS votes with leanXMSS and STARK aggregation, or with fewer voters (pq-orbit).
+- [[Orbit and Validator Set Rotation]] — Orbit SSF, EIP-8558's core and orbit seats, and why a changing voter set erodes accountable safety.
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
 - [[Restaking and Shared Security]] — reusing the same stake for other services (EigenLayer, Symbiotic, Cosmos Interchain Security) and cascading slashes.

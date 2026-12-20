@@ -37,8 +37,10 @@ sources:
   - https://eth2book.info/latest/part2/building_blocks/aggregator/
   - https://rfc-editor.org/rfc/rfc8391.html
   - https://ethresear.ch/t/post-quantum-lattice-or-hash-based-one-question-two-right-answers/26003
+  - https://eips.ethereum.org/EIPS/eip-8558
+  - https://pq.ethereum.org/updates/
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -302,15 +304,15 @@ The same leanVM aggregates both kinds of signature; the Ethereum Foundation's De
 
 ### No Aggregation at All: Fewer Voters
 
-pq-orbit (Schwarz-Schilling, with Francesco and Barnabé, December 10, 2026) keeps Gasper, swaps BLS for leanXMSS, and limits how many validators attest per epoch instead of aggregating ([Ethlabs](https://ethlabs.org/writings/pq-orbit.html)):
+pq-orbit (Schwarz-Schilling, with Francesco and Barnabé, December 10, 2026; mechanics in [[Orbit and Validator Set Rotation]]) keeps Gasper, swaps BLS for leanXMSS, and limits how many validators attest per epoch instead of aggregating ([Ethlabs](https://ethlabs.org/writings/pq-orbit.html)):
 
-- Preliminary estimates put the limit at $N$ = 8,000 to 16,000 attesters per epoch. The example uses 8,192: 7,168 "core" seats for the largest validators and 1,024 "orbit" seats sampled from everyone else, with rewards scaled so expected earnings match today's. At 100,000 validators an orbit validator attests about twice a day in the medium scenario.
+- Preliminary estimates put the limit at $N$ = 8,000 to 16,000 attesters per epoch. The example uses 8,192: 7,168 "core" seats for the largest validators and 1,024 "orbit" seats sampled from everyone else, with rewards scaled so expected earnings match today's. At 100,000 validators an orbit validator attests about twice a day in the medium scenario. The EIP-8558 draft (December 11 to 15) instead uses 6,144 core and 2,048 orbit seats and counts only core votes for finality and the fork choice; an open revision would move to 7,168 and 1,024 ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558); [pq.ethereum.org](https://pq.ethereum.org/updates/)).
 - Blocks are capped at 1,024 signatures (about 2.2 MB), and first simulations suggest 32,000 attesters could work if blocks propagate in chunks.
 - Every validator still proposes blocks.
 
 *Worked example* (this note's arithmetic, matching the proposal's figure). 8,192 attesters over 32 slots is 256 votes per slot; at about 2.2 KB each that is about 563 KB, the proposal's "about 0.55 MB of signatures per slot", against about 10 KiB of BLS signature data per block today.
 
-The cost is less stake behind finality until stake consolidates: the note estimates that reverting finality would cost about 8.8M ETH in its low-consolidation scenario versus about 14.3M ETH today (its comparison table shows roughly 4M versus 14M, which the note does not reconcile). This is the [[Weighted and Dynamic Quorums]] trade made explicit: weight the vote toward large stakers so a small, fixed number of signatures carries most of the stake.
+The cost is less stake behind finality until stake consolidates: the note estimates that reverting finality would cost about 8.8M ETH in its low-consolidation scenario versus about 14.3M ETH today. Its comparison table also says roughly 4M versus 14M; the ~4M matches a full core at today's 2,048 ETH cap (EIP-8558 gives about 4.2M), while 8.8M assumes the raised 8,192 ETH cap, so the two likely describe different caps (this vault's reading; the post doesn't show its arithmetic). This is the [[Weighted and Dynamic Quorums]] trade made explicit: weight the vote toward large stakers so a small, fixed number of signatures carries most of the stake.
 
 ### The Routes Side by Side
 
@@ -355,7 +357,7 @@ The cost is less stake behind finality until stake consolidates: the note estima
 - **Late votes.** BLS adds a late vote with one multiplication; a STARK aggregate needs a new recursion or a second aggregate. Lie and Marsh flag this as the main operational gap of SNARK-style aggregation ([arXiv 2609.24689](https://arxiv.org/pdf/2609.24689)).
 - **Key state.** A validator that signs two messages with one leanXMSS leaf risks both slashing and a forgery. Backups, failover and distributed validators (several machines sharing a key) all have to guarantee one signature per epoch. Key generation over $2^{32}$ epochs is also slow enough that clients prepare keys in the background.
 - **Hash agility.** Parameters, the hash (Poseidon to Keccak-256) and the proof field (KoalaBear to a binary tower) have all moved within 2026, so benchmarks taken on one branch do not carry over cleanly; the goatresearch survey reports a 16% throughput and 15% proof-size cost for the standard-model parameters ([goatresearch](https://hackmd.io/@goatresearch/H1G2tOCwGx)).
-- **Stake behind finality.** pq-orbit's numbers for the cost of reverting finality are preliminary and internally inconsistent (8.8M vs 4M ETH in the low scenario), and depend on how far validators consolidate.
+- **Stake behind finality.** pq-orbit's numbers for the cost of reverting finality are preliminary (8.8M ETH under an 8,192 ETH cap in the low scenario, about 4M at today's cap) and depend on how far validators consolidate; see [[Orbit and Validator Set Rotation#Economic Finality Under a Core|Economic Finality Under a Core]].
 - **Leader privacy.** Aggregator and proposer selection today uses BLS signatures as private lotteries ([eth2book](https://eth2book.info/latest/part2/building_blocks/aggregator/)); the post-quantum replacement for those lotteries is part of [[Secret Leader Election]] and [[Verifiable Delay Functions and Randomness Beacons]].
 
 ## ***Resources***
@@ -393,6 +395,7 @@ The cost is less stake behind finality until stake consolidates: the note estima
 - [[One-Round BFT Finality]]: faster finality needs more votes counted per second.
 - [[Byzantine Fault Tolerance]]: quorum certificates in general.
 - [[Weighted and Dynamic Quorums]]: pq-orbit's core seats as stake-weighted voting.
+- [[Orbit and Validator Set Rotation]]: pq-orbit and EIP-8558 in full, and the safety cost of rotating voters.
 - [[Gossipsub and Its Successors]]: how votes and aggregate proofs travel.
 - [[Recursive Proof Aggregation]]: aggregation trees, folding versus recursion and participation accounting as a distributed computation.
 - [[Proving Markets and Prover Incentives]]: who pays aggregators and other provers, and what happens when nobody does.
