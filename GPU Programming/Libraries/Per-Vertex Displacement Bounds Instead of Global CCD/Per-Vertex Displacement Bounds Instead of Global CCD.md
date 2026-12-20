@@ -210,7 +210,7 @@ The counter decides when bounds are too tight to be useful. Two policies are in 
 | Fixed (DAT) | Every 5 solver iterations | Detection may run when not needed, or too late | [DAT, Sec. 5.1](https://arxiv.org/html/2604.15513) |
 | Newton (current) | `collision_frequency` per collision slot; legacy interval $< 0$ once, $0$ before and after initialization, $k \ge 1$ every $k$ iterations | Set by the user | [Newton docs](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverVBD.html) |
 
-DAT rejects the counter because it "requires CPU involvement and would alter the structure of the CUDA graph" ([DAT](https://arxiv.org/html/2604.15513)). A CUDA conditional IF node (CUDA 12.4 and later) can branch on a value a kernel writes, so the counter test could stay on the GPU inside one graph ([[CUDA Graphs]]; [[GPU-Resident Control Loops]]); neither paper reports trying it (this note's suggestion). Re-detection also shows up in the residual: OGC's Figure 17 shows VBD's residual spiking at each detection.
+DAT rejects the counter because it "requires CPU involvement and would alter the structure of the CUDA graph" ([DAT](https://arxiv.org/html/2604.15513)). A CUDA conditional IF node (CUDA 12.4 and later) can branch on a value a kernel writes, so the counter test could stay on the GPU inside one graph ([[CUDA Graphs]]; [[GPU-Resident Control Loops]]); neither paper reports trying it. [[Keeping Solver Control Decisions in One CUDA Graph]] works through that design and MuJoCo Warp's shipping use of the same pattern for solver loops. Re-detection also shows up in the residual: OGC's Figure 17 shows VBD's residual spiking at each detection.
 
 **Worked example (this note's numbers).** A vertex 20 mm above a static floor, contact radius 3 mm. Each detection lets it close at most 45% of the current gap, so the gap stays at least $20 \times 0.55^k$ mm after $k$ rounds: 11, 6.05, 3.33, 1.83. It reaches the contact radius during the fourth round. IPC's CCD with $c = 0.8$ lets a pair close 80% of its gap per Newton iteration ([[Collision-Free Line Searches in GPU IPC]]), so per round the bound is the more cautious of the two; it wins by not making the rest of the mesh wait.
 
@@ -282,7 +282,7 @@ A rigid body's vertices follow curves under rotation, $\phi_i(t) = R(\theta + t\
 | Per-pair plane (Planar-DAT) | Sliding and separating motion untouched; 265x more displacement than global CCD in its test | More pairs to process; ball fallback beyond $r_q$; plane placement depends on current motion |
 | Convex region (CCFR) | Keeps the intended direction where it can | Per-vertex projection solve (Plesník's finite method); CPU only so far |
 | Global CCD step (IPC) | Full steps in sparse scenes; exact time of impact | One pair slows everyone ([[Collision-Free Line Searches in GPU IPC]]) |
-| Adaptive re-detection (1% rule) | Detects only when bounds bind | Host readback each iteration; breaks a single CUDA graph |
+| Adaptive re-detection (1% rule) | Detects only when bounds bind | Host readback each iteration and a split graph if the host decides; an IF node keeps it in one graph ([[Keeping Solver Control Decisions in One CUDA Graph]]) |
 | Fixed re-detection (every $k$) | Whole step in one graph | Tuned by hand; may detect too often or too late |
 | Fixed-size contact buffers | Static memory, no allocation | Overflow drops pairs silently |
 | $\gamma_p = 0.45$, relaxation 0.85 | Margin for rounding | Smaller moves, more detections |
@@ -326,5 +326,6 @@ Open problems:
 - [[Parallel Reduction and Scan]] — The reduction a global step needs and bounds do not.
 - [[CUDA Graphs]] — Conditional nodes that could keep the 1% test on the GPU.
 - [[GPU-Resident Control Loops]] — Keeping solver control decisions on the device.
+- [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter as an IF node vs DAT's fixed schedule.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH queries and collision buffers behind the bounds.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Planned: the other route around a global step.

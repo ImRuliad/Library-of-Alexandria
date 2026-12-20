@@ -336,5 +336,6 @@ Open problems:
 - [[Grammar-Constrained Decoding Kernels]] — Grammar mask work as a captured `cudaLaunchHostFunc` callback inside a one-model speculative-decoding graph.
 - [[LLM Serving Frontend Overheads on the Host]] — The rest of the per-step host work in LLM serving that graphs alone don't remove.
 - [[GPU-Resident Control Loops]] — A WHILE node that never ends: graphs as CPU-free control loops.
+- [[Keeping Solver Control Decisions in One CUDA Graph]] — IF and WHILE nodes for solver re-detection and convergence tests.
 - [[Kernel Launch Internals and Launch Overhead]] — The per-launch driver and GPU work that graphs pay once.
 - [[Speculative Decoding Kernels and Verification]] — How engines capture draft, verify and sample in one graph despite ragged acceptance.

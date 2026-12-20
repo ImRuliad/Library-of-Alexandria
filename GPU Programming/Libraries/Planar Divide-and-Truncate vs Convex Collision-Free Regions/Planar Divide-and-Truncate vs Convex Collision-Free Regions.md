@@ -349,7 +349,7 @@ Open problems:
 - **Hybrid.** Truncation along the projected direction, or projection only for vertices whose $t_v$ fell below a threshold, would keep DAT's parallel structure (this note's suggestion).
 - **Convergence.** Neither method proves the solver converges with the truncation or projection in the loop; DAT notes truncation "does not preserve momentum or energy" if stopped early.
 - **Floating point.** Newton's certified separators and float32 band are the only explicit treatment; CCFR names single precision as an open challenge ([[Certified Floating-Point Decisions on GPUs]]).
-- **Control flow.** CCFR's detection every iteration and OGC's 1% rule both read back to the host; keeping that decision on the GPU is [[Keeping Solver Control Decisions in One CUDA Graph]].
+- **Control flow.** CCFR runs on the CPU and detects in every iteration, so it makes no detection decision; DAT gave up OGC's adaptive 1% rule because, as DAT puts it, the check "requires CPU involvement". A conditional IF node can keep that decision on the GPU inside one graph ([[Keeping Solver Control Decisions in One CUDA Graph]]).
 
 ## ***Resources***
 ---
@@ -379,5 +379,5 @@ Open problems:
 - [[Warp Divergence and Warp-Level Primitives]] — Why a per-vertex projection loop diverges.
 - [[CUDA Graphs]] — DAT's fixed schedule fits one graph.
 - [[GPU-Resident Control Loops]] — Keeping detection decisions on the device.
-- [[Keeping Solver Control Decisions in One CUDA Graph]] — Planned: OGC's counter vs DAT's fixed schedule.
+- [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter vs DAT's fixed schedule, and conditional nodes.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Planned: the barrier-solver route around a global step.

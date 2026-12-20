@@ -437,3 +437,4 @@ Open problems:
 - [[GPU Power-Flow Solvers]] — Batched Newton-Raphson on power grids; gpusim2grid's fixed iteration count.
 - [[Batched Continuous Collision Detection on GPUs]] — Time-of-impact root finders, another batched loop with uneven iteration counts.
 - [[Bracketed TOI Root Finders on GPUs]] — Bracketed finders that cap the iteration tail and stop at a safe lower bound.
+- [[Keeping Solver Control Decisions in One CUDA Graph]] — MuJoCo Warp's WHILE node over a count of unsolved worlds, and OGC's re-detection counter as an IF node.

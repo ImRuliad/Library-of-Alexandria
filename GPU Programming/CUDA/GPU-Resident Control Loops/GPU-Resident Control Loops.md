@@ -428,3 +428,4 @@ $$E[\text{detect delay}] = \frac{s}{2}, \qquad \max = s.$$
 - [[GPU Fault Tolerance in Production]] — Recovering when the loop dies.
 - [[Reconciliation and Control Loops]] — The distributed-systems meaning of "control loop", a different idea.
 - [[Deterministic Control Flow from Floating-Point Reductions]] — Keeping every block's loop decision identical when it is taken on a floating-point reduction.
+- [[Keeping Solver Control Decisions in One CUDA Graph]] — Finite solver loops and optional phases decided by IF and WHILE nodes inside one step graph.
