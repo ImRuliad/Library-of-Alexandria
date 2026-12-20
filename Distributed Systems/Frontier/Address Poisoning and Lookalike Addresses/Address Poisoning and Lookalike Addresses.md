@@ -79,7 +79,7 @@ updated: 2026-12-20
 
 *An address is a hash, so it carries no meaning a person can check, and the interface people use to recall addresses (their own history) is writable by strangers. The attack turns both facts into a cheap, high-volume lottery.*
 
-An Ethereum address is 20 bytes taken from the hash of a public key, written as 40 hex characters. Nobody memorises it. In practice people do one of three things when paying someone they've paid before: paste from an address book, type a name such as an ENS name, or open their wallet or explorer history and copy the counterparty from the last transfer. The third is the habit poisoning exploits.
+An Ethereum address is 20 bytes taken from the hash of a public key, written as 40 hex characters. Nobody memorises it. In practice people do one of three things when paying someone they've paid before: paste from an address book, type a name such as an ENS name ([[Human-Readable Names and Homoglyph Attacks]]), or open their wallet or explorer history and copy the counterparty from the last transfer. The third is the habit poisoning exploits.
 
 Two properties of public ledgers make it possible:
 
@@ -274,7 +274,7 @@ Tsuchiya et al. and Guan and Li both list countermeasures at several layers ([US
 
 | Layer | Defence | What it stops | Cost or catch |
 |---|---|---|---|
-| Protocol | Human-readable names (ENS); slower address generation (about 1 ms per address, or a [[Verifiable Delay Functions and Randomness Beacons|VDF]]); larger alphabets | Makes grinding expensive or makes copying hex unnecessary | Changes how every address is made; names bring their own homoglyph and resolver risks |
+| Protocol | [[Human-Readable Names and Homoglyph Attacks|Human-readable names]] (ENS); slower address generation (about 1 ms per address, or a [[Verifiable Delay Functions and Randomness Beacons|VDF]]); larger alphabets | Makes grinding expensive or makes copying hex unnecessary | Changes how every address is made; names bring their own homoglyph and resolver risks |
 | Token contract | Reject zero-value `transferFrom` | The zero-value method | Rejected by the community for compatibility |
 | Indexer and explorer | Hide zero-value and fake-token transfers, label poisoning addresses, highlight lookalikes, warn on copy (Etherscan) | Seeing the fake in history | Self-defined token symbols can slip past; over-filtering hides real activity |
 | Wallet | Compare pasted address against history; first-time-recipient warning; show more characters; separate suspicious transfers from real ones | Sending to a lookalike | Warning fatigue if imprecise |
@@ -327,7 +327,7 @@ The catch is coverage: the check only knows counterparties the wallet has seen. 
 - **Display width is an arms race.** Showing more characters raises the cost per chosen target by 16 per character, but Etherscan's wider display in 2023 was followed by longer lookalikes. Showing the full address helps only if people read it.
 - **Hiding vs honesty of the view.** Filtering zero-value and fake-token transfers makes the feed trustworthy but hides real events; Guan and Li note self-defined token symbols can bypass explorer rules, and Christin warns over-filtering frustrates users.
 - **Local checks vs first contacts.** History matching is precise but blind on first payments and when history fails to load. First-time warnings fire on every new recipient, which invites click-through.
-- **Names move the problem.** ENS removes hex copying but adds homoglyph risks (ERC-7828 requires ENSIP-1 and ENSIP-15 normalisation) and resolvers that can change.
+- **Names move the problem.** ENS removes hex copying but adds homoglyph and typo risks (ERC-7828 says implementers "MUST give consideration to" ENSIP-1 and ENSIP-15 normalisation), resolvers that can change, and names that expire and get re-registered; see [[Human-Readable Names and Homoglyph Attacks]].
 - **Changing the ledger is slow.** Banning zero-value `transferFrom` was rejected for compatibility; slower address derivation would change every chain's key format.
 - **Fees cut both ways.** Lower fees, the goal of scaling upgrades, lower the break-even theft. No chain prices "spam that names a third party" separately.
 - **Freezes are partial and political.** Issuer blacklists can stop a theft within an hour but only for freezable assets, and attackers swap out within minutes. See [[Stablecoin Freezes and Issuer Blacklists]].
@@ -366,6 +366,7 @@ The catch is coverage: the check only knows counterparties the wallet has seen. 
 - [[Stablecoin Freezes and Issuer Blacklists]] — the race between issuer freezes and the attacker's swap out of USDT.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that complement lookalike warnings.
 - [[Account Abstraction and Smart Accounts]] — smart accounts that could enforce allowlists on sends.
+- [[Human-Readable Names and Homoglyph Attacks]] — ENS names as the fix for copying hex, and their own lookalike, resolver and expiry risks.
 - [[Intent-Based Interop and Solvers]] — ERC-7683 intents, which build on the ERC-7930 interoperable addresses that ERC-7828 names wrap.
 - [[Adversarial Inputs to Data Structures]] — other attacks built on cheap hashing and many-target search.
 - [[Verifiable Delay Functions and Randomness Beacons]] — the slow-to-compute functions proposed to make address grinding expensive.

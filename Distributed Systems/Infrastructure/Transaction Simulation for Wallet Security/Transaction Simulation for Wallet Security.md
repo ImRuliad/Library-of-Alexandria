@@ -320,3 +320,4 @@ The author stresses the set was synthetic and balanced, and the hybrid rule "not
 - [[Differential Testing of Consensus Clients]] — running one input under several implementations or environments to expose divergence.
 - [[Succinct Light Clients]] and [[Authenticated Data Structures]] — verifying the state a remote simulator used.
 - [[Deterministic Simulation Testing]] — the other meaning of simulation in this vault: testing whole systems under controlled time and faults.
+- [[Human-Readable Names and Homoglyph Attacks]] — recipient checks for ENS names (typosquats, changed records, dropcaught names) that simulation can't see.

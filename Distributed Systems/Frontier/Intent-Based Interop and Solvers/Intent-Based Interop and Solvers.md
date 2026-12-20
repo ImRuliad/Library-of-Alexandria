@@ -430,4 +430,5 @@ where $p_{\text{reorg}}(k)$ is the chance a deposit $k$ blocks deep disappears a
 - [[Based Preconfirmations and Proposer Lookahead]] — fast promises before finality, with the same reorg question.
 - [[Proof-of-Stake Consensus]] — slots, reorgs and finality that set solvers' confirmation risk.
 - [[Fast Confirmation Rules]] — vote-based L1 confirmation in about a slot, live on Gnosis's bridges since Oct 2026.
+- [[Human-Readable Names and Homoglyph Attacks]] — ERC-7828 names (`alice.eth@base`) that wrap the ERC-7930 addresses intents use, and the ENS risks they carry.
 - Planned: [[Cross-Chain Bridge Security]], [[Blockspace Auctions and Builder Markets]], [[Rollup Escape Hatches and Forced Inclusion]].

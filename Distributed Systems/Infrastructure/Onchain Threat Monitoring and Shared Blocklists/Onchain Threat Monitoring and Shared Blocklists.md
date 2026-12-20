@@ -434,3 +434,4 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 - [[Fast Confirmation Rules]] — how quickly a transaction becomes irreversible.
 - [[Optimistic Oracles and Challenge Windows]] — another design for contested verdicts with a dispute window.
 - [[Cross-Chain Bridge Security]] — where stolen funds go next.
+- [[Human-Readable Names and Homoglyph Attacks]] — ENS typosquatting and dropcatching, where researchers ask for blocklists that cover names as well as addresses.
