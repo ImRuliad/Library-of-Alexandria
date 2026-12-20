@@ -19,6 +19,7 @@ sources:
   - https://blocksec.com/blog/destroyblackfunds-tether-mechanic-explained
   - https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview
   - https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md
+  - https://www.github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2_2.sol
   - https://www.circle.com/hubfs/Blog%20Posts/Circle%20Stablecoin%20Access%20Denial%20Policy_pdf.pdf
   - https://arxiv.org/html/2603.27739v1
   - https://cointelegraph.com/news/tether-blacklist-delay-allowed-78-million-usdt-move
@@ -33,6 +34,7 @@ sources:
   - https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm
   - https://www.orrick.com/en/Insights/2026/04/FinCEN-and-OFAC-Propose-Rule-for-Payment-Stablecoin-Issuers-to-Implement-GENIUS-Act
   - https://www.theblock.co/news/regulation/2026-10-21-aba-occ-genius-rewards-rule-421470
+  - https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-9.html
   - https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028
 created: 2026-12-20
 updated: 2026-12-20
@@ -105,7 +107,7 @@ $$
 
 *Plain English:* the move happens only if the token isn't paused, the sender isn't blacklisted, the sender has enough, and (for USDC only) the recipient isn't blacklisted either.
 
-*Worked example.* Address A is blacklisted on both tokens. B sends A 100 USDT: it succeeds, because Tether's Ethereum contract checks only the sender in `transfer` (`require(!isBlackListed[msg.sender])`) and the debited holder in `transferFrom` ([USDT contract overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview)). B sends A 100 USDC: it reverts, because a blacklisted USDC address "will be unable to receive tokens" ([Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). A tries to send either token anywhere: both revert. So money can flow *into* a frozen USDT address and get stuck there, which matters for victims who send funds to an address after it was frozen.
+*Worked example.* Address A is blacklisted on both tokens. B sends A 100 USDT: it succeeds, because Tether's Ethereum contract checks only the sender in `transfer` (`require(!isBlackListed[msg.sender])`) and the debited holder in `transferFrom` ([USDT contract overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview)). B sends A 100 USDC: it reverts, because a blacklisted USDC address "will be unable to receive tokens" ([Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). A tries to send either token anywhere: both revert. So money can flow *into* a frozen USDT address and get stuck there, which matters for victims who send funds to an address after it was frozen. Since v2.2, USDC stores the blacklist flag in the top bit of each account's balance word (`1 << 255`), so one storage read answers both "how much" and "is it frozen", and setting a balance on a blacklisted account reverts ([FiatTokenV2_2.sol](https://www.github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2_2.sol)).
 
 The issuer also holds bigger levers. Both tokens can be paused as a whole, and both can be replaced: USDT through `deprecate`, which forwards every call to a new contract, and USDC through a proxy whose `admin` can upgrade the logic ([USDT overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview); [Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). An upgrade could add any power the current code lacks, so the code shows today's rules, not a ceiling.
 
@@ -170,7 +172,7 @@ The issuer has no special channel into the chain. Its `addBlackList` call enters
 | Blocks sending | Yes | Yes |
 | Blocks receiving | No (sender-only checks on Ethereum) | Yes, and minting to the address fails |
 | Burn a frozen balance | `destroyBlackFunds`: zeroes the balance and cuts total supply | No such function in Circle's published design; AMLBot reports no burn-and-reissue for USDC |
-| Unfreeze | `removeBlackList` | `unBlacklist` |
+| Unfreeze | `removeBlackList` | The `blacklister` removes the entry, which clears the flag bit |
 | Whole-token stop | `pause` | `pause` (blacklist changes and upgrades still work while paused) |
 | Replace the logic | `deprecate(newAddress)` forwards all calls | Proxy `admin` calls `upgradeTo` |
 | Stated triggers | Law-enforcement requests (900+ in three years, about 460 from US agencies), OFAC SDN list, proactive T3 FCU freezes ([BlockSec](https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025)) | Security threats "in its sole discretion", legal orders from US or French authorities, urgent interim government requests ([Circle policy](https://www.circle.com/hubfs/Blog%20Posts/Circle%20Stablecoin%20Access%20Denial%20Policy_pdf.pdf)) |
@@ -182,7 +184,7 @@ Sources disagree on one row. Elliptic writes that both issuers have a burn or wi
 
 The pipeline behind a freeze is mostly offchain:
 
-1. **A signal.** A law-enforcement request, a sanctions designation, a court order, or an issuer's own finding. Tether's T3 Financial Crime Unit (with Tron and TRM Labs) freezes proactively and had frozen over \$300 million across 23 jurisdictions by BlockSec's count ([BlockSec](https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025)).
+1. **A signal.** A law-enforcement request, a sanctions designation, a court order, or an issuer's own finding. Tether's T3 Financial Crime Unit freezes proactively and had frozen over \$300 million across 23 jurisdictions by BlockSec's count ([BlockSec](https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025)).
 2. **A decision.** Tether's cadence is continuous, with freezes most days; Circle's comes in batches tied to legal events, typically \$1 to \$5 million in an active month ([AMLBot](https://blog.amlbot.com/stablecoin-freezes-2023-2025-a-data-backed-analysis-of-usdt-vs-usdc-by-amlbot/)).
 3. **An onchain write.** The freeze transaction, which may take one or two signatures.
 4. **Afterwards.** Removal on formal confirmation that an order is lifted (Circle states this rule), or burn and reissue to victims or agencies (Tether). US persons must report blocked property to OFAC within ten business days ([Federal Register](https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm)).
@@ -264,7 +266,7 @@ $$
 A blacklist entry is an address, and many addresses hold other people's money: bridges, lending pools, exchange hot wallets, and wrapper contracts. Freezing one freezes every user behind it.
 
 - **Zama cUSDC, May 2026.** On an ex parte motion in a dispute over Overnight Finance funds, Judge P. Casey Pitts of the Northern District of California issued an order on May 29; Circle blacklisted Zama's confidential-USDC wrapper contract at 1:08 a.m. UTC on May 30, locking 12,606,386 USDC. Zama's CEO said over 99% came from the disputed depositor, but the freeze locked every holder, and Zama said it got no warning. Zama paused its cUSDC, cUSDT and cWETH contracts ([The Block, May 30, 2026](https://theblock.co/post/403091/court-ordered-circle-freeze-traps-12-6-million-in-zama-cusdc-contract-amid-overnight-finance-suit)).
-- **Sixteen business wallets, early 2026.** In a sealed US civil matter, Circle froze 16 operational wallets that investigator ZachXBT said belonged to exchanges, casinos and forex services with no apparent link; at least one (Goated.com) was later unfrozen ([CryptoSlate, Apr 5, 2026](https://cryptoslate.com/circle-usdc-freeze-power-scrutiny-wallets-stolen-funds/)).
+- **Sixteen business wallets, reported April 2026.** In a sealed US civil matter, Circle froze 16 operational wallets that investigator ZachXBT said belonged to exchanges, casinos and forex services with no apparent link; at least one (Goated.com) was later unfrozen ([CryptoSlate, Apr 5, 2026](https://cryptoslate.com/circle-usdc-freeze-power-scrutiny-wallets-stolen-funds/)).
 
 Exchange-held balances work differently: the issuer freezes onchain addresses, while an exchange freezes its own customers' accounts under its own legal process ([Elliptic](https://www.elliptic.co/stablecoin-freeze.html)).
 
@@ -290,7 +292,7 @@ Destruction is mostly a Tron activity, typically 85–97% of a week's destroy ev
 - **GENIUS Act, Pub. L. 119-27 (July 18, 2025).** Defines a "lawful order" as one that "requires a person to seize, freeze, burn, or prevent the transfer of payment stablecoins issued by the person" (Sec. 2(16)). A permitted issuer needs "technical capabilities, policies, and procedures to block, freeze, and reject specific or impermissible transactions" (Sec. 4(a)(5)(A)(iv)) and may issue only if it "has the technological capability to comply, and will comply, with the terms of any lawful order" (Sec. 4(a)(6)(B)). Treasury is to coordinate with the issuer before blocking transactions "to the best of the Secretary's ability" but need not notify it ([govinfo](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm)).
 - **Foreign issuers, Sec. 8 (12 U.S.C. 5907).** A US digital asset service provider may not offer a foreign issuer's stablecoin unless the issuer can and does comply with lawful orders. Treasury may designate a foreign issuer noncompliant; if it doesn't comply within 30 days, Treasury publishes the determination and prohibits service providers from facilitating secondary trading, with civil penalties up to \$100,000 per violation per day for providers and \$1,000,000 for the issuer; the designation is reviewable in the D.C. Circuit ([Cornell LII](https://www.law.cornell.edu/uscode/text/12/5907)). This is the clause most relevant to Tether's offshore USDT.
 - **FinCEN and OFAC proposed rule (Apr 10, 2026; comments closed Jun 9).** Would require the block-freeze-reject capability and lawful-order compliance to cover secondary-market transfers, where the issuer is involved only "via a smart contract"; an issuer "is deemed to control stablecoins it issues that are transferred via its smart contract" ([Orrick, Apr 30, 2026](https://www.orrick.com/en/Insights/2026/04/FinCEN-and-OFAC-Propose-Rule-for-Payment-Stablecoin-Issuers-to-Implement-GENIUS-Act)). It would not require issuers to monitor secondary-market activity for their AML programs. A lawful order must be final, issued by a court or authorised federal agency, and name the coins or accounts "with reasonable particularity" ([Federal Register](https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm)).
-- **Dates.** The OCC's final rule (Oct 21, 2026), which leaves BSA and sanctions rules to a separate Treasury rulemaking, takes effect January 18, 2027 ([The Block](https://www.theblock.co/news/regulation/2026-10-21-aba-occ-genius-rewards-rule-421470)). Commentary names the same date as the Act's effective date, when service providers would need a documented basis that foreign issuers can comply with lawful orders; the general ban on coins from non-permitted issuers starts July 18, 2028 ([Bloomberg Law opinion, Nov 27, 2026](https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028)).
+- **Dates.** The OCC's final rule (Oct 21, 2026) takes effect January 18, 2027 ([The Block](https://www.theblock.co/news/regulation/2026-10-21-aba-occ-genius-rewards-rule-421470)); its February 2026 proposal had left BSA, AML and OFAC sanctions rules to a separate rulemaking with Treasury ([OCC, Feb 25, 2026](https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-9.html)). Commentary names the same date as the Act's effective date, when service providers would need a documented basis that foreign issuers can comply with lawful orders; the general ban on coins from non-permitted issuers starts July 18, 2028 ([Bloomberg Law opinion, Nov 27, 2026](https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028)).
 
 In systems terms, the law turns a freeze function from a product choice into a required interface, and the proposed rule makes the token contract itself the enforcement point for transfers between strangers.
 
@@ -327,7 +329,7 @@ In systems terms, the law turns a freeze function from a product choice into a r
 
 *Primary code and legal texts first, then measurement studies, then reporting on specific incidents.*
 
-- [Circle, stablecoin-evm token design](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md) (roles, blacklisting, pause, proxy upgrades)
+- [Circle, stablecoin-evm token design](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md) (roles, blacklisting, pause, proxy upgrades) and [FiatTokenV2_2.sol](https://www.github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2_2.sol) (blacklist bit in the balance word)
 - [Circle Stablecoin Access Denial Policy](https://www.circle.com/hubfs/Blog%20Posts/Circle%20Stablecoin%20Access%20Denial%20Policy_pdf.pdf) (undated PDF)
 - [BlockSec, destroyBlackFunds: Tether's mechanic explained](https://blocksec.com/blog/destroyblackfunds-tether-mechanic-explained) (Jul 26, 2026; contract code)
 - [rya-sge, Tether USDT smart contract overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview) (Jul 6, 2025; transfer checks, deprecate)
@@ -342,7 +344,7 @@ In systems terms, the law turns a freeze function from a product choice into a r
 - [Crypto Briefing, Tether freezes over \$1.567 billion in USDT tied to suspected Binance hack](https://cryptobriefing.com/tether-freezes-usdt-suspected-binance-hack/) (Oct 29, 2026)
 - [The Block, Court-ordered Circle freeze traps \$12.6 million in Zama cUSDC contract](https://theblock.co/post/403091/court-ordered-circle-freeze-traps-12-6-million-in-zama-cusdc-contract-amid-overnight-finance-suit) (May 30, 2026)
 - [CryptoSlate, Circle's USDC freeze powers face fresh scrutiny](https://cryptoslate.com/circle-usdc-freeze-power-scrutiny-wallets-stolen-funds/) (Apr 5, 2026)
-- [The Block, OCC final rule implementing the GENIUS Act](https://www.theblock.co/news/regulation/2026-10-21-aba-occ-genius-rewards-rule-421470) (Oct 21, 2026)
+- [The Block, OCC final rule implementing the GENIUS Act](https://www.theblock.co/news/regulation/2026-10-21-aba-occ-genius-rewards-rule-421470) (Oct 21, 2026) and [OCC news release 2026-9](https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-9.html) (Feb 25, 2026 proposal)
 - [Bloomberg Law, Stablecoin platforms face a GENIUS Act test in January, not 2028](https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028) (Nov 27, 2026; opinion by Dmitri Mihhailov)
 
 ## ***Related Notes***
