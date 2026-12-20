@@ -48,7 +48,7 @@ sources:
   - https://arxiv.org/html/2607.05914v1
   - https://ethresear.ch/t/eil-trust-minimized-cross-l2-interop/23437/1
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -355,7 +355,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 *Every design trades programmability against the cost and stability of mempool admission, and moving AA into the protocol shifts the policy problem into clients rather than solving it. The other open problems are concentration, the persistent old key, and fragmentation across chains and standards.*
 
 - **Programmability vs admission cost.** ERC-7562 allows 500,000 gas of fenced validation; EIP-8141's public mempool allows 100,000 and four fixed prefixes; EIP-8130 allows only canonical authenticators. Anything outside goes to private or alt mempools, which recentralizes inclusion. A March 2026 comment on EIP-8141: "Pushing complexity to the mempool is one of the most off-putting things about the spec as it stands"; frangio replied that mempool rules can change without a hard fork ([Magicians](https://ethereum-magicians.org/t/eip-8141-frame-transaction/27617?page=5)). That flexibility is also the risk: safety depends on every client implementing the same policy.
-- **Validation vs reality.** Bundlers simulate, then submit; a staked entity can detect simulation and act differently on chain, so ERC-7562 needs whole-bundle simulation and reputation as a backstop. This is the classic time-of-check vs time-of-use gap, bounded rather than closed.
+- **Validation vs reality.** Bundlers simulate, then submit; a staked entity can detect simulation and act differently on chain, so ERC-7562 needs whole-bundle simulation and reputation as a backstop. This is the classic time-of-check vs time-of-use gap, bounded rather than closed. Wallets face the same gap with dapp contracts and no opcode rules to lean on (see [[Transaction Simulation for Wallet Security]]).
 - **Sponsorship is a trust and DoS surface.** Paymasters that settle after execution can be drained; ERC-20 paymasters need prices and atomic token transfers (an EIP-8141 thread asks for "atomic frame groups" for this). With 90%+ of volume sponsored, the paymaster set is effectively an admission gate.
 - **Concentration.** A permissionless bundler market with a shared mempool exists, but production traffic sits with few operators and chains (measured in [[Bundler and Paymaster Markets#Who Actually Bundles, Measured|Bundler and Paymaster Markets]]). Whether bundler-run liquidity providers concentrate cross-chain fills is an open EIL question too.
 - **7702's persistent key and persistent delegation.** Users can't retire the old key, and a single malicious signature persists until revoked; chain-ID-0 authorizations spread it across chains. Wallet UIs, not the protocol, carry the defence ([[EIP-7702 Delegation Phishing and Wallet Defenses]]).
@@ -417,4 +417,5 @@ What one signature does not give is atomicity: each chain includes or rejects it
 - [[Proof-of-Stake Consensus]] — the fork process and slots these upgrades ship through.
 - [[Bundler and Paymaster Markets]] — who actually bundles and sponsors, pricing, frontrunning, drains, and how EIP-8141 canonical paymasters change the market.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — detecting sweepers and drainers and sharing verdicts with wallets.
+- [[Transaction Simulation for Wallet Security]] — the wallet-side version of simulate-then-submit, and enforced previews built on smart-account caveats.
 - Planned: [[Transaction Relay and Mempool Sync]], [[Encrypted Mempools and Threshold Decryption]], [[Cross-Chain Bridge Security]].

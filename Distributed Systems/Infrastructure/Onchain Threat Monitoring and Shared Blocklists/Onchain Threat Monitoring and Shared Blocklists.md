@@ -117,7 +117,7 @@ An **indicator** is anything a defender can match on. Indicators sit on a scale 
 | Contract address | A drainer or sweeper contract | Low: redeploy | Explorers, signing-time checks |
 | Contract code shape | Copy-pasted sweeper bytecode | Medium: change the code, which breaks tooling reuse | Decompile-and-label teams, trace rules |
 | Infrastructure fingerprint | A drainer kit's backend path or file layout | Medium to high: re-engineer the kit | SEAL Intel, crawler teams |
-| Behaviour | "ETH sent to a delegated account is forwarded to a third party" | High: the behaviour is the attack | Trace-rule detectors, transaction simulation |
+| Behaviour | "ETH sent to a delegated account is forwarded to a third party" | High: the behaviour is the attack | Trace-rule detectors, [[Transaction Simulation for Wallet Security\|transaction simulation]] |
 
 The attacker's response to a list is always to move down the table toward cheaper indicators. SEAL's account of two years of drainer work reads as this pattern: faster domain listing led to faster landing-page rotation, takedowns led to bulletproof hosting offshore, automated scanning led to cloaking ([SEAL, Oct 2025](https://radar.securityalliance.org/2025-10-phishing-defense-network/)).
 
@@ -372,7 +372,7 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 - **No shared protocol.** Each list has its own format, taxonomy and update path. A domain blocked by MetaMask may be open in another wallet; an address flagged by GoPlus may carry no Etherscan label. There is no equivalent of a CRL or CT log that all wallets read and can audit for omissions.
 - **Recourse is uneven.** ChainPatrol promises disputes handled within minutes; MetaMask's alert reviews can take days; Etherscan states no removal process; a burned USDT balance has no appeal. The more binding the enforcement point, the more a false positive costs, so the governance should get stricter in step, and today it mostly doesn't.
 - **Privacy of checks.** Per-transaction simulation sends what you are about to sign to a vendor. Hash-prefix designs like Safe Browsing's exist but nothing in the wallet lists reviewed here uses one for addresses or transactions.
-- **Behaviour beats identity, but costs more.** Simulation and trace rules catch indicators nobody has reported, but simulation needs node access and the state can change between simulation and inclusion; trace rules need full traces and miss variants outside their rules (ERC-20 sweeps, funding through an intermediary).
+- **Behaviour beats identity, but costs more.** Simulation and trace rules catch indicators nobody has reported, but simulation needs node access and the state can change between simulation and inclusion (see [[Transaction Simulation for Wallet Security]] for red-pill and spoofing attacks, and enforced previews that revert on mismatch); trace rules need full traces and miss variants outside their rules (ERC-20 sweeps, funding through an intermediary).
 - **Short-lived indicators.** Poisoning lookalikes appear within minutes and often are used once. Lists cannot get ahead of them; only client-side checks at the moment of copying or sending can.
 - **Censorship surface.** A sequencer or frontend that drops flagged transactions applies someone else's list to everyone. Forta Firewall's choice to delay rather than permanently block is one answer; whose list, and who can appeal, are not settled.
 - **Measuring effect.** Losses fell 83% in 2025, but nobody has separated the effect of blocklists from fewer users and lower prices. Coverage studies each measure a different slice. A standard measurement (time from first victim to first warning across major wallets) doesn't exist.
@@ -422,6 +422,7 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the sweeper attack in depth; this note is the detection-and-sharing side.
 - [[Stablecoin Freezes and Issuer Blacklists]] — the issuer freeze in depth: USDT and USDC contracts, the freeze race, destroy and reissue, and US law.
 - [[Address Poisoning and Lookalike Addresses]] — the lookalike-address attack in depth: grinding cost, economics, and wallet history checks.
+- [[Transaction Simulation for Wallet Security]] — the per-transaction, behaviour-based check at signing time: red pills, simulation spoofing, enforced previews and what leaves the wallet.
 - [[Account Abstraction and Smart Accounts]] and [[Bundler and Paymaster Markets]] — the account features that widen what one signature can do.
 - [[Bloom and Range Filters]] and [[Probabilistic Sketches]] — compact local structures for private membership checks.
 - [[Caching and Invalidation]] — TTLs on cached verdicts and staleness.

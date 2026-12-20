@@ -32,7 +32,7 @@ sources:
   - https://support.metamask.com/configure/accounts/switch-to-or-revert-from-a-smart-account
   - https://www.cryptopolitan.com/eip-7702-user-loses-1-54m-phishing-attack/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -287,7 +287,7 @@ The register has two writers with the same credential, so there is no stable sta
 - **The old key never retires.** "The private key of the EOA retains full control over the account after the delegation" ([ethereum.org](https://ethereum.org/roadmap/pectra/7702/)). Until something like EIP-7851 ships, every 7702 account's security is the minimum of its delegate's rules and its key.
 - **Dead accounts stay dangerous.** 603,487 accounts never changed their malicious delegation ([Li et al.](https://arxiv.org/pdf/2610.41153)). Anyone who sends them ETH, including protocols paying out to them automatically, feeds a sweeper.
 - **Measurement gaps.** The studies disagree on scope and method (sweeper volume vs malicious contracts vs losses), exclude or only partly cover ERC-20 sweeping, and report internal inconsistencies (Li et al. give both 4,959 and 8,757 for revocations; Huang et al. give 3,664,166 and 3,664,116 authorization transactions).
-- **Batching cuts both ways.** The \$1.54 million case needed no malicious delegate, only a batch a user didn't read. Decoding batches in the signing UI is still an unsolved UX problem.
+- **Batching cuts both ways.** The \$1.54 million case needed no malicious delegate, only a batch a user didn't read. Decoding batches in the signing UI is still an unsolved UX problem; a signed authorization previews as no balance change at all (see [[Transaction Simulation for Wallet Security]]).
 
 ## ***Resources***
 
@@ -318,6 +318,7 @@ The register has two writers with the same credential, so there is no stable sta
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
 - [[Address Poisoning and Lookalike Addresses]] — the other large wallet-phishing class, which tricks a send rather than a signature.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper detections, labels and shared blocklists are produced and reach wallets.
+- [[Transaction Simulation for Wallet Security]] — pre-sign previews, why they miss delegations and approvals, and MetaMask's enforced previews that run through a 7702 smart account.
 - [[Bundler and Paymaster Markets]] — who runs the EntryPoint pipeline that enables remote triggering.
 - [[Synchronous Composability Across Rollups]] — uses 7702 delegation for cross-chain calls, so inherits its trust model.
 - [[Intent-Based Interop and Solvers]] — cross-chain flows that rely on smart accounts and one signature for many chains.
