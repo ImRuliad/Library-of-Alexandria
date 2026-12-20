@@ -318,7 +318,7 @@ Devnet 6 was planned to swap it for the decoupled shape: Goldfish as a "heartbea
 | Gasper (mainnet) | 1/32 of all (~30k) | LMD-GHOST + proposer boost | FFG, 2 epochs (~16 min) | Yes (BLS) | Live |
 | 3SF-mini (lean devnets) | All | LMD-GHOST | Same votes, ~8 s happy path | Yes (leanVM) | Devnets |
 | PQ Gasper (EIP-8530) | 1/32 of all | LMD-GHOST | FFG | Yes (leanVM) | Draft, depends on leanVM |
-| [[Orbit and Validator Set Rotation\|PQ Orbit (EIP-8558)]] | Top-stake core seats + sampled seats, ~256 votes/slot | LMD-GHOST | FFG over the rotating set | No | Draft, devnets |
+| [[Orbit and Validator Set Rotation\|PQ Orbit (EIP-8558)]] | Top-stake core seats + sampled seats, ~256 votes/slot | LMD-GHOST over core votes only | FFG over the core only (sampled seats paid, no safety weight) | No | Draft, devnets |
 | Decoupled (EIP-8453, Goldilocks) | ~512 sampled seats (heartbeat) | Goldfish + view-merge + locks | Separate full-set gadget, 2/3 | No (only on finality track) | Draft, after first PQ step |
 
 Sources: [pq.ethereum.org glossary](https://pq.ethereum.org/glossary/), [pq-orbit](https://ethlabs.org/writings/pq-orbit.html), [LambdaClass](https://blog.lambdaclass.com/finality-in-leanconsensus-how-ethlambda-implements-3sf-mini/), [Edgington](https://consensus.ethereum.foundation/blog/upgrading-finality-edition-1). PQ Orbit's EIP-8558 draft uses up to 6,144 core seats and 2,048 sampled seats; it keeps Gasper's coupling but limits how many validators vote, so it is a step toward, not a form of, decoupling.
