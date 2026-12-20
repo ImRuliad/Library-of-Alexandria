@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/html/2601.03862v1
   - https://arxiv.org/html/2411.00558v1
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -94,7 +94,7 @@ updated: 2026-12-19
 - **Finality is slow.** Minimum time to finality is 768 seconds and the average about 960 seconds (about 16 minutes); 63 to 95 recent blocks are usually unfinalized ([Edgington, May 11, 2026](https://consensus.ethereum.foundation/blog/upgrading-finality-edition-1)). Applications that need settlement either wait or lean on [[Fast Confirmation Rules|probabilistic confirmations]].
 - **What users actually need.** In 19 interviews, bridges, interop and intent systems put the sweet spot at 10 to 20 seconds; under a minute counts as a meaningful improvement. "Ethereum doesn't need to get to one second. It just needs to not be 18 minutes" ([Edgington, Jul 10, 2026](https://consensus.ethereum.foundation/blog/upgrading-finality-edition-2)).
 - **One vote, two jobs.** Each attestation carries an LMD-GHOST head vote and a Casper FFG source/target vote ([[Proof-of-Stake Consensus]]). The head vote must arrive within the slot; the FFG vote needs a large share of all stake, so the whole validator set is cut into 32 slices and one slice votes per slot. The slot can't end until that slice's votes have been gathered, aggregated and spread.
-- **Interactions are fragile.** The coupled design is where [[Reorg-Resilient Fork Choice|bouncing, balancing and staircase attacks]] live, patched rule by rule. Zanolini calls the LMD-GHOST/FFG interaction "hard to reason about" ([ethresear.ch 24418](https://ethresear.ch/t/why-ethereum-needs-a-dynamically-available-protocol/24418)).
+- **Interactions are fragile.** The coupled design is where [[Reorg-Resilient Fork Choice|bouncing, balancing]] and [[Incentive Attacks on Ethereum Consensus|staircase attacks]] live, patched rule by rule. Zanolini calls the LMD-GHOST/FFG interaction "hard to reason about" ([ethresear.ch 24418](https://ethresear.ch/t/why-ethereum-needs-a-dynamically-available-protocol/24418)).
 - **Post-quantum makes it worse.** BLS signatures aggregate for free; their hash-based replacements don't. Putting 30,000 hash-based votes on every slot's critical path needs a STARK aggregation step that isn't ready ([[Recursive Proof Aggregation]]).
 
 ## ***Foundations***

@@ -47,7 +47,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://etherworld.co/ethereum-protocol-update-acde-251/
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -474,3 +474,4 @@ Open problems:
 - [[Decoupled Consensus and Heartbeat Committees]] — the proposed successor to Gasper: a sampled heartbeat committee for the head and a separate full-set finality gadget (EIP-8453).
 - [[Inactivity Leak Attacks and Partition Safety]] — how the leak turns a long partition into conflicting finality, and the Byzantine strategies that speed it up.
 - [[Testnet Lifecycle and Shadow Forks]] — how protocol upgrades are rehearsed on devnets, shadow forks, Sepolia and Hoodi, and why exit queues wear testnets out.
+- [[Incentive Attacks on Ethereum Consensus]] — how withholding and release timing turn honest attestations into penalties (staircase, BunnyFinder).

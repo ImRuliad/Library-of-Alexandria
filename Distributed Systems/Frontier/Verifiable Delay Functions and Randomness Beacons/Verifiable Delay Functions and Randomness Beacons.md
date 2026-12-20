@@ -52,7 +52,7 @@ sources:
   - https://eips.ethereum.org/EIPS/eip-8321
   - https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -468,3 +468,4 @@ Open problems:
 - [[Secret Leader Election]]: hiding who leads next; Whisk's two RANDAO-seeded selection points are where its bias bites.
 - [[Based Preconfirmations and Proposer Lookahead]]: the RANDAO-seeded proposer schedule, fixed two epochs ahead since EIP-7917.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
+- [[Incentive Attacks on Ethereum Consensus]]: a 2025 proposal that uses RANDAO choice plus a staircase-style release as a liveness attack.

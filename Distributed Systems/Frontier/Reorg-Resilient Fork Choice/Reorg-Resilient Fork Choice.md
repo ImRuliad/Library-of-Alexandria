@@ -42,7 +42,7 @@ sources:
   - https://blog.lambdaclass.com/finality-in-leanconsensus-how-ethlambda-implements-3sf-mini/
   - https://ethresear.ch/t/timing-the-head-in-ethereum-pos/25766
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -279,10 +279,10 @@ So the honest summary is: Ethereum traded a partial, exploitable defence for a s
 |---|---|---|---|
 | Staircase (USENIX Security 2024) | Withheld attestations stop justification so honest validators lose rewards | 29.6%, every epoch | "Mitigated via the Deneb upgrade" ([thread](https://ethresear.ch/t/staircase-attack-ii-in-ethereum-pos/22099)) |
 | Staircase-II (Apr 2025) | Slot-0 block delayed 4 s splits honest targets so neither reaches 2/3 | About 33%, needs Byzantine first-slot proposers in two epochs; 1/9 success | Acknowledged, not addressed ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)) |
-| Selfish mining (BunnyFinder, NDSS 2026) | Withheld blocks released to gain attestation weight, using proposer boost | 13.4% "already profitable" | Fixed in Prysm v4.0.6 via `REORG_PARENT_WEIGHT_THRESHOLD` per the paper ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)) |
-| Pyrrhic victory (BunnyFinder) | Withheld attestations and blocks for incentive damage | Not given in the part read | Acknowledged, not addressed |
+| Selfish mining (BunnyFinder, NDSS 2026) | Withheld blocks released to gain attestation weight, using proposer boost | 13.4% claimed ("by controlling only 13.4% stake"); the paper's printed inequality solves to 40%, not 2/15 (see [[Incentive Attacks on Ethereum Consensus]]) | Fixed in Prysm v4.0.6 via `REORG_PARENT_WEIGHT_THRESHOLD` per the paper ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)) |
+| Pyrrhic victory (BunnyFinder) | Withheld attestations and blocks for incentive damage | Not stated; best tuned instance costs the attacker 5.1% of its rewards and honest validators 19.9% | Acknowledged, not addressed |
 
-The staircase-II thread is contested: potuz questioned how the unattested slot-0 block becomes canonical and whether the attacker needs more than 33% or slot 1 as well ([thread](https://ethresear.ch/t/staircase-attack-ii-in-ethereum-pos/22099)). BunnyFinder found these by searching for incentive flaws automatically; its authors also wrote available attestation ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)).
+The full mechanics, numbers and reward arithmetic are in [[Incentive Attacks on Ethereum Consensus]]. The staircase-II thread is contested: potuz questioned how the unattested slot-0 block becomes canonical and whether the attacker needs more than 33% or slot 1 as well ([thread](https://ethresear.ch/t/staircase-attack-ii-in-ethereum-pos/22099)). BunnyFinder found these by searching for incentive flaws automatically; its authors also wrote available attestation ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)).
 
 ### View-Merge
 
@@ -445,7 +445,7 @@ My reading: replacing proposer boost means changing slot structure and gossip, w
 - **Late blocks without boost.** Under view-merge, a late but valid block that some attesters froze before seeing still competes on votes; the only proposed counter is reward design (retroactive proposer rewards, [distance-weighted head rewards](https://ethresear.ch/t/timing-the-head-in-ethereum-pos/25766), or [2-Prop](https://arxiv.org/html/2602.11147)). None is tested on mainnet.
 - **Freeze deadlines tighten with shorter slots.** View-merge needs delay under each phase; [[Quick Slots and Slot Deadlines|shorter slots]] shrink every phase, and post-quantum signatures grow the messages that must arrive in time ([[Post-Quantum Signature Aggregation]]).
 - **Bouncing is open in theory.** No source read proves or disproves bouncing under unrealized justification, and the probabilistic-bouncing odds were computed for the removed window ([[Inactivity Leak Attacks and Partition Safety]]).
-- **Incentive attacks keep appearing.** Automated search (BunnyFinder) found a 13.4% selfish-mining strategy and two attacks still unaddressed in 2026 ([NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)); these target rewards as much as the head.
+- **[[Incentive Attacks on Ethereum Consensus|Incentive attacks]] keep appearing.** Automated search (BunnyFinder) found a selfish-mining strategy it reports at 13.4% and two attacks still unaddressed in 2026 ([NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)); these target rewards as much as the head.
 - **Committees.** With sampled committees, fradamt calls view-merge "arguably as close to reorg resilience as we can get" rather than full resilience ([ethresear.ch](https://ethresear.ch/t/view-merge-as-a-replacement-for-proposer-boost/13739)); the decoupled ~512-seat committee will need its own analysis.
 
 ## ***Resources***
@@ -492,3 +492,4 @@ My reading: replacing proposer boost means changing slot structure and gossip, w
 - [[Post-Quantum Signature Aggregation]] — why small committees and per-slot message budgets matter for the next fork choice.
 - [[Accountability and BFT Forensics]] — why none of these timing attacks is slashable.
 - [[Differential Testing of Consensus Clients]] — how fork-choice changes are tested across clients.
+- [[Incentive Attacks on Ethereum Consensus]] — staircase, staircase-II, BunnyFinder's attacks and the reward rules they exploit.

@@ -38,7 +38,7 @@ sources:
   - https://github.com/ethereum/EthLib/pull/2035
   - https://cryptodaily.co.uk/2026/07/ethereums-us-node-concentration-finality-risk
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -324,3 +324,4 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 - [[Reconfiguration]] — validator-set change, the root of why accountability fails here.
 - [[Succinct Light Clients]] — clients that trust finality and would follow either branch.
 - [[Reorg-Resilient Fork Choice]] — the bouncing attack, the removed safe-slots window and unrealized justification in detail.
+- [[Incentive Attacks on Ethereum Consensus]] — the sub-1/3 attacks that cost honest validators rewards before any leak starts.

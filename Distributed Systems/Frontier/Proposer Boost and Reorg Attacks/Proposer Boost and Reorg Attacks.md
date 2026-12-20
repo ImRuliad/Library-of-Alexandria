@@ -47,7 +47,7 @@ sources:
   - http://observatory.ethp2p.dev/2026/04/18/missed-slots
   - https://www.github.com/ChainSafe/lodestar/pull/6298
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -392,3 +392,4 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 - [[Quick Slots and Slot Deadlines]] — EIP-8198, which would shrink every deadline here by a sixth.
 - [[Inactivity Leak Attacks and Partition Safety]] — the bouncing attack on justification and the leak-driven attacks that end in conflicting finality.
 - [[Reorg-Resilient Fork Choice]] — view-merge, Goldfish, RLMD-GHOST, available attestation and 2-Prop compared, and the FFG-filter attacks.
+- [[Incentive Attacks on Ethereum Consensus]] — BunnyFinder's selfish mining against honest reorgs and the attacks that target rewards rather than the head.
