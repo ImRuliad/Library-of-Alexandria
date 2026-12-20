@@ -261,7 +261,7 @@ The register has two writers with the same credential, so there is no stable sta
 | Bundler / EntryPoint / paymaster | Simulate under delegation and reject ops that route into a delegated EOA; refuse to sponsor them | [Qi et al.](https://arxiv.org/pdf/2512.12174v1) | Cheap remote triggering via ERC-4337 | Direct attacker calls |
 | Protocol (proposed) | Scoped, expiring or single-use authorizations; "foreground-only" delegation; ban chain ID 0 | [Qi et al.](https://arxiv.org/pdf/2512.12174v1), [DelegProof](https://eprint.iacr.org/2026/2060.pdf) | Persistent and cross-chain abuse | Leaked keys |
 | Protocol (Draft) | EIP-7851: delegated code can permanently disable the ECDSA key (`0xef0101` indicator, `SETSELFDELEGATE` opcode) | [EIP-7851](https://eips.ethereum.org/EIPS/eip-7851) | Old-key bypass of the wallet's rules | Accounts whose key leaked before migrating |
-| Ecosystem | Detection (SweeperHunter rules over traces), shared sweeper databases, explorer labels | [Li et al.](https://arxiv.org/pdf/2610.41153), [ethereum.org guide](https://ethereum.org/guides/how-to-check-and-remove-eip-7702-delegation/) | Slow discovery | Setter-based destination changes |
+| Ecosystem | Detection (SweeperHunter rules over traces), shared sweeper databases, explorer labels (see [[Onchain Threat Monitoring and Shared Blocklists]]) | [Li et al.](https://arxiv.org/pdf/2610.41153), [ethereum.org guide](https://ethereum.org/guides/how-to-check-and-remove-eip-7702-delegation/) | Slow discovery | Setter-based destination changes |
 
 ## ***Where It Is Now***
 
@@ -316,6 +316,7 @@ The register has two writers with the same credential, so there is no stable sta
 *Where the feature comes from, the systems that run the delegated code, and the general ideas (fencing, ordering, broken invariants) this case illustrates.*
 
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
+- [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper detections, labels and shared blocklists are produced and reach wallets.
 - [[Bundler and Paymaster Markets]] — who runs the EntryPoint pipeline that enables remote triggering.
 - [[Synchronous Composability Across Rollups]] — uses 7702 delegation for cross-chain calls, so inherits its trust model.
 - [[Intent-Based Interop and Solvers]] — cross-chain flows that rely on smart accounts and one signature for many chains.

@@ -474,3 +474,4 @@ A filter shipped to another node is a snapshot. Keys added at the source after i
 - [[Probabilistic Sketches]] — HyperLogLog, theta, Count-Min and quantile sketches: the counting and percentile members of the family, and how they merge across nodes.
 - [[Learned Indexes]] — RMI, PGM-index and ALEX: the learned range indexes that learned filters grew out of.
 - [[Adversarial Inputs to Data Structures]] — Repeated false positives, Naor and Yogev's adversarial model, and adaptive filters in the wider family of attacks.
+- [[Onchain Threat Monitoring and Shared Blocklists]] — Hash-prefix lookups (Safe Browsing style) for checking URLs and addresses against blocklists without revealing them.

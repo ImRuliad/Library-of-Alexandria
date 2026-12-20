@@ -421,4 +421,5 @@ How this changes the market is my reading, not a claim from the spec:
 - [[Gossip and Membership]] — how the shared mempool spreads operations.
 - [[Differential Testing of Consensus Clients]] — client diversity, the problem one dominant bundler implementation recreates.
 - [[Restaking and Shared Security]] — stake as an identity cost, which ERC-7562 uses for paymasters.
-- Planned: [[Transaction Relay and Mempool Sync]], [[Encrypted Mempools and Threshold Decryption]], [[Onchain Threat Monitoring and Shared Blocklists]].
+- [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper and drainer detections are produced and shared with wallets and explorers.
+- Planned: [[Transaction Relay and Mempool Sync]], [[Encrypted Mempools and Threshold Decryption]].

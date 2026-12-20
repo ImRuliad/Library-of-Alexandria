@@ -416,4 +416,5 @@ What one signature does not give is atomicity: each chain includes or rejects it
 - [[Enshrined Proposer-Builder Separation]] — the block builders who ultimately include bundles.
 - [[Proof-of-Stake Consensus]] — the fork process and slots these upgrades ship through.
 - [[Bundler and Paymaster Markets]] — who actually bundles and sponsors, pricing, frontrunning, drains, and how EIP-8141 canonical paymasters change the market.
+- [[Onchain Threat Monitoring and Shared Blocklists]] — detecting sweepers and drainers and sharing verdicts with wallets.
 - Planned: [[Transaction Relay and Mempool Sync]], [[Encrypted Mempools and Threshold Decryption]], [[Cross-Chain Bridge Security]].

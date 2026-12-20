@@ -384,3 +384,4 @@ Open problems named by the people building it:
 - [[Securing Time]]: expiry and landmark windows need trustworthy clocks.
 - [[Caching and Invalidation]]: landmarks are a pushed cache whose staleness costs availability, not safety.
 - [[Cryptography]]: certificates, OCSP and CRLs as they work today.
+- [[Onchain Threat Monitoring and Shared Blocklists]]: phishing crawlers mine CT logs for new look-alike domains, and shared blocklists lack the auditable log that CT gives certificates.

@@ -403,3 +403,4 @@ All numbers from the MicroBricks benchmark of 93 services with 1% edge cases ([H
 - [[Rate Limiting]] and [[Load Balancing]] — Per-tenant sampling budgets and trace-ID-aware routing.
 - [[Collective Communication]] — Mycroft's tracing of collective-communication dependencies in LLM training.
 - [[Kernel Observability and Tracing]], [[eBPF]], [[eBPF Whole-System Profilers]] and [[Sampling Profilers and Safepoint Bias]] — Tracing and profiling inside one machine (Operating Systems and Compilers areas).
+- [[Onchain Threat Monitoring and Shared Blocklists]] — The other kind of trace: EVM execution traces scanned by rule-based theft detectors.
