@@ -382,4 +382,4 @@ Open problems:
 - [[CUDA Graphs]] — DAT's fixed schedule fits one graph.
 - [[GPU-Resident Control Loops]] — Keeping detection decisions on the device.
 - [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter vs DAT's fixed schedule, and conditional nodes.
-- [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Planned: the barrier-solver route around a global step.
+- [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The barrier-free solver route around a global step.

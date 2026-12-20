@@ -313,6 +313,7 @@ Open problems:
 *The line-search note is the alternative this note replaces; the solver notes are where the bounds run; the kernel notes cover the atomics, warp counting and graphs the loop is built from.*
 
 - [[Collision-Free Line Searches in GPU IPC]] — The global CCD step bound and TOI locking that per-vertex bounds avoid.
+- [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The other route around TOI locking: keep the global step, let the iterate penetrate.
 - [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Planar-DAT and CCFR compared: plane placement, truncation vs projection, GPU cost.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — VBD, the solver OGC and DAT run inside.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — AVBD rigid bodies, the rigid side of Newton's VBD.

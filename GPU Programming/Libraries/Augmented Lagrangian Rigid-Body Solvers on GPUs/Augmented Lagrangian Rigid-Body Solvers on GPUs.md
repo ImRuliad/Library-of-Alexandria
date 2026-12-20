@@ -418,3 +418,4 @@ Open problems:
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: broad and narrow phase on the GPU.
 - [[Jacobi Solvers That Converge Like Gauss-Seidel]] — Planned: dropping the colors altogether.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Matching contact points across steps so λ and k can be warm-started.
+- [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Augmented Lagrangian contact for deformables, with a CCD-guarded safe state.

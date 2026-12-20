@@ -12,7 +12,6 @@ aliases:
   - CCD-Filtered Line Search
   - Intersection-Aware Line Search
   - IPC Step Bound
-  - TOI Locking
 status: complete
 sources:
   - https://par.nsf.gov/servlets/purl/10190974
@@ -66,7 +65,7 @@ updated: 2026-12-20
 - **Stop short on purpose.** IPC's CCD targets a distance of $(1 - c)\,d_c$ with $c = 0.8$, so a pair may close at most 80% of its current gap per step ([IPC supplement](https://courant.nyu.edu/gcl/papers/2020-IPC-A-Technical.pdf)); additive CCD (ACCD) stops once the gap falls to $s = 0.1$ of its starting value ([Codimensional IPC](https://arxiv.org/pdf/2012.04457)).
 - **GPU shape.** Refit a BVH over boxes swept from $x$ to $x + p$, run ACCD per candidate pair in its own thread, and take the minimum with a warp shuffle and one atomic per warp. GIPC, StiffGIPC and AGIPC all follow this outline with linear BVHs ([GIPC](https://arxiv.org/pdf/2308.09400); [AGIPC](https://arxiv.org/pdf/2605.04773)).
 - **What it costs.** In AGIPC's Table 1, CCD is about 3% to 19% of total time ([AGIPC](https://arxiv.org/pdf/2605.04773), shares computed from the table). The larger cost is "TOI locking": one close pair shrinks the whole mesh's step, so Newton needs many more iterations ([Zheng, Luo and Li](https://arxiv.org/html/2512.12151v2)).
-- **Where it is now (Dec 2026).** The 2025 and 2026 work attacks the locking rather than the kernel: [[Per-Vertex Displacement Bounds Instead of Global CCD|per-vertex bounds]] instead of a global step (OGC), barrier-free solvers that call CCD less often, cumulative-step termination in libuipc, and per-environment bounds for batched robot rollouts (B-IPC, Nov 2026).
+- **Where it is now (Dec 2026).** The 2025 and 2026 work attacks the locking rather than the kernel: [[Per-Vertex Displacement Bounds Instead of Global CCD|per-vertex bounds]] instead of a global step (OGC), [[TOI Locking and Barrier-Free Penetration-Free Solvers|barrier-free solvers]] that call CCD less often, cumulative-step termination in libuipc, and per-environment bounds for batched robot rollouts (B-IPC, Nov 2026).
 
 ## ***The Problem***
 ---
@@ -148,7 +147,7 @@ The authors report the culling "effectively reduces CCD cost by two-orders of ma
 - **Dec 2021 to 2025, Scalable CCD.** A GPU broad and narrow phase built for exactly this query, tested inside IPC in PolyFEM ([arXiv 2112.06300](https://arxiv.org/pdf/2112.06300); [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]]).
 - **2023 to 2024, GIPC and StiffGIPC.** GIPC (RTX 4090) "adopt[s] additive CCD (ACCD)", calls `updateBVHs()` inside each Newton iteration and sets $\alpha \leftarrow \min(1, \text{maxFeasibleStepSize})$ ([arXiv 2308.09400](https://arxiv.org/pdf/2308.09400)). StiffGIPC extends it to stiff affine-deformable bodies ([arXiv 2411.06224](https://arxiv.org/html/2411.06224v4)).
 - **Aug 2025, OGC.** Offset Geometric Contact drops CCD from the solve: each vertex gets a conservative displacement bound $b_v = \gamma_p \min(d_{\min,v}, d^E_{\min,v}, d^T_{\min,v})$ with $\gamma_p = 0.45$, and a vertex that would pass it is truncated back onto it; detection reruns only once 1% of vertices hit their bounds ([OGC, ACM TOG 44(4)](https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf)).
-- **Dec 2025, barrier-free IPC.** Zheng, Luo and Li name TOI locking, replace the barrier with an augmented Lagrangian, and advance a separate intersection-free state by CCD; they report GIPC spending 154.66 s per time step in line search on one scene "as the BVH is reconstructed in every backtracking iteration" ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
+- **Dec 2025, barrier-free IPC.** Zheng, Luo and Li name TOI locking ([[TOI Locking and Barrier-Free Penetration-Free Solvers]]), replace the barrier with an augmented Lagrangian, and advance a separate intersection-free state by CCD; they report GIPC spending 154.66 s per time step in line search on one scene "as the BVH is reconstructed in every backtracking iteration" ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
 - **2026, AGIPC and B-IPC.** AGIPC (SIGGRAPH 2026) uses "a stack-less BVH traversal, in contrast to the stack-based approach in StiffGIPC" ([arXiv 2605.04773](https://arxiv.org/pdf/2605.04773)). B-IPC (Nov 2026) batches IPC across robot environments and computes "the CCD step bound as the minimum over environment e's own pairs" ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802)).
 
 ## ***How It Works***
@@ -262,7 +261,7 @@ Because the CCD bound can cap every step, solvers fold it into their stopping ru
 
 - **libuipc `newton/ccd_tol` (default 1.0).** "Newton convergence additionally requires the latest CCD step fraction to be at least this value": a frame cannot end normally while contact still clips the step ([libuipc config](https://spirimirror.github.io/libuipc-doc/specification/scene_config/)).
 - **libuipc cumulative-step exit.** With `newton/semi_implicit/enable` on (default), an accumulator $\beta$ updates as $\beta \leftarrow (1 - \alpha)\beta$ from iteration `K_min` = 6 on, and $\beta \le 10^{-3}$ is "an additional early-exit condition" ([libuipc Newton docs](https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/)). In plain words: once the accepted steps have covered 99.9% of the way, stop even if a tiny step keeps recurring.
-- **Barrier-free IPC.** Zheng et al. terminate when the remaining weight of the early states falls below $\varepsilon = 10^{-3}$, and report that adding this TOI-based termination to GIPC cut its Newton iterations by 2.67x on average in one test ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
+- **Barrier-free IPC.** Zheng et al. terminate when the remaining weight of the early states falls below $\varepsilon = 10^{-3}$, and report that adding this TOI-based termination to GIPC cut its Newton iterations by 2.67x on their animal-well scene, from 228.79 to 85.58 per step (Table 1; [arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
 
 **Worked example (this note's numbers).** With $\beta$ starting at 1 and every step clipped to $\alpha = 0.5$, $\beta$ halves each iteration from the sixth on, so $\beta \le 10^{-3}$ after ten clipped steps ($0.5^{10} \approx 0.00098$). With $\alpha = 0.01$ every time, it would take about 690 ($\ln 10^{-3} / \ln 0.99$), which is why locking, not the CCD kernel, dominates.
 
@@ -348,6 +347,7 @@ Open problems:
 - [[Krylov Solvers on GPUs]] — The PCG solve that produces the Newton direction.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — Vertex block descent, the solver OGC builds on.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact, as in barrier-free IPC.
+- [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Barrier-free IPC: the solver that removes TOI locking and makes CCD the main cost.
 - [[Speculative Contacts and Contact Margins on GPUs]] — The rigid-body alternative to stopping at CCD.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the LBVHs these solvers refit.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate: per-vertex limits instead of one CCD step.
