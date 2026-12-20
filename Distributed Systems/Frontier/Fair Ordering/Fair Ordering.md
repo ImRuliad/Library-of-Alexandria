@@ -42,7 +42,7 @@ sources:
   - https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368
   - https://www.theblock.co/amp/post/305028/gnosis-shutter-mev
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-20
 ---
 
 ## Table Of Contents
@@ -394,4 +394,5 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Synchronous Composability Across Rollups]]: one builder ordering L1 and several rollups at once, and the cross-domain MEV that creates.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
 - [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.
+- [[Stablecoin Freezes and Issuer Blacklists]]: issuer freezes are transactions too, and targets now pay proposers to get their escape ordered first.
 - [[Proposer Boost and Reorg Attacks]]: timing games, where proposers delay blocks to capture more MEV, and the honest reorgs that limit them.

@@ -328,7 +328,7 @@ Stablecoin issuers run the most consequential blocklist. USDT's contract has `ad
 
 A freeze is a distributed race. On Tron the freeze is a two-step multisig: one signer submits, a second confirms. The submission is public, so the target can see it coming. BlockSec reports windows of up to 44 minutes between the two steps, during which the address can still move funds; it cites over \$78 million moving in such windows, and finds 54% of blacklisted addresses had already moved most of their funds before the freeze and 33.7% held exactly zero when frozen ([BlockSec](https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025)).
 
-*Worked example (my construction).* A launderer's address holds 2 million USDT on Tron. The first signer submits the freeze at 14:00; a bot watching the multisig sees the pending call and sends the funds through a swap at 14:01. The second signer confirms at 14:30 and freezes an empty address. The fix is the same as for any two-phase operation exposed to an adversary: make the first phase invisible or make both phases atomic, which here means a single-transaction freeze or private submission.
+*Worked example (my construction).* A launderer's address holds 2 million USDT on Tron. The first signer submits the freeze at 14:00; a bot watching the multisig sees the pending call and sends the funds through a swap at 14:01. The second signer confirms at 14:30 and freezes an empty address. The fix is the same as for any two-phase operation exposed to an adversary: make the first phase invisible or make both phases atomic, which here means a single-transaction freeze or private submission. The contracts, the escalation to paying block proposers, burn-and-reissue, pooled-contract freezes and the GENIUS Act's freeze requirements are in [[Stablecoin Freezes and Issuer Blacklists]].
 
 Sanctions lists add a second lesson: entries must be deletable. When OFAC removed Tornado Cash and 90 addresses on March 21, 2025 ([OFAC](https://ofac.treasury.gov/recent-actions/20250321)), every consumer that had copied the list had to notice and delete. An onchain oracle updated by one party gets that for free; copies in vendor databases and frontends do not.
 
@@ -420,6 +420,7 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 *The attack this monitoring grew up around, the data structures and propagation ideas it borrows, and the places where verdicts become binding.*
 
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the sweeper attack in depth; this note is the detection-and-sharing side.
+- [[Stablecoin Freezes and Issuer Blacklists]] — the issuer freeze in depth: USDT and USDC contracts, the freeze race, destroy and reissue, and US law.
 - [[Address Poisoning and Lookalike Addresses]] — the lookalike-address attack in depth: grinding cost, economics, and wallet history checks.
 - [[Account Abstraction and Smart Accounts]] and [[Bundler and Paymaster Markets]] — the account features that widen what one signature can do.
 - [[Bloom and Range Filters]] and [[Probabilistic Sketches]] — compact local structures for private membership checks.
