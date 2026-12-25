@@ -62,7 +62,7 @@ sources:
   - https://android.googlesource.com/platform/libcore/+/b7d483c7d5f/src/hotspot/share/c1/c1_LinearScan.hpp
   - https://chromium.googlesource.com/external/v8/+/refs/heads/master/src/compiler/register-allocator.cc
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -491,3 +491,4 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - [[Safepoints and Stack Maps]] — Where live GC references sit at each safepoint, recorded after allocation.
 - [[Calling Conventions and ABIs]] — Where pre-colored argument registers and the caller/callee-saved split come from.
 - [[Stack Frame Layout and Slot Coloring]] — Where spill slots go: spill-slot coloring, frame object ordering and the rest of the frame.
+- [[Pseudo-Boolean Proof Logging]] — How an exact graph-coloring solver can prove that no smaller coloring exists.

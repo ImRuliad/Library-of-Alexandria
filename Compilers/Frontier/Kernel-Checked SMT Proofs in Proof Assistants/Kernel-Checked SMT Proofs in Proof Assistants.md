@@ -466,5 +466,6 @@ Open problems:
 - [[Loop Invariants and Hoare Logic]]: the verification conditions that auto-active tools send to solvers.
 - [[Verified Compilers]] and [[Translation Validation]]: compiler proofs moving into Lean and Isabelle, and `bv_decide` checking LLVM rewrites.
 - [[E-Graphs and Equality Saturation]]: the shared e-graph inside `grind` and SMT congruence closure.
+- [[Pseudo-Boolean Proof Logging]]: PBLean imports VeriPB certificates into Lean by reflection, the same trade-off as `bv_decide`.
 - [[Autoformalization]]: AI-written proofs that lean on these tactics.
 - [[Formal Methods in Practice]]: industrial use of proof assistants and solvers.

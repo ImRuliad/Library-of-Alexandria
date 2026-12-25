@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/pdf/1011.1589
   - https://cs.nyu.edu/~wies/publ/finding_minimum_type_error_sources.pdf
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -397,7 +397,7 @@ The compiler connection is mostly *explanation and choice*: whenever a checker m
 
 Open problems and caveats:
 
-- **Correctness.** The 2024 evaluation flagged several top exact solvers for erroneous answers and responded with mandatory fuzzing and regression tests. Users of a solver usually take its "optimal" on trust; certified MaxSAT proofs were not checked for this note.
+- **Correctness.** The 2024 evaluation flagged several top exact solvers for erroneous answers and responded with mandatory fuzzing and regression tests. Users of a solver usually take its "optimal" on trust; certified solvers exist too: core-guided CGSS logs [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] at a median 8.8% slowdown, and doing so exposed two bugs shared with RC2 ([CADE 2023](https://jakobnordstrom.se/docs/publications/CertifiedCoreGuidedMaxSAT_CADE.pdf)).
 - **Weights are a model, not a fact.** For fault and type-error localization, the minimum-weight explanation can still be the wrong one; Pavlinovic et al.'s approach missed the true error in 3 of 20 sampled programs. Better solvers do not fix bad weights.
 - **Choosing the family automatically.** The 2024 podiums mix four designs, and portfolios beat single solvers; picking an algorithm per instance is unsolved in general.
 - **Incremental use.** Compilers and verifiers ask many related queries. Incremental MaxSAT (IPAMIR) exists, but the 2024 incremental track got no new solvers, so the field's best ideas are not all available incrementally.
@@ -472,4 +472,5 @@ Open problems and caveats:
 - [[Superoptimization]]: SAT/SMT search for the cheapest equivalent code, the same optimize-by-repeated-solving pattern.
 - [[Craig Interpolation in Synthesis and Verification]]: the other thing to read off an UNSAT proof.
 - [[Unsat Cores and Proof Production in SMT]]: how the cores that core-guided algorithms relax are extracted, and why they come out non-minimal.
+- [[Pseudo-Boolean Proof Logging]]: how a MaxSAT solver can prove its optimum to an independent checker.
 - [[Formal Methods in Practice]]: SMT solvers and verifiers whose optimization modes expose MaxSMT.

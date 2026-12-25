@@ -438,3 +438,4 @@ Open problems:
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: the other thing an UNSAT answer yields, a minimal subset of constraints rather than a formula between two parts.
 - [[Unsat Cores and Proof Production in SMT]]: the refutation proofs SMT solvers emit, which interpolation reads.
 - [[Clausal Proof Checking for SAT]]: DRUP/DRAT proofs and backward trimming, the clausal proofs that DRUP-based interpolation replays.
+- [[Pseudo-Boolean Proof Logging]]: cutting planes as a practical proof format, and where its lower bounds matter.

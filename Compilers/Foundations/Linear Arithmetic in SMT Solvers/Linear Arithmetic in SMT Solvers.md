@@ -618,7 +618,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[SMT Quantifier Instantiation and Triggers]]: the other main theory-side engine, for quantified formulas.
 - [[Effectively Propositional Logic and Decidable Fragments]]: what stays decidable once quantifiers enter.
 - [[Presburger Arithmetic and Quantifier Elimination]] (planned): integer arithmetic with quantifiers, Cooper's algorithm and the Omega test.
-- [[Pseudo-Boolean Proof Logging]] (planned): cutting planes over 0/1 variables as a proof system.
+- [[Pseudo-Boolean Proof Logging]]: cutting planes over 0/1 variables as a proof system.
 - [[Craig Interpolation in Synthesis and Verification]]: Farkas interpolants in context.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: what "minimal" means for a conflict.
 - [[Loop Invariants and Hoare Logic]], [[Bounds Check Elimination]] and [[Dependent and Refinement Types]]: where the queries come from.

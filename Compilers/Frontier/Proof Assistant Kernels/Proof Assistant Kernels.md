@@ -357,3 +357,4 @@ Encouraged by the find, Dmitriy Traytel used AI to write a verification of the u
 - [[Environment Machines]] — The ZAM that Rocq's virtual machine is derived from, and the other classic λ-calculus machines.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — How Isabelle, Lean and Rocq replay or certify SMT solver proofs in these kernels: `smt`, lean-smt, SMTCoq, `bv_decide`.
 - [[Hammers and Premise Selection]] — Untrusted proof search made safe by the kernel: Sledgehammer, CoqHammer, LeanHammer.
+- [[Pseudo-Boolean Proof Logging]] — VeriPB and CakePB: a big convenient checker backed by a small verified one, the kernel idea applied to solvers.

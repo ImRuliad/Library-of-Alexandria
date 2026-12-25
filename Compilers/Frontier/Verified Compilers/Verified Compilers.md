@@ -537,4 +537,5 @@ Open problems as of late 2026:
 - [[Loop Invariants and Hoare Logic]] — What a VC generator computes: weakest preconditions over invariant-annotated loops.
 - [[Proof Stability in Auto-Active Verifiers]] — The engineering cost of compiler and systems proofs built on SMT rather than a kernel.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — SMT automation checked by a proof assistant's kernel, including the `bv_decide` pipeline behind the LLVM rewrite proofs.
+- [[Pseudo-Boolean Proof Logging]] — CakePB, a proof checker carried down to machine code by CakeML.
 - [[Hammers and Premise Selection]] — How Isabelle, Rocq and Lean find library lemmas and close routine goals automatically.

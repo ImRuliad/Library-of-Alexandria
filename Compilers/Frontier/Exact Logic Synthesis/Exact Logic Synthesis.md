@@ -31,7 +31,7 @@ sources:
   - https://www.cda.cit.tum.de/files/eda/2026_date_exact_synthesis_with_optimal_switching_activity.pdf
   - https://www.arxiv.org/pdf/2408.09858
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -454,3 +454,4 @@ Open problems:
 - [[Craig Interpolation in Synthesis and Verification]]: extracting a function from a relation out of a proof, the fast but unoptimized alternative to exact search.
 - [[Instruction Selection]]: covering with precomputed patterns, the software version of library-based rewriting.
 - [[MaxSAT Algorithms]]: the other SAT-based optimization loop, minimizing a weighted cost by tightening bounds until UNSAT.
+- [[Pseudo-Boolean Proof Logging]]: a proof format that can certify symmetry breaking and "nothing smaller exists" claims together.

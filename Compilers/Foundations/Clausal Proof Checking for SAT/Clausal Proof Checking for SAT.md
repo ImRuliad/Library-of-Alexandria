@@ -137,7 +137,7 @@ RAT is **satisfiability-preserving, not equivalence-preserving**: $F$ and $F \we
 
 The PR condition reads: *whatever propagation can derive after falsifying $C$ is enough to show that moving to $\omega$ (which satisfies $C$) loses no model.* Restricting $\omega$ to one literal gives RAT; SR "generalizes PR, such that it can succinctly express a broad range of symmetry-breaking techniques that PR cannot" ([Codel, Avigad, Heule, FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200791/1/Codel-2024-Verified%20Substitution%20Redundancy%20Checking-vor.pdf); [Tan, Heule, Myreen, TACAS 2021](https://research.chalmers.se/publication/531575/file/531575_Fulltext.pdf)).
 
-A separate line, **pseudo-Boolean proofs** (VeriPB), logs reasoning over linear inequalities with 0/1 variables instead of clauses. It covers cardinality reasoning, Gaussian elimination and symmetry breaking that are awkward to express clause by clause ([VeriPB/CakePB checker description, 2026](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
+A separate line, **[[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]]** (VeriPB), logs reasoning over linear inequalities with 0/1 variables instead of clauses. It covers cardinality reasoning, Gaussian elimination and symmetry breaking that are awkward to express clause by clause ([VeriPB/CakePB checker description, 2026](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
 
 ---
 
@@ -383,7 +383,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - **Proof size.** The Pythagorean triples proof needed almost 200 TB in DRAT and 16,000 CPU hours to check ([arXiv 1605.00723](https://arxiv.org/pdf/1605.00723)). Short of richer proof systems, the answer has been certificates that regenerate the proof (cubes) rather than store it.
 - **Spec drift.** The unit-deletion gap shows that "DRAT" was defined twice, by paper and by checker ([FMCAD 2018](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD18/papers/paper58.pdf)). Verified checkers fix one definition, but each verified pipeline fixes its own.
 - **Trusting the input.** A verified checker proves that the DIMACS file it parsed is unsatisfiable. Whether that file encodes the user's question (the bit-blaster, the Tseitin encoding, the circuit miter) is a separate trust problem, which is why proof assistants check the encoding in-kernel ([[Kernel-Checked SMT Proofs in Proof Assistants]]).
-- **Techniques without rules.** Gaussian elimination, cardinality detection and symmetry breaking either go through pseudo-Boolean proofs or are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
+- **Techniques without rules.** Gaussian elimination, cardinality detection and symmetry breaking either go through [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] or are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
 - **Theories.** Only RUP carries over to SMT; theory lemmas need their own certificates ([[Unsat Cores and Proof Production in SMT]]; [[Linear Arithmetic in SMT Solvers]] for Farkas certificates).
 - **What counts as solved.** The 2025 organizers' open question, whether a track should charge solver and checker time together, would reward solvers whose proofs check quickly, not just solvers that answer quickly ([2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)).
 
@@ -425,6 +425,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 *Where SAT proofs are consumed, extended to theories, or checked inside a proof assistant.*
 
 - [[Unsat Cores and Proof Production in SMT]]: SMT proof formats (CPC, Alethe, Z3 logs, eDRAT) built on top of RUP, and how theory lemmas are certified.
+- [[Pseudo-Boolean Proof Logging]]: proofs over 0/1 inequalities, which cover the counting, parity, symmetry and optimality steps that clauses handle badly.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: Lean's `bv_decide` and its verified LRAT checker; reflection vs replay.
 - [[Proof Assistant Kernels]]: the small trusted cores that verified checkers ultimately rely on.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: shrinking the core that backward checking produces.

@@ -33,7 +33,7 @@ sources:
   - https://pypi.org/project/oxidd
   - https://arxiv.org/pdf/1107.0020
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -442,4 +442,5 @@ Open problems:
 - [[Incremental Datalog and Differential Dataflow]]: today's Datalog engines for program analysis.
 - [[Taint Analysis]] and [[Reflection in Static Analysis]]: analyses built on bddbddb's points-to results.
 - [[MaxSAT Algorithms]]: BDD-based cardinality encodings.
+- [[Pseudo-Boolean Proof Logging]]: BDDs as the bridge that turns pseudo-Boolean proofs into clausal ones.
 - [[Dataflow Analysis]]: fixed points over lattices, the same iteration pattern as BDD reachability.
