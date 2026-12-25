@@ -50,7 +50,7 @@ sources:
   - https://www.theblock.co/news/business/2024-04-24-renzos-ezeth-depegs-18-3-following-rez-tokenomics-announcement-on-binance-290709
   - https://thedefiant.io/news/defi/etherfi-removes-restaking-from-weeth-nearing-full-eigenlayer-exit
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -433,4 +433,5 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — the same isolation-versus-efficiency trade-off in infrastructure: shared capacity is cheap until one failure spreads.
 - [[Intent-Based Interop and Solvers]] — solver bonds (CoW) and EIL's per-network L1 stake, and Across's UMA-arbitrated bundles.
 - [[Optimistic Oracles and Challenge Windows]] — UMA's bonded proposals and token-holder vote, one of the resolvers a Symbiotic network can pick.
+- [[Upgradeable Contracts and Admin Keys]] — why Symbiotic's non-upgradeable core is a security choice, and what an upgrade path adds to the trust list.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]], [[Liquid Staking and Stake Concentration]], [[Subjective Slashing and Dispute Resolution]].

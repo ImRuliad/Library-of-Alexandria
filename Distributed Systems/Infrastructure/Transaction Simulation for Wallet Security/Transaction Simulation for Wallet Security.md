@@ -313,6 +313,7 @@ The author stresses the set was synthetic and balanced, and the hybrid rule "not
 - [[Address Poisoning and Lookalike Addresses]] — a send to the wrong address simulates perfectly; history checks catch it instead.
 - [[Stablecoin Freezes and Issuer Blacklists]] — issuer blacklists as state that can change between preview and execution.
 - [[Account Abstraction and Smart Accounts]] — ERC-7562's banned opcodes, the bundler's version of the red-pill problem.
+- [[Upgradeable Contracts and Admin Keys]] — contracts whose code can change between preview and execution, and admin signers who approve what they can't read.
 - [[Bundler and Paymaster Markets]] — operators who must simulate untrusted code before paying for it.
 - [[Fast Confirmation Rules]] — what `safe` means, and why simulating there doesn't close the gap.
 - [[Fair Ordering]] and [[Enshrined Proposer-Builder Separation]] — who decides whether the attacker's state flip lands first.

@@ -317,6 +317,7 @@ The register has two writers with the same credential, so there is no stable sta
 
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
 - [[Approval and Permit Phishing]] — the token-level version: signatures that grant spending rights instead of control of the account.
+- [[Upgradeable Contracts and Admin Keys]] — the contract-side version: proxies, open initializers and storage collisions, the bugs delegate code inherits.
 - [[Address Poisoning and Lookalike Addresses]] — the other large wallet-phishing class, which tricks a send rather than a signature.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper detections, labels and shared blocklists are produced and reach wallets.
 - [[Transaction Simulation for Wallet Security]] — pre-sign previews, why they miss delegations and approvals, and MetaMask's enforced previews that run through a 7702 smart account.

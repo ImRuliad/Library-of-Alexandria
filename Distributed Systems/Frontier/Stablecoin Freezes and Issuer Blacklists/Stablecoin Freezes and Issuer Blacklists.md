@@ -109,7 +109,7 @@ $$
 
 *Worked example.* Address A is blacklisted on both tokens. B sends A 100 USDT: it succeeds, because Tether's Ethereum contract checks only the sender in `transfer` (`require(!isBlackListed[msg.sender])`) and the debited holder in `transferFrom` ([USDT contract overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview)). B sends A 100 USDC: it reverts, because a blacklisted USDC address "will be unable to receive tokens" ([Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). A tries to send either token anywhere: both revert. So money can flow *into* a frozen USDT address and get stuck there, which matters for victims who send funds to an address after it was frozen. Since v2.2, USDC stores the blacklist flag in the top bit of each account's balance word (`1 << 255`), so one storage read answers both "how much" and "is it frozen", and setting a balance on a blacklisted account reverts ([FiatTokenV2_2.sol](https://www.github.com/circlefin/stablecoin-evm/blob/master/contracts/v2/FiatTokenV2_2.sol)).
 
-The issuer also holds bigger levers. Both tokens can be paused as a whole, and both can be replaced: USDT through `deprecate`, which forwards every call to a new contract, and USDC through a proxy whose `admin` can upgrade the logic ([USDT overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview); [Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). An upgrade could add any power the current code lacks, so the code shows today's rules, not a ceiling.
+The issuer also holds bigger levers. Both tokens can be paused as a whole, and both can be replaced: USDT through `deprecate`, which forwards transfers, approvals and balance lookups to a new contract, and USDC through a proxy whose `admin` can upgrade the logic ([USDT overview](https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview); [Circle](https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md)). An upgrade could add any power the current code lacks, so the code shows today's rules, not a ceiling. [[Upgradeable Contracts and Admin Keys]] compares the two mechanisms and what limits this kind of power.
 
 ### Freeze, Remove, Destroy, Reissue
 
@@ -174,7 +174,7 @@ The issuer has no special channel into the chain. Its `addBlackList` call enters
 | Burn a frozen balance | `destroyBlackFunds`: zeroes the balance and cuts total supply | No such function in Circle's published design; AMLBot reports no burn-and-reissue for USDC |
 | Unfreeze | `removeBlackList` | The `blacklister` removes the entry, which clears the flag bit |
 | Whole-token stop | `pause` | `pause` (blacklist changes and upgrades still work while paused) |
-| Replace the logic | `deprecate(newAddress)` forwards all calls | Proxy `admin` calls `upgradeTo` |
+| Replace the logic | `deprecate(newAddress)` forwards transfers, approvals and lookups (not `issue` or `redeem`) | Proxy `admin` calls `upgradeTo` |
 | Stated triggers | Law-enforcement requests (900+ in three years, about 460 from US agencies), OFAC SDN list, proactive T3 FCU freezes ([BlockSec](https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025)) | Security threats "in its sole discretion", legal orders from US or French authorities, urgent interim government requests ([Circle policy](https://www.circle.com/hubfs/Blog%20Posts/Circle%20Stablecoin%20Access%20Denial%20Policy_pdf.pdf)) |
 | Volume 2023–2025 | \$3.29B, 7,268 addresses | \$109M, 372 addresses ([AMLBot](https://blog.amlbot.com/stablecoin-freezes-2023-2025-a-data-backed-analysis-of-usdt-vs-usdc-by-amlbot/)) |
 
@@ -366,4 +366,5 @@ In systems terms, the law turns a freeze function from a product choice into a r
 - [[Account Abstraction and Smart Accounts]] — smart accounts and paymasters that hold and spend stablecoins.
 - [[Fast Confirmation Rules]] — how quickly a transfer, or a freeze, becomes final.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that could warn before sending to a frozen address.
+- [[Upgradeable Contracts and Admin Keys]] — how USDT and USDC can be replaced, and what timelocks and audits do about upgrade power.
 - [[Private Order Flow and Protected Transactions]] — the protect RPCs and private channels both issuers and evaders use, what they hide and whom they trust.

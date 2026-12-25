@@ -406,6 +406,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 - [[Synchronous Composability Across Rollups]] — uses EIP-7702 delegation for L2-to-L1 calls; the atomic alternative to multichain signatures.
 - [[Approval and Permit Phishing]] — the standing token approvals that atomic approve-and-spend batches can replace.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — sweeper contracts, chain-ID-0 replay, the revocation race and wallet-side defences.
+- [[Upgradeable Contracts and Admin Keys]] — many smart accounts sit behind a proxy or a beacon; how that pointer moves, and how Bybit's wallet lost its own.
 - [[Database Admission Control]] — bounding work before you know a request will pay, the problem ERC-7562 solves for mempools.
 - [[Rate Limiting]] — throttling and banning by observed behaviour, as the reputation system does.
 - [[Gossip and Membership]] and [[Gossipsub and Its Successors]] — how the shared mempool spreads operations.

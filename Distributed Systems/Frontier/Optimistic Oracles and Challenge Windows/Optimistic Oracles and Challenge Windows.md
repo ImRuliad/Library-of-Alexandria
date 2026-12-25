@@ -405,6 +405,7 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - [[Offchain Resolution and CCIP-Read Gateways]] — ENS verifiers that accept optimistic rollup roots after about 6 hours instead of the full window.
 - [[Shared Sequencers]] — where optimistic settlement sits in a rollup's confirmation ladder.
 - [[Rollup Escape Hatches and Forced Inclusion]] — the other censorship defense rollups need.
+- [[Upgradeable Contracts and Admin Keys]] — upgrade timelocks, the same window-sizing problem with exiting in place of disputing.
 - [[Fast Confirmation Rules]] — faster L1 confirmation that changes what a short window can rely on.
 - [[Cross-Chain Bridge Security]] — optimistic bridges with fraud windows among other bridge designs.
 - [[Succinct Light Clients]] and [[Proving Markets and Prover Incentives]] — the validity-proof alternative that removes the window at a proving cost.

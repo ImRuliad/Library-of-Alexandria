@@ -430,4 +430,5 @@ Practical consequences:
 - [[Reliability Patterns]] — failover, retries and why partial failures defeat them.
 - [[Service Discovery]] and [[DNS]] — name lookup where the server is trusted and the hard part is staleness.
 - [[Address Poisoning and Lookalike Addresses]] — the raw-address problem that made cheap names worth issuing by the million.
-- Planned: [[Upgradeable Contracts and Admin Keys]], [[Rollup Escape Hatches and Forced Inclusion]], [[Cross-Chain Bridge Security]].
+- [[Upgradeable Contracts and Admin Keys]] — immutable versus upgradeable contracts, timelocks, and who can move the pointer.
+- Planned: [[Rollup Escape Hatches and Forced Inclusion]], [[Cross-Chain Bridge Security]].

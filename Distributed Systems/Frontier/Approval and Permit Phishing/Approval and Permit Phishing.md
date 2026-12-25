@@ -407,7 +407,7 @@ If you keep only three habits: treat any signature request that names a **spende
 
 - **Friction vs exposure.** Unlimited approvals exist because approving every time costs gas and patience. Batching and permits lower that cost, so exact amounts are easier to justify than they were, yet the default hasn't clearly moved: the last broad measurement I found is from 2021 data.
 - **Readable vs safe.** Clear signing fixes what the message says, not who is asking. A trusted, shared way to say "this spender is the exchange you think it is" doesn't exist; names have their own spoofing problems ([[Human-Readable Names and Homoglyph Attacks]]).
-- **Coverage of descriptors.** A contract without one is still signed blind, custom packed encodings such as Uniswap's Universal Router don't fit the format, and an upgraded contract can drift from its descriptor ([CertiK](https://www.certik.com/blog/clear-signing-under-the-hood-a-technical-guide-to-erc-7730)). See [[Upgradeable Contracts and Admin Keys]] (planned).
+- **Coverage of descriptors.** A contract without one is still signed blind, custom packed encodings such as Uniswap's Universal Router don't fit the format, and an upgraded contract can drift from its descriptor ([CertiK](https://www.certik.com/blog/clear-signing-under-the-hood-a-technical-guide-to-erc-7730)). See [[Upgradeable Contracts and Admin Keys]].
 - **Pending signatures are unobservable.** No chain query can list what a user has signed. A wallet could keep a local log of permits it signed, with their deadlines and a cancel button. I didn't find one that documents this.
 - **Expiry only bounds the slow attack.** Permit2's timestamps and ERC-8255's defaults limit forgotten permissions. A drainer that acts in the same minute is unaffected.
 - **Permission in the signature vs permission in the account.** A smart account can enforce spending rules at execution time whatever was signed, but that moves trust into the account's code and into a delegation that can itself be phished ([[EIP-7702 Delegation Phishing and Wallet Defenses]]).
@@ -455,4 +455,4 @@ If you keep only three habits: treat any signature request that names a **spende
 - [[Intent-Based Interop and Solvers]] — cross-chain orders that also start from an off-chain signature.
 - [[Idempotency and Exactly-Once Effects]] — nonces as the guard against replay, and why "already done" should not be an error.
 - [[Leases and Fencing]] — permissions that expire by themselves.
-- [[Upgradeable Contracts and Admin Keys]] (planned) — what an approval to an upgradeable spender really trusts.
+- [[Upgradeable Contracts and Admin Keys]] — what an approval to an upgradeable spender really trusts: every contract its admin could install later.

@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/abs/2412.11121v1
   - https://arxiv.org/abs/2607.06766
 created: 2026-12-10
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -352,3 +352,4 @@ With thousands of changes a day, something has to connect a fault to its cause. 
 - [[Feature Flag Systems]] — Local versus remote evaluation, flag delivery, sticky bucketing, fail static and flag debt.
 - [[Change Risk and Deployment Analytics]] — Risk scores for diffs and config, risk-gated freezes, canary judging, and tying faults to the change that caused them.
 - [[Testnet Lifecycle and Shadow Forks]] — staged rollout when no canary is possible: Ethereum's devnets, shadow forks and testnets before a hard fork.
+- [[Upgradeable Contracts and Admin Keys]] — deployment with no canary and usually no rollback: one pointer change reaches every user in the same block.

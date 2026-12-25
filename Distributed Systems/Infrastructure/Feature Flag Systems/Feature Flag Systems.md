@@ -28,7 +28,7 @@ sources:
   - https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW
   - https://www.cncf.io/blog/2023/12/19/openfeature-becomes-a-cncf-incubating-project/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -282,3 +282,4 @@ Each live flag doubles the states the code can be in, which Hodgson calls "inven
 - [[Zonal Isolation and Cell-Based Architecture]] — Keeping one region's control plane from taking down flag delivery elsewhere.
 - [[Partitioning]] — The same deterministic hashing used to place keys, used here to place users.
 - [[Fault Injection and Chaos Engineering]] — Experiments and kill switches built on the same bucketing.
+- [[Upgradeable Contracts and Admin Keys]] — changing live behaviour by moving a pointer, where the person who can flip it controls the money.

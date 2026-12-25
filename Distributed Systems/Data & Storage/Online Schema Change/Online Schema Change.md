@@ -38,7 +38,7 @@ sources:
   - https://cdn.jsdelivr.net/gh/xataio/pgroll@main/README.md
   - https://www.martinfowler.com/bliki/ParallelChange.html
 created: 2026-11-29
-updated: 2026-12-11
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -443,4 +443,5 @@ Open problems:
 - [[Materialized Views and Derived Data]] — Backfilling views, and why changing a view's query usually means a rebuild.
 - [[Logical Replication and Online Migrations]] — Copy, catch up and cut over between clusters, for major-version upgrades and re-shards; DDL must be applied to both sides.
 - [[Drift Detection for Derived Data]] — Verifying a copy before cut-over: VDiff, Ghostferry's verifiers, pt-table-checksum.
+- [[Upgradeable Contracts and Admin Keys]] — the same hazard with no schema at all: new contract code reading old storage by position, where only appending is safe.
 - [[PostgreSQL Vacuum and Freezing]] — `REPACK (CONCURRENTLY)`: rewriting a bloated table with logical decoding and a brief lock to swap files.
