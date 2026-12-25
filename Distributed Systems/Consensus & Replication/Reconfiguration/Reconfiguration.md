@@ -34,7 +34,7 @@ sources:
   - https://github.com/camunda/camunda/issues/57386
   - https://github.com/valkey-io/valkey/issues/3926
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -422,6 +422,7 @@ Open problems:
 - [[Paxos]] — The protocol whose papers left membership unspecified.
 - [[Flexible Quorums]] — Changing announced quorum sizes is a reconfiguration.
 - [[Weighted and Dynamic Quorums]] — Quorums that change at run time.
+- [[DAO Governance Attacks]] — Votes that change the voting rules themselves, with members nobody can list in advance.
 - [[Witness Replicas]] — Cheap Paxos auxiliaries exist only to reconfigure.
 - [[Scaling Replicated State Machines]] — Matchmakers as part of compartmentalized Paxos.
 - [[Coordination Services]] — ZooKeeper's dynamic reconfiguration and etcd's learners.

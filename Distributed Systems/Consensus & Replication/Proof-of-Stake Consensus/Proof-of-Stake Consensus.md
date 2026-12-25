@@ -47,7 +47,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://etherworld.co/ethereum-protocol-update-acde-251/
 created: 2026-11-29
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -460,6 +460,7 @@ Open problems:
 - [[Proofs of Storage and Retrievability]] — Storage as the staked resource: Filecoin's proof of spacetime and WinningPoSt, Arweave's SPoRA.
 - [[Proofs of Space and Depth-Robust Graphs]] — Disk as the Sybil resource (Chia, Spacemesh), and why a space-only chain needs a VDF clock.
 - [[Restaking and Shared Security]] — reusing the same stake for other services (EigenLayer, Symbiotic, Cosmos Interchain Security) and cascading slashes.
+- [[DAO Governance Attacks]] — token votes without slashing, and the Neutron case where \$20,000 of late stake decided a chain's governance.
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its tail-slot bias, threshold beacons (drand, Aptos) and why Ethereum dropped its VDF plan.
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
 - [[Validator Network Anonymity]] — hiding where a validator runs: attestation-subnet deanonymization, Dandelion, Tor-push, mixnets, sentry nodes and DVT.

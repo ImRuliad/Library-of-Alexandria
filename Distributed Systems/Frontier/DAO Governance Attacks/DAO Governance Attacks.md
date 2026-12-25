@@ -306,7 +306,7 @@ The commonest pattern of 2026 needs no trick. The attacker looks for a protocol 
 
 The participation rule was a percentage of the wrong total. Five percent of an empty room is nobody. BlockSec's conclusion was the same: both checks were relative, so nothing set a floor on how much capital or how many voters a decision needed ([BlockSec](https://blocksec.com/blog/web3-security-term-finance-mayachain-exploits)). In the five USDC vaults the wrapped supply was zero, and 5 USDC in each bought all of it.
 
-An alert would have had time to work. The ETH vault's proposal was public from August 17 to August 23. Once the money had gone, the largest depositor wrapped its shares and held 99.98% of the vote.
+The ETH vault's proposal was public from August 17 to August 23, yet noticing it would not have let depositors outvote it. Votes were fixed at the moment the proposal was created, with no voting delay, so shares wrapped afterwards didn't count. The useful reaction was to withdraw (my reading). Once the money had gone, the largest depositor wrapped its shares and held 99.98% of the vote, for the next proposal.
 
 **The room can also empty over time.** BarnBridge was dormant, and about \$600 of tokens passed what looked like a routine proxy upgrade. The new code collected USDC through old approvals from about 50 wallets ([Blockaid](https://blockaid.io/blog/governance-takeovers-how-22m-was-drained-and-how-to-stop-them)). That is the standing danger of [[Approval and Permit Phishing|unlimited approvals]]: the permission stays after everyone, users included, has stopped watching.
 
@@ -462,7 +462,7 @@ OpenZeppelin warns about the other side: giving anyone besides the Governor the 
 
 1. Write down everything a passed proposal can reach, including proxies, approvals, and rights inherited from the chain underneath. That is $V_{\text{reach}}$.
 2. Compare it with the cost of meeting quorum at *today's* price and liquidity. Repeat this whenever the token falls sharply.
-3. Count votes at a past block, with a voting delay long enough for holders to notice.
+3. Count votes at a past block, with a voting delay long enough for holders to notice and register. Without the delay, the snapshot locks the defenders out too, as at Term.
 4. Put a timelock on every path, emergency paths included, and make shortening it wait out the current delay.
 5. Name who can cancel, by address. Limit them to cancelling, and set an end date.
 6. Extend voting when quorum arrives late.

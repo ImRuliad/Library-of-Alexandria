@@ -456,3 +456,4 @@ If you keep only three habits: treat any signature request that names a **spende
 - [[Idempotency and Exactly-Once Effects]] — nonces as the guard against replay, and why "already done" should not be an error.
 - [[Leases and Fencing]] — permissions that expire by themselves.
 - [[Upgradeable Contracts and Admin Keys]] — what an approval to an upgradeable spender really trusts: every contract its admin could install later.
+- [[DAO Governance Attacks]] — BarnBridge 2026: a bought vote replaced a dormant spender's code and collected old approvals.

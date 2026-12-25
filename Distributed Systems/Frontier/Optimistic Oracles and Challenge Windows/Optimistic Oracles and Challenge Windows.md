@@ -48,6 +48,8 @@ sources:
   - https://cryptobriefing.com/l2beat-rebrands-ethbeat-privacy-staking/
   - https://docs.optimism.io/op-stack/fault-proofs/reference
   - https://docs.arbitrum.io/how-arbitrum-works/bold/bold-economics-of-disputes
+  - https://hoge.gg/silence-is-a-yes-1inch-neutron-governance-attack-2026/
+  - https://crypto.news/safedao-8-suspected-governance-attacks/
 created: 2026-12-19
 updated: 2026-12-25
 ---
@@ -301,6 +303,8 @@ The design point: users are paid in seconds by relayers, and only relayers wait 
 
 oSnap lets a DAO's off-chain Snapshot vote execute on-chain through a Safe: a proposer asserts that a batch of transactions passed the vote, and "All proposals are subject to a challenge window where anyone can dispute the transaction by posting a bond" ([UMA, Jul 2023](https://blog.uma.xyz/articles/how-umas-optimistic-oracle-resolves-osnap-disputes)). The important limit is that "the DVM does not make a decision on whether a transaction can be executed — its role is to ascertain whether the proposer or disputer is correct." A dispute simply blocks execution and the transaction must be resubmitted. Anzen, which used a 2 WETH bond, points out the consequence: even a 51% attacker on the DVM could "only be able to gain bonds from an honest disputer", not take the treasury ([Anzen](https://anzen.substack.com/p/anzen-x-uma-increased-governance)). Designing the oracle so a dispute fails safe is a strong pattern whenever the vote is the weakest part.
 
+The older route from a Snapshot vote to a Safe, the Zodiac Reality module on Reality.eth, has the same shape and was attacked repeatedly in late 2026. In September a newly funded wallet put a claim that a transfer out of the 1inch treasury was approved, worth about \$4.76 million, with a 0.1 ETH bond ([hoge.gg](https://hoge.gg/silence-is-a-yes-1inch-neutron-governance-attack-2026/)). From December 12 to 18, SafeDAO and Safenet saw eight suspected attempts ([crypto.news](https://crypto.news/safedao-8-suspected-governance-attacks/)). No theft was reported, but each one needed somebody to post a counter-bond in time. [[DAO Governance Attacks#When Silence Means Yes|DAO Governance Attacks]] walks through the bond ladder.
+
 ### Rollup Fault Proofs, the Same Pattern With Days
 
 Optimistic rollups are optimistic oracles for one question: "is this the state root after these transactions?" Because the answer is computation, the backstop is bisection, not a vote, but the window is about a hundred times longer, because the value at stake is the whole bridge (see [[Shared Sequencers]] for where settlement sits in a rollup's confirmation ladder).
@@ -406,6 +410,7 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - [[Shared Sequencers]] — where optimistic settlement sits in a rollup's confirmation ladder.
 - [[Rollup Escape Hatches and Forced Inclusion]] — the other censorship defense rollups need.
 - [[Upgradeable Contracts and Admin Keys]] — upgrade timelocks, the same window-sizing problem with exiting in place of disputing.
+- [[DAO Governance Attacks]] — false claims that a vote passed, and the other ways to win a DAO's vote.
 - [[Fast Confirmation Rules]] — faster L1 confirmation that changes what a short window can rely on.
 - [[Cross-Chain Bridge Security]] — optimistic bridges with fraud windows among other bridge designs.
 - [[Succinct Light Clients]] and [[Proving Markets and Prover Incentives]] — the validity-proof alternative that removes the window at a proving cost.

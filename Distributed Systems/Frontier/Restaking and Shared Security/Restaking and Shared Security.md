@@ -434,4 +434,5 @@ Open problems:
 - [[Intent-Based Interop and Solvers]] — solver bonds (CoW) and EIL's per-network L1 stake, and Across's UMA-arbitrated bundles.
 - [[Optimistic Oracles and Challenge Windows]] — UMA's bonded proposals and token-holder vote, one of the resolvers a Symbiotic network can pick.
 - [[Upgradeable Contracts and Admin Keys]] — why Symbiotic's non-upgradeable core is a security choice, and what an upgrade path adds to the trust list.
+- [[DAO Governance Attacks]] — cost against profit for buying a vote, and how veto councils fail or get disputed.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]], [[Liquid Staking and Stake Concentration]], [[Subjective Slashing and Dispute Resolution]].

@@ -345,7 +345,7 @@ flowchart TB
 | Multisig, keys stored together | Meet the threshold from one device | **Humanity Protocol**, June 2026: seven keys, including three of six and three of five Safe owners, were backed up to one machine; no timelock on either `ProxyAdmin` ([QuillAudits](https://www.quillaudits.com/blog/hack-analysis/humanity-protocol-admin-key-compromise)) |
 | Multisig, signers misled | Get real signatures on the wrong thing | **Bybit**, February 2025: signers approved what looked like a transfer. It was a `delegatecall` that overwrote slot 0, where the wallet keeps its own code pointer ([NCC Group](https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/)) |
 | Beacon owner | One transaction changes every vault | **DexFi**, December 20, 2026: a 2-of-3 Safe signed new code for the shared beacon ([Panda Security](https://dev.to/pandasecurity/dexfi-exploit-safe-signed-beacon-upgrades-drain-lp-vaults-5f4c)) |
-| Governance vote | Win or buy the vote; describe it as something else | **Unlock DAO**, December 1, 2026 ([Unlock](https://paragraph.com/@unlockprotocol/beyond-the-dao-governance-responsibility-and-the-legacy-of)) |
+| Governance vote | Win or buy the vote; describe it as something else ([[DAO Governance Attacks]]) | **Unlock DAO**, December 1, 2026 ([Unlock](https://paragraph.com/@unlockprotocol/beyond-the-dao-governance-responsibility-and-the-legacy-of)) |
 | The guard's own upgrade path | Replace the timelock | **Unlock** again: the timelock was itself behind a proxy ([The Industry Spread](https://theindustryspread.com/unlock-protocol-base-vote-transferred-proxy-admins/)) |
 
 Bybit is the sharpest lesson. Its wallet had **no upgrade function being used**. Any contract that can `delegatecall` to an address chosen at call time is upgradeable, whether or not anyone calls it that. The attackers took more than \$1.4 billion.
@@ -396,7 +396,7 @@ Designers get around this by giving different powers different speeds:
 | **Upgrade** | Slow | It can do anything |
 | **Emergency upgrade** | Instant, high threshold | Rollup security councils; the threshold and independence of members carry all the weight |
 
-**Notice without a veto isn't enough.** Unlock's team saw the malicious proposal, submitted on November 18, 2026, and warned users in public. The vote passed with 60.79%, and the timelock's two days ran out. There was no canceller role, so nobody could stop it ([Unlock](https://paragraph.com/@unlockprotocol/beyond-the-dao-governance-responsibility-and-the-legacy-of); [Panda Security](https://dev.to/pandasecurity/unlock-dao-vote-handed-its-timelock-keys-to-an-attacker-59a1)). A canceller has its own risk, though. OpenZeppelin warns that several proposers who can cancel may block their own removal.
+**Notice without a veto isn't enough.** Unlock's team saw the malicious proposal, submitted on November 18, 2026, and warned users in public. The vote passed with 60.79%, and the timelock's two days ran out. There was no canceller role, so nobody could stop it ([Unlock](https://paragraph.com/@unlockprotocol/beyond-the-dao-governance-responsibility-and-the-legacy-of); [Panda Security](https://dev.to/pandasecurity/unlock-dao-vote-handed-its-timelock-keys-to-an-attacker-59a1)). [[DAO Governance Attacks#Who Can Say Stop|DAO Governance Attacks]] compares who can hold that power. A canceller has its own risk, though. OpenZeppelin warns that several proposers who can cancel may block their own removal.
 
 **A delay that grows with objections.** Lido's stakers can take days or weeks to leave, so a fixed delay doesn't fit. Its Dual Governance starts from a 3-day timelock. Once holders lock 1% of Lido's staked ETH in protest, the delay grows, from 5 days up to 45, and at 10% execution is blocked until those who objected have withdrawn ([guide](https://docs.lido.fi/guides/dg-guide); [explainer](https://blog.lido.fi/dual-governance-101-explainer/)). In terms of the inequality, $D$ stretches as more people need $T_{\text{exit}}$.
 
@@ -475,7 +475,7 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 
 - **Unlimited upgrades.** Normally an upgrade can install anything. Limiting it, for example to code that keeps withdrawals open or passes a proof of some property, would shrink $\mathcal{U}$ instead of only slowing it down. I found no widely used standard for this. [[Formal Methods in Practice]] covers the proof side.
 - **Key independence can't be seen on chain.** A 3-of-5 looks the same whether the keys are held by five people or one laptop. Humanity's looked fine until it wasn't.
-- **Votes are cheap when few people vote.** Sixteen wallets voted on Unlock's final proposal. Its team's conclusion: "The formal validity of a governance decision does not guarantee its legitimacy."
+- **Votes are cheap when few people vote.** Sixteen wallets voted on Unlock's final proposal. [[DAO Governance Attacks]] works out the price of a majority. Its team's conclusion: "The formal validity of a governance decision does not guarantee its legitimacy."
 - **Signers can't read what they sign.** Bybit's failure was at the screen. Decoding and simulating admin transactions before signing ([[Transaction Simulation for Wallet Security]]) helps only if the device doing it isn't the compromised one.
 - **Shared code is shared risk.** A beacon makes a fix reach every vault, and gives an attacker the same reach. That is the [[Zonal Isolation and Cell-Based Architecture|cell-based]] argument in a new place: split large populations across several beacons with separate owners.
 - **Measurement gaps.** I found no recent census of who controls upgradeable contracts by value (single key, multisig, timelock). The studies count contracts, and a few hold most of the money. The prevalence figures here stop in 2023 or earlier.
@@ -509,6 +509,7 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 - [[Online Schema Change]] — changing the meaning of stored data under live traffic; append-only layouts are the same discipline.
 - [[Feature Flag Systems]] — the other way to change behaviour without a deploy, with the same question of who may flip the switch.
 - [[Reconfiguration]] — changing who is in charge of a running system safely.
+- [[DAO Governance Attacks]] — what happens when the upgrade power belongs to a token vote and someone buys it.
 - [[Stablecoin Freezes and Issuer Blacklists]] — what USDT's and USDC's owners can do today, before any upgrade.
 - [[Approval and Permit Phishing]] — what it means to approve a spender whose code can change.
 - [[Account Abstraction and Smart Accounts]] and [[EIP-7702 Delegation Phishing and Wallet Defenses]] — code pointers on personal accounts, and what happens when one is hijacked.
