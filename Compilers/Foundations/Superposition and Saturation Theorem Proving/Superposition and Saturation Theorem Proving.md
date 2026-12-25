@@ -559,6 +559,7 @@ Open problems:
 - [[Linear Arithmetic in SMT Solvers]]: what superposition provers lack and borrow.
 - [[Craig Interpolation in Synthesis and Verification]] and [[Inductive Invariant Inference for Distributed Protocols]]: other uses of first-order proof search.
 - [[Trait Solving]]: Knuth-Bendix completion in the Swift compiler.
+- [[Term Rewriting and Knuth-Bendix Completion]] (planned): confluence, termination and completion in their own right.
 - [[Type Systems and Inference]] and [[Pattern Matching Compilation]]: unification and matching in their compiler roles.
 - [[Normalization by Evaluation]]: the βη-normalization that higher-order provers rely on.
 - [[Loop Invariants and Hoare Logic]], [[Proof Stability in Auto-Active Verifiers]] and [[Verified Compilers]]: where the goals come from.

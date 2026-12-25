@@ -476,6 +476,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
+- [[Superposition and Saturation Theorem Proving]]: the other way to use "for all" facts: keep the variables, unify, and never pick a trigger.
 - [[Linear Arithmetic in SMT Solvers]]: the ground arithmetic solver that instances are handed to.
 - [[Proof Stability in Auto-Active Verifiers]]: measuring, explaining and fixing proofs that flip after harmless edits or solver upgrades.
 - [[Unsat Cores and Proof Production in SMT]]: unsat cores that name quantified axioms but not their instances, and the `inst` steps in Z3 proof logs and cvc5 proofs.

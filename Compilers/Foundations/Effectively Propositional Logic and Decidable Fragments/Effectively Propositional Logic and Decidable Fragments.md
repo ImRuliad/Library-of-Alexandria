@@ -38,7 +38,7 @@ sources:
   - https://tptp.org/CASC/30/WWWFiles/ResultsSummary.html
   - https://smt-comp.github.io/2025/results/uf-single-query
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -323,7 +323,7 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 - **Veil (CAV 2025; Dafny 2026, January).** The EPR-guided DSL is now optional, with Lean as the fallback; the README describes a Veil 2.0 pre-release ([GitHub](https://github.com/verse-lab/veil)). A temporal proof mode added in December 2026 is covered in [[Liveness Proofs for Distributed Protocols]].
 - **Z3 5.x (July to October 2026).** Z3 moved to 5.0.0 (17 July) and 5.3.2 (25 October), years inferred from release-asset timestamps ([releases](https://github.com/Z3Prover/z3/releases)). 5.3.0 adds "a higher-order quantifier solver" and fixes MBQI loops on quantified finite-array equalities; 5.0.0 bounds higher-order term enumeration to fix an MBQI timeout regression ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 - **Instantiation research (2025).** Dančo, Hozzová and Janota combine MBQI's semantic counterexamples with enumeration over a "relevant domain" (SMT 2025 workshop, [arXiv 2506.22584](https://arxiv.org/html/2506.22584v2)); Jakubův and Janota learn probabilistic grammars of good instantiations from E-matching, MBQI and others ([arXiv 2508.13811](https://arxiv.org/abs/2508.13811v1)). Both start from "quantifiers lead to undecidability" and treat instantiation as search.
-- **Competitions.** cvc5 won both rankings of SMT-COMP 2025's UF single-query track, the quantified uninterpreted-function logic ([results](https://smt-comp.github.io/2025/results/uf-single-query)). At CASC-30 (CADE-30, Stuttgart, 2025), the "Effectively Propositional CNF" division was won by Vampire 5.0 with 186 of 200, ahead of iProver 3.9.3 with 168 ([results](https://tptp.org/CASC/30/WWWFiles/ResultsSummary.html)).
+- **Competitions.** cvc5 won both rankings of SMT-COMP 2025's UF single-query track, the quantified uninterpreted-function logic ([results](https://smt-comp.github.io/2025/results/uf-single-query)). At CASC-30 (CADE-30, Stuttgart, 2025), the "Effectively Propositional CNF" division was won by Vampire 5.0 with 186 of 200, ahead of iProver 3.9.3 with 168 ([results](https://tptp.org/CASC/30/WWWFiles/ResultsSummary.html)). The division was on hiatus at CASC-J13 in July 2026 ([proceedings](https://tptp.org/CASC/J13/Proceedings.pdf)).
 - **Simpler invariants instead of bigger fragments (PLDI 2026).** Forward-backward induction with prophecy removed existential quantification from round-value Paxos variants and an EPR model of Raft, keeping checks under 4 seconds (in [[Inductive Invariant Inference for Distributed Protocols]]).
 
 ---
@@ -401,6 +401,7 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 
 *Where this logic is used, the solver machinery around it, and the decidability results it echoes.*
 
+- [[Superposition and Saturation Theorem Proving]]: the first-order provers in the CASC results, and what they do outside this fragment.
 - [[Inductive Invariant Inference for Distributed Protocols]]: Ivy, Paxos Made EPR's derived relations, and the tools that search for invariants whose checks land in EPR.
 - [[Liveness Proofs for Distributed Protocols]]: liveness-to-safety in first-order logic, kept in EPR, and Veil's temporal mode.
 - [[Parameterized Verification and Counter Abstraction]]: threshold protocols that need arithmetic and decomposition into several decidable logics.

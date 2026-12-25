@@ -610,6 +610,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 
 *Where arithmetic queries come from, what happens to their answers, and the neighbouring decision procedures.*
 
+- [[Superposition and Saturation Theorem Proving]]: provers strong on quantifiers and equality that borrow or rebuild this arithmetic.
 - [[Unsat Cores and Proof Production in SMT]]: how arithmetic lemmas fit into a full SMT refutation.
 - [[Clausal Proof Checking for SAT]]: the Boolean half of the same proofs.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying Farkas steps in Isabelle and Lean.

@@ -341,7 +341,7 @@ The original evidence is that three provers for five seconds each solve as many 
 |---|---|---|
 | cvc5 | SMT | 55.6% |
 | Zipperposition | Higher-order superposition | 54.4% |
-| Vampire | Superposition | 52.2% |
+| Vampire | [[Superposition and Saturation Theorem Proving\|Superposition]] | 52.2% |
 | E | Superposition | 51.1% |
 | veriT | SMT | 49.3% |
 | Z3 | SMT | 45.0% |
@@ -495,6 +495,7 @@ Open problems:
 
 *What checks the result, what the external provers do inside, and where the same selection problem turns up elsewhere.*
 
+- [[Superposition and Saturation Theorem Proving]]: how E, Vampire and Zipperposition search once they have the facts, and why extra facts hurt them.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: the reconstruction half in depth, for goals that need a solver's reasoning and not only its fact list.
 - [[Proof Assistant Kernels]]: why reconstruction makes an untrusted search safe.
 - [[Unsat Cores and Proof Production in SMT]]: how solvers report which facts they used.

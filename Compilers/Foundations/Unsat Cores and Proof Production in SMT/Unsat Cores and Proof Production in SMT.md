@@ -569,6 +569,7 @@ Open problems:
 
 *Where cores get minimized, where proofs get replayed, and the verification tools that consume both.*
 
+- [[Superposition and Saturation Theorem Proving]]: proofs from first-order provers, where every inference step is recorded.
 - [[Linear Arithmetic in SMT Solvers]]: where Farkas certificates come from, and why integer lemmas are harder to certify than real ones.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: turning a solver's core into a minimal or minimum one; MUS/MCS duality and enumeration.
 - [[Proof Stability in Auto-Active Verifiers]]: cores as the relevance oracle behind Shake, Axolocl and F\* hints.

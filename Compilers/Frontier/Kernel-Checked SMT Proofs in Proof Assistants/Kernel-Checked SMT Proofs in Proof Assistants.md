@@ -340,7 +340,7 @@ Two details matter for trust and stability:
 Sledgehammer has always done a coarse version of this: the prover's unsat core becomes the fact list of a `metis` call ([manual](https://www.isabelle.in.tum.de/dist/library/Doc/Sledgehammer/sledgehammer.pdf); cores are explained in [[Unsat Cores and Proof Production in SMT]]). `querysmt` (Clune, Barbosa, Avigad, January 2026) goes further for Lean ([arXiv](https://arxiv.org/pdf/2601.14495)):
 
 1. Translate the goal, call cvc5, and extract *hints*: theory facts cvc5 derived during solving.
-2. Emit a self-contained script: each hint becomes a `have` proved by `grind`, and the superposition prover Duper closes the goal from the hints and premises.
+2. Emit a self-contained script: each hint becomes a `have` proved by `grind`, and the [[Superposition and Saturation Theorem Proving|superposition]] prover Duper closes the goal from the hints and premises.
 3. The result "does not depend on calling an SMT solver anymore" and is "a structured proof that users can inspect, modify, and simplify".
 
 The shape of the output (hand-written to show the form, not real tool output):
@@ -452,6 +452,7 @@ Open problems:
 
 *Where the proofs come from, what checks them, and the verification tools that would benefit from kernel-checked automation.*
 
+- [[Superposition and Saturation Theorem Proving]]: the provers beside the SMT solvers, and replaying Vampire's proofs in Lean.
 - [[Unsat Cores and Proof Production in SMT]]: the proof formats (CPC, Alethe, Z3 logs) and standalone checkers (Ethos, Logos, Carcara) this note's tools consume.
 - [[Hammers and Premise Selection]]: the step before this one, choosing which facts the solver sees, and the one-line proofs that need no solver replay.
 - [[Proof Assistant Kernels]]: the LCF and de Bruijn designs, and kernel computation used by reflection.

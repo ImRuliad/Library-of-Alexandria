@@ -40,7 +40,7 @@ sources:
   - https://mcc.lip6.fr/2026/pdf/MCC-2026-results.pdf
   - https://arxiv.org/pdf/2602.03565
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -402,6 +402,7 @@ Open questions in the sources: whether parallel saturation can scale on small mo
 
 *The model checking this serves, the data structures it builds on, and the fixpoint analyses that share its shape.*
 
+- [[Superposition and Saturation Theorem Proving]]: the same word in theorem proving, where a set of clauses is closed under inference.
 - [[Symbolic Model Checking]]: the image-based fixpoints, partitioned relations and BDD-versus-SAT story this note specializes.
 - [[Binary Decision Diagrams]]: canonical form, Apply, unique tables, caches and dynamic reordering.
 - [[LTL Model Checking and Büchi Automata]] (planned): fair-cycle detection, the greatest-fixpoint problem saturation handles poorly.

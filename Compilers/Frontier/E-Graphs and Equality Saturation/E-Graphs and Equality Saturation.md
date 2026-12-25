@@ -46,7 +46,7 @@ sources:
   - https://isa-afp.org/entries/Equality_Saturation_Checker.html
   - https://arxiv.org/abs/2510.09932
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -381,7 +381,7 @@ Cranelift proposed an e-graph mid-end in 2022 ([Bytecode Alliance RFC #27](https
 *The EGRAPHS workshop at PLDI is where the field meets; its 2025 and 2026 programs show the agenda.*
 
 - **EGRAPHS 2025** (Seoul, 17 June 2025): 12 talks, including the MLIR eqsat dialect, destructive rewrites, incremental equality saturation, Oatlog, LLM- and ML-guided saturation, e-graphs modulo theories, and applications from FHE circuits to molecular dynamics ([program](https://pldi25.sigplan.org/program/program-egraphs-2025)).
-- **EGRAPHS 2026** (Boulder, 15 June 2026): 15 talks, including CERES (memory scaling), AC-aware saturation, Knuth-Bendix completion of rule sets, answer-set programming for extraction, relational e-matching in an SMT solver, predicate e-graphs, joint [[Instruction Scheduling|instruction scheduling]] and rewriting, and "Stochastic Search vs. EqSat" ([workshop page](https://pldi26.sigplan.org/home/egraphs-2026)).
+- **EGRAPHS 2026** (Boulder, 15 June 2026): 15 talks, including CERES (memory scaling), AC-aware saturation, [[Superposition and Saturation Theorem Proving#Critical Pairs and Knuth-Bendix Completion|Knuth-Bendix completion]] of rule sets, answer-set programming for extraction, relational e-matching in an SMT solver, predicate e-graphs, joint [[Instruction Scheduling|instruction scheduling]] and rewriting, and "Stochastic Search vs. EqSat" ([workshop page](https://pldi26.sigplan.org/home/egraphs-2026)).
 - **Optimism in Equality Saturation** (PLDI 2026): an optimistic e-class analysis for loops in SSA form, sound on well-formed cycles, that alternates with saturation and fully optimizes examples that GCC, Clang and pessimistic analyses can't; typically about three fixpoint iterations ([Arbore, Cheung & Willsey, 2026](https://arxiv.org/pdf/2511.20782)).
 - **AC in equality saturation** (Saarland, 2026): multiset e-nodes plus AC congruence closure; preliminary, still exponential in the worst case ([Rosin et al.](https://arxiv.org/pdf/2610.01198)).
 
@@ -448,6 +448,7 @@ Open problems as of late 2026:
 ---
 *The vault notes nearest to E-Graphs and Equality Saturation: the ideas it builds on and the ones that build on it.*
 
+- [[Superposition and Saturation Theorem Proving]] — Rewriting that orients each equation and keeps only the smaller side; Knuth-Bendix completion and critical pairs.
 - [[Classic Optimizations]] — The destructive passes and the phase-ordering problem equality saturation sidesteps.
 - [[Compiler Pipeline]] — Pass managers and why their order is hand-tuned.
 - [[Intermediate Representations]] — Sea of nodes, PEGs and the IR shape behind Cranelift's aegraph.

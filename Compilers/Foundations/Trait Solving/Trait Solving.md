@@ -36,7 +36,7 @@ sources:
   - https://github.com/swiftlang/swift/blob/main/docs/Generics/chapters/conformances.tex
   - https://forums.swift.org/t/the-requirement-machine-a-new-generics-implementation-based-on-term-rewriting/55601
 created: 2026-12-11
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -412,7 +412,7 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 - **Global conformance lookup.** Every nominal type has a *conformance lookup table* holding conformances declared on it, its extensions and (for classes) its superclasses. Asking whether `Array<Int>` conforms to `P` finds the normal conformance of `Array` and applies `Array<Int>`'s substitutions to it. For a type parameter, lookup forms an *abstract conformance* whose validity the generic signature must establish.
 - **Conditional conformances** (`extension Array: Equatable where Element: Equatable`) are found by lookup but their conditional requirements are checked separately, the Swift version of Rust's nested goals.
 - **Uniqueness is assumed, not always guaranteed.** Coherence holds only with at most one conformance per type-protocol pair. Retroactive conformances (a type and protocol both from other modules) can create overlapping conformances, after which "The compiler will pick the first one it finds, but this may not be consistent between invocations". Swift 6 warns about them unless marked `@retroactive`. Library evolution plus subclassing can still produce overlap at run time, and the book says fixing that "would be a major undertaking". Runtime checks like `x as? P` search conformance records in the binary ([[Runtime Type Metadata and Reflection]], [[Swift Witness Tables and Resilience]]).
-- **Generic signatures by term rewriting.** Questions like "does `T.Element` conform to `Hashable`?" or "are `T.Index` and `U.Index` the same type?" under a set of requirements are answered by the Requirement Machine, which encodes requirements as a string rewriting system and completes it with Knuth-Bendix. Pestov: completion "is a semi-decision procedure that either terminates with a correct solution or runs forever", so it runs under limits and rejects signatures that exceed them; "A valid Swift compiler *cannot* claim to accept all 'syntactically valid' generic signatures" ([Swift Forums](https://forums.swift.org/t/the-requirement-machine-a-new-generics-implementation-based-on-term-rewriting/55601)).
+- **Generic signatures by term rewriting.** Questions like "does `T.Element` conform to `Hashable`?" or "are `T.Index` and `U.Index` the same type?" under a set of requirements are answered by the Requirement Machine, which encodes requirements as a string rewriting system and completes it with [[Superposition and Saturation Theorem Proving#Critical Pairs and Knuth-Bendix Completion|Knuth-Bendix]]. Pestov: completion "is a semi-decision procedure that either terminates with a correct solution or runs forever", so it runs under limits and rejects signatures that exceed them; "A valid Swift compiler *cannot* claim to accept all 'syntactically valid' generic signatures" ([Swift Forums](https://forums.swift.org/t/the-requirement-machine-a-new-generics-implementation-based-on-term-rewriting/55601)).
 - **Associated type inference is NP-hard.** The book encodes 3SAT as a protocol conformance whose valid type-witness assignments are satisfying assignments, so inferring associated types can solve SAT.
 
 ---
@@ -486,6 +486,7 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 
 *Where trait solving's answers are consumed, and the neighbouring problems that share its machinery.*
 
+- [[Superposition and Saturation Theorem Proving]]: critical pairs and completion worked through on a small example, the algorithm behind Swift's Requirement Machine.
 - [[Type Systems and Inference]]: inference in general, and the new solver's timeline and performance numbers.
 - [[Bidirectional Type Checking]]: rustc's expectations, and how pending `Fn` obligations give closures their parameter types.
 - [[Naming Opaque Types]]: TAIT and ATPIT, the main features unblocked by the new solver's opaque-type handling.
