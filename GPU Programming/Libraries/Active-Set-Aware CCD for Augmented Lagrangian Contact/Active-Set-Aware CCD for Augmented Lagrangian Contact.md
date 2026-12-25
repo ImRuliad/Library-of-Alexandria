@@ -357,6 +357,7 @@ Read this as a check of the logic and a rough guide to the skin, not as a perfor
 - [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Direction-aware versions of those limits.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reuse between steps in rigid-body engines.
 - [[Sweep and Prune Broad Phases on GPUs]] — The sort-based alternative to a BVH.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — The tree walk that each detection runs.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how these trees are built and refit.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — The barrier solver benchmarked in the same paper.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Multipliers and warm starts for rigid contact.

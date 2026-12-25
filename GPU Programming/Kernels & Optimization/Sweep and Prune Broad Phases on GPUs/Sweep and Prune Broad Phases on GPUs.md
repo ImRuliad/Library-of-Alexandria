@@ -400,6 +400,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 *The collision notes use this broad phase; the kernel notes cover the sort, scan and load-balanced search it is built from.*
 
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — STQ, the round-based SAP, in full.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — The tree-based way to find the same overlaps.
 - [[Per-World Sweep Directions for Batched Simulators]] — Choosing the sweep direction per world: PCA, histograms and costs.
 - [[Batched Continuous Collision Detection on GPUs]] — Swept boxes that feed a broad phase.
 - [[Speculative Contacts and Contact Margins on GPUs]] — Why broad-phase boxes are inflated by margin and gap.

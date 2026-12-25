@@ -44,7 +44,7 @@ sources:
   - https://docs.nvidia.com/cuda/archive/13.0.0/cuda-toolkit-release-notes/index.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -364,6 +364,7 @@ Open problems:
 - [[GPU Memory Hierarchy]] — The latencies being hidden.
 - [[CUDA Programming Model]] — Blocks, grids and clusters, the units occupancy counts.
 - [[Shared Memory and Bank Conflicts]] — Shared memory as an occupancy limit.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — Shrinking per-thread state from a stack to one integer.
 - [[Memory Coalescing]] — Making each load in flight count.
 - [[Roofline Model and Arithmetic Intensity]] — When latency hiding is enough to reach the roof.
 - [[Warp Divergence and Warp-Level Primitives]] — Warps that are resident but doing half the work.

@@ -99,7 +99,7 @@ This difference decides everything later. EE needs a rule for which side reports
 
 **Leaf rank.** GPU trees usually sort primitives along a Morton (Z-order) curve, so each leaf has a position in that order, its *rank* ([[Sorting and Hashing on GPUs]]). Every internal node covers a contiguous range of ranks. That makes "all leaves below this node come before me" a single comparison.
 
-**Escape link.** A stackless tree stores in each node the next node to visit once its subtree is finished or rejected, also called a rope. A walk needs only its current node, so it fits in a register ([[Recursive and Adaptive Algorithms on GPUs]]).
+**Escape link.** A stackless tree stores in each node the next node to visit once its subtree is finished or rejected, also called a rope. A walk needs only its current node, so it fits in a register ([[Escape Links and Ropes - Stackless Tree Layouts]]).
 
 ### The Contact Table Is a Graph
 
@@ -145,7 +145,7 @@ Finding a minimum vertex cover is NP-hard in general ([Wikipedia](https://en.wik
 - **2009, connectivity-based culling.** Tang, Curtis, Yoon and Manocha add "orphan sets", which "eliminate almost all redundant elementary tests between adjacent triangles", and normal cones that rule out self-collision for whole smooth patches ([project page](https://gamma.cs.unc.edu/CBC)).
 - **2009, sharing work inside a warp.** Aila and Laine study ray traversal on GPUs and describe two ideas used below: postponing leaf tests so that lanes stay together, and work queues that refill idle lanes. The queues gave "almost perfect SIMD utilization" in simulation but cost too much on the hardware of the day ([HPG 2009](https://research.nvidia.com/sites/default/files/pubs/2009-08_Understanding-the-Efficiency/aila2009hpg_paper.pdf)).
 - **2012, the order rule.** Karras's blog series requires "that A must appear before B in the tree" and stores the rightmost reachable leaf to skip nodes early ([Part II](https://developer.nvidia.com/blog/thinking-parallel-part-ii-tree-traversal-gpu/)).
-- **2024, half traversal from the leaf.** ArborX starts query $i$ at its own leaf and follows ropes forward, so "only pairs (i,j) with i < j will be found" ([ArborX paper](https://arxiv.org/html/2409.10743v1)).
+- **2023 to 2024, half traversal from the leaf.** ArborX added half neighbor lists in version 1.4 (May 2023, [changelog](https://raw.githubusercontent.com/arborx/ArborX/master/CHANGELOG.md)) and described the method in 2024. It starts query $i$ at its own leaf and follows ropes forward, so "only pairs (i,j) with i < j will be found" ([ArborX paper](https://arxiv.org/html/2409.10743v1)).
 - **Nov 2026, contact covers in libuipc.** Part 2 of its CUDA optimization series trims collision detection in the Newton loop. Its [backend guide](https://raw.githubusercontent.com/spiriMirror/libuipc/main/agent_docs/05-cuda-backend.md) documents the vertex cover and the warp-owned queries described below.
 
 ## ***How It Works***
@@ -193,7 +193,7 @@ while (st != -1) {
 
 **It does not halve the time.** Every query still descends from the root, and nodes near the root cover ranks on both sides. In the test below the rule removed 33% of node visits when everything may collide with everything, and as little as 14% when most contacts are disabled. Karras measured 42% less time ($1 - 0.25/0.43$).
 
-**ArborX's variant** starts at the query's own leaf and only moves forward, which skips the descent. It needs ropes. The paper lists it among its most significant improvements but gives no separate speedup ([ArborX paper](https://arxiv.org/html/2409.10743v1)).
+**ArborX's variant** starts at the query's own leaf and only moves forward, which skips the descent. It needs ropes. The paper lists it among its most significant improvements but gives no separate speedup ([ArborX paper](https://arxiv.org/html/2409.10743v1)). In a CPU count it cut node visits by a further 28% to 61% against the order rule, at the price of emptier warps ([[Escape Links and Ropes - Stackless Tree Layouts]]).
 
 **When both halves are wanted.** Offset Geometric Contact detects each edge-edge contact "exactly twice: one from each side" on purpose. Each edge's thread then writes only its own minimum distance and its own list, with no atomics ([paper](https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf); [[Per-Vertex Displacement Bounds Instead of Global CCD]]). Halving the search would mean scattering results to the other side.
 
@@ -381,7 +381,8 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Ray-Tracing-Core Collision Detection]] — The same walks in fixed-function hardware.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees, ranks and escape links are built.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: detection buffers and tree upkeep for thin shells.
-- [[Recursive and Adaptive Algorithms on GPUs]] — Stackless and explicit-stack walks.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — How escape links are built, what they cost, and when a stack is better.
+- [[Recursive and Adaptive Algorithms on GPUs]] — Explicit-stack walks and other ways to run recursion.
 - [[Warp Divergence and Warp-Level Primitives]] — Votes, ballots and why lanes idle.
 - [[Work Stealing and Dynamic Load Balancing]] — The same idea across blocks.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Refilling lanes with new problems.

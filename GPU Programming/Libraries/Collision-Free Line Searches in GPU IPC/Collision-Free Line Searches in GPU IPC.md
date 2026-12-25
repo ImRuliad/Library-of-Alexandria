@@ -150,7 +150,7 @@ The authors report the culling "effectively reduces CCD cost by two-orders of ma
 - **2023 to 2024, GIPC and StiffGIPC.** GIPC (RTX 4090) "adopt[s] additive CCD (ACCD)", calls `updateBVHs()` inside each Newton iteration and sets $\alpha \leftarrow \min(1, \text{maxFeasibleStepSize})$ ([arXiv 2308.09400](https://arxiv.org/pdf/2308.09400)). StiffGIPC extends it to stiff affine-deformable bodies ([arXiv 2411.06224](https://arxiv.org/html/2411.06224v4)).
 - **Aug 2025, OGC.** Offset Geometric Contact drops CCD from the solve: each vertex gets a conservative displacement bound $b_v = \gamma_p \min(d_{\min,v}, d^E_{\min,v}, d^T_{\min,v})$ with $\gamma_p = 0.45$, and a vertex that would pass it is truncated back onto it; detection reruns only once 1% of vertices hit their bounds ([OGC, ACM TOG 44(4)](https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf)).
 - **Dec 2025, barrier-free IPC.** Zheng, Luo and Li name TOI locking ([[TOI Locking and Barrier-Free Penetration-Free Solvers]]), replace the barrier with an augmented Lagrangian, and advance a separate intersection-free state by CCD; they report GIPC spending 154.66 s per time step in line search on one scene "as the BVH is reconstructed in every backtracking iteration" ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
-- **2026, AGIPC and B-IPC.** AGIPC (SIGGRAPH 2026) uses "a stack-less BVH traversal, in contrast to the stack-based approach in StiffGIPC" ([arXiv 2605.04773](https://arxiv.org/pdf/2605.04773)). B-IPC (Nov 2026) batches IPC across robot environments and computes "the CCD step bound as the minimum over environment e's own pairs" ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802)).
+- **2026, AGIPC and B-IPC.** AGIPC (SIGGRAPH 2026) uses "a stack-less BVH traversal, in contrast to the stack-based approach in StiffGIPC" ([arXiv 2605.04773](https://arxiv.org/pdf/2605.04773); [[Escape Links and Ropes - Stackless Tree Layouts]]). B-IPC (Nov 2026) batches IPC across robot environments and computes "the CCD step bound as the minimum over environment e's own pairs" ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802)).
 
 ## ***How It Works***
 ---
@@ -340,6 +340,7 @@ Open problems:
 - [[Bracketed TOI Root Finders on GPUs]] — Root finders inside each TOI query.
 - [[Certified Floating-Point Decisions on GPUs]] — Error bounds for safe floating-point tests.
 - [[Sweep and Prune Broad Phases on GPUs]] — The sort-based alternative to a BVH broad phase.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — How stackless BVH walks work and when they pay.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reusing broad-phase work across steps.
 - [[Ray-Tracing-Core Collision Detection]] — RT cores as a broad phase for CCD.
 - [[Parallel Reduction and Scan]] — The warp and block minimum behind the global step.

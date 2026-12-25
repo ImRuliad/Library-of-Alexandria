@@ -264,6 +264,8 @@ Autoropes is this same transformation done by a compiler, with the extra rule th
 
 The trade is **work expansion**: each lane visits nodes it alone would have skipped. On sorted inputs it is small (autoropes measured an average of 1.33 for sorted Barnes-Hut on Plummer), on unsorted ones it can explode (1,479 for unsorted k-nearest-neighbour on one input) ([SC13](https://engineering.purdue.edu/~milind/docs/sc13.pdf)). Sorting the queries is therefore part of the algorithm, not an optimisation ([[Sorting and Hashing on GPUs]]).
 
+**No stack at all.** If every query visits children in the same fixed order, the next node after a subtree can be stored in the tree itself, as a rope or escape link. The walk then carries one integer. This suits overlap queries; nearest and first-hit queries still want a stack, because they gain from visiting the near child first ([[Escape Links and Ropes - Stackless Tree Layouts]]).
+
 ### Level-Synchronous Breadth-First - Flag, Scan, Split
 
 For one big recursion, process a whole level at a time:
@@ -472,3 +474,4 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Tail Recursion Modulo Cons]] — The compiler view of turning recursion into loops (Compilers area).
 - [[Batched Adaptive ODE Solvers on GPUs]] — Adaptive step-size loops per instance, and why regrouping unfinished instances is still open.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Stackless walks that skip the duplicate half and split across a warp's lanes.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — Storing the next node in the tree instead of a stack.

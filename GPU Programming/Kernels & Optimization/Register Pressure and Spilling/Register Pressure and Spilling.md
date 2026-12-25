@@ -35,7 +35,7 @@ sources:
   - https://arxiv.org/html/2511.08083v1
   - https://forums.developer.nvidia.com/t/nvcc-13-2-spilling-many-registers-for-cc-120/364169
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -374,6 +374,7 @@ Open problems:
 *The notes this one builds on or feeds into, each with what it adds.*
 
 - [[Occupancy and Latency Hiding]] — The full occupancy formula; registers are usually the binding limit.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — Avoiding a per-thread stack array in local memory.
 - [[GPU Memory Hierarchy]] — Where registers, local memory, L1, L2 and HBM sit, and their latencies.
 - [[PTX and SASS]] — Virtual PTX registers, ptxas allocation, and reading `STL`/`LDL` in SASS.
 - [[Register Allocation]] — The compiler theory (graph colouring, live ranges, spilling) behind ptxas.

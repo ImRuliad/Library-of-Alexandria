@@ -51,7 +51,7 @@ sources:
   - https://github.com/nvidia/cccl
   - https://insidehpc.com/2022/03/omnisci-rebrands-as-heavy-ai/
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -472,6 +472,7 @@ Open problems:
 - [[Warp Divergence and Warp-Level Primitives]] — Ballot and shuffle drive local ranking and cooperative probing.
 - [[Cooperative Groups]] — Thread-block tiles are how cuCollections sizes its probing groups.
 - [[Memory Coalescing]] — Why radix scatter and hash probes are the hard access patterns.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — Trees over Morton-sorted objects, where sorted order also sets the links.
 - [[Shared Memory and Bank Conflicts]] — Per-block histograms, local sorts and block-local hash sets live there.
 - [[Roofline Model and Arithmetic Intensity]] — Both workloads are bandwidth-bound; traffic counts predict speed.
 - [[Sparse Linear Algebra on GPUs]] — Merge-path load balancing and segmented sorts.

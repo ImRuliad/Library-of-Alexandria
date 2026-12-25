@@ -307,7 +307,7 @@ The broad phase alone "peaks at 10 times faster", is "3.76× faster on average" 
 | Choice | Gains | Costs |
 |---|---|---|
 | STQ broad phase | Uniform work per round, queue size known ahead | Re-sorts every call; no reuse across Newton iterations, unlike a BVH front cache |
-| BVH broad phase (GIPC, AGIPC) | Refit and front caching across iterations | Uneven traversal per query; stack or stack-less tricks needed |
+| BVH broad phase (GIPC, AGIPC) | Refit and front caching across iterations | Uneven traversal per query; stack or [[Escape Links and Ropes - Stackless Tree Layouts\|stack-less]] tricks needed |
 | Tight Inclusion narrow phase | Never misses; tunable false positives | Double precision; 252 bytes per live interval |
 | ACCD narrow phase | Simple, fast, little memory | Misses reported on the benchmark (floating-point rounding, per the authors' guess) |
 | Overflow by restart | Simple and safe | Lost work on a bad step; latency spikes |
@@ -344,6 +344,7 @@ Open problems:
 - [[Speculative Contacts and Contact Margins on GPUs]] — The rigid-body alternative to sweeps.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Queues that keep lanes busy when task costs vary.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Turning recursion into breadth-first levels.
+- [[Escape Links and Ropes - Stackless Tree Layouts]] — Walking a BVH broad phase without a stack.
 - [[Work Stealing and Dynamic Load Balancing]] — Another fix for uneven per-thread work.
 - [[CUDA Memory Model and Atomics]] — `atomicAdd` appends and atomic minimums.
 - [[Warp Divergence and Warp-Level Primitives]] — Why a thread per query wastes lanes.
