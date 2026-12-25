@@ -357,3 +357,4 @@ Open problems:
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the LBVHs these solvers refit.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate: per-vertex limits instead of one CCD step.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: OGC bounds and BVH refit for thin shells.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each candidate pair once, from the cheaper side.

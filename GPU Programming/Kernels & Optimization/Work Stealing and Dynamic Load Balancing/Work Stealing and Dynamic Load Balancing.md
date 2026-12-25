@@ -36,7 +36,7 @@ sources:
   - https://dblp1.uni-trier.de/rec/journals/jacm/BlumofeL99.html
   - https://www.wikipedia.org/wiki/LPT_algorithm
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -464,3 +464,4 @@ The pattern across all four: dynamic queues pay off when task times are data-dep
 - [[Segmented Reductions and Sorts on GPUs]] — Binning and merge path applied to segmented reductions and sorts.
 - [[Merge Path Partitioning]] — Merge path and load-balancing search, the static schedule in depth.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Atomic counters, lane refill, proxy-ordered LPT and relaunch-on-unfinished for piles of independent problems.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — Work sharing inside a single warp.

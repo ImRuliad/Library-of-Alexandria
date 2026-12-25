@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/pdf/2611.39501
   - https://arxiv.org/html/2309.11488v2
 created: 2026-12-09
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -433,3 +433,4 @@ Open problems:
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Using colors as rounds for race-free, bitwise-reproducible scatter-adds, and the hub floor on round count.
 - [[Lane-Capped Coloring and Round Packing]] — Balanced, equitable and size-capped colorings for warp rounds and global colors.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — Vertex-colored Gauss-Seidel in VBD and Newton, and recoloring for contacts.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — Weighted vertex cover, the complement of an independent set, used to choose collision queries.

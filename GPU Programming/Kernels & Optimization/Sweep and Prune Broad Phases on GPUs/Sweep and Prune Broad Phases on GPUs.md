@@ -45,7 +45,7 @@ sources:
   - https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_driver.c
   - https://github.com/newton-physics/newton/blob/main/newton/_src/geometry/broad_phase_sap.py
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -417,3 +417,4 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 - [[Warp Divergence and Warp-Level Primitives]] — Why uneven walks are slow.
 - [[CUDA Memory Model and Atomics]] — Atomic append of pairs.
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical pair order.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — How tree queries avoid reporting a pair twice.

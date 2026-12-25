@@ -37,7 +37,7 @@ sources:
   - https://www.nvidia.com/en-eu/data-center/l40s.md
   - https://gpuopen.com/hiprt/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -376,3 +376,4 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Megakernels]] — OptiX's own history as a megakernel.
 - [[Blackwell Architecture]] — The generation that adds hardware swept spheres.
 - [[CUDA Memory Model and Atomics]] — Recording pairs and accumulating forces from many rays.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — The software versions of the duplicate rule and of sharing a walk between lanes.

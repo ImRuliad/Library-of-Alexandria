@@ -333,3 +333,4 @@ Open problems:
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The other route around a global step.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — The same distance argument used to keep old candidates valid.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A barrier solver that keeps the global step but stops after covering 25% of it.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — When finding a pair from one side is enough, and why this method wants both.

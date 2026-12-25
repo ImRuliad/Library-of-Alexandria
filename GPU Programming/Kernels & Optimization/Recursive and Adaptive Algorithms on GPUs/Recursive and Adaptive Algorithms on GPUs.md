@@ -38,7 +38,7 @@ sources:
   - https://forums.developer.nvidia.com/t/maximum-stack-size/286444
   - https://docs.nvidia.com/cuda/archive/11.8.0/cuda-runtime-api/group__CUDART__DEVICE.html
 created: 2026-12-10
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -471,3 +471,4 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Register Sorting Networks and Small Sorts]] — The small network sorts that finish quicksort partitions today.
 - [[Tail Recursion Modulo Cons]] — The compiler view of turning recursion into loops (Compilers area).
 - [[Batched Adaptive ODE Solvers on GPUs]] — Adaptive step-size loops per instance, and why regrouping unfinished instances is still open.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — Stackless walks that skip the duplicate half and split across a warp's lanes.

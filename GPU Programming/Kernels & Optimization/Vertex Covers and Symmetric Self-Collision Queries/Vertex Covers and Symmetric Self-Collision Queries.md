@@ -64,7 +64,7 @@ updated: 2026-12-25
 
 - **Two kinds of waste.** When a mesh is tested against itself, each pair is found from both ends. And primitives that may only touch a few other things still walk the whole tree.
 - **Fix one, the order rule.** Give every primitive a rank and accept a pair only from its lower rank. Storing the highest rank below each tree node lets a query skip whole subtrees. In Karras's demo this cut traversal from 0.43 ms to 0.25 ms ([NVIDIA blog](https://developer.nvidia.com/blog/thinking-parallel-part-ii-tree-traversal-gpu/)).
-- **Fix two, the cover.** Contact settings say which groups may touch. Pick a set $S$ of groups so that every allowed pair has a member in $S$, weighted by primitive count, and let only $S$ ask. A static body under a garment then never queries its own edges.
+- **Fix two, the cover.** Contact settings say which groups may touch. Pick a set $S$ of groups so that every allowed pair has a member in $S$, weighted by primitive count, and let only $S$ ask. The edges of a body under a garment then never ask at all.
 - **They conflict.** A cover query must search the full tree, so it loses the order rule's skipping. The cover pays only when $S$ is small. libuipc uses it when $S$ holds under 60% of the primitives ([source](https://raw.githubusercontent.com/spiriMirror/libuipc/main/src/backends/cuda/collision_detection/filters/info_stackless_bvh_simplex_trajectory_filter.cu)); this note's test puts the break-even in node visits near 50%.
 - **Fewer queries need a different kernel.** With one query per lane, a short query list leaves most of the GPU idle. libuipc spreads each query over a warp by passing subtrees between lanes.
 - **No separate timing exists.** libuipc published only whole-frame speedups, for a change that also contained other savings.
@@ -293,7 +293,7 @@ libuipc publishes no counts for these pieces, so this note measured node visits 
 |---|---|---|---|---|---|
 | Garment on body (326,460) | 26% | 24.8M | 17.2M | 11.4M | **10.3M** |
 | Fine garment, coarse body (326,460) | 74% | 47.5M | **29.7M** | 40.8M | 32.1M |
-| Arm and 8 touching objects (129,060) | 18% | 3.7M | 2.9M | 1.8M | **1.2M** |
+| Arm and 8 touching objects (129,060) | 18% | 3.8M | 2.9M | 1.8M | **1.2M** |
 
 To find the break-even, a pile of 200 spheres was split into a group that touches everything (the cover) and a group that only touches the first:
 
@@ -346,7 +346,7 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 | Cover, two trees | Keeps the skip | A second tree to build and refit |
 | Shared walks | Busy lanes, short warps | Shared memory, votes, bigger kernel |
 
-- **It depends on how the scene is set up.** If every object uses one contact element that may touch itself, $S$ is everything and nothing changes. Users gain by giving static or non-self-colliding objects their own element and disabling contact they do not need.
+- **It depends on how the scene is set up.** If every object uses one contact element that may touch itself, $S$ is everything and nothing changes. Users gain by giving static or non-self-colliding objects their own element and disabling contact they do not need. libuipc also has a per-body self-collision switch, but the cover reads only the contact table and the counts, so that switch alone does not shrink $S$ (this note's reading of the [source](https://raw.githubusercontent.com/spiriMirror/libuipc/main/src/backends/cuda/collision_detection/filters/info_stackless_bvh_simplex_trajectory_filter.cu)).
 - **The table must be symmetric.** Both the cover and the order rule assume "A may touch B" equals "B may touch A". libuipc checks this and falls back to its original queries with a warning.
 - **The weight is a proxy.** Primitive count ignores where things are. A small group in the middle of a crowd can cost more than a large one off to the side. Weighting by last iteration's visits is one possible refinement (this note's, untested).
 - **Groups are coarse.** The cover works on whole contact elements. Two distant parts of one garment count as one self-colliding element. Finer splits run into the NP-hard side of the problem.

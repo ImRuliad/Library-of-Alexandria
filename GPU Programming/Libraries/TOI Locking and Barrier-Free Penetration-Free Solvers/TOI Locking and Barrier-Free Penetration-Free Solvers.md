@@ -367,3 +367,4 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 - [[Keeping Solver Control Decisions in One CUDA Graph]] — Keeping the $\alpha$ and $\beta$ decisions on the device.
 - [[Masked and Early-Exit Batched Solvers]] — Per-environment stopping when many scenes share a launch.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — The local-solver family that uses per-vertex bounds instead.
+- [[Vertex Covers and Symmetric Self-Collision Queries]] — Cutting the cost of the BVH queries that dominate CCD here.
