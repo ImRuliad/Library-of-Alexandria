@@ -331,4 +331,5 @@ Open problems:
 - [[Warp-Friendly Projection onto Small Polytopes]] — Projecting a move onto a vertex's polytope of planes on a GPU.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH queries and collision buffers behind the bounds.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The other route around a global step.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — The same distance argument used to keep old candidates valid.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A barrier solver that keeps the global step but stops after covering 25% of it.

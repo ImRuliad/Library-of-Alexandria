@@ -353,4 +353,5 @@ Open problems:
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres and RT-core CCD for robots.
 - [[Sweep and Prune Broad Phases on GPUs]] — Axis choice, count-scan-expand sweeps, subdivision and incremental re-sorts.
 - [[Collision-Free Line Searches in GPU IPC]] — How the per-pair TOI becomes IPC's global step bound, and what it costs.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Sharing and reusing candidate lists between solver iterations.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A single-precision solver that relies on ACCD, and its author's warning about rounding at tight gaps.

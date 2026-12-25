@@ -38,7 +38,7 @@ sources:
   - https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/cohen95.pdf
   - https://mathweb.ucsd.edu/~sbuss/ResearchWeb/EnhancedSweepPrune/SAP_paper_online.pdf
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -440,6 +440,7 @@ xychart-beta
 - [[Speculative Contacts and Contact Margins on GPUs]] — Margins that widen broad-phase boxes, the same slack that stops flicker.
 - [[Batched Continuous Collision Detection on GPUs]] — Swept boxes, where large motion makes crossings expensive.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Another SAP variant (STQ) that re-sorts every call.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Reuse between solver iterations with a skin instead of found and lost lists.
 - [[Sorting and Hashing on GPUs]] — Radix sort under the pipeline, and GPU hash tables for pair sets.
 - [[Segmented Reductions and Sorts on GPUs]] — IDs in the high bits of sort keys.
 - [[Merge Path Partitioning]] — Load-balanced search over prefix sums, and merging two sorted lists.

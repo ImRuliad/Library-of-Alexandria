@@ -184,7 +184,7 @@ flowchart TD
 ```
 
 - **The subproblem has no CCD.** Its line search backtracks on the augmented energy $L$ until a full step is accepted; for linear elasticity that is one Newton step. This reading follows the paper's Algorithm 2; the paper does not spell out that no TOI check runs there, but the iterate is allowed to penetrate, so none is needed.
-- **CCD runs twice per outer iteration**, both times on a straight segment from the safe state: once in `UpdateActiveSet` and once in `MaxStepSize`.
+- **CCD is called twice per outer iteration**, both times on a straight segment from the safe state: once in `UpdateActiveSet` and once in `MaxStepSize`. That is how the paper's pseudocode reads. libuipc's AL loop runs one detection and uses its results for both ([[Active-Set-Aware CCD for Augmented Lagrangian Contact]]).
 - **The returned state is the safe one.** The penetrating iterate never leaves the solver.
 
 ### Linearized Constraints and Their Update
@@ -262,7 +262,7 @@ Table 1 of the paper (seconds per time step), with per-iteration costs computed 
 | Fig. 4 animal well | Barrier-free | 19.23 | 0.534 | 0.446 | 1.300 | 0.028 | 0.023 |
 | | GIPC (residual stop) | 224.75 | 69.74 | 9.50 | 115.31 | 0.310 | 0.042 |
 
-Read across: PCG per iteration falls 11x to 24x because the Hessian no longer carries barrier stiffness, and Newton iterations fall 12x to 16x against GIPC's residual stop (3.5x to 10.4x against GIPC with the TOI stop: 137.42, 167.06 and 68.06 iterations). CCD per iteration does not fall, and on two scenes it rises, since it now runs twice per iteration. So its share of the time jumps:
+Read across: PCG per iteration falls 11x to 24x because the Hessian no longer carries barrier stiffness, and Newton iterations fall 12x to 16x against GIPC's residual stop (3.5x to 10.4x against GIPC with the TOI stop: 137.42, 167.06 and 68.06 iterations). CCD per iteration does not fall, and on two scenes it rises; the algorithm now calls it twice per iteration. So its share of the time jumps:
 
 ```mermaid
 xychart-beta
@@ -272,7 +272,7 @@ xychart-beta
     bar [6.4, 58.2, 5.1, 76.0, 8.2, 34.3]
 ```
 
-The paper says the same in words: in collision-intensive scenes "the cost of CCD surpasses the linear solver and becomes the dominating factor", 2.69x the PCG time on a stacked-cloth test, and its BVH queries "do not use active-set information", so they repeat work ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)). Its own line search costs 0.134 s per step on the Fig. 1 scene against GIPC's 154.66 s.
+The paper says the same in words: in collision-intensive scenes "the cost of CCD surpasses the linear solver and becomes the dominating factor", 2.69x the PCG time on a stacked-cloth test, and its BVH queries "currently do not exploit information from the active constraint set" ([v3](https://arxiv.org/pdf/2512.12151v3)). How that information could be used safely is the subject of [[Active-Set-Aware CCD for Augmented Lagrangian Contact]]. Its own line search costs 0.134 s per step on the Fig. 1 scene against GIPC's 154.66 s.
 
 This is Amdahl's law applied to a solver: once PCG and iteration count shrink, the part that did not shrink sets the time.
 
@@ -326,7 +326,7 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 | Earliest pair per vertex | Many contacts per iteration | Atomic per-vertex minimum plus a compaction pass |
 
 - **Guarantees depend on parameters.** Robustness rests on a large enough $\mu$ and a small enough $\delta$; the adaptive fallback exists but never fired in the paper's tests ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
-- **CCD that ignores the active set.** The paper's BVH queries "do not use active-set information"; reusing the previous iteration's candidates, or querying only near active constraints, is open. The refit-versus-rebuild question is in [[Collision-Free Line Searches in GPU IPC]] and [[Incremental GPU Broad Phases with Found and Lost Pairs]].
+- **CCD that ignores the active set.** The paper's BVH queries "currently do not exploit information from the active constraint set". [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] covers what can be reused safely, and why querying only near active constraints is not enough. The refit-versus-rebuild question is in [[Collision-Free Line Searches in GPU IPC]] and [[Incremental GPU Broad Phases with Found and Lost Pairs]].
 - **Cloth.** Supported but "not fully optimized"; co-dimensional filtering is left as future work.
 - **Nonlinear elasticity.** Finite termination and first-order accuracy are shown for linear elasticity; for nonlinear materials the authors rely on experiments.
 - **Combining routes.** Whether per-vertex displacement bounds could replace the global $\alpha$ in the safe-path blend, giving each vertex its own step, is not in the papers read here (this note's observation).
@@ -355,7 +355,8 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 - [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Direction-aware per-vertex regions.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — The single-precision barrier solver this method is benchmarked against.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact for rigid bodies (AVBD).
-- [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The narrow phase that becomes the main cost.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — How to cut the CCD cost that dominates here.
+- [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The narrow phase run on each candidate.
 - [[Batched Continuous Collision Detection on GPUs]] — Conservative advancement and the wider CCD landscape.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reusing broad-phase work across iterations.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the LBVHs these solvers build and refit.

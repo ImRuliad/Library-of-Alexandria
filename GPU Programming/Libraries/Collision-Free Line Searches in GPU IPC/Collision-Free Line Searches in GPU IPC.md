@@ -29,6 +29,7 @@ sources:
   - https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf
   - https://spirimirror.github.io/libuipc-doc/specification/scene_config/
   - https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/
+  - https://github.com/spiriMirror/libuipc/pull/513
 created: 2026-12-19
 updated: 2026-12-25
 ---
@@ -253,6 +254,7 @@ Between Newton iterations the mesh moves a little, so rebuilding the BVH from sc
 - **Refit.** Keep the tree topology and recompute boxes bottom-up from the new swept boxes. Wang et al. call refitting "the optimal operation for BVH maintenance as long as the BVH retains its culling efficiency", and rebuild or restructure only subtrees their quality metric flags ([Eurographics 2018](https://min-tang.github.io/BVH-OR/files/eg2018.pdf)).
 - **Front tracking.** Store the BVTT front (the node pairs where the last traversal stopped) and update it by "sprouting" to children or "pruning" to a common parent, instead of traversing from the root. The catch is memory: about 900 MB for 524,288 primitives at their front-size limit ([Eurographics 2018](https://min-tang.github.io/BVH-OR/files/eg2018.pdf)).
 - **What GPU IPC papers say.** GIPC cites front tracking as an attraction of BVHs but does not say its own `updateBVHs()` refits rather than rebuilds ([arXiv 2308.09400](https://arxiv.org/pdf/2308.09400)); Zheng et al. report that GIPC reconstructs the BVH "in every backtracking iteration" ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)); AGIPC does not say ([arXiv 2605.04773](https://arxiv.org/pdf/2605.04773)). In B-IPC, link BVHs share structure through a template and are refit per environment ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802)).
+- **What libuipc ships (Nov 2026).** Its IPC mode keeps candidates across Newton iterations while all motion since the last detection stays inside a skin of a quarter of the smallest $\hat d$, and refits its BVH, rebuilding on every eighth request ([PR 513](https://github.com/spiriMirror/libuipc/pull/513)). The rule and its augmented Lagrangian counterpart are worked out in [[Active-Set-Aware CCD for Augmented Lagrangian Contact]].
 
 The discrete contact query at each backtracking trial needs boxes at the trial point, not the swept ones, so a solver that rebuilds for it pays a full build per halving. Refitting a tree built once per iteration over the swept boxes, which already contain every trial point, avoids that (this note's suggestion, not benchmarked here). See [[Incremental GPU Broad Phases with Found and Lost Pairs]] for the same reuse question in rigid-body broad phases.
 
@@ -350,6 +352,7 @@ Open problems:
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A bounded barrier with per-contact stiffness, and a line search checked 25% past the target.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact, as in barrier-free IPC.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Barrier-free IPC: the solver that removes TOI locking and makes CCD the main cost.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Reusing candidates and known contacts between iterations.
 - [[Speculative Contacts and Contact Margins on GPUs]] — The rigid-body alternative to stopping at CCD.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the LBVHs these solvers refit.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate: per-vertex limits instead of one CCD step.

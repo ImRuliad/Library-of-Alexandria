@@ -336,6 +336,7 @@ The key row is the second. The dynamic stiffness bounds the curvature *for a giv
 *The solvers it competes with, and the GPU pieces it is made from.*
 
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The augmented Lagrangian method that benchmarks against this one.
+- [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Cutting the CCD cost of that method.
 - [[Collision-Free Line Searches in GPU IPC]] — The log barrier and the CCD-filtered line search.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — Avoiding the global step altogether.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Stiffness ramps and multipliers for rigid bodies.
