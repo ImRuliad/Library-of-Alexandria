@@ -40,7 +40,7 @@ sources:
   - https://leodemoura.github.io/blog/2026/03/14/teaching-ai-proof-automation.html
   - https://www.usenix.org/system/files/osdi26_slides-he.pdf
   - https://repositum.tuwien.at/bitstream/20.500.12708/230475/1/Campos-2026-IsaAbduct%20A%20Multi-Strategy%20Abduction%20Pipeline%20for%20IsabelleHOL-vor.pdf
-  - https://arxiv.org/abs/2612.26284
+  - https://mabdula.github.io/papers/testing-the-verifier.pdf
 created: 2026-12-25
 updated: 2026-12-25
 ---
@@ -419,7 +419,7 @@ Proving a whole theorem in one shot is much harder than closing one step of some
 - **Language models plan, hammers finish.** On seL4's C-verification proofs, a fine-tuned 7B model with tree search proves 77.6% of benchmark theorems against 40.3% for Sledgehammer alone; Sledgehammer is called on the best leftover states after the model's budget runs out ([OSDI 2026](https://www.usenix.org/system/files/osdi26_slides-he.pdf); [[Formally Verified OS Components]]). In Rocq, QUARRY has a model split a theorem into sublemmas, ranks the splits by predicted difficulty for CoqHammer, and proves 55% of a 100-theorem CoqGym sample against 19% for CoqHammer alone; without CoqHammer it drops to 41% ([QUARRY, 2026](https://arxiv.org/pdf/2606.17981)). See [[Autoformalization]] and [[RL for Reasoning]] for the model side.
 - **When there is no proof, say what's missing.** IsaAbduct reuses Sledgehammer's filter, then asks cvc5 and E for an assumption that would make the goal provable. It suggested at least one for 240 of 300 test problems, and for 146 of them one that was provable from the context ([FMCAD 2026](https://repositum.tuwien.at/bitstream/20.500.12708/230475/1/Campos-2026-IsaAbduct%20A%20Multi-Strategy%20Abduction%20Pipeline%20for%20IsabelleHOL-vor.pdf)).
 - **Rocq.** CoqHammer 1.3.3 (July 2026) has packages for Rocq 9.1 and 9.2 ([versions](https://rocq-prover.org/p/coq-hammer/latest/versions)). It is maintained, but its selectors are still the k-nearest-neighbour and naive Bayes ones as far as its documentation says.
-- **The bridges themselves are being tested.** A December 2026 study fuzzed five of Isabelle's component boundaries, Sledgehammer's prover interface among them, and reported 26 anomalies, including a soundness defect that "allows proofs of False" ([arXiv abstract](https://arxiv.org/abs/2612.26284)). The abstract doesn't say which component had that defect.
+- **The bridges themselves are being tested.** A December 2026 study fuzzed five of Isabelle's component boundaries, Sledgehammer's prover interface among them, and reported 26 anomalies, including a proof of `False` ([Abdulaziz et al.](https://mabdula.github.io/papers/testing-the-verifier.pdf)). That defect was in the kernel's own higher-order unifier, not in the Sledgehammer interface, where the six findings were crashes and rejected exports; see [[Proof Assistant Kernels#Isabelle's Unifier Bug, December 2026|Proof Assistant Kernels]].
 
 ---
 

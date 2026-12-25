@@ -33,6 +33,9 @@ sources:
   - https://raw.githubusercontent.com/leanprover/comparator/master/README.md
   - https://openwall.com/lists/oss-security/2026/10/26/8
   - https://www.mankier.com/1/rocqchk
+  - https://mabdula.github.io/papers/testing-the-verifier.pdf
+  - https://lawrencecpaulson.github.io/2026/12/11/Brain_Surgery.html
+  - https://isabelle.in.tum.de/
 created: 2026-11-26
 updated: 2026-12-25
 ---
@@ -56,6 +59,7 @@ updated: 2026-12-25
 - [[#Where It Is Now|Where It Is Now]]
     - [[#The 2026 Lean Kernel Bugs|The 2026 Lean Kernel Bugs]]
     - [[#Many Kernels and the Kernel Arena|Many Kernels and the Kernel Arena]]
+    - [[#Isabelle's Unifier Bug, December 2026|Isabelle's Unifier Bug, December 2026]]
     - [[#Rocq, HOL and Metamath in 2026|Rocq, HOL and Metamath in 2026]]
 - [[#Trade-offs & Open Problems|Trade-offs & Open Problems]]
 - [[#Resources|Resources]]
@@ -70,6 +74,7 @@ updated: 2026-12-25
 - **Kernels are compiled programs, and compilers leak in.** The OCaml, C++ or Lean compiler that builds the kernel, the bignum library it calls, and the bytecode or native compilers used to speed up reduction (`vm_compute`, `native_compute`, Lean's `native_decide`) are all part of what you trust ([Boespflug et al. 2011](https://core.ac.uk/download/49937575.pdf)).
 - **Three defences:** keep the kernel tiny; check every proof with *several independent kernels* ([[Compiler Testing and Fuzzing|differential testing]] for logic); and *verify the kernel itself*, ideally down to machine code (Milawa on Jitawa 2015, Candle 2022, MetaCoq 2020, Lean's con-leche/con-ron 2026).
 - **As of November 2026**, a July Lean kernel bug let a crafted "disproof" of the Collatz conjecture pass both the official kernel and nanoda ([oss-security](https://www.openwall.com/lists/oss-security/2026/08/02/1)); an AI-assisted audit then found six more ([Lean 4.33.0 notes](https://lean-lang.org/doc/reference/4.33.0/releases/v4.33.0/)). Lean now ships four extra kernels, two of them proved consistent, behind `lake check --paranoid` ([de Moura, Oct 2026](https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/)).
+- **In December 2026 it was Isabelle's turn.** An LLM agent read the higher-order unifier that Isabelle's kernel trusts and built an axiom-free proof of `False` in stock Isabelle2026, since patched ([Abdulaziz et al.](https://mabdula.github.io/papers/testing-the-verifier.pdf)). Details in [[#Isabelle's Unifier Bug, December 2026|Isabelle's Unifier Bug]].
 
 ## ***The Problem***
 ---
@@ -98,7 +103,7 @@ The pressure changed in 2025 to 2026. AI provers produce most new Lean proofs (s
 
 The LCF approach means "implementing the inference rules of a logical calculus within a *proof kernel*", and Milner's insight was that [[ML Module Systems and Abstract Types|abstract types]] make stored proofs unnecessary: "anything of type thm had definitely been created exclusively by the application of inference rules", and "ML's type checker was our guarantee" ([Paulson, Nipkow & Wenzel, *From LCF to Isabelle/HOL*](https://arxiv.org/pdf/1907.02836)). Milner built the original LCF at Stanford in 1972 and designed ML as its metalanguage ([Gordon, *From LCF to HOL*](https://www.cl.cam.ac.uk/~mjcg/papers/HolHistory.html)).
 
-Everything a user writes (tactics, decision procedures, whole libraries) is ordinary ML code that can only produce a `thm` by calling kernel functions. A buggy tactic can fail or loop, but it cannot forge a theorem. HOL Light, HOL4, Isabelle and ProofPower are all built this way; the cost is that there is no proof object to hand to another checker afterwards.
+Everything a user writes (tactics, decision procedures, whole libraries) is ordinary ML code that can only produce a `thm` by calling kernel functions. A buggy tactic can fail or loop, but it cannot forge a theorem. The guarantee covers only code *outside* the kernel: anything the kernel itself calls and believes, such as Isabelle's higher-order unifier, is trusted too ([[#Isabelle's Unifier Bug, December 2026|and was wrong in 2026]]). HOL Light, HOL4, Isabelle and ProofPower are all built this way; the cost is that there is no proof object to hand to another checker afterwards.
 
 ### The de Bruijn Criterion: Proof Objects and a Small Checker
 *In type-theory provers a proof is a term, and checking it is type checking; the system must emit terms simple enough for a small, separate program to verify.*
@@ -149,6 +154,7 @@ timeline
     2024 : Lean4Lean, nanoda, external Lean checkers
     2026 : Lean kernel bugs found by AI-assisted search
          : con-leche and con-ron proved consistent, lake check --paranoid
+         : Isabelle unifier bug found by an LLM agent
 ```
 
 | Year | Milestone | Why it mattered |
@@ -244,7 +250,7 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 
 ## ***Where It Is Now***
 ---
-*As of November 2026, Lean is the centre of kernel work because AI provers made its kernel a target; the response is many kernels, two of them proved consistent, plus sandboxed checking. Rocq and HOL continue on long-standing designs.*
+*As of December 2026, Lean is the centre of kernel work because AI provers made its kernel a target; the response is many kernels, two of them proved consistent, plus sandboxed checking. Isabelle had its own proof of `False` in December, and Rocq and HOL continue on long-standing designs.*
 
 ### The 2026 Lean Kernel Bugs
 *One public exploit and six fixes in two weeks turned kernel soundness from a theoretical worry into an operational one.*
@@ -259,6 +265,20 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - **con-leche** is "the first kernel for Lean written in Lean and proven consistent"; on full Mathlib it "executes 0.69x the instructions of the official kernel", about 100 seconds on eight threads. It was implemented and proved largely by AI coding agents under heavy supervision by Joachim Breitner (Lean FRO), and con-ron is an AI-assisted Rust translation verified with Aeneas ([blog](https://leodemoura.github.io/blog/2026-10-15-lean-now-ships-with-verified-kernels/)).
 - **The Lean Kernel Arena** "presents, tests and benchmarks proof checkers for the Lean Theorem Prover", scoring them first on wrongly accepted invalid proofs, then wrongly rejected valid ones, then Mathlib time. The September 2026 round lists more than 35 checkers; on Mathlib, the official v4.35.0 kernel takes 33.7 minutes of CPU time while the fastest entries (nano-lean, gruszka) take about 66 to 77 seconds ([arena](https://arena.lean-lang.org/)). The arena's test groups (`bugs/`, `corner-cases/`, `perf/`) are a regression suite of past soundness bugs, the same idea as a compiler's miscompilation test corpus ([[Compiler Testing and Fuzzing]]).
 
+### Isabelle's Unifier Bug, December 2026
+*An LCF kernel is only as small as the code it calls without checking. Isabelle's calls a higher-order unifier, and that is where the hole was.*
+
+Isabelle's resolution rule asks a higher-order unifier (`unify.ML`) for a substitution, and "the kernel applies the substitutions that the unifier returns without checking them further". So the unifier "lies inside the trusted core", even though it is a search procedure ([Abdulaziz et al., arXiv 2612.26284, authors' copy](https://mabdula.github.io/papers/testing-the-verifier.pdf)).
+
+- **The bug.** The unifier's simplification phase "did not track updates to the type environment and so produced ill-typed abstractions". The kernel certifies one of these as the equation $(\lambda x.\,u) = u$; applied to `True` and to `False`, it gives `True = False`. The published proof of `False` imports only `Main` and uses no axioms, `sorry` or oracles.
+- **How it was found.** An LLM agent (the paper names GLM5.3) was shown past defects from Isabelle's commit history and asked to look for similar ones, with Isabelle itself as the oracle. It had a proof of `False` "within an hour of our request".
+- **Who is affected.** The paper lists Isabelle2025-2, Isabelle2026 and the development version of late October 2026. The fix is in the development version and in Isabelle2026-AFP, the patched release used to check submissions to the Archive of Formal Proofs. The [Isabelle home page](https://isabelle.in.tum.de/) (read December 25, 2026) still offers plain Isabelle2026, dated October 2026, and mentions no patched release.
+- **The wider study** ran 11 testing pipelines over five component boundaries (the unifier, Sledgehammer's prover interface, the jEdit/PIDE front end, and two Poly/ML compiler components) and counts 26 anomalies: 22 reported, 12 confirmed, 11 fixed. This was the only soundness defect among them.
+
+Lawrence Paulson, who wrote the unifier, gives his own account of the same episode. He counts "three different ways of deriving a contradiction in Isabelle", all decades old: one in the unifier, which he dates to about 1986 and credits to Abdulaziz's work, and two in variable-renaming code from about 1991, triggered only by malformed inference rules. He says of the unifier's fault that it occurs "in rare cases and never in any user's proof" ([Paulson, 11 Dec 2026](https://lawrencecpaulson.github.io/2026/12/11/Brain_Surgery.html)). His post describes the unifier bug as a *cyclic* environment and the paper describes it as an untracked *type* environment, so it is not clear that the two texts mean exactly the same fault.
+
+Encouraged by the find, Dmitriy Traytel used AI to write a verification of the unification and resolution code and produced patches for 26 issues "of varying severity" (Paulson; not the same list as the study's 26 anomalies). The lesson matches Lean's: a bug can sit in an audited kernel for decades until something reads the code with the sole aim of breaking it.
+
 ### Rocq, HOL and Metamath in 2026
 *The other ecosystems are calmer but not immune.*
 
@@ -270,6 +290,7 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 ---
 *Every speed-up and every feature added to a kernel widens what must be trusted; every defence costs time, code or expressiveness.*
 
+- **What counts as "the kernel".** Line counts leave out trusted helpers. Isabelle's unifier is a search procedure whose answers were believed unchecked; re-checking that its result is well typed would move it out of the trusted base, at some cost per resolution step (this last point is this note's inference, not a claim from the paper).
 - **Small vs fast.** A 400-line kernel is auditable; a kernel that checks Mathlib in minutes needs bignums, caching, sharing and compiled reduction. `native_compute` gave about 5x by trusting the whole OCaml compiler ([Boespflug et al.](https://core.ac.uk/download/49937575.pdf)).
 - **Expressive logic vs simple kernel.** Nested and mutual inductives, quotients, universe polymorphism and primitive projections are where 2026's bugs were. Lean4Lean still leaves the inductive-type rule as future work ([Carneiro](https://arxiv.org/html/2403.14064v3)).
 - **Independent vs correlated kernels.** Kernels written from the same reference implementation or the same book can share mistakes, as nanoda showed in July. Proved-consistent kernels (con-leche) are the stronger guarantee, but only relative to the set theory used.
@@ -308,6 +329,8 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [comparator](https://raw.githubusercontent.com/leanprover/comparator/master/README.md): statement and axiom checking for untrusted proofs.
 - [Don't trust Lean4 alone](https://www.lesswrong.com/posts/jgmmMa7AqJNausrqx/don-t-trust-lean4-alone): Moses, September 2026.
 - [Rocq Print Assumptions advisory](https://openwall.com/lists/oss-security/2026/10/26/8): oss-security, October 2026 (claims unverified).
+- [Testing the Isabelle Ecosystem: An Empirical Study](https://mabdula.github.io/papers/testing-the-verifier.pdf): Abdulaziz, Bestetti, Even-Mendoza, Głowacki, Kaneshalingam and Xu, arXiv 2612.26284, December 2026 (authors' copy).
+- [On conducting brain surgery](https://lawrencecpaulson.github.io/2026/12/11/Brain_Surgery.html): Paulson on Isabelle's three soundness bugs, 11 December 2026.
 - [rocqchk(1)](https://www.mankier.com/1/rocqchk): Rocq's standalone checker.
 
 ## ***Related Notes***
