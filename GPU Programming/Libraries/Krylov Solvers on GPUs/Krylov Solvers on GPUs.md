@@ -47,7 +47,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -501,3 +501,4 @@ Open problems:
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Ginkgo's one-block-per-system batched Krylov design and its shared-memory vector priority.
 - [[Batched Sparse Direct Solvers on GPUs]] — The direct alternative for many small systems, and a worked direct-vs-BiCGSTAB comparison.
 - [[Masked and Early-Exit Batched Solvers]] — Per-system stopping in batched Krylov solves.
+- [[Cubic Barrier and Dynamic Contact Stiffness]] — Contact stiffness as the source of ill-conditioning in FP32 PCG, with measured CG iteration counts.

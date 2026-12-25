@@ -23,13 +23,14 @@ sources:
   - https://arxiv.org/html/2411.06224v4
   - https://arxiv.org/pdf/2605.04773
   - https://arxiv.org/html/2512.12151v2
+  - https://arxiv.org/pdf/2512.12151v3
   - https://arxiv.org/pdf/2611.39802
   - https://min-tang.github.io/BVH-OR/files/eg2018.pdf
   - https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf
   - https://spirimirror.github.io/libuipc-doc/specification/scene_config/
   - https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -261,7 +262,7 @@ Because the CCD bound can cap every step, solvers fold it into their stopping ru
 
 - **libuipc `newton/ccd_tol` (default 1.0).** "Newton convergence additionally requires the latest CCD step fraction to be at least this value": a frame cannot end normally while contact still clips the step ([libuipc config](https://spirimirror.github.io/libuipc-doc/specification/scene_config/)).
 - **libuipc cumulative-step exit.** With `newton/semi_implicit/enable` on (default), an accumulator $\beta$ updates as $\beta \leftarrow (1 - \alpha)\beta$ from iteration `K_min` = 6 on, and $\beta \le 10^{-3}$ is "an additional early-exit condition" ([libuipc Newton docs](https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/)). In plain words: once the accepted steps have covered 99.9% of the way, stop even if a tiny step keeps recurring.
-- **Barrier-free IPC.** Zheng et al. terminate when the remaining weight of the early states falls below $\varepsilon = 10^{-3}$, and report that adding this TOI-based termination to GIPC cut its Newton iterations by 2.67x on their animal-well scene, from 228.79 to 85.58 per step (Table 1; [arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
+- **Barrier-free IPC.** Zheng et al. terminate when the remaining weight of the early states falls below $\varepsilon = 10^{-3}$, and adding this TOI-based termination to GIPC cut its Newton iterations about 3.3x on their animal-well scene, from 224.75 to 68.06 per step (Table 1 of [v3](https://arxiv.org/pdf/2512.12151v3), May 2026; v2 had 228.79 to 85.58, the 2.67x the text still quotes). [[Cubic Barrier and Dynamic Contact Stiffness]] uses the same running total with a much looser threshold.
 
 **Worked example (this note's numbers).** With $\beta$ starting at 1 and every step clipped to $\alpha = 0.5$, $\beta$ halves each iteration from the sixth on, so $\beta \le 10^{-3}$ after ten clipped steps ($0.5^{10} \approx 0.00098$). With $\alpha = 0.01$ every time, it would take about 690 ($\ln 10^{-3} / \ln 0.99$), which is why locking, not the CCD kernel, dominates.
 
@@ -346,6 +347,7 @@ Open problems:
 - [[Masked and Early-Exit Batched Solvers]] — Per-environment masking in batched solves.
 - [[Krylov Solvers on GPUs]] — The PCG solve that produces the Newton direction.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — Vertex block descent, the solver OGC builds on.
+- [[Cubic Barrier and Dynamic Contact Stiffness]] — A bounded barrier with per-contact stiffness, and a line search checked 25% past the target.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact, as in barrier-free IPC.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — Barrier-free IPC: the solver that removes TOI locking and makes CCD the main cost.
 - [[Speculative Contacts and Contact Margins on GPUs]] — The rigid-body alternative to stopping at CCD.

@@ -32,7 +32,7 @@ sources:
   - https://gamma.cs.unc.edu/CSTREAMS/i3d.pdf
   - https://github.com/ipc-sim/ipc-toolkit
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -353,3 +353,4 @@ Open problems:
 - [[Swept-Volume Collision Checking for Robot Trajectories]] — Planned: swept spheres and RT-core CCD for robots.
 - [[Sweep and Prune Broad Phases on GPUs]] — Axis choice, count-scan-expand sweeps, subdivision and incremental re-sorts.
 - [[Collision-Free Line Searches in GPU IPC]] — How the per-pair TOI becomes IPC's global step bound, and what it costs.
+- [[Cubic Barrier and Dynamic Contact Stiffness]] — A single-precision solver that relies on ACCD, and its author's warning about rounding at tight gaps.

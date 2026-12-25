@@ -43,7 +43,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://ginkgo-test.readthedocs.io/latest/doxygen/html/classgko_1_1multigrid_1_1Pgm.html
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -419,3 +419,4 @@ Open problems:
 - [[Tridiagonal and Banded Solvers on GPUs]] — Line relaxation inside multigrid for anisotropic problems.
 - [[AMD MI300A and APU Programming]] — The APU behind the Tuolumne and El Capitan runs.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Halo exchanges that dominate coarse levels at scale.
+- [[Cubic Barrier and Dynamic Contact Stiffness]] — A contact solver whose block-Jacobi PCG diverges at large stiffness contrasts and now offers multigrid.

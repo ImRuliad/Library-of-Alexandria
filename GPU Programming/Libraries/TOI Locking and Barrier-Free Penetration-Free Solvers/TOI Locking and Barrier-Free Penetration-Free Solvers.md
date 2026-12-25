@@ -18,6 +18,7 @@ status: complete
 sources:
   - https://arxiv.org/html/2512.12151v2
   - https://arxiv.org/abs/2512.12151v2
+  - https://arxiv.org/pdf/2512.12151v3
   - https://simulation-intelligence.github.io/barrier-free/
   - https://spirimirror.github.io/libuipc-doc/specification/scene_config/
   - https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/
@@ -29,7 +30,7 @@ sources:
   - https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf
   - https://arxiv.org/pdf/2611.39802
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -65,7 +66,7 @@ updated: 2026-12-20
 - **TOI locking.** In IPC, "each Newton update is truncated by the smallest time-of-impact (TOI) detected via continuous collision detection" ([Zheng, Luo and Li](https://arxiv.org/html/2512.12151v2)). Contacts are then found one layer at a time, and the truncated Newton point, with what it knew about later contacts, is thrown away ([[Collision-Free Line Searches in GPU IPC]]).
 - **The fix.** Keep two states: an iterate $\hat x$ that solves an augmented Lagrangian subproblem and may penetrate, and a safe state $x$ that moves toward it by the CCD step: $x^{[k+1]} = (1 - \alpha^{[k+1]})\,x^{[k]} + \alpha^{[k+1]}\,\hat x^{[k+1]}$ ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
 - **Stopping rule.** Stop when the safe state no longer depends on the early iterates: their total weight $\prod_{j \ge K_{\min}} (1 - \alpha^{[j]})$ falls below $\varepsilon = 10^{-3}$.
-- **Numbers (RTX 4090).** 4.5x to 10.4x fewer Newton iterations than GIPC with the same TOI-based stopping rule, and 12x to 24x cheaper PCG per iteration on three scenes; CCD rises from 5% to 8% of GIPC's time to 34% to 76% of the new solver's time (this note's arithmetic from the paper's Table 1).
+- **Numbers (RTX 4090).** 3.5x to 10.4x fewer Newton iterations than GIPC with the same TOI-based stopping rule, and 11x to 24x cheaper PCG per iteration on three scenes; CCD rises from 5% to 8% of GIPC's time to 34% to 76% of the new solver's time (this note's arithmetic from Table 1 of [v3](https://arxiv.org/pdf/2512.12151v3)).
 - **Where it is now (Dec 2026).** The paper is in ACM TOG 2026 (SIGGRAPH 2026). libuipc ships it as `contact/constitution = "al-ipc"`, contributed by Genesis AI in March 2026, and its plain IPC mode uses the same cumulative-step idea as an extra early exit by default ([libuipc config](https://spirimirror.github.io/libuipc-doc/specification/scene_config/); [pyuipc](https://pypi.org/project/pyuipc/)).
 
 ## ***The Problem***
@@ -155,7 +156,7 @@ So the solver needs only a scalar $\beta \leftarrow (1 - \alpha)\beta$ from iter
 - **2023 to 2024, GIPC.** A Gauss-Newton GPU IPC on an RTX 4090 with ACCD over an LBVH, which calls `updateBVHs()` inside each Newton iteration ([arXiv 2308.09400](https://arxiv.org/pdf/2308.09400)). It is the main baseline below.
 - **Nov 2024, BAL.** Guo, Li, Yang, Li and Wang (ACM TOG 43(6)) add an augmented Lagrangian on top of the barrier to improve conditioning, with block-Jacobi warm starts for PCG; they report up to 3.8x over GIPC and 80.1x over IPC ([arXiv 2407.00046](https://arxiv.org/html/2407.00046v1); [Crossref](https://api.crossref.org/works/10.1145%2F3687988)).
 - **Aug 2025, OGC.** Offset Geometric Contact removes CCD from the loop with per-vertex displacement bounds instead of a global step ([[Per-Vertex Displacement Bounds Instead of Global CCD]]; [OGC](https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf)).
-- **Dec 13, 2025, barrier-free IPC.** Zheng, Luo and Li (CMU; Li also at Genesis AI) post "Robust and Efficient Penetration-Free Elastodynamics without Barriers", naming TOI locking; v2 follows on Jan 5, 2026 ([arXiv 2512.12151](https://arxiv.org/abs/2512.12151v2)). It appears in ACM TOG 2026 with a SIGGRAPH 2026 presentation, DOI 10.1145/3811035, with code on an `AL-release` branch of a libuipc fork ([project page](https://simulation-intelligence.github.io/barrier-free/)).
+- **Dec 13, 2025, barrier-free IPC.** Zheng, Luo and Li (CMU; Li also at Genesis AI) post "Robust and Efficient Penetration-Free Elastodynamics without Barriers", naming TOI locking; v2 follows on Jan 5, 2026 ([arXiv 2512.12151](https://arxiv.org/abs/2512.12151v2)), and v3 on May 28, 2026, with new GIPC timings for the animal-well scene ([v3](https://arxiv.org/pdf/2512.12151v3)). It appears in ACM TOG 2026 with a SIGGRAPH 2026 presentation, DOI 10.1145/3811035, with code on an `AL-release` branch of a libuipc fork ([project page](https://simulation-intelligence.github.io/barrier-free/)).
 - **Mar 29, 2026, libuipc AL-IPC.** pyuipc's news thanks "Genesis AI for contributing AL-IPC (Augmented Lagrangian IPC) integration" ([pyuipc](https://pypi.org/project/pyuipc/)).
 - **Nov 2026, batched IPC.** B-IPC runs IPC across robot environments with a per-environment CCD step bound and compares against libuipc ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802)).
 
@@ -250,7 +251,7 @@ Two scalars steer the loop: $\alpha$, a global minimum over CCD results, and $\b
 
 ### Why CCD Becomes the Dominant Cost
 
-Table 1 of the paper (seconds per time step), with per-iteration costs computed here by dividing by the Newton iteration count ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)):
+Table 1 of the paper (seconds per time step), with per-iteration costs computed here by dividing by the Newton iteration count ([arXiv 2512.12151v3](https://arxiv.org/pdf/2512.12151v3); v2 had slower GIPC numbers for Fig. 4, 228.79 iterations and 125.02 s):
 
 | Scene | Solver | Newton iters | PCG | CCD | Total | PCG per iter | CCD per iter |
 |---|---|---|---|---|---|---|---|
@@ -259,16 +260,16 @@ Table 1 of the paper (seconds per time step), with per-iteration costs computed 
 | Fig. 3 chain rings | Barrier-free | 16.13 | 0.114 | 0.499 | 0.657 | 0.0071 | 0.031 |
 | | GIPC (residual stop) | 261.61 | 44.52 | 3.432 | 67.77 | 0.170 | 0.013 |
 | Fig. 4 animal well | Barrier-free | 19.23 | 0.534 | 0.446 | 1.300 | 0.028 | 0.023 |
-| | GIPC (residual stop) | 228.79 | 77.11 | 10.43 | 125.02 | 0.337 | 0.046 |
+| | GIPC (residual stop) | 224.75 | 69.74 | 9.50 | 115.31 | 0.310 | 0.042 |
 
-Read across: PCG per iteration falls 12x to 24x because the Hessian no longer carries barrier stiffness, and Newton iterations fall 12x to 16x against GIPC's residual stop (4.5x to 10.4x against GIPC with the TOI stop: 137.42, 167.06 and 85.58 iterations). CCD per iteration does not fall, and on two scenes it rises, since it now runs twice per iteration. So its share of the time jumps:
+Read across: PCG per iteration falls 11x to 24x because the Hessian no longer carries barrier stiffness, and Newton iterations fall 12x to 16x against GIPC's residual stop (3.5x to 10.4x against GIPC with the TOI stop: 137.42, 167.06 and 68.06 iterations). CCD per iteration does not fall, and on two scenes it rises, since it now runs twice per iteration. So its share of the time jumps:
 
 ```mermaid
 xychart-beta
     title "CCD share of total time per step (paper's Table 1)"
     x-axis ["Fig 1 GIPC", "Fig 1 barrier-free", "Fig 3 GIPC", "Fig 3 barrier-free", "Fig 4 GIPC", "Fig 4 barrier-free"]
     y-axis "CCD share (%)" 0 --> 80
-    bar [6.4, 58.2, 5.1, 76.0, 8.3, 34.3]
+    bar [6.4, 58.2, 5.1, 76.0, 8.2, 34.3]
 ```
 
 The paper says the same in words: in collision-intensive scenes "the cost of CCD surpasses the linear solver and becomes the dominating factor", 2.69x the PCG time on a stacked-cloth test, and its BVH queries "do not use active-set information", so they repeat work ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)). Its own line search costs 0.134 s per step on the Fig. 1 scene against GIPC's 154.66 s.
@@ -306,8 +307,8 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 *As of December 2026, barrier-free IPC is published, has code, and ships in libuipc as an opt-in contact pipeline; the cumulative-step stop is on by default even in plain IPC mode there. The open engineering is CCD, now the biggest cost in the fast solver.*
 
 - **Publication.** ACM TOG 2026, presented at SIGGRAPH 2026, DOI 10.1145/3811035; code on the `AL-release` branch of a libuipc fork ([project page](https://simulation-intelligence.github.io/barrier-free/)).
-- **Measured gains (paper, RTX 4090).** 98.5x over GIPC on the Fig. 1 squishy balls (5.37 s against 528.57 s per step), 103.15x on chain rings, 26.9x to 59.18x against GIPC with the same TOI stopping rule, up to 84.4x over the Cubic Barrier method, and 33.1x over OGC on a twisting-cloth case with OGC still showing artifacts. Against IPC with TOI termination, 4.24x fewer Newton iterations on average ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)). These are the authors' comparisons on their scenes.
-- **The stopping rule alone helps barrier solvers.** Adding the TOI-based stop to GIPC cuts its Newton iterations 2.67x on the animal-well scene (228.79 to 85.58) and its time 2.0x (125.02 s to 61.51 s) (Table 1).
+- **Measured gains (paper, RTX 4090).** 98.5x over GIPC on the Fig. 1 squishy balls (5.37 s against 528.57 s per step), 103.15x on chain rings, 26.9x to 59.18x against GIPC with the same TOI stopping rule, 5.05x to 84.4x over the Cubic Barrier method (most of the 84.4x is matrix assembly in an older version of that solver, see [[Cubic Barrier and Dynamic Contact Stiffness]]), and 33.1x over OGC on a twisting-cloth case with OGC still showing artifacts. Against IPC with TOI termination, 4.24x fewer Newton iterations on average ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)). These are the authors' comparisons on their scenes.
+- **The stopping rule alone helps barrier solvers.** Adding the TOI-based stop to GIPC cuts its Newton iterations 3.3x on the animal-well scene (224.75 to 68.06) and its time 2.4x (115.31 s to 47.75 s) (Table 1 of [v3](https://arxiv.org/pdf/2512.12151v3)). The paper's text still says 2.67x, which matches v2's table.
 - **libuipc.** `contact/constitution = "al-ipc"` with mass-based per-vertex $\mu$ by default; plain IPC mode uses the semi-implicit $\beta$ exit by default with `K_min = 6`, `beta_tol = 1e-3`. pyuipc 0.0.30 was released Nov 26, 2026 ([pyuipc](https://pypi.org/project/pyuipc/); [libuipc config](https://spirimirror.github.io/libuipc-doc/specification/scene_config/)).
 - **Other routes around the lock.** Per-vertex bounds (OGC, Divide and Truncate in Newton's VBD solver) drop the global CCD step entirely ([[Per-Vertex Displacement Bounds Instead of Global CCD]]; [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]]); batched IPC keeps the global step but scopes it per environment ([arXiv 2611.39802](https://arxiv.org/pdf/2611.39802); [[Collision-Free Line Searches in GPU IPC]]).
 
@@ -321,7 +322,7 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 | Linearized constraints at the safe state | Constant Hessian blocks, good conditioning | Tangent plane can be poor for large rotations; needs re-linearization each iteration |
 | Fixed $\mu$ with multipliers | Hessian stays near the elastic one | Violation shrinks by a fixed factor per update, so tens of outer iterations |
 | Offset $\delta$ | Lets $\alpha = 1$ while constraints are slightly violated | Too large: visible gaps; too small: "constraint conflicts" (paper) |
-| Cumulative TOI stop | Stops without full convergence; cut GIPC iterations 2.67x on one scene | First-order accurate, semi-implicit flavor, not a converged implicit Euler step |
+| Cumulative TOI stop | Stops without full convergence; cut GIPC iterations 3.3x on one scene | First-order accurate, semi-implicit flavor, not a converged implicit Euler step |
 | Earliest pair per vertex | Many contacts per iteration | Atomic per-vertex minimum plus a compaction pass |
 
 - **Guarantees depend on parameters.** Robustness rests on a large enough $\mu$ and a small enough $\delta$; the adaptive fallback exists but never fired in the paper's tests ([arXiv 2512.12151](https://arxiv.org/html/2512.12151v2)).
@@ -335,7 +336,7 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 ---
 *The paper is the primary source for the method and its numbers; the libuipc docs are the source for what ships.*
 
-- [Zheng, Luo and Li, Robust and Efficient Penetration-Free Elastodynamics without Barriers](https://arxiv.org/html/2512.12151v2) ([abstract](https://arxiv.org/abs/2512.12151v2); [project page and code](https://simulation-intelligence.github.io/barrier-free/)): TOI locking, augmented Lagrangian, safe path, cumulative termination, Table 1 timings.
+- [Zheng, Luo and Li, Robust and Efficient Penetration-Free Elastodynamics without Barriers](https://arxiv.org/html/2512.12151v2) ([abstract](https://arxiv.org/abs/2512.12151v2); [project page and code](https://simulation-intelligence.github.io/barrier-free/)): TOI locking, augmented Lagrangian, safe path, cumulative termination. Table 1 timings are from [v3](https://arxiv.org/pdf/2512.12151v3).
 - [libuipc scene configuration](https://spirimirror.github.io/libuipc-doc/specification/scene_config/): `al-ipc` keys and defaults.
 - [libuipc Newton docs](https://spirimirror.github.io/libuipc-doc/specification/scene_configs/newton/): semi-implicit $\beta$ exit and AL-IPC termination weight.
 - [pyuipc on PyPI](https://pypi.org/project/pyuipc/): AL-IPC integration date and releases.
@@ -352,6 +353,7 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 - [[Collision-Free Line Searches in GPU IPC]] — The global CCD step bound that causes TOI locking, and its GPU kernels.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — OGC and Divide-and-Truncate: per-vertex limits instead of one step.
 - [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Direction-aware per-vertex regions.
+- [[Cubic Barrier and Dynamic Contact Stiffness]] — The single-precision barrier solver this method is benchmarked against.
 - [[Augmented Lagrangian Rigid-Body Solvers on GPUs]] — Augmented Lagrangian contact for rigid bodies (AVBD).
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — The narrow phase that becomes the main cost.
 - [[Batched Continuous Collision Detection on GPUs]] — Conservative advancement and the wider CCD landscape.
