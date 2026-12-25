@@ -55,7 +55,7 @@ sources:
   - https://llvm.org/docs/doxygen/GuardWidening_8cpp_source.html
   - https://llvm.org/docs/doxygen/LoopPredication_8cpp_source.html
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -501,6 +501,7 @@ Wasmtime's default 4 GiB reservation plus a 32 MiB guard "allows eliminating alm
 ---
 *The analyses BCE is built from, the loop and JIT machinery it plugs into, and the sandboxing and safety work that depends on it.*
 
+- [[Linear Arithmetic in SMT Solvers]]: how a verifier proves an index in range, with a worked bounds-check example.
 - [[Loop Bound Analysis]]: the trip counts and maximum counts that let checks be hoisted out of loops.
 - [[Dataflow Analysis]] — Range facts are a dataflow problem; MLIR's integer range analysis serves the same goal.
 - [[Abstract Interpretation]] — Intervals and zones, the abstract domains behind range analysis.

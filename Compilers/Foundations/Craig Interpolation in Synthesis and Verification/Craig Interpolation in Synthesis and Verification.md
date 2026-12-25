@@ -35,7 +35,7 @@ sources:
   - https://ceur-ws.org/Vol-4228/short2.pdf
   - https://hwmcc.github.io/2025
 created: 2026-12-18
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -418,6 +418,7 @@ Open problems:
 
 *Where interpolants are consumed, and the neighbouring techniques that compete with or feed them.*
 
+- [[Linear Arithmetic in SMT Solvers]]: Farkas interpolants, read off a simplex conflict.
 - [[Don't-Cares and Boolean Relations]]: the windows and care sets that `mfs` builds before reading the new function off an interpolant.
 - [[Logic Synthesis with And-Inverter Graphs]]: the AIG flow that resubstitution plugs into, and that cleans up raw interpolants.
 - [[Exact Logic Synthesis]]: the other way to get a function from a relation, smallest-circuit search instead of proof extraction.

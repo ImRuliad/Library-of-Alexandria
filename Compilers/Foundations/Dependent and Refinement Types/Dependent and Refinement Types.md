@@ -75,7 +75,7 @@ sources:
   - https://arxiv.org/pdf/2507.23726v1
   - https://arxiv.org/abs/2510.01346
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -123,7 +123,7 @@ updated: 2026-12-19
 
 Three tensions shape every design in this space:
 
-- **Expressiveness vs decidability.** As soon as types contain program terms, checking two types equal means checking two programs equal, which is undecidable in general. Dependent type theories recover decidability by insisting that every term normalizes, so equality can be decided by comparing normal forms ([SEP](https://plato.stanford.edu/entries/type-theory-intuitionistic/)). Refinement systems recover it by restricting predicates to logics an SMT solver decides, such as linear arithmetic (the first-order side of this choice is in [[Effectively Propositional Logic and Decidable Fragments]]) ([Flux, PLDI 2023](https://nilehmann.github.io/papers/pldi23-flux.pdf)).
+- **Expressiveness vs decidability.** As soon as types contain program terms, checking two types equal means checking two programs equal, which is undecidable in general. Dependent type theories recover decidability by insisting that every term normalizes, so equality can be decided by comparing normal forms ([SEP](https://plato.stanford.edu/entries/type-theory-intuitionistic/)). Refinement systems recover it by restricting predicates to logics an SMT solver decides, such as [[Linear Arithmetic in SMT Solvers|linear arithmetic]] (the first-order side of this choice is in [[Effectively Propositional Logic and Decidable Fragments]]) ([Flux, PLDI 2023](https://nilehmann.github.io/papers/pldi23-flux.pdf)).
 - **Annotation burden vs automation.** Full Hindley-Milner inference (see [[Type Systems and Inference]]) does not survive dependent types; the programmer writes signatures and the elaborator guesses the rest by unification. Refinement systems instead infer invariants with predicate abstraction and Horn-clause solving.
 - **Proof vs run time.** A proof that `i < length xs` is a real value in the type theory, but nobody wants it in the binary. Deciding what to erase, and proving the erasure safe, is a compiler problem with no counterpart in C or Java.
 
@@ -572,6 +572,7 @@ Open problems:
 ---
 *The type theory this builds on, the compilers and verifiers that use it, and where its verification conditions come from.*
 
+- [[Linear Arithmetic in SMT Solvers]]: how the solver discharges the arithmetic in refinement checks.
 - [[Type Systems and Inference]] — The foundation: HM, bidirectional checking, unification and a first look at refinements.
 - [[Bidirectional Type Checking]] — Why dependent checkers check against a known type and synthesize only where they must.
 - [[Verified Compilers]] — CompCert, CertiCoq and Lean as a compiler-verification platform; the main consumer of these type theories.

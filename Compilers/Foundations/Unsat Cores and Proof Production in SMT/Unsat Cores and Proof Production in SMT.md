@@ -52,7 +52,7 @@ sources:
   - https://www.andrew.cmu.edu/user/bparno/papers/shake.pdf
   - https://www.research-collection.ethz.ch/server/api/core/bitstreams/9ffe11a3-520f-485e-ad1d-9a4cf378f9d5/content
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -166,7 +166,7 @@ $$
 \sum_i \lambda_i a_i = 0 \qquad\text{and}\qquad \sum_i \lambda_i b_i < 0,
 $$
 
-*then adding up the constraints with those weights gives $0 \le$ (something negative), so they cannot all hold.* The simplex solver already has these multipliers when it finds a conflict, which is why Bjørner lists "Farkas certificates extracted from dual simplex" as a proof source ([Proofs for SMT, Dagstuhl 2022](https://z3prover.github.io/slides/proofs.html)). Equality reasoning is justified by congruence-closure steps (reflexivity, symmetry, transitivity, congruence), and quantifier reasoning by instantiation steps that name the binding.
+*then adding up the constraints with those weights gives $0 \le$ (something negative), so they cannot all hold.* The simplex solver already has these multipliers when it finds a conflict (worked through in [[Linear Arithmetic in SMT Solvers]]), which is why Bjørner lists "Farkas certificates extracted from dual simplex" as a proof source ([Proofs for SMT, Dagstuhl 2022](https://z3prover.github.io/slides/proofs.html)). Equality reasoning is justified by congruence-closure steps (reflexivity, symmetry, transitivity, congruence), and quantifier reasoning by instantiation steps that name the binding.
 
 ### Granularity, Holes and Trust Steps
 
@@ -569,6 +569,7 @@ Open problems:
 
 *Where cores get minimized, where proofs get replayed, and the verification tools that consume both.*
 
+- [[Linear Arithmetic in SMT Solvers]]: where Farkas certificates come from, and why integer lemmas are harder to certify than real ones.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: turning a solver's core into a minimal or minimum one; MUS/MCS duality and enumeration.
 - [[Proof Stability in Auto-Active Verifiers]]: cores as the relevance oracle behind Shake, Axolocl and F\* hints.
 - [[SMT Quantifier Instantiation and Triggers]]: the instances a core doesn't show.

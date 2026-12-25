@@ -38,7 +38,7 @@ sources:
   - https://verse-lab.org/papers/veil-dafny26.pdf
   - https://arxiv.org/html/2512.20486v1
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -455,7 +455,7 @@ Open problems:
 - [[Proof Stability in Auto-Active Verifiers]]: why trusting and re-running Z3 makes proofs brittle, and what stored certificates and hints fix.
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, which `grind` runs natively and which reconstruction struggles with.
 - [[Clausal Proof Checking for SAT]]: DRAT and LRAT, the formats behind `bv_decide`, and the other verified LRAT checkers (cake_lpr, ACL2, Coq).
-- [[Linear Arithmetic in SMT Solvers]] (planned): where the Farkas coefficients in `la_generic` steps come from.
+- [[Linear Arithmetic in SMT Solvers]]: where the Farkas coefficients in `la_generic` steps come from.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: shrinking the fact lists hammers hand to `metis`.
 - [[Effectively Propositional Logic and Decidable Fragments]] and [[Inductive Invariant Inference for Distributed Protocols]]: Veil and the cost of replay in Lean.
 - [[Dependent and Refinement Types]]: Lean's kernel, `native_decide`, and the SMT-backed refinement checkers on the other side of the trust line.

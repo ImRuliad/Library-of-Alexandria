@@ -40,7 +40,7 @@ sources:
   - https://dafny.org/dafny/DafnyRef/DafnyRef
   - http://jamesrwilcox.com/modularity-for-decidability.pdf
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -333,7 +333,7 @@ The procedure flattens the body, finds assignments that falsify it, matches its 
 *These strategies need no triggers. They look at a candidate model, or simply enumerate terms, and they are complete on some fragments.*
 
 - **MBQI.** Take the candidate model $M$ and, for each quantified clause $C[\bar x]$, check whether $M$ satisfies it. If not, take a counterexample and add an instance $C[\bar t]$ that "blocks the spurious model" ([de Moura, 2011](https://leodemoura.github.io/files/mit2011.pdf)). By hand, for $\forall x.\ p(x)$ and $\forall x.\ \neg p(x)$, where E-matching has no seed: any candidate model gives $p$ some value on some element, one of the two quantifiers is false there, MBQI instantiates it with a term for that element, and the next round instantiates the other with the same term, so $p(t)$ and $\neg p(t)$ clash. MBQI is complete for the "essentially uninterpreted" fragment, which subsumes [[Effectively Propositional Logic and Decidable Fragments|EPR]] and the array property fragment ([CAV 2009](https://link.springer.com/content/pdf/10.1007/978-3-642-02658-4_25.pdf)). It is also how a solver can answer "sat" with a model when quantifiers are present.
-- **Counterexample-guided instantiation (CEGQI).** For linear arithmetic, instantiate with terms derived from the counterexample model (bounds of the variable) until a finite set of instances decides the formula ([Reynolds, King, Kuncak, FMSD 2017](https://infoscience.epfl.ch/record/255788)). This is quantifier elimination done lazily, the same problem as [[Presburger Arithmetic and Quantifier Elimination]].
+- **Counterexample-guided instantiation (CEGQI).** For [[Linear Arithmetic in SMT Solvers|linear arithmetic]], instantiate with terms derived from the counterexample model (bounds of the variable) until a finite set of instances decides the formula ([Reynolds, King, Kuncak, FMSD 2017](https://infoscience.epfl.ch/record/255788)). This is quantifier elimination done lazily, the same problem as [[Presburger Arithmetic and Quantifier Elimination]].
 - **Enumerative.** Try the smallest not-yet-entailed tuple of existing terms; about 500 lines against about 4,500 for MBQI in CVC4, and interleaving it with E-matching solved more unsat benchmarks than either alone ([TACAS 2018](https://verit.loria.fr/papers/tacas2018.pdf); numbers in the [[Effectively Propositional Logic and Decidable Fragments|EPR note]]).
 - **Syntax-guided (SyGuS-QI).** Draw candidate instantiation terms from a grammar, for "any (combined) theory ... when provided with a grammar for instantiation terms" ([Niemetz et al., TACAS 2021](https://theory.stanford.edu/~barrett/pubs/NPR+21-abstract.html)), reusing [[Program Synthesis]] machinery.
 
@@ -476,6 +476,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
+- [[Linear Arithmetic in SMT Solvers]]: the ground arithmetic solver that instances are handed to.
 - [[Proof Stability in Auto-Active Verifiers]]: measuring, explaining and fixing proofs that flip after harmless edits or solver upgrades.
 - [[Unsat Cores and Proof Production in SMT]]: unsat cores that name quantified axioms but not their instances, and the `inst` steps in Z3 proof logs and cvc5 proofs.
 - [[Effectively Propositional Logic and Decidable Fragments]]: staying in a fragment where instantiation always terminates, and benchmark numbers for E-matching, MBQI and enumeration.

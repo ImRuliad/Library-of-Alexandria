@@ -52,7 +52,7 @@ sources:
   - https://www.easa.europa.eu/en/downloads/144162/en
   - https://theaircurrent.com/tac-explains/glossary-ai-ml-terms-aircraft-certification/
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -275,7 +275,7 @@ flowchart LR
 
 *Complete verifiers decide the problem exactly by encoding each ReLU as a disjunction and letting a solver search, which is exact but exponential.*
 
-**Reluplex and Marabou (SMT).** The property's negation plus the network becomes a conjunction of linear constraints and ReLU constraints; satisfiable means "counterexample exists". Reluplex extends the simplex method: each ReLU is split into a backward-facing variable $h$ and a forward-facing variable $r$, and the solver lets the pair *temporarily violate* $r = \max(h, 0)$ while it pivots, repairing violations with update and pivot steps. It only case-splits a ReLU (active or inactive) after the pair has been repaired too many times, using a threshold of 5 in the paper ([Katz et al.](https://ar5iv.labs.arxiv.org/html/1702.01135)). Lazy splitting is the key trick: in the ACAS Xu runs the depth of nested splits stayed far below the 300 ReLUs. On 8 simple properties, Reluplex solved all 8 (2 to 93 seconds), Gurobi 3, Yices and MathSat 2 each, and CVC4 and Z3 none; but the full ACAS Xu properties took from about 460 seconds to about 394,500 seconds (roughly 110 hours) of total time, and one property timed out ([Katz et al.](https://ar5iv.labs.arxiv.org/html/1702.01135)). Marabou is the successor framework; version 2.0 was described at CAV 2024 ([Wu et al.](https://theory.stanford.edu/~barrett/pubs/WIZ+24-abstract.html)).
+**Reluplex and Marabou (SMT).** The property's negation plus the network becomes a conjunction of linear constraints and ReLU constraints; satisfiable means "counterexample exists". Reluplex extends the simplex method ([[Linear Arithmetic in SMT Solvers|as used in SMT solvers]]): each ReLU is split into a backward-facing variable $h$ and a forward-facing variable $r$, and the solver lets the pair *temporarily violate* $r = \max(h, 0)$ while it pivots, repairing violations with update and pivot steps. It only case-splits a ReLU (active or inactive) after the pair has been repaired too many times, using a threshold of 5 in the paper ([Katz et al.](https://ar5iv.labs.arxiv.org/html/1702.01135)). Lazy splitting is the key trick: in the ACAS Xu runs the depth of nested splits stayed far below the 300 ReLUs. On 8 simple properties, Reluplex solved all 8 (2 to 93 seconds), Gurobi 3, Yices and MathSat 2 each, and CVC4 and Z3 none; but the full ACAS Xu properties took from about 460 seconds to about 394,500 seconds (roughly 110 hours) of total time, and one property timed out ([Katz et al.](https://ar5iv.labs.arxiv.org/html/1702.01135)). Marabou is the successor framework; version 2.0 was described at CAV 2024 ([Wu et al.](https://theory.stanford.edu/~barrett/pubs/WIZ+24-abstract.html)).
 
 **MILP.** Encode each unstable ReLU with a binary indicator $a$ ([Tjeng et al.](https://arxiv.org/html/1711.07356v3)):
 
@@ -623,6 +623,7 @@ quadrantChart
 ---
 *The vault notes nearest to Neural Network Verification: the ideas it builds on and the ones that build on it.*
 
+- [[Linear Arithmetic in SMT Solvers]]: the simplex core that Reluplex extended.
 - [[Abstract Interpretation]] — The theory under every incomplete verifier; DeepPoly, zonotopes and CROWN are abstract domains with ReLU transformers.
 - [[Dataflow Analysis]] — Same transfer-function machinery, but here on an acyclic graph with no widening.
 - [[Formal Methods in Practice]] — SMT, model checking and industrial verification culture that Reluplex and Marabou come from.
