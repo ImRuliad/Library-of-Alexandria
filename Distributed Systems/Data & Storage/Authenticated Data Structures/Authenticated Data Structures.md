@@ -34,7 +34,7 @@ sources:
   - https://www.infoq.com/news/2024/07/aws-kill-qldb
   - https://www.usenix.org/conference/usenixsecurity09/technical-sessions/presentation/efficient-data-structures-tamper-evident
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -400,4 +400,5 @@ Open problems:
 - [[Copy-on-Write File Systems]] (Operating Systems): ZFS and Btrfs block pointers as a Merkle tree.
 - [[Build Systems]] (Compilers): Merkle roots of input trees as cache keys.
 - [[Succinct Light Clients]]: how a light client comes to trust the header whose state root these proofs check.
+- [[Offchain Resolution and CCIP-Read Gateways]]: storage proofs served by untrusted web gateways and checked by a contract, with a freshness limit.
 - Planned: [[Content-Addressed Storage]] (prolly trees, chunking, merging data), [[Tamper-Evident Logs and Auditing]] (append-only logs, consistency proofs, witnesses).

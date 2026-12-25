@@ -36,7 +36,7 @@ sources:
   - https://www.ledger.com/academy/series/n3xt/research-transaction-simulation-privacy-tradeoff
   - https://arxiv.org/abs/2510.18438v2
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -320,4 +320,5 @@ The author stresses the set was synthetic and balanced, and the hybrid rule "not
 - [[Differential Testing of Consensus Clients]] — running one input under several implementations or environments to expose divergence.
 - [[Succinct Light Clients]] and [[Authenticated Data Structures]] — verifying the state a remote simulator used.
 - [[Deterministic Simulation Testing]] — the other meaning of simulation in this vault: testing whole systems under controlled time and faults.
+- [[Offchain Resolution and CCIP-Read Gateways]] — contracts that choose a URL for the caller to fetch, an SSRF risk for servers that simulate untrusted code.
 - [[Human-Readable Names and Homoglyph Attacks]] — recipient checks for ENS names (typosquats, changed records, dropcaught names) that simulation can't see.

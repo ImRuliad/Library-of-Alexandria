@@ -47,7 +47,7 @@ sources:
   - https://discuss.ens.domains/t/eth-limo-dns-hijack-post-mortem/22079
   - https://reports.immunefi.com/ens-or-audit-competition/92925-w-a-critical-the-manager-profile-page-normalizes-the-name-for-the-owner-query-but-not-for-the
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -251,7 +251,7 @@ ENSIP-15 is explicit about its limits: it "only addresses single-character confu
 
 **Offchain data (CCIP-Read, ERC-3668).** A resolver can revert with `OffchainLookup(sender, urls, callData, callbackFunction, extraData)`; the client fetches from a gateway URL and passes the answer to the callback, which returns the result as if the call had answered directly. The gateway "is not trusted by default": the contract must validate the answer, for example with signatures from a trusted signer or [[Authenticated Data Structures|Merkle proofs]], and must bind it to the question through `extraData`. Clients must check that `sender` is the contract they called and cap lookups per call at no fewer than 4; CCIP-Read also lets a contract make the client call a URL of its choosing, which leaks privacy, so the spec suggests allowlists and turning it off for transactions by default ([ERC-3668](https://eips.ethereum.org/EIPS/eip-3668)).
 
-The trust model therefore depends on the resolver:
+The trust model therefore depends on the resolver ([[Offchain Resolution and CCIP-Read Gateways]] covers signing, proofs, delays and key rotation in depth):
 
 | Resolver type | Who can change your answer | What the client must verify |
 |---|---|---|
@@ -351,7 +351,7 @@ Muzammil, Shah and Nikiforakis built the history-based checks into MetaMask in 1
 - **Display is not in the protocol.** The chain stores hashes; normalisation is a client convention. A wallet, explorer or library that lags, or normalises one lookup but not another, reopens the hole. There is no onchain way to enforce that every client agrees.
 - **Mutable pointers.** Being able to change your address or resolver is why names are useful (rotate keys, move chains) and why a checked name can later mislead. The only robust defence is remembering what the name meant *to this user* and flagging changes, which a first-time payer can't do.
 - **Expiry.** Without expiry, abandoned names clog the namespace forever; with it, every old invoice, profile and QR code becomes a future dropcatch target. ENSv2's shorter grace makes failures happen sooner and fail closed (names stop resolving), but a dropcatcher still wins after the premium.
-- **Wildcards and offchain data.** One resolver serving millions of subnames is efficient, but a compromised signing key or gateway rewrites them all, and wildcard resolution turns typo'd subnames into valid ones.
+- **Wildcards and offchain data.** One resolver serving millions of subnames is efficient, but a compromised signing key rewrites them all (a compromised gateway server that doesn't hold the key can only withhold or replay answers; see [[Offchain Resolution and CCIP-Read Gateways]]), and wildcard resolution turns typo'd subnames into valid ones.
 - **Defensive registration doesn't scale.** Hundreds of typo variants per name at a few dollars each, multiplied by every script, is cheap for one famous name and hopeless for everyone else.
 - **Two names in one string.** `alice.eth@base` depends on both `alice.eth` and `base.on.eth` and their governance; it improves cross-chain clarity but adds a resolution that can also change.
 - **Evidence gaps.** There is no published count of confusable `.eth` names that pass ENSIP-15, or of losses specifically from homoglyph (rather than typo) names; I couldn't read the WWW 2025 paper that may hold such numbers.
@@ -394,6 +394,7 @@ Muzammil, Shah and Nikiforakis built the history-based checks into MetaMask in 1
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the signature-side phishing class wallets fight alongside naming tricks.
 - [[Account Abstraction and Smart Accounts]] — why the same address on two chains may not mean the same owner.
 - [[Succinct Light Clients]] — the proofs that let an L1 resolver verify offchain or L2 records.
+- [[Offchain Resolution and CCIP-Read Gateways]] — the resolution plumbing under wildcard and offchain names: signed versus proof-backed gateways and how each fails.
 - [[Authenticated Data Structures]] — Merkle proofs used to make CCIP-Read answers verifiable.
 - [[Merkle Tree Certificates]] — the web PKI side of binding names to keys.
 - [[Service Discovery]] — naming inside a cluster, where the registry is trusted and the problems are freshness, not lookalikes.

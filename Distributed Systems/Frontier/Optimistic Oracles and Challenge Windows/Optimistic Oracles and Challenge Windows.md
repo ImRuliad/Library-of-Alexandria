@@ -49,7 +49,7 @@ sources:
   - https://docs.optimism.io/op-stack/fault-proofs/reference
   - https://docs.arbitrum.io/how-arbitrum-works/bold/bold-economics-of-disputes
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -402,6 +402,7 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - [[Subjective Slashing and Dispute Resolution]] — using optimistic oracles and votes to judge faults with no signed evidence.
 - [[Restaking and Shared Security]] — cost of corruption versus profit from corruption, and Symbiotic resolvers that can use UMA.
 - [[Accountability and BFT Forensics]] — the evidence-based alternative: proving who misbehaved instead of voting on it.
+- [[Offchain Resolution and CCIP-Read Gateways]] — ENS verifiers that accept optimistic rollup roots after about 6 hours instead of the full window.
 - [[Shared Sequencers]] — where optimistic settlement sits in a rollup's confirmation ladder.
 - [[Rollup Escape Hatches and Forced Inclusion]] — the other censorship defense rollups need.
 - [[Fast Confirmation Rules]] — faster L1 confirmation that changes what a short window can rely on.

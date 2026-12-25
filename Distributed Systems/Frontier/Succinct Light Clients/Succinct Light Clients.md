@@ -50,7 +50,7 @@ sources:
   - https://ethlabs.org/writings/pq-orbit.html
   - https://theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -436,4 +436,5 @@ Sources as in the subsections above. The post-quantum column is the signatures a
 - [[Merkle Tree Certificates]] and [[Tamper-Evident Logs and Auditing]] (planned): the same "trust one signed root, check a path" pattern outside blockchains.
 - [[Execution Proofs and Stateless Validation]] (planned): validators checking execution proofs instead of re-executing.
 - [[Synchronous Composability Across Rollups]]: the synchronous alternative to verifying another chain's header after the fact.
+- [[Offchain Resolution and CCIP-Read Gateways]]: L1 contracts that read L2 records through storage proofs, trusting the rollup's posted root instead of a light client.
 - [[Intent-Based Interop and Solvers]]: solvers repaid once an oracle proves the fill, where a light-client proof is the trust-minimized oracle.
