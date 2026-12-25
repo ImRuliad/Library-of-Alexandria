@@ -355,6 +355,7 @@ In systems terms, the law turns a freeze function from a product choice into a r
 
 - [[Onchain Threat Monitoring and Shared Blocklists]] — the wider pipeline of shared verdicts; issuer freezes are its most binding enforcement point.
 - [[Address Poisoning and Lookalike Addresses]] — attackers swap stolen USDT out within minutes to beat a freeze.
+- [[Approval and Permit Phishing]] — one common way stablecoins are stolen: a signed permission rather than a stolen key.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — another large source of stolen stablecoins.
 - [[Fair Ordering]] — who decides transaction order, and therefore who wins a freeze race.
 - [[Enshrined Proposer-Builder Separation]] — the builder and proposer roles that targets now pay to go first.

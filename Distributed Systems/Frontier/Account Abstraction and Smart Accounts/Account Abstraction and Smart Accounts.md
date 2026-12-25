@@ -48,7 +48,7 @@ sources:
   - https://arxiv.org/html/2607.05914v1
   - https://ethresear.ch/t/eil-trust-minimized-cross-l2-interop/23437/1
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -404,6 +404,7 @@ What one signature does not give is atomicity: each chain includes or rejects it
 
 - [[Intent-Based Interop and Solvers]] — EIL's vouchers and CrossChainPaymaster run on ERC-4337 accounts.
 - [[Synchronous Composability Across Rollups]] — uses EIP-7702 delegation for L2-to-L1 calls; the atomic alternative to multichain signatures.
+- [[Approval and Permit Phishing]] — the standing token approvals that atomic approve-and-spend batches can replace.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — sweeper contracts, chain-ID-0 replay, the revocation race and wallet-side defences.
 - [[Database Admission Control]] — bounding work before you know a request will pay, the problem ERC-7562 solves for mempools.
 - [[Rate Limiting]] — throttling and banning by observed behaviour, as the reputation system does.

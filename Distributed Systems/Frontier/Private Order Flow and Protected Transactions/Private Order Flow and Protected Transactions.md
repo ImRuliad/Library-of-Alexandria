@@ -372,6 +372,7 @@ The authors call all of these lower bounds, because private routing is mostly in
 - [[Intent-Based Interop and Solvers]] — solvers and batch auctions, another way to hide trades and share surplus.
 - [[Bundler and Paymaster Markets]] — sponsored transactions pushed onto private mempools.
 - [[Proposer Boost and Reorg Attacks]] and [[Reorg-Resilient Fork Choice]] — reorgs, which publish private transactions.
+- [[Approval and Permit Phishing]] — revoking a phished permission is a race that private submission can help win.
 - [[Transaction Simulation for Wallet Security]] — the simulation step wallets and RPCs run before sending.
 - [[Confidential Computing]] — the TEEs behind BuilderNet and fast-mode searchers.
 - [[Byzantine Fault Tolerance]] — the general problem of a trusted set that might misbehave.

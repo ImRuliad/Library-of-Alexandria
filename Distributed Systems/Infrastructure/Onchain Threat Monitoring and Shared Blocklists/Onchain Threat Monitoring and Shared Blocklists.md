@@ -43,8 +43,9 @@ sources:
   - https://blocksec.com/blog/1-26-billion-frozen-usdt-blacklisting-on-ethereum-and-tron-in-2025
   - https://developers.google.com/safe-browsing/reference/Real.Time.Mode
   - https://phishdestroy.io/analytics/?year=2026&month=11
+  - https://defihacklabs.substack.com/p/wallet-drainers-starts-using-create2
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -254,7 +255,7 @@ The pipeline first rebuilds a per-account delegation history by recovering the s
 
 **Profit-sharing graph pivots (drainer-as-a-service).** Drainer kits split each theft onchain, typically 20% to the operator and 80% to the affiliate, through a splitting contract ([BlockSec](https://blocksec.com/blog/inside-ethereum-s-shadow-economy-new-research-unmasks-the-135-m-drainer-as-a-service-industry); [SEAL](https://radar.securityalliance.org/2025-10-drainers-vol-1/)). That split is a fingerprint: starting from known phishing addresses, He et al. followed profit-sharing transactions to find 56 operator accounts, 6,087 affiliate accounts and 1,910 splitter contracts. Only 10.8% of the addresses they found had been flagged on public trackers such as Etherscan.
 
-**Payload rules at block speed.** Chen et al.'s PTXPHISH classifies payload-based phishing (ice phishing approvals, NFT orders, address poisoning, payable-function lures) with multi-dimensional rules at about 390 ms per block, fast enough to run on every block as a Forta detection bot ([NDSS 2025](https://www.ndss-symposium.org/wp-content/uploads/2025-311-paper.pdf)). Over 300 days to October 2023 it counted 130,637 phishing transactions and \$341.9 million in losses, and its categories covered 91.2% of 5,130 Etherscan `Fake_Phishing` addresses.
+**Payload rules at block speed.** Chen et al.'s PTXPHISH classifies payload-based phishing (ice phishing approvals, covered in [[Approval and Permit Phishing]]; NFT orders; address poisoning; payable-function lures) with multi-dimensional rules at about 390 ms per block, fast enough to run on every block as a Forta detection bot ([NDSS 2025](https://www.ndss-symposium.org/wp-content/uploads/2025-311-paper.pdf)). Over 300 days to October 2023 it counted 130,637 phishing transactions and \$341.9 million in losses, and its categories covered 91.2% of 5,130 Etherscan `Fake_Phishing` addresses.
 
 ### Detectors That Read the Web
 
@@ -340,6 +341,7 @@ Sanctions lists add a second lesson: entries must be deletable. When OFAC remove
 | Offshore bulletproof hosting | Takedowns | [SEAL](https://radar.securityalliance.org/2025-10-phishing-defense-network/) |
 | Load the kit from Google Sites, GitHub or jsDelivr | Lists that can't block a whole trusted host | [SEAL](https://radar.securityalliance.org/2025-10-drainers-vol-1/) |
 | Cloak against scanners and sandboxes | Crawlers | [NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-f2854-paper.pdf) |
+| Name a precomputed spender address with no code or history yet | Address reputation and lists ([[Approval and Permit Phishing]]) | [Scam Sniffer via DeFiHackLabs](https://defihacklabs.substack.com/p/wallet-drainers-starts-using-create2) |
 | Setter that changes a sweeper's destination | Address blocklists keyed on the receiving address | [Li et al.](https://arxiv.org/pdf/2610.41153) (362 distinct destinations across 508 sweepers) |
 | Millions of throwaway lookalike addresses | Address lists; Guan and Li found over 6 million phishing addresses | [CCS 2024](https://par.nsf.gov/servlets/purl/10580433) |
 | Fake token with a self-chosen symbol | Explorer rules that hide known fake tokens | [CCS 2024](https://par.nsf.gov/servlets/purl/10580433) |
@@ -355,7 +357,7 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 
 - **SEAL Phishing Defense Network.** Founded October 2025 with MetaMask, WalletConnect, Backpack and Phantom; reports flow from anyone through attested reports, and WalletConnect says its Certified wallets warn on known scam sites, with SEAL supplying the domain database ([SEAL](https://radar.securityalliance.org/2025-10-phishing-defense-network/)). SEAL's weekly stats for November 18 to 24, 2026 list 76 incidents triaged, 1,835 phishing domains and 129 wallets collected, and 1,793 indicators published; they do not give time-to-block or false-positive figures ([SEAL](https://radar.securityalliance.org/seal-weekly-stats-18-24-nov-2026/)).
 - **Funding.** Since February 9, 2026, the Ethereum Foundation sponsors a SEAL security engineer to track and neutralize drainers, testing whether "a small team of well-funded security engineers can keep pace with drainer development" ([SEAL](https://radar.securityalliance.org/protecting-ethereum-users-with-the-ef/)).
-- **Losses.** ScamSniffer counted \$83.85 million lost to wallet drainers in 2025, down 83% from about \$494 million in 2024, across 106,000 victims; only 11 cases topped \$1 million, and Permit signatures were 38% of losses in those large cases ([Cointelegraph, Jan 3, 2026](https://cointelegraph.com/news/crypto-phishing-losses-fell-83-percent-2025-wallet-drainers)). SEAL credits its work and market cycles together, without separating them.
+- **Losses.** ScamSniffer counted \$83.85 million lost to wallet drainers in 2025, down 83% from about \$494 million in 2024, across 106,000 victims; only 11 cases topped \$1 million, and Permit signatures (see [[Approval and Permit Phishing]]) were 38% of losses in those large cases ([Cointelegraph, Jan 3, 2026](https://cointelegraph.com/news/crypto-phishing-losses-fell-83-percent-2025-wallet-drainers)). SEAL credits its work and market cycles together, without separating them.
 - **Wallets.** MetaMask's security alerts are on by default, simulate transactions on about 20 networks (including Ethereum, Base, Arbitrum, Optimism, Linea, Solana, Monad and Tron), fall back to known-address and pattern checks elsewhere, and route false-positive reports through an in-app form or support, with reviews that can take several business days ([MetaMask](https://support.metamask.com/configure/wallet/security-alerts)).
 - **Explorers and [[Address Poisoning and Lookalike Addresses|poisoning]].** Fusaka (December 3, 2025) made dust transfers cheaper; in the next 90 days sub-cent USDT transfers rose 612% and USDC 473%. Etherscan now labels poisoning addresses, hides zero-value and spoofed transfers, highlights lookalikes and warns on copy ([Etherscan, Mar 9, 2026, updated Jun 21](https://info.etherscan.com/address-poisoning-attacks-are-rising-on-ethereum)).
 - **Sweepers.** SweeperHunter's dataset of 508 sweepers was published and sent to GoPlus and Chainabuse in November 2026 ([Li et al.](https://arxiv.org/pdf/2610.41153)); 603,487 accounts never changed their malicious delegation, so they stay dangerous to anyone who pays them.
@@ -420,6 +422,7 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 *The attack this monitoring grew up around, the data structures and propagation ideas it borrows, and the places where verdicts become binding.*
 
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the sweeper attack in depth; this note is the detection-and-sharing side.
+- [[Approval and Permit Phishing]] — the signature class behind most of the large drainer losses in 2025: allowances, permits, clear signing and revocation.
 - [[Stablecoin Freezes and Issuer Blacklists]] — the issuer freeze in depth: USDT and USDC contracts, the freeze race, destroy and reissue, and US law.
 - [[Address Poisoning and Lookalike Addresses]] — the lookalike-address attack in depth: grinding cost, economics, and wallet history checks.
 - [[Transaction Simulation for Wallet Security]] — the per-transaction, behaviour-based check at signing time: red pills, simulation spoofing, enforced previews and what leaves the wallet.

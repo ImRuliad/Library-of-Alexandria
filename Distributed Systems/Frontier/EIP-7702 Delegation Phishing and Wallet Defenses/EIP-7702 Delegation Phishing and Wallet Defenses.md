@@ -32,7 +32,7 @@ sources:
   - https://support.metamask.com/configure/accounts/switch-to-or-revert-from-a-smart-account
   - https://www.cryptopolitan.com/eip-7702-user-loses-1-54m-phishing-attack/
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -73,7 +73,7 @@ updated: 2026-12-20
 
 *A signature used to authorize one action. An EIP-7702 authorization authorizes a standing change to what the account is, on every chain where it applies, until someone writes over it. Users and wallet UIs were built for the first kind of signature.*
 
-Before May 2025 an Ethereum key-controlled account (an EOA) had no code. Signing a phishing transaction could lose you what that transaction moved, and signing a token approval could lose you that token. Bad, but bounded by what you signed.
+Before May 2025 an Ethereum key-controlled account (an EOA) had no code. Signing a phishing transaction could lose you what that transaction moved, and signing a token approval could lose you that token ([[Approval and Permit Phishing]]). Bad, but bounded by what you signed.
 
 EIP-7702 adds a third kind of signature. Its effect is not a transfer; it is a write to the account's code slot. From then on, **any** call to the account runs the delegate's code with the account's own balance and storage, including plain ETH transfers from strangers. The spec is blunt about what a bad delegate means: "A poorly implemented delegate can *allow a malicious actor to take near complete control over a signer's EOA*" ([EIP-7702](https://eips.ethereum.org/EIPS/eip-7702)). Qi et al. describe one signature handing over "persistent control" of the account ([Qi et al.](https://arxiv.org/abs/2512.12174)).
 
@@ -316,6 +316,7 @@ The register has two writers with the same credential, so there is no stable sta
 *Where the feature comes from, the systems that run the delegated code, and the general ideas (fencing, ordering, broken invariants) this case illustrates.*
 
 - [[Account Abstraction and Smart Accounts]] — EIP-7702's mechanics, ERC-4337 and native AA; this note is its security deep dive.
+- [[Approval and Permit Phishing]] — the token-level version: signatures that grant spending rights instead of control of the account.
 - [[Address Poisoning and Lookalike Addresses]] — the other large wallet-phishing class, which tricks a send rather than a signature.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper detections, labels and shared blocklists are produced and reach wallets.
 - [[Transaction Simulation for Wallet Security]] — pre-sign previews, why they miss delegations and approvals, and MetaMask's enforced previews that run through a 7702 smart account.

@@ -35,7 +35,7 @@ sources:
   - https://www.theblock.co/post/171192/experts-blame-a-vanity-address-bug-for-wintermutes-160-million-hack
   - https://cryptoslate.com/fake-payment-addresses-targeted-4-5-million-solana-wallets-study-finds/
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -365,6 +365,7 @@ The catch is coverage: the check only knows counterparties the wallet has seen. 
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the other big wallet-phishing class of 2025 and 2026, where one signature hands over the account.
 - [[Stablecoin Freezes and Issuer Blacklists]] — the race between issuer freezes and the attacker's swap out of USDT.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that complement lookalike warnings.
+- [[Approval and Permit Phishing]] — phishing for a permission to spend rather than a mistaken send.
 - [[Account Abstraction and Smart Accounts]] — smart accounts that could enforce allowlists on sends.
 - [[Human-Readable Names and Homoglyph Attacks]] — ENS names as the fix for copying hex, and their own lookalike, resolver and expiry risks.
 - [[Intent-Based Interop and Solvers]] — ERC-7683 intents, which build on the ERC-7930 interoperable addresses that ERC-7828 names wrap.

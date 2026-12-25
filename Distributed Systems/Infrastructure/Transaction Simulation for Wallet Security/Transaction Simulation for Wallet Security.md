@@ -129,11 +129,11 @@ MetaMask's previews show balance changes in ETH, ERC-20, ERC-721 and ERC-1155 to
 
 | Signature | Balance change at signing | What it grants |
 |---|---|---|
-| ERC-20 `approve` / NFT `setApprovalForAll` | None | A spender can move tokens later |
+| ERC-20 `approve` / NFT `setApprovalForAll` | None | A spender can move tokens later ([[Approval and Permit Phishing]]) |
 | Off-chain permit (EIP-712 typed data) | None, and no transaction to simulate | Same, redeemed by someone else |
 | EIP-7702 authorization tuple | None | All future calls run the delegate's code ([[EIP-7702 Delegation Phishing and Wallet Defenses]]) |
 
-This is reasoning from the definitions, not a measured result: a detector that compares "before" and "after" balances is blind to writes of *permissions*. Those need decoding and policy (who is the spender, is the delegate allowlisted), which is why risk vendors pair simulation with lists and rules. ZenGo noted that simulation does not cover offline signatures at all ([ZenGo](https://zengo.com/?p=32399)).
+This is reasoning from the definitions, not a measured result: a detector that compares "before" and "after" balances is blind to writes of *permissions*. Those need decoding and policy (who is the spender, is the delegate allowlisted), which is why risk vendors pair simulation with lists and rules. ZenGo noted in 2023 that simulation does not cover offline signatures at all ([ZenGo](https://zengo.com/?p=32399)). MetaMask's alerts now send signature requests as well as transactions for a risk check ([MetaMask](https://support.metamask.com/configure/wallet/security-alerts)), which returns a warning level rather than a preview of what the signature permits. What each kind of permission grants, how to preview its worst case and how to cancel it are in [[Approval and Permit Phishing]].
 
 ## ***How We Got Here***
 
@@ -230,7 +230,7 @@ The robust fix is to stop treating the preview as a forecast and make it a postc
 
 **How the check is built.** MetaMask's extension source (code search, Dec 20, 2026) has an "enforced simulations" transaction container that builds a list of caveats from the simulation result, including a native-balance caveat whose recipient's native balance "must not decrease" beyond the simulated amount and ERC-20 balance-change caveats, with a configurable slippage ([metamask-extension, `app/scripts/lib/transaction/containers/enforced-simulations.ts`](https://github.com/MetaMask/metamask-extension)). Those caveats are the Delegation Framework's balance-change enforcers, each of which "ensures that the recipient's [token] balance has changed within the allowed bounds," either increased by at least or decreased by at most an amount ([MetaMask Smart Accounts Kit](https://docs.metamask.com/smart-accounts-kit/reference/delegation/caveats/)). The transaction is executed through the user's smart account under those caveats, so a mismatch reverts the whole thing. Reports describe the feature as covering EVM networks where MetaMask's EIP-7702 smart account is available, shipped by default in extension 13.45 ([Cryptonomist, Sep 18, 2026](https://en.cryptonomist.ch/2026/09/18/metamask-transaction-security/)).
 
-This is the same move as a [[Leases and Fencing|fencing token]] or a compare-and-swap: don't trust that the world is still as you saw it, carry the expectation with the write and let the storage layer reject it. What it enforces is only what it measures: balance deltas in the listed assets. A change of rights with no balance delta, such as a new approval, passes through untouched, as in the table above.
+This is the same move as a [[Leases and Fencing|fencing token]] or a compare-and-swap: don't trust that the world is still as you saw it, carry the expectation with the write and let the storage layer reject it. What it enforces is only what it measures: balance deltas in the listed assets. A change of rights with no balance delta, such as a new approval, passes through untouched, as in the table above (see [[Approval and Permit Phishing]]).
 
 ### Batches and EIP-7702
 
@@ -242,7 +242,7 @@ For simulation this means:
 - **Net effects hide rights.** An "approve then swap" batch can net to a fair trade while leaving an unlimited approval behind. The \$1.54 million EIP-7702 case needed no malicious delegate, only a batch the user didn't read (see [[EIP-7702 Delegation Phishing and Wallet Defenses]]).
 - **The authorization itself previews as nothing.** Signing a delegation tuple changes no balance; the sweep happens on later incoming transfers, which no pre-sign simulation of this transaction can see.
 
-Clear-signing metadata attacks the decoding half. ERC-7730 (Draft) is a JSON format, written by app developers, that tells wallets how to render calldata and typed messages and can be "parsed programmatically for transaction simulation"; a wallet must check the file's context constraints match what it is signing before trusting it ([ERC-7730](https://eips.ethereum.org/EIPS/eip-7730)).
+Clear-signing metadata attacks the decoding half. ERC-7730 (Draft) is a JSON format, written by app developers, that tells wallets how to render calldata and typed messages (how descriptors are bound, attested and shipped: [[Approval and Permit Phishing#Clear Signing With ERC-7730|clear signing]]) and can be "parsed programmatically for transaction simulation"; a wallet must check the file's context constraints match what it is signing before trusting it ([ERC-7730](https://eips.ethereum.org/EIPS/eip-7730)).
 
 ### What Leaves the Wallet
 
@@ -309,6 +309,7 @@ The author stresses the set was synthetic and balanced, and the hybrid rule "not
 
 - [[Onchain Threat Monitoring and Shared Blocklists]] — identity-based detection and how verdicts reach wallets; this note is the behaviour-based, per-transaction side.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the delegation signature that previews as nothing, and the batch case.
+- [[Approval and Permit Phishing]] — the permissions a balance preview can't show: allowances, permits, Permit2, clear signing and revocation.
 - [[Address Poisoning and Lookalike Addresses]] — a send to the wrong address simulates perfectly; history checks catch it instead.
 - [[Stablecoin Freezes and Issuer Blacklists]] — issuer blacklists as state that can change between preview and execution.
 - [[Account Abstraction and Smart Accounts]] — ERC-7562's banned opcodes, the bundler's version of the red-pill problem.

@@ -391,6 +391,7 @@ Muzammil, Shah and Nikiforakis built the history-based checks into MetaMask in 1
 - [[Intent-Based Interop and Solvers]] — ERC-7683 intents built on ERC-7930 interoperable addresses, which ERC-7828 names wrap.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that complement name and recipient checks.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — shared lists, which the EuroSec authors say should cover ENS names too.
+- [[Approval and Permit Phishing]] — signature prompts, where a trusted name for the spender is the missing piece.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — the signature-side phishing class wallets fight alongside naming tricks.
 - [[Account Abstraction and Smart Accounts]] — why the same address on two chains may not mean the same owner.
 - [[Succinct Light Clients]] — the proofs that let an L1 resolver verify offchain or L2 records.
