@@ -37,7 +37,7 @@ sources:
   - https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-9.html
   - https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -236,8 +236,8 @@ Wu et al. trace how the race escalated on Ethereum ([arXiv 2603.27739](https://a
 |---|---|
 | Issuer mistakes | 8 USDT freeze transactions reverted out of gas |
 | Public gas auctions | Targets outbid the freeze's fee in the public mempool |
-| Private order flow | Escapes sent through private channels so watchers and the issuer cannot react |
-| Direct proposer payments | 122 cases of targets paying ETH straight to block proposers |
+| [[Private Order Flow and Protected Transactions|Private order flow]] | Escapes sent through private channels so watchers and the issuer cannot react (116 USDT instances from November 2022); issuers went private too (74 USDT submissions in 2025, USDC from December 2024) |
+| Direct proposer payments | 122 cases of targets sending ETH straight to block fee recipients, outside the fee mechanism |
 
 In one case the freeze sat in the mempool about 22 minutes before the evasive outflow, then was confirmed about 2.8 hours later. Their tightest "race" regime (outflow within 242 seconds of the freeze) had only nine USDT episodes, but median outflows there were roughly 50 times larger than in slower regimes. Their game-theory model predicts that a compliant issuer cannot stay out of the ordering market, that evasion concentrates in specialist operators, and that proposer rents grow as penalties rise. They call all figures lower bounds, since private flow and offchain side payments are only partly visible.
 
@@ -365,3 +365,4 @@ In systems terms, the law turns a freeze function from a product choice into a r
 - [[Account Abstraction and Smart Accounts]] — smart accounts and paymasters that hold and spend stablecoins.
 - [[Fast Confirmation Rules]] — how quickly a transfer, or a freeze, becomes final.
 - [[Transaction Simulation for Wallet Security]] — pre-sign checks that could warn before sending to a frozen address.
+- [[Private Order Flow and Protected Transactions]] — the protect RPCs and private channels both issuers and evaders use, what they hide and whom they trust.

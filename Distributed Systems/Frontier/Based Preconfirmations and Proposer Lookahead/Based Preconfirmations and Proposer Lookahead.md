@@ -43,7 +43,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://etherworld.co/ethereum-protocol-update-acde-251/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -365,4 +365,5 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Intent-Based Interop and Solvers]] — solvers that fill before origin-chain finality carry the same reorg question.
 - [[Fast Confirmation Rules]] — the attester-vote confirmation that comes a slot after a preconfirmation, with a proof under synchrony.
 - [[Proposer Boost and Reorg Attacks]] — how a late or withheld L1 block gets reorged, the risk a preconfirmer carries.
+- [[Private Order Flow and Protected Transactions]] — private channels and order-flow auctions that route transactions around the public mempool today.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

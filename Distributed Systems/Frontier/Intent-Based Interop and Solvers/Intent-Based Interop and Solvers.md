@@ -52,7 +52,7 @@ sources:
   - https://arxiv.org/pdf/2609.13004
   - https://arxiv.org/html/2607.05914v1
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -431,4 +431,5 @@ where $p_{\text{reorg}}(k)$ is the chance a deposit $k$ blocks deep disappears a
 - [[Proof-of-Stake Consensus]] — slots, reorgs and finality that set solvers' confirmation risk.
 - [[Fast Confirmation Rules]] — vote-based L1 confirmation in about a slot, live on Gnosis's bridges since Oct 2026.
 - [[Human-Readable Names and Homoglyph Attacks]] — ERC-7828 names (`alice.eth@base`) that wrap the ERC-7930 addresses intents use, and the ENS risks they carry.
+- [[Private Order Flow and Protected Transactions]] — order-flow auctions (MEV Blocker, MEV-Share) that hide swaps and pay users back, the RPC cousin of solver auctions.
 - Planned: [[Cross-Chain Bridge Security]], [[Blockspace Auctions and Builder Markets]], [[Rollup Escape Hatches and Forced Inclusion]].

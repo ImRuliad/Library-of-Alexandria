@@ -40,7 +40,7 @@ sources:
   - https://etherspot.io/blog/wallet-led-privacy-paymasters-emerge-gasliteaa-eip-8141-tightens-frame-transaction-design-privacy-path-for-frame-transactions-ethgas-etherfi-3b-blockspace-deal/
   - https://ethereum.org/roadmap/hegota/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -332,7 +332,7 @@ How this changes the market is my reading, not a claim from the spec:
 
 - **The bundler's job mostly disappears on the public path.** The spread, the bundle race and the bundler reputation system are replaced by ordinary transaction relay and block building ([[Enshrined Proposer-Builder Separation|builders]] on L1, sequencers on L2).
 - **Verifying-paymaster services survive and are standardized.** The canonical template is still one owner key signing each sponsorship, which is exactly the verifying-paymaster business, now with bytecode anyone can audit and a balance every node can account for.
-- **ERC-20 and rule-based paymasters are pushed to private paths.** They aren't canonical, so each can back one public pending transaction; to serve many users they need a private mempool or a direct relationship with a builder, which is where the bundler-as-builder model returns.
+- **ERC-20 and rule-based paymasters are pushed to private paths.** They aren't canonical, so each can back one public pending transaction; to serve many users they need a [[Private Order Flow and Protected Transactions|private mempool]] or a direct relationship with a builder, which is where the bundler-as-builder model returns.
 
 ### The Markets Side by Side
 
@@ -422,4 +422,5 @@ How this changes the market is my reading, not a claim from the spec:
 - [[Differential Testing of Consensus Clients]] — client diversity, the problem one dominant bundler implementation recreates.
 - [[Restaking and Shared Security]] — stake as an identity cost, which ERC-7562 uses for paymasters.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — how sweeper and drainer detections are produced and shared with wallets and explorers.
+- [[Private Order Flow and Protected Transactions]] — the private mempools and protect RPCs that non-canonical sponsors would rely on, and their trust model.
 - Planned: [[Transaction Relay and Mempool Sync]], [[Encrypted Mempools and Threshold Decryption]].

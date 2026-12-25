@@ -39,7 +39,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-targets-jan-26-for-glamsterdam-mainnet-upgrade
   - https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -113,7 +113,7 @@ There is a second, less visible problem: **time**. Today the whole block, transa
 
 - **Slot and proposer.** Ethereum time is cut into 12-second slots; one validator per slot is chosen, weighted by stake, to propose ([[Proof-of-Stake Consensus]]). Other validators **attest**, voting for the block they see as the head.
 - **MEV.** Maximal extractable value is the profit available from choosing which transactions go in and in what order ([[Fair Ordering]]). Most of it is concentrated in a few slots: in the first half of 2026 the top 1% of slots held about 41% of MEV and the top 0.1% about 25% ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)).
-- **Builder.** A specialist that assembles a block (execution payload) from public and private order flow and bids to the proposer for inclusion.
+- **Builder.** A specialist that assembles a block (execution payload) from public and [[Private Order Flow and Protected Transactions|private order flow]] and bids to the proposer for inclusion.
 - **Execution payload vs beacon block.** The beacon block is the consensus wrapper (votes, slashings, deposits); the execution payload is the list of transactions and their resulting state. Before ePBS the payload sits inside the beacon block.
 
 ### MEV-Boost and the Relay
@@ -417,6 +417,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - [[Bundler and Paymaster Markets]] — ERC-4337 bundlers as small builders, bundle frontrunning, and the bundler-as-builder argument.
+- [[Private Order Flow and Protected Transactions]] — the private and exclusive flow builders compete on, and why it concentrates the market ePBS leaves in place.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
 - [[Differential Testing of Consensus Clients]] — Gloas fork choice compliance tests, the Lodestar PTC signature gap they missed, and the multi-client ePBS scenarios.
 - [[Non-Finality Resilience Testing]] — Glamsterdam devnet-9's non-finality test and the ePBS proof of concept that survived about an hour without blocks.

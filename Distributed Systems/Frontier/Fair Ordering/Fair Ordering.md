@@ -42,7 +42,7 @@ sources:
   - https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368
   - https://www.theblock.co/amp/post/305028/gnosis-shutter-mev
 created: 2026-12-12
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -396,3 +396,4 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.
 - [[Stablecoin Freezes and Issuer Blacklists]]: issuer freezes are transactions too, and targets now pay proposers to get their escape ordered first.
 - [[Proposer Boost and Reorg Attacks]]: timing games, where proposers delay blocks to capture more MEV, and the honest reorgs that limit them.
+- [[Private Order Flow and Protected Transactions]]: the off-protocol answer in production today: protect RPCs and order-flow auctions that hide swaps from sandwich bots by trusting builders and searchers, and how that leaks.
