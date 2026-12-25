@@ -35,7 +35,7 @@ sources:
   - https://raw.githubusercontent.com/leanprover/comparator/master/README.md
   - https://www.robertj1.com/ai4science/getting-the-statement-right/
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -332,6 +332,7 @@ Discriminative power is the code-side version of "too weak": a postcondition lik
 - [[Undefined Behavior and Compiler Semantics]] — Target languages giving meaning to cases the source never considered.
 - [[Compiler Testing and Fuzzing]] — Test statements for definitions borrow from test-oracle thinking.
 - [[Program Synthesis]] — Synthesis from specifications that may themselves be machine-written.
+- [[Hammers and Premise Selection]] — One-click proof search for the formalized statement, now often called by language-model provers.
 - [[Verified Lifting]] — Lifting code to specifications, checked by proof or test.
 - [[Grammar-Constrained Decoding]] — Making LLM output syntactically valid; validity, not faithfulness.
 - [[RL Environments and Verifiers]] — Verifier errors as reward-hacking surface; autoformalized statements are a verifier input.

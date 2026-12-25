@@ -491,3 +491,4 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 - [[Refinement Proofs from Protocol to Code]] (planned): IronFleet-style Dafny and Verus proofs that live with trigger tuning.
 - [[Formally Verified OS Components]] and [[Formal Methods in Practice]]: Verus and Dafny projects where proof stability is an engineering cost.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying solver proofs in Isabelle and Lean, and `grind`'s in-kernel E-matching.
+- [[Hammers and Premise Selection]]: choosing which quantified library facts reach the solver at all.

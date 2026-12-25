@@ -37,7 +37,7 @@ sources:
   - https://github.com/FStarLang/FStar/pull/4654
   - https://github.com/project-everest/everparse/pull/340
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -551,3 +551,4 @@ Two details from the tools' own documentation:
 - [[Formal Methods in Practice]]: industrial use of Dafny and other verifiers.
 - [[Formally Verified OS Components]]: Dafny and Verus proofs of systems code, the projects whose queries fill the stability benchmarks.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: the interactive side of the same solvers, where stored certificates and hint-based proofs take the solver out of the build.
+- [[Hammers and Premise Selection]]: the proof-assistant version of context pruning, with symbol-based and learned selectors; Shake's distance rounds resemble MePo's.

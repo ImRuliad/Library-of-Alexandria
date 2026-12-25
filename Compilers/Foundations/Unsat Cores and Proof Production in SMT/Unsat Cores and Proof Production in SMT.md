@@ -575,6 +575,7 @@ Open problems:
 - [[SMT Quantifier Instantiation and Triggers]]: the instances a core doesn't show.
 - [[Clausal Proof Checking for SAT]]: the pure-SAT side: DRUP, DRAT, LRAT, backward checking, verified checkers, and why only RUP survives in SMT.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: Isabelle, Lean and Coq replaying solver proofs in a small kernel.
+- [[Hammers and Premise Selection]]: the tools that use a core as the fact list for a one-line proof, and choose what the solver sees first.
 - [[Proof Assistant Kernels]]: what a small trusted kernel is and why replaying into one removes the solver from the trusted base.
 - [[Effectively Propositional Logic and Decidable Fragments]]: fragments where cores and proofs stay finite and simple.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolants computed from refutation proofs.

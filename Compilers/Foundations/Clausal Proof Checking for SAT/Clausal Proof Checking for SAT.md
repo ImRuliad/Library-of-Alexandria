@@ -436,4 +436,4 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - [[Translation Validation]] and [[Verified Compilers]]: the certificate-plus-checker pattern for compilers; CakeML compiles cake_lpr.
 - [[Effectively Propositional Logic and Decidable Fragments]]: first-order fragments that reduce to SAT-like reasoning.
 - [[Linear Arithmetic in SMT Solvers]]: Farkas certificates, the arithmetic counterpart of a RUP step.
-- [[Hammers and Premise Selection]] (planned): proof assistants calling external provers and reconstructing their proofs.
+- [[Hammers and Premise Selection]]: proof assistants calling external provers and reconstructing their proofs.

@@ -613,6 +613,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[Unsat Cores and Proof Production in SMT]]: how arithmetic lemmas fit into a full SMT refutation.
 - [[Clausal Proof Checking for SAT]]: the Boolean half of the same proofs.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying Farkas steps in Isabelle and Lean.
+- [[Hammers and Premise Selection]]: proof assistants that send goals to these solvers with facts picked from a library.
 - [[SMT Quantifier Instantiation and Triggers]]: the other main theory-side engine, for quantified formulas.
 - [[Effectively Propositional Logic and Decidable Fragments]]: what stays decidable once quantifiers enter.
 - [[Presburger Arithmetic and Quantifier Elimination]] (planned): integer arithmetic with quantifiers, Cooper's algorithm and the Omega test.

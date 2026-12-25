@@ -34,7 +34,7 @@ sources:
   - https://openwall.com/lists/oss-security/2026/10/26/8
   - https://www.mankier.com/1/rocqchk
 created: 2026-11-26
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -333,3 +333,4 @@ Note the last column. A Lean kernel proved correct in Lean still runs on Lean's 
 - [[Normalization by Evaluation]] — The evaluate-then-read-back algorithm behind `vm_compute`, `native_compute` and NbE-based checkers like McTT.
 - [[Environment Machines]] — The ZAM that Rocq's virtual machine is derived from, and the other classic λ-calculus machines.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — How Isabelle, Lean and Rocq replay or certify SMT solver proofs in these kernels: `smt`, lean-smt, SMTCoq, `bv_decide`.
+- [[Hammers and Premise Selection]] — Untrusted proof search made safe by the kernel: Sledgehammer, CoqHammer, LeanHammer.

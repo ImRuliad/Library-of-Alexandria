@@ -51,7 +51,7 @@ sources:
   - https://docs.sel4.systems/projects/sel4/verified-configurations.html
   - https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/
 created: 2026-11-26
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -537,3 +537,4 @@ Open problems as of late 2026:
 - [[Loop Invariants and Hoare Logic]] — What a VC generator computes: weakest preconditions over invariant-annotated loops.
 - [[Proof Stability in Auto-Active Verifiers]] — The engineering cost of compiler and systems proofs built on SMT rather than a kernel.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — SMT automation checked by a proof assistant's kernel, including the `bv_decide` pipeline behind the LLVM rewrite proofs.
+- [[Hammers and Premise Selection]] — How Isabelle, Rocq and Lean find library lemmas and close routine goals automatically.

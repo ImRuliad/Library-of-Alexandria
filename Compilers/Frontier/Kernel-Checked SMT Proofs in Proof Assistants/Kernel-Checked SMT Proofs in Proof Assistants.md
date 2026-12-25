@@ -37,6 +37,7 @@ sources:
   - https://link.springer.com/chapter/10.1007/978-3-031-30823-9_19
   - https://verse-lab.org/papers/veil-dafny26.pdf
   - https://arxiv.org/html/2512.20486v1
+  - https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist/Isabelle2026/doc/NEWS.html
 created: 2026-12-20
 updated: 2026-12-25
 ---
@@ -145,7 +146,7 @@ Both preprocessing stages in lean-smt "produce proofs", so the translation is ch
 
 ---
 
-*A "hammer" is the user-facing wrapper: pick a few hundred relevant library facts, send them with the goal to several provers in parallel, and turn whatever succeeds into a short proof script the kernel accepts.*
+*A "hammer" is the user-facing wrapper: pick a few hundred relevant library facts, send them with the goal to several provers in parallel, and turn whatever succeeds into a short proof script the kernel accepts. The full story is in [[Hammers and Premise Selection]].*
 
 Isabelle's Sledgehammer is the model. Its relevance filter picks lemmas from the loaded libraries (MePo by shared constants, MaSh by machine learning; "The MeSh filter combines MePo and MaSh. This is the default."), runs a subset of CVC4, E, SPASS, Vampire, veriT, Z3 and Zipperposition in parallel, and returns a one-line proof that it has *preplayed* (tried in Isabelle, by default for up to 1 second) ([Sledgehammer manual](https://www.isabelle.in.tum.de/dist/library/Doc/Sledgehammer/sledgehammer.pdf)). The proof is either `metis` with the facts the prover used, whose inferences go "through the kernel" and are "correct by construction", or `smt` with the same facts, which re-runs a solver and replays its proof.
 
@@ -378,7 +379,8 @@ On 9,904 theorems about `Int`, `Nat` and `List` (30 s limit), hints helped in ev
 *As of December 2026: Isabelle has the most mature pipeline, Lean has the most activity, Rocq's SMTCoq is stable but slower-moving, and solver vendors have started emitting proof-assistant-ready certificates themselves.*
 
 - **Solvers target proof assistants directly.** Z3 5.3.0 added "native Boolean proof certificates and Lean reconstruction for QF_LRA and QF_UF" and outlines long refutations "into bounded Lean lemmas for scalable proof replay"; 5.3.1 (October 2026) extended Lean reconstruction to refutations from Z3's legacy proof object and extended the F*/Pulse proof checker ([Z3 release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)). cvc5 1.4.1 (September 2026) removed LFSC output entirely ([cvc5 NEWS](https://github.com/cvc5/cvc5/blob/main/NEWS.md)), which matters for tools like SMTCoq whose CVC4 route reads LFSC.
-- **Lean has several overlapping options.** lean-smt (kernel replay, cvc5), `querysmt` (hints, no solver at check time), LeanHammer (premise selection + Duper), `grind` (native), `bv_decide` (verified LRAT), and Blaster, an Input Output project whose December 2026 listing requires Z3 5.4.0 and Lean 4.24.0, self-reports 289/421 goals on a shared benchmark versus 240 for `hammer` and 215 for `grind`, and still closes valid goals with `admit` ([Blaster](https://reservoir.lean-lang.org/@input-output-hk/Blaster)).
+- **Isabelle2026 (October 2026) ships cvc5 replay.** Its NEWS lists "Reconstruction is now possible using the SMT solver cvc5", updates replay to the latest Alethe standard, bundles cvc5 1.3.4 and veriT 2026.05, and lets Sledgehammer suggest `by (smt (cvc5, ...))`. Sledgehammer stopped suggesting `smt (z3)` proofs one release earlier, in Isabelle2025-1 ([NEWS](https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist/Isabelle2026/doc/NEWS.html)).
+- **Lean has several overlapping options.** lean-smt (kernel replay, cvc5), `querysmt` (hints, no solver at check time), LeanHammer (premise selection, then Duper, `grind` and lean-smt side by side; see [[Hammers and Premise Selection]]), `grind` (native), `bv_decide` (verified LRAT), and Blaster, an Input Output project whose December 2026 listing requires Z3 5.4.0 and Lean 4.24.0, self-reports 289/421 goals on a shared benchmark versus 240 for `hammer` and 215 for `grind`, and still closes valid goals with `admit` ([Blaster](https://reservoir.lean-lang.org/@input-output-hk/Blaster)).
 - **Verification frameworks feel the replay cost.** Veil, an Ivy-style protocol verifier in Lean, sends goals to cvc5 or Z3 through Lean-auto or lean-smt; reconstructed proofs cost "a 3-5x performance penalty" and Veil is "more than 10x slower than Ivy" on SMT-based automation (160 s vs 50 s on its largest case study) ([Dafny 2026](https://verse-lab.org/papers/veil-dafny26.pdf); see [[Effectively Propositional Logic and Decidable Fragments]] and [[Inductive Invariant Inference for Distributed Protocols]]).
 - **The auto-active side moves toward interaction, not yet toward kernels.** A proposed Interactive Proof Mode for Dafny lets a user mark a failing obligation with `{:ipm}`, apply tactics against Z3, and paste back the resulting Dafny proof; it is "a proof of concept" and still checks with Z3 rather than a kernel ([Ciobâcă, Mercas, Leino, Timon](https://arxiv.org/html/2512.20486v1)).
 - **Rocq.** The latest SMTCoq release on opam is 2.3 for Coq 8.20 (September 2024) ([package page](https://rocq-prover.org/p/coq-smtcoq)); Sniper documents Coq 8.17 and veriT ([Sniper](https://github.com/smtcoq/sniper)).
@@ -451,6 +453,7 @@ Open problems:
 *Where the proofs come from, what checks them, and the verification tools that would benefit from kernel-checked automation.*
 
 - [[Unsat Cores and Proof Production in SMT]]: the proof formats (CPC, Alethe, Z3 logs) and standalone checkers (Ethos, Logos, Carcara) this note's tools consume.
+- [[Hammers and Premise Selection]]: the step before this one, choosing which facts the solver sees, and the one-line proofs that need no solver replay.
 - [[Proof Assistant Kernels]]: the LCF and de Bruijn designs, and kernel computation used by reflection.
 - [[Proof Stability in Auto-Active Verifiers]]: why trusting and re-running Z3 makes proofs brittle, and what stored certificates and hints fix.
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, which `grind` runs natively and which reconstruction struggles with.
