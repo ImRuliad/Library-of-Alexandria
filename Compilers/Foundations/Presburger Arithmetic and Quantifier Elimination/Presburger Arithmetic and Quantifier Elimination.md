@@ -538,7 +538,7 @@ In the same year, Chistikov, Mansutti and Starchak got elimination down to nonde
 
 Rows one to three: [Haase](https://www.cs.ox.ac.uk/people/christoph.haase/home/publication/haa-18/haa-18.pdf). Row four: [Horbach, Voigt, Weidenbach](https://arxiv.org/abs/1703.01212). Row five: [Voigt](https://arxiv.org/pdf/1705.08792), an arithmetic extension of the class in [[Effectively Propositional Logic and Decidable Fragments]]. Row six: [Mansutti and Starchak](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.MFCS.2025.72).
 
-Row four is the one verifiers run into. A read-only Boolean array indexed by integers *is* a unary predicate, so quantified claims about arrays plus index arithmetic have no complete procedure. That is one reason auto-active verifiers such as Dafny fall back on triggers ([[SMT Quantifier Instantiation and Triggers]]). Nonlinear terms get their own heuristics ([[Nonlinear Arithmetic in SMT Solvers]], planned note).
+Row four is the one verifiers run into. A read-only Boolean array indexed by integers *is* a unary predicate, so quantified claims about arrays plus index arithmetic have no complete procedure. That is one reason auto-active verifiers such as Dafny fall back on triggers ([[SMT Quantifier Instantiation and Triggers]]). Nonlinear terms get their own heuristics ([[Nonlinear Arithmetic in SMT Solvers]]).
 
 ---
 
@@ -674,5 +674,5 @@ Row four is the one verifiers run into. A read-only Boolean array indexed by int
 - [[Parameterized Verification and Counter Abstraction]], [[Vector Addition Systems and Coverability]] and [[Petri Net Structural Reductions and Invariants]]: counter systems whose reachable sets are studied with Presburger formulas.
 - [[Regular Expression Engines]]: the automaton operations (subset construction, minimization) used by the bit-by-bit method.
 - [[Translation Validation]] and [[Program Synthesis]]: checking a transformation, and building the witness function.
-- [[Nonlinear Arithmetic in SMT Solvers]] (planned): what solvers do once variables get multiplied.
+- [[Nonlinear Arithmetic in SMT Solvers]]: what solvers do once variables get multiplied.
 - [[Proof Complexity for Solver Builders]] (planned): lower bounds on proof length, of which Fischer and Rabin's is an extreme case.

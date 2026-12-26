@@ -423,7 +423,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 - **Failures are hard to explain.** "Unknown" from E-matching means "no trigger fired", not "this is false". Synthesizing the missing term helps on a minority of files today ([FAC 2023](https://alebugariu.github.io/assets/pdf/papers/BugariuTerGabrielyanMueller23.pdf)).
 - **Loop detection is syntactic.** Dafny's check compares each candidate trigger with the terms in that quantifier's own body ([CAV 2016](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/krml253.pdf)); loops that run through several quantifiers or through equalities show up only in solver traces, which is what the Axiom Profiler's 28 new loops were.
 - **Stability across solver versions.** Mariposa found three of six projects notably less stable on newer Z3 versions, so upgrading the solver can break proofs that used to pass (how projects pin solvers and migrate is in [[Proof Stability in Auto-Active Verifiers]]) ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)).
-- **Arithmetic inside patterns.** Triggers cannot contain arithmetic, so facts like "for all i, s[i] <= s[i+1]" need re-encoding; nonlinear arithmetic adds its own heuristics.
+- **Arithmetic inside patterns.** Triggers cannot contain arithmetic, so facts like "for all i, s[i] <= s[i+1]" need re-encoding; [[Nonlinear Arithmetic in SMT Solvers|nonlinear arithmetic]] adds its own heuristics.
 - **Higher-order quantifiers.** As verifiers encode closures and lambdas, solvers need higher-order matching; Z3 5.3's new engine is early.
 
 ---
@@ -477,6 +477,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
 - [[Superposition and Saturation Theorem Proving]]: the other way to use "for all" facts: keep the variables, unify, and never pick a trigger.
+- [[Nonlinear Arithmetic in SMT Solvers]]: the other undecidable part of a typical verifier query.
 - [[Linear Arithmetic in SMT Solvers]]: the ground arithmetic solver that instances are handed to.
 - [[Proof Stability in Auto-Active Verifiers]]: measuring, explaining and fixing proofs that flip after harmless edits or solver upgrades.
 - [[Unsat Cores and Proof Production in SMT]]: unsat cores that name quantified axioms but not their instances, and the `inst` steps in Z3 proof logs and cvc5 proofs.

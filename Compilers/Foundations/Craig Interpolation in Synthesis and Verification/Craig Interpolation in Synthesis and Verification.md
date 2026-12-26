@@ -418,6 +418,7 @@ Open problems:
 
 *Where interpolants are consumed, and the neighbouring techniques that compete with or feed them.*
 
+- [[Nonlinear Arithmetic in SMT Solvers]]: the same refinement loop, applied to multiplication.
 - [[Linear Arithmetic in SMT Solvers]]: Farkas interpolants, read off a simplex conflict.
 - [[Presburger Arithmetic and Quantifier Elimination]]: exact quantifier elimination for integers, the operation interpolation sidesteps.
 - [[Don't-Cares and Boolean Relations]]: the windows and care sets that `mfs` builds before reading the new function off an interpolant.

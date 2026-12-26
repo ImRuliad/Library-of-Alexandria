@@ -556,6 +556,7 @@ Open problems:
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] and [[Proof Assistant Kernels]]: how an untrusted prover's result becomes a trusted theorem.
 - [[Unsat Cores and Proof Production in SMT]] and [[Clausal Proof Checking for SAT]]: proof output from the neighbouring solver families.
 - [[Effectively Propositional Logic and Decidable Fragments]]: a fragment with its own CASC division up to 2025.
+- [[Nonlinear Arithmetic in SMT Solvers]]: Gröbner bases, completion for polynomials.
 - [[Linear Arithmetic in SMT Solvers]]: what superposition provers lack and borrow.
 - [[Craig Interpolation in Synthesis and Verification]] and [[Inductive Invariant Inference for Distributed Protocols]]: other uses of first-order proof search.
 - [[Trait Solving]]: Knuth-Bendix completion in the Swift compiler.

@@ -143,7 +143,7 @@ One such set of inequalities is an ordinary linear program without an objective.
 | Linear real arithmetic (QF_LRA) | $\sum a_i x_i \le c$, rational $x_i$ | Polynomial | Simplex |
 | Linear integer arithmetic (QF_LIA) | same, integer $x_i$ | NP-complete | Simplex plus rounding, cuts and branching |
 
-The complexity entries for the last two rows are from [Bromberger's thesis](https://jahrbib.sulb.uni-saarland.de/bitstream/20.500.11880/28955/1/thesis_bromberger_v20200224.pdf). "QF" means quantifier-free. With quantifiers, the integer case is [[Presburger Arithmetic and Quantifier Elimination|Presburger arithmetic]]. Multiplying two variables leaves the linear world entirely, and solvers treat it as a separate, later stage.
+The complexity entries for the last two rows are from [Bromberger's thesis](https://jahrbib.sulb.uni-saarland.de/bitstream/20.500.11880/28955/1/thesis_bromberger_v20200224.pdf). "QF" means quantifier-free. With quantifiers, the integer case is [[Presburger Arithmetic and Quantifier Elimination|Presburger arithmetic]]. Multiplying two variables leaves the linear world entirely, and solvers treat it as a separate, later stage ([[Nonlinear Arithmetic in SMT Solvers]]).
 
 ### Farkas' Lemma: What "Unsat" Looks Like
 
@@ -617,6 +617,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[Hammers and Premise Selection]]: proof assistants that send goals to these solvers with facts picked from a library.
 - [[SMT Quantifier Instantiation and Triggers]]: the other main theory-side engine, for quantified formulas.
 - [[Effectively Propositional Logic and Decidable Fragments]]: what stays decidable once quantifiers enter.
+- [[Nonlinear Arithmetic in SMT Solvers]]: what happens when two variables are multiplied, and how the lemmas come back to simplex.
 - [[Presburger Arithmetic and Quantifier Elimination]]: integer arithmetic with quantifiers, Cooper's algorithm and the Omega test.
 - [[Pseudo-Boolean Proof Logging]]: cutting planes over 0/1 variables as a proof system.
 - [[Craig Interpolation in Synthesis and Verification]]: Farkas interpolants in context.

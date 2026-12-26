@@ -302,7 +302,7 @@ method Sum(n: int) returns (s: int)
 }
 ```
 
-Note the arithmetic: the sum conjunct is **non-linear** ($i \cdot (i-1)$). Non-linear integer arithmetic is undecidable, so SMT solvers handle it heuristically, and a proof like this can work in one solver version and time out in the next.
+Note the arithmetic: the sum conjunct is **non-linear** ($i \cdot (i-1)$). [[Nonlinear Arithmetic in SMT Solvers|Non-linear integer arithmetic]] is undecidable, so SMT solvers handle it heuristically, and a proof like this can work in one solver version and time out in the next.
 
 ### The Verifier Is a Compiler
 
@@ -552,6 +552,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 ---
 *The compiler analyses that compute invariants automatically, the verification work that needs them, and the notes on what can go wrong with the proof's assumptions.*
 
+- [[Nonlinear Arithmetic in SMT Solvers]]: what the solver tries on products of variables, and why a manual lemma helps.
 - [[Linear Arithmetic in SMT Solvers]]: how the solver decides the arithmetic in verification conditions; Farkas' lemma as a certificate.
 - [[Loop Bound Analysis]]: a variant's starting value is a bound on the loop's iteration count, used for timing and complexity analysis.
 - [[Abstract Interpretation]] — Automatic invariant inference in a fixed domain; the compiler's version of this note.
