@@ -18,7 +18,7 @@ sources:
   - https://brink.dev/blog/2026/06/25/bedrock-deterministic-hypervisor/
   - https://s2.dev/blog/dst
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -237,3 +237,4 @@ Open problems:
 - [[Differential Testing of Consensus Clients]] — comparing independent Ethereum clients and an executable spec on the same inputs; Antithesis tested the Merge as a whole-system simulation.
 - [[Executable Specifications as Test Oracles]] — specified oracles for the deterministic state-transition parts that simulation leaves to vectors.
 - [[Non-Finality Resilience Testing]] — property checks over days of degraded operation: memory, disk and recovery of Ethereum clients when finality stops.
+- [[Network Simulation for Protocol Design]] — the same virtual clock used to measure speed under realistic networks, not to find bugs.

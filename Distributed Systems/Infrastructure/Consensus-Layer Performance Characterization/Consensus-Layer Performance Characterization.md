@@ -48,7 +48,7 @@ sources:
   - https://blog.ethereum.org/en/2026/09/07/protocol-hegota-eips
   - https://eips.ethereum.org/EIPS/eip-8292
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -261,7 +261,7 @@ Nothing in this run's searches documents a perf-net built for consensus-layer ti
 
 - **Bandwidth.** The network-limit devnets (above) and the 1,000-node glamsterdam-devnet-9 with 3M exited validators to inflate state ([[Testnet Lifecycle and Shadow Forks]], [[Non-Finality Resilience Testing]]).
 - **Short-slot branches.** A 6 s EIP-7782 prototype in Geth and Prysm on a three-node Kurtosis network, with no published measurements ([Prototyping EIP-7782](https://notes.ethereum.org/@miloss/Prototyping_EIP-7782)); by May 2026 a six-second branch ran on Kurtosis and most clients had parameterized slot times in trunk ([session notes](https://hackmd.io/@nixorokish/short-slots-ethp2p)).
-- **Simulation.** Shadow-based subnet simulations, with a re-run planned using bit lists instead of validator IDs ([session notes](https://hackmd.io/@nixorokish/short-slots-ethp2p)).
+- **Simulation.** Attestation subnet simulations, with a re-run planned using bit lists instead of validator IDs ([session notes](https://hackmd.io/@nixorokish/short-slots-ethp2p), which name Shadow for the ETH-P2P broadcast benchmark but no simulator for the subnet runs; [[Network Simulation for Protocol Design]]).
 
 What a CL equivalent of the EL's 20M gas/s rule would need, judging by the gaps above (my synthesis, not a published plan):
 
@@ -309,7 +309,7 @@ The lesson the data keeps repeating: release timing, not the network, consumes m
 |---|---|---|
 | Passive mainnet data (Xatu) | Real load, real operators, long history | Few vantage points, event overhead, can't test a slot length that doesn't exist |
 | Devnets and perf-nets | Can try 6 s or 30 blobs; controlled | Synthetic load, homogeneous hardware, no timing games |
-| Simulation (Shadow) | Large scale, cheap to sweep | Only as good as its latency and client models |
+| Simulation (Shadow, [[Network Simulation for Protocol Design]]) | Large scale, cheap to sweep | Only as good as its latency and client models; Shadow charges no CPU time |
 | Single-question studies | Fast, targeted | Different windows and definitions; hard to combine |
 
 - **No decision rule.** The EL had "20M gas/s × 4 s"; the CL has no agreed equivalent for slot length or deadlines, so studies inform debate without settling it.
@@ -354,3 +354,4 @@ The lesson the data keeps repeating: release timing, not the network, consumes m
 - [[Performance Regression Detection]], [[Metrics Pipelines and Histograms]] and [[Gray and Fail-Slow Failures]] — the general methods: gates, percentiles and slow minorities.
 - [[Differential Testing of Consensus Clients]] — correctness testing alongside performance testing.
 - [[Validator Network Anonymity]] — why timing data is redacted.
+- [[Network Simulation for Protocol Design]] — testing gossip and slot changes before devnets, and how far simulated timings can be trusted.

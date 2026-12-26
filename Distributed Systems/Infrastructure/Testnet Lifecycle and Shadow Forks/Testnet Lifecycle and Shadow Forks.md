@@ -47,7 +47,7 @@ sources:
   - https://sigmaprime.io/blog/pectra-holesky-incident/
   - https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -322,3 +322,4 @@ The last rung is mainnet itself. After Pectra's mainnet fork finalized on May 7,
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) checkpoint sync, which shadow fork nodes use to start.
 - [[Reconfiguration]] — changing a replicated system's membership or rules while it runs.
 - [[Consensus-Layer Performance Characterization]] — perf-devnets, bloatnet and network-limit devnets, and the consensus-layer perf-net that was never built.
+- [[Network Simulation for Protocol Design]] — the step before a devnet: thousands of simulated nodes in Shadow (a simulator, unrelated to shadow forks).

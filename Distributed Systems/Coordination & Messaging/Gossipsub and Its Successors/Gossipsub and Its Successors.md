@@ -34,9 +34,11 @@ sources:
   - https://hackmd.io/@sukunrt/rkaAZAeUfx
   - https://arxiv.org/pdf/2610.21526
   - https://specs.optimism.io/protocol/rollup-node-p2p.html
+  - https://etherworld.co/ethereum-protocol-update-acdc-190/
+  - https://etherworld.co/ethereum-protocol-update-acdc-193/
   - https://coinranking.com/news/ethereum-targets-january-26-glamsterdam-mainnet-hoodi-test-december
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -258,7 +260,7 @@ ProbeLab's breakdown explains the gap: about 70% of remaining duplicates came fr
 
 ### Large Messages: Staggering, Fragments and IMRECEIVING
 
-Vac's researchers attacked the in-flight problem directly, all in Shadow with nim-libp2p:
+Vac's researchers attacked the in-flight problem directly, all in the Shadow simulator ([[Network Simulation for Protocol Design]]) with nim-libp2p:
 
 - **Staggering:** send to mesh peers one at a time or in small groups, so `IDONTWANT`s have time to land. With `IDONTWANT`, bandwidth fell up to 60% (sequential) or 38% (three parallel sends), but staggering alone can add latency ([arXiv 2504.10365](https://arxiv.org/html/2504.10365v1)).
 - **Fragmentation:** split a message into pieces and relay each as soon as it arrives, pipelining hops; four fragments cut 1 MB latency up to about 55%, and all three techniques together over 64% ([same paper](https://arxiv.org/html/2504.10365v1)).
@@ -323,11 +325,12 @@ Two directions question the mesh itself:
 
 ---
 
-*As of December 12, 2026: gossipsub v1.2 is what Ethereum mainnet runs, partial messages are specified and being merged into consensus clients for Glamsterdam-era devnets, the announce-and-pull and IMRECEIVING ideas remain proposals, and new work questions both the fixed mesh and the scoring model.*
+*As of December 2026: gossipsub v1.2 is what Ethereum mainnet runs, partial messages are specified and being merged into consensus clients for Glamsterdam-era devnets, the announce-and-pull and IMRECEIVING ideas remain proposals, and new work questions both the fixed mesh and the scoring model.*
 
 - **Ethereum.** About 95% of discovered nodes advertised `/meshsub/1.2.0` by May 2025 ([ProbeLab](https://ethresear.ch/t/impact-of-idontwant-in-the-number-of-duplicates/22652)). Partial columns: every execution client merged its side and Prysm runs it behind `--partial-data-columns` in test configs ([ethpandaops tracker](https://notes.ethereum.org/@ethpandaops/blob-scaling-2026)); on the August 12, 2026 call Lighthouse was in final review for partial messages in Gloas and Prysm was close to merging Gloas partial columns for Glamsterdam devnet 7 ([Ethereum Magicians](https://ethereum-magicians.org/t/p2p-networking-6-august-12-2026/29404)). The extension needs no hard fork ([MarcoPolo](https://ethresear.ch/t/gossipsubs-partial-messages-extension-and-cell-level-dissemination/23017)); Glamsterdam itself forks Hoodi on December 15, 2026, with January 26, 2027 as the tentative mainnet date ([Coinranking, Dec 8, 2026](https://coinranking.com/news/ethereum-targets-january-26-glamsterdam-mainnet-hoodi-test-december)). I found no source saying partial columns are on by default on mainnet yet.
 - **Alternatives in production.** Optimum's RLNC sidecar went live on mainnet October 20, 2026 as an opt-in path beside gossipsub (see [[Network Coding for Data Availability]]).
 - **Robustness.** An October 2026 study of four blockchain gossip designs found gossipsub the most bandwidth-efficient under mobile adversaries but fragile elsewhere: at very low message rates (0.01 msg/s) scoring prunes honest peers and coverage in small networks can drop to about 10%; with 33% of peers selectively dropping messages, coverage for 100 to 200 nodes sat around 65-66%, at the edge of a BFT quorum. Their reading: the score assumes a steady message rate and predictable latency ([Li, Albrecht, Armknecht, Karame, arXiv 2610.21526](https://arxiv.org/pdf/2610.21526)).
+- **Chunked payloads and bundled votes, declined for Hegotá.** EIP-8411 (split the execution payload into gossip chunks, about three times faster in simulation) and EIP-8334 (bundle attestations, about half the bandwidth for home nodes in simulation) reached Considered for Inclusion on October 29, 2026 ([ACDC 190](https://etherworld.co/ethereum-protocol-update-acdc-190/)) and were declined on December 10 when the fork's scope was cut ([ACDC 193](https://etherworld.co/ethereum-protocol-update-acdc-193/)). [[Network Simulation for Protocol Design]] covers how far those simulated gains can be trusted.
 - **Security bugs.** In July 2026 Ethereum Foundation agents found CVE-2026-34219, a remotely triggerable panic in libp2p's gossipsub (see [[LLM Agents for Bug Hunting in Distributed Systems]]).
 - **Beyond Ethereum.** Filecoin runs gossipsub ([Vyzovitis et al.](https://arxiv.org/abs/2007.02754)); the OP Stack uses gossipsub v1.1 to spread L2 blocks ahead of L1, though its per-topic scoring section is still a TODO ([OP Stack spec](https://specs.optimism.io/protocol/rollup-node-p2p.html)).
 
@@ -402,4 +405,5 @@ Open problems:
 - [[LLM Agents for Bug Hunting in Distributed Systems]]: the 2026 gossipsub CVE.
 - [[Tail Latency and Hedging]]: the same latency-versus-redundant-work trade in request serving.
 - Planned: [[Erasure-Coded Block Propagation]].
+- [[Network Simulation for Protocol Design]]: the simulators behind most numbers in this note, what they leave out, and how they compare with real networks.
 - [[Consensus-Layer Performance Characterization]]: how block, blob and attestation gossip timing is measured on mainnet (Xatu, Hermes) and what the 2026 dispersion numbers show.

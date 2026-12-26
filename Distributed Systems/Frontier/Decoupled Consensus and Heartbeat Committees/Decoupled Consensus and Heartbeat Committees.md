@@ -400,3 +400,4 @@ Sources: [pq.ethereum.org glossary](https://pq.ethereum.org/glossary/), [pq-orbi
 - [[One-Round BFT Finality]] — trading fault tolerance for finality speed.
 - [[Executable Specifications as Test Oracles]] — running consensus specs to find attacks.
 - [[Formal Methods in Practice]] — machine-checked proofs of protocols like this one.
+- [[Network Simulation for Protocol Design]] — how the larger per-subnet vote loads are being tested before devnets.

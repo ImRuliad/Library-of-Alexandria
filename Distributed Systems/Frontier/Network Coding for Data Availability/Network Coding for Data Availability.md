@@ -36,7 +36,7 @@ sources:
   - https://crypto.news/ethereum-p2p-protocol-mump2p-faster-block-delivery/
   - https://www.kucoin.com/news/flash/optimum-s-mump2p-protocol-speeds-up-ethereum-block-propagation-by-2-42x
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -387,4 +387,5 @@ Notes on the table:
 - [[Byzantine Fault Tolerance]] and [[Proof-of-Stake Consensus]]: the adversary and the chains that need this.
 - [[Authenticated Data Structures]]: Merkle paths, sparse trees and accumulators, the general form of the per-piece proofs used here.
 - Planned: [[Erasure-Coded Block Propagation]], [[Verifiable Information Dispersal]].
+- [[Network Simulation for Protocol Design]]: how coded broadcast is compared with gossipsub in Shadow and in-process harnesses.
 - [[Broadcast Authentication and Delayed Key Disclosure]] — TESLA-style delayed disclosure, the timing idea behind DART's delayed checksums against pollution.
