@@ -78,7 +78,7 @@ updated: 2026-12-25
 
 *A "satisfiable" answer is easy to check: plug in the model. An "unsatisfiable" answer claims that no assignment out of $2^n$ works, and the only evidence is the solver's word, unless it writes a proof.*
 
-SAT solvers sit under a great deal of compiler and verification tooling: [[Logic Equivalence Checking]] of netlists, [[Translation Validation]] and [[Superoptimization]] queries, bit-vector decision procedures, [[Symbolic Model Checking]] and bounded model checking, [[Exact Logic Synthesis]], and the bit-blasting inside SMT solvers and proof assistants. In almost all of these, the interesting answer is UNSAT: "no counterexample exists", "these two circuits are equivalent", "this transformation is correct".
+SAT solvers sit under a great deal of compiler and verification tooling: [[Logic Equivalence Checking]] of netlists, [[Translation Validation]] and [[Superoptimization]] queries, [[Bit-Vector Solving and Bit-Blasting|bit-vector decision procedures]], [[Symbolic Model Checking]] and bounded model checking, [[Exact Logic Synthesis]], and the bit-blasting inside SMT solvers and proof assistants. In almost all of these, the interesting answer is UNSAT: "no counterexample exists", "these two circuits are equivalent", "this transformation is correct".
 
 A wrong UNSAT is silent. The tool reports success and nobody looks further. The solvers that produce these answers are large, heavily optimized and full of inprocessing (variable elimination, subsumption, equivalence reasoning, symmetry handling) whose interactions are hard to test. The 2025 SAT Competition rules treat an unchecked UNSAT as worth nothing: an instance is "not solved" if the proof checker times out ([SAT Competition 2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)).
 
@@ -425,6 +425,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 *Where SAT proofs are consumed, extended to theories, or checked inside a proof assistant.*
 
 - [[Unsat Cores and Proof Production in SMT]]: SMT proof formats (CPC, Alethe, Z3 logs, eDRAT) built on top of RUP, and how theory lemmas are certified.
+- [[Bit-Vector Solving and Bit-Blasting]]: where many of these clauses come from, and why the translation needs its own proof.
 - [[Pseudo-Boolean Proof Logging]]: proofs over 0/1 inequalities, which cover the counting, parity, symmetry and optimality steps that clauses handle badly.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: Lean's `bv_decide` and its verified LRAT checker; reflection vs replay.
 - [[Proof Assistant Kernels]]: the small trusted cores that verified checkers ultimately rely on.

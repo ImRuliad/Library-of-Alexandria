@@ -135,7 +135,7 @@ Real systems mix these. Myth uses types *and* examples; Sketch and Rosette use a
 
 *Synthesis is a second-order existence question, and almost every algorithm is a way to avoid asking it directly.*
 
-The SyGuS paper states the problem in three parts: a background theory $T$ (bit-vectors, linear integer arithmetic, strings), a semantic constraint $\phi$ that mentions an unknown function $f$, and a context-free grammar $L$ of allowed bodies for $f$ ([Alur et al.](https://web.eecs.umich.edu/~weimerw/2022-481W/readings/Alur13.pdf)):
+The SyGuS paper states the problem in three parts: a background theory $T$ ([[Bit-Vector Solving and Bit-Blasting|bit-vectors]], linear integer arithmetic, strings), a semantic constraint $\phi$ that mentions an unknown function $f$, and a context-free grammar $L$ of allowed bodies for $f$ ([Alur et al.](https://web.eecs.umich.edu/~weimerw/2022-481W/readings/Alur13.pdf)):
 
 $$
 \exists e \in L.\ \ \forall \vec{x}.\ \ \phi[f := e](\vec{x}) \text{ is valid modulo } T

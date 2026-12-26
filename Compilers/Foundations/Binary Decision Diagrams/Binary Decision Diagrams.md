@@ -174,7 +174,7 @@ Known size facts ([1992 survey](https://apps.dtic.mil/sti/tr/pdf/ADA253822.pdf))
 
 - **Symmetric functions** are between linear (parity, $2n + 1$ vertices) and quadratic.
 - **Integer addition** is linear with the operand bits interleaved and exponential with one operand's bits all before the other's.
-- **Integer multiplication** is exponential in every order: "the middle two outputs of an n-bit multiplier have exponential OBDD representations" (Bryant 1991).
+- **Integer multiplication** is exponential in every order: "the middle two outputs of an n-bit multiplier have exponential OBDD representations" (Bryant 1991). SAT solvers struggle with multipliers too, for a different reason; see [[Bit-Vector Solving and Bit-Blasting]].
 - **Finding the best order** is hard. The decision version of OBDD minimization is NP-complete (Bollig and Wegener, IEEE TC 45, 1996), and exact algorithms are exponential ([Sieling, ECCC 1998](https://eccc.weizmann.ac.il/report/1998/001/download)).
 
 The rule of thumb that follows: put variables that interact close together in the order, and put "control" variables that select between cases near the top.
@@ -431,6 +431,7 @@ Open problems:
 *Where BDDs are used, and what replaced them.*
 
 - [[Set-Theoretic Types]]: lazy BDDs and BDTs as the representation of union, intersection and negation types.
+- [[Bit-Vector Solving and Bit-Blasting]]: the circuit-to-SAT route, and multipliers as the shared hard case.
 - [[Occurrence Typing and Narrowing]]: produces the union and negation types these diagrams store.
 - [[Logic Equivalence Checking]]: BDDs as the first canonical equivalence checker, then BDD sweeping, then SAT.
 - [[Don't-Cares and Boolean Relations]]: global BDD don't-cares and their windowed SAT successors.

@@ -424,7 +424,7 @@ The pattern across all three: pick code that is small, declarative and security-
 *Lean 4's speed and automation have pulled compiler verification work toward it, especially for LLVM and MLIR rewrites.*
 
 - **Lean-MLIR** (ITP 2024) formalizes a core calculus for SSA IRs with regions, plus a verified peephole rewriter, DCE and CSE, mostly with bitwidth-generic proofs; it proved 60 of the 93 Alive test cases its LLVM fragment could express (54 automatically, 6 by hand) ([Bhat et al.](https://export.arxiv.org/pdf/2407.03685)). See [[MLIR]] and [[SSA Form]].
-- **`bv_decide`** (OOPSLA 2025) is an end-to-end verified bit-blaster inside Lean: it proves a bit-vector goal or returns a counterexample, solves more SMT-LIB theorems than the verified CoqQFBV, and verified over 7,000 SMT statements extracted from LLVM rewrites ([Böving et al.](https://api.crossref.org/works/10.1145%2F3763167)). That puts Alive-style automation inside a proof assistant, so the solver no longer has to be trusted.
+- **`bv_decide`** (OOPSLA 2025) is an end-to-end verified [[Bit-Vector Solving and Bit-Blasting|bit-blaster]] inside Lean: it proves a bit-vector goal or returns a counterexample, solves more SMT-LIB theorems than the verified CoqQFBV, and verified over 7,000 SMT statements extracted from LLVM rewrites ([Böving et al.](https://api.crossref.org/works/10.1145%2F3763167)). That puts Alive-style automation inside a proof assistant, so the solver no longer has to be trusted.
 - **CompCert4Lean** (November 2026) ported the verified core of CompCert 3.17, from typed CompCert C to x86-64 assembly, from Rocq to Lean in about six weeks, with one expert directing parallel LLM agents. All 4,908 recorded proof obligations are discharged without project-specific axioms, and the result builds runnable Linux binaries. Of 1,071 human interactions, 88.8% were about coordination and only three gave technical direction ([Wang, Chen, Long & Rinard](https://arxiv.org/abs/2611.21084)). It is a preprint, submitted 16 November 2026.
 
 ### LLM-Written Proofs
@@ -511,6 +511,7 @@ Open problems as of late 2026:
 *The testing and validation alternatives, the passes CompCert and CakeML prove, and the logic their proofs use.*
 
 - [[Compiler Testing and Fuzzing]] — Csmith, the testing counterpart that found CompCert's unverified-front-end bugs.
+- [[Bit-Vector Solving and Bit-Blasting]] — The decision procedure that `bv_decide` verifies.
 - [[Classic Optimizations]] — The InstCombine folds that now need Alive2 proofs.
 - [[Dataflow Analysis]] — The Kildall-style analyses whose soundness CompCert proves.
 - [[Register Allocation]] — CompCert's validated graph-coloring allocator.

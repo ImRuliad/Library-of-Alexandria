@@ -307,7 +307,7 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 
 - **Refinement types make the same choice.** [[Dependent and Refinement Types|Refinement type checkers]] keep predicates quantifier-free so that subtyping checks are decidable SMT queries; ΛEPR is the first system in this note to take quantified refinements into a language while keeping decidability ([OOPSLA 2026](https://gowthamk.github.io/docs/oopsla26.pdf)).
 - **Triggers are a compiler-like heuristic.** Auto-active verifiers built on E-matching depend on [[SMT Quantifier Instantiation and Triggers|trigger selection]], and a bad trigger causes matching loops and the butterfly effect quoted above. The quantifier alternation graph is a static check on a specification language, exactly like a type rule, that removes the guesswork.
-- **[[Translation Validation]] and [[Superoptimization]]** pose quantifier-free bit-vector queries by design: the same lesson, that predictable checks come from restricting the query language.
+- **[[Translation Validation]] and [[Superoptimization]]** pose quantifier-free [[Bit-Vector Solving and Bit-Blasting|bit-vector queries]] by design: the same lesson, that predictable checks come from restricting the query language.
 - **E-matching is e-graph pattern matching.** The data structure behind [[E-Graphs and Equality Saturation|equality saturation]] in compilers came from the same Simplify prover that introduced E-matching for quantifiers.
 - **Unsat cores and interpolants come back finite.** Because EPR reduces to propositional reasoning, the explanation machinery of [[Minimal Unsatisfiable Subsets and Correction Sets]] and [[Craig Interpolation in Synthesis and Verification]] applies to it directly.
 

@@ -437,7 +437,7 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 *LEC is cheap and complete when the designs are structurally close, and it degrades quickly as they drift apart. Most open problems are about that drift: sequential changes, arithmetic, and the question of whether "equal to the reference" is even the right goal.*
 
 - **Structural similarity is the whole trick.** SAT sweeping works because internal equivalences exist. Aggressive resynthesis, resource sharing and re-architected datapaths remove them, and the miter falls back to one hard SAT call. Aborts are the result.
-- **Arithmetic.** Multipliers and other wide datapaths are a known hard case for bit-level engines. Production flows use guidance from the synthesis tool about the chosen multiplier architecture ([Formality datasheet](https://www.synopsys.com/content/dam/synopsys/implementation%26signoff/datasheets/formality-and-formality-ultra-ds.pdf)), or word-level datapath checkers such as DPV.
+- **Arithmetic.** Multipliers and other wide datapaths are a known hard case for bit-level engines ([[Bit-Vector Solving and Bit-Blasting#Why Multipliers Are Hard for SAT|why]], and what computer algebra can do about it). Production flows use guidance from the synthesis tool about the chosen multiplier architecture ([Formality datasheet](https://www.synopsys.com/content/dam/synopsys/implementation%26signoff/datasheets/formality-and-formality-ultra-ds.pdf)), or word-level datapath checkers such as DPV.
 - **Sequential checks don't scale like combinational ones.** k-induction may need a large $k$ or strengthening invariants; IC3 can stall; signal correspondence is incomplete in general. Tools therefore restrict which sequential optimizations synthesis may do, or rely on synthesis guidance, which moves trust back onto the tool being checked unless the checker re-verifies it.
 - **Setup is part of the proof.** Constraints, black boxes, scan-mode settings and X handling all change what is proven. A wrong constraint can make a real bug look equivalent. Cadence's guide puts mapping and false NEQs before solving for this reason.
 - **Trusting the checker.** An "EQ" verdict is only as good as the checker. Certified proofs, as in the 2026 IC3 work, are the hardware answer to the same question [[Verified Compilers]] answers for software.
@@ -492,6 +492,7 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 *The software twin of LEC, the hardware flows it checks, and the solvers and proof ideas it shares with the rest of the vault.*
 
 - [[Translation Validation]]: the same per-run equivalence idea for software compilers, including refinement with undefined values.
+- [[Bit-Vector Solving and Bit-Blasting]]: word-level queries turned into the same and-inverter graphs.
 - [[Verified Compilers]]: proving the tool once instead of checking every output.
 - [[LLM-Generated RTL]]: where LEC now grades model output, and the miter from the benchmark side.
 - [[LLM-Generated Testbenches and Assertions]]: assertions as the complement to equivalence when judging against a spec.

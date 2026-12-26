@@ -135,7 +135,7 @@ The fine print matters in each part:
 
 *Machine integers are fixed-width bit-vectors, and SMT solvers decide bit-vector formulas exactly, which turns "same on all inputs" into one query.*
 
-Encode both programs as formulas over bit-vector variables, then ask the solver whether there exists an input on which they differ:
+Encode both programs as formulas over [[Bit-Vector Solving and Bit-Blasting|bit-vector]] variables, then ask the solver whether there exists an input on which they differ:
 
 $$
 \exists x.\ T(x) \neq P(x)
@@ -590,6 +590,7 @@ Open problems as of late 2026:
 *The searches, verifiers and cost models a superoptimizer is built from, and where its results get gamed.*
 
 - [[Classic Optimizations]] — Peepholes, InstCombine and match.pd, where superoptimizer findings end up.
+- [[Bit-Vector Solving and Bit-Blasting]] — How the solver answers these equivalence queries, and why products are slow.
 - [[LLVM]] — The IR Souper, Minotaur and Alive2 work on, and InstCombine's rules for new folds.
 - [[Microarchitectural Performance Models]] — llvm-mca and other throughput models used as the cost in superoptimizer search.
 - [[E-Graphs and Equality Saturation]] — Denali's e-graph grew into today's rewrite-based alternative to search.

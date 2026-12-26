@@ -364,7 +364,7 @@ Open problems:
 - **Compaction.** Interpolant circuits need simplification before they are usable; heavy redundancy removal often costs more than it saves ([FMCAD 2014](https://cs.utexas.edu/~hunt/FMCAD/FMCAD14/proceedings/12_cabodi.pdf)).
 - **Synthesis quality.** Raw interpolants are often bigger and deeper than a designer's circuit, which is why proof reduction, carving and resynthesis exist ([ICCAD 2009](https://alcom.ee.ntu.edu.tw/assets/publications/iccad09-r2f.pdf); [ICCAD 2014 paper](https://www.epfl.ch/labs/lap/wp-content/uploads/2018/05/PetkovskaNov14_ConstrainedInterpolationForGuidedLogicSynthesis_ICCAD14.pdf)).
 - **Multi-output cost.** Single-proof extraction of $n$ definitions is $O(nm)$; reducing that is named as the main open problem ([Slivovsky 2026](https://ceur-ws.org/Vol-4228/short2.pdf)).
-- **Theories.** Bit-vector interpolants are still produced by reductions or bit-blasting and lifting, and which solver interpolates best depends on the engine and benchmark family ([TACAS 2026](https://cs.stanford.edu/~niemetz/publications/2026/NiemetzP-TACAS26.pdf)).
+- **Theories.** [[Bit-Vector Solving and Bit-Blasting|Bit-vector]] interpolants are still produced by reductions or bit-blasting and lifting, and which solver interpolates best depends on the engine and benchmark family ([TACAS 2026](https://cs.stanford.edu/~niemetz/publications/2026/NiemetzP-TACAS26.pdf)).
 
 ---
 

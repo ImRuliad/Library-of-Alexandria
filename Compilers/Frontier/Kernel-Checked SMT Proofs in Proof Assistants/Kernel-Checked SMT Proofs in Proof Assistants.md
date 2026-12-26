@@ -318,7 +318,7 @@ The current opam package, SMTCoq 2.3 for Coq 8.20 (September 2024), certifies an
 
 *For bit-vectors, Lean ships the reflective design in its standard distribution: reflect the goal, bit-blast it, run CaDiCaL, and check the SAT solver's LRAT proof with a checker proved sound in Lean.*
 
-The pipeline as documented ([Lean API docs](https://lean-lang.org/doc/api/Lean/Elab/Tactic/BVDecide.html)): the goal is reduced by reflection to showing an SMT-LIB-like expression is unsatisfiable, bit-blasted to an and-inverter graph, converted to CNF and given to CaDiCaL. A SAT answer aborts with a counterexample; an UNSAT answer comes with an LRAT proof, which "an LRAT checker with a soundness proof in Lean" verifies before the proofs are chained back to the goal. The clausal proof formats involved are the subject of [[Clausal Proof Checking for SAT]].
+The pipeline as documented ([Lean API docs](https://lean-lang.org/doc/api/Lean/Elab/Tactic/BVDecide.html)): the goal is reduced by reflection to showing an SMT-LIB-like expression is unsatisfiable, [[Bit-Vector Solving and Bit-Blasting|bit-blasted]] to an and-inverter graph, converted to CNF and given to CaDiCaL. A SAT answer aborts with a counterexample; an UNSAT answer comes with an LRAT proof, which "an LRAT checker with a soundness proof in Lean" verifies before the proofs are chained back to the goal. The clausal proof formats involved are the subject of [[Clausal Proof Checking for SAT]].
 
 ```lean
 -- Hand-written example, not run.
@@ -453,6 +453,7 @@ Open problems:
 *Where the proofs come from, what checks them, and the verification tools that would benefit from kernel-checked automation.*
 
 - [[Superposition and Saturation Theorem Proving]]: the provers beside the SMT solvers, and replaying Vampire's proofs in Lean.
+- [[Bit-Vector Solving and Bit-Blasting]]: how the solver behind `bv_decide` works.
 - [[Unsat Cores and Proof Production in SMT]]: the proof formats (CPC, Alethe, Z3 logs) and standalone checkers (Ethos, Logos, Carcara) this note's tools consume.
 - [[Hammers and Premise Selection]]: the step before this one, choosing which facts the solver sees, and the one-line proofs that need no solver replay.
 - [[Proof Assistant Kernels]]: the LCF and de Bruijn designs, and kernel computation used by reflection.

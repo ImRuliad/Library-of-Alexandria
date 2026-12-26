@@ -555,7 +555,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - **Small conflicts versus fast conflicts.** A single row gives a minimal explanation, but another row might give a much shorter one. Checking all rows for a conflict, not only the violated one, made CVC4 46% faster on QF_LRA ([FMCAD 2013](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD13/papers/73-Simplex-Sum-SMT.pdf)).
 - **Integer proofs.** In 2023 veriT often gave no justification for integer steps, and cvc5 sometimes didn't either ([Barbosa et al.](https://ceur-ws.org/Vol-3455/invited1.pdf)). Z3's 2026 Lean reconstruction covers reals only.
 - **Benchmarks shape solvers.** One family supplied most of primo's tuning gain. The 2026 results also depend on where the line is drawn: Yices2 won the combined real-arithmetic division, while the primo authors describe OpenSMT as the winner on QF_LRA alone.
-- **Machine integers are not mathematical integers.** Everything here assumes no overflow. Compilers that care about wraparound use bit-vectors instead, as most [[Translation Validation]] tools do, and pay for it by losing this machinery.
+- **Machine integers are not mathematical integers.** Everything here assumes no overflow. Compilers that care about wraparound use [[Bit-Vector Solving and Bit-Blasting|bit-vectors]] instead, as most [[Translation Validation]] tools do, and pay for it by losing this machinery.
 
 ---
 
@@ -611,6 +611,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 *Where arithmetic queries come from, what happens to their answers, and the neighbouring decision procedures.*
 
 - [[Superposition and Saturation Theorem Proving]]: provers strong on quantifiers and equality that borrow or rebuild this arithmetic.
+- [[Bit-Vector Solving and Bit-Blasting]]: how solvers handle integers that overflow.
 - [[Unsat Cores and Proof Production in SMT]]: how arithmetic lemmas fit into a full SMT refutation.
 - [[Clausal Proof Checking for SAT]]: the Boolean half of the same proofs.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying Farkas steps in Isabelle and Lean.

@@ -466,6 +466,7 @@ These come from different papers, machines and time limits, so read down the "wh
 *The clausal proofs this extends, the solvers that use it, and the checkers it rests on.*
 
 - [[Clausal Proof Checking for SAT]]: DRUP, DRAT, LRAT, PR and SR, the clause-based system that VeriPB generalizes.
+- [[Bit-Vector Solving and Bit-Blasting]]: multiplier circuits, where counting arguments beat clauses.
 - [[MaxSAT Algorithms]]: the core-guided, hitting-set and branch-and-bound solvers whose optimality claims these proofs certify.
 - [[Linear Arithmetic in SMT Solvers]]: Farkas certificates and integer cuts, the same arithmetic without the 0/1 restriction.
 - [[Unsat Cores and Proof Production in SMT]]: proof formats for theories beyond 0/1 variables.

@@ -504,7 +504,7 @@ lemma RowMajorInBounds(i: int, j: int, h: int, w: int)
 
 **A concrete case, October 2026.** Someone comparing two Z3 versions on 168,334 proof obligations reported one that 5.1.0 proves in 3.5 seconds and 5.3.1 hadn't finished after 300, ignoring its resource limit on the way. Their profile pointed at the cross-nested interval step. Turning off Gröbner reduction brought the answer back in 30 seconds ([Z3 issue 11315](https://github.com/Z3Prover/z3/issues/11315)). The obligation was provable all along; what changed was how the solver spent its time. Version 5.3.2, released the same day, lists "Respect resource limits during nonlinear common-factor exploration" ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 
-**Compilers mostly use bit-vectors instead.** Machine multiplication wraps, so tools for [[Translation Validation]] and [[Superoptimization]] ask about fixed-width values, which is decidable but not cheap. SAT solvers struggle even to show $a \cdot b = b \cdot a$: in 2016 Armin Biere wrote that "no known technique" managed it beyond 16 bits when the problem is given as plain clauses. Beame and Liew, who quote him, then proved that short proofs exist ([arXiv 1705.04302](https://arxiv.org/pdf/1705.04302)). Going the other way, **int-blasting** rewrites a wide `bvmul` as
+**Compilers mostly use [[Bit-Vector Solving and Bit-Blasting|bit-vectors]] instead.** Machine multiplication wraps, so tools for [[Translation Validation]] and [[Superoptimization]] ask about fixed-width values, which is decidable but not cheap. SAT solvers struggle even to show $a \cdot b = b \cdot a$: in 2016 Armin Biere wrote that "no known technique" managed it beyond 16 bits when the problem is given as plain clauses. Beame and Liew, who quote him, then proved that short proofs exist ([arXiv 1705.04302](https://arxiv.org/pdf/1705.04302)). A better encoding brought 16 bits down to seconds in 2026; [[Bit-Vector Solving and Bit-Blasting#Why Multipliers Are Hard for SAT|the details are here]]. Going the other way, **int-blasting** rewrites a wide `bvmul` as
 
 $$
 (x \cdot y) \bmod 2^k
@@ -618,6 +618,7 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 *The linear solver underneath, the neighbours that also sit at the edge of decidability, and the tools that suffer when this part misbehaves.*
 
 - [[Linear Arithmetic in SMT Solvers]]: the simplex core that every method here feeds with lemmas.
+- [[Bit-Vector Solving and Bit-Blasting]]: the same products with wraparound, turned into circuits.
 - [[Presburger Arithmetic and Quantifier Elimination]]: integers with quantifiers but no products, the decidable side of the border.
 - [[Proof Stability in Auto-Active Verifiers]]: why verifiers switch this theory off.
 - [[Unsat Cores and Proof Production in SMT]] and [[Kernel-Checked SMT Proofs in Proof Assistants]]: what happens to these lemmas in a proof.

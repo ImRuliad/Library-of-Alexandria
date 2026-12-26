@@ -312,7 +312,7 @@ Cebeci, Bjørner, Candea and Pit-Claudel took 11 unstable queries from TPot, Z3 
 | Cause | Count | Example and fix |
 | --- | --- | --- |
 | Solver bug | 6 | Ackermann literals not marked relevant, so arithmetic never learned a needed fact; patched in Z3 |
-| Misconfiguration | 2 | `smt.qi.eager_threshold` default 100 too small to unroll `power2(64)`, raising it to 200 fixes it; a pure bit-vector query bit-blasted by the default tactic, fixed with `tactic.default_tactic=smt` |
+| Misconfiguration | 2 | `smt.qi.eager_threshold` default 100 too small to unroll `power2(64)`, raising it to 200 fixes it; a pure bit-vector query [[Bit-Vector Solving and Bit-Blasting\|bit-blasted]] by the default tactic, fixed with `tactic.default_tactic=smt` |
 | Misaligned expectations | 3 | relevancy filtering plus trigger-based instantiation turns unsat into unknown about half the time depending on branching order; fixed by rewriting triggers |
 
 Their advice to verifier builders: set solver parameters explicitly and check them; don't assume an optimization only affects speed (turning relevancy off stabilized one query and made most other Dafny queries explode); make every source of randomness controllable by an explicit seed; and debug by diffing solver traces to the first divergence. The conjecture is a claim about the causes, not a proof that every unstable query has a fix.

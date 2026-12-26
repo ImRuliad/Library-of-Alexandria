@@ -570,6 +570,7 @@ Open problems:
 *Where cores get minimized, where proofs get replayed, and the verification tools that consume both.*
 
 - [[Superposition and Saturation Theorem Proving]]: proofs from first-order provers, where every inference step is recorded.
+- [[Bit-Vector Solving and Bit-Blasting]]: proofs for the theory that is mostly solved by SAT.
 - [[Nonlinear Arithmetic in SMT Solvers]]: which nonlinear lemmas have checkable proofs and which don't.
 - [[Linear Arithmetic in SMT Solvers]]: where Farkas certificates come from, and why integer lemmas are harder to certify than real ones.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: turning a solver's core into a minimal or minimum one; MUS/MCS duality and enumeration.
