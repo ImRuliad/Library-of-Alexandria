@@ -595,7 +595,7 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 **Recent engine work**
 
 - Promies, Nalbach, Ábrahám, Wagner, [More is Less](https://arxiv.org/html/2512.14269v1), 2025; Hader, Irfan, Graham-Lengrand, [Decision Heuristics in MCSat](https://link.springer.com/chapter/10.1007/978-3-031-98682-6_3), CAV 2025.
-- Babatunde, England, Sadeghimanesh, [Optimising Cylindrical Algebraic Coverings](https://arxiv.org/abs/2601.14424), 2026; Ding et al., [A Hybrid SMT-NRA Solver](https://arxiv.org/html/2507.00557v2); Brix et al., [Using GPUs And LLMs Can Be Satisfying](https://arxiv.org/abs/2603.07764v1), 2026 (abstract only).
+- Babatunde, England, Sadeghimanesh, [Optimising Cylindrical Algebraic Coverings](https://arxiv.org/abs/2601.14424), 2026 (abstract only); Ding et al., [A Hybrid SMT-NRA Solver](https://arxiv.org/html/2507.00557v2); Brix et al., [Using GPUs And LLMs Can Be Satisfying](https://arxiv.org/abs/2603.07764v1), 2026 (abstract only).
 
 **Proofs**
 
