@@ -26,7 +26,7 @@ sources:
   - https://oreilly.com/library/view/game-physics-cookbook/9781787123663/ch11s09.html
   - https://www.cs.ubc.ca/~rbridson/docs/brochu-siggraph2012-ccd.pdf
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -344,3 +344,4 @@ A rough model: per pass, extra time $\approx N_{\text{pairs}} \cdot c_{\text{cer
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — the VBD coloring that schedules truncation passes.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — caching contact features across steps, the modern form of Baraff's witness.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A full contact solver in float32: where tiny gaps run out of digits.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — The same projection idea used to drop far pairs, with FP64 behind it.

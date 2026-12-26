@@ -297,7 +297,7 @@ Read this as a check of the logic and a rough guide to the skin, not as a perfor
 ---
 *As of December 2026, candidate reuse ships in one open GPU solver's barrier mode, and the augmented Lagrangian mode of that solver shares its detection but repeats it every iteration.*
 
-- **libuipc, plain IPC.** On an RTX PRO 5000 Blackwell, PR 513 as a whole cut frame time as follows. The skin, refits, float32 rejection and leaner kernels (including [[Vertex Covers and Symmetric Self-Collision Queries|fewer edge and point queries]]) were not timed separately ([performance record](https://raw.githubusercontent.com/spiriMirror/libuipc/main/agent_docs/performance/2026-11-19-collision-detection.md)):
+- **libuipc, plain IPC.** On an RTX PRO 5000 Blackwell, PR 513 as a whole cut frame time as follows. The skin, refits, [[Conservative FP32 Rejection Before FP64 Tests|float32 rejection and stored pairs]] and leaner kernels (including [[Vertex Covers and Symmetric Self-Collision Queries|fewer edge and point queries]]) were not timed separately ([performance record](https://raw.githubusercontent.com/spiriMirror/libuipc/main/agent_docs/performance/2026-11-19-collision-detection.md)):
 
 | Scene | Before (ms/frame) | After (ms/frame) | Speedup |
 |---|---|---|---|
@@ -368,3 +368,4 @@ Read this as a check of the logic and a rough guide to the skin, not as a perfor
 - [[Reproducible Floating-Point Summation]] — Why pair order changes the last bits.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Shrinking each search instead of reusing it.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repairing worn parts of the search tree instead of rebuilding.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — Making the detections that still run cheaper: stored pairs and a float32 test first.

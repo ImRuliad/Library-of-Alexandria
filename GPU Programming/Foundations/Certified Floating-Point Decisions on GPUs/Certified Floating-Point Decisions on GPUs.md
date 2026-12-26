@@ -430,7 +430,7 @@ Open problems:
 
 - **A GPU predicate library.** Nothing like CGAL's filtered kernel or the PCK targets CUDA or HIP as a maintained library; each GPU geometry code ports its own.
 - **Bounded-memory exact stages.** An exact path whose worst-case scratch fits in registers or shared memory, perhaps using fixed-length expansions with a final CPU fallback, would let fused kernels win more often.
-- **FP32 first stages.** A cascade of an FP32 filter, an FP64 filter and an exact stage could help on consumer GPUs, but only for inputs stored exactly in FP32; no published GPU code measures this.
+- **FP32 first stages.** A cascade of an FP32 filter, an FP64 filter and an exact stage could help on consumer GPUs, but only for inputs stored exactly in FP32; no published GPU code measures this. A one-sided version, where FP32 only rejects and FP64 decides the rest, ships in libuipc's collision detection, also without separate timings ([[Conservative FP32 Rejection Before FP64 Tests]]).
 - **Certified decisions beyond geometry.** Stopping tests, top-k boundaries and routing decisions could carry their own bounds and report "certain" or "too close to call" ([[Deterministic Control Flow from Floating-Point Reductions]], [[Top-k and Sampling Kernels]]). Tight bounds for whole iterations, not single sums, are still missing.
 - **Compiler support.** Generating filters automatically from a predicate's expression exists on the CPU ([Bartels et al.](https://arxiv.org/abs/2208.00497), [Lévy](https://arxiv.org/html/2405.12949v2)); a GPU code generator that also emits the compaction and second kernel would remove most of the hand work.
 
@@ -482,3 +482,4 @@ Open problems:
 - [[Floating-Point Semantics]] — FMA contraction and evaluation-order rules (Compilers area).
 - [[Floating-Point Error Analysis Tools]] — Tools that bound or measure rounding error (Compilers area).
 - [[Abstract Interpretation]] — Interval domains as sound over-approximation (Compilers area).
+- [[Conservative FP32 Rejection Before FP64 Tests]] — A one-sided float32 filter in front of FP64 geometry, and a form that holds under every way of fusing multiply-adds.

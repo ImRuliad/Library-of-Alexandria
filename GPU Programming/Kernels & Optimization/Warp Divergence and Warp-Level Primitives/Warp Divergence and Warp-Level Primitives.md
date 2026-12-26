@@ -373,3 +373,4 @@ Open problems:
 - [[Batched Adaptive ODE Solvers on GPUs]] — Per-thread ODE solvers where each lane accepts or rejects its own steps and a warp waits for its slowest lane.
 - [[Warp-Friendly Projection onto Small Polytopes]] — Warp votes between fixed tiers so a per-thread projection runs the hard cases only when some lane needs them.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Votes and a shared-memory pool that keep lanes busy in tree walks.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — Why rejecting six pairs in seven saves little until the survivors are packed into full warps.

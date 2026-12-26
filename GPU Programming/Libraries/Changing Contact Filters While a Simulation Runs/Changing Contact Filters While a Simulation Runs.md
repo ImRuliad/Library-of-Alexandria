@@ -382,3 +382,4 @@ PhysX has the cap as `setMaxDepenetrationVelocity`, which limits "how much veloc
 - [[Ray-Tracing-Core Collision Detection]] — Masks and updates in hardware trees.
 - [[CUDA Memory Model and Atomics]] — Why the raised bits are read in a later kernel.
 - [[CUDA Graphs]] — Recorded steps that fix buffer addresses.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — How libuipc re-judges stored pairs, which skip the contact rules after the first pass.

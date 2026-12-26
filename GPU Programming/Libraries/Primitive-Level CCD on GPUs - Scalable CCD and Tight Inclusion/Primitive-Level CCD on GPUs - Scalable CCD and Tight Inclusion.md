@@ -358,3 +358,4 @@ Open problems:
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Sharing and reusing candidate lists between solver iterations.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A single-precision solver that relies on ACCD, and its author's warning about rounding at tight gaps.
 - [[Approximate Contact Search on GPUs]] — Approximate lists inside the solver loop, with an exact check such as this one at the end.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — Using float32 only to reject, so FP64 runs on the close pairs.

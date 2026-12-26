@@ -326,3 +326,4 @@ Open problems:
 - [[Ray-Tracing-Core Collision Detection]] — RT-DCD and RT-CCD on OptiX, and Blackwell's hardware swept spheres.
 - [[Collision-Free Line Searches in GPU IPC]] — The CCD-filtered Newton line search in GPU IPC solvers.
 - [[Contact Filtering on GPUs]] — The rules behind "these two bodies should not collide".
+- [[Conservative FP32 Rejection Before FP64 Tests]] — A cheap test in front of ACCD that must not change its answer.

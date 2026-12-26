@@ -364,3 +364,4 @@ Open problems:
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: OGC bounds and BVH refit for thin shells.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each candidate pair once, from the cheaper side.
 - [[Approximate Contact Search on GPUs]] — Why the candidate list must be complete, and when an approximate one can still help.
+- [[Conservative FP32 Rejection Before FP64 Tests]] — Dropping far candidates in float32 before the FP64 swept test.
