@@ -509,7 +509,7 @@ CertiRocq's author draws the conclusion: "Writing proofs is no longer the hard p
 
 - **Forward or backward?** Forward if the target can't choose. Otherwise backward, or forward per thread, or a mix. Many a proof that looks stuck is simply going in the wrong direction.
 - **Reordering fits badly.** If a pass swaps two instructions, there is a moment in which neither side matches. Small swaps can be handled by [remembering what is half done](https://arxiv.org/html/2611.21084). For loop interchange there is no useful relation until the very end. See [[Relational Verification and Hyperproperties#When No Alignment Exists|when no alignment exists]].
-- **Linking with anything.** Every approach above limits the outside in some way: the same compiler, C-like calls, well-behaved contexts. *Hostile* outside code is a subject of its own (planned: [[Secure Compilation and Property Preservation]]).
+- **Linking with anything.** Every approach above limits the outside in some way: the same compiler, C-like calls, well-behaved contexts. *Hostile* outside code is a subject of its own: [[Secure Compilation and Property Preservation]].
 - **Promises about progress.** Most frameworks with many languages or threads prove only that nothing bad happens. [Simuliris](https://pub.ista.ac.at/~msammler/paper/simuliris.pdf) shows that the target hangs only if the source could too, assuming a fair scheduler. [[Liveness Proofs for Distributed Protocols]] has the same problem without a compiler.
 - **What isn't in the events isn't preserved.** Time, energy, memory use, power side channels. Running out of memory is a classic gap: the source has endless memory, the target doesn't.
 - **Several notions, few bridges.** Simulations, logical relations, interaction trees and refinement all do similar work. A compiler that starts with one tends to be stuck with it.
@@ -569,4 +569,5 @@ CertiRocq's author draws the conclusion: "Writing proofs is no longer the hard p
 - [[Verified Assembly and Machine-Code Proofs]]: proofs about the target alone.
 - [[Mechanized Language Specifications]]: where the two semantics come from.
 - [[Proof Assistant Kernels]]: what checks the finished proof.
+- [[Secure Compilation and Property Preservation]]: linking with code that is hostile, and proofs that go from target to source.
 - [[Linking and LTO]]: what the linking theorems are about.

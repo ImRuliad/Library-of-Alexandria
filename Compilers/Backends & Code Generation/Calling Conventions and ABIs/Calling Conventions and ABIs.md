@@ -46,6 +46,7 @@ sources:
   - https://lists.llvm.org/pipermail/cfe-commits/Week-of-Mon-20240603/584479.html
   - https://lists.llvm.org/pipermail/llvm-bugs/2026-January/137242.html
   - https://lists.infradead.org/pipermail/linux-riscv/2022-July/017350.html
+  - https://www.tenable.com/cve/CVE-2024-0151
 created: 2026-11-29
 updated: 2026-12-26
 ---
@@ -324,6 +325,8 @@ LLVM IR has no notion of "a C struct passed by value under the Windows x64 ABI".
 | **Ignore** | Treat as void | empty structs |
 | **InAlloca** | Pass in an argument block the caller builds in place | 32-bit Windows C++ |
 
+The **Extend** row hides a question of trust: *who* extends? If the convention makes it the caller's job, the callee uses the whole register unchecked. Between friends that saves an instruction. Across a security boundary it became [CVE-2024-0151](https://www.tenable.com/cve/CVE-2024-0151): entry functions into Arm TrustZone's secure world believed the insecure caller. The compilers now extend there themselves. [[Secure Compilation and Property Preservation#Seen in a Shipping Compiler - Arm TrustZone|The assembly before and after]] is in a note of its own.
+
 The design has a known cost. Popov's RFC: "Every LLVM-based frontend that wants to expose a C FFI interface currently has to manually implement these ABI rules", and doing it wrong "will result in miscompilations". It proposes a separate library with its own small type system, "independent of both the LLVM IR type system and the Clang type system", that Clang and other frontends would share. The main objection in the thread was that "you need to replicate the entire C/C++ type system in order to compute the correct lowering" ([RFC thread, Feb to Mar 2025](https://discourse.llvm.org/t/rfc-an-abi-lowering-library-for-llvm/84495)). The library exists now; see [[#Where It Is Now|Where It Is Now]].
 
 Correctness of the backend side is checked too: [[Translation Validation]] work on AArch64 checks stack alignment, restoration of callee-saved registers, and `signext`/`zeroext` obligations at every call.
@@ -549,3 +552,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Stack Frame Layout and Slot Coloring]] — The compiler's half of the frame: slot sharing, object ordering, red-zone use and base pointers.
 - [[Pointer Authentication]] — pac-ret in the frame record, and arm64e and the ELF PAuth ABI as separate ABIs that sign pointers across calls.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — What compilers do with `_BitInt` values once they have arrived.
+- [[Secure Compilation and Property Preservation]] — What happens when the caller breaks the convention on purpose: too-wide small arguments and CVE-2024-0151 in Arm's TrustZone compilers.

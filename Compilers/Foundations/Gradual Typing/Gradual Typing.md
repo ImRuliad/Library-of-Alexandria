@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/abs/2607.13727
   - https://popl17.sigplan.org/details/POPL-2017-papers/35/Big-Types-in-Little-Runtime-Open-World-Soundness-and-Collaborative-Blame-for-Gradual
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -485,3 +485,4 @@ Sealing is where the gradual guarantee breaks. In Typed Racket "a sealed value i
 - [[Dataflow Analysis]]: the analysis behind narrowing and Elixir's guard refinement.
 - [[Occurrence Typing and Narrowing]]: how TypeScript, Python, Typed Racket and Elixir refine types along branches, and why unchecked user predicates act like casts.
 - [[Compiler Benchmarking Methodology]]: measuring all configurations of a gradual program is a benchmarking problem in its own right.
+- [[Secure Compilation and Property Preservation]]: casts at the typed-untyped border as a defense, and the proof technique that grew from it.

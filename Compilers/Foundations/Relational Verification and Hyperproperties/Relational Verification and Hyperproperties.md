@@ -564,3 +564,4 @@ The constant-time row explains why such checks work well in practice. Two runs o
 - [[Superoptimization]] and [[Verified Lifting]]: searches that end in an equivalence question.
 - [[Hardened C++ Standard Libraries]]: what `std::sort` does when a comparator isn't consistent.
 - [[Formally Verified OS Components]]: noninterference proved for a kernel.
+- [[Secure Compilation and Property Preservation]]: preserving secrecy when the compiled code is linked with an attacker.

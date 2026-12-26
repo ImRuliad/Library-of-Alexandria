@@ -44,7 +44,7 @@ sources:
   - https://blog.racket-lang.org/2026/08/racket-v9-3.html
   - https://docs.racket-lang.org/option-contract/index.html
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -464,3 +464,4 @@ The fight in 2026 was over **who chooses the semantic**. Because the build picks
 - [[Hardened C++ Standard Libraries]]: library hardening built on C++26 contract violations.
 - [[Undefined Behavior and Compiler Semantics]]: narrow contracts, preconditions as UB, and what the optimizer may assume.
 - [[Loop Invariants and Hoare Logic]]: the static, proof-based reading of preconditions and postconditions.
+- [[Secure Compilation and Property Preservation]]: the same wrappers at a border, used against attackers.

@@ -564,3 +564,4 @@ Open problems as of late 2026:
 - [[MaxSAT Algorithms]] — The solvers BugAssist-style blame minimization calls, and how the MaxSAT Evaluation now fuzzes solvers for wrong answers.
 - [[XOR and Algebraic Reasoning in Solvers]] — A fuzzer-found LLVM miscompile of a CRC loop, and why 25 inputs are a complete test for it.
 - [[CRC and GF(2) Code Generation]] — Seven bugs from one small optimization in GCC and LLVM, sorted by what went wrong.
+- [[Secure Compilation and Property Preservation]] — Compiler flaws that no miscompilation test finds, because the output is correct for honest callers.

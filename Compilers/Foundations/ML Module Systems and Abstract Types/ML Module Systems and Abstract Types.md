@@ -35,7 +35,7 @@ sources:
   - https://www.haskell.org/ghc/blog/20170723-ghc-8.2.11-released.html
   - https://iris-project.org/pdfs/2026-icfp-modecrossing.pdf
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -487,3 +487,4 @@ flowchart LR
 - [[Inlining]], [[Function Specialization]] and [[Monomorphization]]: how flambda and MLton remove functor overhead.
 - [[Swift Witness Tables and Resilience]] and [[Library Evolution and Resilient ABIs]]: hiding representations across separately compiled libraries.
 - [[Linking and LTO]], [[C++ Modules]], [[Dependent and Refinement Types]].
+- [[Secure Compilation and Property Preservation]]: whether hiding survives when a client is written in assembly.

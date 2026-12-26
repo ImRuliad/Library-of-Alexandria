@@ -51,6 +51,7 @@ sources:
   - https://arxiv.org/pdf/2610.20754
   - https://eprint.iacr.org/2026/2653
   - https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md
+  - https://eprint.iacr.org/2026/2510
 created: 2026-11-29
 updated: 2026-12-26
 ---
@@ -326,6 +327,8 @@ The principled fix is to make secrecy part of the language and prove the compile
 - **CT-Wasm** adds secret types to [[WebAssembly]] so the engine's own compiler cannot leak them ([POPL 2019](https://arxiv.org/abs/1808.01348)).
 - **Constant-time CompCert** shows a mainstream-style optimizing C compiler can be modified "to eliminate sources of potential leakage" and proven to preserve the property, reusing CompCert's correctness proof ([POPL 2020](https://eprint.iacr.org/2019/926); [[Verified Compilers]]).
 
+**Masking** needs more than constant time: here even the register reuse that a compiler chooses can recombine two shares of a secret. An [October 2026 paper](https://eprint.iacr.org/2026/2510) proves preservation for a model of Jasmin's core passes. See [[Secure Compilation and Property Preservation#What the Attacker Can Measure|Secure Compilation]].
+
 The catch is that verification stops at the ISA. These proofs assume the leakage model above, so they are only as good as the hardware's timing promises.
 
 ### The Hardware Half - DIT, DOIT and Zkt
@@ -477,3 +480,4 @@ flowchart LR
 - [[Multiword Arithmetic and Montgomery Multiplication]] — Why big-number code loses its carries in a compiler, and a masked subtraction that LLVM 23 turns into a branch.
 - [[Verified Assembly and Machine-Code Proofs]] — How the property is stated and proved for finished machine code, as two runs with the same event list.
 - [[Relational Verification and Hyperproperties]] — Why leaks are statements about two runs, and why a correct compiler doesn't have to preserve them.
+- [[Secure Compilation and Property Preservation]] — The general theory of which properties survive compilation, and how masking against power analysis is preserved.

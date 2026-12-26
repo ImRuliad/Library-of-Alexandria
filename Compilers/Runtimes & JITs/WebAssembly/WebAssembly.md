@@ -75,8 +75,9 @@ sources:
   - https://developers.cloudflare.com/workers/runtime-apis/webassembly/index.md
   - https://shopify.dev/docs/apps/build/functions/optimize-instruction-counts
   - https://docs.rs/crate/wasmtime-cli/41.0.3/source/ADOPTERS.md
+  - https://www.plai.ifi.lmu.de/publications/usenixsecurity20-wasm.pdf
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -176,7 +177,7 @@ $$
 
 **In plain English:** take the 32-bit index as unsigned, add the instruction's constant offset, and trap if the $N$ bytes read would run past the current memory size. Because the computation happens in 64 bits, the index cannot wrap around and alias low memory.
 
-The sandbox is the sum of a few properties: memory isolation as above; no access to the engine's own stack (the call stack, return addresses and spilled locals live outside linear memory, so a buffer overflow in C code compiled to Wasm cannot overwrite a return address); typed indirect calls; and capabilities supplied only through imports. Bugs inside the module (a C buffer overflow corrupting its own heap) are still possible; escapes out of the module require an engine bug.
+The sandbox is the sum of a few properties: memory isolation as above; no access to the engine's own stack (the call stack, return addresses and spilled locals live outside linear memory, so a buffer overflow in C code compiled to Wasm cannot overwrite a return address); typed indirect calls; and capabilities supplied only through imports. Bugs inside the module (a C buffer overflow corrupting its own heap) are still possible, and can be easier to exploit than in a native program: a 2020 study found that linear memory had no read-only pages for constants, no guard pages between stack and heap, and no stack canaries ([Lehmann et al., USENIX Security 2020](https://www.plai.ifi.lmu.de/publications/usenixsecurity20-wasm.pdf); see [[Secure Compilation and Property Preservation#Who Does the Guarding|Secure Compilation]]). Escapes out of the module require an engine bug.
 
 ## ***How We Got Here***
 ---
@@ -510,3 +511,4 @@ For a compiler, the component model adds a new linking layer above [[Linking and
 - [[Mixed-Mode AOT Binaries]] — Profile-guided mixed interpreter and AOT builds for .NET on WebAssembly.
 - [[Control-Flow Structurization]] — The same CFG-to-structure problem for GPUs and SPIR-V.
 - [[Subtype Checking]] — Wasm GC's single-supertype rule, supertype vectors and the depth limit of 63.
+- [[Secure Compilation and Property Preservation]] — What Wasm protects and what it doesn't: the host against the module, but not C objects inside it.

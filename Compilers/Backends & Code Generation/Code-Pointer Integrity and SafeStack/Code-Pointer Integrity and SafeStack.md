@@ -46,7 +46,7 @@ sources:
   - https://llvm.googlesource.com/llvm-project/+/92501396b42411d404729608d0456c9c29b06386
   - https://doc.rust-lang.org/nightly/unstable-book/compiler-flags/sanitizer.html
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -531,3 +531,4 @@ SafeStack can come out *faster* than baseline; a plausible reason (not measured 
 - [[Escape Analysis]] and [[Pointer and Alias Analysis]]: the analyses behind "this local never escapes".
 - [[Virtual and Interface Dispatch]] and [[JIT Code Memory Protection]]: other places code pointers live and get protected.
 - [[Transient Execution Attacks and Mitigations]] and [[Spectre Mitigations in Compilers]]: side channels that read hidden state.
+- [[Secure Compilation and Property Preservation]]: protection stated as a promise about all possible neighbors, not as a list of attacks.

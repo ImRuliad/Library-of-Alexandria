@@ -42,7 +42,7 @@ sources:
   - https://lispmeister.github.io/file/2011/06/6365052-robust-composition-mark.s.miller-thesis.pdf
   - https://en.wikipedia.org/wiki/Object-capability_model
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -422,3 +422,4 @@ Three trends stand out. First, the boundary approach won on cost: isolates and i
 - [[Prompt Injection and Agent Security]] — The threat model these capability designs answer: attack surfaces, trained and detection defenses, and adaptive attackers.
 - [[Context Engineering and Agent Memory]] — Code mode's other motive: keeping tool results out of the context window.
 - [[RL Environments and Verifiers]] — The sandboxed tool environments agents are trained in.
+- [[Secure Compilation and Property Preservation]] — What happens to language-level protection once the untrusted side is machine code.

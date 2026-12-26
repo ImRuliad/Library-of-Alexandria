@@ -558,3 +558,4 @@ Open problems as of late 2026:
 - [[Multiword Arithmetic and Montgomery Multiplication]] — What Fiat Cryptography, CryptOpt and s2n-bignum generate and prove, and why ordinary compilers fall short.
 - [[Verified Assembly and Machine-Code Proofs]] — The opposite approach: leave the compiler alone and prove what the bytes do.
 - [[Relational Verification and Hyperproperties]] — What a compiler correctness theorem preserves, and which statements about several runs it doesn't.
+- [[Secure Compilation and Property Preservation]] — What is left of the theorem when the compiled code is linked with an attacker's, and SECOMP, the CompCert variant for compartments.

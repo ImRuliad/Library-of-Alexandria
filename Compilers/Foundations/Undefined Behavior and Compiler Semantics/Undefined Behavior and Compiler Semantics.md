@@ -651,3 +651,4 @@ Open problems:
 - [[Hardened C++ Standard Libraries]] — Turning the commonest library UB (out-of-bounds `operator[]`, empty `optional`) into a production check; C++26 hardened preconditions.
 - [[CRC and GF(2) Code Generation]] — A CRC loop that only returns poison, replaced by a table load from a poison address.
 - [[Verified Assembly and Machine-Code Proofs]] — Undefined flags and results in the instruction set, and how a sound model handles them.
+- [[Secure Compilation and Property Preservation]] — A caller that commits the undefined behavior on purpose, and compartments that contain it.

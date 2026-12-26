@@ -577,3 +577,4 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 - [[Formally Verified OS Components]]: xv6, seL4 and pieces of Linux.
 - [[Formal Methods in Practice]]: the wider picture.
 - [[Relational Verification and Hyperproperties]]: the logic for two programs in general, and how tools find the alignment.
+- [[Secure Compilation and Property Preservation]]: proofs about known code linked with *unknown* machine code.

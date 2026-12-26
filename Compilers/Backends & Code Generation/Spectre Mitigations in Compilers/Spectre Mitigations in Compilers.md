@@ -482,3 +482,4 @@ At the other end, **Ultimate SLH** (Zhang, Barthe, Chuengsatiansup, Schwabe and 
 - [[LLVM]] — Home of the SLH pass and the retpoline lowering.
 - [[Pointer Authentication]] — PACMAN, a speculative oracle for pointer signatures, and the fences it would take to close it.
 - [[Verified Assembly and Machine-Code Proofs]] — Machine-code proofs whose models leave speculation out.
+- [[Secure Compilation and Property Preservation]] — What a compiler can promise against hostile code, with and without a clock, and why the order of hardening passes matters.
