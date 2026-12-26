@@ -61,7 +61,7 @@ sources:
   - https://crypto.news/ens-dao-activates-two-year-veto-council-after-20m-bonkdao-attack/
   - https://github.com/lidofinance/dual-governance/blob/main/docs/mechanism.md
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -570,6 +570,7 @@ Both readings fit the facts. One is that a DAO defended itself against a single 
 - [[Proof-of-Stake Consensus]] — votes for sale, with slashing attached.
 - [[Accountability and BFT Forensics]] — what it takes to prove misbehaviour, which a legal vote doesn't leave.
 - [[Restaking and Shared Security]] — veto committees and the cost-of-corruption argument in another setting.
+- [[Liquid Staking and Stake Concentration]] — what a captured vote over a fifth of all stake would reach, and why stakers can't leave quickly.
 - [[Incentive Attacks on Ethereum Consensus]] — attacks that follow the rules and still pay.
 - [[Approval and Permit Phishing]] — why old approvals raise what a takeover is worth.
 - [[Stablecoin Freezes and Issuer Blacklists]] — what issuers can do after the money moves.

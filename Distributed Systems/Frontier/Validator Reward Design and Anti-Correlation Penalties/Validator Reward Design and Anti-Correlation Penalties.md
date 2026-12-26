@@ -52,7 +52,7 @@ sources:
   - https://raw.githubusercontent.com/solana-foundation/solana-improvement-documents/main/proposals/0326-alpenglow.md
   - https://docs.cosmos.network/sdk/latest/modules/slashing/README.md
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -415,7 +415,7 @@ Solana pays the including leader far more than Ethereum does: as much as the vot
 - **MEV is outside all of this.** Elowsson suggests, as a rough guideline, that attestation rewards should be more than half of a validator's income and never fall below a quarter ([Jan 2024](https://ethresear.ch/t/properties-of-issuance-level-consensus-incentives-and-variability-across-potential-reward-curves/18448)). Below that, what matters is winning blocks and not being slashed. That limits how far issuance can fall unless MEV is burned or shared as well ([[Enshrined Proposer-Builder Separation]]).
 - **Rewards vs penalties at low issuance.** Keeping the spread while cutting pay means bigger penalties, and bigger penalties raise the griefing factor. Elowsson's per-duty *offsets* are one attempt to avoid that ([June 2026](https://ethresear.ch/t/properties-of-issuance-offsets-and-increased-penalties-under-low-zero-negative-issuance-policies/25292)).
 - **Rotating committees change the statistics.** EIP-7716 relies on every slot holding a fair sample of all stake. If only part of the set votes, or some validators vote rarely, what counts as "more missing than usual" has to be redefined ([[Orbit and Validator Set Rotation]]).
-- **Stake concentration is upstream of all of it.** Correlation penalties price the shared failure of a large pool, not its size ([[Liquid Staking and Stake Concentration]]).
+- **Stake concentration is upstream of all of it.** Correlation penalties price the shared failure of a large pool, not its size. [[Liquid Staking and Stake Concentration]] shows how one pool's 22% breaks down into operators, clients and hosts.
 
 ## ***Resources***
 

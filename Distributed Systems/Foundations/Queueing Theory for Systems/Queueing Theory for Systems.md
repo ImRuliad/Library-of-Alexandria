@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/abs/2504.07347
   - https://icml.cc/virtual/2026/poster/66051
 created: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -450,3 +450,4 @@ Open problems:
 - [[Database Admission Control]] — Multiprogramming limits, lock thrashing and per-resource admission queues inside databases.
 - [[Service Discovery]] — Where power-of-two-choices balancers get their endpoint lists, and server-reported load (ORCA, Uber, ServiceRouter).
 - [[Network Simulation for Protocol Design]] — a case where first-in-first-out versus fair queueing changed a simulated result by a third.
+- [[Liquid Staking and Stake Concentration]] — a real single queue with a fixed service rate: Ethereum validators waiting weeks to exit.

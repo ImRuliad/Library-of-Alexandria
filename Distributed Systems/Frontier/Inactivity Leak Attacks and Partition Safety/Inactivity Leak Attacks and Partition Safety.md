@@ -38,7 +38,7 @@ sources:
   - https://github.com/ethereum/EthLib/pull/2035
   - https://cryptodaily.co.uk/2026/07/ethereums-us-node-concentration-finality-risk
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -277,7 +277,7 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 
 - **Faster leak, shorter safety clock.** Raising the penalty rate restores finality sooner after an outage and breaks partition safety sooner. The 2020 to 2022 changes moved the dial toward liveness.
 - **Is three weeks long enough?** Buterin's 2018 view is that long 50/50 splits are unlikely; the DSN paper shows a one-third adversary that can reach both sides shrinks three weeks to about two days. How likely a partition is that the adversary straddles is not quantified anywhere this note found.
-- **Exit queue versus the model.** The paper treats ejection as instant. Under the current rate-limited exit queue, uneven splits take longer to break and the over-one-third attack's jump is smoothed; nobody has redone the analysis with the queue (this note's reading).
+- **Exit queue versus the model.** The paper treats ejection as instant. Under the current rate-limited exit queue, uneven splits take longer to break and the over-one-third attack's jump is smoothed; nobody has redone the analysis with the queue (this note's reading). EIP-8061, due January 26, 2027, removes the cap on exits and lets about five times as much stake out per epoch at today's total, which moves reality closer to the paper's instant ejection (also this note's reading; [EIP-8061](https://eips.ethereum.org/EIPS/eip-8061)).
 - **Detecting a partition.** A client can't tell "they're offline" from "we're cut off". A rule such as "stop finalizing on a leak-only supermajority" would sacrifice the recovery the leak exists for. The 2018 thread suggested a hard-coded waiting period or a hard fork instead ([ethresear.ch](https://ethresear.ch/t/explaining-the-liveness-guarantee/4228)).
 - **Accountability for leak-driven finality.** Accountable safety covers a fixed set; there is no slashing rule that blames a validator for finalizing on a branch whose other side was drained. Making the leak itself accountable is open ([[Accountability and BFT Forensics]]).
 - **Bouncing under today's fork choice.** The probabilistic bouncing analysis assumes a rule the spec no longer has; its odds under unrealized justification are not worked out in the sources read (see [[Reorg-Resilient Fork Choice#Does Today's Filter Close Bouncing?|Reorg-Resilient Fork Choice]]).
@@ -311,6 +311,7 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 *The consensus being attacked, the operational side of long non-finality, and the theory of partitions and accountability.*
 
 - [[Proof-of-Stake Consensus]] — Gasper, slashing and the inactivity leak as a liveness mechanism.
+- [[Liquid Staking and Stake Concentration]] — which pools could put a third of stake offline together, and the exit queue ejected validators join.
 - [[Non-Finality Resilience Testing]] — the leak's arithmetic and what weeks of non-finality do to clients.
 - [[Accountability and BFT Forensics]] — accountable safety and why it assumes a fixed validator set.
 - [[CAP and PACELC]] — the general trade-off this is the blockchain version of.

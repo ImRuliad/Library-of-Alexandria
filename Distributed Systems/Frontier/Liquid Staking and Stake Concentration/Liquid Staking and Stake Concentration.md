@@ -49,6 +49,7 @@ sources:
   - https://ethresear.ch/t/key-insights-from-a-formal-framework-of-the-ethereum-staking-market/22813
   - https://eips.ethereum.org/EIPS/eip-8061
   - https://ethereum.org/roadmap/glamsterdam/
+  - https://ethereum.github.io/consensus-specs/gloas/beacon-chain/
   - https://blog.stake.fish/eth-exit-queue-passes-entry-december-2026-explained/
   - https://beincrypto.com/ethereum-staking-exit-queue-eip-8061/
   - https://bsc.news/news/ethereum-exit-queue-1-4-million-lido
@@ -305,7 +306,7 @@ $$
 | Record, September 2025 ([BSC News](https://bsc.news/news/ethereum-exit-queue-1-4-million-lido)) | 2.68M | 47 days | 8.8 days |
 | All of a 22% pool | 9.8M | 170 days | 32 days |
 
-(My calculation at 44.5 million ETH staked, where EIP-8061 allows $\lfloor 44.5\text{M}/32{,}768 \rfloor = 1{,}358$ ETH per epoch.)
+(My calculation at 44.5 million ETH staked, where EIP-8061 allows $\lfloor 44.5\text{M}/32{,}768 \rfloor = 1{,}358$ ETH per epoch ([Gloas spec](https://ethereum.github.io/consensus-specs/gloas/beacon-chain/)).)
 
 Three consequences:
 

@@ -47,7 +47,7 @@ sources:
   - https://sigmaprime.io/blog/pectra-holesky-incident/
   - https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -317,6 +317,7 @@ The last rung is mainnet itself. After Pectra's mainnet fork finalized on May 7,
 - [[Change Risk and Deployment Analytics]] — measuring how risky a change is before it ships.
 - [[Proof-of-Stake Consensus]] — the validator lifecycle, churn and finality the testnets exercise.
 - [[Inactivity Leak Attacks and Partition Safety]] — the leak that filled Holesky's exit queue.
+- [[Liquid Staking and Stake Concentration]] — the same exit queue on mainnet, and EIP-8061's wider limit.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's headline change, the fork on this ladder in 2026.
 - [[Quick Slots and Slot Deadlines]] — the next timing change that will need the same ladder.
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) checkpoint sync, which shadow fork nodes use to start.

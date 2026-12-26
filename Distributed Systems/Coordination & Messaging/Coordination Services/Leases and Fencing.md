@@ -271,3 +271,4 @@ Open problems:
 - [[Local Reads and Read Leases]] — read leases at replicas other than the leader: Megastore, Paxos Quorum Leases, Hermes and Bodega.
 - [[Stateful Signature Key Management for Validators]] — a signing counter that must never go backwards, and one live signer per key: fencing where a stale holder leaks key material.
 - [[Hardware-Enabled Compute Governance]] — offline licences for AI chips: a lease that runs out after a set amount of work instead of a set time.
+- [[Liquid Staking and Stake Concentration]] — three real slashings caused by failovers that left two signers active.

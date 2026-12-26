@@ -22,7 +22,7 @@ sources:
   - https://www.arxiv.org/pdf/2510.01216
   - https://brooker.co.za/blog/2020/10/05/consensus/
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -271,6 +271,7 @@ Open problems:
 - [[Weighted and Dynamic Quorums]] — Stake-weighted voting power and WHEAT/AWARE vote weights for geo-replicated BFT
 - [[Heterogeneous Quorum Systems]] — BFT where each node chooses whom it trusts: Stellar's federated Byzantine agreement and its successors
 - [[Proof-of-Stake Consensus]] — BFT with votes weighted by stake: CometBFT, Ethereum's Casper FFG, slashing and accountable safety
+- [[Liquid Staking and Stake Concentration]] — the independent-faults assumption under pooled stake, one layer at a time
 - [[Asynchronous Consensus]] — Randomized asynchronous BFT: Bracha, HoneyBadgerBFT, Dumbo, DAG-Rider and Tusk
 - [[One-Round BFT Finality]] — Finalizing after one voting round with $n \ge 5f+1$: FaB, Minimmit, Solana's Votor and Ethereum's plans
 - [[Accountability and BFT Forensics]] — What a BFT protocol still guarantees after its fault bound is exceeded: proving who broke safety, which variants support it, accountable liveness

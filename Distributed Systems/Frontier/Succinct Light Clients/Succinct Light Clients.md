@@ -50,7 +50,7 @@ sources:
   - https://ethlabs.org/writings/pq-orbit.html
   - https://theblock.co/news/ecosystems/2026-12-10-ethereum-shelves-non-critical-upgrades-race-quantum-safe-consensus-buterin-says-454252
 created: 2026-12-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -111,7 +111,7 @@ The Altair specification names the target directly: "resource-constrained device
 
 **Why naive verification fails.** Replaying a chain means downloading every block and re-executing every transaction. Even checking only consensus is heavy: in proof of stake, finality rests on signatures from hundreds of thousands of validators (EIP-8390 counts 901,505 active validators holding 42,328,615 ETH ([EIP-8390](https://eips.ethereum.org/EIPS/eip-8390))). A contract cannot afford to check those signatures, and a phone should not have to.
 
-**What goes wrong when you shortcut.** Most cross-chain systems replace the light client with a set of attesters: a multisig, a committee, or a "decentralized verifier network". On April 18, 2026, attackers took 116,500 rsETH (about $292 million) from Kelp DAO's LayerZero bridge. By LayerZero's account they poisoned two of the RPC nodes its verifier read from and flooded the clean ones, and because Kelp used a single verifier, "there was no independent verifier to catch and reject a forged message" ([The Block](https://www.theblock.co/news/ecosystems/2026-04-20-layerzero-kelp-dao-lazarus-398028)). A real light client checks consensus signatures, not an RPC's word, so a poisoned RPC can stall it but cannot make it accept a forged block. That gap between "someone said so" and "consensus said so" is the whole point of light clients.
+**What goes wrong when you shortcut.** Most cross-chain systems replace the light client with a set of attesters: a multisig, a committee, or a "decentralized verifier network". On April 18, 2026, attackers took 116,500 rsETH (about $292 million) from Kelp DAO's LayerZero bridge. By LayerZero's account they poisoned two of the RPC nodes its verifier read from and flooded the clean ones, and because Kelp used a single verifier, "there was no independent verifier to catch and reject a forged message" ([The Block](https://www.theblock.co/news/ecosystems/2026-04-20-layerzero-kelp-dao-lazarus-398028)). What the forged tokens then did to lenders is in [[Liquid Staking and Stake Concentration#Two Oracles, Two Ways to Fail|Liquid Staking and Stake Concentration]]. A real light client checks consensus signatures, not an RPC's word, so a poisoned RPC can stall it but cannot make it accept a forged block. That gap between "someone said so" and "consensus said so" is the whole point of light clients.
 
 **The distributed-systems shape.** A light client is a reader of a replicated state machine that cannot be a replica. It is the same question as a client of [[Byzantine Fault Tolerance|BFT]] replication asking "how many matching replies make this answer safe?", except that the replicas are a changing, permissionless set, the client may be offline for weeks, and it may be running inside another chain's gas budget.
 
@@ -428,6 +428,7 @@ Sources as in the subsections above. The post-quantum column is the signatures a
 - [[Authenticated Data Structures]]: Merkle proofs against a trusted state root, and the SPV forgery bug.
 - [[Validator Reward Design and Anti-Correlation Penalties]] — the reward split that pays the sync committee 2 parts in 64.
 - [[Proof-of-Stake Consensus]]: sync committees, finality, weak subjectivity and long-range attacks.
+- [[Liquid Staking and Stake Concentration]]: the lending half of the Kelp DAO loss, and why a supply check has to live somewhere.
 - [[Accountability and BFT Forensics]]: why full-set finality is slashable and a sampled committee is not.
 - [[Byzantine Fault Tolerance]] and [[Reconfiguration]]: quorum intersection and validator-set hand-offs, the logic behind skipping verification.
 - [[Post-Quantum Signature Aggregation]] and [[Hash-Based One-Time and Few-Time Signatures]]: what replaces BLS and why it does not aggregate.

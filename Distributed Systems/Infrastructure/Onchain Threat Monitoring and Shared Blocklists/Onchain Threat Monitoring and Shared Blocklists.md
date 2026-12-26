@@ -45,7 +45,7 @@ sources:
   - https://phishdestroy.io/analytics/?year=2026&month=11
   - https://defihacklabs.substack.com/p/wallet-drainers-starts-using-create2
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -440,3 +440,4 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 - [[Upgradeable Contracts and Admin Keys]] — the pointer, role and timelock changes worth alerting on, and why notice only helps if users can exit or someone can cancel.
 - [[DAO Governance Attacks]] — hostile proposals and sudden vote purchases, public for days before they execute, so alerts only matter if someone can cancel.
 - [[Human-Readable Names and Homoglyph Attacks]] — ENS typosquatting and dropcatching, where researchers ask for blocklists that cover names as well as addresses.
+- [[Liquid Staking and Stake Concentration]] — the April 2026 rsETH case: a token whose supply outran its backing while its price feed said nothing.

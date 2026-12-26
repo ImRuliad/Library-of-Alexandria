@@ -50,7 +50,7 @@ sources:
   - https://www.theblock.co/news/business/2024-04-24-renzos-ezeth-depegs-18-3-following-rez-tokenomics-announcement-on-binance-290709
   - https://thedefiant.io/news/defi/etherfi-removes-restaking-from-weeth-nearing-full-eigenlayer-exit
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -336,7 +336,7 @@ The February 2026 proposal to remove it is the best post-mortem available: "ther
 
 *Liquid restaking tokens (LRTs) let a protocol restake on users' behalf and hand back a tradable token. They add a liquidity layer on top of the slashing layer, and the token can lose its peg long before any slash happens.*
 
-An LRT protocol takes deposits, restakes them through EigenLayer or Symbiotic, picks operators, and issues a token. The token's value depends on the protocol's ability to redeem it, which depends on withdrawal queues (14 days on EigenLayer, plus Ethereum's own exit queue for native ETH). When holders rush for the exit, the market price can fall far below the backing: Renzo's ezETH "dipped 18.3% to about $2,642 within the matter of minutes" on Apr 24, 2024, and some trackers showed it near $700, after its token's airdrop terms upset holders ([The Block](https://www.theblock.co/news/business/2024-04-24-renzos-ezeth-depegs-18-3-following-rez-tokenomics-announcement-on-binance-290709)). Lending markets that accept LRTs as collateral turn that into liquidations, so restaking risk reaches people who never restaked.
+An LRT protocol takes deposits, restakes them through EigenLayer or Symbiotic, picks operators, and issues a token. The token's value depends on the protocol's ability to redeem it, which depends on withdrawal queues (14 days on EigenLayer, plus Ethereum's own exit queue for native ETH). When holders rush for the exit, the market price can fall far below the backing: Renzo's ezETH "dipped 18.3% to about $2,642 within the matter of minutes" on Apr 24, 2024, and some trackers showed it near $700, after its token's airdrop terms upset holders ([The Block](https://www.theblock.co/news/business/2024-04-24-renzos-ezeth-depegs-18-3-following-rez-tokenomics-announcement-on-binance-290709)). Lending markets that accept LRTs as collateral turn that into liquidations, so restaking risk reaches people who never restaked. The largest case came on April 18, 2026, when 116,500 unbacked rsETH released by a forged bridge message were used to borrow Aave's WETH, freezing withdrawals for lenders who had never held it ([[Liquid Staking and Stake Concentration#Two Oracles, Two Ways to Fail|how pricing let it through]]).
 
 ### Dedicated Collateral: The URC's ETH-Only Design
 
@@ -425,6 +425,7 @@ Open problems:
 
 - [[Validator Reward Design and Anti-Correlation Penalties]] — what the base layer pays, and proposals to price correlated outages.
 - [[Proof-of-Stake Consensus]] — the base layer: stake-weighted quorums, Ethereum's slashing and correlation penalty, withdrawal and churn limits.
+- [[Liquid Staking and Stake Concentration]] — the plain staking tokens underneath, their exit queue, and depegs compared.
 - [[Accountability and BFT Forensics]] — which faults leave slashable evidence; Babylon's key-extraction slashing for Bitcoin staking.
 - [[Based Preconfirmations and Proposer Lookahead]] — preconfer collateral, the URC and the SoK's cascading-slash warning.
 - [[Enshrined Proposer-Builder Separation]] — builders as a separately staked role with their own deposit.

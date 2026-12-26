@@ -48,7 +48,7 @@ sources:
   - https://github.com/ChainSafe/lodestar/pull/9761
   - https://notes.ethereum.org/@bbusa/epbs-testing
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -367,6 +367,7 @@ A divergence is a lead, not a verdict. The usual triage order:
 - [[Fast Confirmation Rules]] — the rule whose mainnet replay found the Teku divergence.
 - [[Validator Reward Design and Anti-Correlation Penalties]] — EIP-7716, which would charge validators more when a shared client bug takes them down together.
 - [[Proof-of-Stake Consensus]] — Gasper, finality thresholds and the inactivity leak that set what a divergence costs.
+- [[Liquid Staking and Stake Concentration]] — how much stake one client bug reaches through a large pool.
 - [[Proposer Boost and Reorg Attacks]] — the fork-choice rules every client must match exactly.
 - [[Enshrined Proposer-Builder Separation]] — Gloas, PTC votes and the 2026 test scenarios.
 - [[Byzantine Fault Tolerance]] — correlated failures and why diversity isn't independence.

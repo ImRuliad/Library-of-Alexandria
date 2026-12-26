@@ -322,7 +322,7 @@ flowchart LR
 - **Ethereum** slashes double votes and surround votes under Casper FFG's rules, with penalties that scale with how much stake was slashed together; see [[Proof-of-Stake Consensus#Slashing: Turning Evidence Into Punishment|Proof-of-Stake Consensus]] for the numbers.
 - **Babylon (Bitcoin staking)** has no smart contracts to slash with, so it makes the evidence *be* the punishment. Validators sign with *extractable one-time signatures* (EOTS): a Schnorr variant where the nonce for each height is committed in advance. Signing two conflicting blocks at the same height reuses the nonce, and anyone can solve for the secret key from the two signatures. With the key exposed, anyone can complete a pre-signed Bitcoin slashing transaction that burns the stake ([Dong et al., arXiv 2408.01896](https://arxiv.org/pdf/2408.01896)).
 
-The timing constraint is the same everywhere: stake must stay locked longer than it takes evidence to surface and be included. That is why Ethereum caps exit churn and Cosmos ties evidence age to the unbonding period, and why [[Proof-of-Stake Consensus#Nothing at Stake, Long-Range Attacks and Weak Subjectivity|weak subjectivity]] exists for keys whose stake is already gone. Restaking platforms make the same choice: EigenLayer keeps queued withdrawals slashable for about 14 days, and a Symbiotic vault guarantees a captured stake snapshot for one epoch ([[Restaking and Shared Security]]).
+The timing constraint is the same everywhere: stake must stay locked longer than it takes evidence to surface and be included. That is why Ethereum limits exit churn (EIP-8061, due in January 2027, raises the limit about fivefold and shortens the weak subjectivity period from about 15.7 to 7 days; [[Liquid Staking and Stake Concentration]]) and Cosmos ties evidence age to the unbonding period, and why [[Proof-of-Stake Consensus#Nothing at Stake, Long-Range Attacks and Weak Subjectivity|weak subjectivity]] exists for keys whose stake is already gone. Restaking platforms make the same choice: EigenLayer keeps queued withdrawals slashable for about 14 days, and a Symbiotic vault guarantees a captured stake snapshot for one epoch ([[Restaking and Shared Security]]).
 
 ### Accountable Liveness
 
@@ -431,6 +431,7 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
 - [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
 - [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
+- [[Liquid Staking and Stake Concentration]] — the cost of making stake wait: queues, discounts and runs
 - [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror
 - [[Stateful Signature Key Management for Validators]] — post-quantum validator keys, where a reused leaf lets someone else produce slashable evidence

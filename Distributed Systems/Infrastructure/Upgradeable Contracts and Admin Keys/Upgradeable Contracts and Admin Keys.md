@@ -398,7 +398,7 @@ Designers get around this by giving different powers different speeds:
 
 **Notice without a veto isn't enough.** Unlock's team saw the malicious proposal, submitted on November 18, 2026, and warned users in public. The vote passed with 60.79%, and the timelock's two days ran out. There was no canceller role, so nobody could stop it ([Unlock](https://paragraph.com/@unlockprotocol/beyond-the-dao-governance-responsibility-and-the-legacy-of); [Panda Security](https://dev.to/pandasecurity/unlock-dao-vote-handed-its-timelock-keys-to-an-attacker-59a1)). [[DAO Governance Attacks#Who Can Say Stop|DAO Governance Attacks]] compares who can hold that power. A canceller has its own risk, though. OpenZeppelin warns that several proposers who can cancel may block their own removal.
 
-**A delay that grows with objections.** Lido's stakers can take days or weeks to leave, so a fixed delay doesn't fit. Its Dual Governance starts from a 3-day timelock. Once holders lock 1% of Lido's staked ETH in protest, the delay grows, from 5 days up to 45, and at 10% execution is blocked until those who objected have withdrawn ([guide](https://docs.lido.fi/guides/dg-guide); [explainer](https://blog.lido.fi/dual-governance-101-explainer/)). In terms of the inequality, $D$ stretches as more people need $T_{\text{exit}}$.
+**A delay that grows with objections.** Lido's stakers can take days or weeks to leave ([[Liquid Staking and Stake Concentration#The Exit Queue Is a Shared Resource|the exit queue]]), so a fixed delay doesn't fit. Its Dual Governance starts from a 3-day timelock. Once holders lock 1% of Lido's staked ETH in protest, the delay grows, from 5 days up to 45, and at 10% execution is blocked until those who objected have withdrawn ([guide](https://docs.lido.fi/guides/dg-guide); [explainer](https://blog.lido.fi/dual-governance-101-explainer/)). In terms of the inequality, $D$ stretches as more people need $T_{\text{exit}}$.
 
 ### What an Audit of Today's Code Covers
 
@@ -518,6 +518,7 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 - [[Optimistic Oracles and Challenge Windows]] — sizing a window so that honest people can act inside it.
 - [[Offchain Resolution and CCIP-Read Gateways]] — immutable verifiers against upgradeable ones, in ENS.
 - [[Restaking and Shared Security]] — contracts where slashing rules and withdrawal delays meet upgrade power.
+- [[Liquid Staking and Stake Concentration]] — staking pools, where the contract layer reaches more stake than any operator.
 - [[Zonal Isolation and Cell-Based Architecture]] — limiting how much one change can touch.
 - [[Failure Models]] — why keys that fail together shouldn't be counted separately.
 - [[Distributed Transactions]] — the danger in the gap between two steps that belong together.

@@ -38,7 +38,7 @@ sources:
   - https://blog.cloudflare.com/18-november-2025-outage/
   - https://blog.cloudflare.com/code-orange-fail-small-complete/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -462,3 +462,4 @@ The same pattern one level up: pre-provisioned capacity in other regions and a t
 - [[Service Discovery]] — xDS, Kubernetes PreferSameZone routing and the discovery failures behind zonal outages.
 - [[Safe Configuration Rollout]] — Staged, health-gated config pushes, last known good, and the 2024 to 2025 config outages.
 - [[Health Checking and Capacity Floors]] — The health checks that trigger zone failover, and fail-open floors.
+- [[Liquid Staking and Stake Concentration]] — The same shared-failure question where nobody can assign the machines to zones.
