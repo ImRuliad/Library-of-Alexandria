@@ -33,7 +33,7 @@ sources:
   - https://cdn.jsdelivr.net/npm/cannon@0.6.2/docs/files/src_collision_SAPBroadphase.js.html
   - https://genesis-world.readthedocs.io/en/v0.4.3/user_guide/advanced_topics/collision_contacts_forces.html
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -456,3 +456,4 @@ The cost grows with $n$ (one pass over the centres), while the saving grows with
 - [[CUDA Graphs]] — Keeping the step on the device.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Broad phases with state across steps (PhysX eGPU).
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the BVH alternative for big dense worlds.
+- [[Contact Filtering on GPUs]] — Keeping worlds apart by index, sort key or tree root.

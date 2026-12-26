@@ -491,5 +491,5 @@ flowchart TD
 - [[Sorting and Hashing on GPUs]] — Grids and hash tables done exactly.
 - [[Deterministic and Batch-Invariant Kernels]] — Why random slots change results between runs.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Old answers as a head start for an exact search, and what that is worth.
-- [[Contact Filtering on GPUs]] — Planned: which pairs should not count at all.
+- [[Contact Filtering on GPUs]] — Which pairs should not count at all.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries themselves.

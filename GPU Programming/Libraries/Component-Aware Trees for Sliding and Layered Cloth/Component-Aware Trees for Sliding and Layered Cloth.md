@@ -503,6 +503,6 @@ The code follows the documentation and was not run.
 - [[Warp Divergence and Warp-Level Primitives]] — Why fewer reads need not mean less time.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how a sorted key becomes a tree.
 - [[Approximate Contact Search on GPUs]] — Following sliding contacts from step to step instead of searching a tree.
-- [[Contact Filtering on GPUs]] — Planned: skipping pairs by group.
+- [[Contact Filtering on GPUs]] — Skipping pairs by group, with counts for a layered-cloth scene.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries themselves.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Another way to reuse the last search: its answer as a starting radius.

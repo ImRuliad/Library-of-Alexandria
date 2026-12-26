@@ -103,7 +103,7 @@ This difference decides everything later. EE needs a rule for which side reports
 
 ### The Contact Table Is a Graph
 
-Simulators let users switch contact off between groups. In libuipc each geometry gets a **contact element**, and a **contact tabular** stores, per pair of elements, friction, stiffness and whether contact is enabled ([docs](https://spirimirror.github.io/libuipc-doc/specification/scene_configs/contact)). Other engines use collision groups or bit masks for the same purpose.
+Simulators let users switch contact off between groups. In libuipc each geometry gets a **contact element**, and a **contact tabular** stores, per pair of elements, friction, stiffness and whether contact is enabled ([docs](https://spirimirror.github.io/libuipc-doc/specification/scene_configs/contact)). Other engines use collision groups or bit masks for the same purpose ([[Contact Filtering on GPUs]]).
 
 Read the table as a graph: elements are vertices, enabled pairs are edges, and an element that may touch itself has a loop.
 
@@ -397,3 +397,4 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Reproducible Floating-Point Summation]] — Why pair order matters for the last bits.
 - [[Meshlet and Vertex Compression for GPU Kernels]] — Blocks that repeat shared corners, and what that costs when the mesh moves.
 - [[Approximate Contact Search on GPUs]] — Hints sent back to the other side of a pair, and lists that may be incomplete.
+- [[Contact Filtering on GPUs]] — The rules themselves: groups, masks, exclusion lists, and where in the pipeline to test them.

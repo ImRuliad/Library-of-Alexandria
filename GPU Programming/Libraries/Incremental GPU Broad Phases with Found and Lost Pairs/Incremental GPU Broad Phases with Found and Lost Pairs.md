@@ -230,7 +230,7 @@ $$\text{found} \iff \underbrace{B^{\text{new}}_a \cap B^{\text{new}}_b \neq \emp
 
 In plain words: the pair overlaps in 3D now, it did not overlap on this axis last step, and it did overlap on every axis before this one in the order $x, y, z$. The last condition means that if a pair was separated on both $x$ and $y$ last step, only the $x$ pass reports it, so one pair is not found three times. A lost pair uses the same test with old and new boxes swapped (`isSeparatedBeforeAxis` and the `willFindPair` flip in `performIncrementalSAP`).
 
-A short sketch of that decision, in the source's spirit (names shortened; the real kernel also applies group and environment filters):
+A short sketch of that decision, in the source's spirit (names shortened; the real kernel also applies group and environment filters, see [[Contact Filtering on GPUs]]):
 
 ```cuda
 // ov(a, b, k): 1D overlap of two integer boxes on axis k.
@@ -452,3 +452,4 @@ xychart-beta
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical order for event lists.
 - [[Ray-Tracing-Core Collision Detection]] — RT-core broad phases as another option; they keep no state between steps.
 - [[Approximate Contact Search on GPUs]] — Reusing old pairs for cloth, at the risk of missing new ones.
+- [[Contact Filtering on GPUs]] — Filter groups, environment ids and the host-side filter shader.

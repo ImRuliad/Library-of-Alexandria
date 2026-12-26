@@ -325,3 +325,4 @@ Open problems:
 - [[Sweep and Prune Broad Phases on GPUs]] — Sort-along-one-axis broad phases, and why long swept intervals are the hard case.
 - [[Ray-Tracing-Core Collision Detection]] — RT-DCD and RT-CCD on OptiX, and Blackwell's hardware swept spheres.
 - [[Collision-Free Line Searches in GPU IPC]] — The CCD-filtered Newton line search in GPU IPC solvers.
+- [[Contact Filtering on GPUs]] — The rules behind "these two bodies should not collide".

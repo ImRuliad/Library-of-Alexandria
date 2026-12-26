@@ -420,3 +420,4 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 - [[CUDA Memory Model and Atomics]] — Atomic append of pairs.
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical pair order.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — How tree queries avoid reporting a pair twice.
+- [[Contact Filtering on GPUs]] — The masks and exclusion lists behind the filter stage, and which test to run first.

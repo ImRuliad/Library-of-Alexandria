@@ -427,3 +427,4 @@ Open problems:
 - [[Sweep and Prune Broad Phases on GPUs]] — The broad phase that hands pairs to the narrow phase, and PhysX's incremental GPU SAP with found and lost pairs.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — How PhysX's GPU broad phase produces found and lost pairs, and the sorted-key diff alternative.
 - [[Approximate Contact Search on GPUs]] — Carrying contacts from step to step for cloth.
+- [[Contact Filtering on GPUs]] — Which pairs never get a manifold.
