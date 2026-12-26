@@ -410,6 +410,7 @@ Open problems:
 *These graph kernels sit between the irregular-traversal machinery they share with graph analytics and the solvers and partitioners that consume their output.*
 
 - [[Incremental Recoloring for Changing Scatter Patterns]] — Repairing colorings when the graph changes, and when to rebuild instead.
+- [[Biclique Covers and Bit-Mask Compilation]] — Collision masks from graph covers, with coloring as one way to find cliques.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Atomic-maximum locks that choose non-overlapping tree patches by gain.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Pairing mesh triangles by mutual best choice inside a warp.
 - [[Algebraic Multigrid on GPUs]] — PMIS, MIS-2 and matching as coarsening, and the smoother choices that coloring enables.

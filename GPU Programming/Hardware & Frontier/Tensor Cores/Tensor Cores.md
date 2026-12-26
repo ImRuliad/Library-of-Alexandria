@@ -389,6 +389,7 @@ Open problems:
 - [[Shared Memory and Bank Conflicts]] — The staging buffer that feeds `wgmma` and `tcgen05`, and why swizzling matters.
 - [[TMA and Asynchronous Copies]] — The copy engine that keeps Hopper and Blackwell Tensor Cores busy.
 - [[Warp Specialization]] — The producer, MMA and epilogue warp split that single-thread `tcgen05` encourages.
+- [[Biclique Covers and Bit-Mask Compilation]] — Boolean matrix factorization, a use of Tensor Cores outside deep learning (cuTeBool).
 - [[CUTLASS and CuTe]] — NVIDIA's templates and Python DSL for Tensor Core kernels.
 - [[Triton]] — A compiler that generates Tensor Core code from block-level Python.
 - [[PTX and SASS]] — The instruction sets where `mma`, `wgmma` and `tcgen05` live.

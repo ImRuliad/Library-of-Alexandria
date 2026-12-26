@@ -398,4 +398,5 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Meshlet and Vertex Compression for GPU Kernels]] — Blocks that repeat shared corners, and what that costs when the mesh moves.
 - [[Approximate Contact Search on GPUs]] — Hints sent back to the other side of a pair, and lists that may be incomplete.
 - [[Contact Filtering on GPUs]] — The rules themselves: groups, masks, exclusion lists, and where in the pipeline to test them.
+- [[Biclique Covers and Bit-Mask Compilation]] — Covering the same contact table with mask bits. A vertex cover gives one valid answer: one star per chosen node.
 - [[Changing Contact Filters While a Simulation Runs]] — What happens to the set of searchers when the contact table changes.

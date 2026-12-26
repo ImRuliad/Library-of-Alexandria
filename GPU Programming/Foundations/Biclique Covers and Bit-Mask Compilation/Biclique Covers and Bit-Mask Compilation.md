@@ -270,7 +270,7 @@ What this shows:
 
 - **The 32-bit limit is not the problem for robots.** The candidate list is.
 - **Merging twins alone would help.** Both robots have at most 28 classes, so one bit per class already fits.
-- **A failed compile is often harmless in Newton.** When the search does not fit, the solver first tries to encode "the collision groups alone and relies on body-wide excludes for the excluded pairs" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)). For parent-child exclusions that is exact, and it needs 1 bit. Trouble starts with exclusions between single shapes.
+- **A failed compile is often harmless in Newton.** When the search does not fit, the solver first tries to encode "the collision groups alone and relies on body-wide excludes for the excluded pairs" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)). For parent-child exclusions that is exact, and it needs 1 bit. Trouble starts when an excluded pair is not covered by a body-wide exclude, or when soft bodies ("flexes") need a bit and none is left.
 - **Five may not be the minimum.** Only the UR20 result is proven. For G1, 5 is the lower bound for textbook covers, but overlapping blocks might do better.
 - **These are not runs of Newton itself.** The families were rebuilt from a description of the source, and no simulator was run.
 
@@ -455,4 +455,5 @@ Newton's last fallback goes the other way. It uses an older graph-coloring schem
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Coloring, which finds the clique blocks.
 - [[Per-World Sweep Directions for Batched Simulators]] — Worlds, which masks cannot separate.
 - [[Ray-Tracing-Core Collision Detection]] — The 8-bit masks of ray-tracing hardware.
+- [[Tensor Cores]] — Hardware that also speeds up Boolean matrix factorization.
 - [[Don't-Cares and Boolean Relations]] — Free entries as a tool in logic optimization.

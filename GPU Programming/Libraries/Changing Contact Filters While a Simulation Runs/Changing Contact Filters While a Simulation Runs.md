@@ -370,6 +370,7 @@ PhysX has the cap as `setMaxDepenetrationVelocity`, which limits "how much veloc
 *Filtering itself comes first. The others cover the structures that hold copies of a rule.*
 
 - [[Contact Filtering on GPUs]] — The kinds of rule and where each can be applied.
+- [[Biclique Covers and Bit-Mask Compilation]] — How the masks are computed, and why one new exclusion can change all of them.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Why an ignored pair is never reported again.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — The contact history that a reset throws away.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repairing a tree when shapes move instead of rules.

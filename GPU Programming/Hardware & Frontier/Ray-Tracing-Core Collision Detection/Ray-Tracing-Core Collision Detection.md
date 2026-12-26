@@ -388,4 +388,5 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — The software versions of the duplicate rule and of sharing a walk between lanes.
 - [[Meshlet and Vertex Compression for GPU Kernels]] — The compressed triangle formats that ray tracing interfaces are starting to accept.
 - [[Contact Filtering on GPUs]] — Visibility masks next to the filters of software broad phases.
+- [[Biclique Covers and Bit-Mask Compilation]] — What a fixed number of mask bits can express.
 - [[Changing Contact Filters While a Simulation Runs]] — Masks, updates and rebuilds when a rule changes.
