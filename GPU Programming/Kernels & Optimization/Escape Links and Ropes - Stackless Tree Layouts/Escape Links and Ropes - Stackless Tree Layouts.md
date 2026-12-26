@@ -390,14 +390,14 @@ flowchart TD
 |---|---|---|
 | ArborX 2.1.0 (Apr 2026) | Ropes on every backend | Stack of 64 for nearest |
 | libuipc (main, Dec 2026) | Escape links, warp-shared by default | Not covered here |
-| NVIDIA Warp (1.22 dev docs) | Stack of 32, or a stack shared by a thread block | Same stack |
+| NVIDIA Warp (1.22 dev docs) | Stack of 32 per thread, kept in shared memory by default | Same stack |
 
 Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/master/CHANGELOG.md) and [traversal code](https://raw.githubusercontent.com/arborx/ArborX/master/src/spatial/detail/ArborX_TreeTraversal.hpp), [libuipc header](https://raw.githubusercontent.com/spiriMirror/libuipc/main/src/backends/cuda/collision_detection/info_stackless_bvh.h), [Warp header](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/native/bvh.h) and [docs](https://nvidia.github.io/warp/latest/api_reference/_generated/warp.Bvh.html).
 
 - **ArborX's evidence is a bundle.** Its authors name stackless traversal, 64-bit Morton codes and pair traversal as the largest contributors to a 9.2x speedup of their clustering benchmark on an A100. They give no separate figure for ropes ([paper](https://arxiv.org/pdf/2409.10743)).
 - **A fixed stack can overflow.** Warp's docs warn that a walk from the global root "is not guaranteed to fit the query stack for deep grouped trees". A rope walk has no such limit.
 - **GPU IPC solvers use both.** AGIPC describes a stackless BVH in contrast to StiffGIPC's stack ([[Collision-Free Line Searches in GPU IPC]]).
-- **Wide trees went another way.** Ray tracers use nodes with several children and a **short stack**. Intel's five-entry version takes about as many steps as a full stack and fits in on-chip memory ([Intel](https://www.intel.com/content/www/us/en/developer/articles/technical/wide-bvh-traversal-with-a-short-stack.html)). See [[Ray-Tracing-Core Collision Detection]] for the hardware side.
+- **Wide trees went another way.** Ray tracers use nodes with several children and a **short stack**. Intel's five-entry version takes about as many steps as a full stack and fits in on-chip memory ([Intel](https://www.intel.com/content/www/us/en/developer/articles/technical/wide-bvh-traversal-with-a-short-stack.html); [[Short Stacks and Wide BVH Traversal on GPUs]]). See [[Ray-Tracing-Core Collision Detection]] for the hardware side.
 - **Implicit trees need no links at all.** Wald's walk over a left-balanced k-d tree stores no pointers and keeps two integers per query. He makes "no claims" that it beats a stack ([paper](https://ar5iv.labs.arxiv.org/html/2210.12859)).
 - **It is now tutorial material.** The Vulkan compute tutorial presents skip pointers as an option for shaders, where private memory is limited and recursion is often forbidden ([Vulkan docs](https://docs.vulkan.org/tutorial/latest/Advanced_Vulkan_Compute/06_Advanced_Data_Structures/02_gpu_resident_trees.html)).
 
@@ -417,7 +417,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 
 - **No clean measurement.** This run found no rope-against-stack comparison with everything else equal on a recent GPU. The published losses for "stackless" methods (Hapala, Laine) come from other algorithms that revisit nodes, and should not be read as results about ropes.
 - **Reads against state.** The rope walk's extra round trips can be hidden if enough warps are resident, and small per-thread state is what allows many warps ([[Occupancy and Latency Hiding]]). Which side wins depends on the GPU, the tree's size against L2, and how heavy the leaf test is.
-- **Wide nodes.** With 4 or 8 children per node, one fixed next node no longer describes "children 2 and 5 were hit". Wide-tree methods bring back a few bits of state per level.
+- **Wide nodes.** With 4 or 8 children per node, one fixed next node no longer describes "children 2 and 5 were hit". Wide-tree methods bring back a few bits of state per level ([[Short Stacks and Wide BVH Traversal on GPUs]]).
 - **Leaf starts and warps.** Less total work with lanes less busy suggests pairing the leaf start with warp-shared walks. No measurement of that combination was found.
 - **Changing trees.** A local rebuild must also fix ropes that point into the rebuilt part. If the subtree's root keeps its index, those ropes stay valid (this note's reasoning).
 
@@ -445,6 +445,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Who should ask, the order rule, and sharing a walk inside a warp.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees themselves are built.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Call stacks, explicit stacks and other ways to run recursion.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — The other way to shrink per-thread state: a few entries, a restart trail and masks for 8-wide nodes.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver step that walks these trees every iteration.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Avoiding the walk by reusing its results.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — What happens to the pairs a walk finds.

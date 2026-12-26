@@ -365,6 +365,7 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — PhysX's GPU SAP and pair events, which RT queries do not give you.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the software BVH that RT cores replace.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The software walk over that BVH, with and without a stack.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — The software version of what an RT core does: wide compressed nodes and a small stack.
 - [[Choosing NxN, SAP or BVH Per World]] — Planned: picking a broad phase per world.
 - [[Batched Continuous Collision Detection on GPUs]] — Where RT-CCD sits among CCD methods.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Exact mesh CCD in software.

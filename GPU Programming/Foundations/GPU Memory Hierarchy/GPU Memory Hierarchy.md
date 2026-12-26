@@ -26,7 +26,7 @@ sources:
   - https://www.techtimes.com/articles/319203/20260627/nvidia-vera-rubin-ships-this-fall-8-cloud-partners-10x-lower-token-cost-hbm4-triples-bandwidth.htm
   - https://arxiv.org/abs/2205.14135
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -271,6 +271,7 @@ Open problems:
 - [[MIG and MPS - Sharing a GPU]] — Partitioning L2 and HBM between tenants with MIG.
 - [[Multi-GPU Communication - NVLink and NCCL]] — NVLink, the next level out from HBM.
 - [[Register Pressure and Spilling]] — What spills to local memory and what it costs.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — A structure that moved from local to shared memory and made scattered rays 1.4 times faster.
 - [[Coherent CPU-GPU Superchips]] — Host memory reached over NVLink-C2C instead of PCIe.
 - [[Constant Memory and the Constant Caches]] — The constant caches in detail, the broadcast rule and kernel parameters.
 - [[GPU Microbenchmarking]] — How the latencies, cache sizes and TLB reach in this note are measured.

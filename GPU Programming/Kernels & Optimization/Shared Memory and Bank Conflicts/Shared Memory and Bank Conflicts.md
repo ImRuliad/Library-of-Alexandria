@@ -39,7 +39,7 @@ sources:
   - https://cese.ewi.tudelft.nl/computer-engineering/docs/CUDA_Cpp_Programming_Guide-Subset2-printout.pdf
   - https://www.ece.lsu.edu/gp/refs/volta-architecture-whitepaper.pdf
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -388,3 +388,4 @@ Open problems and caveats:
 - [[Blackwell Architecture]] — Tensor Memory and the 2-SM MMA.
 - [[Thread Block Clusters and Distributed Shared Memory]] — Distributed shared memory: reading other blocks' shared memory in a cluster.
 - [[Block-per-Cell Implicit Integrators on GPUs]] — Shared memory as the home for one stiff cell's Newton matrix, and the residency it costs.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — Per-thread stacks in shared memory, striped by level so that neighbors use different banks.

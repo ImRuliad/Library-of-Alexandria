@@ -309,6 +309,7 @@ Open problems:
 - [[Bracketed TOI Root Finders on GPUs]] — The root finder inside each TOI query, caps and best-TOI sharing.
 - [[Masked and Early-Exit Batched Solvers]] — Iteration caps and finished lanes in batched loops.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How a BVH broad phase walks its tree on the GPU.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — Stack size and node width for the same walk.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Pulling (body, candidate) pairs from a queue.
 - [[Parallel Reduction and Scan]] — Compacting the fast-body list.
 - [[CUDA Memory Model and Atomics]] — Atomic append and atomic minimum on float bits.

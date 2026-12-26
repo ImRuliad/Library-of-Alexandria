@@ -365,6 +365,7 @@ Open problems:
 - [[CUDA Programming Model]] — Blocks, grids and clusters, the units occupancy counts.
 - [[Shared Memory and Bank Conflicts]] — Shared memory as an occupancy limit.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Shrinking per-thread state from a stack to one integer.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — How many bytes of stack each thread can afford at full occupancy.
 - [[Memory Coalescing]] — Making each load in flight count.
 - [[Roofline Model and Arithmetic Intensity]] — When latency hiding is enough to reach the roof.
 - [[Warp Divergence and Warp-Level Primitives]] — Warps that are resident but doing half the work.

@@ -75,7 +75,7 @@ updated: 2026-12-25
 - **Five entries are nearly enough.** On a 6-wide tree, a five-entry stack plus trail takes 1% to 10% more steps than a full stack to find the closest hit, and needs 44 bytes per ray instead of 136 ([Vaidyanathan, Woop and Benthin, 2019](https://diglib7.eg.org/bitstream/handle/10.2312/hpg20191190/015-019.pdf)).
 - **Wide compressed nodes.** Eight children with 8-bit boxes fit in 80 bytes. The walk reads fewer nodes and fewer bytes. On a 2017 Titan X (Pascal) this was 2.4 to 2.7 times faster than the older binary-tree kernel for scattered rays ([Ylitie, Karras and Laine](https://research.nvidia.com/sites/default/files/publications/ylitie2017hpg-paper.pdf)).
 - **One entry per level, not per child.** "Which of these eight children are still waiting" is an 8-bit mask. In this note's test that cut the deepest stack from 29 entries to 10.
-- **Where the stack lives matters as much as its size.** Keeping the first 12 entries in shared memory instead of off-chip made the same kernel 1.4 times faster.
+- **Where the stack lives matters as much as its size.** Keeping the first 12 entries in shared memory instead of off-chip made the same kernel 1.4 times faster for scattered rays.
 - **Ray tracers kept a stack because order matters to them.** The nearest hit is found sooner if near children go first, and that order differs per ray. Overlap queries need every hit anyway, so they can use the fixed links in [[Escape Links and Ropes - Stackless Tree Layouts]].
 
 ## ***The Problem***
@@ -222,7 +222,7 @@ Eight boxes at full precision need $8 \times 32 = 256$ bytes with their links. Y
 | Per-child info | 8 | One byte each: empty, internal or leaf, and which triangles |
 | Child boxes | 48 | Six 8-bit planes for each of eight children |
 
-**Worked example: the grid.** A parent box 10 m wide has 255 steps to cover it. The exact step would be 0.039 m, and the next power of two is 0.0625 m. Each child's lower side is rounded down and its upper side up, so a box can only grow, by less than one step (6.25 cm) per side. Nothing is ever missed. The authors measured 3.4% more work from this rounding.
+**Worked example: the grid.** A parent box 10 m wide has 255 steps to cover it. The exact step would be 0.039 m, and the next power of two is 0.0625 m. Each child's lower side is rounded down and its upper side up, so a box can only grow, by less than one step (6.25 cm) per side. Nothing is ever missed. The authors measured 3.4% more box and triangle tests from this rounding.
 
 **Finding a child** needs only the base index and the mask. The address is the base plus the number of internal children in lower slots, which is one population count.
 
@@ -296,7 +296,7 @@ The loop above keeps the **bottom** of the stack in shared memory and sends late
 
 If the fast part is large enough that spills are rare, the simple form is fine. If it is tiny, keeping the top is better, because the next entries needed are the newest. A short stack with restarts also keeps the top, and just throws the rest away.
 
-**How large is large enough?** Their sweep, at the fourth bounce on a Titan X (Pascal):
+**How large is large enough?** Ylitie and others sweep the size. These figures are for the fourth bounce, where rays are scattered:
 
 ```mermaid
 xychart-beta
@@ -306,7 +306,7 @@ xychart-beta
     bar [71.5, 80.3, 90.5, 97.9, 99.8, 100, 93.6]
 ```
 
-Going from 0 to 12 is $1/0.715 \approx 1.4$ times faster. At 16 the speed drops, because shared memory then limits how many threads fit.
+Going from 0 to 12 is $1/0.715 \approx 1.4$ times faster. At 16 the speed drops, because shared memory then limits how many threads fit. Camera rays hardly care: with no shared-memory stack at all they keep 97.5% of full speed. Neighboring rays take similar paths, so the caches cope.
 
 ### A Small Test - Depth, Restarts and Bytes
 
@@ -389,7 +389,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 
 | System | Node width | Stack |
 |---|---|---|
-| OptiX on an RTX 5090 (one profiled program) | Not public | 64 bytes of shared memory per thread, measured by [Pan and others](https://arxiv.org/pdf/2610.31630) |
+| OptiX on an RTX 5090 (one profiled program) | Not public | 64 bytes of shared memory per thread in all. [Pan and others](https://arxiv.org/pdf/2610.31630) read this as room for a short stack |
 | AMD RDNA 3 | 4 | Instructions that push and pop in on-chip local data share (LDS) |
 | AMD RDNA 4 | 8 | New versions that push eight children and pop one or two ([Chips and Cheese](https://old.chipsandcheese.com/?p=35892)) |
 | HIPRT | 4 in the 2024 paper | Shared-memory ring for the top, global memory below. The authors call it "the most efficient type" ([paper](https://gpuopen.com/download/HIPRT-paper.pdf)) |
@@ -397,7 +397,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 | cuBQL | 2, or any fixed width | Builds binary trees and can collapse them ([README](https://github.com/NVIDIA/cuBQL)) |
 | NVIDIA Warp (main) | 2 | 32 entries per thread in shared memory by default ([header](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/native/bvh.h)) |
 
-- **Real rays need few entries.** Jung and others simulate 16 scenes and find average and median depths between 4 and 5, a maximum near 30, and 81% of steps at depth 8 or less ([ISPASS 2025](https://filedn.com/luEeJVCCazShDlU4ibloXvu/publication/gpu_ray_ispass25/gpu_ray_ispass25.pdf)).
+- **Real rays need few entries.** Jung and others simulate 16 scenes and find average and median depths between 4 and 5, a maximum near 30, and 81% of pushes and pops at depth 8 or less ([ISPASS 2025](https://filedn.com/luEeJVCCazShDlU4ibloXvu/publication/gpu_ray_ispass25/gpu_ray_ispass25.pdf)).
 - **Shared memory as a second level.** Their design backs an 8-entry hardware stack with 8 more entries in shared memory and lets threads of a warp borrow idle space. It runs 23.2% faster than the 8-entry stack alone. An unlimited on-chip stack would give 25.3%. This is a simulated mobile-class GPU.
 - **A driver found the same thing.** Mesa's RADV driver for AMD GPUs moved from an all-LDS stack to a mix of LDS and scratch memory. On an RX 6800, Control went from 27 to 46 frames per second and Quake II RTX from 51 to 83. In the affected shaders, LDS use fell 68%, so more waves fit ([merge request](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/15030)).
 - **Shared memory still wins in simulation libraries.** A report on tuning Warp's queries found a per-thread local array 2.7 times slower than the shared-memory stack on an L40, even with more threads resident. Visiting the nearer child without pushing it, storing distances with entries, and other changes together cut overlap query time by 21% to 42% ([report](https://ankachan.github.io/reports/bvh-query-perf-walkthrough/)). Warp's main branch still pushed both children when read on Dec 25, 2026.
@@ -421,7 +421,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 - **Restarts need a stable order.** If a query changes its child order between passes, the counters point at the wrong child and hits can be lost.
 - **Moving objects.** Refitting a compressed node means recomputing its grid and all eight boxes, and slots chosen for good ordering go stale. This follows from the layout, and no measurement was found.
 - **Wide trees for collision.** This note's counts suggest a clear win in reads and bytes, but counts ignore decoding cost and divergence. Search results show at least one open-source project adding an 8-wide search for self-collision in CUDA and Warp. Its pages could not be opened for this note, so its numbers are not quoted.
-- **Sizing by the average is risky.** A few percent of rays go much deeper, and one slow lane holds its warp.
+- **Sizing by the average is risky.** A few rays go much deeper, and one slow lane holds its warp.
 
 ## ***Resources***
 ---

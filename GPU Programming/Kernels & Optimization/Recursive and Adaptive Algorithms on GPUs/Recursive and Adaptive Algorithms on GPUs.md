@@ -454,6 +454,7 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Sorting and Hashing on GPUs]] — Radix and merge sorts that replace quicksort; Morton-code sorting.
 - [[Warp Divergence and Warp-Level Primitives]] — Why recursion diverges, and the votes and shuffles used in warp traversal.
 - [[Register Pressure and Spilling]] — Local memory, stack frames and how to read them in ptxas output.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — Shrinking the explicit stack until it fits in shared memory, and 8-wide trees.
 - [[Occupancy and Latency Hiding]] — Why the first levels of a top-down build starve the GPU.
 - [[CUDA Memory Model and Atomics]] — Locks, fences and arrival counters in concurrent tree builds.
 - [[Forward Progress and Inter-Block Synchronization]] — What persistent recursive schedulers may and may not assume.

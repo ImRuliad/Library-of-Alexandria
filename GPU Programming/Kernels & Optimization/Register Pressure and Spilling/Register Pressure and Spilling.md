@@ -375,6 +375,7 @@ Open problems:
 
 - [[Occupancy and Latency Hiding]] — The full occupancy formula; registers are usually the binding limit.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Avoiding a per-thread stack array in local memory.
+- [[Short Stacks and Wide BVH Traversal on GPUs]] — Keeping the top of a stack array on the chip instead of in local memory.
 - [[GPU Memory Hierarchy]] — Where registers, local memory, L1, L2 and HBM sit, and their latencies.
 - [[PTX and SASS]] — Virtual PTX registers, ptxas allocation, and reading `STL`/`LDL` in SASS.
 - [[Register Allocation]] — The compiler theory (graph colouring, live ranges, spilling) behind ptxas.
