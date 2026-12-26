@@ -42,7 +42,7 @@ sources:
   - https://docs.nvidia.com/nsight-compute/ProfilingGuide
   - https://forums.developer.nvidia.com/t/nsight-compute-profiling-divergent-branch-measurement-standards/308258
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -348,6 +348,7 @@ Open problems:
 - [[Shared Memory and Bank Conflicts]] — The alternative to shuffles, and `__syncthreads()` in divergent code.
 - [[Occupancy and Latency Hiding]] — Resident warps vs active lanes.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Postponing leaf tests and refilling idle lanes in a tree walk.
+- [[Wide BVH Construction on GPUs]] — A whole warp merging one short cluster list.
 - [[Memory Coalescing]] — Lanes of a warp combining their memory accesses.
 - [[Warp Specialization]] — Producer and consumer warps as deliberate divergence between warps.
 - [[Tensor Cores]] — Warp-level `mma`, warpgroup `wgmma` and single-thread `tcgen05`.

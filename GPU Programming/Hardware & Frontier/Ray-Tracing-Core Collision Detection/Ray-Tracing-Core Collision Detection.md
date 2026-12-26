@@ -367,6 +367,7 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The software walk over that BVH, with and without a stack.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The software version of what an RT core does: wide compressed nodes and a small stack.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A software wide tree for collision, and how fast it goes stale under refits.
+- [[Wide BVH Construction on GPUs]] — What a driver has to do to build a wide tree, seen in open code.
 - [[Choosing NxN, SAP or BVH Per World]] — Planned: picking a broad phase per world.
 - [[Batched Continuous Collision Detection on GPUs]] — Where RT-CCD sits among CCD methods.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Exact mesh CCD in software.

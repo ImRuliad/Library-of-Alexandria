@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://escholarship.org/content/qt3j76d3td/qt3j76d3td.pdf
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -448,6 +448,7 @@ Open problems:
 - [[Sorting and Hashing on GPUs]] — Onesweep, which inherits the same assumption.
 - [[Persistent Kernels and Stream-K]] — Persistent grids and Stream-K fix-up waits.
 - [[Work Stealing and Dynamic Load Balancing]] — Queues that wait, and stealing instead of waiting.
+- [[Wide BVH Construction on GPUs]] — A single-launch tree conversion that is only safe with ticket positions.
 - [[Megakernels]] — Dependency counters and co-residency rules at scale.
 - [[Programmatic Dependent Launch]] — Overlap between kernels without inter-kernel waits.
 - [[Top-k and Sampling Kernels]] — A production multi-block barrier gated on SM count.

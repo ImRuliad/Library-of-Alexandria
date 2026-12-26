@@ -145,7 +145,7 @@ Child $k$ of node $n$ is simply number $8n + k$ on the level below. Its parent i
 
 **Worked example.** 203,522 triangles give levels of 25,441, 3,181, 398, 50, 7 and 1 nodes. That is 29,078 nodes in 6 levels, against 203,521 nodes for the binary tree.
 
-**The catch.** Groups are cut every eight items, whether or not there is a natural gap there. A careful builder instead **collapses** a binary tree: start from a node and keep opening its largest child until there are eight. That gives tighter boxes but needs links, and with one triangle per leaf the nodes are only about half full (4.1 of 8 slots in the test below).
+**The catch.** Groups are cut every eight items, whether or not there is a natural gap there. A careful builder instead **collapses** a binary tree: start from a node and keep opening its largest child until there are eight. That gives tighter boxes but needs links, and with one triangle per leaf the nodes are only about half full (4.1 of 8 slots in the test below; [[Wide BVH Construction on GPUs]] shows why).
 
 ### The 96-Byte Node
 
@@ -386,7 +386,7 @@ How to read it:
 | Library | Tree for collision or proximity |
 |---|---|
 | PhysX | Up to 32 children for triangle meshes ([header](https://codebrowser.dev/qt6/qtquick3dphysics/src/3rdparty/PhysX/source/geomutils/src/mesh/GuBV32.h.html)) |
-| cuBQL | Binary by default; `WideBVH<N>` for any fixed width, by a wide builder or by collapsing ([README](https://github.com/NVIDIA/cuBQL)) |
+| cuBQL | Binary by default; `WideBVH<N>` for any fixed width, by a wide builder or by collapsing every few binary levels ([README](https://github.com/NVIDIA/cuBQL), [source](https://raw.githubusercontent.com/NVIDIA/cuBQL/main/cuBQL/builder/cuda/wide_gpu_builder.h)) |
 | NVIDIA Warp, libuipc, ArborX | Binary ([[Escape Links and Ropes - Stackless Tree Layouts]]) |
 
 ## ***Trade-offs & Open Problems***
@@ -432,7 +432,7 @@ How to read it:
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The 80-byte node, child masks and short stacks in ray tracing.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Walking a binary tree without a stack.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once and choosing who asks.
-- [[Wide BVH Construction on GPUs]] — Planned: how to build and collapse wide trees quickly.
+- [[Wide BVH Construction on GPUs]] — How to collapse a binary tree quickly, why its nodes end up half full, and when it pays.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: starting from last step's contacts.

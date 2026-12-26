@@ -455,6 +455,7 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Warp Divergence and Warp-Level Primitives]] — Why recursion diverges, and the votes and shuffles used in warp traversal.
 - [[Register Pressure and Spilling]] — Local memory, stack frames and how to read them in ptxas output.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Shrinking the explicit stack until it fits in shared memory, and 8-wide trees.
+- [[Wide BVH Construction on GPUs]] — A top-down tree conversion done in one launch instead of one per level.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A tree walk whose whole stack fits in one register.
 - [[Occupancy and Latency Hiding]] — Why the first levels of a top-down build starve the GPU.
 - [[CUDA Memory Model and Atomics]] — Locks, fences and arrival counters in concurrent tree builds.

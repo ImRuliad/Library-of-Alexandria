@@ -36,7 +36,7 @@ sources:
   - https://www.together.ai/blog/road-to-together-compiler
   - https://arxiv.org/pdf/2604.07609
 created: 2026-11-29
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -406,6 +406,7 @@ Open problems:
 - [[Programmatic Dependent Launch]] — Overlapping consecutive kernels; the main reason separate kernels stay competitive.
 - [[CUDA Dynamic Parallelism and Device Graph Launch]] — Device-side launch as the other way to create work on the GPU.
 - [[CUDA Memory Model and Atomics]] — Acquire/release on dependency counters and queue slots.
+- [[Wide BVH Construction on GPUs]] — A queue that grows while its own readers wait on it, with a built-in end.
 - [[Forward Progress and Inter-Block Synchronization]] — Why spinning workers need co-residency or ordered dispatch.
 - [[Cooperative Groups]] — Cooperative launch and its co-residency guarantee.
 - [[Sparse Linear Algebra on GPUs]] — Sync-free triangular solve, the smallest DAG-with-counters example.

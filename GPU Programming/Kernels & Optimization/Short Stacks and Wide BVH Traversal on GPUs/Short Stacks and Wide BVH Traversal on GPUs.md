@@ -381,7 +381,7 @@ flowchart TD
     F -- "no" --> H["Measure 8-wide<br/>against binary"]
 ```
 
-The rebuild question matters because collapsing and compressing adds build work that a short-lived tree may not earn back.
+The rebuild question matters because collapsing and compressing adds build work that a short-lived tree may not earn back. How the build works, and how many searches repay it, is in [[Wide BVH Construction on GPUs]].
 
 ## ***Where It Is Now***
 ---
@@ -401,7 +401,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 - **Shared memory as a second level.** Their design backs an 8-entry hardware stack with 8 more entries in shared memory and lets threads of a warp borrow idle space. It runs 23.2% faster than the 8-entry stack alone. An unlimited on-chip stack would give 25.3%. This is a simulated mobile-class GPU.
 - **A driver found the same thing.** Mesa's RADV driver for AMD GPUs moved from an all-LDS stack to a mix of LDS and scratch memory. On an RX 6800, Control went from 27 to 46 frames per second and Quake II RTX from 51 to 83. In the affected shaders, LDS use fell 68%, so more waves fit ([merge request](https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/15030)).
 - **Shared memory still wins in simulation libraries.** A report on tuning Warp's queries found a per-thread local array 2.7 times slower than the shared-memory stack on an L40, even with more threads resident. Visiting the nearer child without pushing it, storing distances with entries, and other changes together cut overlap query time by 21% to 42% ([report](https://ankachan.github.io/reports/bvh-query-perf-walkthrough/)). Warp's main branch still pushed both children when read on Dec 25, 2026.
-- **Building wide trees is getting cheap.** Barbier and Paulin emit compressed wide nodes directly while clustering. A 10-million-triangle scene takes 15.1 ms on an RTX 3090, against 22.9 ms for building a binary tree and collapsing it. Tracing the result is slower, by 22% on average for 8-wide trees and by up to 39% in their worst scene ([2025 paper](https://wbrbr.org/publications/FusedCollapsing/data/paper.pdf)).
+- **Building wide trees is getting cheap.** Barbier and Paulin emit compressed wide nodes directly while clustering. A 10-million-triangle scene takes 15.1 ms on an RTX 3090, against 22.9 ms for building a binary tree and collapsing it. Tracing the result is slower, by 22% on average for 8-wide trees. Their worst case is 39%, for a 4-wide tree ([2025 paper](https://wbrbr.org/publications/FusedCollapsing/data/paper.pdf)).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -448,6 +448,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 - [[Recursive and Adaptive Algorithms on GPUs]] — Explicit stacks per thread and per warp.
 - [[Ray-Tracing-Core Collision Detection]] — Letting fixed-function units do the walk.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Overlap queries that find each pair once.
+- [[Wide BVH Construction on GPUs]] — How the wide nodes are built, and which slot each child gets.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — The same idea for collision queries: nodes without links, refit cost and measured times.
 - [[Batched Continuous Collision Detection on GPUs]] — Where BVH broad phases are used.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the binary trees are built.

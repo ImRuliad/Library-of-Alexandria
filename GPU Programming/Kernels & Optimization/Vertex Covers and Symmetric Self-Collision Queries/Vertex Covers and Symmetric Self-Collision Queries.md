@@ -379,6 +379,7 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Sweep and Prune Broad Phases on GPUs]] — Sorting instead of trees, where the sort order removes duplicates.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reporting only what changed.
 - [[Ray-Tracing-Core Collision Detection]] — The same walks in fixed-function hardware.
+- [[Wide BVH Construction on GPUs]] — Building 8-wide trees for searches like these.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees, ranks and escape links are built.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: detection buffers and tree upkeep for thin shells.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How escape links are built, what they cost, and when a stack is better.

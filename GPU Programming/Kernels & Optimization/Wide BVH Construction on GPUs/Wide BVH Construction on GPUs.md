@@ -242,7 +242,7 @@ while (true) {
 
 **Why exactly N threads.** A node with $c$ children turns one entry into $c$. The queue ends up holding one entry per leaf, so $N$ triangles in single-triangle leaves need exactly $N$ positions and $N$ threads. No separate "are we done" counter is needed. This stops being true if leaves can hold several triangles. Then fewer entries appear than there are threads, and the leftover threads need another way to stop.
 
-**Why the ticket matters.** An entry at position $i$ is always written by a thread at a lower position. If threads with high positions filled the GPU first, they would wait for one that has not started. The paper says work groups "must start execution in order", or that an atomic counter must number them as they start.
+**Why the ticket matters.** The first value at position $i$ always comes from a thread at a lower position. If threads with high positions filled the GPU first, they would wait for one that has not started, and CUDA promises no launch order ([[Forward Progress and Inter-Block Synchronization]]). The paper says work groups "must start execution in order", or that an atomic counter must number them as they start.
 
 **Check.** This note ran the scheme on a CPU, with 512 emulated lanes on 8 operating-system threads. In 20 runs over two scenes it always produced the same set of nodes as a serial collapse, and the queue ended at exactly $N$. It was not run on a GPU. A related pattern, with its own ways to deadlock, is in [[GPU-Resident Task Schedulers]].
 
@@ -455,7 +455,7 @@ Two shortcuts skip collapsing altogether:
 ---
 *Read the H-PLOC paper first for the binary stage and the queue, then Barbier and Paulin for the argument against a separate collapse.*
 
-- [Benthin and others, H-PLOC](https://gpuopen.com/download/publications/HPLOC.pdf) (HPG 2024): the single-launch binary builder, the conversion queue, time per phase.
+- [Benthin and others, H-PLOC](https://gpuopen.com/download/publications/HPLOC.pdf) (PACMCGIT, July 2024): the single-launch binary builder, the conversion queue, time per phase.
 - [Barbier and Paulin, Fused Collapsing for Wide BVH Construction](https://wbrbr.org/publications/FusedCollapsing/data/paper.pdf) (HPG 2025): bottom-up collapsing, the fused builder and all RTX 3090 timings used here.
 - [Ylitie, Karras and Laine](https://research.nvidia.com/sites/default/files/publications/ylitie2017hpg-paper.pdf) (HPG 2017): optimal collapse, slot assignment, comparison of collapse methods.
 - [Meister and others, A Survey on Bounding Volume Hierarchies for Ray Tracing](https://meistdan.github.io/publications/bvh_star/paper.pdf) (2021): history of collapsing methods.
@@ -479,6 +479,7 @@ Two shortcuts skip collapsing altogether:
 - [[Ray-Tracing-Core Collision Detection]] — Trees built by the driver, and when to rebuild them.
 - [[GPU-Resident Task Schedulers]] — Work queues that grow while a kernel runs.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Level-by-level launches against queues.
+- [[Forward Progress and Inter-Block Synchronization]] — Why waiting on another thread is only safe with a ticket.
 - [[CUDA Memory Model and Atomics]] — Publishing an entry safely to a waiting thread.
 - [[Warp Divergence and Warp-Level Primitives]] — One warp working on one cluster list.
 - [[Sorting and Hashing on GPUs]] — The sort that every fast builder starts with.
