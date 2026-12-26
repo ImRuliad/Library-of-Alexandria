@@ -55,7 +55,7 @@ sources:
   - https://ethereum.org/roadmap/glamsterdam/
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
 created: 2026-12-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -415,3 +415,4 @@ Open problems:
 - [[Restaking and Shared Security]]: where EigenDA's operator stake comes from, and what happens when that stake also backs other services.
 - Planned: [[Verifiable Information Dispersal]], [[Erasure-Coded Block Propagation]].
 - [[Consensus-Layer Performance Characterization]]: blob and column propagation tails by blob count and client, measured after PeerDAS.
+- [[Verifier's Dilemma and Watcher Incentives]]: proof of custody, which makes signing for data you never downloaded dangerous.

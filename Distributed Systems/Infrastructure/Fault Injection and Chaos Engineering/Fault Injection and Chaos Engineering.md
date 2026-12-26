@@ -55,7 +55,7 @@ sources:
   - https://www.fma.gv.at/en/dora-digital-operational-resilience/
   - https://aws.amazon.com/blogs/industries/dora-scenario-testing-with-aws-fault-injection-service/
 created: 2026-11-28
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -515,3 +515,4 @@ The left end finds bugs cheaply and reproducibly but only within its fault model
 - [[LLM Agents for Bug Hunting in Distributed Systems]] — Agents that turn attack hypotheses into failing tests (Agora) or write models for a model checker (Specula).
 - [[Differential Testing of Consensus Clients]] — Ethereum's multi-client test stack (Hive, Kurtosis, Attacknet, shadow forks) and what output comparison can't catch.
 - [[Non-Finality Resilience Testing]] — breaking finality on purpose on Ethereum devnets (Diamond scenarios, Attacknet, devnet-9) to check clients survive and recover.
+- [[Verifier's Dilemma and Watcher Incentives]] — Planted errors as a payment scheme: Truebit's forced errors and random attention tests.

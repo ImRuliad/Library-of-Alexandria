@@ -556,4 +556,4 @@ Edmund Edgar's Reality.eth project explored a close relative: a whole rollup tha
 - [[Proof-of-Stake Consensus]] — objective slashing and the social layer beneath it.
 - [[Upgradeable Contracts and Admin Keys]] — security councils, another group that holds the last word.
 - [[Prediction Market Resolution]] — councils, votes and committees deciding real money outcomes every day.
-- Planned: [[Verifier's Dilemma and Watcher Incentives]].
+- [[Verifier's Dilemma and Watcher Incentives]] — why anyone would raise a dispute in the first place, and why penalties for dissent teach checkers to copy.

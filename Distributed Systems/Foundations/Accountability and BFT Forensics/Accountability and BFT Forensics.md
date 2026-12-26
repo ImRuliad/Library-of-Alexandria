@@ -439,4 +439,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[TEE-Attested Block Building]] — why a TEE break that leaks secrets leaves no evidence while one that equivocates does
 - [[Hardware-Enabled Compute Governance]] — sampling and tamper evidence as deterrents for AI chip owners, outside consensus
 - [[Bribery and Commitment Attacks on Consensus]] — why the price of corrupting a vote depends on whether it leaves slashable evidence.
+- [[Verifier's Dilemma and Watcher Incentives]] — evidence only helps if someone is looking for it.
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

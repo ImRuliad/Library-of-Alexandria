@@ -441,3 +441,4 @@ Coverage numbers from independent datasets are consistently low: 10.8% of draine
 - [[DAO Governance Attacks]] — hostile proposals and sudden vote purchases, public for days before they execute, so alerts only matter if someone can cancel.
 - [[Human-Readable Names and Homoglyph Attacks]] — ENS typosquatting and dropcatching, where researchers ask for blocklists that cover names as well as addresses.
 - [[Liquid Staking and Stake Concentration]] — the April 2026 rsETH case: a token whose supply outran its backing while its price feed said nothing.
+- [[Verifier's Dilemma and Watcher Incentives]] — why watching for rare fraud is hard to fund, and tests that show a watcher is awake.

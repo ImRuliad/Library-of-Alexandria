@@ -349,7 +349,7 @@ $$
 
 **In plain English:** you should dispute only if you are at least three quarters sure. Observed success rates of 80% to 87% sit just above that line, which is what you'd expect if disputers do this for a living. (The amounts are from Inside the Odds. The threshold is my arithmetic, and it ignores any position the disputer holds in the market.)
 
-It isn't always careful work. On one football match in September 2026, four wallets disputed 46 markets in 42 minutes and lost every one, about \$23,000 in bonds ([Bitquery](https://bitquery.io/investigations/who-decides-polymarket-disputes)). [[Verifier's Dilemma and Watcher Incentives]] (planned) takes up the general question of who checks when cheating is rare.
+It isn't always careful work. On one football match in September 2026, four wallets disputed 46 markets in 42 minutes and lost every one, about \$23,000 in bonds ([Bitquery](https://bitquery.io/investigations/who-decides-polymarket-disputes)). [[Verifier's Dilemma and Watcher Incentives]] takes up the general question of who checks when cheating is rare.
 
 ### The Dispute Router: a Filter Before the Vote
 
@@ -582,4 +582,5 @@ Better rules at the start help more. Across 529,408 markets, 0.31% were disputed
 - [[Byzantine Fault Tolerance]] — agreement, validity and termination.
 - [[Distributed Transactions]] — invariants across separately decided records.
 - [[Weighted and Dynamic Quorums]] — thresholds over unequal voters.
-- Planned: [[Verifier's Dilemma and Watcher Incentives]], [[Peer Prediction and Truthful Reporting]], [[Oracle Extractable Value]].
+- [[Verifier's Dilemma and Watcher Incentives]] — why most systems can't count on people like these disputers.
+- Planned: [[Peer Prediction and Truthful Reporting]], [[Oracle Extractable Value]].

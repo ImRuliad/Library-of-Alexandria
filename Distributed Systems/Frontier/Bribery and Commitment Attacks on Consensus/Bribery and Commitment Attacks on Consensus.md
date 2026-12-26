@@ -369,7 +369,7 @@ The paper proves that, in its idealized model, there is an equilibrium where the
 
 **One honest party is enough, if it is paid well.** Mouallem, Eyal, Breidenbach and Juels study nodes that should raise an alarm but may be paid to stay quiet. If each silent node is simply fined, the total bribe grows linearly with the number of nodes $n$. If a lone alerter instead collects the fines of everyone who stayed silent, each node has to be bribed as though it might win that whole pot, and the total grows with $n^2$, which they prove is the best possible ([arXiv 2602.10892](https://arxiv.org/html/2602.10892v5), accepted at CCS 2026).
 
-**Worked example.** With 16 nodes and a fine of 1 ETH, simple fines make silence cost about 16 ETH. Under their simultaneous design a bribe pays off only if silence is worth more than $16 \times 15 = 240$ ETH. The result fits watchtowers and [[Optimistic Oracles and Challenge Windows|challenge windows]], where one voice is enough. It doesn't transfer directly to fork choice, which needs a majority. [[Verifier's Dilemma and Watcher Incentives]] (planned) looks at who watches in the first place.
+**Worked example.** With 16 nodes and a fine of 1 ETH, simple fines make silence cost about 16 ETH. Under their simultaneous design a bribe pays off only if silence is worth more than $16 \times 15 = 240$ ETH. The result fits watchtowers and [[Optimistic Oracles and Challenge Windows|challenge windows]], where one voice is enough. It doesn't transfer directly to fork choice, which needs a majority. [[Verifier's Dilemma and Watcher Incentives]] looks at who watches in the first place.
 
 **Does fast finality help?** The two main papers disagree on the surface. Soóki-Tóth et al. say single-slot finality would prevent PayToAttest reorgs. The first version of Sarenche et al. says the attack "can even become more destructive" with single-slot finality ([v1, Appendix J](https://arxiv.org/pdf/2407.19479v1)). As I read them they mean different things: once a block is final it can't be cheaply undone, but coerced voters can still keep the next blocks from being finalized. Fast finality turns a safety problem into a liveness one.
 
@@ -459,3 +459,4 @@ The paper proves that, in its idealized model, there is an equilibrium where the
 - [[Inactivity Leak Attacks and Partition Safety]] — what makes long abstention expensive.
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — hiding who to approach.
 - [[Failure Models]] — where Byzantine and rational faults sit among the others.
+- [[Verifier's Dilemma and Watcher Incentives]] — watchers who go quiet because looking doesn't pay, with no bribe needed.

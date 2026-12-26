@@ -440,4 +440,5 @@ Open problems:
 - [[Subjective Slashing and Dispute Resolution]] — who judges faults with no proof: committees, arbitrators, juries and token forks.
 - [[DAO Governance Attacks]] — cost against profit for buying a vote, and how veto councils fail or get disputed.
 - [[Bribery and Commitment Attacks on Consensus]] — restaked ETH as collateral that makes a proposer's threat believable.
+- [[Verifier's Dilemma and Watcher Incentives]] — watchtowers paid from restaked deposits, and why paying per identity buys copies.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]].

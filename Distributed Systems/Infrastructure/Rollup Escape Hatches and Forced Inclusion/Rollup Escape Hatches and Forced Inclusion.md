@@ -479,4 +479,5 @@ Loopring is the sharpest case. It had the textbook hatch: a forced withdrawal, a
 - [[Reconfiguration]] — draining in-flight work before changing the rules.
 - [[Backup and Point-in-Time Recovery]] — recovery paths have to be rehearsed.
 - [[TEE-Attested Block Building]] — proving a sequencer or batch poster follows its rules, which still can't show what it dropped.
+- [[Verifier's Dilemma and Watcher Incentives]] — the other rollup safety net that depends on somebody acting: people who check the results.
 - Planned: [[Cross-Chain Bridge Security]].

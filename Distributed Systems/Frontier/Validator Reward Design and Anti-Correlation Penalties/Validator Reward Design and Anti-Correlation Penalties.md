@@ -467,3 +467,4 @@ Solana pays the including leader far more than Ethereum does: as much as the vot
 - [[Zonal Isolation and Cell-Based Architecture]] — designing out correlated failure when you control the machines.
 - [[Reorg-Resilient Fork Choice]] — fixing wrong-target losses in the fork choice instead of the rewards.
 - [[Bribery and Commitment Attacks on Consensus]] — what a voter's reward is worth to someone who wants to buy or threaten it, with a price list and DAG votes in detail.
+- [[Verifier's Dilemma and Watcher Incentives]] — rewards for signing don't show that the signer checked anything.

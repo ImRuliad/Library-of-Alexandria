@@ -21,7 +21,7 @@ sources:
   - https://engineering.fb.com/2025/07/22/data-infrastructure/how-meta-keeps-its-ai-hardware-reliable/
   - https://www.usenix.org/conference/osdi26/presentation/lei
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -344,3 +344,4 @@ Open problems worth tracking:
 - [[Durability Modeling]] — Independent vs correlated failures turned into storage loss probabilities: MTTDL, failure bursts and copysets.
 - [[Crash Consistency]] — Amnesia in practice: nodes that restart having lost unsynced votes or log entries, and protocol-aware recovery.
 - [[Bribery and Commitment Attacks on Consensus]] — Rational nodes, the third kind beside Byzantine and honest (the BAR model).
+- [[Verifier's Dilemma and Watcher Incentives]] — What "at least one honest node" costs, and why it can quietly stop being true.
