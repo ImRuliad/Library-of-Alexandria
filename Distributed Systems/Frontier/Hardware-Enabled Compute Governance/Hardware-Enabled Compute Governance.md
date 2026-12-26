@@ -15,7 +15,7 @@ tags:
   - hardware
   - gpu
   - policy
-status: draft
+status: complete
 sources:
   - https://arxiv.org/pdf/2505.03742
   - https://www.cnas.org/publications/reports/secure-governable-chips
@@ -375,8 +375,8 @@ Section 4, "Chip Security", says ([enrolled text](https://www.govinfo.gov/conten
 - **What:** covered chips that are exported, re-exported or transferred abroad must be secured by a mechanism that "enables reliable verification" of whether they were illegally diverted.
 - **How:** any software, firmware, hardware or physical method that Commerce finds good enough. The listed examples are on-site audits, periodic attestations by a US-headquartered entity, and "ping-based location verification through a trusted landmark server". An "attestation" in this list is a company's statement, not a chip's signature.
 - **Which chips:** products under certain export classifications designed or marketed for data centres. General-purpose CPUs and network switch chips are excluded.
-- **When, counted from enactment:** an assessment in 210 days, proposed rules in 270 days, an interim final rule within one year, and a look at stronger mechanisms within two years.
-- **What it doesn't direct:** nothing in the section "may be construed to direct" Commerce to require a mechanism that hinders a chip's function, "such as a kill switch or geofencing mechanism", or a location check needing physical hardware changes, or one that meaningfully undermines cybersecurity.
+- **When, counted from enactment:** a report to Congress on a first assessment in 210 days, proposed rules in 270 days, an interim final rule within one year, and a look at stronger mechanisms within two years.
+- **What it doesn't direct:** nothing in the section "may be construed to direct" Commerce to require a mechanism that hinders a chip's function, "such as a kill switch or geofencing mechanism", or a location check that "requires physical changes to hardware", or one that meaningfully undermines cybersecurity.
 
 The wording of that last point matters. It says the section doesn't *order* a kill switch. As I read the text, it isn't a separate ban on one. The section also has no requirement to meter, license or attest *computation*.
 
