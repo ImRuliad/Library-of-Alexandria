@@ -30,7 +30,7 @@ sources:
   - https://doc.cgal.org/4.8/Kernel_23/classCGAL_1_1Filtered__kernel.html
   - https://docs.nvidia.com/cuda/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__DOUBLE.html
 created: 2026-12-13
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -467,6 +467,7 @@ Open problems:
 - [[Certified Separating Planes in Float32]] — A float32 sign test on a support gap, with a coordinate-scaled band, used for collision planes.
 - [[Reproducible Floating-Point Summation]] — Binned and exact sums for the fallback path.
 - [[Deterministic and Batch-Invariant Kernels]] — Why writing results by index keeps a compacted fallback deterministic.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — A search that loses its answer when one formula is rounded in two ways.
 - [[Warp Divergence and Warp-Level Primitives]] — Ballot, popc and the cost of a divergent exact path.
 - [[Parallel Reduction and Scan]] — Stream compaction of ambiguous queries.
 - [[Register Pressure and Spilling]] — Why expansion scratch spills to local memory.

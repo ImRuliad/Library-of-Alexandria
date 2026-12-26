@@ -335,7 +335,7 @@ Searching for the 4 nearest triangles within 20 mm, crumpled sheet, by the order
 
 - **Order saves more than width does.** The binary tree gains 3.1 times from it.
 - **The one-register stack does not know distances.** It can visit the nearest child first by sorting the mask on arrival, but it cannot skip a waiting child that has since become too far without testing it again.
-- **A good first guess replaces order.** Last frame's contacts give a starting radius that is usually tight ([[Seeding Nearest-Neighbor Searches on GPUs]]).
+- **A good first guess replaces order.** Last frame's contacts give a starting radius that is usually tight. In a binary tree, a perfect first guess made left-first and near-first walks do the same work, and it saved a near-first walk only 2% to 4% for one neighbor ([[Seeding Nearest-Neighbor Searches on GPUs]]).
 
 ### Choosing
 
@@ -445,7 +445,7 @@ How many triangles or edges to put under each leaf is a separate choice, covered
 - [[Component-Aware Trees for Sliding and Layered Cloth]] — Keeping sliding layers apart without paying for separate trees.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.
-- [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: starting from last step's contacts.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Starting from last step's contacts, with counts by walk order.
 - [[Ray-Tracing-Core Collision Detection]] — Fixed-function trees, and a formula for when to rebuild.
 - [[Sweep and Prune Broad Phases on GPUs]] — The sort-based alternative for whole bodies.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Updating pairs instead of searching again.

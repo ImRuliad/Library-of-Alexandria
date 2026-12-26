@@ -505,4 +505,4 @@ The code follows the documentation and was not run.
 - [[Approximate Contact Search on GPUs]] — Following sliding contacts from step to step instead of searching a tree.
 - [[Contact Filtering on GPUs]] — Planned: skipping pairs by group.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries themselves.
-- [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: another way to reuse the last search.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Another way to reuse the last search: its answer as a starting radius.

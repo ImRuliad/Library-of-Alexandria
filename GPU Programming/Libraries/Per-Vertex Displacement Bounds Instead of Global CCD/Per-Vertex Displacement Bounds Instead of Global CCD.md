@@ -331,6 +331,7 @@ Open problems:
 - [[Warp-Friendly Projection onto Small Polytopes]] — Projecting a move onto a vertex's polytope of planes on a GPU.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH queries and collision buffers behind the bounds.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Trees for the nearest-contact queries behind the bounds.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Making the nearest-distance query cheaper, or skipping it.
 - [[Component-Aware Trees for Sliding and Layered Cloth]] — The tree to use when garments lie in layers.
 - [[Leaf Size for Overlap and Contact Queries]] — Leaf size for nearest-contact and all-overlap queries.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The other route around a global step.

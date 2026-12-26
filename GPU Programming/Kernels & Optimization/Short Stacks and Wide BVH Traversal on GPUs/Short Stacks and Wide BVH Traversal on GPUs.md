@@ -445,6 +445,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 *The stack-free alternative, the hardware that does this walk for you, and the memory limits behind the design.*
 
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The other answer: fix the order and store the next node in the tree.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Why a near-first walk gains little from a good first guess.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Explicit stacks per thread and per warp.
 - [[Ray-Tracing-Core Collision Detection]] — Letting fixed-function units do the walk.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Overlap queries that find each pair once.

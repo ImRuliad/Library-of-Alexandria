@@ -346,7 +346,7 @@ This note built Morton-ordered trees on the CPU and counted work for every objec
 
 - **Without a guess, ropes are hopeless.** Every query starts at the left end of the tree and creeps toward its neighborhood, improving its best distance a little at a time.
 - **Two cheap distance checks repair most of it.** Neighbors in sorted order are usually near in space, so the search starts with a tight radius. What remains is 5% to 10% more box tests, and still twice the dependent reads.
-- **The guess needs a query from the same set,** or one that can be placed in the sorted order.
+- **The guess needs a query from the same set,** or one that can be placed in the sorted order. Other sources, such as last step's answer, are compared in [[Seeding Nearest-Neighbor Searches on GPUs]].
 
 ArborX makes the matching choice: ropes for spatial (overlap) queries, and an `int stack[64]` for nearest queries ([source](https://raw.githubusercontent.com/arborx/ArborX/master/src/spatial/detail/ArborX_TreeTraversal.hpp)).
 
@@ -446,6 +446,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees themselves are built.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Call stacks, explicit stacks and other ways to run recursion.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The other way to shrink per-thread state: a few entries, a restart trail and masks for 8-wide nodes.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Where the first guess comes from, and what it saves for each kind of walk.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repair rewires nodes, so the links in a repaired patch must be set again.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A wide tree with no links at all, whose walk keeps one 64-bit integer.
 - [[Component-Aware Trees for Sliding and Layered Cloth]] — Subtrees per garment, which a walk can start from directly.

@@ -477,3 +477,4 @@ Open problems:
 - [[Register Sorting Networks and Small Sorts]] — Warp bitonic sorts and merges for top-M candidate buffers.
 - [[Filtered and Streaming Vector Search on GPUs]] — Bitset, Bloom and Roaring filters, label and range-filtered indexes, and streaming inserts, deletes and merges.
 - [[Approximate Contact Search on GPUs]] — The same recall-for-time trade in 3D physics, where a miss can let cloth pass through itself.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Exact nearest neighbors in 3D, and what a good first radius saves.

@@ -473,6 +473,7 @@ Open problems:
 - [[Cooperative Groups]] — Thread-block tiles are how cuCollections sizes its probing groups.
 - [[Memory Coalescing]] — Why radix scatter and hash probes are the hard access patterns.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Trees over Morton-sorted objects, where sorted order also sets the links.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Neighbors in Morton order as first guesses, and how often the curve jumps.
 - [[Wide BVH Construction on GPUs]] — What follows the Morton sort when a wide tree is needed.
 - [[Component-Aware Trees for Sliding and Layered Cloth]] — A Morton key with a sheet number in the middle.
 - [[Shared Memory and Bank Conflicts]] — Per-block histograms, local sorts and block-local hash sets live there.

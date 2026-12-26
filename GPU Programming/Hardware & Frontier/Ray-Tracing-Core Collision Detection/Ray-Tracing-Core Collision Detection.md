@@ -381,6 +381,7 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Recursive and Adaptive Algorithms on GPUs]] — Why tree walks are irregular on SIMT hardware.
 - [[Warp Divergence and Warp-Level Primitives]] — The divergence RT cores hide.
 - [[Approximate Nearest Neighbor Search on GPUs]] — High-dimensional neighbor search, the other branch of RTNN's family.
+- [[Seeding Nearest-Neighbor Searches on GPUs]] — Choosing the first radius when the hardware cannot shrink it.
 - [[Megakernels]] — OptiX's own history as a megakernel.
 - [[Blackwell Architecture]] — The generation that adds hardware swept spheres.
 - [[CUDA Memory Model and Atomics]] — Recording pairs and accumulating forces from many rays.
