@@ -662,3 +662,4 @@ The cost has to come from [[CPU Microbenchmarking and Instruction Tables|measure
 - [[XOR and Algebraic Reasoning in Solvers]]: what would be needed to see through delta swaps.
 - [[Division by Constants and Strength Reduction]]: the other place where one odd-looking constant replaces a slow operation.
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): when additions join in.
+- [[Multiword Arithmetic and Montgomery Multiplication]]: carry chains and wide products, the arithmetic side of low-level crypto code.

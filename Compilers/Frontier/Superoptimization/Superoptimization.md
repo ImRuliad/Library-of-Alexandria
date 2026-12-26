@@ -619,3 +619,4 @@ Open problems as of late 2026:
 - [[CRC and GF(2) Code Generation]] — Shortest XOR programs for linear functions, a corner where the search problem is well studied.
 - [[Division by Constants and Strength Reduction]] — The reciprocal trick Massalin's search rediscovered, with the theory behind it.
 - [[Bit Permutation Code Generation]] — Byte swaps and bit shuffles, where the shape of the program is easy and the masks are the puzzle.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — The Montgomery multiply behind STOKE's best-known result, and CryptOpt, which searches by timing real runs.

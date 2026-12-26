@@ -522,3 +522,4 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[OpenMP Compilation]] — How `omp parallel for` outlines the loop, and the overlap check that outlining can force on the vectorizer.
 - [[Division by Constants and Strength Reduction]] — Why dividing a vector by a constant takes two multiplies on AVX2.
 - [[Bit Permutation Code Generation]] — Delta swaps as bit shuffling that vectorizes well, where compress instructions don't.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — Arithmetic with carries, which vector lanes can't pass along, and the 52-bit trick around it.

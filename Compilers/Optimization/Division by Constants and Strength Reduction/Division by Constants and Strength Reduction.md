@@ -177,7 +177,7 @@ The $k = 34$ row nearly works. It first fails at $n$ = 3,435,973,841, and on 2.9
 | **Sign fix-up** | C rounds toward zero, shifts round down | Only if `x` can't be negative |
 | **Quotient fix-up** (Barrett) | The estimate may be one too small, so subtract $d$ once more if needed | Yes, by choosing a more precise constant |
 
-[Barrett's 1986 method](https://en.wikipedia.org/wiki/Barrett_reduction) for cryptography rounds the constant *down* and ends with "if the remainder is still $\ge d$, subtract $d$". That suits big numbers, where more precision costs more than one compare. A compiler has a fixed input range, so it picks a constant for which the error can't show.
+[Barrett's 1986 method](https://en.wikipedia.org/wiki/Barrett_reduction) for cryptography rounds the constant *down* and ends with "if the remainder is still $\ge d$, subtract $d$". That suits [[Multiword Arithmetic and Montgomery Multiplication|big numbers]], where more precision costs more than one compare. A compiler has a fixed input range, so it picks a constant for which the error can't show.
 
 With polynomials instead of integers there is no error to correct at all. That is the version in [[CRC and GF(2) Code Generation#Barrett: Divide by Multiplying|CRC and GF(2) Code Generation]].
 
@@ -423,6 +423,8 @@ Finding the truly shortest sequence is a search problem, as in [[Superoptimizati
 - **fastmod** precomputes $2^{64}/d$ and uses the direct remainder method.
 - **Compilers don't do this for you**, as far as I found. A loop with a fixed but unknown divisor keeps its divide instruction.
 
+For many multiplications modulo the same odd number, [[Multiword Arithmetic and Montgomery Multiplication#Montgomery or Barrett|Montgomery form]] is faster still: 1.3 ns against 3.0 for a 64-bit modulus in my test.
+
 Working out the constant costs a division or two itself, so it pays only after several uses. The gain is also shrinking. On an Intel server chip Lemire measured 1.72 ns for the divide instruction and 0.77 ns for fastmod. On Apple's M4 it was [0.44 against 0.38](https://lemire.me/blog/2026/10/31/beating-the-compiler-at-signed-32-bit-division/).
 
 ---
@@ -587,3 +589,4 @@ CompCert's design is worth copying. The search for the constant is ordinary untr
 - [[Binary Lifting and Decompilation]]: recovering the division.
 - [[Bit Permutation Code Generation]]: rotates, byte swaps and arbitrary bit shuffles, the next piece of bit-level code generation.
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): rewriting when additions and bit operations mix.
+- [[Multiword Arithmetic and Montgomery Multiplication]]: the same problem with numbers wider than a register, and Montgomery's way to reduce from the bottom.

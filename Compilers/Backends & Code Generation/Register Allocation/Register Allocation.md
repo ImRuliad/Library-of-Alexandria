@@ -493,3 +493,4 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - [[Stack Frame Layout and Slot Coloring]] — Where spill slots go: spill-slot coloring, frame object ordering and the rest of the frame.
 - [[Pseudo-Boolean Proof Logging]] — How an exact graph-coloring solver can prove that no smaller coloring exists.
 - [[Symmetry Breaking in SAT]] — What interchangeable registers cost an exact solver, and why coloring a clique first helps so much.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — A value that fits in exactly one place: the carry flag, and what saving it costs.

@@ -109,7 +109,7 @@ Each instruction absorbs several IR nodes. The features that make this possible 
 | **Shifted or extended operands** | AArch64 `add x0, x2, x8, lsl #2`; `add w0, w1, w2, sxtw` | A shift or sign-extension folds into its user |
 | **Fused multiply-add** | AArch64 `madd`, `fmadd`; x86 FMA3 | `a*b + c` is one instruction (but rounding differs for floats, so the IR must permit it) |
 | **`lea` as arithmetic** | `lea (%rdi,%rdx)` computes `x + y` without touching flags | An address-computation instruction doubles as a 3-operand add |
-| **Condition flags** | x86 EFLAGS, AArch64 NZCV | Comparisons produce no value; the branch or `cset` that reads the flags must be placed right after |
+| **Condition flags** | x86 EFLAGS, AArch64 NZCV | Comparisons produce no value; the branch or `cset` that reads the flags must be placed right after. Carries in [[Multiword Arithmetic and Montgomery Multiplication\|multiword arithmetic]] are the hardest case |
 | **Missing operations** | No 128-bit divide, no `i1` registers | Something must be expanded into a sequence or a library call before matching |
 
 So the problem has two halves: **legalization** (make every operation and type something the target can do at all) and **selection** (among the many legal instruction sequences, pick a cheap one). The [Hjort Blindell survey](https://arxiv.org/abs/1306.4898) calls instruction selection one of the three core backend problems, beside [[Register Allocation]] and instruction scheduling, and they interact: a fused instruction can lengthen a dependency chain or raise register pressure.
@@ -483,3 +483,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[CRC and GF(2) Code Generation]] — Choosing between a table, a carry-less multiply and a dedicated instruction for one linear function.
 - [[Division by Constants and Strength Reduction]] — When `lea`, shifts or a wide multiply replace `imul` and `div`.
 - [[Bit Permutation Code Generation]] — How GCC and LLVM match byte swaps and bit reversals by tracking where each bit came from, and PowerPC's general selector for bit permutations.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — Matching add-with-carry chains, and why LLVM has no pattern for `adcx` and `adox`.

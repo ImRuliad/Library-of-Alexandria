@@ -47,7 +47,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-bugs/2026-January/137242.html
   - https://lists.infradead.org/pipermail/linux-riscv/2022-July/017350.html
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -548,3 +548,4 @@ Not verified in this run: whether GCC has gained `preserve_none` (GCC's bug trac
 - [[Dynamic Stack Allocation and Stack Probes]] — `alloca`, VLAs, `__chkstk` conventions per architecture and stack-clash probing.
 - [[Stack Frame Layout and Slot Coloring]] — The compiler's half of the frame: slot sharing, object ordering, red-zone use and base pointers.
 - [[Pointer Authentication]] — pac-ret in the frame record, and arm64e and the ELF PAuth ABI as separate ABIs that sign pointers across calls.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — What compilers do with `_BitInt` values once they have arrived.

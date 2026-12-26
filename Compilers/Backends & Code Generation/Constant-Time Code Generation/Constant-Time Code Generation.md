@@ -141,7 +141,7 @@ static inline uint32_t ct_select_u32(uint32_t bit, uint32_t a, uint32_t b) {
 }
 ```
 
-The same pattern builds everything else: equality tests that produce a mask, conditional swaps for Montgomery ladders, and table lookups that read *every* entry and keep one with a mask (the "scan the whole table" lookup Trail of Bits uses as its running example, after [Sprenkels](https://blog.trailofbits.com/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/)). Division by a secret is replaced with Barrett-style multiply-and-shift, and early-exit comparisons (`memcmp`) are replaced with an OR-accumulate over the whole buffer.
+The same pattern builds everything else: equality tests that produce a mask, conditional swaps for Montgomery ladders, the final subtraction in [[Multiword Arithmetic and Montgomery Multiplication#The Last Subtraction Leaks|Montgomery multiplication]], and table lookups that read *every* entry and keep one with a mask (the "scan the whole table" lookup Trail of Bits uses as its running example, after [Sprenkels](https://blog.trailofbits.com/2025/12/02/introducing-constant-time-support-for-llvm-to-protect-cryptographic-code/)). Division by a secret is replaced with Barrett-style multiply-and-shift, and early-exit comparisons (`memcmp`) are replaced with an OR-accumulate over the whole buffer.
 
 ### Why the Compiler Is the Weak Link
 
@@ -249,6 +249,8 @@ In the backend, a `select` can become `cmov` (fine) or a branch (a leak), whiche
 ```
 
 This is exactly the shape Breaking Bad reports for HACL* on RISC-V and i386, where InstCombine's select "produced a branch" ([Schneider et al.](https://arxiv.org/html/2410.13489v2)).
+
+**A real case (own test, Dec 26, 2026).** The masked final subtraction of a 256-bit [[Multiword Arithmetic and Montgomery Multiplication#The Last Subtraction Leaks|Montgomery multiplication]], written in Rust without any `if`, still becomes two conditional jumps with rustc 1.100.1 (LLVM 23.1.5) at `-O` for plain x86-64. LLVM merges the four masked words into one choice between two arrays, then jumps over the copy. The mask came straight from the borrow of the subtraction, so the optimizer knew that it was all zeros or all ones. The same algorithm in C with GCC 13 and Clang 18 kept its masks.
 
 ### Defence 1 - Optimization Barriers
 
@@ -380,7 +382,7 @@ flowchart LR
 - **Measurement.** CTGREP (October 2026) extends Breaking Bad's binary profiling to the whole compilation chain, finds seven problematic LLVM passes, and led to 48 fixes in seven libraries ([ePrint 2026/2653](https://eprint.iacr.org/2026/2653)).
 - **Source slips continue.** RustCrypto's ML-DSA had `r1.0 /= TwoGamma2::U32;` on secret data, CVE-2026-22705; as Kannwischer put it, "You can't really blame the compiler" for a division the developer wrote, and the fix is a lint against division and remainder ([pqc-forum, Jan 2026](https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/4zmi10if7_k)).
 - **Hardware.** Arm DIT is usable and used (Linux kernel, Go); RISC-V Zkt is always on where implemented; Intel's DOITM is stalled for Linux ([LKML, Mar 2026](https://lkml.iu.edu/hypermail/linux/kernel/2603.2/06523.html)). Practitioner advice in July 2026: use a barrier library such as `subtle`, enable DIT on arm64, enable Spectre mitigations because "A constant-time program alone won't save!", and run several tools because "None of them is a silverbullet!" ([Cedarcrypt 2026](https://cedarcrypt.org/res/slides/Anjan.pdf)).
-- **Verified stacks.** Jasmin (Libjade), HACL* and Fiat-Crypto remain the strongest guarantees, though Breaking Bad found that HACL*'s verified C still leaked after compilation by a mainstream compiler, which is exactly the gap a constant-time-preserving backend would close ([Schneider et al.](https://arxiv.org/html/2410.13489v2)).
+- **Verified stacks.** Jasmin (Libjade), HACL* and [[Multiword Arithmetic and Montgomery Multiplication#Generators and Proofs|Fiat-Crypto]] remain the strongest guarantees, though Breaking Bad found that HACL*'s verified C still leaked after compilation by a mainstream compiler, which is exactly the gap a constant-time-preserving backend would close ([Schneider et al.](https://arxiv.org/html/2410.13489v2)).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -470,3 +472,4 @@ flowchart LR
 - [[CRC and GF(2) Code Generation]] — Table lookups indexed by data, and the multiply- or shift-based forms that avoid them.
 - [[Division by Constants and Strength Reduction]] — When a compiler keeps the real divide, the choice behind KyberSlash.
 - [[Bit Permutation Code Generation]] — Table-free ways to permute bits, and `PEXT` on older AMD chips, whose running time depends on the mask.
+- [[Multiword Arithmetic and Montgomery Multiplication]] — Why big-number code loses its carries in a compiler, and a masked subtraction that LLVM 23 turns into a branch.

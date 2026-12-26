@@ -616,3 +616,4 @@ Both leave out anything with a polynomial that is only known at run time, tables
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): when XORs and additions are mixed and linearity is gone.
 - [[Division by Constants and Strength Reduction]] — the integer version of the Barrett step, where rounding matters.
 - [[Bit Permutation Code Generation]]: the special case where every output bit copies one input bit, and the other ways to shuffle bits.
+- [[Multiword Arithmetic and Montgomery Multiplication]]: Barrett and Montgomery reduction for ordinary integers, where carries make everything harder.

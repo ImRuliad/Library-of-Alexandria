@@ -53,7 +53,7 @@ sources:
   - https://llvm.org/devmtg/2024-04/slides/Keynote/Amini-Niu-HowSlowIsMLIR.pdf
   - https://users.cs.utah.edu/~regehr/papers/pldi25.pdf
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -476,3 +476,4 @@ ClangIR (`-fclangir`) puts a `cir` dialect between Clang's AST and LLVM IR; upst
 - [[Control-Flow Structurization]] — Lifting `cf` back to `scf` with lift-cf-to-scf.
 - [[High-Level Synthesis from Functional Languages]] — CIRCT's Handshake and Calyx HLS flows, Chisel's FIRRTL, and a Clash front end on CIRCT.
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — Dynamatic on MLIR, and its authors' 2026 report on what MLIR made hard (edge attributes, block arguments as φ-nodes).
+- [[Multiword Arithmetic and Montgomery Multiplication]] — Modular arithmetic as a dialect: HEIR's `mod_arith` and prime-ir.
