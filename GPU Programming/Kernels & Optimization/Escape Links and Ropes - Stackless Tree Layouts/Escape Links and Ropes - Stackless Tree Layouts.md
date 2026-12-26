@@ -45,7 +45,7 @@ sources:
   - https://developer.nvidia.com/blog/thinking-parallel-part-iii-tree-construction-gpu
   - https://docs.vulkan.org/tutorial/latest/Advanced_Vulkan_Compute/06_Advanced_Data_Structures/02_gpu_resident_trees.html
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -446,6 +446,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees themselves are built.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Call stacks, explicit stacks and other ways to run recursion.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The other way to shrink per-thread state: a few entries, a restart trail and masks for 8-wide nodes.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — A wide tree with no links at all, whose walk keeps one 64-bit integer.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver step that walks these trees every iteration.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Avoiding the walk by reusing its results.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — What happens to the pairs a walk finds.

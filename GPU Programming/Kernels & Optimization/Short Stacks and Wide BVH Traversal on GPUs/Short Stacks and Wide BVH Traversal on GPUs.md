@@ -37,7 +37,7 @@ sources:
   - https://hgpu.org/?p=12447
   - https://patents.google.com/patent/US10235338
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -419,8 +419,8 @@ The rebuild question matters because collapsing and compressing adds build work 
 - **Masks and trails overlap.** With one entry per parent, stacks are already so shallow that restarts have little left to save. No published comparison of the two on the same recent GPU turned up.
 - **Overflow has to be a decision.** Warp's query code writes past its 32-entry array without checking, and leaves it to tree depth to stay within bounds. A trail can never overflow the stack, only the depth it was sized for.
 - **Restarts need a stable order.** If a query changes its child order between passes, the counters point at the wrong child and hits can be lost.
-- **Moving objects.** Refitting a compressed node means recomputing its grid and all eight boxes, and slots chosen for good ordering go stale. This follows from the layout, and no measurement was found.
-- **Wide trees for collision.** This note's counts suggest a clear win in reads and bytes, but counts ignore decoding cost and divergence. Search results show at least one open-source project adding an 8-wide search for self-collision in CUDA and Warp. Its pages could not be opened for this note, so its numbers are not quoted.
+- **Moving objects.** Refitting a compressed node means recomputing its grid and all eight boxes, and slots chosen for good ordering go stale. This follows from the layout. Counts of refit cost, and of how fast a refit wide tree goes stale, are in [[8-Wide BVHs for Collision and Overlap Queries]].
+- **Wide trees for collision.** This note's counts suggest a clear win in reads and bytes, but counts ignore decoding cost and divergence. An open-source project reports an 8-wide self-collision search 6.2 times faster than its Newton/Warp reference on a Tesla T4, though the two differ in more than width. See [[8-Wide BVHs for Collision and Overlap Queries]].
 - **Sizing by the average is risky.** A few rays go much deeper, and one slow lane holds its warp.
 
 ## ***Resources***
@@ -448,6 +448,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 - [[Recursive and Adaptive Algorithms on GPUs]] — Explicit stacks per thread and per warp.
 - [[Ray-Tracing-Core Collision Detection]] — Letting fixed-function units do the walk.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Overlap queries that find each pair once.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — The same idea for collision queries: nodes without links, refit cost and measured times.
 - [[Batched Continuous Collision Detection on GPUs]] — Where BVH broad phases are used.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the binary trees are built.
 - [[Occupancy and Latency Hiding]] — Why per-thread bytes decide how many threads fit.

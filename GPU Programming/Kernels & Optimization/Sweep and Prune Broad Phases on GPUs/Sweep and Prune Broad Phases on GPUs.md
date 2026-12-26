@@ -45,7 +45,7 @@ sources:
   - https://github.com/google-deepmind/mujoco/blob/main/src/engine/engine_collision_driver.c
   - https://github.com/newton-physics/newton/blob/main/newton/_src/geometry/broad_phase_sap.py
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -401,6 +401,7 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — STQ, the round-based SAP, in full.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The tree-based way to find the same overlaps.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — The tree-based way with fewer, wider steps.
 - [[Per-World Sweep Directions for Batched Simulators]] — Choosing the sweep direction per world: PCA, histograms and costs.
 - [[Batched Continuous Collision Detection on GPUs]] — Swept boxes that feed a broad phase.
 - [[Speculative Contacts and Contact Margins on GPUs]] — Why broad-phase boxes are inflated by margin and gap.

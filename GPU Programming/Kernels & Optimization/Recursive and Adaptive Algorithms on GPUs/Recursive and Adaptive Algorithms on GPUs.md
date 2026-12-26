@@ -38,7 +38,7 @@ sources:
   - https://forums.developer.nvidia.com/t/maximum-stack-size/286444
   - https://docs.nvidia.com/cuda/archive/11.8.0/cuda-runtime-api/group__CUDART__DEVICE.html
 created: 2026-12-10
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -455,6 +455,7 @@ Note that AMR's time-stepping is itself recursive (each finer level takes severa
 - [[Warp Divergence and Warp-Level Primitives]] — Why recursion diverges, and the votes and shuffles used in warp traversal.
 - [[Register Pressure and Spilling]] — Local memory, stack frames and how to read them in ptxas output.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Shrinking the explicit stack until it fits in shared memory, and 8-wide trees.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — A tree walk whose whole stack fits in one register.
 - [[Occupancy and Latency Hiding]] — Why the first levels of a top-down build starve the GPU.
 - [[CUDA Memory Model and Atomics]] — Locks, fences and arrival counters in concurrent tree builds.
 - [[Forward Progress and Inter-Block Synchronization]] — What persistent recursive schedulers may and may not assume.

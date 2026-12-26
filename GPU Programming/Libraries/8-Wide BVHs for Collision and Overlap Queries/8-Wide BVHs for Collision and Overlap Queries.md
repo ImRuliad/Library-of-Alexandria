@@ -91,7 +91,7 @@ A **bounding volume hierarchy (BVH)** answers this by skipping groups of triangl
 
 A GPU has arithmetic to spare and hides waiting by switching threads ([[Occupancy and Latency Hiding]]). So trading reads for box tests is often good, but only while bytes stay under control.
 
-**Evidence that bytes decide it.** Meister and Bittner compared ray tracing trees on a Radeon RX 6800 XT without compression. Their result: "the trace performance drops significantly with increasing branching factor". They explain that tracing is "memory bandwidth limited", and that wider nodes therefore call for compression ([JCGT 2022](https://jcgt.org/published/0011/04/01/paper.pdf)).
+**Evidence that bytes decide it.** Meister and Bittner compared ray tracing trees on a Radeon RX 6800 XT without compression. Their result: "the trace performance drops significantly with increasing branching factor". They explain that tracing is "memory bandwidth limited", and that wider nodes therefore call for compression. Part of the drop may come from their wide trees using a different traversal kernel than the binary ones ([JCGT 2022](https://jcgt.org/published/0011/04/01/paper.pdf)).
 
 ### Collision Is Not Ray Tracing
 
@@ -115,8 +115,8 @@ A **refit** keeps the tree's shape and recomputes its boxes from the leaves up. 
 
 - **Wide nodes in PhysX.** Its triangle-mesh format BV32 packs up to 32 children in one node: centers, half-sizes and one data word each. That is $512 + 512 + 128 + 16 = 1{,}168$ bytes, stored field by field rather than child by child ([header](https://codebrowser.dev/qt6/qtquick3dphysics/src/3rdparty/PhysX/source/geomutils/src/mesh/GuBV32.h.html)). Thirty-two is also the number of lanes in a warp, so one lane per child is the natural reading. That is this note's inference, not a statement in the header.
 - **2017, the 80-byte node.** Ylitie, Karras and Laine store eight boxes at 8 bits per plane for ray tracing ([paper](https://research.nvidia.com/sites/default/files/publications/ylitie2017hpg-paper.pdf)).
-- **2018, no links.** An Edinburgh team pads each binary tree to a full one, so that descendants follow from an index and a depth. Their collision traversal averages 4.4 times faster than an earlier method on a Radeon R9 280X ([paper](https://www.pure.ed.ac.uk/ws/files/60657582/bulk_synchronous_parallel_bvh_traversal_for_collision_detection_on_gpus_authorversion_.pdf)).
-- **2019, small boxes in particle simulation.** Howard and others keep a binary tree but store its boxes as 10-bit integers. A node shrinks from 32 to 16 bytes, and neighbor search runs 1.7 to 3.1 times faster than their previous BVH code ([paper](https://www.arxiv.org/pdf/1901.08088)). This shows what compression can do without any width.
+- **2018, no links.** Chitalu, Dubach and Komura pad each binary tree to a full one, so that descendants follow from an index and a depth. Their collision traversal averages 4.4 times faster than an earlier method on a Radeon R9 280X ([paper](https://www.pure.ed.ac.uk/ws/files/60657582/bulk_synchronous_parallel_bvh_traversal_for_collision_detection_on_gpus_authorversion_.pdf)).
+- **2019, small boxes in particle simulation.** Howard and others keep a binary tree but store its boxes as 10-bit integers. A node shrinks from 32 to 16 bytes, and neighbor search in a simple fluid runs 1.7 to 3.1 times faster than with their previous BVH code ([paper](https://www.arxiv.org/pdf/1901.08088)). This shows what compression can do without any width.
 - **2026, both together for cloth.** The fast-collision-detection project publishes an 8-wide tree with 16-bit boxes for self-collision, first on Apple GPUs and then in CUDA ([README](https://github.com/LuckyIYI/fast-collision-detection)).
 
 ## ***How It Works***
@@ -277,7 +277,7 @@ This note counted work on the CPU for two cloth scenes of about 200,000 triangle
 
 - **Reads halve with plain grouping** and fall to a third with collapsing.
 - **Grouping doubles the box tests.** Its boxes are looser, and every slot is full, so every visit tests eight.
-- **32-bit wide nodes cost 44% more bytes than the binary tree.** This is the same effect Meister and Bittner measured.
+- **32-bit wide nodes cost 44% more bytes than the binary tree.** This fits the drop that Meister and Bittner measured.
 - **Coarser boxes barely hurt.** Going from 32 to 8 bits adds under 2% to the reads.
 - **Sixteen children per node** cut the reads further, to 24.6 and 16.1, but test 381 and 245 boxes.
 
@@ -418,7 +418,7 @@ How to read it:
 - [Meister and Bittner, Performance Comparison of Bounding Volume Hierarchies for GPU Ray Tracing](https://jcgt.org/published/0011/04/01/paper.pdf) (JCGT 2022): uncompressed wide trees lose.
 - [Meister and others, A Survey on Bounding Volume Hierarchies for Ray Tracing](https://meistdan.github.io/publications/bvh_star/paper.pdf): refitting and when to rebuild.
 - [Howard and others, Quantized bounding volume hierarchies](https://www.arxiv.org/pdf/1901.08088) (2019): 16-byte nodes for particle neighbor search.
-- [Bulk-synchronous parallel BVH traversal for collision detection](https://www.pure.ed.ac.uk/ws/files/60657582/bulk_synchronous_parallel_bvh_traversal_for_collision_detection_on_gpus_authorversion_.pdf) (2018): binary trees without links.
+- [Chitalu, Dubach and Komura, Bulk-synchronous parallel simultaneous BVH traversal for collision detection on GPUs](https://www.pure.ed.ac.uk/ws/files/60657582/bulk_synchronous_parallel_bvh_traversal_for_collision_detection_on_gpus_authorversion_.pdf) (I3D 2018): binary trees without links.
 - [PhysX BV32 header](https://codebrowser.dev/qt6/qtquick3dphysics/src/3rdparty/PhysX/source/geomutils/src/mesh/GuBV32.h.html), as shipped in Qt Quick 3D Physics: the 32-wide node.
 - [cuBQL](https://github.com/NVIDIA/cuBQL): a CUDA library with wide trees and proximity queries.
 - [CUDA half-precision conversions](https://docs.nvidia.com/cuda/archive/13.4.2/cuda-math-api/cuda_math_api/group__CUDA__MATH____HALF__MISC.html): the round-down and round-up calls.

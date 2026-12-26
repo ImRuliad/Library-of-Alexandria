@@ -32,7 +32,7 @@ sources:
   - https://en.wikipedia.org/wiki/Vertex_cover
   - https://www.cs.cornell.edu/courses/cs4820/2012sp/handouts/approx_algs.pdf
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -383,6 +383,7 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: detection buffers and tree upkeep for thin shells.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How escape links are built, what they cost, and when a stack is better.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Wider nodes as another way to cut reads in overlap queries.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — Self-collision with eight children per node, and its measured times.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Explicit-stack walks and other ways to run recursion.
 - [[Warp Divergence and Warp-Level Primitives]] — Votes, ballots and why lanes idle.
 - [[Work Stealing and Dynamic Load Balancing]] — The same idea across blocks.

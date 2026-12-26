@@ -34,7 +34,7 @@ sources:
   - https://arxiv.org/abs/2310.17274
   - https://arxiv.org/abs/2211.04045
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -310,6 +310,7 @@ Open problems:
 - [[Masked and Early-Exit Batched Solvers]] — Iteration caps and finished lanes in batched loops.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How a BVH broad phase walks its tree on the GPU.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Stack size and node width for the same walk.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — Node width, refit bytes and rebuild intervals for collision trees.
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Pulling (body, candidate) pairs from a queue.
 - [[Parallel Reduction and Scan]] — Compacting the fast-body list.
 - [[CUDA Memory Model and Atomics]] — Atomic append and atomic minimum on float bits.

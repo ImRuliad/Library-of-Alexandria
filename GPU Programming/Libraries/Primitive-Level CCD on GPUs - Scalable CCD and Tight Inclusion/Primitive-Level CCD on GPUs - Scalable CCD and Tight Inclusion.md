@@ -32,7 +32,7 @@ sources:
   - https://gamma.cs.unc.edu/CSTREAMS/i3d.pdf
   - https://github.com/ipc-sim/ipc-toolkit
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -345,6 +345,7 @@ Open problems:
 - [[Persistent Work-Queue Kernels for Uneven Independent Problems]] — Queues that keep lanes busy when task costs vary.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Turning recursion into breadth-first levels.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Walking a BVH broad phase without a stack.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — Eight children per node and 16-bit boxes rounded outward.
 - [[Work Stealing and Dynamic Load Balancing]] — Another fix for uneven per-thread work.
 - [[CUDA Memory Model and Atomics]] — `atomicAdd` appends and atomic minimums.
 - [[Warp Divergence and Warp-Level Primitives]] — Why a thread per query wastes lanes.

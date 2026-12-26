@@ -27,7 +27,7 @@ sources:
   - https://github.com/newton-physics/newton/releases
   - https://isaac-sim.github.io/IsaacLab/develop/source/how-to/solver_tuning_vbd.html
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -330,6 +330,7 @@ Open problems:
 - [[Keeping Solver Control Decisions in One CUDA Graph]] — OGC's counter as an IF node vs DAT's fixed schedule.
 - [[Warp-Friendly Projection onto Small Polytopes]] — Projecting a move onto a vertex's polytope of planes on a GPU.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: BVH queries and collision buffers behind the bounds.
+- [[8-Wide BVHs for Collision and Overlap Queries]] — Trees for the nearest-contact queries behind the bounds.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — The other route around a global step.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — The same distance argument used to keep old candidates valid.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A barrier solver that keeps the global step but stops after covering 25% of it.
