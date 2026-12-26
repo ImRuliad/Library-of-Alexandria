@@ -35,7 +35,7 @@ sources:
   - https://github.com/ethereum/ethereum-org-website/issues/19895
   - https://tempo.com/docs/concepts/blockspace/finality/
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -366,4 +366,5 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - [[Hybrid Fault Models]] — the $f$ Byzantine plus $c$ crash budgets behind SBFT, Hydrangea and Orcaella.
 - [[Fast Confirmation Rules]] — Ethereum's interim answer: a synchronous, unslashable confirmation in about a slot while fast finality is built.
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the sleepy-model side: Majorum's three-slot finality and the 0.382 and 0.293 latency thresholds.
+- [[Rational Fault Tolerance]] — the same $5f+1$ overlap used to rule out forks by rational coalitions (SNARE).
 - Planned: [[Asynchronous Fallback Protocols]], [[Erasure-Coded Block Propagation]], [[Threshold Cryptography for Consensus]].

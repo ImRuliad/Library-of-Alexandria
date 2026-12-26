@@ -282,3 +282,4 @@ Open problems:
 - [[Proofs of Storage and Retrievability]] — Storage providers paid per byte as Byzantine provers; Walrus uses $2f+1$ quorums instead of deadlines to catch deleted data.
 - [[Differential Testing of Consensus Clients]] — independent client implementations as N-version programming, and why their failures are correlated (Knight and Leveson).
 - [[Bribery and Commitment Attacks on Consensus]] — What the one-third bound leaves out when nodes follow the money.
+- [[Rational Fault Tolerance]] — what is left of BFT when the other $2f+1$ nodes are self-interested, not honest.

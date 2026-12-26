@@ -401,7 +401,7 @@ Writes are harder but, as Dean and Barroso note, often more tail-tolerant alread
 
 **Smarter balancing.** Prequal's success at YouTube has pushed load balancing toward requests-in-flight and probed latency instead of CPU, which reduces how often hedging is needed in the first place.
 
-**Microsecond tails.** As fabrics reach about 2 µs per [[RDMA and Datacenter Transports|RDMA]] operation, software overheads can turn them into "a nearly 100µs datacenter fabric", and queueing across host, application and network adds "tens to hundreds of microseconds" that hit the tail hardest ([Barroso et al.](https://cacm.acm.org/research/attack-of-the-killer-microseconds)). At that scale a hedge's own overhead competes with the latency it saves; planned [[RDMA and Datacenter Transports]] covers the transports.
+**Microsecond tails.** As fabrics reach about 2 µs per [[RDMA and Datacenter Transports|RDMA]] operation, software overheads can turn them into "a nearly 100µs datacenter fabric", and queueing across host, application and network adds "tens to hundreds of microseconds" that hit the tail hardest ([Barroso et al.](https://cacm.acm.org/research/attack-of-the-killer-microseconds)). At that scale a hedge's own overhead competes with the latency it saves; [[RDMA and Datacenter Transports]] covers the transports.
 
 **LLM serving.** Output lengths vary by orders of magnitude, so tails dominate. Two 2026 directions:
 

@@ -49,7 +49,7 @@ sources:
   - https://ethlabs.org/writings/pq-orbit.html
   - https://hackmd.io/@dataalways/latency-is-money
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -341,3 +341,4 @@ Block-counted logic gets shorter in wall-clock time: timelocks, governance perio
 - [[Post-Quantum Signature Aggregation]] — the work that took Hegotá's capacity.
 - [[Consensus-Layer Performance Characterization]] — what phase 2 was meant to measure, what mainnet data already shows, and what is missing.
 - [[Network Simulation for Protocol Design]] — how committee sizes and slot changes are tried in simulation first, and the limits of those timings.
+- [[Rational Fault Tolerance]] — why rational leaders delay, and reward designs that price it.

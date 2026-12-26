@@ -543,4 +543,5 @@ The bottom three rows guard the optimistic systems that hold real money today, a
 - [[Onchain Threat Monitoring and Shared Blocklists]] — watching for attacks as a business.
 - [[Fault Injection and Chaos Engineering]] — planted failures in ordinary systems.
 - [[Backup and Point-in-Time Recovery]] — the everyday version of a check that nobody runs.
-- Planned: [[Rational Fault Tolerance]], [[Peer Prediction and Truthful Reporting]].
+- [[Rational Fault Tolerance]] — committees that skip the check, and protocols designed so that honest work pays.
+- Planned: [[Peer Prediction and Truthful Reporting]].

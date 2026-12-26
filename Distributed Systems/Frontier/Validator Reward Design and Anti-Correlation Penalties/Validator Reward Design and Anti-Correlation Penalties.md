@@ -468,3 +468,4 @@ Solana pays the including leader far more than Ethereum does: as much as the vot
 - [[Reorg-Resilient Fork Choice]] — fixing wrong-target losses in the fork choice instead of the rewards.
 - [[Bribery and Commitment Attacks on Consensus]] — what a voter's reward is worth to someone who wants to buy or threaten it, with a price list and DAG votes in detail.
 - [[Verifier's Dilemma and Watcher Incentives]] — rewards for signing don't show that the signer checked anything.
+- [[Rational Fault Tolerance]] — the general theory of making each protocol step worth taking.

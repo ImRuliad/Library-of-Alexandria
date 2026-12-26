@@ -345,3 +345,4 @@ Open problems worth tracking:
 - [[Crash Consistency]] — Amnesia in practice: nodes that restart having lost unsynced votes or log entries, and protocol-aware recovery.
 - [[Bribery and Commitment Attacks on Consensus]] — Rational nodes, the third kind beside Byzantine and honest (the BAR model).
 - [[Verifier's Dilemma and Watcher Incentives]] — What "at least one honest node" costs, and why it can quietly stop being true.
+- [[Rational Fault Tolerance]] — Protocols that stay correct when nodes follow their interest instead of the rules (BAR, baiting, volume caps).

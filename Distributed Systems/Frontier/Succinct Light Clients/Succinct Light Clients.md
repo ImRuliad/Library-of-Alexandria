@@ -440,3 +440,4 @@ Sources as in the subsections above. The post-quantum column is the signatures a
 - [[Synchronous Composability Across Rollups]]: the synchronous alternative to verifying another chain's header after the fact.
 - [[Offchain Resolution and CCIP-Read Gateways]]: L1 contracts that read L2 records through storage proofs, trusting the rollup's posted root instead of a light client.
 - [[Intent-Based Interop and Solvers]]: solvers repaid once an oracle proves the fill, where a light-client proof is the trust-minimized oracle.
+- [[Rational Fault Tolerance]] — why clients that only trust certificates are the weak point when validators are rational.

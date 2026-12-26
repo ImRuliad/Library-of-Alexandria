@@ -280,7 +280,7 @@ With $t_0 = \lceil n/3 \rceil - 1$, the guarantee is: consensus as usual while a
 
 The light certificate is the trick: in the common case you pay for one threshold signature; only when a conflict appears do you pay for the full, individually attributable certificate. The same authors generalized the idea to other agreement tasks, such as reliable and consistent broadcast ([Crime and Punishment](https://eprint.iacr.org/2022/121.pdf)).
 
-**Accountability as a recovery tool.** Once culprits are provable, a protocol can exclude them and keep going. ZLB combines accountable agreement with exclusion of proven culprits, lowering the voting threshold as they are removed, and claims to tolerate an adversary controlling more than half the system as long as fewer than a third are fully Byzantine ([Ranchal-Pedrosa, Gramoli, 2023](https://arxiv.org/pdf/2305.02498)). Its fault model, which separates *deceitful* from *benign* faults, comes from Basilic ([arXiv 2204.08670](https://arxiv.org/pdf/2204.08670)); see the planned [[Hybrid Fault Models]].
+**Accountability as a recovery tool.** Once culprits are provable, a protocol can exclude them and keep going. ZLB combines accountable agreement with exclusion of proven culprits, lowering the voting threshold as they are removed, and claims to tolerate an adversary controlling more than half the system as long as fewer than a third are fully Byzantine ([Ranchal-Pedrosa, Gramoli, 2023](https://arxiv.org/pdf/2305.02498)). Its fault model, which separates *deceitful* from *benign* faults, comes from Basilic ([arXiv 2204.08670](https://arxiv.org/pdf/2204.08670)); see [[Hybrid Fault Models]].
 
 ### Forensics for Crash-Fault Protocols: CFT-Forensics
 
@@ -440,4 +440,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Hardware-Enabled Compute Governance]] — sampling and tamper evidence as deterrents for AI chip owners, outside consensus
 - [[Bribery and Commitment Attacks on Consensus]] — why the price of corrupting a vote depends on whether it leaves slashable evidence.
 - [[Verifier's Dilemma and Watcher Incentives]] — evidence only helps if someone is looking for it.
+- [[Rational Fault Tolerance]] — protocols that use this evidence as a weapon: baiting a conspirator, or capping finality at what can be slashed
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

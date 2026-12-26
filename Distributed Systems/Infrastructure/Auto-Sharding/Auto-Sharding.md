@@ -288,7 +288,7 @@ Dicer's 2026 post makes the same point: planned restarts are roughly 99.9% of re
 - **Slicer:** "asymmetric key redundancy" gives hot slices extra replicas ([Adya et al.](https://cs.ubc.ca/~andy/538w-2016/papers/osdi16-adya.pdf)).
 - **Dicer:** detects hot keys, splits each into its own slice, and assigns that slice to several pods, as in its example isolating user ID 42 on two pods ([Databricks](https://www.databricks.com/blog/open-sourcing-dicer-databricks-auto-sharder)).
 
-Replicating a key only works for reads or for state that tolerates several owners; a hot *write* key still needs app-level help such as salting or mergeable counters ([[CRDTs]]). The planned [[Hot Keys and Cache Stampedes]] note covers those techniques.
+Replicating a key only works for reads or for state that tolerates several owners; a hot *write* key still needs app-level help such as salting or mergeable counters ([[CRDTs]]). [[Hot Keys and Cache Stampedes]] covers those techniques.
 
 ### Declaring the Target State
 

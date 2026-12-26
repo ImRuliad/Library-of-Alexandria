@@ -17,7 +17,7 @@ sources:
   - https://arxiv.org/abs/1803.03620
   - https://fly.io/blog/corrosion
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -276,3 +276,4 @@ Open problems:
 - [[Health Checking and Capacity Floors]] — The same false-positive problem in load balancers: outlier ejection, panic thresholds and fail open.
 - [[Data Availability Sampling]] — Gossip subnets per data column in Ethereum's PeerDAS, and cell-level partial messages.
 - [[Network Coding for Data Availability]] — RLNC gossip: relays forward fresh random combinations instead of copies (potuz's proposal, OptimumP2P and mump2p on Ethereum), with homomorphic checks against pollution.
+- [[Rational Fault Tolerance]] — BAR Gossip: gossip as one-for-one trades between selfish peers.

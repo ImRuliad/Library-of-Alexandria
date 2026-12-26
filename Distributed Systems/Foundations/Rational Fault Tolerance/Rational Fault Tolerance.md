@@ -39,6 +39,7 @@ sources:
   - https://eprint.iacr.org/2026/1234
   - https://docs.anza.xyz/proposals/timely-vote-credits
   - https://www.anza.xyz/blog/feature-gate-spotlight-timely-vote-credits
+  - https://cointelegraph.com/news/solana-passes-proposal-speed-up-transactions
 created: 2026-12-26
 updated: 2026-12-26
 ---
@@ -346,9 +347,9 @@ If delays are bounded by $\Delta$, a fork is noticed within about $\Delta$, and 
 
 This holds with up to a third Byzantine and another third rational.
 
-**Why the cap equals one validator's stake.** This is my reading of the numbers. Take 100 validators: 33 Byzantine, 33 rational, 34 honest, quorum 67. The 66 conspirators need just one honest signature per branch, so they could in principle open 34 branches, one per honest node. That is 33 *extra* copies of the same money, each worth at most $C$. Shared among the 33 rational nodes, it is $C$ each. Every one of them loses $D$. With $C = D$ the crime at best breaks even, and the model assumes ties go to honesty.
+**Why the cap equals one validator's stake.** The paper's proof counts branches: at most $f + 1$ conflicting ledgers can exist. Take 100 validators: 33 Byzantine, 33 rational, 34 honest, quorum 67. The 66 conspirators need just one honest signature per branch, so they can open up to 34 branches, one per honest node. The rest is my arithmetic. That is 33 *extra* copies of the same money, each worth at most $C$. Shared among the 33 rational nodes, it is $C$ each. Every one of them loses $D$. With $C = D$ the crime at best breaks even, and the model assumes ties go to honesty.
 
-**More signatures raise the cap.** If a block has $2f + 1 + i$ signatures, at least $i + 1$ of them are honest, and those nodes aren't available for other branches. The paper's rule for $i > f/4$ is
+**More signatures raise the cap.** If a block has $2f + 1 + i$ signatures, at least $i + 1$ of them are honest, and those nodes aren't available for other branches. That cuts the number of possible extra branches from $f$ to $f - i$. The paper's rule for $i > f/4$ is
 
 $$
 C = \frac{f}{f - i}\,D
@@ -405,7 +406,7 @@ CoBRA's refund step goes further than its normal limits. The abstract claims ful
 
 **In production.** I found no chain that says it runs TRAP, CoBRA or a volume cap tied to stake. Chains do use the simpler half of the toolbox, deposits and evidence ([[Proof-of-Stake Consensus]]), and they patch incentives when misbehavior shows up:
 
-- **Solana's vote laggards.** A vote used to earn one credit however late it came. Some validators waited to see which fork would win before voting, and earned *more* credits for it while slowing everyone's confirmations ([proposal](https://docs.anza.xyz/proposals/timely-vote-credits)). *Timely Vote Credits*, put to a validator vote in spring 2024, pays 16 credits for a vote within two slots and one less for each further slot, down to 1 ([Anza](https://www.anza.xyz/blog/feature-gate-spotlight-timely-vote-credits)). This is the BAR lesson again: price the lateness.
+- **Solana's vote laggards.** A vote used to earn one credit however late it came. Some validators waited to see which fork would win before voting, and earned *more* credits for it while slowing everyone's confirmations ([proposal](https://docs.anza.xyz/proposals/timely-vote-credits)). *Timely Vote Credits*, which validators approved with 98% on April 9, 2024 ([Cointelegraph](https://cointelegraph.com/news/solana-passes-proposal-speed-up-transactions)), pays 16 credits for a vote within two slots and one less for each further slot, down to 1 ([Anza](https://www.anza.xyz/blog/feature-gate-spotlight-timely-vote-credits)). This is the BAR lesson again: price the lateness.
 - **Slow leaders.** A leader who waits a little longer collects more valuable transactions. This has been seen on Ethereum and Solana, and it defeats protocols built to run at network speed. A June 2026 paper works out how much stake would deter it with one leader, and finds that several competing leaders need no stake at all ([Kelkar, Tas, Bahrani, Roughgarden](https://eprint.iacr.org/2026/1234)). An earlier one models it as a prisoner's dilemma and proposes block rewards that shrink with time ([Alpturer, Babel, Saraf, Oct 2025](https://arxiv.org/abs/2510.25144v1)).
 
 ## ***Trade-offs & Open Problems***

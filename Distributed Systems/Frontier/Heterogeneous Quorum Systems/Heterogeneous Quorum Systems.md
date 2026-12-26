@@ -313,7 +313,7 @@ A different axis: in Heterogeneous Paxos, *learners* (the parties who read decis
 
 **Research (2025 to 2026).**
 - **Practical consensus with the right conditions.** Satrapy (Distributed Computing, May 2026) gives finite-state consensus under intersection plus strong availability.
-- **DAG-based and asynchronous.** Amores-Sesar, Cachin, Villacis and Zanolini found that plugging asymmetric quorums into DAG-Rider's gather primitive is unsound, and built the first asymmetric common-core protocol, giving randomized asynchronous DAG consensus with expected constant rounds ([arXiv, May 2025](https://arxiv.org/abs/2505.17891v1)). See [[Leaderless Consensus]] and the planned [[Asynchronous Consensus]] note for the symmetric versions.
+- **DAG-based and asynchronous.** Amores-Sesar, Cachin, Villacis and Zanolini found that plugging asymmetric quorums into DAG-Rider's gather primitive is unsound, and built the first asymmetric common-core protocol, giving randomized asynchronous DAG consensus with expected constant rounds ([arXiv, May 2025](https://arxiv.org/abs/2505.17891v1)). See [[Leaderless Consensus]] and [[Asynchronous Consensus]] for the symmetric versions.
 - **Are guilds really weaker?** Amores-Sesar, Cachin, Kamp and Villacis prove that whenever a guild exists you can derive a symmetric fail-prone system at least as good for everyone, so guild-based protocols are no more general than symmetric ones; they propose depth-based assumptions instead, with reliable broadcast at depth 3 ([OPODIS 2025](https://drops.dagstuhl.de/storage/00lipics/lipics-vol361-opodis2025/LIPIcs.OPODIS.2025.8/LIPIcs.OPODIS.2025.8.pdf)).
 
 ## ***Trade-offs & Open Problems***

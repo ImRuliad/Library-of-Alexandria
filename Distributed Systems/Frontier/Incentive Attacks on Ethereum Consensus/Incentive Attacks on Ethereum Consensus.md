@@ -37,7 +37,7 @@ sources:
   - https://eprint.iacr.org/2025/097.pdf
   - https://etherworld.co/ethereum-protocol-update-acdc-189/
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -420,3 +420,4 @@ Sources: [NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281
 - [[Secret Leader Election]] — hiding proposers, which would make "Byzantine proposer in the last slot" harder to plan around.
 - [[Restaking and Shared Security]] — when validator income also secures other systems, griefing it has wider reach.
 - [[Bribery and Commitment Attacks on Consensus]] — changing what rational validators want to do, instead of making honest ones lose.
+- [[Rational Fault Tolerance]] — protocol designs that assume validators follow the money.

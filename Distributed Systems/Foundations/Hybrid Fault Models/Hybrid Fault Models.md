@@ -308,3 +308,4 @@ Open problems:
 - [[Gray and Fail-Slow Failures]] — Slow-but-correct and partially failed nodes, the class Visigoth adds to the count.
 - [[Wide-Area Consensus]] — Where XPaxos and Orcaella's quorum-size effects on latency matter.
 - [[Reconfiguration]] — Removing and re-admitting nodes without letting a recovered node move from the crash budget into the Byzantine one.
+- [[Rational Fault Tolerance]] — splitting nodes by motive (Byzantine, altruistic, rational) instead of by what they can do.
