@@ -364,7 +364,7 @@ Slashes are also held for 27 days before they apply, and governance can cancel t
 
 Kleros is the best-known version. Jurors stake PNK, and a random draw weighted by stake picks the panel. After the last appeal, jurors who voted for the winning answer share the fees and the deposits of those who didn't. Each juror risks a fixed share $\alpha$ of the court's minimum stake per vote. "Each new appeal instance will have twice the previous number of jurors plus one" ([yellow paper](https://kleros.io/yellowpaper.pdf)).
 
-A juror isn't paid for being right. A juror is paid for matching the others, and the bet is that the truth is the easiest answer to match on. This is called a **Schelling point**.
+A juror isn't paid for being right. A juror is paid for matching the others, and the bet is that the truth is the easiest answer to match on. This is called a **Schelling point**. The bet fails when a juror saw something that most others didn't, since matching then means hiding it ([[Peer Prediction and Truthful Reporting#Paying for Agreement, and Why It Fails|worked example]]).
 
 **What a bigger jury buys.** Panels go 3, 7, 15, 31. Suppose each juror is independently right with probability $p$, or that an attacker owns a share $a$ of the stake. (My calculation; it matches the figures in the [Accord paper](https://arxiv.org/pdf/2610.20666) where they overlap.)
 
@@ -557,3 +557,4 @@ Edmund Edgar's Reality.eth project explored a close relative: a whole rollup tha
 - [[Upgradeable Contracts and Admin Keys]] — security councils, another group that holds the last word.
 - [[Prediction Market Resolution]] — councils, votes and committees deciding real money outcomes every day.
 - [[Verifier's Dilemma and Watcher Incentives]] — why anyone would raise a dispute in the first place, and why penalties for dissent teach checkers to copy.
+- [[Peer Prediction and Truthful Reporting]] — payments that reward an informative answer and not a matching one, and where they break.

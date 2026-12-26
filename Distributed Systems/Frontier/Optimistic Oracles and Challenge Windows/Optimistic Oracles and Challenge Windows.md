@@ -281,7 +281,7 @@ The DVM is the court of last resort for every UMA-based system ([DVM 2.0](https:
 | Rolls | A vote that fails GAT or SPAT rolls; deletable after rolling 4 times |
 | Unstake | One-week delay |
 
-*In plain English:* a dispute raised just after a round's cutoff waits up to a day for the next round, then takes two days to vote, so a disputed answer typically takes two to three days, and longer if it rolls. Commit-reveal keeps voters from copying each other, which is what makes the Schelling point work. The one-week unstake delay is UMA's defense against someone buying tokens, voting, and dumping them before the price reacts ([Anzen, Apr 2024](https://anzen.substack.com/p/anzen-x-uma-increased-governance)).
+*In plain English:* a dispute raised just after a round's cutoff waits up to a day for the next round, then takes two days to vote, so a disputed answer typically takes two to three days, and longer if it rolls. Commit-reveal keeps voters from copying each other, which is what makes the Schelling point work (it stops helping when the right answer rarely changes: [[Peer Prediction and Truthful Reporting#Cheap Signals|cheap signals]]). The one-week unstake delay is UMA's defense against someone buying tokens, voting, and dumping them before the price reacts ([Anzen, Apr 2024](https://anzen.substack.com/p/anzen-x-uma-increased-governance)).
 
 ### Polymarket, Two Disputes Then a Vote
 
@@ -413,6 +413,7 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - [[Verifier's Dilemma and Watcher Incentives]] — why watchers stop watching, what would keep them awake, and who does it today.
 - [[Prediction Market Resolution]] — how Polymarket and Kalshi decide outcomes, and why most disputes are about timing.
 - [[Subjective Slashing and Dispute Resolution]] — using optimistic oracles and votes to judge faults with no signed evidence.
+- [[Peer Prediction and Truthful Reporting]] — what voting with the majority rewards, and the alternatives.
 - [[Restaking and Shared Security]] — cost of corruption versus profit from corruption, and Symbiotic resolvers that can use UMA.
 - [[Accountability and BFT Forensics]] — the evidence-based alternative: proving who misbehaved instead of voting on it.
 - [[Offchain Resolution and CCIP-Read Gateways]] — ENS verifiers that accept optimistic rollup roots after about 6 hours instead of the full window.

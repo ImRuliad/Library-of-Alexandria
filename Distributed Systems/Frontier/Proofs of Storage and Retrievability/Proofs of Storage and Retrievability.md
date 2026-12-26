@@ -452,4 +452,5 @@ Open problems:
 - [[Durability Modeling]] — What durability numbers assume about independent failures, and why correlated providers break them.
 - [[Proving Markets and Prover Incentives]]: the same pay-for-proofs pattern applied to succinct computation proofs: who pays, and what happens when proofs stop.
 - [[Hardware-Enabled Compute Governance]]: the same challenge idea aimed at GPU memory and compute, to see whether the hardware is free.
+- [[Peer Prediction and Truthful Reporting]]: paying checkers for what a storage proof can't show, such as whether a node was reachable.
 - Planned: [[Verifiable Information Dispersal]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].

@@ -460,4 +460,5 @@ The paper proves that, in its idealized model, there is an equilibrium where the
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — hiding who to approach.
 - [[Failure Models]] — where Byzantine and rational faults sit among the others.
 - [[Verifier's Dilemma and Watcher Incentives]] — watchers who go quiet because looking doesn't pay, with no bribe needed.
+- [[Peer Prediction and Truthful Reporting]] — paying reporters for honesty, and how large the payment must be once a lie earns money elsewhere.
 - [[Rational Fault Tolerance]] — the designer's side: protocols built to stay safe when most nodes are for sale.

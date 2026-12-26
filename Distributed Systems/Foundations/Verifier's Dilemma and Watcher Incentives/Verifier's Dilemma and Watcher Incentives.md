@@ -185,7 +185,7 @@ Here $\pi$ is how often an answer is false, $\alpha$ is how often the checker ch
 
 That sounds negligible. Now multiply by the billion at stake. The expected loss is about 0.91 per answer, nearly the price of a check, and the checker is paying for a check almost every time as well. In this model the dilemma roughly doubles the cost of verification: once in work, and once more in expected theft (my reading of the formula).
 
-Other models are gloomier. With small stakes and a costly search, Daji Landis finds an equilibrium where the operator is dishonest about 30% of the time ([arXiv 2312.01549](https://arxiv.org/pdf/2312.01549)). Those numbers are chosen for illustration. The robust result is that "always honest, always checked" is not an equilibrium. Zhao, Chen and Zhou prove it for a wide class of designs: if honest work always gets the answer "fine" and checking costs anything at all, no payment rule makes universal checking stable, because you can say "fine" without looking ([arXiv 2406.01794](https://arxiv.org/html/2406.01794)).
+Other models are gloomier. With small stakes and a costly search, Daji Landis finds an equilibrium where the operator is dishonest about 30% of the time ([arXiv 2312.01549](https://arxiv.org/pdf/2312.01549)). Those numbers are chosen for illustration. The robust result is that "always honest, always checked" is not an equilibrium. Zhao, Chen and Zhou prove it for a wide class of designs: if honest work always gets the answer "fine" and checking costs anything at all, no payment rule makes universal checking stable, because you can say "fine" without looking ([arXiv 2406.01794](https://arxiv.org/html/2406.01794)). Their way out is to plant known flaws and score verifiers against each other ([[Peer Prediction and Truthful Reporting#Mixing In a Little Ground Truth|how that works, and how few liars it tolerates]]).
 
 ### Why More Watchers Can Mean Less Watching
 
@@ -544,4 +544,4 @@ The bottom three rows guard the optimistic systems that hold real money today, a
 - [[Fault Injection and Chaos Engineering]] — planted failures in ordinary systems.
 - [[Backup and Point-in-Time Recovery]] — the everyday version of a check that nobody runs.
 - [[Rational Fault Tolerance]] — committees that skip the check, and protocols designed so that honest work pays.
-- Planned: [[Peer Prediction and Truthful Reporting]].
+- [[Peer Prediction and Truthful Reporting]] — paying checkers by comparing their reports, how shared shortcuts and coalitions beat it, and why a few planted cases are often the better buy.

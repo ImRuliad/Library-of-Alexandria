@@ -583,4 +583,5 @@ Better rules at the start help more. Across 529,408 markets, 0.31% were disputed
 - [[Distributed Transactions]] — invariants across separately decided records.
 - [[Weighted and Dynamic Quorums]] — thresholds over unequal voters.
 - [[Verifier's Dilemma and Watcher Incentives]] — why most systems can't count on people like these disputers.
-- Planned: [[Peer Prediction and Truthful Reporting]], [[Oracle Extractable Value]].
+- [[Peer Prediction and Truthful Reporting]] — paying for honest reports directly, and why that can't carry a large prize.
+- Planned: [[Oracle Extractable Value]].
