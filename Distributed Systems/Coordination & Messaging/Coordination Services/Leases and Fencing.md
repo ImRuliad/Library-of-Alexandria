@@ -19,7 +19,7 @@ sources:
   - https://www.simonwillison.net/2024/Aug/30/leader-election-with-s3-conditional-writes
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -269,3 +269,4 @@ Open problems:
 - [[Online Schema Change]] — F1's schema leases and write fencing, which bound how far behind any server's schema can be.
 - [[Caching and Invalidation]] — Chubby's cache leases and WriteGuards' fencing tokens for sharded write-through caches.
 - [[Local Reads and Read Leases]] — read leases at replicas other than the leader: Megastore, Paxos Quorum Leases, Hermes and Bodega.
+- [[Stateful Signature Key Management for Validators]] — a signing counter that must never go backwards, and one live signer per key: fencing where a stale holder leaks key material.

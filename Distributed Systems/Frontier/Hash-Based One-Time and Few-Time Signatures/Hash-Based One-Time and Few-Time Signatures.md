@@ -37,8 +37,10 @@ sources:
   - https://www.coindesk.com/tech/2026/08/27/bitcoin-researchers-propose-quantum-fix-that-would-not-crowd-out-transactions
   - https://www.tftc.io/shrincs-bip-post-quantum-bitcoin-signature-tradeoffs
   - https://github.com/leanEthereum/leanSig
+  - https://eips.ethereum.org/EIPS/eip-8558
+  - https://eips.ethereum.org/EIPS/eip-8483
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -305,7 +307,7 @@ stateDiagram-v2
 - **Static backups.** A seed backup is safe because restoring it recomputes the key with state LOST, so the restored wallet can only use the stateless path.
 - **The BIP draft** (August 27, 2026; authors conduition, Ethan Heilman, Mikhail Kudinov, Oleksandr Kurbatov, Jonas Nick, remix7531) pins down WOTS+C leaves (4-bit chains, 32 chains), a flexible XMSS tree, SHA-256 truncated to 16 bytes, a 48-byte public key, 548 to 4,619-byte stateful signatures and a 5,777-byte stateless signature using SLH-DSA with a non-standard set ($d = 5$, $h' = 9$, $a = 13$, $k = 10$) whose budget is cut from $2^{64}$ to $2^{40}$ signatures. If the counter is "lost, corrupted, or uncertain", the implementation "MUST refuse stateful signing" ([SHRINCS BIP](https://github.com/SHRINCS/shrincs-bip/blob/main/SHRINCS.md)). (The blog's 324-byte figure and the BIP's 548-byte minimum come from different parameter choices; the BIP is the later, concrete one.)
 
-leanSig, Ethereum's validator scheme, takes the other route: validators already must never sign twice per slot, so the slot number *is* the leaf index and the slashing rule doubles as state management ([[Post-Quantum Signature Aggregation#Synchronized Signatures and Why Statefulness Fits Validators|synchronized signatures]]).
+leanSig, Ethereum's validator scheme, started from the other route: validators already must never sign twice per slot, so the slot number could *be* the leaf index and the slashing rule would double as state management ([[Post-Quantum Signature Aggregation#Synchronized Signatures and Why Statefulness Fits Validators|synchronized signatures]]). In December 2026 the consensus specs dropped that: verifiers accept any leaf and the signer takes leaves from a counter, so validators now have the ordinary state problem too ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558); [[Stateful Signature Key Management for Validators]]).
 
 ## ***Where It Is Now***
 
@@ -351,13 +353,13 @@ The design moves weight from the hypertree to FORS: one XMSS layer ($d = 1$) ins
 | LM-OTS, $w = 8$ | 1,124 B | One use | Reuse forges |
 | HORS ($t = 1024$, $k = 16$, 80-bit secrets) | 160 B, but ~10 KB public key | Few uses | Public key size; slow decay with use |
 | LMS / XMSS, $h = 20$ | ~1.8 KB | Strict counter | Rollback, clone, failover |
-| leanXMSS (conservative) | ~2.4 KiB | Slot = index | Covered by slashing |
+| leanXMSS (Dec 2026 parameters) | 2,264 B | Counter kept by the signer | Reuse through restores, copies or a second signer; slashing protection covers only votes and blocks |
 | SHRINCS (BIP) | 548 to 4,619 B; 5,777 B fallback | Counter with fallback | Unfinished proof; fallback cost |
 | SLH-DSA-128-24 (draft) | 3,856 B | Budget of $2^{24}$ | Exceeding the budget |
 | SLH-DSA-128s | 7,856 B | None | Size and signing time |
 | SLH-DSA-128f | 17,088 B | None | Size |
 
-(Sizes from the sources above; the LMS and leanXMSS figures are this note's arithmetic from them.)
+(Sizes from the sources above; the LMS figure is this note's arithmetic from them; leanXMSS is from [EIP-8483](https://eips.ethereum.org/EIPS/eip-8483).)
 
 - **Size versus assumption.** Even the smallest stateless hash-based signature is tens of times larger than Ed25519's 64 bytes. Lattice signatures are smaller but rest on newer assumptions; many designs hedge by using both (a hash-based root or firmware key, lattice keys for high-volume signing).
 - **State is unforgiving and silent.** A reused leaf gives no error at signing time; the damage appears only when someone notices two signatures with the same index. Defences (hardware counters, reservation, sectorization, checking new signatures against old indices as the SHRINCS BIP suggests) all add operational surface.
@@ -397,6 +399,7 @@ The design moves weight from the hypertree to FORS: one XMSS layer ($d = 1$) ins
 *The neighbours: where these signatures are aggregated, where broadcast authentication went instead, the tree structures they are built from, and the distributed-state problems their counters share.*
 
 - [[Post-Quantum Signature Aggregation]]: leanXMSS for validators, synchronized signatures, and the lattice alternatives.
+- [[Stateful Signature Key Management for Validators]]: keeping leanXMSS leaf records safe through restores, client switches, failover and distributed validators.
 - [[Recursive Proof Aggregation]]: proving many hash-based signatures in one STARK.
 - [[Broadcast Authentication and Delayed Key Disclosure]]: TESLA, where BiBa and HORS were first aimed.
 - [[Signal-Level GNSS Authentication]]: a trust anchor that needs a post-quantum replacement.

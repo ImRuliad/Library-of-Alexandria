@@ -39,7 +39,7 @@ sources:
   - https://mariadb.org/always-use-the-right-uuid/
   - https://bugs.mysql.com/bug.php?id=119729
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -444,6 +444,7 @@ A common production pattern is two IDs: an internal key chosen for the storage e
 - [[Leases and Fencing]] — Holding a worker ID safely, and not reusing it too soon.
 - [[Database Branching and Zero-Copy Clones]] — Why copied sequences collide across branches.
 - [[Backup and Point-in-Time Recovery]] — Restored sequences reissue IDs; GitLab's 2017 bump of every sequence by 100,000.
+- [[Stateful Signature Key Management for Validators]] — The same never-reissue rule for one-time signing keys, where a repeat allows forgery.
 - [[Write-Ahead Logging]] — Where random-key inserts show up as extra log volume.
 - [[Change Data Capture]] — Event UUIDs for deduplication, and ordering by log position instead of ID.
 - [[Auto-Sharding]] — Shard Manager's and Slicer's choice of app keys vs UUID keys.

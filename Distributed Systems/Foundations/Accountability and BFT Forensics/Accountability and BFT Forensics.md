@@ -433,4 +433,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
 - [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror
+- [[Stateful Signature Key Management for Validators]] — post-quantum validator keys, where a reused leaf lets someone else produce slashable evidence
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

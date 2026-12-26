@@ -35,7 +35,7 @@ sources:
   - https://eips.ethereum.org/EIPS/eip-8558
   - https://pq.ethereum.org/updates/
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -73,7 +73,7 @@ updated: 2026-12-20
 - **Orbit SSF (June 2024).** Each validator is active with probability $\min(S/T, 1)$ and paid so expected income stays linear in stake; validators above $T$ are always in, so the set behaves like a slowly rotating full set ([fradamt](https://ethresear.ch/t/orbit-ssf-solo-staking-friendly-validator-set-management-for-ssf/19928)).
 - **EIP-8558 / PQ Orbit (December 2026).** 6,144 *core* seats go to the highest-balance validators with sticky membership and a churn budget; 2,048 *orbit* seats are drawn uniformly from everyone else each epoch and paid with a multiplier. Only core votes count for justification, finalization and the fork choice ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)).
 - **The price.** At today's 2,048 ETH cap a full core holds about 12.6 million ETH, so conflicting finality costs about 4.2 million ETH instead of about 14 million. Raising the cap to 8,192 ETH and consolidating could bring it back.
-- **Status, December 20, 2026.** Draft EIP, no fork assigned; orb-devnet-0 finalized on December 17; the choice between PQ Orbit and PQ Gasper is still open, with a public Q&A on December 22 ([pq.ethereum.org](https://pq.ethereum.org/updates/)).
+- **Status, December 25, 2026.** Draft EIP; orb-devnet-0 finalized on December 17; the December 22 consensus call made PQ Orbit the lead change for the Izar fork, whose date and final parameters are open ([pq.ethereum.org](https://pq.ethereum.org/updates/)).
 
 ## ***The Problem***
 
@@ -290,14 +290,14 @@ The decoupled heartbeat gives each seat one vote so that a few large balances ca
 
 ---
 
-*As of December 20, 2026, PQ Orbit is a draft EIP running on its first devnet, competing with PQ Gasper for Ethereum's first post-quantum consensus fork. Its seat counts are still moving and no fork has been assigned.*
+*As of December 25, 2026, PQ Orbit is a draft EIP running on its first devnet and the chosen lead change for Izar, Ethereum's first post-quantum consensus fork. Its seat counts are still moving and the fork has no date.*
 
 - **The proposal (Dec 10).** Ethlabs (Caspar Schwarz-Schilling, with Francesco and Barnabé) targets Q1 2027 for pq-orbit, about one quarter ahead of pq-gasper (which waits on leanVM, ready March to July 2027) and ahead of pq-dc (about Q4 2027). Its example used 7,168 core and 1,024 orbit seats and a max effective balance of 8,192 ETH, and claimed "60-80% of today's economic security in any given epoch" ([Ethlabs](https://ethlabs.org/writings/pq-orbit.html); [Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718)). The post did not say plainly whether orbit votes count for finality; the EIP counts only core votes.
 - **The EIP (Dec 11 to 16).** EIP-8558 was opened on December 11 and published as a draft on December 15 with 6,144 core and 2,048 orbit seats. A December 12 revision dropped validator registrations not finalized at the upgrade, changed fork-choice weighting around the upgrade and added attester-slashing limits ([pq.ethereum.org](https://pq.ethereum.org/updates/)).
 - **Seat counts in flux (Dec 15).** The experimental consensus-specs pq-orbit branch uses 7,168 core and 1,024 orbit seats. An open EIP revision (PR 12933) would adopt those counts, add a 128-signature per-block cap for the orbit group, and drop the raise to 8,192 ETH; the only 8,192 ETH proposal on the tracker is then the separate EIP-8561. The revision was not merged as of the tracker's December 18 update ([pq.ethereum.org](https://pq.ethereum.org/updates/)).
 - **Devnets.** Four clients finalized together in local orb-devnet-0 tests on December 16; the public orb-devnet-0 produced blocks and finalized on December 17 (genesis 00:04:48 UTC). orb-devnet-1 (PQ Orbit with GossipSub transition tests) is drafted with no launch date. Izar is the shared spec base for both PQ designs ([pq.ethereum.org](https://pq.ethereum.org/updates/)).
-- **Decision.** ACDC #193 (Dec 10) left the choice between PQ Gasper and PQ Orbit open. ACDC #194 on December 22 is set for a public Q&A on both; participants proposed a formal choice at the first consensus call of 2027, and ethPandaOps asked to prototype both fork transitions first ([pq.ethereum.org](https://pq.ethereum.org/updates/); [[Decoupled Consensus and Heartbeat Committees]]).
-- **Pushback in the thread (Dec 10 to 15).** dschawid argued orbit votes add almost no FFG or fork-choice weight, so the core alone carries safety. jdetychey and Swarles disputed the claim that censorship resistance "remains as high as it is today", Swarles calling the 60-80% wording "very misleading". pipavlo82 and chugarchugarr raised XMSS signing-state reuse across backups and failover. fradamt replied that the solo-staker tail carries little attestation weight anyway: a 10% tail only moves the majority threshold from 50% to 45% of stake "in the core framing" ([Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718)).
+- **Decision.** ACDC #193 (Dec 10) left the choice between PQ Gasper and PQ Orbit open. ACDC #194 on December 22 named PQ Orbit the lead change for the Izar fork and agreed to stage Izar in two upgrades; final parameters and the activation date are open. consensus-specs v1.7.2 (December 23) added it with 7,168 core and 1,024 sampled seats, not the published EIP's 6,144 and 2,048 ([pq.ethereum.org](https://pq.ethereum.org/updates/); [[Decoupled Consensus and Heartbeat Committees]]).
+- **Pushback in the thread (Dec 10 to 15).** dschawid argued orbit votes add almost no FFG or fork-choice weight, so the core alone carries safety. jdetychey and Swarles disputed the claim that censorship resistance "remains as high as it is today", Swarles calling the 60-80% wording "very misleading". pipavlo82 and chugarchugarr raised XMSS signing-state reuse across backups and failover ([[Stateful Signature Key Management for Validators]]). fradamt replied that the solo-staker tail carries little attestation weight anyway: a 10% tail only moves the majority threshold from 50% to 45% of stake "in the core framing" ([Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718)).
 - **Orbit SSF itself** (the single-slot-finality design) remains a research proposal; nothing in the sources read schedules it.
 
 ## ***Trade-offs & Open Problems***
@@ -320,7 +320,7 @@ The decoupled heartbeat gives each seat one vote so that a few large balances ca
 - **Consolidation incentives.** aelowsson asked whether pq-orbit needs an individual consolidation incentive like Orbit SSF's; no author answer appears in the thread ([Magicians](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718)).
 - **Two transitions.** If PQ Orbit ships first, decoupled consensus or PQ Gasper follow later, so validators and tools change consensus twice.
 - **The fork boundary.** Pending pre-fork BLS deposits are processed without a signature check, so an attacker's deposit can take a validator's credentials; the EIP says that validator is exited and both deposits are withdrawn to the attacker ([EIP-8558](https://eips.ethereum.org/EIPS/eip-8558)).
-- **Signing state.** XMSS keys are stateful; reusing a leaf through backups, migrations or two signers on one key leaks the key ([[Hash-Based One-Time and Few-Time Signatures]]).
+- **Signing state.** XMSS keys are stateful, and EIP-8558 lets the signer use any leaf, so nothing on chain catches a repeat. Reusing a leaf through backups, migrations or two signers on one key leaks enough of that leaf to make forgery feasible ([[Stateful Signature Key Management for Validators]]).
 
 ## ***Resources***
 
@@ -346,7 +346,7 @@ The decoupled heartbeat gives each seat one vote so that a few large balances ca
 **PQ Orbit (December 2026)**
 - [pq-orbit](https://ethlabs.org/writings/pq-orbit.html): Ethlabs, December 10, 2026; [discussion thread](https://ethereum-magicians.org/t/the-fastest-path-to-pqai-consensus-pq-orbit/30718).
 - [EIP-8558: Post-Quantum Orbit Consensus](https://eips.ethereum.org/EIPS/eip-8558): D'Amato and Terence, draft, created December 11, 2026.
-- [Post-quantum Ethereum updates and decisions](https://pq.ethereum.org/updates/): devnets, revisions and call outcomes, updated December 18, 2026.
+- [Post-quantum Ethereum updates and decisions](https://pq.ethereum.org/updates/): devnets, revisions and call outcomes, read December 25, 2026.
 
 ## ***Related Notes***
 
@@ -361,6 +361,7 @@ The decoupled heartbeat gives each seat one vote so that a few large balances ca
 - [[Decoupled Consensus and Heartbeat Committees]] — the per-slot sampled alternative and PQ-DC.
 - [[Post-Quantum Signature Aggregation]] — why signatures can't be aggregated yet; leanXMSS and leanVM.
 - [[Hash-Based One-Time and Few-Time Signatures]] — XMSS and the stateful-signature risk.
+- [[Stateful Signature Key Management for Validators]] — keeping those keys safe through restores, client switches and failover.
 - [[One-Round BFT Finality]] — single-slot finality, the original reason to cap voters.
 - [[Fast Confirmation Rules]] — fast confirmation, which EIP-8558 restricts to core votes.
 - [[Inactivity Leak Attacks and Partition Safety]] — what happens when the core can't reach 2/3.

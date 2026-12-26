@@ -173,7 +173,7 @@ $$z_j \ge \min(x_j, y_j)\ \text{for every chain } j, \qquad \sum_j z_j = T$$
 | 3 | about $2^{49}$ | $2^{44}$ to $2^{55}$ |
 | 4 | about $2^{38}$ | $2^{35}$ to $2^{42}$ |
 
-At $10^{12}$ hashes per second, $2^{72}$ takes about 150 years, $2^{49}$ about 9 minutes, and $2^{38}$ a fraction of a second. So a second signature removes most of the safety margin, and a third or fourth removes all that's left. A looping bug or a rewound counter that replays many leaves is far worse than one stray collision.
+At $10^{12}$ hashes per second, $2^{72}$ takes about 150 years, $2^{49}$ about 9 minutes, and $2^{38}$ a fraction of a second. So a second signature removes most of the safety margin, and a third or fourth removes all that's left. Restoring the same old backup twice is an easy way to get to three.
 
 Published work agrees on the shape:
 
@@ -323,7 +323,7 @@ Sometimes the record is simply gone. A pure counter can't be rebuilt from the ke
 2. **Rebuild the record from public data.** Signatures carry their leaf index, so the chain shows many of the used leaves. It isn't complete: messages that were signed but never included, or only gossiped, are missing. *This is this note's reasoning; no source read proposes it.*
 3. **Jump ahead by the clock.** If leaves were laid out by *signing epoch* from the start, everything below "two epochs from now" is the only region the lost record could have touched.
 
-Option 3 is the interesting one. Obol's reviewer proposed it for EIP-8310 and its author accepted it as optional: a signer with no record may set each range's floor to the leaf for `current_epoch + 2`, under four conditions. Two that the discussion names are that leaves are indexed by the epoch in which they're *signed*, not the epoch the duty is for, and that no earlier clock ran an epoch or more fast ([EIPs PR 12836](https://github.com/ethereum/EIPs/pull/12836)).
+Option 3 is the interesting one, and an old trick: after its 2017 restore GitLab bumped every database sequence by 100,000 to clear anything the lost data might have used ([[Global ID Generation]]). Obol's reviewer proposed it for EIP-8310 and its author accepted it as optional: a signer with no record may set each range's floor to the leaf for `current_epoch + 2`, under four conditions. Two that the discussion names are that leaves are indexed by the epoch in which they're *signed*, not the epoch the duty is for, and that no earlier clock ran an epoch or more fast ([EIPs PR 12836](https://github.com/ethereum/EIPs/pull/12836)).
 
 $$\text{leaf} = e \cdot K + c, \qquad 0 \le c < K$$
 

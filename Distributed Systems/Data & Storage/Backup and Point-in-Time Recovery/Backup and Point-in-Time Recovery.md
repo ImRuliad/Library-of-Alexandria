@@ -47,7 +47,7 @@ sources:
   - https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/
   - https://www.cisa.gov/stopransomware/ransomware-guide
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -433,6 +433,7 @@ Open problems:
 - [[MVCC and Version Garbage Collection]] — Version windows and protected timestamps that make timestamp backups possible.
 - [[Distributed Snapshots]] — Consistent cuts; backups "as of" a timestamp are the timestamp form.
 - [[Global ID Generation]] — Why restored sequences and worker IDs reissue IDs.
+- [[Stateful Signature Key Management for Validators]] — A key whose old backup is dangerous: restoring its counter reuses a one-time key.
 - [[Database Branching and Zero-Copy Clones]] — PITR implemented as a branch at an old LSN.
 - [[Cloud-Native Database Storage]] — Log-as-database storage that makes continuous backup free.
 - [[Databases on Object Storage]] — Immutable files and manifests: restore as another pointer.

@@ -465,7 +465,8 @@ Open problems:
 - [[Secret Leader Election]] — hiding the next proposer from DoS: VRF sortition, Whisk (EIP-7441, stagnant), Sassafras, FHE and lattice SSLE, and why Ethereum's schedule is public.
 - [[Validator Network Anonymity]] — hiding where a validator runs: attestation-subnet deanonymization, Dandelion, Tor-push, mixnets, sentry nodes and DVT.
 - [[Based Preconfirmations and Proposer Lookahead]] — based rollups and preconfirmations, and why the proposer schedule is stored in the beacon state since Fusaka (EIP-7917).
-- [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, and why a validator's one-vote-per-slot rule doubles as state management for a stateful key.
+- [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, the one-time keys behind post-quantum validator signatures.
+- [[Stateful Signature Key Management for Validators]] — why slashing protection alone can't keep a stateful validator key safe.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's ePBS: builders as a staked role, the Payload Timeliness Committee and full/empty fork choice.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
 - [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.

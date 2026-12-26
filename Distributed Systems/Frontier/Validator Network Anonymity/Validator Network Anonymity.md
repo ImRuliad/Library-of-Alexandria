@@ -48,7 +48,7 @@ sources:
   - https://bitcoincore.org/en/releases/31.0/
   - https://ethresear.ch/t/gossipsub-message-propagation-latency/19982
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -428,4 +428,5 @@ Open problems:
 - [[Fair Ordering]] — the ordering power a skipped proposer hands to the next.
 - [[Rate Limiting]] and [[Failure Models]] — DoS defences and the adversary models behind them.
 - [[Based Preconfirmations and Proposer Lookahead]] — why the schedule got more public, and EIP-8449's warning that a node preparing to propose can give itself away.
+- [[Stateful Signature Key Management for Validators]] — running a validator across several operators when partial signatures no longer add up.
 - Planned: [[Threshold Cryptography for Consensus]] (DVT's threshold signatures), [[Transaction Relay and Mempool Sync]] (Dandelion's original use), [[Mix Networks]], [[Distributed Validator Technology]].
