@@ -330,6 +330,7 @@ Block-counted logic gets shorter in wall-clock time: timelocks, governance perio
 - [[Enshrined Proposer-Builder Separation]] — Gloas's 2500/5000/7500 bps deadlines and the free option.
 - [[Inactivity Leak Attacks and Partition Safety]] — the $r^2$ leak rescaling worked through.
 - [[Proof-of-Stake Consensus]] — slots, epochs, committees and finality.
+- [[Validator Reward Design and Anti-Correlation Penalties]] — where the base reward and per-epoch penalties that get rescaled come from.
 - [[Fast Confirmation Rules]] and [[One-Round BFT Finality]] — faster confirmation without, or beyond, shorter slots.
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] and [[Decoupled Consensus and Heartbeat Committees]] — splitting block production from finality.
 - [[Reorg-Resilient Fork Choice]] — replacing proposer boost with view-merge, whose freeze deadline would shrink with the slot.

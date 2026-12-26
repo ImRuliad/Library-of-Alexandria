@@ -319,7 +319,7 @@ The EIP's table, per 32 ETH validator at about 40 million ETH staked, where the 
 
 Two readings help here. The multiple counts lost rewards as well as penalties, which is why it is far below the factor of 77. And at 40% the multiple falls because the inactivity leak already makes today's outcome expensive.
 
-The EIP also replays four mainnet incidents:
+The EIP also replays four mainnet incidents, giving what each would have cost as a multiple of today's rules:
 
 | Incident | Peak offline | First design | 2026 design |
 |---|---|---|---|

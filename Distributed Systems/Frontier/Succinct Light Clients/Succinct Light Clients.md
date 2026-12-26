@@ -426,6 +426,7 @@ Sources as in the subsections above. The post-quantum column is the signatures a
 - [[Recursive Proof Aggregation]]: proof-carrying data, Mina's scan state, and the block-level proof that might one day serve light clients.
 - [[Proving Markets and Prover Incentives]]: who produces the proofs light clients consume, and what happens when nobody is paid.
 - [[Authenticated Data Structures]]: Merkle proofs against a trusted state root, and the SPV forgery bug.
+- [[Validator Reward Design and Anti-Correlation Penalties]] — the reward split that pays the sync committee 2 parts in 64.
 - [[Proof-of-Stake Consensus]]: sync committees, finality, weak subjectivity and long-range attacks.
 - [[Accountability and BFT Forensics]]: why full-set finality is slashable and a sampled committee is not.
 - [[Byzantine Fault Tolerance]] and [[Reconfiguration]]: quorum intersection and validator-set hand-offs, the logic behind skipping verification.

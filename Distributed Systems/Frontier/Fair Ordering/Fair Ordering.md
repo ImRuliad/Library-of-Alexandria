@@ -41,6 +41,8 @@ sources:
   - https://ethereum.org/en/roadmap/hegota/
   - https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368
   - https://www.theblock.co/amp/post/305028/gnosis-shutter-mev
+  - https://ethereum.org/roadmap/hegota/
+  - https://cryptonews.net/news/ethereum/33851392/
 created: 2026-12-12
 updated: 2026-12-25
 ---
@@ -77,7 +79,7 @@ updated: 2026-12-25
 - **The core impossibility:** "majority of nodes saw A before B" is not transitive. With three nodes and three transactions you can get A before B, B before C and C before A, a Condorcet cycle, so perfect receive-order fairness is impossible once any node can be faulty ([Aequitas, CRYPTO 2020](https://eprint.iacr.org/2020/269.pdf)).
 - **Three families of answers:** vote-based **relative** ordering that batches cycles together (Aequitas, Themis, Quick Order Fairness); timestamp-based **absolute** ordering that takes the median of $2f+1$ timestamps (Pompē, Wendy, Hashgraph); and **blind or random** ordering that hides content with threshold encryption or shuffles it ([SoK, Li and Pournaras](https://arxiv.org/html/2411.09981v3)).
 - **Exchanges are the second home of the problem:** cloud-hosted exchanges can't buy equal-length cables, so CloudEx (HotOS 2021), DBO (SIGCOMM 2023), Jasper/Onyx and Tommy (HotNets 2025) rebuild fairness from synchronized clocks, delivery-relative clocks or probability.
-- **Where it is now (Dec 2026):** the OSDI 2026 paper *Equal Opportunity* argues that limiting Byzantine influence isn't enough, because honest-looking speed advantages still bias the order, and adds controlled randomness ([Zhang et al.](https://www.usenix.org/node/318518)). In production, Arbitrum dropped its Timeboost express-lane auction for per-transaction priority-fee ordering, and Ethereum scheduled FOCIL inclusion lists for the Hegotá upgrade, which guarantees inclusion but deliberately not order ([EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)).
+- **Where it is now (Dec 2026):** the OSDI 2026 paper *Equal Opportunity* argues that limiting Byzantine influence isn't enough, because honest-looking speed advantages still bias the order, and adds controlled randomness ([Zhang et al.](https://www.usenix.org/node/318518)). In production, Arbitrum dropped its Timeboost express-lane auction for per-transaction priority-fee ordering, and Ethereum dropped FOCIL inclusion lists from the Hegotá upgrade on December 10, 2026 ([ethereum.org](https://ethereum.org/roadmap/hegota/)); FOCIL would guarantee inclusion but deliberately not order ([EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)).
 
 ## ***The Problem***
 ---
@@ -159,7 +161,7 @@ timeline
          : FairDAG on DAG consensus (PVLDB)
          : Tommy, probabilistic ordering (HotNets)
     2026 : Equal Opportunity and Pompe-SRO (OSDI)
-         : FOCIL scheduled for Hegota
+         : FOCIL scheduled for Hegota, then declined (Dec 10)
          : Arbitrum replaces Timeboost with priority-fee rounds
 ```
 
@@ -330,7 +332,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
   - *Proof-carrying fair ordering* (AUTIG, preprint) attacks Themis's cost: the leader keeps an incremental graph and ships a proof so followers verify in $O(|P|)$ instead of rebuilding an $O(|B|^2)$ graph ([arXiv 2510.14186](https://arxiv.org/pdf/2510.14186)).
   - The Leeds SoK proposes a "fair consensus factory" that cut Themis's latency by about 40% in its Rust HotStuff experiments ([SoK](https://arxiv.org/html/2411.09981v3)).
 - **Rollup sequencers.** Arbitrum One ran **Timeboost** from April 2025: a 60-second express lane sold in a sealed-bid second-price auction, with non-express transactions delayed 200 ms ([Arbitrum docs](https://docs.arbitrum.io/how-arbitrum-works/timeboost)). An August 2025 study found three firms won nearly all rounds, with Wintermute and Selini splitting roughly 97% ([Mamageishvili et al.](https://arxiv.org/html/2511.18328v1)). By December 2026 Arbitrum's docs describe Timeboost as decommissioned and replaced by **PGA**: 125 ms rounds (two per 250 ms block) ordered by priority fee, ties broken by arrival, with 97% of fees to the DAO, because Timeboost needed custom tooling and a 60-second single controller didn't suit latency-sensitive AMMs ([Arbitrum PGA docs](https://docs.arbitrum.io/how-arbitrum-works/timeboost/how-to-use-timeboost)). This is a deliberate choice to *sell* order transparently rather than make it fair.
-- **Ethereum.** FOCIL (EIP-7805) has a 16-member inclusion-list committee per slot; attesters won't extend a payload that ignores valid lists unless the block is full ([EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)). It is the scheduled headliner for the Hegotá upgrade, expected around Q2 2027 with no date confirmed (ethereum.org, page updated Oct 16, 2026) ([Hegotá roadmap](https://ethereum.org/en/roadmap/hegota/)). FOCIL "is unopinionated about the placement of transactions" and doesn't cover blobs or private MEV transactions, so it fixes censorship, not ordering ([The Block, Jan 2026](https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368)). See [[Proof-of-Stake Consensus]].
+- **Ethereum.** FOCIL (EIP-7805) has a 16-member inclusion-list committee per slot; attesters won't extend a payload that ignores valid lists unless the block is full ([EIP-7805](https://eips.ethereum.org/EIPS/eip-7805)). It was the scheduled consensus headliner for the Hegotá upgrade until December 10, 2026, when it was declined after its champions withdrew support for including it ([Hegotá roadmap](https://ethereum.org/roadmap/hegota/)); all six execution-client teams had backed dropping it on December 3, to focus on quantum-safe cryptography ([CryptoNews](https://cryptonews.net/news/ethereum/33851392/)). It stays on the research agenda with no fork assigned. FOCIL "is unopinionated about the placement of transactions" and doesn't cover blobs or private MEV transactions, so it fixes censorship, not ordering ([The Block, Jan 2026](https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368)). See [[Proof-of-Stake Consensus]].
 - **Exchanges.** The cloud-exchange line (CloudEx, DBO, Jasper/Onyx, Tommy) remains research prototypes and course deployments; we found no public report of a major exchange running one of these designs in production as of late 2026.
 
 ## ***Trade-offs & Open Problems***
@@ -370,7 +372,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 
 **Specs and docs**
 - [EIP-7805: Fork-choice enforced Inclusion Lists (FOCIL)](https://eips.ethereum.org/EIPS/eip-7805)
-- [Ethereum Hegotá roadmap page](https://ethereum.org/en/roadmap/hegota/)
+- [Ethereum Hegotá roadmap page](https://ethereum.org/roadmap/hegota/)
 - [Arbitrum Timeboost (decommissioned)](https://docs.arbitrum.io/how-arbitrum-works/timeboost) and [PGA ordering](https://docs.arbitrum.io/how-arbitrum-works/timeboost/how-to-use-timeboost)
 - [SEC notice on IEX's exchange application, Federal Register, Mar 24 2016](https://www.govinfo.gov/content/pkg/FR-2016-03-24/html/2016-06632.htm)
 

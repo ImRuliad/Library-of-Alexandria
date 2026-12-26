@@ -423,6 +423,7 @@ Open problems:
 
 *The consensus whose stake is being reused, the evidence that makes slashing possible, and the Ethereum protocols that chose dedicated collateral instead.*
 
+- [[Validator Reward Design and Anti-Correlation Penalties]] — what the base layer pays, and proposals to price correlated outages.
 - [[Proof-of-Stake Consensus]] — the base layer: stake-weighted quorums, Ethereum's slashing and correlation penalty, withdrawal and churn limits.
 - [[Accountability and BFT Forensics]] — which faults leave slashable evidence; Babylon's key-extraction slashing for Bitcoin staking.
 - [[Based Preconfirmations and Proposer Lookahead]] — preconfer collateral, the URC and the SoK's cascading-slash warning.

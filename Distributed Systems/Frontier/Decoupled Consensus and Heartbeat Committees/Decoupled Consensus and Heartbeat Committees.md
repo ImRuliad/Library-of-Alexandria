@@ -386,6 +386,7 @@ Sources: [pq.ethereum.org glossary](https://pq.ethereum.org/glossary/), [pq-orbi
 
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the theory: why an available chain plus a finality gadget, Goldfish, Majorum and the sleepy model.
 - [[Proof-of-Stake Consensus]] — Gasper, the coupled design this replaces.
+- [[Validator Reward Design and Anti-Correlation Penalties]] — today's reward rules, which this redesign is expected to rework.
 - [[Reorg-Resilient Fork Choice]] — view-merge and vote expiry, the heartbeat's fork-choice machinery.
 - [[Fast Confirmation Rules]] — today's confirmation rule over the full committee.
 - [[Post-Quantum Signature Aggregation]] — leanXMSS, leanVM, PQ Gasper and pq-orbit.

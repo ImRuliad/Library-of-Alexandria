@@ -316,7 +316,7 @@ Committees spread *messages*, not *weight*: FFG justification still needs two th
 |---|---|---|
 | Safety fault | Double sign: slash `SlashFractionDoubleSign` (docs example 5%), jail, **tombstone** (can never rejoin) | Double or surround vote: initial penalty = effective balance / 4096, forced exit |
 | Correlation | One slash per "slashing period": a key used to double-sign many blocks is punished once | Extra penalty proportional to $3 \times$ total stake slashed in the surrounding window; withdrawable only after ~36 days (8192 epochs) |
-| Liveness fault | Missing too many blocks in a sliding window (example: more than 50 of 100) slashes `SlashFractionDowntime` (example 1%) and jails for `DowntimeJailDuration` (example 600 s); can unjail | Missed attestations earn small penalties; the inactivity leak during non-finality (below) |
+| Liveness fault | Missing too many blocks in a sliding window (example: more than 50 of 100) slashes `SlashFractionDowntime` (example 1%) and jails for `DowntimeJailDuration` (example 600 s); can unjail | Missed attestations earn small, flat penalties ([[Validator Reward Design and Anti-Correlation Penalties\|reward design]]); the inactivity leak during non-finality (below) |
 | Evidence window | Up to one unbonding period | Until the validator is withdrawable |
 
 Sources: [Cosmos SDK slashing](https://docs.cosmos.network/sdk/latest/modules/slashing/README.md) (parameter values are the docs' examples; each chain sets its own in genesis), [Chorus One on Pectra](https://chorus.one/reports-research/ethereums-pectra-upgrade-slashing-explained), [consensus specs](https://ethereum.github.io/consensus-specs/electra/beacon-chain/).
@@ -477,3 +477,4 @@ Open problems:
 - [[Inactivity Leak Attacks and Partition Safety]] — how the leak turns a long partition into conflicting finality, and the Byzantine strategies that speed it up.
 - [[Testnet Lifecycle and Shadow Forks]] — how protocol upgrades are rehearsed on devnets, shadow forks, Sepolia and Hoodi, and why exit queues wear testnets out.
 - [[Incentive Attacks on Ethereum Consensus]] — how withholding and release timing turn honest attestations into penalties (staircase, BunnyFinder).
+- [[Validator Reward Design and Anti-Correlation Penalties]] — how attestation rewards are split, and the 2026 proposals to charge more for shared outages (EIP-7716) and burn rewards as stake grows (EIP-8363).

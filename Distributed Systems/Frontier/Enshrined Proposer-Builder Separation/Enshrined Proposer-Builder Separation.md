@@ -325,7 +325,7 @@ EIP-7732 is a **block auction**: the proposer still picks the builder, just in p
 - **Execution auctions.** Sell execution rights 32 slots ahead, which Monnot argues helps with long-lived preconfirmations ([Paragraph](https://paragraph.com/@barnab%C3%A9/gDzCJKmCp0fA7IEonJoq)).
 - **Tension with preconfs.** APS forces a choice "between a property known as *multi-slot MEV prevention* and *compatibility with preconfirmations*" ([Future-proofing](https://ethresear.ch/t/future-proofing-preconfirmations/22618)).
 
-I found no scheduled EIP for APS or execution tickets as of December 2026; the Ethereum Foundation's 2026 priorities don't mention them ([EF, Feb 2026](https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026)). The next block-production change on the schedule is FOCIL in Hegotá, which EIP-7732 says it is "fully compatible" with (see [[Fair Ordering#Where It Is Now|Fair Ordering]]).
+I found no scheduled EIP for APS or execution tickets as of December 2026; the Ethereum Foundation's 2026 priorities don't mention them ([EF, Feb 2026](https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026)). FOCIL, which EIP-7732 says it is "fully compatible" with, was due to be the next block-production change in Hegotá but was declined on December 10, 2026 (see [[Fair Ordering#Where It Is Now|Fair Ordering]]).
 
 ## ***Where It Is Now***
 

@@ -35,8 +35,9 @@ sources:
   - https://eth2book.info/latest/part3/forkchoice/phase0/
   - https://newreleases.io/project/github/OffchainLabs/prysm/release/v4.0.6
   - https://eprint.iacr.org/2025/097.pdf
+  - https://etherworld.co/ethereum-protocol-update-acdc-189/
 created: 2026-12-20
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -74,7 +75,7 @@ updated: 2026-12-20
 - **Staircase (USENIX Security 2024).** Withheld attestations and a withheld last block of an epoch move the justified checkpoint *after* honest validators have voted, so the fork choice prunes the branch they voted on and their target votes earn penalties. At $f \ge 8N/27 \approx 29.6\%$ of stake, honest validators' expected attestation income goes to zero or below, every epoch ([Zhang, Li, Duan](https://eprint.iacr.org/2023/1622.pdf)). The authors report that a fork-choice change effective with Deneb (March 2024) reduced its success rate but did not fully prevent it.
 - **Staircase-II (Apr 2025).** A Byzantine first-slot proposer delays its block by 4 s so honest targets split between two checkpoints and neither reaches 2/3. With about 33% of stake it penalizes all honest validators for the attacked epochs; it can be launched with probability 1/9 ([ethresear.ch](https://ethresear.ch/t/staircase-attack-ii-in-ethereum-pos/22099)). Reported, acknowledged, not addressed ([BunnyFinder](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)).
 - **BunnyFinder (NDSS 2026).** A failure-injection framework that ran 9,354 attack instances on real Prysm and Teku testnets, flagged 3,121 as incentive flaws, reproduced five known attacks and found three new ones: a selfish-mining strategy it says is profitable from 13.4% stake (fixed in Prysm v4.0.6), staircase-II and the *pyrrhic victory* attack, where the attacker loses 5.1% of its rewards to cost honest validators 19.9% ([NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)).
-- **Where it is now (Dec 20, 2026).** Two of the three new attacks are still listed as not addressed. The structural fixes on the table are a reorg-resilient fork choice such as Available Attestation ([[Reorg-Resilient Fork Choice]]), reward rules that penalize correlated misses rather than wrong targets ([EIP-7716](https://eips.ethereum.org/EIPS/eip-7716), still Draft), and the move to single-slot or few-slot finality that removes epoch-long voting windows ([[One-Round BFT Finality]]).
+- **Where it is now (Dec 20, 2026).** Two of the three new attacks are still listed as not addressed. The structural fixes on the table are a reorg-resilient fork choice such as Available Attestation ([[Reorg-Resilient Fork Choice]]), reward rules that penalize correlated misses rather than wrong targets ([EIP-7716](https://eips.ethereum.org/EIPS/eip-7716), still Draft and declined for the Hegotá fork; see [[Validator Reward Design and Anti-Correlation Penalties]]), and the move to single-slot or few-slot finality that removes epoch-long voting windows ([[One-Round BFT Finality]]).
 
 ## ***The Problem***
 
@@ -357,8 +358,8 @@ Sources: [Deneb spec](https://ethereum.github.io/consensus-specs/specs/deneb/bea
 Sources: [NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf); [staircase paper](https://eprint.iacr.org/2023/1622.pdf); [RANDAO thread](https://ethresear.ch/t/liveness-attack-in-ethereum-pos-protocol-using-randao-manipulation/22241).
 
 - **Fork-choice fixes.** The authors behind staircase and BunnyFinder proposed Available Attestation (USENIX Security 2025), which they say prevents these reorgs ([ePrint 2025/097](https://eprint.iacr.org/2025/097.pdf)). No source read shows it scheduled for mainnet; the wider set of reorg-resilience proposals and their status is in [[Reorg-Resilient Fork Choice]].
-- **Reward fixes.** EIP-7716 (dapplion, Wahrstätter, Buterin, Kyne) is still Draft. It scales the penalty for validators that missed both source and target in a slot by how far that slot's offline stake exceeds a moving average, up to 256x, and never penalizes head votes or timely-source-wrong-target votes, so its authors argue that view-splitting and timing games do not trigger the scaled penalty. Penalties are burned rather than paid to online validators because redistribution would reward whoever knocks competitors offline ([EIP-7716](https://eips.ethereum.org/EIPS/eip-7716)).
-- **Discouragement as policy.** The 2024 proposal to exclude a dominant pool's attestations from aggregates shows the lever can be pointed at anyone. aelowsson computed griefing factors of about 12.5 for attestations and 14 for sync committee exclusion, far above the baseline above, because excluded validators also pay source and target penalties ([ethresear.ch](https://ethresear.ch/t/addressing-systemic-risks-discouragement-attacks-against-centralized-validator-sets/19067)).
+- **Reward fixes.** EIP-7716 (dapplion, Wahrstätter, Buterin, Kyne) is still Draft, and core developers declined it for Hegotá on October 15, 2026 ([EtherWorld, ACDC #189](https://etherworld.co/ethereum-protocol-update-acdc-189/)); [[Validator Reward Design and Anti-Correlation Penalties]] has the formula, costs and history. It scales the penalty for validators that missed both source and target in a slot by how far that slot's offline stake exceeds a moving average, up to 256x, and never penalizes head votes or timely-source-wrong-target votes, so its authors argue that view-splitting and timing games do not trigger the scaled penalty. Penalties are burned rather than paid to online validators because redistribution would reward whoever knocks competitors offline ([EIP-7716](https://eips.ethereum.org/EIPS/eip-7716)).
+- **Discouragement as policy.** The 2024 proposal to exclude a dominant pool's attestations from aggregates shows the lever can be pointed at anyone. aelowsson computed griefing factors of about 12.5 for attestations (about 12.2 with the Altair weights, by my calculation, because that sum counts the source vote at 26 parts instead of 14) and 14 for sync committee exclusion, far above the baseline above, because excluded validators also pay source and target penalties ([ethresear.ch](https://ethresear.ch/t/addressing-systemic-risks-discouragement-attacks-against-centralized-validator-sets/19067)).
 - **The longer path.** Epoch-long voting windows are what give these attacks room. Single-slot and few-slot finality, [[Decoupled Consensus and Heartbeat Committees|decoupled heartbeat committees]] and [[Orbit and Validator Set Rotation|rotating validator subsets]] change who votes and when, and each will need its own incentive analysis.
 
 ## ***Trade-offs & Open Problems***
@@ -412,6 +413,7 @@ Sources: [NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281
 - [[Verifiable Delay Functions and Randomness Beacons]] — RANDAO and its last-revealer bias.
 - [[Proof-of-Stake Consensus]] — Gasper, LMD-GHOST and Casper FFG.
 - [[Accountability and BFT Forensics]] — why withholding is never slashable.
+- [[Validator Reward Design and Anti-Correlation Penalties]] — why the reward rules look the way they do, and the 2026 attempts to change them.
 - [[Differential Testing of Consensus Clients]] and [[Deterministic Simulation Testing]] — testing real clients under adversarial schedules.
 - [[One-Round BFT Finality]] and [[Decoupled Consensus and Heartbeat Committees]] — designs that shrink the epoch-long window.
 - [[Orbit and Validator Set Rotation]] — rotating who votes, which changes who can be griefed.

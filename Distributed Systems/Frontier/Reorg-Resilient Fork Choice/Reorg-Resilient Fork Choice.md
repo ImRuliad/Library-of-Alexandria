@@ -42,7 +42,7 @@ sources:
   - https://blog.lambdaclass.com/finality-in-leanconsensus-how-ethlambda-implements-3sf-mini/
   - https://ethresear.ch/t/timing-the-head-in-ethereum-pos/25766
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -442,7 +442,7 @@ My reading: replacing proposer boost means changing slot structure and gossip, w
 *Reorg resilience is only ever promised under synchrony, and the mechanism that delivers it gives up the tool Ethereum uses against late blocks. The filter side's attacks are mitigated rather than ruled out.*
 
 - **Synchrony is the price.** Every reorg-resilience theorem here assumes bounded delay; RLMD-GHOST buys a little asynchrony tolerance with $\eta$ and pays in dynamic availability ([arXiv 2302.11326](https://arxiv.org/pdf/2302.11326)). The [[Ebb-and-Flow Protocols and Dynamic Availability|ebb-and-flow]] split exists so a finality layer covers the rest.
-- **Late blocks without boost.** Under view-merge, a late but valid block that some attesters froze before seeing still competes on votes; the only proposed counter is reward design (retroactive proposer rewards, [distance-weighted head rewards](https://ethresear.ch/t/timing-the-head-in-ethereum-pos/25766), or [2-Prop](https://arxiv.org/html/2602.11147)). None is tested on mainnet.
+- **Late blocks without boost.** Under view-merge, a late but valid block that some attesters froze before seeing still competes on votes; the only proposed counter is reward design (retroactive proposer rewards, [distance-weighted head rewards](https://ethresear.ch/t/timing-the-head-in-ethereum-pos/25766) (see [[Validator Reward Design and Anti-Correlation Penalties#Head Votes and Wrong Targets|reward design]]), or [2-Prop](https://arxiv.org/html/2602.11147)). None is tested on mainnet.
 - **Freeze deadlines tighten with shorter slots.** View-merge needs delay under each phase; [[Quick Slots and Slot Deadlines|shorter slots]] shrink every phase, and post-quantum signatures grow the messages that must arrive in time ([[Post-Quantum Signature Aggregation]]).
 - **Bouncing is open in theory.** No source read proves or disproves bouncing under unrealized justification, and the probabilistic-bouncing odds were computed for the removed window ([[Inactivity Leak Attacks and Partition Safety]]).
 - **[[Incentive Attacks on Ethereum Consensus|Incentive attacks]] keep appearing.** Automated search (BunnyFinder) found a selfish-mining strategy it reports at 13.4% and two attacks still unaddressed in 2026 ([NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281-paper.pdf)); these target rewards as much as the head.
