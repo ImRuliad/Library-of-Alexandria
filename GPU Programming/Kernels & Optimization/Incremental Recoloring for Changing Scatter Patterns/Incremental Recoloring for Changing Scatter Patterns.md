@@ -32,7 +32,7 @@ sources:
   - https://rd.springer.com/content/pdf/10.1007/978-3-319-14313-2_38.pdf
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -380,6 +380,7 @@ Open problems:
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — The static schedule this note keeps valid.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Full recoloring algorithms, Jones-Plassmann priorities, DMG-MIS.
 - [[Dynamic and Streaming Graphs on GPUs]] — Incremental vs rebuild crossovers for other graph problems.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The same patch-or-rebuild question for search trees.
 - [[Deterministic and Batch-Invariant Kernels]] — Why bits must match run to run.
 - [[Reproducible Floating-Point Summation]] — Order-free accumulators that make schedules unnecessary.
 - [[Segmented Reductions and Sorts on GPUs]] — The sort-then-reduce fallback.

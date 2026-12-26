@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/pdf/2611.39501
   - https://arxiv.org/html/2309.11488v2
 created: 2026-12-09
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -410,6 +410,7 @@ Open problems:
 *These graph kernels sit between the irregular-traversal machinery they share with graph analytics and the solvers and partitioners that consume their output.*
 
 - [[Incremental Recoloring for Changing Scatter Patterns]] — Repairing colorings when the graph changes, and when to rebuild instead.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Atomic-maximum locks that choose non-overlapping tree patches by gain.
 - [[Algebraic Multigrid on GPUs]] — PMIS, MIS-2 and matching as coarsening, and the smoother choices that coloring enables.
 - [[Incomplete Factorization Preconditioners on GPUs]] — Multicolor ILU and the iteration cost of reordering.
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the alternative to coloring for triangular solves.

@@ -310,7 +310,7 @@ xychart-beta
 | 8 frames | 38.2 (+7%) | 36.8 (+42%) |
 | 16 frames | 43.1 (+21%) | 61.2 (+136%) |
 
-A formula for the best interval, from the cost of a rebuild, a refit and the slowdown per frame, is in [[Ray-Tracing-Core Collision Detection]].
+A formula for the best interval, from the cost of a rebuild, a refit and the slowdown per frame, is in [[Ray-Tracing-Core Collision Detection]]. Fixing only the worst parts of the tree is the other option ([[Treelet Restructuring and Partial BVH Repair on GPUs]]).
 
 **Sheets that slide apart are the bad case.** A Morton-ordered group can hold triangles from two different sheets. When the sheets move, that group's box stretches to cover both. The alternative is to give each connected sheet its own subtree:
 
@@ -433,6 +433,7 @@ How to read it:
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Walking a binary tree without a stack.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once and choosing who asks.
 - [[Wide BVH Construction on GPUs]] — How to collapse a binary tree quickly, why its nodes end up half full, and when it pays.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Fixing the stale parts of a refit tree, and why sliding sheets are the hard case.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: starting from last step's contacts.

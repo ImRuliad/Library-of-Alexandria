@@ -33,7 +33,7 @@ sources:
   - https://orbilu.uni.lu/bitstream/10993/42706/1/202208%20-%20Author%20Preprint%20ArXiv.pdf
   - https://ipctk.xyz/about/release_notes.html
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -367,3 +367,4 @@ Read this as a check of the logic and a rough guide to the skin, not as a perfor
 - [[Sorting and Hashing on GPUs]] — Merging new pairs without losing old multipliers.
 - [[Reproducible Floating-Point Summation]] — Why pair order changes the last bits.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Shrinking each search instead of reusing it.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repairing worn parts of the search tree instead of rebuilding.

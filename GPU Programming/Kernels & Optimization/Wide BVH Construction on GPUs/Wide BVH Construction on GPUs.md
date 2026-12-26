@@ -430,7 +430,7 @@ Two shortcuts skip collapsing altogether:
 - **Small builds are now about overhead.** A November 2026 change in a Mesa fork for Apple GPUs merges the steps for trees of up to 256 leaves into one launch. It gained about 12% at that size and nothing at 65,536 ([pull request](https://github.com/aurora-silicon/mesa/pull/870)). See [[Kernel Launch Internals and Launch Overhead]].
 - **Rotated boxes as a last pass.** An AMD team builds an 8-wide tree with H-PLOC and top-down widening, then lets each node pick one of 104 rotations for its children's boxes. On an RX 9070 XT the build takes 8% to 18% longer. Bounce rays trace 32% faster on average ([2025 paper](https://arxiv.org/pdf/2506.22849)).
 - **Merged nodes.** A 2026 paper lets several half-empty nodes share one memory block. With a greedy collapse into blocks for seven children, that raises the average from about 4.0 to 5.2. Its trace results come from a simulator and its build times from a CPU ([paper](https://graphics.cs.utah.edu/research/projects/bvh-merged-nodes/Memory_Efficient_Bounding_Volume_Hierarchies_with_Merged_Nodes-HPG_2026.pdf)).
-- **Repair instead of rebuild.** Barbier's thesis (March 2026) adds a method that restructures a sampled set of small subtrees of a wide tree in parallel. Only its introduction could be read here, so no numbers ([thesis record](https://theses.fr/2026UTLSS039/abes)).
+- **Repair instead of rebuild.** Barbier's thesis (March 2026) adds a method that restructures a sampled set of small subtrees of a wide tree in parallel. Only its introduction could be read here, so no numbers ([thesis record](https://theses.fr/2026UTLSS039/abes)). The idea, and a test of it against periodic rebuilds, is in [[Treelet Restructuring and Partial BVH Repair on GPUs]].
 - **Memory still varies widely.** For the same 1.75-million-triangle scene, one test in March 2025 found 18.8 bytes per triangle on an RTX 5070 and 47.9 on a Radeon 9070 ([zeux.io](https://zeux.io/2025/03/31/measuring-acceleration-structures/)). Triangle storage is part of that, not only node fill.
 
 ## ***Trade-offs & Open Problems***
@@ -474,6 +474,7 @@ Two shortcuts skip collapsing altogether:
 
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The 80-byte node and the search that this builder feeds.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Wide trees without links, and refit cost.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The older way to a good tree, now a way to repair one.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The binary alternative that needs no collapse.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary stage in detail.
 - [[Ray-Tracing-Core Collision Detection]] — Trees built by the driver, and when to rebuild them.

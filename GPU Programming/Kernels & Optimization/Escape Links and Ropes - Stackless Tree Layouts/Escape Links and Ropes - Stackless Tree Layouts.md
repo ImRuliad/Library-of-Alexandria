@@ -446,6 +446,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how the trees themselves are built.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Call stacks, explicit stacks and other ways to run recursion.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The other way to shrink per-thread state: a few entries, a restart trail and masks for 8-wide nodes.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repair rewires nodes, so the links in a repaired patch must be set again.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A wide tree with no links at all, whose walk keeps one 64-bit integer.
 - [[Wide BVH Construction on GPUs]] — The extra step that a binary rope tree avoids.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver step that walks these trees every iteration.

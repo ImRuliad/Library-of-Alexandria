@@ -342,6 +342,7 @@ Open problems:
 - [[Sweep and Prune Broad Phases on GPUs]] — The sort-based alternative to a BVH broad phase.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How stackless BVH walks work and when they pay.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A tree that is cheaper to refit, and when a refit stops paying.
+- [[Treelet Restructuring and Partial BVH Repair on GPUs]] — What to do when many refits have worn a tree out.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reusing broad-phase work across steps.
 - [[Ray-Tracing-Core Collision Detection]] — RT cores as a broad phase for CCD.
 - [[Parallel Reduction and Scan]] — The warp and block minimum behind the global step.
