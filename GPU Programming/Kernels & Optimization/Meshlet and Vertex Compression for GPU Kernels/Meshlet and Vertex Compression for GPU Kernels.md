@@ -14,7 +14,7 @@ aliases:
   - DGF
   - Crack-Free Quantization
   - Compressed Meshlets
-status: draft
+status: complete
 sources:
   - https://gpuopen.com/download/DGF.pdf
   - https://docs.vulkan.org/spec/latest/chapters/VK_AMDX_dense_geometry_format/dense_geometry_format.html
@@ -92,7 +92,7 @@ In plain words: two thirds of the memory goes to saying which corners belong tog
 
 There are three reasons to want fewer bytes:
 
-- **The mesh does not fit.** The Zorah scene needs 38.8 GB as plain arrays ([CuRast](https://arxiv.org/html/2604.21749v2)).
+- **The mesh does not fit.** The Zorah scene takes 38.8 GB as released ([CuRast](https://arxiv.org/html/2604.21749v2)).
 - **Bandwidth is the limit.** Fewer bytes per triangle means more triangles per second, if decoding is cheap enough ([[Roofline Model and Arithmetic Intensity]]).
 - **The hardware wants it.** New ray tracing interfaces accept compressed corners directly.
 
@@ -235,7 +235,7 @@ __device__ float3 corner(const u32* w, const Head& h, int v) {
 - **`corner`** finds the start by multiplication, adds the anchor as a whole number, and scales last. Adding before scaling matters: both blocks then compute the same whole number for a shared corner, and so the same float.
 - **Watch the end of the array.** `bits` always reads the next word too. In a DGF block the strip codes come after the offsets, so there is one.
 
-Compiled for an A100-class target, this came to about 60 PTX instructions plus the loads of the header. PTX is not what finally runs, so take that as a rough size.
+Compiled for an A100-class target, this came to about 50 PTX instructions plus the loads. The test build wrote the funnel shift out as ordinary shifts, and PTX is not what finally runs, so take that as a rough size.
 
 ### Decoding Any Triangle Without a Loop
 
@@ -316,9 +316,9 @@ DGF's own results for scanned and game models are similar: 2.9 to 4.4 bytes at 1
 
 **Count what one corner saves.** Take an H100: about 67 TFLOP/s in FP32 and 3.35 TB/s of memory bandwidth. A fused multiply-add counts as two operations, so that is about 33.5 trillion instructions per second, or 10 for every byte it can read.
 
-A corner packed in 4 bytes instead of 12 saves 8 bytes. That buys the time of about 80 instructions. Decoding took about 60.
+A corner packed in 4 bytes instead of 12 saves 8 bytes. That buys the time of about 80 instructions. Decoding took about 50.
 
-In plain words: even if every read comes from main memory, decoding a corner uses up most of what it saves. The estimate also treats integer work as if it were as fast as FP32, which flatters it. If the mesh already sits in the L2 cache, decoding is a pure loss.
+In plain words: even if every read comes from main memory, decoding a corner uses up more than half of what it saves. The estimate also treats integer work as if it were as fast as FP32, which flatters it. If the mesh already sits in the L2 cache, decoding is a pure loss.
 
 So compare with measurements:
 
@@ -330,7 +330,7 @@ So compare with measurements:
 
 **The difference is how much you decode per read.**
 
-- **CuRast streams.** It goes through all triangles once, with fields that are simple to unpack: 16 bits per axis, one width for all indices of a mesh.
+- **CuRast streams.** Its first stage goes through all triangles in order, with fields that are simple to unpack: 16 bits per axis, one width for all indices of a mesh.
 - **A ray tracer jumps.** It lands in a block, decodes one or a few triangles, and leaves. DGF's authors blame "the ALU cost of scanning the triangle strip". Their test walked the strip. The constant-time method came later.
 
 **So unpack once and use often.** Give each block to a [[Warp Divergence and Warp-Level Primitives|warp]] or thread block, decode all corners into [[Shared Memory and Bank Conflicts|shared memory]], and then run the real work on plain floats:
