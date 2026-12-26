@@ -26,7 +26,7 @@ sources:
   - https://arxiv.org/pdf/2607.04789
   - https://anza.xyz/blog/alpenglow-a-new-consensus-for-solana
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -303,6 +303,7 @@ Open problems:
 - [[Paxos]] — The crash-only baseline ($2f + 1$) that XFT matches in replica count.
 - [[Raft]] — Crash-only consensus in etcd and Consul, where one Byzantine node can break safety.
 - [[Reliable Broadcast]] — Equivocation, the asymmetric fault hybrid models price highest.
+- [[Hardware-Enabled Compute Governance]] — Trusting a small sealed part inside a machine whose owner is the suspect.
 - [[Silent Data Corruption]] — Hardware that computes wrong values without stopping, a real-world source of non-crash faults.
 - [[Gray and Fail-Slow Failures]] — Slow-but-correct and partially failed nodes, the class Visigoth adds to the count.
 - [[Wide-Area Consensus]] — Where XPaxos and Orcaella's quorum-size effects on latency matter.

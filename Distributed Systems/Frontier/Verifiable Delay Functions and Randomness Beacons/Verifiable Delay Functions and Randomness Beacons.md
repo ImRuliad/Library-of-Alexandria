@@ -470,6 +470,7 @@ Open problems:
 - [[Secret Leader Election]]: hiding who leads next; Whisk's two RANDAO-seeded selection points are where its bias bites.
 - [[Based Preconfirmations and Proposer Lookahead]]: the RANDAO-seeded proposer schedule, fixed two epochs ahead since EIP-7917.
 - [[Execution Tickets and Attester-Proposer Separation]]: drawing the next block producer at the last moment would need randomness RANDAO can't give safely.
+- [[Hardware-Enabled Compute Governance]]: VDF-style sequential challenges used to tell whether a GPU is already busy.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Incentive Attacks on Ethereum Consensus]]: a 2025 proposal that uses RANDAO choice plus a staircase-style release as a liveness attack.
 - [[Address Poisoning and Lookalike Addresses]]: slow, VDF-style address derivation is one proposed way to make lookalike-address grinding expensive.

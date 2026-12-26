@@ -19,7 +19,7 @@ sources:
   - https://www.simonwillison.net/2024/Aug/30/leader-election-with-s3-conditional-writes
   - https://aws.amazon.com/message/101925
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -270,3 +270,4 @@ Open problems:
 - [[Caching and Invalidation]] — Chubby's cache leases and WriteGuards' fencing tokens for sharded write-through caches.
 - [[Local Reads and Read Leases]] — read leases at replicas other than the leader: Megastore, Paxos Quorum Leases, Hermes and Bodega.
 - [[Stateful Signature Key Management for Validators]] — a signing counter that must never go backwards, and one live signer per key: fencing where a stale holder leaks key material.
+- [[Hardware-Enabled Compute Governance]] — offline licences for AI chips: a lease that runs out after a set amount of work instead of a set time.

@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/html/2505.05370v4
   - https://www.sui.io/blog/celebrating-walrus-one-year-anniversary
 created: 2026-12-12
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -451,4 +451,5 @@ Open problems:
 - [[Authenticated Data Structures]]: Merkle proofs over mutable data, including dynamic PDP's rank-based skip list.
 - [[Durability Modeling]] — What durability numbers assume about independent failures, and why correlated providers break them.
 - [[Proving Markets and Prover Incentives]]: the same pay-for-proofs pattern applied to succinct computation proofs: who pays, and what happens when proofs stop.
+- [[Hardware-Enabled Compute Governance]]: the same challenge idea aimed at GPU memory and compute, to see whether the hardware is free.
 - Planned: [[Verifiable Information Dispersal]], [[Content-Addressed Storage]], [[Tamper-Evident Logs and Auditing]].

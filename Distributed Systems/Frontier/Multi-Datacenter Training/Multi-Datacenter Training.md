@@ -34,7 +34,7 @@ sources:
   - https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/
   - https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -382,3 +382,4 @@ The systems trade: synchronous training gives one well-defined model state per s
 - [[Gray and Fail-Slow Failures]] — Slow links and optics that stall lockstep training.
 - [[Tail Latency and Hedging]] — Stragglers, and why hedging does not rescue a lockstep step.
 - [[Replication]] — The consistency trade that low-communication training makes.
+- [[Hardware-Enabled Compute Governance]] — Why low-bandwidth training matters to rules that count compute per site or cap cluster size.

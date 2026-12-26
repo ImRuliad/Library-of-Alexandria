@@ -435,4 +435,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror
 - [[Stateful Signature Key Management for Validators]] — post-quantum validator keys, where a reused leaf lets someone else produce slashable evidence
 - [[TEE-Attested Block Building]] — why a TEE break that leaks secrets leaves no evidence while one that equivocates does
+- [[Hardware-Enabled Compute Governance]] — sampling and tamper evidence as deterrents for AI chip owners, outside consensus
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

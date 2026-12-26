@@ -447,4 +447,5 @@ None of these removes trust. They name who is trusted, the cloud operator, and m
 - [[Optimistic Oracles and Challenge Windows]] — systems that only work if someone keeps watching.
 - [[Upgradeable Contracts and Admin Keys]] — who can change the list of approved code.
 - [[Synchronous Composability Across Rollups]] and [[Proving Markets and Prover Incentives]] — TEEs used as fast provers of state, a different job.
-- Planned: [[Encrypted Mempools and Threshold Decryption]] (the cryptographic alternative) and [[Hardware-Enabled Compute Governance]] (attestation used to police AI chips).
+- [[Hardware-Enabled Compute Governance]] — attestation turned on the machine's owner, to check how AI chips are used.
+- Planned: [[Encrypted Mempools and Threshold Decryption]] (the cryptographic alternative).
