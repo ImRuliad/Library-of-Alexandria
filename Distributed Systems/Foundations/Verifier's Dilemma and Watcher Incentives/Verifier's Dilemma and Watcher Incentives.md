@@ -161,7 +161,7 @@ Notice what is *not* in the formula: the cheater's own deposit, unless it feeds 
 | OP Mainnet: the first bond | 0.08 | \$218 | 9 days |
 | Arbitrum: 1% of the challenge bonds (555 + 79 ETH) | 6.34 | \$17,258 | 2 years |
 
-Bond sizes are from [ETHBEAT](https://ethbeat.org/layer2s/projects/base) (read December 26, 2026). This leaves out gas, locked capital and the cost of a proof, and later rounds of an OP Stack dispute carry larger bonds. It is meant for scale only, and the scale is clear: nobody runs these watchers for the bounty. They run them because $L$ is large, meaning that they have money on the chain or a business built on it.
+Bond sizes are from [ETHBEAT](https://ethbeat.org/layer2s/projects/base) (read December 26, 2026). This leaves out gas, locked capital and the cost of a proof, and later rounds of an OP Stack dispute carry larger bonds. It is meant for scale only, and it suggests that the bounty is not why anyone runs one. A more likely reason is a large $L$: money on the chain, or a business built on it.
 
 ### The Equilibrium Nobody Wants
 
@@ -183,9 +183,9 @@ Here $\pi$ is how often an answer is false, $\alpha$ is how often the checker ch
 - Missed when false: $10^6 / (1.001 \times 10^9) \approx 0.1\%$.
 - Theft succeeds: about $9.1 \times 10^{-10}$ per answer.
 
-That sounds negligible. Now multiply by the billion at stake. The expected loss is about 0.91 per answer, almost exactly the price of the check. In this model the system pays for a check every time, either in work or in stolen money (my reading of the formula).
+That sounds negligible. Now multiply by the billion at stake. The expected loss is about 0.91 per answer, nearly the price of a check, and the checker is paying for a check almost every time as well. In this model the dilemma roughly doubles the cost of verification: once in work, and once more in expected theft (my reading of the formula).
 
-Other models are gloomier. With small stakes and a costly search, Daji Landis finds an equilibrium where the operator is dishonest about 30% of the time ([arXiv 2312.01549](https://arxiv.org/pdf/2312.01549)). Her numbers are chosen for illustration. The robust result is that "always honest, always checked" is not an equilibrium. Zhao, Chen and Zhou prove it for a wide class of designs: if honest work always gets the answer "fine" and checking costs anything at all, no payment rule makes universal checking stable, because you can say "fine" without looking ([arXiv 2406.01794](https://arxiv.org/html/2406.01794)).
+Other models are gloomier. With small stakes and a costly search, Daji Landis finds an equilibrium where the operator is dishonest about 30% of the time ([arXiv 2312.01549](https://arxiv.org/pdf/2312.01549)). Those numbers are chosen for illustration. The robust result is that "always honest, always checked" is not an equilibrium. Zhao, Chen and Zhou prove it for a wide class of designs: if honest work always gets the answer "fine" and checking costs anything at all, no payment rule makes universal checking stable, because you can say "fine" without looking ([arXiv 2406.01794](https://arxiv.org/html/2406.01794)).
 
 ### Why More Watchers Can Mean Less Watching
 
