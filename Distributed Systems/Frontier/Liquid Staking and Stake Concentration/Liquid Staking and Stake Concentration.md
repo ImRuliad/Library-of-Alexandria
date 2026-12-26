@@ -35,7 +35,6 @@ sources:
   - https://blog.lido.fi/loe-rocklogic-gmbh-slashing-incident
   - https://blog.lido.fi/post-mortem-launchnodes-slashing-incident/
   - https://docs.lido.fi/guides/oracle-spec/accounting-oracle
-  - https://www.rocklogic.at/blog/lido-cmv2-v3-csm
   - https://www.rocklogic.at/blog/glamsterdam-mainnet-date
   - https://en.bloomingbit.io/feed/news/125538
   - https://www.bit.fan/en/news/list/ethereum-staking-institutions-eip7251-centralization-analysis-f7dd6e5c-en-keyName-8568df30
@@ -148,7 +147,7 @@ The distributed-systems version is short. A BFT protocol with weights $w_i$ tole
 
 Danny Ryan's 2022 essay *The Risks of LSD* applied these thresholds to pools. His argument was about profit as much as attack: past a threshold, operators who coordinate can earn more from MEV and timing than those who don't, so the pool that is already largest gets better returns and grows. He advised against allocating to any protocol above 25% of stake ([Ryan](https://notes.ethereum.org/@djrtwo/risks-of-lsd)).
 
-Smaller shares matter too. A 2026 paper models an attacker who bets against a pool's token and then uses [[Verifiable Delay Functions and Randomness Beacons|RANDAO bias]] and forking to lower that pool's block share. In its simulations, a party with 20% of stake cuts a 20% pool's block share by about 8.3% ([Yang et al.](https://arxiv.org/pdf/2605.01025)). Whether the token's price would then fall enough to pay for the attack rests on a statistical fit to past prices, which is the weaker half of the argument.
+Smaller shares matter too. A 2026 paper models an attacker who bets against a pool's token and then uses [[Verifiable Delay Functions and Randomness Beacons|RANDAO bias]] and forking to lower that pool's block share. In its simulations, a party with 20% of stake cuts a 20% pool's block share by about 8.3% ([Yang et al.](https://arxiv.org/pdf/2605.01025)). That assumes instant message delivery and an attacker who ignores their own losses. Whether the token's price would then fall enough to pay for the attack rests on a statistical fit to past prices, which is the weaker half of the argument.
 
 ### Share Has to Be Measured at the Right Layer
 
