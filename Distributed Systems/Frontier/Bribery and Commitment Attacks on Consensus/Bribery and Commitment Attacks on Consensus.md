@@ -451,6 +451,7 @@ The paper proves that, in its idealized model, there is an equilibrium where the
 - [[Decoupled Consensus and Heartbeat Committees]] — smaller head-vote committees.
 - [[Enshrined Proposer-Builder Separation]] — the payload committee and builder payments.
 - [[Restaking and Shared Security]] — stake as collateral for outside promises.
+- [[Subjective Slashing and Dispute Resolution#Drawn Juries|Subjective Slashing and Dispute Resolution]] — jury votes, the kind of vote P plus epsilon was first aimed at, and how appeals raise the price.
 - [[Liquid Staking and Stake Concentration]] — how large the pools in these games are.
 - [[Optimistic Oracles and Challenge Windows]] — bribing block proposers to run out a clock.
 - [[Verifiable Delay Functions and Randomness Beacons]] — the randomness PayToBias sells.

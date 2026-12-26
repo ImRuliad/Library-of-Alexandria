@@ -538,7 +538,7 @@ Both readings fit the facts. One is that a DAO defended itself against a single 
 - **"One entity" can't be proved on chain.** Compound's guardian relies on linking addresses. Splitting a position over many wallets is free, which is also why giving small holders extra weight, as quadratic voting does, invites Sybil attacks. The Voting-Bloc Entropy paper measures decentralization by grouping voters whose interests move together, and finds quadratic voting can make a DAO *more* centralized once identities can be split ([USENIX Security 2025](https://www.usenix.org/system/files/usenixsecurity25-fabrega-entropy.pdf)). See [[Proof of Personhood and Sybil-Resistant Rate Limiting]] (planned).
 - **Attack or takeover?** Buying shares to change a company's direction is ordinary business. The clean cases, such as a disguised transfer to the proposer, are easy to call. Compound's 2024 vote was public, argued over, and won. No setting in a contract can tell the two apart, which is why the hard cases end up with people.
 - **Who guards when nobody is paid to?** Several losses followed wind-downs. I found no standard way to retire a DAO safely, for example by automatically cutting its powers when participation or token value falls below a floor.
-- **Voters bear little of the cost.** Buterin suggested destroying the tokens that voted for a ruinous proposal in a fork. No large DAO that I found does this. [[Subjective Slashing and Dispute Resolution]] (planned) covers the wider problem of punishing faults that leave no proof.
+- **Voters bear little of the cost.** Buterin suggested destroying the tokens that voted for a ruinous proposal in a fork. No large DAO that I found does this. [[Subjective Slashing and Dispute Resolution]] covers the wider problem of punishing faults that leave no proof.
 - **The data is partial.** The two 48-DAO studies picked Ethereum DAOs by treasury size in May 2024, so the small, dormant ones attacked in 2026 are exactly what they miss. Settings may have changed since. Several 2026 figures here come from security vendors and news reports, not from the teams.
 
 ## ***Resources***
@@ -577,4 +577,5 @@ Both readings fit the facts. One is that a DAO defended itself against a single 
 - [[Onchain Threat Monitoring and Shared Blocklists]] and [[Transaction Simulation for Wallet Security]] — watching and previewing.
 - [[MVCC and Version Garbage Collection]] — reading at a past version, the idea behind vote snapshots.
 - [[Bribery and Commitment Attacks on Consensus]] — the same trade over blocks instead of treasuries: P + ε, bribery contracts and why slashing sets the price.
-- Planned: [[Subjective Slashing and Dispute Resolution]], [[Prediction Market Resolution]], [[Cross-Chain Bridge Security]], [[Proof of Personhood and Sybil-Resistant Rate Limiting]].
+- [[Subjective Slashing and Dispute Resolution]] — veto windows, juries and token forks for judging what no contract can prove.
+- Planned: [[Prediction Market Resolution]], [[Cross-Chain Bridge Security]], [[Proof of Personhood and Sybil-Resistant Rate Limiting]].

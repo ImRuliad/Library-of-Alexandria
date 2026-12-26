@@ -360,7 +360,7 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 
 **Research in late 2026.**
 
-- **Can slashing be dodged?** *Too Late to Slash* argues that algorithmic slashing does not deter a coalition of rational validators, because the penalty must be executed by the consensus they control: a coalition enrolls through a public contract, equivocates only if it reaches the threshold needed to also censor, censors the slashing transactions, and withdraws its stake before the evidence lands. Any gain $\varepsilon > 0$ makes this an equilibrium, and the authors see social slashing (governance, recovery forks, courts) as the remaining recourse ([Chung, Liu-Zhang, arXiv 2609.30509](https://arxiv.org/pdf/2609.30509)). This is a game-theoretic model with no measurements.
+- **Can slashing be dodged?** *Too Late to Slash* argues that algorithmic slashing does not deter a coalition of rational validators, because the penalty must be executed by the consensus they control: a coalition enrolls through a public contract, equivocates only if it reaches the threshold needed to also censor, censors the slashing transactions, and withdraws its stake before the evidence lands. Any gain $\varepsilon > 0$ makes this an equilibrium, and the authors see social slashing (governance, recovery forks, courts) as the remaining recourse, which [[Subjective Slashing and Dispute Resolution#Who Judges the Judges|Subjective Slashing and Dispute Resolution]] examines ([Chung, Liu-Zhang, arXiv 2609.30509](https://arxiv.org/pdf/2609.30509)). This is a game-theoretic model with no measurements.
 - **Liveness accountability** is moving from impossibility results (CCS 2025) to concrete protocols (Vigil, Sep 2026).
 - **Fast finality vs accountability.** One-round finality protocols with $n \ge 5f + 1$ change quorum sizes, and therefore the overlap that accountability rests on; how much stake is provably slashable under them is still open ([[One-Round BFT Finality#Trade-offs & Open Problems|One-Round BFT Finality]]).
 
@@ -431,6 +431,7 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Hybrid Fault Models]] — counting omission and commission faults separately, the same line that decides what can be proven
 - [[Succinct Light Clients]] — why a light client that checks full-set finality inherits slashable safety and one that trusts Ethereum's sync committee does not
 - [[Restaking and Shared Security]] — slashing for services beyond consensus, where many faults leave no signed evidence
+- [[Subjective Slashing and Dispute Resolution]] — what to do about faults that leave no evidence: committees, arbitrators, juries and forks
 - [[Liquid Staking and Stake Concentration]] — the cost of making stake wait: queues, discounts and runs
 - [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror

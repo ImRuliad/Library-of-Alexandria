@@ -462,6 +462,7 @@ Solana pays the including leader far more than Ethereum does: as much as the vot
 - [[Succinct Light Clients]] — the proposal to remove the sync committee and its 2 parts in 64.
 - [[Differential Testing of Consensus Clients]] — the client bugs behind most correlated outages.
 - [[Restaking and Shared Security]] — extra yield, and extra shared risk, on the same stake.
+- [[Subjective Slashing and Dispute Resolution]] — penalties that need a judge, because no formula can see the fault.
 - [[Distributed Validator Technology]] and [[Liquid Staking and Stake Concentration]] — spreading one validator across machines, and pools large enough to be one failure.
 - [[Zonal Isolation and Cell-Based Architecture]] — designing out correlated failure when you control the machines.
 - [[Reorg-Resilient Fork Choice]] — fixing wrong-target losses in the fork choice instead of the rewards.

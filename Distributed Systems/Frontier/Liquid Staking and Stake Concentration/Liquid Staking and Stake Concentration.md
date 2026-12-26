@@ -484,6 +484,7 @@ A cap works on Cosmos because the chain itself issues the liquid shares and can 
 
 - [[Proof-of-Stake Consensus]] — quorums in stake, slashing and churn, which this note stresses with concentration.
 - [[Restaking and Shared Security]] — the same stake backing more services, and liquid restaking tokens on top.
+- [[Subjective Slashing and Dispute Resolution#Two Keys: a Reporter and a Settler|Subjective Slashing and Dispute Resolution]] — how Lido penalizes operators who keep block rewards that belong to the pool.
 - [[Validator Reward Design and Anti-Correlation Penalties]] — pricing shared failure when ownership can't be seen.
 - [[Distributed Validator Technology]] (planned) — one validator across several operators.
 - [[Inactivity Leak Attacks and Partition Safety]] — what follows when more than a third stops voting.
