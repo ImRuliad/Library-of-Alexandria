@@ -6,7 +6,7 @@ tags:
   - sat
   - cdcl
   - decision-procedures
-status: draft
+status: complete
 sources:
   - https://www.cs.princeton.edu/~zkincaid/courses/fall18/readings/SATHandbook-CDCL.pdf
   - https://homepages.uc.edu/~martinj/Papers/History%20of%20Satisfiability%20-%20H%20of%20S%20(web%20version).pdf
@@ -90,7 +90,7 @@ updated: 2026-12-25
 - **Three ideas from 1996 to 2001 carry it:** learn a clause from every conflict (GRASP), look at only two literals per clause, and branch on variables from recent conflicts (both Chaff).
 - **Two later ones made it robust:** throw most learned clauses away, but keep the right ones, and keep simplifying the formula while searching.
 - **It has a hard limit.** Plain CDCL can only find resolution proofs. Where every such proof is huge, as for the pigeonhole principle, no tuning helps.
-- **As of December 2026**, the best solvers are variants of Kissat and CaDiCaL. The 2026 competition was won by putting a symmetry breaker in front of Kissat, and the long-standing measure for which clauses to keep is being replaced by plain clause length.
+- **As of December 2026**, the best solvers are variants of Kissat and CaDiCaL. The 2026 competition was won by putting a symmetry breaker in front of Kissat, and the long-standing measure for which clauses to keep is starting to give way to plain clause length.
 
 ---
 
@@ -121,7 +121,7 @@ This is what two searches do with the question. They are the same small program,
 | 16 | $4.3 \cdot 10^{9}$ | stopped after 20 s | 536 |
 | 64 | $3.4 \cdot 10^{38}$ | stopped after 20 s | 2,374 (0.03 s) |
 
-*Backtracking alone is brute force here: one conflict per input, to the digit. Learning turns exponential growth into 30 to 60 conflicts per bit.* The reason is that the work at one bit doesn't depend on how the carry into it came about. A learned clause states that fact once. Backtracking rediscovers it for every combination of the lower bits.
+*Backtracking alone is brute force here: one conflict per input, to the digit. Learning turns exponential growth into 30 to 40 conflicts per bit from 10 bits up.* The reason is that the work at one bit doesn't depend on how the carry into it came about. A learned clause states that fact once. Backtracking rediscovers it for every combination of the lower bits.
 
 Numbers marked "for this note" come from this solver, about 100 lines of C++. Its answers were compared with exhaustive search on 3,000 random formulas in six configurations, with no mismatch. It is a teaching tool: none of its numbers is output from a production solver.
 
@@ -348,7 +348,7 @@ $$
 - **Target phases** remember the longest conflict-free assignment found so far and steer towards it.
 - **Rephasing** resets the saved values from time to time: to the original, the inverse, random ones, the best seen, or the result of a short local search.
 
-These mostly help on satisfiable problems. Adding local search in this way took Glucose from 170 to 224 solved problems on the 2020 competition set, and typically cost two or three unsatisfiable ones ([Cai, Zhang, Fleury, Biere, 2022](https://cca.informatik.uni-freiburg.de/papers/CaiZhangFleuryBiere-JAIR22.pdf)).
+These mostly help on satisfiable problems. Adding local search in this way took Glucose from 77 to 126 solved *sat* problems on the 2020 competition set, and from 93 to 98 *unsat* ones ([Cai, Zhang, Fleury, Biere, 2022](https://cca.informatik.uni-freiburg.de/papers/CaiZhangFleuryBiere-JAIR22.pdf)).
 
 ### Restarts and the Two Modes
 
@@ -364,7 +364,7 @@ How often to restart depends on the answer, which you don't know yet:
 |---|---|---|
 | Restarts | Very often, when recent clauses look worse than average | Rarely, on a fixed growing schedule |
 | Variable choice | VMTF, reacts fast | VSIDS with small bumps |
-| Mostly good for | *unsat*: many short clauses | *sat*: settling into one assignment |
+| Tends to suit | *unsat*: many short clauses | *sat*: settling into one assignment |
 
 Kissat and CaDiCaL switch between the two in phases of growing length. "The idea of stable mode is to change less overall" ([same paper](https://cca.informatik.uni-freiburg.de/papers/CaiZhangFleuryBiere-JAIR22.pdf)).
 
@@ -383,7 +383,7 @@ Kissat and CaDiCaL switch between the two in phases of growing length. "The idea
 
 Keeping low-LBD clauses and halving the rest at intervals solved 176 of 234 industrial problems, where MiniSat solved about 140.
 
-**Tiers.** Kissat keeps tier-1 clauses for good, gives tier 2 a second chance if they were used lately, and lets tier 3 go. The limits were LBD 2 and 6. Since 2024 it sets them from its own statistics: the LBD below which 50% and 90% of clause uses fall ([Kissat 2024](https://cca.informatik.uni-freiburg.de/papers/BiereFallerFazekasFleuryFroleyksPollitt-SAT-Competition-2024-solvers.pdf)).
+**Tiers.** Kissat keeps tier-1 clauses for good, gives tier-2 clauses a second chance before they go, and takes the rest first. The limits were LBD 2 and 6. Since 2024 it sets them from its own statistics: the LBD below which 50% and 90% of clause uses fall ([Kissat 2024](https://cca.informatik.uni-freiburg.de/papers/BiereFallerFazekasFleuryFroleyksPollitt-SAT-Competition-2024-solvers.pdf)).
 
 **Is LBD needed at all?** The second row of the table already hinted at the answer. In 2025 a group around Kissat tested it on 400 problems ([Learn to Unlearn](https://cca.informatik.uni-freiburg.de/papers/GstreinPollittSchidlerFleuryBiere-SAT25.pdf)):
 
@@ -420,7 +420,7 @@ The last column is my own comparison, meant as a memory aid.
 
 **BVA** goes the other way and adds variables. If each of two literals appears in front of the same four partial clauses, that is $2 \cdot 4 = 8$ clauses. One new variable does it in $2 + 4 = 6$. A version of it that picks names by structure won the 2023 competition's main track, in front of CaDiCaL ([SBVA](https://arxiv.org/pdf/2307.01904)). It also takes the solver beyond plain resolution.
 
-**Congruence closure** restores what the translation to clauses destroyed. Two identical circuits compared with each other are trivial for a compiler and were very hard for SAT. With it, Kissat solved all 341 such problems from the 2012 hardware model checking set, and one hard miter went from 2,270 seconds to 1.8 ([SAT 2024](https://cca.informatik.uni-freiburg.de/papers/BiereFazekasFleuryFroleyks-SAT24.pdf)). [[E-Graphs and Equality Saturation]] use the same closure.
+**Congruence closure** restores what the translation to clauses destroyed. Two identical circuits compared with each other are trivial for a compiler and were very hard for SAT. It shows on the large ones: on 341 such pairs from the 2012 hardware model checking set Kissat went from 338 solved to all 341, and one hard comparison of an optimized circuit with its original went from 2,270 seconds to 1.8 ([SAT 2024](https://cca.informatik.uni-freiburg.de/papers/BiereFazekasFleuryFroleyks-SAT24.pdf)). [[E-Graphs and Equality Saturation]] use the same closure.
 
 **Vivification** helps by a little on average and a lot on some families. Switching it off cost Kissat 9 of 297 problems from 2023 and 5 of 325 from 2024, and 38 of 750 factoring problems ([2025](https://cca.informatik.uni-freiburg.de/papers/PollittFleuryBiereSakallahHeuleChenFisseha-POS25.pdf)).
 
@@ -462,7 +462,7 @@ For a long time each SMT solver kept its own modified copy of an old SAT solver,
 
 The explanation is requested only when conflict analysis needs it, which saves building clauses nobody looks at. With this interface cvc5 replaced its MiniSat-based engine by CaDiCaL and solved 1,080 more of its benchmarks (340,878 against 339,798). The gain was not uniform: on one family of nonlinear problems it lost ground.
 
-**CDCL without a SAT solver.** The idea travels well. Dart's package manager resolves versions with PubGrub, which is "based on the Conflict-Driven Clause Learning algorithm": a version clash is a conflict, and the learned clause becomes the error message explaining it ([docs](https://dart.googlesource.com/pub.git/+/764500b8/doc/solver.md)). Clang goes the other way. Its [[Dataflow Analysis|dataflow framework]] has a built-in solver with watched literals but no learning. On a conflict it flips the last guess, and it gives up after a set number of steps ([source](https://clang.llvm.org/doxygen/WatchedLiteralsSolver_8cpp_source.html)). For the small path conditions of one function that is a sensible trade. The first table in this note shows what it would cost on larger ones.
+**CDCL without a SAT solver.** The idea travels well. Dart's package manager resolves versions with PubGrub, which is "based on the Conflict-Driven Clause Learning algorithm": a version clash is a conflict, and the chain of derived clauses is turned into the error message that explains it ([docs](https://dart.googlesource.com/pub.git/+/764500b8/doc/solver.md)). Clang goes the other way. Its [[Dataflow Analysis|dataflow framework]] has a built-in solver with watched literals but no learning. On a conflict it flips the last guess, and it gives up after a set number of steps ([source](https://clang.llvm.org/doxygen/WatchedLiteralsSolver_8cpp_source.html)). For the small path conditions of one function that is a sensible trade. The first table in this note shows what it would cost on larger ones.
 
 ---
 
@@ -506,7 +506,7 @@ They add a useful distinction. Learning and watched literals helped consistently
 | 6 | 2,731 | 2,335 |
 | 7 | 10,923 | 9,710 |
 
-Learning saves about a tenth, where for the adder it turned $2^{24}$ into 347. Each conflict yields a clause that is too specific to be used again. [[Bit-Vector Solving and Bit-Blasting#Why Multipliers Are Hard for SAT|Bit-Vector Solving]] follows this up.
+Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each conflict yields a clause that is too specific to be used again. [[Bit-Vector Solving and Bit-Blasting#Why Multipliers Are Hard for SAT|Bit-Vector Solving]] follows this up.
 
 **Real problems.** SAT is NP-complete, yet industrial formulas with millions of variables get solved. The usual answer is "structure", but no measure of structure explains it. Small backdoors, low treewidth, community structure and the ratio of clauses to variables each fail on data or in theory. In the words of one study, "no parameter proposed to date has been shown to be both strongly correlative and rigorous". Its own candidate, communities within communities, predicts running time fairly well (adjusted $R^2$ about 0.85), less so for cryptography ([Li et al.](https://www.cs.mun.ca/~nfleming/papers/HCS.pdf)).
 
@@ -523,14 +523,14 @@ Learning saves about a tenth, where for the adder it turned $2^{24}$ into 347. E
 | Rank | Solver | Solved | Idea |
 |---|---|---|---|
 | 1 | satsuma-iter+kissat | 276 | Break symmetries in a loop, then Kissat |
-| 2 | Kissat-MAB-HyPre | 255 | Kissat with a learned choice between heuristics |
-| 3 | EDA-Kissat-v2 | 240 | New rules for keeping clauses, tuned for circuits |
+| 2 | Kissat-MAB-HyPre | 255 | Kissat picking between heuristics at run time (MAB: multi-armed bandit) |
+| 3 | EDA-Kissat-v2 | 240 | Keeps clauses by recent use and length; classifiers pick the settings |
 
 - **Symmetry was the difference.** On unsatisfiable problems the winner solved 149, the next one 121. Its preprocessor finds symmetries, adds only one- and two-literal clauses, simplifies, and repeats. It also writes proofs in the SR format covered in [[Clausal Proof Checking for SAT]]. All results depend on that year's selection of problems, so read this as "this set had symmetric problems", not "symmetry matters most".
 - **CaDiCaL 3.0** took over Kissat's recent passes: congruence closure, equivalence sweeping and BVA. On the 400 problems of 2025 it solved 326, against 307 for version 2.0 and 334 for the 2024 Kissat. When the proof has to be checked as well it leads: 166 certified *unsat* answers against 146, because its proofs need no expensive conversion ([SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf)). Version 3.1.1 came out on [December 16](https://zenodo.org/records/25298565).
 - **LBD is losing its place.** The Kissat version sent to the 2026 competition uses clause size "as main metric", where "before it was LBD" ([proceedings](https://repositum.tuwien.at/bitstream/20.500.12708/232006/2/Fazekas-2026-Proceedings%20of%20SAT%20Competition%202026%20%20Solver%20and%20Benchmark%20De...-vor.pdf)). Independently, Cai and colleagues found that on multiplier circuits LBD "has nearly degraded into a simple clause length measure". They replaced it by counting recent uses and then sorting by length. Kissat went from 56 to 60 of 60 circuit problems and about 40% less penalized time, and from 297 to 301 on the 2022 competition set ([2026](https://arxiv.org/pdf/2602.20829)).
 - **Tuning by language models.** AE-Kissat-MAB, with heuristics evolved by a language model, won the main track in 2025 with 327 of 400 ([IJCAI 2026](https://ijcai.org/proceedings/2026/257), [2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)). In 2026 such solvers got categories of their own. One of them, Lymphosat, solved the most satisfiable problems (146) with over 100 generated solvers for specific problem families. The organizers ask openly whether that measures generalization or recognition. NVIDIA's SATLUTION reports 347 problems on the 2025 set against 334 for that year's winner. Those are the authors' own runs, not a competition result ([arXiv](https://arxiv.org/pdf/2509.07367v1)).
-- **Beyond resolution, carefully.** Factoring gates out of *learned* clauses, not only original ones, gave CaDiCaL some extended-resolution power at "little-to-no overhead" ([SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.28/LIPIcs.SAT.2026.28.pdf)). The best results are on formulas full of XORs.
+- **Beyond resolution, carefully.** Factoring gates out of *learned* clauses, not only original ones, gave CaDiCaL some extended-resolution power at "little-to-no overhead" ([SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.28/LIPIcs.SAT.2026.28.pdf)). The best results are on formulas full of XORs. The authors plan it for the next release.
 - **A verified solver exists.** IsaSAT is proved correct in Isabelle down to LLVM IR. In 2023 it solved 166 of the 2022 competition problems, four times its first version, with "still a large gap" to Kissat ([CADE 2023](https://cca.informatik.uni-freiburg.de/papers/FleuryLammich-CADE29-2023.pdf)). Checking the proofs of a fast unverified solver remains the common route.
 
 ---
