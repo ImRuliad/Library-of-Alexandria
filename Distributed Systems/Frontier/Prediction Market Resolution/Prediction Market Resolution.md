@@ -306,7 +306,7 @@ sequenceDiagram
 Three details matter:
 
 - **The first dispute is still judged.** The adapter drops that request and stops waiting for it, but UMA must settle the two bonds. "A first dispute does not decide the market" ([Inside the Odds](https://insidetheoddsx.substack.com/p/who-decides-a-disputed-polymarket)). About 90% of all settled disputes are first disputes ([uma-disputes-live](https://github.com/x-pertknight/uma-disputes-live)), so most of the voters' work never touched a market.
-- **"Too early" loops.** If the second vote says too early, the adapter asks again. A study of 185,550 questions found 75 with two or more resets, and one with four ([arXiv 2609.15368](https://arxiv.org/pdf/2609.15368v1)).
+- **"Too early" loops.** If the vote on a second dispute says too early, the adapter asks again. A study of 185,550 questions found 75 with two or more resets, and one with four ([arXiv 2609.15368](https://arxiv.org/pdf/2609.15368v1)).
 - **It can get stuck.** An answer needs over 65% of *all* staked UMA, so tokens that don't vote count against everybody. After four failed rounds, about ten days, the vote is deleted. Then only Polymarket's admin can move the market, by pausing it and setting the payout by hand an hour later.
 
 **How long it takes.** An undisputed answer can be settled after 2 hours. On the managed oracle only approved resolvers may press that button ([audit](https://www.openzeppelin.com/news/uma-and-across-incremental-audit)). A disputed request took a median of 73 to 85 hours to settle in most months, and 9 in 10 finished within about 99 hours ([uma-disputes-live](https://github.com/x-pertknight/uma-disputes-live)). Polymarket's docs give 4 to 6 days for a market that goes to a vote ([docs](https://docs.polymarket.com/concepts/resolution)).
@@ -434,7 +434,7 @@ stateDiagram-v2
 The timer, `settlement_timer_seconds`, is a challenge window like UMA's. The difference is who hears the challenge:
 
 - **Review happens inside.** Before settlement, Kalshi may start a review "at its sole discretion". The Outcome Review Committee has three standing members, two of them public directors, and decides within 24 hours ([Federal Register](https://public-inspection.federalregister.gov/2026-19409.pdf), [OddsShopper](https://www.oddsshopper.com/articles/prediction-markets/kalshi-settlement-review-window)). A trader's own request to settle counts as a suggestion ([DeFi Rate](https://defirate.com/prediction-markets/how-contracts-settle/)).
-- **There is a third outcome.** If a result can't be determined, Kalshi may pay everyone at the last fair price. On-chain markets have only 50/50 for that.
+- **There is a third outcome.** If a result can't be determined, Kalshi may pay both sides at the last traded price. On-chain markets have only 50/50 for that.
 - **Late corrections don't count.** "Revisions to the Underlying made after Expiration will not be accounted for" ([contract terms](https://www.cftc.gov/filings/orgrules/rules0519263722.pdf)). That is a watermark with no allowed lateness, stated openly.
 
 Polymarket's separate US exchange also settles centrally, through its own clearing house and without UMA ([DeFi Rate](https://defirate.com/prediction-markets/how-contracts-settle/)).
@@ -496,7 +496,7 @@ Better rules at the start help more. Across 529,408 markets, 0.31% were disputed
 | | Who answers | Who can object | Who decides then | Last resort | Can a paid result change? |
 |---|---|---|---|---|---|
 | **Polymarket, original contracts** | Listed proposers | Anyone with a bond | UMA token holders | Polymarket's admin | No |
-| **Polymarket V2** | The market's chosen reporters | Its chosen disputers | Its chosen arbitrator | An admin, at any stage | Not covered in the docs I read |
+| **Polymarket V2** | The market's chosen reporters | Its chosen disputers | Its chosen arbitrator | An admin, until the result is final | The docs imply not |
 | **Kalshi** | The exchange, from a named source | The API has a disputed state; traders can only suggest | A three-person committee | The exchange; then courts or the regulator | Yes, it has been |
 | **[[Subjective Slashing and Dispute Resolution#Forking the Token\|Augur]]** | Anyone who stakes | Anyone with a larger bond | Growing bonds, then a fork | The fork | No |
 
