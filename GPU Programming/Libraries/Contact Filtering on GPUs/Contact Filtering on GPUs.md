@@ -323,7 +323,7 @@ These are counts of work, not GPU times. The model ignores the node's extra byte
 | **Group rule** | Filter group: equal means no pair | `contype` / `conaffinity`, build time | Signed groups | Contact table, per element pair |
 | **Exceptions** | Filter shader, joints, articulation flags | `<exclude>`, `<pair>` | Sorted pair list | Row with `enable=False` |
 | **Where** | Sweep kernel, then host | Model build; table lookup in the sweep | Broad-phase kernel | Tree nodes, then leaf |
-| **Can change while running** | Shader data, with a reset | New model | New model | No, fixed at start |
+| **Can change while running** | Shape filter data; killed pairs need a reset | No documented way; pair table by hand | Groups in sweep and tree modes; excluded pairs need a new model | No documented way |
 
 **PhysX.** The GPU kernel compares filter groups and environment ids before the boxes ([broadphase.cu](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/gpubroadphase/src/CUDA/broadphase.cu)). Static shapes share group 0, and each dynamic rigid body gets its own number, so one integer covers both "static against static" and "same body" ([BpFiltering.h](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/lowlevelaabb/include/BpFiltering.h)). New pairs then go to the host, which checks kinematic pairs, joints and articulation links before it calls the filter shader ("reasonably fast and flexible") and, only if the shader asks, the user's callback ([ScFiltering.cpp](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/simulationcontroller/src/ScFiltering.cpp)). This runs only when boxes start to overlap, not every step, which is what makes host code affordable. For a ragdoll or robot that never touches itself, the guide advises an aggregate with self-collision off: "much more efficient than using the scene filtering mechanism, as it bypasses all internal filtering logic" ([docs](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/RigidBodyCollision.html)).
 
@@ -351,7 +351,9 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 - **PhysX** has world filtering on the GPU and user filtering on the CPU. Environment ids are "not available for CPU broadphases" and "cannot change while the actor is in the scene" ([PxActor, 5.5.1](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/_api_build/classPxActor.html)).
 - **Ray-tracing cores** offer 8 mask bits per instance, tested against the ray's mask. They cannot act as a counter for 256 groups. Rejecting single triangles needs an any-hit program, which interrupts hardware traversal for each triangle hit. A separate structure per group is the fastest option ([NVIDIA forum](https://forums.developer.nvidia.com/t/is-it-possible-to-choose-some-triangles-in-a-bvh-to-test-the-intesection-while-ignore-other-triangles/236565); [[Ray-Tracing-Core Collision Detection]]).
 
-**Not confirmed here.** Newton issues 5415 and 5530 and pull requests 5531 and 5840, about filters lost in the mask fallback, hit a fetch limit and are unread. The release that first shipped Newton's same-body test was not found. Several source files were read as cached copies from September to November 2026, so details may have moved since.
+**The mask fallback has bug reports.** Three Newton issue titles name the cases: filter pairs between static shapes and bodies are dropped when the mask compiler falls back to coloring ([5326](https://github.com/newton-physics/newton/issues/5326)), USD collision groups expand into so many shape pairs that larger models lose their filtering ([5415](https://github.com/newton-physics/newton/issues/5415)), and shapes in different positive groups may collide ([5530](https://github.com/newton-physics/newton/issues/5530)). All three concern MuJoCo's own contacts.
+
+**Not confirmed here.** Only the titles of those three issues were read, from search results on Dec 26, 2026. Their pages, their current state and pull requests 5531 and 5840 hit a fetch limit in two runs. The release that first shipped Newton's same-body test was not found. Several source files were read as cached copies from September to November 2026, so details may have moved since.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -378,7 +380,7 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 **Open problems.**
 
 - **No timings.** This note found no published GPU measurement of filter placement in any of the four engines. The counts above are a first guess.
-- **Filters that change.** Picking up an object often means switching off contact between hand and object. Tables fixed at start-up and ids baked into nodes make that a rebuild or a refit.
+- **Filters that change.** Picking up an object often means switching off contact between hand and object. Switching it on again is the harder half, because stale nodes and pair lists hide the pair ([[Changing Contact Filters While a Simulation Runs]]).
 - **Different rules per world.** MuJoCo Warp's pair list belongs to the model. Newton's MuJoCo solver raises an error when worlds disagree on groups or exclusions and native contacts are used ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)). Randomizing geometry in training pushes against this.
 - **Hiding real problems.** A filter that removes a jittering contact also removes the evidence that two parts overlap. Filtered pairs deserve an occasional check with filters off.
 - **Mask compilation.** Whether a cheap exact method exists for typical robot graphs above 33 shapes is open. The chain example suggests that real robots need far fewer than 32 bits.
@@ -400,6 +402,7 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 ---
 *Filtering touches every broad phase, so these notes cover the machinery that the rules plug into.*
 
+- [[Changing Contact Filters While a Simulation Runs]] — What breaks when a rule changes, and how to repair it.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Using the contact table to decide who searches.
 - [[Sweep and Prune Broad Phases on GPUs]] — The sweeps that produce the candidates filtered here.
 - [[Per-World Sweep Directions for Batched Simulators]] — Batched worlds in a sweep.
