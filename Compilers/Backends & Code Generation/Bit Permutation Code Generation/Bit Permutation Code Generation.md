@@ -40,6 +40,7 @@ sources:
   - https://discourse.llvm.org/t/llvm-weekly-651-june-22nd-2026/91126
   - https://lists.llvm.org/pipermail/all-commits/Week-of-Mon-20260907/332363.html
   - https://phoronix.com/news/LLVM-Improve-AMD-PDEP-PEXT
+  - https://github.com/llvm/llvm-project/pull/227292
   - https://github.com/llvm/llvm-project/pull/255243
   - https://github.com/llvm/llvm-project/issues/204945
   - https://github.com/llvm/llvm-project/issues/241262
@@ -327,12 +328,15 @@ On x86 these are `PEXT` and `PDEP` (from the BMI2 extension). Without them, ther
 2. Write the distances in binary. In round $k$, move the bits whose distance has bit $k$ set, by $2^k$ places.
 3. The catch is computing the distances. "Is the number of zeros below me odd?" is a running XOR over the inverted mask. That takes six shift-and-XOR steps, or one [[CRC and GF(2) Code Generation#Multiplying without Carries|carry-less multiply]] by all ones.
 
-Zach Wegner's [zp7](https://github.com/zwegner/zp7) library uses the carry-less multiply (I read the code in the [copy that Apache Kudu ships](https://apache.googlesource.com/kudu/+/refs/tags/1.16.0-RC1/src/kudu/common/zp7.cc)). **If the mask is known in advance**, the six move masks can be computed once, and each use is six rounds of plain shifts and masks.
+Zach Wegner's [zp7](https://github.com/zwegner/zp7) library uses the carry-less multiply (I read the code in the [copy that Apache Kudu ships](https://apache.googlesource.com/kudu/+/refs/tags/1.16.0-RC1/src/kudu/common/zp7.cc)). **A shorter chain.** After round $k$, every distance still to go is a multiple of $2^{k+1}$. So the next running XOR can take bigger strides and needs one step fewer each time: 6 + 5 + 4 + 3 + 2 + 1 = 21 steps instead of 36. Rust's core library does it this way, and [an open LLVM patch](https://github.com/llvm/llvm-project/pull/227292) wants to make it the default where no compress instruction exists.
+
+**If the mask is known in advance**, the six move masks can be computed once, and each use is six rounds of plain shifts and masks.
 
 | 64-bit compress, mask with 32 bits set | Cycles per word, independent words | Cycles, each waiting for the last |
 |---|---|---|
 | Loop over the mask bits | 66 | 91 |
 | Six rounds, running XOR by shifts | 54 | 56 |
+| Six rounds, shorter XOR chains | 40 | 42 |
 | Six rounds, carry-less multiply | 26 | 27 |
 | Six rounds, masks prepared beforehand | 12 | 22 |
 | `PEXT` | 1.0 | 4.0 |
@@ -567,7 +571,7 @@ The cost has to come from [[CPU Microbenchmarking and Instruction Tables|measure
 | Who | State |
 |---|---|
 | **LLVM IR** | [`llvm.pext` and `llvm.pdep`](https://discourse.llvm.org/t/llvm-weekly-651-june-22nd-2026/91126) since June 2026, for all targets. Clang's x86 intrinsics [now go through them](https://lists.llvm.org/pipermail/all-commits/Week-of-Mon-20260907/332363.html) (September) |
-| **LLVM, still open** | Support in the newer instruction selector, needed by [SPIR-V](https://github.com/llvm/llvm-project/pull/255243) (opened December 22). Obvious cleanups such as [masking twice with the same mask](https://github.com/llvm/llvm-project/issues/204945) (open in a copy from September 27) |
+| **LLVM, still open** | A [faster fallback](https://github.com/llvm/llvm-project/pull/227292) for CPUs without the instructions (opened September 29, last updated December 20): its author reports 11.3 → 6.1 ns for compress on Zen 5 with the native instruction left unused. Support in the newer instruction selector, needed by [SPIR-V](https://github.com/llvm/llvm-project/pull/255243) (opened December 22). Obvious cleanups such as [masking twice with the same mask](https://github.com/llvm/llvm-project/issues/204945) (open in a copy from September 27) |
 | **Clang** | A bug opened in November: the generic `__builtin_bswapg` and `__builtin_bitreverseg` [evaluate their argument twice](https://github.com/llvm/llvm-project/issues/241262), so `x++` counts double. A fix is proposed |
 | **GCC 17** (in development) | [`__builtin_bitreverse8/16/32/64`](https://gcc.gnu.org/pipermail/gcc-cvs/2026-May/453959.html) since May 15. Without a suitable instruction it becomes a byte swap and three swap steps |
 | **GCC, proposed** | A [six-patch series](https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg419161.html) of September 22 changes the byte-swap pass to track bits, adds rotated and masked variants, and recognizes bit reversal. Richard Biener [queued it for review](https://gcc.gnu.org/pipermail/gcc-patches/2026-October/733162.html). The author [asked again](https://gcc.gnu.org/pipermail/gcc-patches/2026-October/736861.html) on October 29. I found no sign that it has landed |
@@ -630,7 +634,7 @@ The cost has to come from [[CPU Microbenchmarking and Instruction Tables|measure
 **Compilers**
 
 - GCC: [the byte-swap pass](https://gnu.googlesource.com/gcc/+/refs/heads/master/gcc/gimple-ssa-store-merging.cc), [its first version](https://gcc.gnu.org/legacy-ml/gcc-patches/2009-06/msg00973.html), [the built-in](https://gcc.gnu.org/pipermail/gcc-cvs/2026-May/453959.html) and [a better expansion](https://gcc.gnu.org/pipermail/gcc-patches/2026-August/726901.html), [the proposed bit-level pass](https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg419161.html).
-- LLVM: [bit-level matching](https://reviews.llvm.org/D15118?id=41523), [bit reversal in the main simplifier](https://reviews.llvm.org/D90170), [PowerPC's bit permutation selector](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20141215/248964.html).
+- LLVM: [bit-level matching](https://reviews.llvm.org/D15118?id=41523), [bit reversal in the main simplifier](https://reviews.llvm.org/D90170), [PowerPC's bit permutation selector](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20141215/248964.html), [the faster compress and expand fallback](https://github.com/llvm/llvm-project/pull/227292) (open).
 
 **Languages**
 
