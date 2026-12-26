@@ -41,6 +41,7 @@ sources:
   - https://arxiv.org/pdf/2611.04447
   - https://os.itec.kit.edu/65_4068.php
   - https://docs.pytorch.org/docs/main/notes/randomness.html
+  - https://arxiv.org/pdf/2111.00699
 created: 2026-11-26
 updated: 2026-12-26
 ---
@@ -328,7 +329,7 @@ $$
 \frac{R_{\text{shared}}}{R_{\text{global}}} = \frac{32 \times N_{\text{SM}}}{R_{\text{global}}} = \frac{32 \times 148}{512} = \frac{4{,}736}{512} \approx 9.3
 $$
 
-In plain words: if each block first combines its updates in shared memory (a histogram in shared memory, say) and only then pushes one atomic per bin to global memory, the hot part of the work runs on hardware with about 9x the atomic throughput, spread over 148 independent units instead of the L2.
+In plain words: if each block first combines its updates in shared memory (a histogram in shared memory, say) and only then pushes one atomic per bin to global memory, the hot part of the work runs on hardware with about 9x the atomic throughput, spread over 148 independent units instead of the L2. FP32 sums may not see this gain: on V100, float adds in shared memory are a compare-and-swap loop, and one simulation code ran 3 to 5 times faster with global atomics instead ([Material Point Method study](https://arxiv.org/pdf/2111.00699)).
 
 Contention is the second limit. When many threads hand one cache line back and forth (a lock, or a counter where each thread needs the old value), each hand-off costs about one atomic round trip $t$, so
 
@@ -340,7 +341,7 @@ With B200's measured 90-100 ns, $1 / 100\ \text{ns} = 10$ million hand-offs per 
 
 ### Floating-Point Atomics
 
-`atomicAdd` works on `float`, `double`, `__half`, `__half2`, BF16 (CC 8.x+), and on `float2` / `float4` in global memory on CC 9.x+, where "the entire vector is not guaranteed to be atomic as a single access" ([C++ language extensions](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html)). Float addition is not associative, and atomics land in whatever order threads arrive, so the last bits change from run to run. PyTorch's deterministic mode raises an error for such kernels: "running the nondeterministic CUDA implementation of torch.Tensor.index_add_() will throw an error", and its fused attention backward passes use "non-deterministic atomic operations by default" ([PyTorch reproducibility notes](https://docs.pytorch.org/docs/main/notes/randomness.html)). The last-block pattern, two-kernel reductions or CCCL's determinism levels are the alternatives ([[Parallel Reduction and Scan#Determinism Became a Feature|Determinism Became a Feature]]).
+`atomicAdd` works on `float`, `double`, `__half`, `__half2`, BF16 (CC 8.x+), and on `float2` / `float4` in global memory on CC 9.x+, where "the entire vector is not guaranteed to be atomic as a single access" ([C++ language extensions](https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/cpp-language-extensions.html); layouts, traps and measured gains in [[Vector Atomics and Multi-Float Reductions]]). Float addition is not associative, and atomics land in whatever order threads arrive, so the last bits change from run to run. PyTorch's deterministic mode raises an error for such kernels: "running the nondeterministic CUDA implementation of torch.Tensor.index_add_() will throw an error", and its fused attention backward passes use "non-deterministic atomic operations by default" ([PyTorch reproducibility notes](https://docs.pytorch.org/docs/main/notes/randomness.html)). The last-block pattern, two-kernel reductions or CCCL's determinism levels are the alternatives ([[Parallel Reduction and Scan#Determinism Became a Feature|Determinism Became a Feature]]).
 
 ### System-Scope Atomics
 
@@ -459,4 +460,5 @@ Open problems:
 - [[GPU-Initiated Communication with NVSHMEM]] — fence, quiet and put-with-signal: the memory model extended across GPUs.
 - [[Compute Fabric Transport and Logical Endpoints]] — The fabric proxy and the generic-fabric fences for NVLink transfers.
 - [[Group-By Aggregation Kernels on GPUs]] — Contention, warp aggregation and CAS loops in by-key aggregation.
+- [[Vector Atomics and Multi-Float Reductions]] — Adding two to eight floats with one atomic, and what stays atomic.
 - [[Contact Matrix Assembly on GPUs]] — Atomic block adds and slot claiming when many contacts write one matrix.

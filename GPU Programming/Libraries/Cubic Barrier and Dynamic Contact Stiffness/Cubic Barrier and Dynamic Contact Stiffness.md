@@ -349,3 +349,4 @@ The key row is the second. The dynamic stiffness bounds the curvature *for a giv
 - [[CUDA Memory Model and Atomics]] — Atomic adds into the cached contact matrix.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Another way to get accuracy from FP32 solves.
 - [[Contact Matrix Assembly on GPUs]] — How that matrix is built, and why it took 91% of one benchmark.
+- [[Vector Atomics and Multi-Float Reductions]] — How the contact block adds could drop from nine atomics to three.

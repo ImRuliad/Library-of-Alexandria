@@ -20,7 +20,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://arxiv.org/html/2512.02189v3
 created: 2026-11-26
-updated: 2026-11-26
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -273,3 +273,4 @@ Open problems:
 - [[Profiling with Nsight Compute and Nsight Systems]] — Sectors per request and the memory workload analysis.
 - [[CUTLASS and CuTe]] — Layouts that make coalescing a property of the type.
 - [[Triton]] — Block-level loads that the compiler coalesces.
+- [[Vector Atomics and Multi-Float Reductions]] — Why a wide add saves requests for scattered blocks but not for contiguous rows.

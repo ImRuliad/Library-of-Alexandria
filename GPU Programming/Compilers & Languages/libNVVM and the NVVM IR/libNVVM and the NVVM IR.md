@@ -34,7 +34,7 @@ sources:
   - https://developer.nvidia.com/blog/introducing-cuda-rust-two-tracks-for-writing-gpu-kernels/
   - https://github.com/NVIDIA/cuda-samples/blob/master/Samples/7_libNVVM/README.md
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -395,3 +395,4 @@ Open problems:
 - [[Linking and LTO]] — Link-time optimization, which `-gen-lto` and nvJitLink bring to GPUs.
 - [[JIT Compilation]] — The CPU-side theory behind runtime compilers built on libNVVM.
 - [[Floating-Point Semantics]] — What `-ftz`, `-prec-div`, `-prec-sqrt` and `-fma` change.
+- [[Vector Atomics and Multi-Float Reductions]] — LLVM's new elementwise atomics, and a default that turns FP32 adds into loops.

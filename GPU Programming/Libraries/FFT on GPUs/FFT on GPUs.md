@@ -34,7 +34,7 @@ sources:
   - https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/tr-2008-62.pdf
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -431,3 +431,4 @@ FlashFFTConv also adds two sparse variants: **partial convolutions** (zero the t
 - [[Runtime Compilation Toolchain - NVRTC, nvJitLink and Kernel Caches]] — NVRTC and nvJitLink, the runtime tools behind cuFFT's LTO callbacks.
 - [[GPU-Initiated Communication with NVSHMEM]] — NVSHMEM, one of cuFFTMp's communication backends.
 - [[Fast Kernel Methods on Lattices and Digital Nets]] — FFTs that diagonalize circulant kernel matrices on lattice points.
+- [[Vector Atomics and Multi-Float Reductions]] — Adding complex values in one atomic when gridding data before a transform.

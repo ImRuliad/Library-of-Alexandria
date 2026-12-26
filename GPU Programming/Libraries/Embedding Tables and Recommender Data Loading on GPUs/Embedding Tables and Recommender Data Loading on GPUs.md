@@ -39,7 +39,7 @@ sources:
   - https://mlcommons.org/2026/11/mlperf-training-v6-1-insights/
   - https://pytorch.org/torchrec/torchrec.distributed.planner.html
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -434,3 +434,4 @@ Open problems:
 - [[KV Cache]] — Generative recommenders bring transformer KV caches into ranking.
 - [[Partitioning]] — The distributed-systems view of how to split tables.
 - [[Read-Only Data Cache and Load Cache Hints]] — `const __restrict__` table reads and keeping hot rows in L2.
+- [[Vector Atomics and Multi-Float Reductions]] — Paired half-precision adds for scattering gradient rows, with measured gains.

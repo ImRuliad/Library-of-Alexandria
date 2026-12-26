@@ -34,7 +34,7 @@ sources:
   - https://raw.githubusercontent.com/spiriMirror/libuipc/main/agent_docs/05-cuda-backend.md
   - https://raw.githubusercontent.com/spiriMirror/libuipc/main/agent_docs/09-known-issues-and-roadmap.md
   - https://nvidia.github.io/warp/stable/domain_modules/sparse.html
-  - https://docs.rs/crate/ptx-90-parser/0.4.1/source/docs/instructions/red.md
+  - https://docs.nvidia.com/cuda/parallel-thread-execution/index.html
 created: 2026-12-26
 updated: 2026-12-26
 ---
@@ -201,7 +201,7 @@ __device__ void addBlock(Row &r, unsigned j, const float b[9]) {
 ```
 
 - **The scan** reads the row from its start, so its cost grows with row width.
-- **Nine atomic adds** per block, because `atomicAdd` takes one float. A half-updated block does no harm, since nobody reads it until the pass ends ([[CUDA Memory Model and Atomics]]). PTX also has `red` in two- and four-float vector forms, atomic per float and not as a whole, which is all this needs ([copy of the PTX text](https://docs.rs/crate/ptx-90-parser/0.4.1/source/docs/instructions/red.md)). No source read here uses them for this.
+- **Nine atomic adds** per block in this sketch, one per float. A half-updated block does no harm, since nobody reads it until the pass ends ([[CUDA Memory Model and Atomics]]). On Hopper and later, `atomicAdd` also takes a `float4`, atomic per float, so three adds are enough if blocks are padded or the writes are shifted to 16-byte boundaries. No contact solver read here does this ([[Vector Atomics and Multi-Float Reductions]]).
 - **The append path** needs one atomic. `r.head` starts at `r.cached`, and the dry pass guarantees there is room.
 - **Appended blocks may repeat each other.** A new column written by five contacts takes five slots until the merge step.
 
@@ -400,6 +400,7 @@ Open questions:
 - [[Incremental Sorting of Slowly Changing Keys on GPUs]] — When reusing last step's order beats sorting again.
 - [[Group-By Aggregation Kernels on GPUs]] — The same problem in databases, with hash tables compared to sorting.
 - [[CUDA Memory Model and Atomics]] — What the atomic adds cost and guarantee.
+- [[Vector Atomics and Multi-Float Reductions]] — Adding a block with three atomics instead of nine.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Getting the same bits every run.
 - [[GPU Rigid-Body Contact Manifolds and Persistence]] — Matching contacts between steps, for warm starts instead of slots.
 - [[Packed Memory Arrays on GPUs]] — Sorted storage with gaps for structures that keep changing.

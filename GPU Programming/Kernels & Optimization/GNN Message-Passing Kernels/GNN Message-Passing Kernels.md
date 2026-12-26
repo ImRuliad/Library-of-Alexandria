@@ -41,7 +41,7 @@ sources:
   - https://docs.mlcommons.org/inference/benchmarks/graph/rgat
   - https://www.vldb.org/pvldb/vol17/p2854-gong.pdf
 created: 2026-12-10
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -415,3 +415,4 @@ Trends worth naming:
 - [[Streaming Temporal GNN Serving]] — Temporal attention kernels run only on nodes affected by new edges.
 - [[Merge Path Partitioning]] — Nonzero splitting by diagonal search, with the carry fix-up.
 - [[Group-By Aggregation Kernels on GPUs]] — The database view of scatter-add aggregation by key.
+- [[Vector Atomics and Multi-Float Reductions]] — Cheaper push-style scatters: several features per atomic when a row is contiguous.

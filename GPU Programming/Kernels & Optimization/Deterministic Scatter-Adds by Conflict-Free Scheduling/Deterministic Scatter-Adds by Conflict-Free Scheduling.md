@@ -437,3 +437,4 @@ Open problems:
 - [[Kernel Launch Internals and Launch Overhead]] — The cost of one launch per global color.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos `ScatterView`.
 - [[Contact Matrix Assembly on GPUs]] — A scatter-add whose targets change every step, and how often atomics change its last bits.
+- [[Vector Atomics and Multi-Float Reductions]] — When you keep the atomics: two to eight numbers per instruction, still in a varying order.

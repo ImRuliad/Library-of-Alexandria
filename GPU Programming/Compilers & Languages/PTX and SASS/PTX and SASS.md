@@ -24,7 +24,7 @@ sources:
   - https://www.tomshardware.com/tech-industry/artificial-intelligence/deepseeks-ai-breakthrough-bypasses-industry-standard-cuda-uses-assembly-like-ptx-programming-instead
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compile-time.html
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -429,3 +429,4 @@ Open problems:
 - [[GPU Microbenchmarking]] — Timing single PTX and SASS instructions, and why studies check the disassembly.
 - [[Binary Lifting and Decompilation]] — NVLift and CuLifter lift SASS back to LLVM IR, recovering types from the untyped register file.
 - [[Uniform Registers and the Uniform Datapath]] — The `UR` registers and `U` opcodes in SASS that PTX never names.
+- [[Vector Atomics and Multi-Float Reductions]] — The vector forms of `red` and `atom`, and what they look like in SASS.

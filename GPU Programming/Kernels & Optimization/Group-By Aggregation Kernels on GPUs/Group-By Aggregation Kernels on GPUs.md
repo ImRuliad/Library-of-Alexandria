@@ -443,3 +443,4 @@ libcudf implements the top of this tree: it uses sort if a sort helper is alread
 - [[Mixture of Experts]] — Token routing as a group-by on expert id.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Deterministic scatter-adds by coloring, gather or sorting when the key pattern is fixed.
 - [[Contact Matrix Assembly on GPUs]] — The same group-and-sum problem with matrix blocks as values and last step's keys as a hint.
+- [[Vector Atomics and Multi-Float Reductions]] — Updating several adjacent accumulators, such as a sum and a count in FP32, with one atomic.
