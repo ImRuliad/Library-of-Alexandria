@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/html/2601.03862v1
   - https://arxiv.org/html/2411.00558v1
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -290,7 +290,7 @@ In practice this is one available protocol plus one gadget that bundles finality
 
 - **EIP-8453 "Decoupled Consensus".** Draft PR #12566, opened October 21, 2026 by Ben Edgington with Francesco D'Amato, Roberto Saltini, Yann Vonlanthen and Mikhail Kalinin: "Separate available-chain voting from finality voting to improve reorg resilience and enable faster finality." Goals: "provide a foundation for a later PQ transition", "improve fork-choice security", "reduce time to finality". "Many aspects remain TBD"; the PR was mainly to get a number, and the editor suggested 8453 ([PR](https://github.com/ethereum/EIPs/pull/12566); [PANews](https://panews.io/articles/01a16204-109f-7068-b76f-0c0fb5cc3f13)). Press reports, citing the draft, describe a ~512-validator head-voting committee, a 2/3 full-set finality quorum, slashable conflicting attestations, and a target of cutting finality "at least fourfold" ([KuCoin](https://www.kucoin.com/news/flash/ethereum-researchers-propose-eip-8453-to-shorten-finality-time)); the EIP body itself was not visible in the PR page read for this note.
 - **Goldilocks.** The spec name for Goldfish with locks plus a finality gadget. Kalinin's PR adds a Python spec of the Goldilocks fork choice built on the Heze fork choice, without the restart conditions yet and with the committee-selection algorithm still open (Oct 30) ([consensus-specs #5791](https://github.com/ethereum/consensus-specs/pull/5791)). Attester and proposer incentives for EIP-8453 were merged into the `pq` branch on November 30, restoring `is_in_inactivity_leak` ([#5896](https://github.com/ethereum/consensus-specs/pull/5896)).
-- **The first variant was different.** Nethermind's experiments name two designs: Goldfish plus stabilization gadget plus *Simplex* finality (the first proposal), and Goldilocks ([goldfish-destabilization](https://github.com/NethermindEth/goldfish-destabilization)).
+- **The first variant was different.** Nethermind's experiments name two designs: Goldfish plus stabilization gadget plus [[Simplex Consensus|Simplex]] finality (the first proposal), and Goldilocks ([goldfish-destabilization](https://github.com/NethermindEth/goldfish-destabilization)).
 - **Formal work.** Ethlabs says "the new consensus protocol was formally verified within weeks" ([pqai27 thread](https://ethereum-magicians.org/t/an-ethlabs-view-on-post-quantum-and-post-ai-timelines-pqai27/30351/1)); see [[Formal Methods in Practice]].
 
 **Attacks found in the spec (Nethermind, 2026).**
@@ -396,6 +396,7 @@ Sources: [pq.ethereum.org glossary](https://pq.ethereum.org/glossary/), [pq-orbi
 - [[Validator Network Anonymity]] — why small committees need hidden members.
 - [[Inactivity Leak Attacks and Partition Safety]] — recovery when finality stalls.
 - [[Quick Slots and Slot Deadlines]] — shortening slots inside today's coupled design.
+- [[Simplex Consensus]] — the finality protocol in the first variant, and the open question of blaming nodes when it stalls.
 - [[One-Round BFT Finality]] — trading fault tolerance for finality speed.
 - [[Executable Specifications as Test Oracles]] — running consensus specs to find attacks.
 - [[Formal Methods in Practice]] — machine-checked proofs of protocols like this one.

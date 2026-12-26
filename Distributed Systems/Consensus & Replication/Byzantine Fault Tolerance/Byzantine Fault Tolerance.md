@@ -14,6 +14,7 @@ sources:
   - https://weblab.ing.unimore.it/people/turoldo/papers/ladis2008.pdf
   - https://arxiv.org/abs/1803.05069
   - https://pdos.csail.mit.edu/6.824/papers/hotstuff.pdf
+  - https://eprint.iacr.org/2023/463.pdf
   - https://docs.cosmos.network/cometbft/next/docs/introduction/intro
   - https://www.cs.cornell.edu/lorenzo/papers/Suri24Autobahn.pdf
   - https://arxiv.org/abs/2310.14821
@@ -21,7 +22,7 @@ sources:
   - https://www.arxiv.org/pdf/2510.01216
   - https://brooker.co.za/blog/2020/10/05/consensus/
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -113,7 +114,8 @@ timeline
     1999 : PBFT makes BFT practical in asynchronous networks
     2007 : Zyzzyva speculates to commit in one round trip
     2018 : HotStuff gives linear leader changes and pipelining
-    2023 : Mysticeti DAG consensus hits the 3-round latency bound
+    2023 : Simplex replaces the view change with votes to skip
+         : Mysticeti DAG consensus hits the 3-round latency bound
     2024 : Autobahn removes DAG latency without view-based hangovers
     2025 : Odontoceti commits in 2 rounds by tolerating only 20 percent faults
     2026 : Bluestreak cuts DAG metadata to constant size per block
@@ -123,6 +125,7 @@ timeline
 - **2007, Zyzzyva:** replicas execute speculatively and let clients detect divergence, reaching about 86K requests per second with batching ([Kotla et al.](https://www.cs.utexas.edu/~lorenzo/papers/Kotla08Zyzzyva.pdf)).
 - **Late 2000s, skepticism:** Clement and colleagues showed PBFT and Zyzzyva dropping to zero throughput under a malformed-message attack, and argued BFT systems "can safely survive Byzantine faults, but can hardly be said to tolerate them" ([Clement et al.](https://weblab.ing.unimore.it/people/turoldo/papers/ladis2008.pdf)). Murat Demirbas notes BFT drew growing criticism around 2010, then blockchains revived it ([Murat Demirbas](https://muratbuffalo.blogspot.com/2020/01/practical-byzantine-fault-tolerance.html)).
 - **2018, HotStuff:** Yin, Malkhi, Reiter, Golan Gueta and Abraham made leader failover linear in messages while staying responsive ([arXiv](https://arxiv.org/abs/1803.05069)).
+- **2023, Simplex:** Chan and Pass dropped the view change altogether. Nodes vote either to finalize a round or to skip it, never both, so a skip certificate is all the next leader needs ([ePrint 2023/463](https://eprint.iacr.org/2023/463.pdf)). TON and Tempo run variants; see [[Simplex Consensus]].
 - **2020s, DAG era:** Narwhal and Bullshark split data dissemination from ordering; Mysticeti and successors cut latency further ([Autobahn paper](https://www.cs.cornell.edu/lorenzo/papers/Suri24Autobahn.pdf); [Mysticeti](https://arxiv.org/abs/2310.14821)).
 
 ## ***How It Works***
@@ -253,6 +256,7 @@ Open problems:
 ## Related Notes
 
 - [[Failure Models]] — Byzantine is the most general failure model
+- [[Simplex Consensus]] — two voting rounds and no view change: finalize or skip, never both
 - [[Paxos]] — the crash-fault counterpart, with 2f+1 replicas
 - [[Raft]] — crash-fault consensus used in etcd and Consul, which one Byzantine node can break
 - [[Consistency Models]] — BFT state machine replication aims for linearizable order despite liars

@@ -33,9 +33,9 @@ sources:
   - https://crypto.news/vitalik-buterin-breaks-down-ethereum-strawmaps-plan-for-faster-slots-and-finality/
   - https://crypto.news/ethereum-eyes-faster-tougher-finality-with-minimmit/
   - https://github.com/ethereum/ethereum-org-website/issues/19895
-  - https://tempo.com/developers/docs/protocol/blockspace/consensus
+  - https://tempo.com/docs/concepts/blockspace/finality/
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -76,7 +76,7 @@ updated: 2026-12-19
 ---
 *Every voting round in a geo-distributed validator set costs a wide-area message delay, and at Ethereum's scale a round costs minutes. Removing one round is the largest latency cut left once the network itself is fixed.*
 
-- **Rounds are the latency.** Leader-based BFT protocols such as PBFT, Tendermint and Simplex finalize after a proposal and two voting rounds, three message delays in the good case. At $n = 3f + 1$, three rounds is optimal, which Minimmit's authors cite as the known result ([Minimmit](https://arxiv.org/pdf/2508.10862v7)), and why newer DAG protocols like Mysticeti also stop at three (see [[Byzantine Fault Tolerance]] and [[Leaderless Consensus]]).
+- **Rounds are the latency.** Leader-based BFT protocols such as PBFT, Tendermint and [[Simplex Consensus|Simplex]] finalize after a proposal and two voting rounds, three message delays in the good case. At $n = 3f + 1$, three rounds is optimal, which Minimmit's authors cite as the known result ([Minimmit](https://arxiv.org/pdf/2508.10862v7)), and why newer DAG protocols like Mysticeti also stop at three (see [[Byzantine Fault Tolerance]] and [[Leaderless Consensus]]).
 - **Across a planet, a round is about 100 ms.** In Minimmit's 50-node, ten-region simulation, a full view of the three-round Simplex protocol took about 195 ms and end-to-end transaction latency about 494 ms; every round cut removes a wide-area hop ([Minimmit v7, Table 3](https://arxiv.org/pdf/2508.10862v7)). [[Wide-Area Consensus]] covers why those hops dominate.
 - **On Ethereum, a round is minutes.** Casper FFG justifies and then finalizes checkpoints a full epoch apart, so finality takes about 16 minutes (two 6.4-minute epochs plus expected waiting); an Ethereum Foundation research note estimates that saving one voting round could speed finality by up to 40% ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)). See [[Proof-of-Stake Consensus]].
 - **The catch.** Finality is the property people pay for: an exchange credits a deposit, a bridge releases funds. Making it faster by lowering the fault threshold changes what an attacker has to control, so the question is not only "how fast" but "safe against whom".
@@ -173,7 +173,7 @@ timeline
 
 ### Minimmit: Two Thresholds, One Vote
 
-Minimmit runs in partial synchrony with $n \ge 5f + 1$ and a PKI, in views with a rotating leader $v \bmod n$ ([Minimmit v6](https://arxiv.org/html/2508.10862v6); [v7](https://arxiv.org/pdf/2508.10862v7)). Its key insight, in the authors' words, is that "view progression and transaction finality can operate on different quorum thresholds".
+Minimmit runs in partial synchrony with $n \ge 5f + 1$ and a PKI, in views with a rotating leader $v \bmod n$ ([Minimmit v6](https://arxiv.org/html/2508.10862v6); [v7](https://arxiv.org/pdf/2508.10862v7)). Its key insight, in the authors' words, is that "view progression and transaction finality can operate on different quorum thresholds". Leaving a view on a certificate before anything is final comes from [[Simplex Consensus|Simplex]], whose dummy block is the ancestor of the nullification below.
 
 | Object | Size | Effect |
 |---|---|---|
@@ -303,7 +303,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 - An Ethereum Foundation research note on one-round finality considers raising the threshold to 80% or 83% and lists the open parts: economic security, safety while finality is stalled, combining a one-round gadget with an available chain, and fork choice ([EF note](https://notes.ethereum.org/@yannvon/S1wIxIDqbe)).
 - ethereum.org's November 24, 2026 roadmap audit records the path as single-slot finality, then three-slot finality, then Minimmit under Lean Ethereum, and calls finality in seconds a roughly 2029 target with no fork assignment ([issue #19895](https://github.com/ethereum/ethereum-org-website/issues/19895)).
 
-**Elsewhere.** Tempo, whose researcher Dankrad Feist wrote the Minimmit explainer above, documents Simplex BFT with the classic one-third bound, sub-second finality and about 600 ms blocks on a permissioned validator set; it does not mention Minimmit ([Tempo docs](https://tempo.com/developers/docs/protocol/blockspace/consensus)).
+**Elsewhere.** Tempo, whose researcher Dankrad Feist wrote the Minimmit explainer above, documents [[Simplex Consensus|Simplex]] BFT with the classic one-third bound, sub-second finality and a 550 ms block target (537 ms measured over 10,000 mainnet blocks in November 2026) on a permissioned validator set; it does not mention Minimmit ([Tempo docs](https://tempo.com/docs/concepts/blockspace/finality/)).
 
 **Research (2026).** Hybrid crash/Byzantine counting (Orcaella, Hydrangea), signature-free protocols (Quintus), parallel producers (Multimmit) and bandwidth lower bounds (Carnot) all appeared this year; see [[#How It Works|How It Works]].
 
@@ -349,6 +349,7 @@ so E-Minimmit's rate of about 2.5 is essentially optimal for its class, while pr
 *The classic protocols this shortens, the quorum arithmetic it relies on, and the systems that run it.*
 
 - [[Byzantine Fault Tolerance]] — the $3f + 1$ model, PBFT, HotStuff, Mysticeti and the three-round bound.
+- [[Simplex Consensus]] — the two-round protocol whose skip certificates and early view changes Votor and Minimmit build on.
 - [[Proof-of-Stake Consensus]] — Casper FFG, Gasper, Tendermint and the deployed Votor and Minimmit plans in context.
 - [[Reliable Broadcast]] — Bracha's echo and ready rounds; good-case latency of broadcast is where the $5f - 1$ result came from.
 - [[Flexible Quorums]] — trading quorum sizes for fewer or faster rounds, in the crash-fault setting.

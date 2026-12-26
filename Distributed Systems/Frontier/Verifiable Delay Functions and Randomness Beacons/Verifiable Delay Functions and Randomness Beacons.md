@@ -51,8 +51,9 @@ sources:
   - https://eips.ethereum.org/EIPS/eip-7998
   - https://eips.ethereum.org/EIPS/eip-8321
   - https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906
+  - https://layerzero.network/blog/can-simplex-keep-a-secret
 created: 2026-12-12
-updated: 2026-12-20
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -321,7 +322,7 @@ Source: [quicknet post](https://docs.drand.love/blog/2023/10/16/quicknet-is-live
 
 On-chain verification became practical after Ethereum's Pectra upgrade added BLS12-381 precompiles: a proof of concept verified a quicknet round on mainnet for about 140,000 gas with compressed points ([drand, Aug 2025](https://docs.drand.love/blog/2025/08/26/verifying-bls12-on-ethereum)).
 
-**Inside a chain.** Proof-of-stake chains can run the same idea with their own validators, weighting by stake. Aptos uses a weighted verifiable unpredictable function and a publicly verifiable secret sharing DKG; with 112 validators and total weight up to 4,053 it adds 133 ms of latency over the same chain without randomness ([Das, Pinkas, Tomescu, Xiang](https://eprint.iacr.org/2024/198)). The general toolkit (DKG, threshold signatures, common coins) is planned for [[Threshold Cryptography for Consensus]].
+**Inside a chain.** Proof-of-stake chains can run the same idea with their own validators, weighting by stake. Aptos uses a weighted verifiable unpredictable function and a publicly verifiable secret sharing DKG; with 112 validators and total weight up to 4,053 it adds 133 ms of latency over the same chain without randomness ([Das, Pinkas, Tomescu, Xiang](https://eprint.iacr.org/2024/198)). The timing of the reveal matters too: in [[Simplex Consensus]] as first published, a leader could hold back its block until the round's random value was out, because late votes were still allowed ([LayerZero and Commonware, Jan 2026](https://layerzero.network/blog/can-simplex-keep-a-secret)). The general toolkit (DKG, threshold signatures, common coins) is planned for [[Threshold Cryptography for Consensus]].
 
 ### RANDAO and Its Bias
 
@@ -459,6 +460,7 @@ Open problems:
 - [[Proof-of-Stake Consensus]] — how RANDAO-seeded duties pick proposers and committees.
 - [[Proofs of Storage and Retrievability]] — challenge randomness for storage proofs (Filecoin draws from drand).
 - [[Asynchronous Consensus]] — common coins, the other big consumer of unbiasable randomness.
+- [[Simplex Consensus]] — a consensus protocol with a threshold beacon inside its votes, and the late-vote leak that exposed it.
 - [[Byzantine Fault Tolerance]] and [[Reliable Broadcast]] — the committee assumptions under threshold beacons and DKG.
 - [[Fair Ordering]] — ordering fairness, where randomness and timelock encryption appear.
 - [[Time and Clocks]], [[Clock Synchronization]] and [[Securing Time]] — wall-clock time; VDFs measure elapsed computation instead.

@@ -31,7 +31,7 @@ sources:
   - https://arxiv.org/abs/2608.15469
   - https://arxiv.org/pdf/2608.15469
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -269,7 +269,7 @@ With Byzantine nodes, a server may lie about its fragment or a leader may send i
 
 - **DispersedLedger** (NSDI 2022) lets nodes agree on an order of coded blocks before downloading them, so slow nodes don't hold back fast ones ([Yang et al.](https://www.usenix.org/conference/nsdi22/presentation/yang)); see [[Asynchronous Consensus]].
 - **The Carnot bound** (Lewis-Pye and O'Grady, 2026) defines the *data expansion rate* as total bytes sent divided by payload size ($n/k$ for an $(n, k)$ code). Protocols with 2-round finality (one voting round) cannot go below about 2.5; with 3-round finality (a second voting round), rates near 1.5 ($n \ge 3f + 1$) or 1.33 ($n \ge 4f + 1$) under attack, and close to 1 when few nodes are actually faulty, are possible. The intuition: with a high reconstruction threshold and only one vote, some correct nodes can end up able to decode while others can't, with no second round to detect it ([arXiv](https://arxiv.org/html/2603.11797)). The latency side of that trade is in [[One-Round BFT Finality]].
-- **eAVID** (August 2026) carries eAID's pruning to Byzantine dispersal with $N = 3F + 1$: each node gets two half-size fragments of a $(2F+1, 2N)$ code and drops one after hearing from all $N$. In a 10-node DispersedSimplex prototype it stored 42.4% less (76.8 MB vs 133.4 MB for 500 blocks) with matching throughput, but 14.4% more when $F$ nodes stayed silent, and retrieval needs $2F + 1$ nodes instead of $F + 1$ ([Kerur, Malkhi, Reiter](https://arxiv.org/pdf/2608.15469)).
+- **eAVID** (August 2026) carries eAID's pruning to Byzantine dispersal with $N = 3F + 1$: each node gets two half-size fragments of a $(2F+1, 2N)$ code and drops one after hearing from all $N$. In a 10-node DispersedSimplex prototype (an erasure-coded [[Simplex Consensus|Simplex]]) it stored 42.4% less (76.8 MB vs 133.4 MB for 500 blocks) with matching throughput, but 14.4% more when $F$ nodes stayed silent, and retrieval needs $2F + 1$ nodes instead of $F + 1$ ([Kerur, Malkhi, Reiter](https://arxiv.org/pdf/2608.15469)).
 
 Erasure-coded block propagation in production chains is covered in [[Reliable Broadcast]] and the planned [[Erasure-Coded Block Propagation]].
 
@@ -352,6 +352,7 @@ Open problems:
 - [[Reliable Broadcast]]: erasure-coded broadcast and dispersal under Byzantine faults.
 - [[One-Round BFT Finality]]: the Carnot bound's latency side.
 - [[Asynchronous Consensus]]: DispersedLedger and other asynchronous BFT protocols.
+- [[Simplex Consensus]]: the protocol under DispersedSimplex, and TON's erasure-coded variant.
 - [[Byzantine Fault Tolerance]]: the threat model for eAVID and coded BFT.
 - [[Reconfiguration]]: membership changes that can force re-coding.
 - [[Local Reads and Read Leases]]: read paths that assume a full local copy.

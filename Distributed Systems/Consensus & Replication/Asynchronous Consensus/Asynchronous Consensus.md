@@ -31,7 +31,7 @@ sources:
   - https://blog.cloudflare.com/meerkat-introduction
   - https://arxiv.org/abs/2611.01323
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -343,7 +343,7 @@ The design point: pay nothing extra in the common case, and fall back to asynchr
 
 - **Cloudflare Meerkat (announced July 8, 2026).** A global consensus service built on QuePaxa, written in Rust. Any replica can accept writes at any time; a leader is optional and only saves round trips (one round trip if the leader proposes, three if another replica does, more on collisions). Clients may send the same proposal to several replicas at once. Proofs of concept ran with up to 50 replicas worldwide, where "leaders failed constantly" with no rise in error rate. It is experimental and internal-only, first for small control-plane state such as which replica leads a replicated database, with a transactional key-value store and a leasing system planned. Cloudflare has promised posts on formal verification of parts of the Rust code and on [[Deterministic Simulation Testing|deterministic simulation testing]], and a peer-reviewed manuscript is in preparation ([Cloudflare](https://blog.cloudflare.com/meerkat-introduction)). It has not published latency numbers; see [[Wide-Area Consensus]] for how it fits among WAN designs.
 - **Hybrid designs.** RACS/SADL shows the pattern most likely to reach production systems: a Raft-like one-round-trip path plus a randomized fallback, so a stalled leader triggers coin-driven progress instead of an election ([RACS](https://arxiv.org/pdf/2404.04183)).
-- **Moving adversaries (November 2026).** Abraham, Alpturer, Garimidi, Neu, Roughgarden and Tas study an adversary that keeps crashing whoever is leading, which defeats many protocols even in a synchronous network. Their ML-FVS extends fixed-view Simplex with several leaders per view; replicas vote on all proposals they have seen, and a threshold random beacon revealed *after* the votes ranks the leaders ([arXiv 2611.01323](https://arxiv.org/abs/2611.01323)). This is QuePaxa's "many proposers, randomness picks" idea arriving in the Byzantine, leader-based world.
+- **Moving adversaries (November 2026).** Abraham, Alpturer, Garimidi, Neu, Roughgarden and Tas study an adversary that keeps crashing whoever is leading, which defeats many protocols even in a synchronous network. Their ML-FVS extends fixed-view [[Simplex Consensus|Simplex]] with several leaders per view; replicas vote on all proposals they have seen, and a threshold random beacon revealed *after* the votes ranks the leaders ([arXiv 2611.01323](https://arxiv.org/abs/2611.01323)). This is QuePaxa's "many proposers, randomness picks" idea arriving in the Byzantine, leader-based world.
 - **Byzantine side.** Asynchronous BFT is the theory under DAG-based blockchain consensus. Most deployed DAG protocols now run partially synchronous variants for lower latency, keeping the asynchronous ones as the robust baseline ([[Byzantine Fault Tolerance]], [[Proof-of-Stake Consensus]]).
 - **CFT DAGs.** Nemo-Nemo (2026) brings DAG-based ordering to crash-fault WAN consensus ([[Wide-Area Consensus]]).
 
@@ -393,6 +393,7 @@ The design point: pay nothing extra in the common case, and fall back to asynchr
 - [[Raft]] — randomized election timeouts, the timing-based escape that QuePaxa replaces.
 - [[Leaderless Consensus]] — EPaxos and DAG protocols; leaderless without randomized termination.
 - [[Wide-Area Consensus]] — where timeouts hurt most, and where Meerkat fits.
+- [[Simplex Consensus]] — the partially synchronous protocol that ML-FVS extends.
 - [[Byzantine Fault Tolerance]] — PBFT, HotStuff and partially synchronous DAG protocols.
 - [[Proof-of-Stake Consensus]] — stake-weighted BFT; DAG and threshold-coin ideas in production chains.
 - [[Reliable Broadcast]] — Bracha's echo/ready broadcast, the building block under asynchronous BFT.

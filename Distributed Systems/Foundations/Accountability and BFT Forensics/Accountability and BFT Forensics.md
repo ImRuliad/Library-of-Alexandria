@@ -38,8 +38,9 @@ sources:
   - https://eth2book.info/latest/part2/consensus/casper_ffg
   - https://arxiv.org/pdf/2305.02498
   - https://arxiv.org/pdf/2204.08670
+  - https://consensus.ethereum.foundation/themes/fast-finality
 created: 2026-11-29
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -379,7 +380,7 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 **Open problems.**
 
 - **Cross-round evidence in production.** Making amnesia-style faults provable needs a protocol change (an extra field in votes); standard Tendermint has not made it, and Starknet's proposal was still under discussion in its forum thread.
-- **Accountable liveness at scale.** The CCS 2025 protocol and Vigil are research systems; production chains penalize absence statistically (Ethereum's inactivity leak) rather than prove who caused a stall.
+- **Accountable liveness at scale.** The CCS 2025 protocol and Vigil are research systems; production chains penalize absence statistically (Ethereum's inactivity leak) rather than prove who caused a stall. The Ethereum Foundation lists attributing liveness failures in [[Simplex Consensus|Simplex]]-style protocols as an open problem ([EF fast finality](https://consensus.ethereum.foundation/themes/fast-finality)).
 - **Enforcement under capture.** If the culprits control enough stake to censor evidence, accountability reduces to off-chain social consensus. How to make evidence inclusion censorship-resistant is unresolved.
 - **Forensics for new protocol shapes.** DAG-based consensus, one-round finality and [[Heterogeneous Quorum Systems|heterogeneous quorums]] all change what a "conflicting quorum" looks like, and their forensic support has not been worked out the way Sheng et al. did for PBFT and HotStuff.
 - **Accountability for crash-fault systems in practice.** CFT-Forensics shows a roughly 10% peak-throughput cost is enough to catch a Byzantine Raft replica, but it is a research extension of NuRaft; whether widely used Raft libraries will adopt signed certificates is open.
@@ -419,6 +420,7 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Byzantine Fault Tolerance]] — the protocols (PBFT, HotStuff, Tendermint) whose forensic support this note compares
 - [[Proof-of-Stake Consensus]] — Casper FFG's accountable safety, slashing rules, weak subjectivity
 - [[One-Round BFT Finality]] — fast-finality protocols whose slashable fraction is still open
+- [[Simplex Consensus]] — skip certificates, non-attributable threshold signatures, and who to blame when finality halts
 - [[Failure Models]] — commission vs omission faults, synchrony assumptions
 - [[Reliable Broadcast]] — equivocation and consistent broadcast; ABC's confirmer generalizes to broadcast
 - [[Raft]] and [[Paxos]] — the crash-fault protocols CFT-Forensics extends
