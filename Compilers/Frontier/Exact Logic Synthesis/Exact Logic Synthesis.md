@@ -458,3 +458,4 @@ Open problems:
 - [[Pseudo-Boolean Proof Logging]]: a proof format that can certify symmetry breaking and "nothing smaller exists" claims together.
 - [[Symmetry Breaking in SAT]]: the general theory behind the six rules above, and tools that find such symmetries by themselves.
 - [[XOR and Algebraic Reasoning in Solvers]]: why XOR-heavy circuits are hard for the solver underneath.
+- [[CRC and GF(2) Code Generation]]: shortest straight-line programs for XOR-only functions, and how far heuristics have pushed the AES MixColumns record.

@@ -51,7 +51,7 @@ sources:
   - https://arxiv.org/pdf/2610.20754
   - https://eprint.iacr.org/2026/2653
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -467,3 +467,4 @@ flowchart LR
 - [[Software Fault Isolation]] — Confidentiality sandboxing, where timing channels are the gap.
 - [[Linking and LTO]] — Cross-module inlining exposes masks to more optimization.
 - [[Kernel Security Hardening]] — Where DIT is turned on for kernel code.
+- [[CRC and GF(2) Code Generation]] — Table lookups indexed by data, and the multiply- or shift-based forms that avoid them.

@@ -48,7 +48,7 @@ sources:
   - https://arxiv.org/pdf/2606.12064
   - https://releases.llvm.org/20.1.0/tools/clang/docs/ReleaseNotes.html
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -648,3 +648,4 @@ Open problems:
 - [[Concurrency Memory Models]] — Data races as UB, atomics, happens-before and the out-of-thin-air problem.
 - [[Mechanized Language Specifications]] — Executable semantics that make UB explicit: MiniRust's per-step UB check, K's C11 undefinedness semantics, Cerberus.
 - [[Hardened C++ Standard Libraries]] — Turning the commonest library UB (out-of-bounds `operator[]`, empty `optional`) into a production check; C++26 hardened preconditions.
+- [[CRC and GF(2) Code Generation]] — A CRC loop that only returns poison, replaced by a table load from a poison address.

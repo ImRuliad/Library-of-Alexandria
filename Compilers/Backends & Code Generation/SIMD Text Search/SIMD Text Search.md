@@ -47,7 +47,7 @@ sources:
   - https://simple-repository.app.cern.ch/project/stringzilla
   - https://packages.fedoraproject.org/pkgs/rust-memchr/rust-memchr-devel/fedora-rawhide.html
 created: 2026-11-28
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -445,7 +445,7 @@ flowchart LR
 | Hyperscan / Vectorscan | Hyperscan moved to the Intel Proprietary License in May 2024 ([Phoronix via Pipedot](https://pipedot.org/6MPZT)); Vectorscan is the open fork with Arm NEON support ([Arm, 2021](https://developer.arm.com/community/arm-community-blogs/b/servers-and-cloud-computing-blog/posts/accelerating-deep-packet-inspection-with-neon-on-arm-neoverse)) | Vectorscan gave Snort a 20 to 40% uplift on Ampere Altra in Arm's test |
 | Arm SVE2 `MATCH` | `svmatch_u8` tests each byte against up to 16 tokens per 128 bits in one instruction, 2 cycles on Neoverse N2; up to 24% faster decoding in the Sonic JSON library ([Arm, Sep 2024](https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/multi-token-search-strings-svmatch-instruction)) | LLVM exposes it as `llvm.experimental.vector.match` |
 | StringZilla | 5.3.2, 25 October 2026 ([package index](https://simple-repository.app.cern.ch/project/stringzilla)) | Picks "strategically chosen offsets" of "unique characters" in the needle; backends for NEON, SVE and AVX-512 |
-| Vectorized classification | Newer variants reuse one high-nibble vector across several classifiers and use AVX-512 `vptestmb` or GFNI `vgf2p8affineqb` ([Validark, Sep 2024](http://validark.dev/posts/eine-kleine-vectorized-classification/)) | The same idea also drives UTF-8 validation at under one instruction per byte with three nibble lookups ([Keiser and Lemire](https://arxiv.org/pdf/2010.03090)) |
+| Vectorized classification | Newer variants reuse one high-nibble vector across several classifiers and use AVX-512 `vptestmb` or GFNI [[CRC and GF(2) Code Generation#An 8x8 Matrix in One Instruction\|`vgf2p8affineqb`]] ([Validark, Sep 2024](http://validark.dev/posts/eine-kleine-vectorized-classification/)) | The same idea also drives UTF-8 validation at under one instruction per byte with three nibble lookups ([Keiser and Lemire](https://arxiv.org/pdf/2010.03090)) |
 
 ---
 
@@ -522,3 +522,4 @@ Open questions:
 - [[Grammar-Constrained Decoding]] — Token-level regex matching where scanning cost matters at every decoding step.
 - [[SIMD Parsing and Validation]] — Planned: simdjson, UTF-8 validation and CSV parsing built on these primitives.
 - [[Loop Idiom Recognition]] — Planned: memset, memcpy, strlen and find-first-of idioms turned into library calls or vector loops.
+- [[CRC and GF(2) Code Generation]] — Carry-less multiply and `GF2P8AFFINEQB`, the bit-level companions of the byte shuffle.

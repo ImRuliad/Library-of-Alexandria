@@ -422,13 +422,13 @@ uint16_t step(uint8_t data, uint16_t crc) {
 }
 ```
 
-It becomes one table lookup, `(crc << 8) ^ T[(crc >> 8) ^ data]`, or a carry-less multiplication, or a CRC instruction.
+It becomes one table lookup, `(crc << 8) ^ T[(crc >> 8) ^ data]`, or a carry-less multiplication, or a CRC instruction. How each of these works, and which is fastest, is in [[CRC and GF(2) Code Generation]].
 
 | | GCC | LLVM |
 |---|---|---|
 | **Since** | GCC 15, `-foptimize-crc`, [on at `-O2`](https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html) | `HashRecognize`, merged June 2025, [used by default since September 2025](https://discourse.llvm.org/t/rfc-new-analysis-for-polynomial-hash-recognition/86268) |
 | **How it is sure** | Runs the loop on *symbolic* bits. Each bit of the state is a constant, an input bit, or an XOR of those. Compares with a reference shift register [after every round](https://www.mail-archive.com/gcc-patches@gcc.gnu.org/msg354108.html) | Matches a strict loop shape: one block, a constant trip count, shifts by one, the right bit tested. Uses [[Abstract Interpretation\|known-bits and range facts]] for the test, and allows [no stray instructions](https://www.llvm.org/doxygen/HashRecognize_8cpp_source.html) |
-| **What it emits** | Table, carry-less multiply or CRC instruction. The authors report [gains of up to 98%](https://archive.fosdem.org/2025/schedule/event/fosdem-2025-5171-crc-detection-and-optimization/) on AArch64 | Table; the development version also has a [carry-less multiply](https://llvm.org/doxygen/LoopIdiomRecognize_8cpp_source.html) path |
+| **What it emits** | Table, carry-less multiply (on x86 only in the development version, since October 2026) or CRC instruction. The authors report [gains of up to 98%](https://archive.fosdem.org/2025/schedule/event/fosdem-2025-5171-crc-detection-and-optimization/) on AArch64 | Table; the development version also has a [carry-less multiply](https://llvm.org/doxygen/LoopIdiomRecognize_8cpp_source.html) path, used [only when optimizing for size](https://lists.llvm.org/pipermail/all-commits/Week-of-Mon-20260713/316280.html) so far |
 
 GCC's symbolic state, "each bit is an XOR of input bits", is exactly a matrix over GF(2), written out by running the code.
 
@@ -438,7 +438,7 @@ I rebuilt both functions from the report. Both are linear, so 25 inputs decide t
 
 So for a rewrite of this kind, a complete check costs about as much as one unit test, *provided* that both sides are known to be linear. That has to come from the code (only XOR, shifts, masks by constants, and "XOR a constant if this bit is set"). Testing can't establish it.
 
-**Linear algebra has nothing to say about undefined values.** [Issue 255193](https://github.com/llvm/llvm-project/issues/255193), opened December 22, 2026, is about the same rewrite. If the input is [[Undefined Behavior and Compiler Semantics|poison]], the loop only returns poison, but the table version *loads from a poison address*, which is undefined behavior. The function on bits is right and the program is still wrong. [[Translation Validation]] checks both sides of that.
+**Linear algebra has nothing to say about undefined values.** [Issue 255193](https://github.com/llvm/llvm-project/issues/255193), opened December 22, 2026, is about the same rewrite. If the input is [[Undefined Behavior and Compiler Semantics|poison]], the loop only returns poison, but the table version *loads from a poison address*, which is undefined behavior. The function on bits is right and the program is still wrong. [[Translation Validation]] checks both sides of that. GCC had its own kind of failure in 2026, a replaced loop that never ended: see [[CRC and GF(2) Code Generation#How It Went Wrong|the list of bugs]].
 
 ---
 
@@ -570,3 +570,4 @@ The Xorcle paper reports the opposite order on its own selection, with a 60-seco
 - [[Loop Idiom Recognition]] (planned): CRC loops are one idiom among several.
 - [[Majority and XOR Logic Representations]] (planned): circuits with XOR as a basic gate.
 - [[Knowledge Compilation and Model Counting]] (planned): the main user of random XORs.
+- [[CRC and GF(2) Code Generation]]: tables, folding and bit matrices for the same linear functions, and the full list of compiler bugs around CRC loops.

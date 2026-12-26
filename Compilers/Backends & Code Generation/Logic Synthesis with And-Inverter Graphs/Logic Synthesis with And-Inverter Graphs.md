@@ -33,7 +33,7 @@ sources:
   - https://www.iwls.org/iwls2026/
   - https://github.com/alanminko/iwls2026-ls-contest/
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -426,3 +426,4 @@ If the passes are fixed, the remaining freedom is the **recipe**: the sequence o
 - [[High-Level Synthesis from Functional Languages]], [[LLM-Driven High-Level Synthesis]] and [[Dynamically Scheduled HLS and Elastic Circuits]]: the flows that produce the RTL this note optimizes.
 - [[HLS Design Space Exploration]]: the same search-over-knobs problem one level up.
 - [[MLIR]]: CIRCT's hardware dialects, another compiler stack for RTL.
+- [[CRC and GF(2) Code Generation]]: finding the fewest XOR gates for a linear function, with and without cancellation.

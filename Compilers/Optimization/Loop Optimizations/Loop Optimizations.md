@@ -504,3 +504,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[Concurrency Memory Models]] — Why LICM may not introduce a store on a path that never stored: another thread could see it.
 - [[Loop Invariants and Hoare Logic]] — The other meaning of "loop invariant": a predicate true at the loop head, used in proofs.
 - [[XOR and Algebraic Reasoning in Solvers]] — How GCC and LLVM recognize a bit-by-bit CRC loop and prove the replacement right.
+- [[CRC and GF(2) Code Generation]] — What replaces a recognized CRC loop: table, carry-less multiply or CRC instruction, and why the endless-loop bug in GCC 16.1 happened.

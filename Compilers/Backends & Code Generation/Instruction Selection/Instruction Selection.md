@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2505.22610
   - https://arxiv.org/abs/2511.01183
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -480,3 +480,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[Branch Lowering and If-Conversion]] — How selects become cmov or csel and switches become jump tables, bit tests and search trees.
 - [[Floating-Point Error Analysis Tools]] — Chassis and Herbie platforms: selecting target operators with accuracy as a second cost.
 - [[Logic Synthesis with And-Inverter Graphs]] — Technology mapping in hardware synthesis: covering an and-inverter graph with LUTs or library cells by Boolean matching.
+- [[CRC and GF(2) Code Generation]] — Choosing between a table, a carry-less multiply and a dedicated instruction for one linear function.

@@ -42,7 +42,7 @@ sources:
   - https://lkml.rescloud.iu.edu/hypermail/linux/kernel/2606.1/14295.html
   - https://lwn.net/Articles/1078699/
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -529,3 +529,4 @@ Open problems:
 - [[Transient Execution Attacks and Mitigations]] — Why Apple protects tag values from speculation.
 - [[LLVM]] — Where AllocToken and Scudo live.
 - [[Pointer Authentication]] — The signed pointers Apple's type signatures track, and arm64e's other protections.
+- [[CRC and GF(2) Code Generation]] — How a CRC-32, the core of Scudo's header checksum, is computed with and without a CRC instruction.

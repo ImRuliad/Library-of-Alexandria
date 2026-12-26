@@ -616,3 +616,4 @@ Open problems as of late 2026:
 - [[Floating-Point Decision Procedures]] — The solvers behind Minotaur's float rewrites.
 - [[Proof Complexity for Solver Builders]] — Why rewrites that regroup products should be normalized before the solver sees them.
 - [[Symmetry Breaking in SAT]] — Canonical register naming as a special case of keeping one of many look-alikes.
+- [[CRC and GF(2) Code Generation]] — Shortest XOR programs for linear functions, a corner where the search problem is well studied.

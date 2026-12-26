@@ -44,7 +44,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251215/1800518.html
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250224/1576275.html
 created: 2026-11-27
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -502,3 +502,4 @@ quadrantChart
 - [[Precise Hardware Sampling]] — Measuring the real machine: what a sampled pc means on an out-of-order core, and PEBS, IBS and SPE.
 - [[Worst-Case Execution Time Analysis]] — Pipeline models that must be sound rather than accurate, and why timing anomalies break "assume the worst at each step".
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — Load-store queues, speculation and tagged out-of-order execution rebuilt as FPGA circuits by a compiler.
+- [[CRC and GF(2) Code Generation]] — A latency-bound chain in practice: why one-byte carry-less steps can lose to a table and folding wins by two orders of magnitude.

@@ -321,7 +321,7 @@ Good solvers have the same problem further out. Armin Biere wrote in 2016 that n
 
 A 2026 study by Biere, Brain, Kroening, Manthey and Tautschnig takes the proofs apart ([Pragmatics of SAT](https://ceur-ws.org/Vol-4289/paper6.pdf)):
 
-- **Carries are to blame.** Keep the same grid of partial products but drop the carries (multiplication over GF(2), the "carry-less" kind used in CRCs). At 9 bits the conflicts fall from 940,195 to 3,686.
+- **Carries are to blame.** Keep the same grid of partial products but drop the carries (multiplication over GF(2), the "carry-less" kind [[CRC and GF(2) Code Generation|used in CRCs]]). At 9 bits the conflicts fall from 940,195 to 3,686.
 - **The shape of the adder tree matters little.** For integers, a chain and a parallel tree took nearly the same time at 8 bits (5.65 and 5.78 seconds).
 - **Hints helped little.** Telling the solver which partial products correspond did not shorten the search. Restricting it to the strip of the circuit that the known short proof uses cut the conflicts to a third, still 272,390 at 9 bits.
 - **The encoding helps.** Counting the ones in each column first and propagating carries in a second pass ("comba-cs") makes the two circuits look alike to CaDiCaL, which can then merge them (the authors infer this; they didn't switch the merging off to test it):
@@ -586,3 +586,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Proof Complexity for Solver Builders]]: why regrouping a product should happen before bit-blasting.
 - [[Symmetry Breaking in SAT]]: the preprocessing that helps when a query has many interchangeable parts, which arithmetic identities mostly don't.
 - [[XOR and Algebraic Reasoning in Solvers]]: algebra on circuits in more depth: term counts, guess and prove, and proofs in Lean.
+- [[CRC and GF(2) Code Generation]]: What carry-less multiplication is used for once it reaches machine code.
