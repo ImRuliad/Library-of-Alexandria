@@ -35,7 +35,7 @@ sources:
   - https://docs.nvidia.com/cuda/curand/device-api-overview.html
   - https://www.graphcore.ai/posts/introducing-second-generation-ipu-systems-for-ai-at-scale
 created: 2026-11-29
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -354,3 +354,4 @@ Graphcore's UE5M3 recipe narrows it further: SR "only for the upstream-gradient 
 - [[Low-Precision Quantization Kernels - NVFP4 and MXFP8]] — The full quantizer around the `.rs` convert: amax, scales, swizzled layout and the columnwise wgrad copies.
 - [[Random Hadamard Transforms in Low-Precision Training Kernels]] — The rotation that bounds SR's variance on wgrad operands, run in the same fused kernel.
 - [[Floating-Point Error Analysis Tools]] — Sound and probabilistic error-bound tools, including ProbTaylor's concentration-inequality bounds.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — What rounding does to positions in a physics solver.

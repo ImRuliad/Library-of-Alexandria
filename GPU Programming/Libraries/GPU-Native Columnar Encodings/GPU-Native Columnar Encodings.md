@@ -34,7 +34,7 @@ sources:
   - https://infoq.com/presentations/vortex-columnar-file-format-gpu-streaming
   - https://iceberglakehouse.com/posts/fsst-alp-parquet-encodings/
 created: 2026-12-10
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -428,3 +428,4 @@ Numbers worth knowing:
 - [[Instruction Cache and Code Size on GPUs]] — The cost of one specialized kernel per width.
 - [[GPU Tokenization for LLMs]] — BPE merges, the same idea OnPair uses to build string dictionaries.
 - [[Vectorization]] — FastLanes' CPU origin: scalar code laid out so compilers vectorize it.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — Frame of reference and bit-packing applied to 3D positions.

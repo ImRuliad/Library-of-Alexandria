@@ -303,7 +303,7 @@ The simplest builder rule goes from the leaves up:
 | Rounded to 1/1024 m | 9.8 | 17.1 |
 | Converted to 16-bit floats | 10.7 | 15.6 |
 
-Rounding must happen once, for the whole mesh. If each block rounded on its own, two blocks could place the same corner differently and open a crack.
+Rounding must happen once, for the whole mesh. If each block rounded on its own, two blocks could place the same corner differently and open a crack. [[Meshlet and Vertex Compression for GPU Kernels]] shows how often that happens.
 
 ### Sharing a Block Between Leaves
 
@@ -447,7 +447,7 @@ Their blocks hold at most 8 triangles and 9 full-precision corners. The paper no
 | Full blocks | Lowest | Four to seven times | Helps | Bit packing, large boxes |
 
 - **Bytes are not time.** Fewer bytes per ray helped in the simulator of the Merged Nodes paper. On a software tracer, 31 triangle tests instead of 7 may cost more than the saved reads. This note has no GPU timing for either.
-- **Refits.** Pairs that share an edge stay together when a mesh deforms. Prefixes do not survive so easily: if a corner moves, the shared bits can change and the block may no longer fit. A format for moving meshes needs spare room.
+- **Refits.** Pairs that share an edge stay together when a mesh deforms. Prefixes do not survive so easily: if a corner moves, the shared bits can change and the block may no longer fit. A format for moving meshes needs spare room. [[Meshlet and Vertex Compression for GPU Kernels]] measures how much.
 - **Overlap queries.** [[8-Wide BVHs for Collision and Overlap Queries|Collision trees]] usually keep one triangle per leaf. With pairs, each hit stands for two triangles, and the exact test has to sort out which one it was. The effect on candidate counts was not measured here.
 - **Which partner is best?** The smallest joint box is the obvious choice. A better rule might also look at how the pair fits its neighbors. No comparison on GPUs was found.
 - **Fast builds for full blocks.** The Merged Nodes build times come from one CPU thread. Checking the fit needs a small set of distinct corners per candidate, which is an awkward job for a warp.
@@ -487,3 +487,4 @@ Their blocks hold at most 8 triangles and 9 full-precision corners. The paper no
 - [[Sorting and Hashing on GPUs]] — Sorting triangles or edges to find partners.
 - [[Parallel Reduction and Scan]] — Compacting the list of pairs.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Another way to avoid repeating work for shared corners.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — How 128-byte triangle blocks are packed and decoded, with sizes, cost and moving meshes.

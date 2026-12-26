@@ -488,3 +488,4 @@ Two shortcuts skip collapsing altogether:
 - [[Parallel Reduction and Scan]] — Fixed addresses instead of atomic counters.
 - [[Kernel Launch Internals and Launch Overhead]] — Why fewer launches help small trees.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Overlap searches that run on these trees.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — How to store the triangles below the tree in 3 to 8 bytes each.

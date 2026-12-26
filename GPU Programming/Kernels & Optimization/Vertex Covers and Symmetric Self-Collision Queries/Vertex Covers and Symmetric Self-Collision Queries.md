@@ -393,3 +393,4 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Independent sets, the complement of vertex covers.
 - [[Sorting and Hashing on GPUs]] — The Morton sort behind leaf ranks.
 - [[Reproducible Floating-Point Summation]] — Why pair order matters for the last bits.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — Blocks that repeat shared corners, and what that costs when the mesh moves.

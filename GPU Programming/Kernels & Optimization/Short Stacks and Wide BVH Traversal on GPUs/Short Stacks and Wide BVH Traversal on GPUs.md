@@ -458,3 +458,4 @@ The rebuild question matters because collapsing and compressing adds build work 
 - [[GPU Memory Hierarchy]] — Shared memory, L1 and local memory.
 - [[Register Pressure and Spilling]] — Why a stack array leaves the registers.
 - [[Warp Divergence and Warp-Level Primitives]] — Postponed tests and refilled lanes.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — The same anchor-and-offset packing for triangle corners.

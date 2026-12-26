@@ -43,7 +43,7 @@ sources:
   - https://arxiv.org/pdf/2602.17335
   - https://www.nvidia.com/en-eu/data-center/technologies/rubin/
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -494,3 +494,4 @@ Part of [[Device-Side Math Libraries (MathDx)]]: block- and warp-level LZ4 and A
 - [[LLM Serving]] — Disaggregated prefill/decode, where KV transfer compression applies.
 - [[Distributed Training]] — Checkpointing and collective traffic.
 - [[Quantization]] — The lossy step that usually comes before a lossless backend.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — Lossy packing for triangle meshes that a kernel can read in place.

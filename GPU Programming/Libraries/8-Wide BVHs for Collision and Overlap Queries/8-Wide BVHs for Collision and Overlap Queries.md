@@ -444,3 +444,4 @@ How to read it:
 - [[Collision-Free Line Searches in GPU IPC]] — Where refits happen inside a solver step.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — A solver built on nearest-distance queries.
 - [[Certified Floating-Point Decisions on GPUs]] — Rounding so that a rejection is always safe.
+- [[Meshlet and Vertex Compression for GPU Kernels]] — Packed triangle blocks, and why moving meshes outgrow them.
