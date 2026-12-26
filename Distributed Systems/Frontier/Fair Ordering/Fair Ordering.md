@@ -345,7 +345,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - **Manufactured cycles.** Clients can deliberately create Condorcet cycles to scramble honest transactions; ranked-pairs ordering, decrypt-then-order and fast broadcast each help partially ([Condorcet Attack](https://arxiv.org/pdf/2306.15743)).
 - **Dissemination.** A transaction seen by fewer than $f+1$ honest nodes can be suppressed or have its metadata falsified ([SoK](https://arxiv.org/html/2411.09981v3)), so fair ordering depends on [[Reliable Broadcast]] reaching enough nodes first.
 - **Which rule is right?** Arrival order, random order and fee order each have defenders; the SoK notes fee-based ordering may give higher social welfare, and Arbitrum's move from Timeboost to priority fees shows production systems often choose a transparent auction over fairness ([SoK](https://arxiv.org/html/2411.09981v3); [Arbitrum](https://docs.arbitrum.io/how-arbitrum-works/timeboost/how-to-use-timeboost)).
-- **Trust in hardware.** DBO trusts release buffers, Pompē-SRO can use TEEs, and blind ordering trusts a key committee; each moves trust rather than removing it ([DBO](https://arxiv.org/pdf/2303.16139); [Equal Opportunity](https://www.usenix.org/node/318518)).
+- **Trust in hardware.** DBO trusts release buffers, Pompē-SRO can use TEEs, and blind ordering trusts a key committee; each moves trust rather than removing it (see [[TEE-Attested Block Building]]) ([DBO](https://arxiv.org/pdf/2303.16139); [Equal Opportunity](https://www.usenix.org/node/318518)).
 
 ## ***Resources***
 ---
@@ -398,4 +398,5 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.
 - [[Stablecoin Freezes and Issuer Blacklists]]: issuer freezes are transactions too, and targets now pay proposers to get their escape ordered first.
 - [[Proposer Boost and Reorg Attacks]]: timing games, where proposers delay blocks to capture more MEV, and the honest reorgs that limit them.
+- [[TEE-Attested Block Building]]: running the orderer in trusted hardware so outsiders can check which ordering code it runs.
 - [[Private Order Flow and Protected Transactions]]: the off-protocol answer in production today: protect RPCs and order-flow auctions that hide swaps from sandwich bots by trusting builders and searchers, and how that leaks.

@@ -478,4 +478,5 @@ Loopring is the sharpest case. It had the textbook hatch: a forced withdrawal, a
 - [[Failure Models]] — crash against Byzantine, the split between outage and censorship.
 - [[Reconfiguration]] — draining in-flight work before changing the rules.
 - [[Backup and Point-in-Time Recovery]] — recovery paths have to be rehearsed.
-- Planned: [[Cross-Chain Bridge Security]], [[TEE-Attested Block Building]].
+- [[TEE-Attested Block Building]] — proving a sequencer or batch poster follows its rules, which still can't show what it dropped.
+- Planned: [[Cross-Chain Bridge Security]].

@@ -43,7 +43,7 @@ sources:
   - https://manufacturingdive.com/news/fy-2027-ndaa-restricts-exports-advanced-semiconductors-nvidia/876996
   - https://www.cnas.org/publications/commentary/sharper-the-2027-ndaa
 created: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-26
 ---
 
 # Secure Localization and Position Verification
@@ -416,6 +416,7 @@ Aircraft broadcast their own GNSS position over ADS-B with no authentication. Gr
 - [[Signal-Level GNSS Authentication]]: why a device's own GNSS fix can't prove its location.
 - [[Securing Time]] and [[Clock Synchronization]]: the same "delay can only be added" rule, applied to time.
 - [[Broadcast Authentication and Delayed Key Disclosure]]: one-way broadcast settings like ADS-B and GNSS.
+- [[TEE-Attested Block Building]]: Proof of Cloud, which shows that an attested machine sits in a known provider's data centre.
 - [[Confidential Computing]]: hardware roots of trust and attestation, which chip location checks build on.
 - [[Failure Models]] and [[Byzantine Fault Tolerance]]: adversary models; colluding provers are Byzantine nodes with geometry.
 - [[Proof-of-Stake Consensus]] and [[Peer Discovery and Kademlia DHTs]]: Sybil resistance and eclipse attacks, the identity problems witness proofs inherit.

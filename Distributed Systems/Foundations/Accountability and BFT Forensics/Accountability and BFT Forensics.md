@@ -40,7 +40,7 @@ sources:
   - https://arxiv.org/pdf/2204.08670
   - https://consensus.ethereum.foundation/themes/fast-finality
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -434,4 +434,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Inactivity Leak Attacks and Partition Safety]] — conflicting finalization with no slashable evidence, because the leak changes each branch's weights
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the availability-finality dilemma that accountability gadgets mirror
 - [[Stateful Signature Key Management for Validators]] — post-quantum validator keys, where a reused leaf lets someone else produce slashable evidence
+- [[TEE-Attested Block Building]] — why a TEE break that leaks secrets leaves no evidence while one that equivocates does
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

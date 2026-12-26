@@ -31,6 +31,8 @@ sources:
   - https://cow.fi/learn/special-mechanisms-group-acquires-mev-blocker-rpc-to-advance-state-of-the-art-backrunning-auction-infrastructure
   - https://dealroom.co/news/164919-gattaca-buys-mev-startup-blink-labs-handing-tokentus-a-portfolio-exit
   - https://buildernet.org/blog/introducing-buildernet
+  - https://buildernet.org/docs/architecture
+  - https://blog.stake.fish/mev-boost-relays-2026/
   - https://arxiv.org/html/2609.28115v1
   - https://arxiv.org/html/2505.19708v1
   - https://arxiv.org/pdf/2509.16052
@@ -40,7 +42,7 @@ sources:
   - https://ben-weintraub.com/files/flashbots.pdf
   - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -181,7 +183,7 @@ timeline
 - **Oct 6, 2021, Protect for users.** Flashbots launched a public beta of Protect, an RPC that routed transactions needing front-running protection to Flashbots and sent plain transfers and approvals to the public mempool. The pitch was front-running protection, no fees for failed transactions and block priority ([Flashbots](https://writings.flashbots.net/announcing-protect)).
 - **Apr 2023, auctions that pay users.** CoW Swap, Agnostic Relay and Beaver Build launched MEV Blocker on April 5, with at least 90% of winning backrun bids going to users ([The Block](https://www.theblock.co/post/225023/ethereum-projects-come-together-on-mev-blocker-rpc-launch-to-share-profits-with-users)). Flashbots released the MEV-Share beta inside Protect on April 20, with user-set privacy hints ([The Block](https://www.theblock.co/amp/post/227310/flashbots-mev-share-ethereum-users)).
 - **2023 to 2024, the concentration problem is measured.** Öz et al. found exclusive flow made up 66.69% of block value using 19.6% of gas, and three builders produced about 80% of blocks from October 2023 to March 2024 ([arXiv 2407.13931](https://arxiv.org/html/2407.13931v1)). Wang et al. found private flow at about 12% of transactions but 54.59% of block value, with the top three builders winning over 95% of auctions ([arXiv 2410.12352](https://arxiv.org/html/2410.12352v3)).
-- **Nov 18, 2024, BuilderNet.** Flashbots, Beaverbuild and Nethermind launched a builder network running in trusted execution environments (TEEs), where each instance shares the flow it receives with the others and refunds are paid by an open rule. It was pitched as a way to "neutralize exclusive orderflow deals" ([BuilderNet](https://buildernet.org/blog/introducing-buildernet)). TEEs are covered in [[Confidential Computing]].
+- **Nov 18, 2024, BuilderNet.** Flashbots, Beaverbuild and Nethermind launched a builder network running in trusted execution environments (TEEs), where each instance shares the flow it receives with the others and refunds are paid by an open rule. It was pitched as a way to "neutralize exclusive orderflow deals" ([BuilderNet](https://buildernet.org/blog/introducing-buildernet)). The hardware is covered in [[Confidential Computing]], the design and what became of it in [[TEE-Attested Block Building]].
 - **2025, freezes go private.** USDT's issuer returned to private submission at scale in 2025 (74 observed private submissions), and USDC's issuer adopted it from December 2024; evaders had used private channels since November 2022 ([Wu et al.](https://arxiv.org/html/2603.27739v1)).
 - **2026, consolidation and audit.** Consensys's Special Mechanisms Group bought MEV Blocker (announced January 26), Gattaca bought Blink's operator (October 22), and Heimbach et al. published the first cross-chain study of sandwiches on protected flow (September 23).
 
@@ -227,7 +229,7 @@ sequenceDiagram
 | **MEV Blocker, `/fast`** | Curated searchers with API keys (no signatures; slippage stripped from swaps; some decoys); bonded builders | 90% of backrun value to user; 90% of attributable builder fees as gas rebates | Builders pay weekly dues, not per-transaction fees ([MEV Blocker](https://docs.mevblocker.io/concepts/order-flow-auction)) |
 | **MEV Blocker, `/fullprivacy`** | Builders only | None | "Maximum privacy, no rebates" ([endpoints](https://docs.mevblocker.io/reference/api/transaction-endpoints)) |
 | **Blink, Merkle** | Approved searchers see the full transaction | Small or none in the 2025 benchmark | Merkle later merged into Blink ([Heimbach et al.](https://arxiv.org/html/2609.28115v1); [benchmark](https://arxiv.org/html/2505.19708v1)) |
-| **BuilderNet** | Every BuilderNet instance (TEEs run by permissioned operators) | Refund rule based on value contributed | Each operator picks its own compliance policy ([BuilderNet](https://buildernet.org/blog/introducing-buildernet)) |
+| **BuilderNet** | BuilderNet, run without external operators; since September 2026 its builder nodes are not in TEEs ([docs](https://buildernet.org/docs/architecture)) | Refund rule based on value contributed | Launched as TEEs run by several approved operators ([BuilderNet](https://buildernet.org/blog/introducing-buildernet)); see [[TEE-Attested Block Building]] |
 | **Public mempool** | Everyone | None | Most resistant to a single censor |
 
 Two patterns stand out. Every refund needs someone to see enough to price the backrun, so refund and privacy pull against each other. And adding builders (Protect's `builder` parameter, fast mode) requires "trusting that builder", in Flashbots' own words ([settings guide](https://docs.flashbots.net/flashbots-protect/settings-guide)).
@@ -314,6 +316,7 @@ The authors call all of these lower bounds, because private routing is mostly in
 
 - **Ownership.** MEV Blocker was acquired by Special Mechanisms Group, Consensys's mechanism design group (announced January 26, 2026). At that point it reported more than 4.5 million unique users and 6,177 ETH in rebates paid; CoW DAO stays focused on CoW Protocol and CoW Swap ([CoW DAO](https://cow.fi/learn/special-mechanisms-group-acquires-mev-blocker-rpc-to-advance-state-of-the-art-backrunning-auction-infrastructure)). Gattaca, a London infrastructure company, bought Blink Labs' operator on October 22, 2026; the seller said Blink processes more than 15 million transactions a day across chains ([dealroom](https://dealroom.co/news/164919-gattaca-buys-mev-startup-blink-labs-handing-tokentus-a-portfolio-exit)). Consensys also makes MetaMask, so one company now owns a major wallet and a major OFA.
 - **Products today.** Protect's default sends only to the Flashbots builder with a 90/10 refund split; its `/fast` endpoint shares full transactions with searchers running in TEEs ([settings guide](https://docs.flashbots.net/flashbots-protect/settings-guide)). MEV Blocker's current docs describe bonded builders paying weekly dues, curated searchers with API keys, decoys, and 90% rebates ([MEV Blocker](https://docs.mevblocker.io/concepts/order-flow-auction)).
+- **BuilderNet left its enclaves.** Its docs say that while it is "transitioning to a new security model" its nodes "are not running in TEEs", though backrunning and routing services still are ([BuilderNet](https://buildernet.org/docs/architecture)). For now, sending it private flow means trusting the operator again. Its share of MEV-Boost blocks was 15.0% in October 2026, down from 29.8% a year earlier ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/)). See [[TEE-Attested Block Building]].
 - **Audit.** The September 2026 study found one entity running 30,607 sandwiches on Ethereum protected flow, with the largest bot active from November 2025 to June 2026 ([arXiv 2609.28115](https://arxiv.org/html/2609.28115v1)).
 - **Protocol changes.** Glamsterdam, with enshrined PBS (EIP-7732), is live on testnets and set for Ethereum mainnet on January 26, 2027 (see [[Enshrined Proposer-Builder Separation]]). It replaces the relay's escrow role but not private order flow. FOCIL inclusion lists, declined for Hegotá on December 10, 2026 ([ethereum.org](https://ethereum.org/roadmap/hegota/)), would guarantee inclusion but not position, and wouldn't cover private MEV transactions (see [[Fair Ordering]]).
 - **Encrypted mempools ([[Encrypted Mempools and Threshold Decryption]]).** Passerat-Palmbach's SoK (AFT 2026, October 2) traces threshold-encrypted mempools from Shutter and Ferveo to designs with batched decryption, silent setup, epochless encryption and collision-free encoding, and maps them onto Ethereum's EIP-8105 and LUCID debate. It argues they block toxic MEV but also block the same-block auctions that refund users, and proposes "programmable privacy", where trusted code acts on encrypted state before it is revealed ([AFT 2026](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22)).
@@ -327,7 +330,7 @@ The authors call all of these lower bounds, because private routing is mostly in
 - **Privacy vs refund.** A refund needs searchers to see enough to price a backrun; full privacy pays nothing. Hints and decoys try to give searchers just enough, and the 2026 audit shows that combining feeds can undo the trimming.
 - **Privacy vs inclusion.** Fewer builders means a smaller exposure set but slower inclusion and a single point of censorship. More builders means faster landing and more parties to trust.
 - **Trust is contractual.** Refund conditions, "no front-running" promises, searcher curation and TEE attestations are enforced by reputation, bonds and hardware vendors, not by consensus. A dishonest member of the exposure set leaves no protocol-visible trace.
-- **Concentration.** Private flow rewards builders who already win, which threatens censorship resistance and lowers proposer revenue in Wang et al.'s model ([arXiv 2410.12352](https://arxiv.org/html/2410.12352v3)). BuilderNet's flow sharing is one counter; whether it changes market shares is a question for [[Blockspace Auctions and Builder Markets]].
+- **Concentration.** Private flow rewards builders who already win, which threatens censorship resistance and lowers proposer revenue in Wang et al.'s model ([arXiv 2410.12352](https://arxiv.org/html/2410.12352v3)). BuilderNet's flow sharing was one counter, but its share of blocks roughly halved in the year to October 2026 ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/)); why is a question for [[Blockspace Auctions and Builder Markets]].
 - **Vertical integration.** A wallet company owning an OFA (Consensys and MEV Blocker), or an OFA operator also running builders or searchers, raises the question of whose interest the routing serves.
 - **Reorgs as a leak.** Any private transaction in a block that later reorgs becomes public. Reducing reorgs ([[Reorg-Resilient Fork Choice]]) is also a privacy fix.
 - **Dual use.** The same channels protect users from sandwiches and help freeze targets outrun issuers. Neutral ordering and censorship resistance can't tell the two apart ([[Stablecoin Freezes and Issuer Blacklists]]).
@@ -348,7 +351,8 @@ The authors call all of these lower bounds, because private routing is mostly in
 - [The Block, MEV Blocker launch](https://www.theblock.co/post/225023/ethereum-projects-come-together-on-mev-blocker-rpc-launch-to-share-profits-with-users) (Apr 5, 2023)
 - [CoW DAO, SMG acquires MEV Blocker](https://cow.fi/learn/special-mechanisms-group-acquires-mev-blocker-rpc-to-advance-state-of-the-art-backrunning-auction-infrastructure) (Jan 26, 2026)
 - [dealroom, Gattaca buys Blink Labs](https://dealroom.co/news/164919-gattaca-buys-mev-startup-blink-labs-handing-tokentus-a-portfolio-exit) (Oct 22, 2026)
-- [BuilderNet, Introducing BuilderNet](https://buildernet.org/blog/introducing-buildernet) (Nov 18, 2024)
+- [BuilderNet, Introducing BuilderNet](https://buildernet.org/blog/introducing-buildernet) (Nov 18, 2024) and [current overview](https://buildernet.org/docs/architecture)
+- [stake.fish, MEV-Boost relays in 2026](https://blog.stake.fish/mev-boost-relays-2026/) (Oct 29, 2026), builder shares
 - [Heimbach, Solmaz, Öz and Ferreira Torres, No Place to Hide: An Analysis on Protected Order Flow Sandwich Attacks](https://arxiv.org/html/2609.28115v1) (arXiv, Sep 23, 2026)
 - [Vinyas and Janicot, Private MEV Protection RPCs: Benchmark Study](https://arxiv.org/html/2505.19708v1) (CoW DAO, Feb 24, 2025)
 - [Pahari and Canidio, How Exclusive are Ethereum Transactions? Evidence from non-winning blocks](https://arxiv.org/pdf/2509.16052) (Nov 2025)
@@ -374,7 +378,8 @@ The authors call all of these lower bounds, because private routing is mostly in
 - [[Proposer Boost and Reorg Attacks]] and [[Reorg-Resilient Fork Choice]] — reorgs, which publish private transactions.
 - [[Approval and Permit Phishing]] — revoking a phished permission is a race that private submission can help win.
 - [[Transaction Simulation for Wallet Security]] — the simulation step wallets and RPCs run before sending.
-- [[Confidential Computing]] — the TEEs behind BuilderNet and fast-mode searchers.
+- [[TEE-Attested Block Building]] — builders inside trusted hardware: what an attestation proves, and why BuilderNet's nodes stepped out of it.
+- [[Confidential Computing]] — the TEEs behind fast-mode searchers and, until 2026, BuilderNet's nodes.
 - [[Byzantine Fault Tolerance]] — the general problem of a trusted set that might misbehave.
 - [[Proof-of-Stake Consensus]] — slots, proposers and builders on Ethereum.
 - Planned: [[Encrypted Mempools and Threshold Decryption]] (the main proposed replacement) and [[Transaction Relay and Mempool Sync]] (how the public mempool gossips what private flow avoids).

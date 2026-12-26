@@ -367,4 +367,5 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Proposer Boost and Reorg Attacks]] — how a late or withheld L1 block gets reorged, the risk a preconfirmer carries.
 - [[Private Order Flow and Protected Transactions]] — private channels and order-flow auctions that route transactions around the public mempool today.
 - [[Rollup Escape Hatches and Forced Inclusion]] — the fallback that non-based rollups need, and Taiko's forced queue beside the others.
+- [[TEE-Attested Block Building]] — confirmations backed by attested hardware instead of slashable stake.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

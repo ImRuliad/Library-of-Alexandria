@@ -39,7 +39,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-targets-jan-26-for-glamsterdam-mainnet-upgrade
   - https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -418,6 +418,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - [[Bundler and Paymaster Markets]] — ERC-4337 bundlers as small builders, bundle frontrunning, and the bundler-as-builder argument.
 - [[Private Order Flow and Protected Transactions]] — the private and exclusive flow builders compete on, and why it concentrates the market ePBS leaves in place.
+- [[TEE-Attested Block Building]] — the hardware route to a trustworthy builder, and why BuilderNet's nodes left it in 2026.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].
 - [[Differential Testing of Consensus Clients]] — Gloas fork choice compliance tests, the Lodestar PTC signature gap they missed, and the multi-client ePBS scenarios.
 - [[Non-Finality Resilience Testing]] — Glamsterdam devnet-9's non-finality test and the ePBS proof of concept that survived about an hour without blocks.

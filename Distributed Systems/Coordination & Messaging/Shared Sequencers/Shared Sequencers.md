@@ -50,6 +50,7 @@ sources:
   - https://blog.arbitrum.io/product-priorities-2026/
   - https://docs.starknet.io/resources/version-notes/
   - https://www.optimism.io/blog/optimism-partners-with-flashbots
+  - https://docs.base.org/upgrades/denim/200ms-blocks
 created: 2026-12-19
 updated: 2026-12-26
 ---
@@ -258,7 +259,7 @@ The Arbitrum Nitro integration shows the mechanics ([Espresso docs](https://docs
 3. The TEE signs the batch's blob hashes; the rollup's Sequencer Inbox contract checks that signature and reverts if it is wrong.
 4. **Escape hatch:** the batch poster first asks the contract `IsHotshotLive`. If Espresso is down, each chain chooses either to wait or to post *without* the consistency check.
 
-So the guarantee is "the sequencer can't **equivocate**": once Espresso confirms a block, "the chain cannot post a different version to Ethereum" ([Arbitrum blog](https://blog.arbitrum.io/how-espresso-powers-arbitrum-chains/)). That is a narrower product than shared sequencing, and Espresso now describes it that way: finality "through decentralized Proof of Stake consensus, not sequencer confirmations", with each application environment running its own sequencer ([Espresso docs](https://docs.espressosys.com/network)). See [[Confidential Computing]] for what the TEE step trusts.
+So the guarantee is "the sequencer can't **equivocate**": once Espresso confirms a block, "the chain cannot post a different version to Ethereum" ([Arbitrum blog](https://blog.arbitrum.io/how-espresso-powers-arbitrum-chains/)). That is a narrower product than shared sequencing, and Espresso now describes it that way: finality "through decentralized Proof of Stake consensus, not sequencer confirmations", with each application environment running its own sequencer ([Espresso docs](https://docs.espressosys.com/network)). See [[TEE-Attested Block Building#Espresso's Batcher, a Guard at the Exit|TEE-Attested Block Building]] for the OP Stack version, the cost of checking the attestation and what a break would allow, and [[Confidential Computing]] for the hardware.
 
 ### Worked Example, Stopping an Equivocating Sequencer
 
@@ -326,7 +327,7 @@ The other path to decentralization skips sharing entirely:
 
 - **Starknet** (v0.14.0, mainnet Sep 1, 2025): "Decentralized sequencing is introduced, with three sequencers" that take turns building blocks and agree with Tendermint; block time fell from about 30 s to about 6 s, and a `PRE_CONFIRMED` block status was added ([Starknet version notes](https://docs.starknet.io/resources/version-notes/)).
 - **Arbitrum.** Its docs keep a long-term plan for "decentralized fair sequencing", where a committee collectively decides order, with no timeline ([Arbitrum docs](https://docs.arbitrum.io/sequencer)). The 2024 Decentralized Timeboost spec was the concrete version. What shipped instead was a centralized auction: Timeboost from April 2025, then priority-fee rounds (see [[Fair Ordering]]). Arbitrum's June 2026 product priorities don't mention sequencer decentralization; they describe 125 ms ordering rounds that "can capture additional revenue to Arbitrum One" ([Arbitrum blog](https://blog.arbitrum.io/product-priorities-2026/)).
-- **OP Stack.** Optimism's August 2025 partnership with Flashbots spreads Flashblocks ("200ms confirmation times", live on Base and Unichain), rollup-boost for third-party builders, and TEE-verified block building ([Optimism](https://www.optimism.io/blog/optimism-partners-with-flashbots)). These make one sequencer faster and more verifiable; they don't replace it.
+- **OP Stack.** Optimism's August 2025 partnership with Flashbots spreads Flashblocks ("200ms confirmation times", live at the time on Base and Unichain), rollup-boost for third-party builders, and TEE-verified block building ([Optimism](https://www.optimism.io/blog/optimism-partners-with-flashbots); see [[TEE-Attested Block Building]]). Base has since dropped Flashblocks for real 200 ms blocks, with its Denim upgrade on November 5, 2026 ([Base](https://docs.base.org/upgrades/denim/200ms-blocks)). These make one sequencer faster and more verifiable; they don't replace it.
 - **Based rollups** hand ordering to Ethereum's own proposers, which makes L1 the shared sequencer for every based rollup; see [[Based Preconfirmations and Proposer Lookahead]].
 
 ### The Designs Side by Side
@@ -425,6 +426,7 @@ $$
 - [[Erasure Coding]] — the coding behind EspressoDA's VID.
 - [[Recursive Proof Aggregation]] — one proof over many rollups' blocks, as Compose's settlement needs.
 - [[Restaking and Shared Security]] — another way rollups and services share one validator set.
+- [[TEE-Attested Block Building]] — the batch poster's enclave next to TEE block builders, and what each one's attestation proves.
 - [[Confidential Computing]] — the TEE batch poster's trust base.
 - [[Intent-Based Interop and Solvers]] — cross-rollup transfers without shared ordering: solvers front funds and settle later.
 - [[Optimistic Oracles and Challenge Windows]] — fault-proof windows (OP Stack, BoLD) and ETHBEAT's 5-day Stage 1 minimum.
