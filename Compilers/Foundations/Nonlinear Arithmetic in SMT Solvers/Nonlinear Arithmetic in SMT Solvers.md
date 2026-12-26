@@ -33,6 +33,7 @@ sources:
   - https://hanielbarbosa.com/papers/2026fmcad-ffproofs.pdf
   - https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md
   - https://github.com/Z3Prover/z3/issues/11315
+  - https://releasealert.dev/github/Z3Prover/z3
   - https://github.com/cvc5/cvc5/blob/main/NEWS.md
   - https://smt-comp.github.io/2026/results/qf_nonlinearrealarith-single-query/
   - https://smt-comp.github.io/2026/results/qf_nonlinearintarith-single-query/
@@ -152,7 +153,7 @@ Finding the proof means choosing *which* facts to multiply. With $n$ inequalitie
 | QF_NIA | Integer | **No** | A single equation is already undecidable |
 | QF_LIA, for contrast | Integer, no products | Yes | NP-complete ([[Linear Arithmetic in SMT Solvers]]) |
 
-For QF_NIA this has a practical meaning. A solver can always find a solution eventually by enumerating integers, but there is "no complete proof system" for *unsat* ([Bjørner, Vienna lectures](https://z3prover.github.io/slides/guest-lectures-wien-2025/lecture4-arithmetic.html)). Every integer solver must sometimes give up or run forever, and a verifier always asks the *unsat* question.
+For QF_NIA this has a practical meaning. A solver can always find a solution eventually by enumerating integers, but "there is no complete proof system for UNSAT" ([Bjørner, Vienna lectures](https://z3prover.github.io/slides/guest-lectures-wien-2025/lecture4-arithmetic.html)). Every integer solver must sometimes give up or run forever, and a verifier always asks the *unsat* question.
 
 ### Division Breaks Even the Reals
 
@@ -214,6 +215,7 @@ The catch is finding it. Nothing in the input mentions $(x-y)^2$. Lean's `nlinar
 timeline
     title Nonlinear arithmetic in solvers
     1930s : Tarski shows the reals are decidable
+    1970 : Matiyasevich settles Hilbert's tenth problem, integers are undecidable
     1975 : Collins introduces cylindrical algebraic decomposition
     1988 : Davenport and Heintz, elimination is doubly exponential
     2010 : Zankl and Middeldorp encode nonlinear problems in bit-vectors
@@ -279,7 +281,7 @@ $$
 
 **A quick win.** Suppose $2 \le x \le 3$, $2 \le y \le 3$ and $xy > 9$. Take the tangent plane at $(3, 2)$. Here $x \le 3$ and $y \ge 2$ are on opposite sides, so $xy \le 2x + 3y - 6 \le 6 + 9 - 6 = 9$. One lemma, and the linear solver reports a conflict.
 
-**A miss.** The array example needs $(h - 1 - i) \cdot w \ge 0$, where none of the factors is compared with a constant. Monotonicity gives $iw \le hw$, but the proof needs $iw + w \le hw$. So a fact that is obvious to a person can fall between the lemma shapes, and other parts of the solver have to supply it, or you do.
+**A miss.** The array example needs $(h - 1 - i) \cdot w \ge 0$, but the tangent lemma needs fixed numbers $a$ and $b$, and here both factors are symbolic. Monotonicity gives $iw \le hw$, but the proof needs $iw + w \le hw$. So a fact that is obvious to a person can fall between the lemma shapes, and other parts of the solver have to supply it, or you do.
 
 ### Worked Example: Closing In on the Square Root of Two
 
@@ -355,7 +357,7 @@ Two gains over plain CAD: polynomials outside the conflict are never projected, 
 
 Since then the work has gone into the *explain* step:
 
-- **Levelwise construction** builds the cell around the sample one variable at a time, choosing among several valid projections at each level ([JSC 2024](https://pureportal.coventry.ac.uk/en/publications/levelwise-construction-of-a-single-cylindrical-algebraic-cell/)). Z3's NLSAT switched to it in 4.15.5 ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
+- **Levelwise construction** builds the cell around the sample one variable at a time, choosing among several valid projections at each level ([JSC 2024](https://pureportal.coventry.ac.uk/en/publications/levelwise-construction-of-a-single-cylindrical-algebraic-cell/)). Z3's NLSAT switched to it in 4.15.5, February 2026 ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 - **Deliberately smaller cells.** When a high-degree polynomial bounds the cell, put a simple linear bound just inside it and avoid an expensive resultant. More cells, each much cheaper: the best version solved 58 more of 1,684 hard instances ([Promies et al. 2025](https://arxiv.org/html/2512.14269v1)). Z3 5.0.0 ships a version of this as "Nl2Lin".
 - **Decision heuristics.** Ordering variables by activity and remembering their last good values, both standard in SAT solvers, clearly beat a fixed order in Yices2 ([CAV 2025](https://link.springer.com/chapter/10.1007/978-3-031-98682-6_3)).
 
@@ -411,7 +413,7 @@ They shine where the reasoning is pure algebra. From $x - y = m \cdot k$ (so $m$
 
 - **Start from the reals.** If the real relaxation is unsat, so is the integer problem.
 - **Branch and bound.** If $x = 2.4$ comes back, add $x \le 2 \vee x \ge 3$ and continue. In NLSAT-style solvers the branch becomes part of conflict analysis ([VMCAI 2017 abstract](https://www.doi.org/10.1007/978-3-319-52234-0_18)). It "might branch infinitely often for the same variable" ([Kremer, Corzilius, Ábrahám 2016](https://gereon-kremer.de/static/2016-casc-nia.pdf)).
-- **Linearization with integer rounding.** Strict inequalities become $\le$ with a step of 1, which makes tangent lemmas bite harder. The Vienna lectures credit incremental linearization with the biggest difference for NIA in Z3.
+- **Linearization with integer rounding.** Strict inequalities become $\le$ with a step of 1, which makes tangent lemmas bite harder. It "makes the biggest difference for solving NIA in Z3" ([Vienna lectures](https://z3prover.github.io/slides/guest-lectures-wien-2025/lecture4-arithmetic.html)).
 - **Divisibility.** From $xy = z$, conclude that $x$ divides $z$; if $x > z \ge 0$ then $z = 0$.
 - **Bounded search.** Bit-blast with small widths, or split a small-domain variable into cases so that each case is linear. Good at finding solutions, no help with proving that none exist.
 
@@ -500,7 +502,7 @@ lemma RowMajorInBounds(i: int, j: int, h: int, w: int)
 
 **Why the caution.** Nonlinear terms make a query sensitive to things that shouldn't matter. The Mariposa study found one of its six projects, vWasmF, almost free of unstable proofs; that project disables the nonlinear solver, "anecdotally prone to instability", among other measures. The authors suggest limiting nonlinear arithmetic but didn't measure its share of the blame ([FMCAD 2023](https://www.andrew.cmu.edu/user/bparno/papers/mariposa.pdf)). See [[Proof Stability in Auto-Active Verifiers]].
 
-**A concrete case, October 2026.** Someone comparing two Z3 versions on 168,334 proof obligations reported one that 5.1.0 proves in 3.5 seconds and 5.3.1 hadn't finished after 300, ignoring its resource limit on the way. Their profile pointed at the cross-nested interval step. Turning off Gröbner reduction brought the answer back in 30 seconds ([Z3 issue 11315](https://github.com/Z3Prover/z3/issues/11315)). The proof was fine; the order in which helpers ran had changed.
+**A concrete case, October 2026.** Someone comparing two Z3 versions on 168,334 proof obligations reported one that 5.1.0 proves in 3.5 seconds and 5.3.1 hadn't finished after 300, ignoring its resource limit on the way. Their profile pointed at the cross-nested interval step. Turning off Gröbner reduction brought the answer back in 30 seconds ([Z3 issue 11315](https://github.com/Z3Prover/z3/issues/11315)). The obligation was provable all along; what changed was how the solver spent its time. Version 5.3.2, released the same day, lists "Respect resource limits during nonlinear common-factor exploration" ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 
 **Compilers mostly use bit-vectors instead.** Machine multiplication wraps, so tools for [[Translation Validation]] and [[Superoptimization]] ask about fixed-width values, which is decidable but not cheap. SAT solvers struggle even to show $a \cdot b = b \cdot a$: in 2017 "no known technique" managed it beyond 16 bits, though Beame and Liew proved that short proofs exist ([arXiv 1705.04302](https://arxiv.org/pdf/1705.04302)). Going the other way, **int-blasting** rewrites a wide `bvmul` as
 
@@ -532,7 +534,7 @@ and uses the integer methods from this note. On 35 smart-contract problems with 
 Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_nonlinearrealarith-single-query/) and [integer](https://smt-comp.github.io/2026/results/qf_nonlinearintarith-single-query/) pages. Entries built on another solver must beat it by 10% to be eligible, which Z3-GEX missed here; it won the parallel ranking for reals.
 
 - **Strategy matters as much as algorithms, on integers.** Z3-alpha2 searches for better Z3 strategies. It solved 2,408 integer problems where the Z3 it builds on solved 2,192. All three leading integer entries are Z3 derivatives.
-- **Z3 in 2026.** 5.0.0 brought levelwise improvements, Nl2Lin and adaptive limits for Gröbner reduction. 5.1.0 added "LP-based nonlinear bound optimization for cross-nested conflicts" and a cheap bound check before the nonlinear engines run. 5.3.0 can optimize an objective over NLSAT cells ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)). The notes don't explain the LP step further; from the wording, it asks the linear solver for the tightest current bounds on the parts of a product and feeds those into the interval check.
+- **Z3 in 2026.** 5.0.0 (July) brought levelwise improvements, Nl2Lin and adaptive limits for Gröbner reduction. 5.1.0 (August) added "LP-based nonlinear bound optimization for cross-nested conflicts" and a cheap bound check before the nonlinear engines run. 5.3.0 (October) can optimize an objective over NLSAT cells ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md); dates from [releasealert](https://releasealert.dev/github/Z3Prover/z3)). The newest version is 5.5.0 (December 4); I couldn't read its full notes. The notes don't explain the LP step further; from the wording, it asks the linear solver for the tightest current bounds on the parts of a product and feeds those into the interval check.
 - **cvc5.** 1.4.0 (September 2026) added an option that states zero lemmas ($v = 0 \Rightarrow vw = 0$) up front, which "significantly reduces run-to-run instability on non-linear integer arithmetic"; 1.5.0 turns it on by default for quantifier-free logics ([NEWS](https://github.com/cvc5/cvc5/blob/main/NEWS.md)).
 - **Wrong answers were fixed in both.** Z3 5.3.0 and 5.3.1 fixed unsound power and exponent lemmas. cvc5 1.4.0 fixed two coverings bugs, one of which ignored polynomials that vanish entirely, and 1.5.0 fixed another that "led to wrong answers by the coverings solver". These are the parts that no proof checker covers.
 - **Satisfiable instances attract new methods.** HELMS mixes local search in two dimensions with MCSAT and CAD, and reports 2,166 of 2,171 selected problems against 2,067 for Z3, on strict inequalities only for the SMT-LIB part ([Ding et al.](https://arxiv.org/html/2507.00557v2)). GANRA uses gradient descent on GPUs with help from language models. On one benchmark family it reports more than five times as many satisfiable answers in under a twentieth of the time ([March 2026](https://arxiv.org/abs/2603.07764v1)). Neither GPU descent nor local search can show *unsat*.
@@ -577,7 +579,7 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 **Core papers**
 
 - Jovanović and de Moura, [Solving Non-linear Arithmetic](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/nonlinear.pdf), IJCAR 2012.
-- Cimatti, Griggio, Irfan, Roveri, Sebastiani, [Incremental Linearization for Satisfiability and Verification Modulo Nonlinear Arithmetic and Transcendental Functions](https://iris.unitn.it/retrieve/e3835195-298b-72ef-e053-3705fe0ad821/main.pdf), 2018 (its experiment tables weren't readable for this note).
+- Cimatti, Griggio, Irfan, Roveri, Sebastiani, [Incremental Linearization for Satisfiability and Verification Modulo Nonlinear Arithmetic and Transcendental Functions](https://iris.unitn.it/retrieve/e3835195-298b-72ef-e053-3705fe0ad821/main.pdf), ACM TOCL 19(3), 2018 (its experiment tables weren't readable for this note).
 - Ábrahám, Davenport, England, Kremer, [Deciding the Consistency of Non-Linear Real Arithmetic Constraints with a Conflict Driven Search Using Cylindrical Algebraic Coverings](https://arxiv.org/pdf/2003.05633), 2020.
 - Kremer, Reynolds, Barrett, Tinelli, [Cooperating Techniques for Solving Nonlinear Real Arithmetic in the cvc5 SMT Solver](https://gereon-kremer.de/static/2022-ijcar-nonlinear.pdf), IJCAR 2022.
 - [Levelwise construction of a single cylindrical algebraic cell](https://pureportal.coventry.ac.uk/en/publications/levelwise-construction-of-a-single-cylindrical-algebraic-cell/), JSC 2024 (abstract only).
