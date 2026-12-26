@@ -473,6 +473,7 @@ A proof is silent about what its model leaves out. The paper's own conclusion: "
 
 *Read JIT Compilation and Deoptimization and Speculation first. Verified Compilers covers the proof techniques that this note bends.*
 
+- [[Simulation Proofs for Compiler Correctness]]: the proof method that these JIT proofs extend.
 - [[JIT Compilation]]: how the engines work.
 - [[Deoptimization and Speculation]]: guards, frame states and exits in production engines.
 - [[JIT Code Memory Protection]]: W^X in practice, and attacks on it.

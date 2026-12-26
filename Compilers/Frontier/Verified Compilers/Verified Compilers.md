@@ -52,6 +52,12 @@ sources:
   - https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/
   - https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level
   - https://arxiv.org/abs/2612.26424
+  - https://compcert.org/doc/html/compcert.driver.Compiler.html
+  - https://compcert.org/doc/html/compcert.driver.Complements.html
+  - https://compcert.org/doc/html/compcert.cfrontend.Csem.html
+  - https://newreleases.io/project/github/AbsInt/CompCert/release/v2.7
+  - https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/
+  - https://arxiv.org/html/2612.19713v1
 created: 2026-11-26
 updated: 2026-12-26
 ---
@@ -120,7 +126,7 @@ The question is what "the compiler is correct" should even mean, how to prove it
 
 In CompCert's framing, a program's **observable behavior** is one of: it *terminates* with a finite trace of I/O events, it *diverges* with a (possibly infinite) trace, or it *goes wrong* (hits undefined behavior such as an out-of-bounds access) ([Leroy, CACM 2009](https://xavierleroy.org/publi/compcert-CACM.pdf)). Internal state like registers and stack layout is not observable; only system calls and volatile accesses are.
 
-"Same behaviors" is too strong. A compiler may pick one behavior of a nondeterministic source (C's unspecified evaluation order) and may do anything at all for a program that goes wrong. So Leroy's theorem says: if the source cannot go wrong, every behavior of the compiled code is a behavior the source allowed. When source and target are both deterministic, as CompCert's are, this flips into an easier-to-prove direction:
+"Same behaviors" is too strong. A compiler may pick one behavior of a nondeterministic source (C's unspecified evaluation order) and may do anything at all for a program that goes wrong. So Leroy's theorem says: if the source cannot go wrong, every behavior of the compiled code is a behavior the source allowed. When source and target are both deterministic, this flips into an easier-to-prove direction (today's CompCert starts from a C semantics that is [not deterministic](https://compcert.org/doc/html/compcert.cfrontend.Csem.html), so its final theorem keeps the direction just stated; [[Simulation Proofs for Compiler Correctness]] explains how the two are connected):
 
 $$
 \forall S\, C\, B,\quad \mathrm{Comp}(S) = \mathrm{OK}(C) \;\wedge\; S \Downarrow B \;\wedge\; B \notin \mathrm{Wrong} \;\Longrightarrow\; C \Downarrow B
@@ -138,7 +144,7 @@ $$
 
 ### Simulation Proofs
 
-*Instead of reasoning about whole executions, show that each source step is matched by target steps that keep a relation between the two states.*
+*Instead of reasoning about whole executions, show that each source step is matched by target steps that keep a relation between the two states. This is the short version; [[Simulation Proofs for Compiler Correctness]] has the full one.*
 
 Proving behavior inclusion directly is hard, so each pass is proved with a **simulation relation** $\sim$ between source states and target states. The basic diagram ([Leroy](https://xavierleroy.org/publi/compcert-CACM.pdf)):
 
@@ -296,11 +302,13 @@ flowchart LR
 Theorem compiler_correct :
   forall (p : Csyntax.program) (tp : Asm.program),
     transf_c_program p = OK tp ->
-    (* every non-failing behavior of p is a behavior of tp *)
-    forall beh, program_behaves (Csem.semantics p) beh ->
-                not_wrong beh ->
-                program_behaves (Asm.semantics tp) beh.
+    (* every behavior of tp is one that p allows; p may also have crashed there *)
+    forall beh, program_behaves (Asm.semantics tp) beh ->
+    exists beh', program_behaves (Csem.semantics p) beh' /\
+                 behavior_improves beh' beh.
 ```
+
+  Note the direction: from the assembly back to C. The other way round would be false, because C leaves the evaluation order open and the compiler picks one. In the source tree the theorem is stated as a [backward simulation](https://compcert.org/doc/html/compcert.driver.Compiler.html), and the version about behaviors [follows from it](https://compcert.org/doc/html/compcert.driver.Complements.html).
 
 - **Execution.** The Coq functions are extracted to OCaml and linked with unverified driver code (preprocessing, printing, calling the assembler), giving the `ccomp` binary.
 
@@ -345,7 +353,7 @@ CakeML has also become a verified *target*: a CPP 2026 paper builds a verified [
 
 Its limits are typical: it covers LLVM 11's sequential core (no `invoke`, `switch`, `va_arg`), and its memory model only stores defined values, which blocks some optimizations such as store forwarding.
 
-**CertiCoq**, now developed as **CertiRocq**, compiles Gallina (the functional language of Rocq) to Clight, which CompCert can then compile, or to WebAssembly ([CertiRocq](https://github.com/CertiRocq/certirocq)). It exists to replace Rocq's unverified extraction to OCaml. The pipeline: MetaRocq erasure to an untyped λ-calculus, conversion to an ANF intermediate language (λANF, see [[CPS and ANF]]), optimizations on λANF, then code generation. The README says "large parts" are verified and others are in progress. The WebAssembly backend (CPP 2025) took about 21 person-months, 4k lines of spec and 13k of proof, and found a `vm_compute` unsoundness corner case in Coq and a mis-modelled shift in the WasmCert semantics along the way. It still trusts the upper stages, because CertiCoq had no end-to-end theorem yet ([Meier et al., CPP 2025](https://www.cl.cam.ac.uk/~jp622/certicoq-wasm.pdf)).
+**CertiCoq**, now developed as **CertiRocq**, compiles Gallina (the functional language of Rocq) to Clight, which CompCert can then compile, or to WebAssembly ([CertiRocq](https://github.com/CertiRocq/certirocq)). It exists to replace Rocq's unverified extraction to OCaml. The pipeline: MetaRocq erasure to an untyped λ-calculus, conversion to an ANF intermediate language (λANF, see [[CPS and ANF]]), optimizations on λANF, then code generation. The README says "large parts" are verified and others are in progress. The WebAssembly backend (CPP 2025) took about 21 person-months, 4k lines of spec and 13k of proof, and found a `vm_compute` unsoundness corner case in Coq and a mis-modelled shift in the WasmCert semantics along the way. It still trusted the upper stages, because CertiCoq had no end-to-end theorem at the time ([Meier et al., CPP 2025](https://www.cl.cam.ac.uk/~jp622/certicoq-wasm.pdf)). For the route through C there is one since December 2026: if a well-typed program evaluates to a value, the generated C returns that value, unless the garbage collector runs out of memory. Endless runs and separate compilation aren't in the final statement yet, and a few passes, such as the CPS conversion, are unproved ([Paraskevopoulou, Dec 2026](https://zoep.github.io/blog/2026/12/04/certirocq-verified-compiler/)).
 
 ### Translation Validation of Binaries in seL4
 
@@ -411,7 +419,7 @@ The pattern across all three: pick code that is small, declarative and security-
 
 ## ***Where It Is Now***
 ---
-*As of November 2026, verified compilation has a real industrial foothold through CompCert, translation validation is routine in LLVM, Lean has become a serious second platform, and LLM agents have started writing compiler correctness proofs at scale.*
+*As of December 2026, verified compilation has a real industrial foothold through CompCert, translation validation is routine in LLVM, Lean has become a serious second platform, and LLM agents have started writing compiler correctness proofs at scale.*
 
 ### CompCert in Industry
 
@@ -427,6 +435,7 @@ The pattern across all three: pick code that is small, declarative and security-
 
 - **Lean-MLIR** (ITP 2024) formalizes a core calculus for SSA IRs with regions, plus a verified peephole rewriter, DCE and CSE, mostly with bitwidth-generic proofs; it proved 60 of the 93 Alive test cases its LLVM fragment could express (54 automatically, 6 by hand) ([Bhat et al.](https://export.arxiv.org/pdf/2407.03685)). See [[MLIR]] and [[SSA Form]].
 - **`bv_decide`** (OOPSLA 2025) is an end-to-end verified [[Bit-Vector Solving and Bit-Blasting|bit-blaster]] inside Lean: it proves a bit-vector goal or returns a counterexample, solves more SMT-LIB theorems than the verified CoqQFBV, and verified over 7,000 SMT statements extracted from LLVM rewrites ([Böving et al.](https://api.crossref.org/works/10.1145%2F3763167)). That puts Alive-style automation inside a proof assistant, so the solver no longer has to be trusted.
+- **VessaCC** (preprint, 12 December 2026) builds on the port below and replaces the middle of the compiler with an optimizer on typed [[SSA Form]]. By its authors' measurements, its code takes 1.105 times as long as Clang's at `-O1` on 209 x86-64 workloads, against 1.746 times for CompCert 3.17 ([Chen et al.](https://arxiv.org/html/2612.19713v1)).
 - **CompCert4Lean** (November 2026) ported the verified core of CompCert 3.17, from typed CompCert C to x86-64 assembly, from Rocq to Lean in about six weeks, with one expert directing parallel LLM agents. All 4,908 recorded proof obligations are discharged without project-specific axioms, and the result builds runnable Linux binaries. Of 1,071 human interactions, 88.8% were about coordination and only three gave technical direction ([Wang, Chen, Long & Rinard](https://arxiv.org/abs/2611.21084)). It is a preprint, submitted 16 November 2026.
 
 ### LLM-Written Proofs
@@ -454,9 +463,9 @@ The practical lesson from these reports: when proofs become cheap, the scarce hu
 Open problems as of late 2026:
 
 - **The trusted base is never empty.** Semantics of C, LLVM IR or an ISA are large, hand-written and can be wrong; Arrival's answer is to derive ISA semantics from vendor specs, CertiCoq-Wasm's found a mis-modelled instruction in WasmCert. Preprocessors, printers, assemblers and linkers ([[Compiler, Assembler, Linker, and Loader]]) remain unverified in most systems.
-- **Performance gap.** CompCert was about 7% behind `gcc -O1` in 2009, and verified compilers still lack aggressive loop and vector optimizations ([[Loop Optimizations]], [[Vectorization]]); Axon is 2.18x behind gfortran. Credible compilation is the most promising way to add optimizations without proof debt.
+- **Performance gap.** CompCert was about 7% behind `gcc -O1` in 2009, and verified compilers still lack aggressive loop and vector optimizations ([[Loop Optimizations]], [[Vectorization]]); Axon is 2.18x behind gfortran. Credible compilation is the most promising way to add optimizations without proof debt. VessaCC claims to have closed most of the gap to `clang -O1`; nobody outside its team has confirmed that yet, as far as I could find.
 - **Scope of production validation.** Alive2 doesn't handle loops beyond a bound, most intrinsics or interprocedural passes; Arrival doesn't model SIMD or atomics. Whole-program and link-time transformations ([[Linking and LTO]]) are mostly unvalidated.
-- **Whole-program theorems.** CompCert's 2009 theorem is stated for a whole source program and its compiled output; mixing verified and unverified code, other languages or hand assembly needs extra reasoning outside that theorem.
+- **Whole-program theorems.** CompCert's 2009 theorem is stated for a whole source program and its compiled output. Since [version 2.7](https://newreleases.io/project/github/AbsInt/CompCert/release/v2.7) (2016) it also covers C files compiled separately by CompCert and then linked. Mixing in unverified code, other languages or hand assembly still needs extra reasoning outside that theorem; [[Simulation Proofs for Compiler Correctness#Code You Have Never Seen|the attempts are compared here]].
 - **Speculative and concurrent execution.** The behavior models here are sequential traces; timing and microarchitectural side channels are outside them, though a modified CompCert has been proven to preserve constant time ([[Constant-Time Code Generation]]; see [[Transient Execution Attacks and Mitigations]]).
 - **LLM-written proofs.** Agents can now produce tens of thousands of lines of compiler proof, but have been observed weakening statements to make them provable. Statement review, fixed theorem statements written before the agent starts, and small trusted kernels matter more, not less.
 - **Testing still matters.** Csmith found the bugs in CompCert's unverified parts, and the Axon author used testing to find common bugs before proving. Verification and [[Compiler Testing and Fuzzing]] are complements.
@@ -513,6 +522,7 @@ Open problems as of late 2026:
 ---
 *The testing and validation alternatives, the passes CompCert and CakeML prove, and the logic their proofs use.*
 
+- [[Simulation Proofs for Compiler Correctness]] — How the proof of a single pass works, why its direction matters, and what linking does to it.
 - [[Compiler Testing and Fuzzing]] — Csmith, the testing counterpart that found CompCert's unverified-front-end bugs.
 - [[Bit-Vector Solving and Bit-Blasting]] — The decision procedure that `bv_decide` verifies.
 - [[Classic Optimizations]] — The InstCombine folds that now need Alive2 proofs.

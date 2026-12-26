@@ -290,7 +290,7 @@ An **alignment** says when each side takes a step:
 | **Fixed ratio** | `AAB AAB` | Unrolling, vectorizing | The ratio depends on the data |
 | **Depends on the state** | `AB A AB B` | Early exits, skipped rounds | You can't find the condition |
 
-An old idea from compiler proofs is hidden in the last row. A **stuttering** simulation lets one side make several steps, or none, while the other makes one. The none case needs a counter that goes down, or a program that hangs would "match" one that finishes.
+An old idea from compiler proofs is hidden in the last row. A **stuttering** simulation lets one side make several steps, or none, while the other makes one. The none case needs a counter that goes down, or a program that hangs would "match" one that finishes. [[Simulation Proofs for Compiler Correctness#Standing Still, but Not Forever|How that works]] has a note of its own.
 
 Naumann's survey adds a [sobering remark](https://arxiv.org/pdf/2007.06421v1): on paper, "one after the other" is already complete. Everything that is true can be proved that way, given strong enough assertions. So the usual completeness theorems say nothing about whether a relational logic is any *good*. The survey proposes another yardstick: does the logic support every alignment?
 
@@ -428,7 +428,7 @@ To preserve *every* hyperproperty, a compiler [may not remove behaviors at all](
 
 **Gap 2: the behavior leaves something out.** Timing is 2-safety, so by the argument above it ought to survive. But the correctness theorem only speaks about inputs and outputs. Branches and addresses aren't in the picture, so nothing is promised about them. That is how a correct compiler [turns a masked select into a branch on the key](https://members.loria.fr/VLaporte/files/CSF2018_ConstantTimePreservation.pdf).
 
-The repair is a second, relational proof on top. Take two runs of the source and the two matching runs of the target. Show that if the source runs leak the same, the target runs do too. The usual proof is a square: one step of the source, one of the target, linked at both ends. This one is a cube. Barthe, Grégoire and Laporte [worked it out](https://members.loria.fr/VLaporte/files/CSF2018_ConstantTimePreservation.pdf) for passes such as constant propagation, spilling and loop peeling. [[Constant-Time Code Generation]] has the practical side.
+The repair is a second, relational proof on top. Take two runs of the source and the two matching runs of the target. Show that if the source runs leak the same, the target runs do too. The usual proof is a square: one step of the source, one of the target, linked at both ends. This one is [[Simulation Proofs for Compiler Correctness#Two Runs at Once - The Cube|a cube]]. Barthe, Grégoire and Laporte [worked it out](https://members.loria.fr/VLaporte/files/CSF2018_ConstantTimePreservation.pdf) for passes such as constant propagation, spilling and loop peeling. [[Constant-Time Code Generation]] has the practical side.
 
 ---
 
@@ -546,6 +546,7 @@ The constant-time row explains why such checks work well in practice. Two runs o
 
 *Translation Validation is the main customer. Loop Invariants and Hoare Logic is the one-program version of all this.*
 
+- [[Simulation Proofs for Compiler Correctness]]: the same idea with one proof per compiler pass, for all programs at once.
 - [[Translation Validation]]: relating the input and output of each compiler run.
 - [[Loop Invariants and Hoare Logic]]: triples and invariants for a single program.
 - [[Verified Compilers]]: simulation proofs, once per pass.

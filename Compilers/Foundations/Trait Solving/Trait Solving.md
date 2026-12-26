@@ -36,7 +36,7 @@ sources:
   - https://github.com/swiftlang/swift/blob/main/docs/Generics/chapters/conformances.tex
   - https://forums.swift.org/t/the-requirement-machine-a-new-generics-implementation-based-on-term-rewriting/55601
 created: 2026-12-11
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -486,6 +486,7 @@ From the Swift generics book ([conformances chapter](https://github.com/swiftlan
 
 *Where trait solving's answers are consumed, and the neighbouring problems that share its machinery.*
 
+- [[Simulation Proofs for Compiler Correctness]]: coinduction again, used there to match two programs that run forever.
 - [[Superposition and Saturation Theorem Proving]]: critical pairs and completion worked through on a small example, the algorithm behind Swift's Requirement Machine.
 - [[Type Systems and Inference]]: inference in general, and the new solver's timeline and performance numbers.
 - [[Bidirectional Type Checking]]: rustc's expectations, and how pending `Fn` obligations give closures their parameter types.

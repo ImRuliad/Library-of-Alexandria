@@ -559,6 +559,7 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 
 *Verified Compilers is the sister note: same goal, opposite end of the pipeline.*
 
+- [[Simulation Proofs for Compiler Correctness]]: how compiler proofs carry a result down to assembly instead.
 - [[Verified Compilers]]: prove the compiler instead.
 - [[Verified JIT Compilers]]: when the bytes don't exist until the program runs.
 - [[Translation Validation]]: check each compilation, seL4's binary included.

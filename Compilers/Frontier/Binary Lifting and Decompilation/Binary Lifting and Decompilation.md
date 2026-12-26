@@ -529,6 +529,7 @@ The failure mode is qualitative, not just statistical. Classical decompilers lea
 ---
 *The compiler stages a lifter runs in reverse, the verification work that checks lifters, and the GPU notes on the ISA CuLifter reads.*
 
+- [[Simulation Proofs for Compiler Correctness]] — Covers DeCompCert (November 2026), a decompiler for CompCert's AArch64 output with a simulation proof for each accepted result.
 - [[Verified Lifting]] — Lifting loops into a DSL with a proof; Helium is its unproven ancestor.
 - [[Translation Validation]] — arm-tv and riscv-tv lift backend output back to IR to check it.
 - [[Irreducible Control Flow]] — Why optimized binaries resist structuring into C loops.

@@ -552,6 +552,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 ---
 *The compiler analyses that compute invariants automatically, the verification work that needs them, and the notes on what can go wrong with the proof's assumptions.*
 
+- [[Simulation Proofs for Compiler Correctness]] — An invariant that spans two programs, source and target.
 - [[Nonlinear Arithmetic in SMT Solvers]]: what the solver tries on products of variables, and why a manual lemma helps.
 - [[Linear Arithmetic in SMT Solvers]]: how the solver decides the arithmetic in verification conditions; Farkas' lemma as a certificate.
 - [[Loop Bound Analysis]]: a variant's starting value is a bound on the loop's iteration count, used for timing and complexity analysis.

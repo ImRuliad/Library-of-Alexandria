@@ -432,6 +432,7 @@ Open problems:
 ---
 *A mechanized spec is the reference point that verification, testing and language design all measure against, so it connects to most of the Frontier area.*
 
+- [[Simulation Proofs for Compiler Correctness]] — What a compiler proof does with the two semantics.
 - [[Verified Compilers]] — Need a formal source semantics to prove anything; CompCert and CakeML are the consumers.
 - [[Translation Validation]] — Checks each compilation against the semantics instead of proving the compiler once.
 - [[Proof Assistant Kernels]] — The trusted checkers that WasmCert, Sail's prover outputs and SpecTec's Rocq and Lean backends rely on.

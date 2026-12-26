@@ -71,7 +71,7 @@ sources:
   - https://github.com/rust-lang/rust/blob/main/src/tools/opt-dist/src/main.rs
   - https://conf.researchr.org/details/cgo-2024/cgo-2024-main-conference/28/Revamping-Sampling-Based-PGO-with-Context-Sensitivity-and-Pseudo-instrumentation
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -549,6 +549,7 @@ The gains stack because each layer works with information the earlier ones lacke
 ---
 *What the linker shares with the rest of the toolchain: ABIs, layout, reproducibility and measurement.*
 
+- [[Simulation Proofs for Compiler Correctness]] — What can be proved about object files that were compiled separately and then linked.
 - [[Compiler, Assembler, Linker, and Loader]] — The owner's basic note on build stages, ELF/COFF and sections that this note builds on.
 - [[Persistent Compiler Caches]] — Compile caches like ccache and sccache, which skip compiles but cannot cache the link.
 - [[Compiler Pipeline]] — Where linking sits after code generation, and where LTO moves the optimizer.

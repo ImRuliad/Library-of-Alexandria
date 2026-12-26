@@ -43,7 +43,7 @@ sources:
   - https://lwn.net/SubscriberLink/1053142/8ec93e58d5d3cc06/
   - https://lwn.net/Articles/1053625/
 created: 2026-11-28
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -454,6 +454,7 @@ The P3692 recipe is worth reading closely because it is how compilers are now to
 ---
 *The neighbors: the other meaning of "memory model", the UB contract a data race falls under, the optimizations the model constrains, and the OS, GPU and distributed-systems notes that look at the same ideas from their side.*
 
+- [[Simulation Proofs for Compiler Correctness]]: how compiler proofs cope with a target that chooses, one thread at a time.
 - [[Memory Models and Pointer Provenance]]: the memory *object* model; pointer zap is where the two meet.
 - [[Undefined Behavior and Compiler Semantics]]: data races are UB, and the forward-progress rule that lets compilers move stores past loops.
 - [[Classic Optimizations]] and [[Loop Optimizations]]: redundancy elimination and code motion, the passes the model constrains.

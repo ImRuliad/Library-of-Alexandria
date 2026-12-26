@@ -380,6 +380,7 @@ A different route is to give up on interleavings altogether: **unfolding-based P
 
 *The other state-space weapons, the memory models that DPOR checks against, and the compiler ideas it borrows.*
 
+- [[Simulation Proofs for Compiler Correctness]]: matching runs that differ in silent steps, for compilers.
 - [[Petri Net Structural Reductions and Invariants]]: static reductions of the net itself, combined with stubborn sets in Tapaal.
 - [[Symbolic Model Checking]] and [[Saturation and Decision Diagrams for State Spaces]]: compress the set of states instead of pruning interleavings.
 - [[Binary Decision Diagrams]]: the data structure behind symbolic state sets.

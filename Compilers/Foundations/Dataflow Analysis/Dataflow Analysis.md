@@ -579,6 +579,7 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 ---
 *The vault notes nearest to Dataflow Analysis: the ideas it builds on and the ones that build on it.*
 
+- [[Simulation Proofs for Compiler Correctness]] — How a proved analysis result is used to justify a rewrite.
 - [[SSA Form]] — Why one definition per variable makes sparse analyses like SCCP possible.
 - [[Classic Optimizations]] — DCE, CSE, constant folding and PRE, the main consumers of these facts.
 - [[Register Allocation]] — Built on liveness and interference.

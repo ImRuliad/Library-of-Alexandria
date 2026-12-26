@@ -152,7 +152,7 @@ Alive2's engineering compromises around this: it gives each use of an `undef` va
 
 *For anything bigger than a peephole, the validator needs to know which point in the target corresponds to which point in the source, and what holds there. That map is a simulation relation; finding it is the hard part.*
 
-Pnueli's recipe had three ingredients: a common semantic model for source and target, refinement as the correctness notion, and a syntactic, simulation-based proof method ([TACAS 1998](https://link.springer.com/chapter/10.1007/BFb0054170)). A simulation relation is a set of pairs (source program point, target program point) with a formula relating the two states at each pair. How to choose the pairs is the *alignment* problem; see [[Relational Verification and Hyperproperties]]. If the relation holds at entry, is preserved along every pair of matched paths, and implies equal observable behavior at exits, the target refines the source.
+Pnueli's recipe had three ingredients: a common semantic model for source and target, refinement as the correctness notion, and a syntactic, simulation-based proof method ([TACAS 1998](https://link.springer.com/chapter/10.1007/BFb0054170)). A simulation relation is a set of pairs (source program point, target program point) with a formula relating the two states at each pair. How to choose the pairs is the *alignment* problem; see [[Relational Verification and Hyperproperties]]. If the relation holds at entry, is preserved along every pair of matched paths, and implies equal observable behavior at exits, the target refines the source. For the theory behind it, such as steps that only one side takes and which side must follow, see [[Simulation Proofs for Compiler Correctness]].
 
 ```mermaid
 flowchart LR
@@ -554,6 +554,7 @@ Open problems:
 ---
 *The proof-the-compiler alternative, the passes and IRs being validated, and the SMT and invariant machinery validators run on.*
 
+- [[Simulation Proofs for Compiler Correctness]] — The theory of the relation a validator looks for.
 - [[Verified Compilers]] — The proof-the-compiler alternative, plus CompCert's validators, seL4's binary validation and Cranelift rule verification.
 - [[Bit-Vector Solving and Bit-Blasting]] — The solver technique behind every integer query, its timeouts and the workarounds.
 - [[Classic Optimizations]] — Poison, undef and freeze, and the InstCombine folds Alive2 checks.

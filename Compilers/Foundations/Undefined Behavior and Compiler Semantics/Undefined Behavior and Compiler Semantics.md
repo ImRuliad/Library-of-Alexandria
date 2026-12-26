@@ -634,6 +634,7 @@ Open problems:
 ---
 *The vault notes nearest to Undefined Behavior and Compiler Semantics: the ideas it builds on and the ones that build on it.*
 
+- [[Simulation Proofs for Compiler Correctness]] — Where the "source crashed, anything goes" rule enters a compiler proof.
 - [[Classic Optimizations]] — InstCombine, `nsw` and poison in everyday folds; the Lee et al. story in more detail.
 - [[Pointer and Alias Analysis]] — Strict aliasing with real output, TBAA, Stacked and Tree Borrows, LLVM capture and provenance work.
 - [[Memory Models and Pointer Provenance]] — PNVI-ae-udi, C++29 provenance, LLVM's `ptrtoaddr` and byte type, Rust's strict provenance and CHERI in full.
