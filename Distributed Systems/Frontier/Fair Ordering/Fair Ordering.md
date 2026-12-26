@@ -403,3 +403,4 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Proposer Boost and Reorg Attacks]]: timing games, where proposers delay blocks to capture more MEV, and the honest reorgs that limit them.
 - [[TEE-Attested Block Building]]: running the orderer in trusted hardware so outsiders can check which ordering code it runs.
 - [[Private Order Flow and Protected Transactions]]: the off-protocol answer in production today: protect RPCs and order-flow auctions that hide swaps from sandwich bots by trusting builders and searchers, and how that leaks.
+- [[Bribery and Commitment Attacks on Consensus]]: paying or threatening voters, and the price of silencing an inclusion-list committee.

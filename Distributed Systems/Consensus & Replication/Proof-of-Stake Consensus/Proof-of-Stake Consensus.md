@@ -482,3 +482,4 @@ Open problems:
 - [[Testnet Lifecycle and Shadow Forks]] — how protocol upgrades are rehearsed on devnets, shadow forks, Sepolia and Hoodi, and why exit queues wear testnets out.
 - [[Incentive Attacks on Ethereum Consensus]] — how withholding and release timing turn honest attestations into penalties (staircase, BunnyFinder).
 - [[Validator Reward Design and Anti-Correlation Penalties]] — how attestation rewards are split, and the 2026 proposals to charge more for shared outages (EIP-7716) and burn rewards as stake grows (EIP-8363).
+- [[Bribery and Commitment Attacks on Consensus]] — what it would cost to buy a head vote compared with a finalized block.

@@ -417,3 +417,4 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - [[Proof-of-Stake Consensus]] — the L1 whose liveness every dispute depends on.
 - [[Queueing Theory for Systems]] — Little's law behind the capital cost of a window.
 - [[Failure Models]] and [[Byzantine Fault Tolerance]] — the 1-of-N honest assumption against honest-majority committees.
+- [[Bribery and Commitment Attacks on Consensus]] — bribing voters instead of proposers, and alarm designs whose bribe grows with $n^2$.

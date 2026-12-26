@@ -576,4 +576,5 @@ Both readings fit the facts. One is that a DAO defended itself against a single 
 - [[Stablecoin Freezes and Issuer Blacklists]] — what issuers can do after the money moves.
 - [[Onchain Threat Monitoring and Shared Blocklists]] and [[Transaction Simulation for Wallet Security]] — watching and previewing.
 - [[MVCC and Version Garbage Collection]] — reading at a past version, the idea behind vote snapshots.
+- [[Bribery and Commitment Attacks on Consensus]] — the same trade over blocks instead of treasuries: P + ε, bribery contracts and why slashing sets the price.
 - Planned: [[Subjective Slashing and Dispute Resolution]], [[Prediction Market Resolution]], [[Cross-Chain Bridge Security]], [[Proof of Personhood and Sybil-Resistant Rate Limiting]].

@@ -437,4 +437,5 @@ Open problems:
 - [[Optimistic Oracles and Challenge Windows]] — UMA's bonded proposals and token-holder vote, one of the resolvers a Symbiotic network can pick.
 - [[Upgradeable Contracts and Admin Keys]] — why Symbiotic's non-upgradeable core is a security choice, and what an upgrade path adds to the trust list.
 - [[DAO Governance Attacks]] — cost against profit for buying a vote, and how veto councils fail or get disputed.
+- [[Bribery and Commitment Attacks on Consensus]] — restaked ETH as collateral that makes a proposer's threat believable.
 - Planned: [[Cross-Chain Bridge Security]], [[Distributed Validator Technology]], [[Liquid Staking and Stake Concentration]], [[Subjective Slashing and Dispute Resolution]].

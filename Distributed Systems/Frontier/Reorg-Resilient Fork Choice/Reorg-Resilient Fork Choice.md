@@ -493,3 +493,4 @@ My reading: replacing proposer boost means changing slot structure and gossip, w
 - [[Accountability and BFT Forensics]] — why none of these timing attacks is slashable.
 - [[Differential Testing of Consensus Clients]] — how fork-choice changes are tested across clients.
 - [[Incentive Attacks on Ethereum Consensus]] — staircase, staircase-II, BunnyFinder's attacks and the reward rules they exploit.
+- [[Bribery and Commitment Attacks on Consensus]] — reorgs that work by paying or threatening voters, and DAG votes as a reward-side fix.

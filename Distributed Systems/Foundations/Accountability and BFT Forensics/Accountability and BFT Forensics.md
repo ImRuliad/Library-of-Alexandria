@@ -437,4 +437,5 @@ Their resolution is an **accountability gadget**, a cousin of the ebb-and-flow c
 - [[Stateful Signature Key Management for Validators]] — post-quantum validator keys, where a reused leaf lets someone else produce slashable evidence
 - [[TEE-Attested Block Building]] — why a TEE break that leaks secrets leaves no evidence while one that equivocates does
 - [[Hardware-Enabled Compute Governance]] — sampling and tamper evidence as deterrents for AI chip owners, outside consensus
+- [[Bribery and Commitment Attacks on Consensus]] — why the price of corrupting a vote depends on whether it leaves slashable evidence.
 - Planned: [[Threshold Cryptography for Consensus]], [[Asynchronous Fallback Protocols]]

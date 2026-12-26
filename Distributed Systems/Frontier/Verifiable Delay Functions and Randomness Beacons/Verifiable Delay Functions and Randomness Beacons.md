@@ -474,3 +474,4 @@ Open problems:
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Incentive Attacks on Ethereum Consensus]]: a 2025 proposal that uses RANDAO choice plus a staircase-style release as a liveness attack.
 - [[Address Poisoning and Lookalike Addresses]]: slow, VDF-style address derivation is one proposed way to make lookalike-address grinding expensive.
+- [[Bribery and Commitment Attacks on Consensus]] — PayToBias, a contract that auctions the last proposers' choice to reveal or withhold.

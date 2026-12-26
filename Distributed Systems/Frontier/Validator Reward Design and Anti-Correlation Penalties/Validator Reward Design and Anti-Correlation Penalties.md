@@ -246,7 +246,7 @@ $$
 
 The number looks alarming, but an attestation left out by one proposer can be picked up by the next, so an attacker needs to control many proposers in a row. A sync-committee vote has no second chance, which makes it the weaker spot.
 
-The head vote is the other soft spot, because it only pays if included in the very next slot. One proposer therefore controls it alone. Sarenche and co-authors show how that becomes a threat: the next proposer announces that it will drop any head vote that doesn't support its reorg, and payoff-maximizing voters comply. In their model a single proposer can orphan the previous block this way. Their fix, *DAG votes*, has the next slot's whole committee attest to which votes were on time, so no single proposer decides ([Commitment Attacks](https://arxiv.org/pdf/2407.19479)). [[Proposer Boost and Reorg Attacks]] covers the reorgs themselves.
+The head vote is the other soft spot, because it only pays if included in the very next slot. One proposer therefore controls it alone. Sarenche and co-authors show how that becomes a threat: the next proposer announces that it will drop any head vote that doesn't support its reorg, and payoff-maximizing voters comply. In their model a single proposer can orphan the previous block this way. Their fix, *DAG votes*, has the next slot's whole committee attest to which votes were on time, so no single proposer decides ([Commitment Attacks](https://arxiv.org/pdf/2407.19479)). [[Bribery and Commitment Attacks on Consensus]] works through the payoffs and the fix, and [[Proposer Boost and Reorg Attacks]] covers the reorgs themselves.
 
 ### EIP-7716: The First Design and Why It Did Nothing
 
@@ -465,3 +465,4 @@ Solana pays the including leader far more than Ethereum does: as much as the vot
 - [[Distributed Validator Technology]] and [[Liquid Staking and Stake Concentration]] — spreading one validator across machines, and pools large enough to be one failure.
 - [[Zonal Isolation and Cell-Based Architecture]] — designing out correlated failure when you control the machines.
 - [[Reorg-Resilient Fork Choice]] — fixing wrong-target losses in the fork choice instead of the rewards.
+- [[Bribery and Commitment Attacks on Consensus]] — what a voter's reward is worth to someone who wants to buy or threaten it, with a price list and DAG votes in detail.

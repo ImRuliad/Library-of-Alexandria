@@ -327,3 +327,4 @@ One caveat this note adds: the $j$-slot rule is `SAFE_SLOTS_TO_UPDATE_JUSTIFIED`
 - [[Reorg-Resilient Fork Choice]] — the bouncing attack, the removed safe-slots window and unrealized justification in detail.
 - [[Validator Reward Design and Anti-Correlation Penalties]] — EIP-7716's scaled penalties, meant for outages too small to trigger the leak.
 - [[Incentive Attacks on Ethereum Consensus]] — the sub-1/3 attacks that cost honest validators rewards before any leak starts.
+- [[Bribery and Commitment Attacks on Consensus]] — what paying a third of stake to abstain would cost before the leak starts.

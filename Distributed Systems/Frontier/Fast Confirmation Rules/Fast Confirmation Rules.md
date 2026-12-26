@@ -364,3 +364,4 @@ No rollup, exchange or Circle product was found to have adopted it. Circle's 202
 - [[Weak Subjectivity and Checkpoint Sync]] — (planned) why restarted nodes fall back to finalized.
 - [[Differential Testing of Consensus Clients]] — the mainnet replay that found Teku's extra discount term, and the other ways clients are checked against each other.
 - [[Ebb-and-Flow Protocols and Dynamic Availability]] — the theory behind an available head plus a finalized prefix, and the decoupled designs that would replace Gasper.
+- [[Bribery and Commitment Attacks on Consensus]] — what happens to head-block confidence if voters are paid rather than honest.

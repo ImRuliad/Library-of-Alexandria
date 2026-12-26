@@ -419,3 +419,4 @@ Sources: [NDSS 2026](https://www.ndss-symposium.org/wp-content/uploads/2026-s281
 - [[Orbit and Validator Set Rotation]] — rotating who votes, which changes who can be griefed.
 - [[Secret Leader Election]] — hiding proposers, which would make "Byzantine proposer in the last slot" harder to plan around.
 - [[Restaking and Shared Security]] — when validator income also secures other systems, griefing it has wider reach.
+- [[Bribery and Commitment Attacks on Consensus]] — changing what rational validators want to do, instead of making honest ones lose.

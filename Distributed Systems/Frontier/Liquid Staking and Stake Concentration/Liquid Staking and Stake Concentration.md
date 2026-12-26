@@ -497,3 +497,4 @@ A cap works on Cosmos because the chain itself issues the liquid shares and can 
 - [[Orbit and Validator Set Rotation]] — how consolidation and large balances change who votes.
 - [[Blockspace Auctions and Builder Markets]] — concentration one step along, among block builders.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — noticing supply and backing drift apart.
+- [[Bribery and Commitment Attacks on Consensus]] — how a pool's size changes whether it goes along with a commitment attack.

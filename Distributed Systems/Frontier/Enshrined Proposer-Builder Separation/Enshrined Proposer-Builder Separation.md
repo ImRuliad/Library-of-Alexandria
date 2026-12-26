@@ -430,3 +430,4 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Differential Testing of Consensus Clients]] — Gloas fork choice compliance tests, the Lodestar PTC signature gap they missed, and the multi-client ePBS scenarios.
 - [[Non-Finality Resilience Testing]] — Glamsterdam devnet-9's non-finality test and the ePBS proof of concept that survived about an hour without blocks.
 - [[Testnet Lifecycle and Shadow Forks]] — the devnet, Platåberget, Sepolia and Hoodi path Glamsterdam took in 2026.
+- [[Bribery and Commitment Attacks on Consensus]] — votes that can't be punished, such as the payload committee's, are the cheap ones to buy.

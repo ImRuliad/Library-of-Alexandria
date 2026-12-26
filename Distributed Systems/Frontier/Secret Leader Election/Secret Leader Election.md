@@ -383,3 +383,4 @@ Open problems:
 - [[Execution Tickets and Attester-Proposer Separation]] — if the protocol sells the valuable half of the slot to someone else, there is less reason to attack, or hide, the validator.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Peer Discovery and Kademlia DHTs]]: how validators find peers, and its [[Peer Discovery and Kademlia DHTs#Eclipse Attacks and Peer Selection|eclipse attacks and peer selection]] section.
+- [[Bribery and Commitment Attacks on Consensus]] — why hiding the schedule doesn't stop a bribe that is offered to anyone who can prove a vote.

@@ -343,3 +343,4 @@ Open problems worth tracking:
 - [[Synchronous Datacenter Replication]] — Research systems that build replication on the synchronous model inside a data center, and what they do when the bound breaks.
 - [[Durability Modeling]] — Independent vs correlated failures turned into storage loss probabilities: MTTDL, failure bursts and copysets.
 - [[Crash Consistency]] — Amnesia in practice: nodes that restart having lost unsynced votes or log entries, and protocol-aware recovery.
+- [[Bribery and Commitment Attacks on Consensus]] — Rational nodes, the third kind beside Byzantine and honest (the BAR model).

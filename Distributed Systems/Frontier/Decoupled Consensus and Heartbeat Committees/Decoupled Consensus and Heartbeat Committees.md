@@ -402,3 +402,4 @@ Sources: [pq.ethereum.org glossary](https://pq.ethereum.org/glossary/), [pq-orbi
 - [[Executable Specifications as Test Oracles]] — running consensus specs to find attacks.
 - [[Formal Methods in Practice]] — machine-checked proofs of protocols like this one.
 - [[Network Simulation for Protocol Design]] — how the larger per-subnet vote loads are being tested before devnets.
+- [[Bribery and Commitment Attacks on Consensus]] — why a bribe's price follows the reward paid per slot, not the size of the committee.
