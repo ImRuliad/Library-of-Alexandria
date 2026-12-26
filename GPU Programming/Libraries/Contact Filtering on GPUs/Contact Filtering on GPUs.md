@@ -121,10 +121,10 @@ The kinds get more expressive and more expensive going down. Good engines use th
 
 ```mermaid
 flowchart TD
-    A["1. Model build<br/>list only allowed pairs"] --> B["2. Sort key or box coordinates<br/>keep worlds apart"]
-    B --> C["3. Tree nodes<br/>reject whole subtrees"]
-    C --> D["4. Candidate pair<br/>test in the broad-phase kernel"]
-    D --> E["5. After the broad phase<br/>host code, user callback"]
+    A["Stage 1: Model build<br/>list only allowed pairs"] --> B["Stage 2: Sort key or box coordinates<br/>keep worlds apart"]
+    B --> C["Stage 3: Tree nodes<br/>reject whole subtrees"]
+    C --> D["Stage 4: Candidate pair<br/>test in the broad-phase kernel"]
+    D --> E["Stage 5: After the broad phase<br/>host code, user callback"]
 ```
 
 - **Early** stages remove work before it happens, but the rule must be known early and stay fixed.
@@ -325,7 +325,7 @@ These are counts of work, not GPU times. The model ignores the node's extra byte
 | **Where** | Sweep kernel, then host | Model build; table lookup in the sweep | Broad-phase kernel | Tree nodes, then leaf |
 | **Can change while running** | Shader data, with a reset | New model | New model | No, fixed at start |
 
-**PhysX.** The GPU kernel compares filter groups and environment ids before the boxes ([broadphase.cu](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/gpubroadphase/src/CUDA/broadphase.cu)). Static shapes share group 0, and each dynamic rigid body gets its own number, so one integer covers both "static against static" and "same body" ([BpFiltering.h](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/lowlevelaabb/include/BpFiltering.h)). New pairs then go to the host, which checks kinematic pairs, joints and articulation links before it calls the filter shader and, if asked, the callback ([ScFiltering.cpp](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/simulationcontroller/src/ScFiltering.cpp)). This runs only when boxes start to overlap, not every step, which is what makes host code affordable. For a ragdoll or robot that never touches itself, the guide advises an aggregate with self-collision off: "much more efficient than using the scene filtering mechanism, as it bypasses all internal filtering logic" ([docs](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/RigidBodyCollision.html)).
+**PhysX.** The GPU kernel compares filter groups and environment ids before the boxes ([broadphase.cu](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/gpubroadphase/src/CUDA/broadphase.cu)). Static shapes share group 0, and each dynamic rigid body gets its own number, so one integer covers both "static against static" and "same body" ([BpFiltering.h](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/lowlevelaabb/include/BpFiltering.h)). New pairs then go to the host, which checks kinematic pairs, joints and articulation links before it calls the filter shader ("reasonably fast and flexible") and, only if the shader asks, the user's callback ([ScFiltering.cpp](https://raw.githubusercontent.com/NVIDIA-Omniverse/PhysX/main/physx/source/simulationcontroller/src/ScFiltering.cpp)). This runs only when boxes start to overlap, not every step, which is what makes host code affordable. For a ragdoll or robot that never touches itself, the guide advises an aggregate with self-collision off: "much more efficient than using the scene filtering mechanism, as it bypasses all internal filtering logic" ([docs](https://nvidia-omniverse.github.io/PhysX/physx/5.4.0/docs/RigidBodyCollision.html)).
 
 **MuJoCo Warp.** The static result is stored per geom pair: $-2$ for excluded, $-1$ for allowed, or the number of an explicit pair. The sweep reads this triangular table before its box tests ([collision_driver.py](https://mujoco.readthedocs.io/en/3.11.0/_modules/mujoco_warp/_src/collision_driver.html)). At 8 bytes per pair (this note's arithmetic for two 4-byte ids) that is 4 MB for 1,000 geoms and 400 MB for 10,000, once per model. The count of surviving pairs also picks the broad phase: under 250,000 it stays with all pairs ([[Sweep and Prune Broad Phases on GPUs]]).
 
@@ -345,7 +345,7 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 ---
 *As of December 2026, filters are moving from lists to rules and from candidate tests to tree roots. World isolation is the best served case; irregular exceptions are the worst.*
 
-- **Newton** (docs 1.10.0.dev0, read Dec 26, 2026). The default broad phase tests a precomputed list of allowed pairs. The source sets warning limits of 20,000 pairs per world and 100 million in total ([source](https://raw.githubusercontent.com/newton-physics/newton/main/newton/_src/geometry/broad_phase_nxn.py)). The tree broad phase is marked experimental.
+- **Newton** (docs 1.10.0.dev0, read Dec 26, 2026). The default broad phase tests a precomputed list of allowed pairs. Setup warns when the list tops 100 million pairs and the busiest world has at least 20,000 of them ([source](https://raw.githubusercontent.com/newton-physics/newton/main/newton/_src/geometry/broad_phase_nxn.py)). The tree broad phase is marked experimental.
 - **Filter lists still cause trouble downstream.** An Isaac Lab fix (open when last cached, Sept 27, 2026) removes filter pairs from a model that is only drawn. The review found that clearing the filters alone made things worse: every pair became allowed, and 1,024 worlds of 48 shapes produced 1,155,072 contact pairs. Setting the collision group to 0 as well gave none ([PR 7505](https://github.com/isaac-sim/IsaacLab/pull/7505)).
 - **MuJoCo Warp 3.11** filters at model build and keeps the per-pair table for its sweeps.
 - **PhysX** has world filtering on the GPU and user filtering on the CPU. Environment ids are "not available for CPU broadphases" and "cannot change while the actor is in the scene" ([PxActor, 5.5.1](https://nvidia-omniverse.github.io/PhysX/physx/5.5.1/_api_build/classPxActor.html)).
