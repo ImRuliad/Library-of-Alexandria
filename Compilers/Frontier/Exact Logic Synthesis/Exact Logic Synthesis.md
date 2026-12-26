@@ -459,3 +459,4 @@ Open problems:
 - [[Symmetry Breaking in SAT]]: the general theory behind the six rules above, and tools that find such symmetries by themselves.
 - [[XOR and Algebraic Reasoning in Solvers]]: why XOR-heavy circuits are hard for the solver underneath.
 - [[CRC and GF(2) Code Generation]]: shortest straight-line programs for XOR-only functions, and how far heuristics have pushed the AES MixColumns record.
+- [[Bit Permutation Code Generation]]: the fewest delta swaps for every permutation of 8 bits, by exhaustive search.

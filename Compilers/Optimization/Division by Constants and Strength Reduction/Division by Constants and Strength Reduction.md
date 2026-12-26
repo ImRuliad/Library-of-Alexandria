@@ -585,5 +585,5 @@ CompCert's design is worth copying. The search for the constant is ordinary untr
 - [[Microarchitectural Performance Models]] and [[CPU Microbenchmarking and Instruction Tables]]: latency, throughput, and why dividers are awkward to measure.
 - [[Vectorization]]: division in SIMD lanes.
 - [[Binary Lifting and Decompilation]]: recovering the division.
-- [[Bit Permutation Code Generation]] (planned): the next piece of bit-level code generation.
+- [[Bit Permutation Code Generation]]: rotates, byte swaps and arbitrary bit shuffles, the next piece of bit-level code generation.
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): rewriting when additions and bit operations mix.

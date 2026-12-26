@@ -504,3 +504,4 @@ quadrantChart
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — Load-store queues, speculation and tagged out-of-order execution rebuilt as FPGA circuits by a compiler.
 - [[CRC and GF(2) Code Generation]] — A latency-bound chain in practice: why one-byte carry-less steps can lose to a table and folding wins by two orders of magnitude.
 - [[Division by Constants and Strength Reduction]] — Seven dependent instructions against one multiply: a case where latency shows the gain and throughput mostly hides it.
+- [[Bit Permutation Code Generation]] — One 64-bit shuffle written five ways, 80 times apart, and why LLVM changed its Zen 1 and Zen 2 costs for `PEXT`.

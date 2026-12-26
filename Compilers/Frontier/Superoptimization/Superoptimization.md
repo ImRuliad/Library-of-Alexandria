@@ -297,7 +297,7 @@ Denali, by Joshi, Nelson and Randall, uses an automatic theorem prover to genera
 2. **E-graph.** Apply axioms until quiescence, so one compact graph holds every way to compute the goal (the ancestor of [[E-Graphs and Equality Saturation]]).
 3. **SAT with a cycle budget.** Encode "no program computes the goal within $K$ cycles" as a propositional formula over when each operation launches and completes. If the solver finds a model, it is a $K$-cycle schedule; if not, raise $K$. The smallest satisfiable $K$ is optimal for the model.
 
-Results on the Alpha EV6 included an optimal 4-byte swap in five cycles and a 31-instruction, 10-cycle checksum loop. Denali differs from enumeration in that every candidate is correct by construction, but it can only find programs its axioms can reach, and a wrong axiom makes the output wrong.
+Results on the Alpha EV6 included an optimal [[Bit Permutation Code Generation|4-byte swap]] in five cycles and a 31-instruction, 10-cycle checksum loop. Denali differs from enumeration in that every candidate is correct by construction, but it can only find programs its axioms can reach, and a wrong axiom makes the output wrong.
 
 ### Peephole Superoptimizers
 
@@ -618,3 +618,4 @@ Open problems as of late 2026:
 - [[Symmetry Breaking in SAT]] — Canonical register naming as a special case of keeping one of many look-alikes.
 - [[CRC and GF(2) Code Generation]] — Shortest XOR programs for linear functions, a corner where the search problem is well studied.
 - [[Division by Constants and Strength Reduction]] — The reciprocal trick Massalin's search rediscovered, with the theory behind it.
+- [[Bit Permutation Code Generation]] — Byte swaps and bit shuffles, where the shape of the program is easy and the masks are the puzzle.

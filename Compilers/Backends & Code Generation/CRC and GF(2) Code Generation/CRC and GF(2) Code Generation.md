@@ -382,9 +382,9 @@ One instruction then does the whole loop, for all 64 bytes of a 512-bit register
 |---|---|---|
 | Reverse the bits in each of 64 bytes | Two table shuffles plus masks and shifts | One instruction. Clang 18 already does this (own test) |
 | Shift or rotate bytes by a constant | A 16-bit shift plus a mask | One instruction. [GCC patch, August 2025](https://gcc.gnu.org/pipermail/gcc-patches/2025-August/693186.html) |
-| Arbitrary shuffle of bits inside a byte | Lookup | One instruction, any [permutation, copy or parity](https://gist.github.com/animetosho/d3ca95da2131b5813e16b5bb1b137ca0) |
+| Arbitrary [[Bit Permutation Code Generation\|shuffle of bits]] inside a byte | Lookup | One instruction, any [permutation, copy or parity](https://gist.github.com/animetosho/d3ca95da2131b5813e16b5bb1b137ca0) |
 
-To move bits *between* bytes, combine it with byte shuffles. One [worked method](http://bitmath.blogspot.com/2023/09/permuting-bits-with-gf2p8affineqb.html): write the wanted move as a mapping of index bits, split it into "within bytes" and "between bytes" steps, and let a [[CDCL SAT Solving|SAT solver]] find the masks. A bit transpose of a whole 512-bit register takes two instructions, the way back three.
+To move bits *between* bytes, combine it with byte shuffles (other methods: [[Bit Permutation Code Generation#How It Works|the bit permutation note]]). One [worked method](http://bitmath.blogspot.com/2023/09/permuting-bits-with-gf2p8affineqb.html): write the wanted move as a mapping of index bits, split it into "within bytes" and "between bytes" steps, and let a [[CDCL SAT Solving|SAT solver]] find the masks. A bit transpose of a whole 512-bit register takes two instructions, the way back three.
 
 ### Plain XORs and Shifts
 
@@ -615,3 +615,4 @@ Both leave out anything with a polynomial that is only known at run time, tables
 - [[End-to-End Data Integrity]] and [[Silent Data Corruption]]: what checksums are for, in storage and distributed systems.
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): when XORs and additions are mixed and linearity is gone.
 - [[Division by Constants and Strength Reduction]] — the integer version of the Barrett step, where rounding matters.
+- [[Bit Permutation Code Generation]]: the special case where every output bit copies one input bit, and the other ways to shuffle bits.

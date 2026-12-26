@@ -43,7 +43,7 @@ sources:
   - https://gcc.gnu.org/gcc-16/changes.html
   - https://gcc.gnu.org/pipermail/gcc-announce/2026/000190.html
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -608,3 +608,4 @@ GCC 16.1 was released April 30, 2026 ([GCC announce](https://gcc.gnu.org/piperma
 - [[Taint Analysis]] — Sources, sinks and sanitizers as a gen/kill problem, and IFDS as its standard interprocedural solver.
 - [[Dominator Tree Algorithms]] — Dominators as a dataflow problem, and the faster non-iterative algorithms compilers use instead.
 - [[Symbolic Model Checking]] — The same fixpoint iteration over exact sets of states stored as BDDs: reachability and CTL as least and greatest fixpoints.
+- [[Bit Permutation Code Generation]] — A per-bit "where did this come from" analysis that finds byte swaps and bit reversals.

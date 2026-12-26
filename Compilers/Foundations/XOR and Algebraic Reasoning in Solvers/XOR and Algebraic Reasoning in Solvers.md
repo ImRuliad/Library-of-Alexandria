@@ -571,3 +571,4 @@ The Xorcle paper reports the opposite order on its own selection, with a 60-seco
 - [[Majority and XOR Logic Representations]] (planned): circuits with XOR as a basic gate.
 - [[Knowledge Compilation and Model Counting]] (planned): the main user of random XORs.
 - [[CRC and GF(2) Code Generation]]: tables, folding and bit matrices for the same linear functions, and the full list of compiler bugs around CRC loops.
+- [[Bit Permutation Code Generation]]: the linear functions with one source per output bit, and why compilers lose track once XOR mixes two sources.

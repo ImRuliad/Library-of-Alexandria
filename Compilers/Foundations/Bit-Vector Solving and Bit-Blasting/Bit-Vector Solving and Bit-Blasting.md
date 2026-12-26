@@ -588,3 +588,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[XOR and Algebraic Reasoning in Solvers]]: algebra on circuits in more depth: term counts, guess and prove, and proofs in Lean.
 - [[CRC and GF(2) Code Generation]]: What carry-less multiplication is used for once it reaches machine code.
 - [[Division by Constants and Strength Reduction]]: where constant multiplications come from, and the inequality that proves them right without a solver.
+- [[Bit Permutation Code Generation]]: fixed permutations are free for a bit-blaster (renamed variables) and awkward for a CPU.

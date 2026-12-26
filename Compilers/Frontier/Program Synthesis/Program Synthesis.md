@@ -50,7 +50,7 @@ sources:
   - https://arxiv.org/abs/2604.13290v2
   - https://pldi26.sigplan.org/track/pldi-2026-papers
 created: 2026-11-26
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -293,7 +293,7 @@ The same loop, with the sketch replaced by a grammar and the constants replaced 
 
 *The programmer writes the algorithm's skeleton and leaves the fiddly constants, masks and loop bounds as holes.*
 
-Sketch made `??` its single primitive: a hole that the synthesizer replaces with a constant, from which richer holes (bit permutations, polynomials, lookup tables) are built. The paper's examples are bit tricks such as isolating the rightmost 0-bit, sketched as `return ~(x + ??) & (x + ??);` and completed with 0 and 1, and a population count whose masks and shift amounts are holes inside `x = (x & ??) + ((x >> ??) & ??);` ([Solar-Lezama et al., ASPLOS 2006](https://people.cs.umass.edu/~arjun/courses/compsci631-fall2016/external-reading/sketching.pdf)).
+Sketch made `??` its single primitive: a hole that the synthesizer replaces with a constant, from which richer holes ([[Bit Permutation Code Generation|bit permutations]], polynomials, lookup tables) are built. The paper's examples are bit tricks such as isolating the rightmost 0-bit, sketched as `return ~(x + ??) & (x + ??);` and completed with 0 and 1, and a population count whose masks and shift amounts are holes inside `x = (x & ??) + ((x >> ??) & ??);` ([Solar-Lezama et al., ASPLOS 2006](https://people.cs.umass.edu/~arjun/courses/compsci631-fall2016/external-reading/sketching.pdf)).
 
 The solver treats each hole as a free control variable and runs a counterexample-driven loop with two SAT solvers (MiniSat, and ABC for the hardest cases). The paper does not use the name CEGIS, but it is the same loop. The headline result was AES: a sketched round function completed in about an hour over 655 synthesize-verify iterations, and the result ran within 10% of OpenSSL (21.3 ms vs. 19.7 ms for 50,000 encryptions) while the unoptimized spec took about 19.9 s.
 
@@ -612,3 +612,4 @@ Open problems as of late 2026:
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] — What Rosette's `debug` computes, and how solver cores are shrunk, enumerated and turned into blame.
 - [[Vector Addition Systems and Coverability]] — SyPet's Petri-net model of an API, searched by reachability for call sequences.
 - [[Typed Holes and Live Programming]] — Typed holes in editors as synthesis queries: proof search, GHC refinement hole fits, livelits and LLM completion with hole context.
+- [[Bit Permutation Code Generation]] — Filling in the masks of a fixed instruction sequence with a SAT solver.

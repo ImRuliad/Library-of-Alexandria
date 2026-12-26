@@ -507,3 +507,4 @@ Open problems:
 - [[Function Specialization]] — Cloning a callee per constant argument: LLVM's FunctionSpecialization inside IPSCCP and GCC's IPA-CP clones.
 - [[Inlining]] — The inliner's cost model in depth: LLVM's thresholds and bonuses, GCC's badness heap, and measured remarks.
 - [[Division by Constants and Strength Reduction]] — The arithmetic side of strength reduction in depth: magic numbers, exact division, divisibility tests, and the 2026 one-multiply form.
+- [[Bit Permutation Code Generation]] — The peephole rewrites that turn shifts and masks into rotates, byte swaps and bit reversals, and the spellings they miss.

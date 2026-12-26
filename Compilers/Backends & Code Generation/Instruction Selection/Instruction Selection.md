@@ -482,3 +482,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[Logic Synthesis with And-Inverter Graphs]] — Technology mapping in hardware synthesis: covering an and-inverter graph with LUTs or library cells by Boolean matching.
 - [[CRC and GF(2) Code Generation]] — Choosing between a table, a carry-less multiply and a dedicated instruction for one linear function.
 - [[Division by Constants and Strength Reduction]] — When `lea`, shifts or a wide multiply replace `imul` and `div`.
+- [[Bit Permutation Code Generation]] — How GCC and LLVM match byte swaps and bit reversals by tracking where each bit came from, and PowerPC's general selector for bit permutations.

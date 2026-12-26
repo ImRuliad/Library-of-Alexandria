@@ -465,3 +465,4 @@ The SpacemiT X60 shows the whole loop. The core had no usable LLVM model, so Iga
 - [[Spectre Mitigations in Compilers]] — Another place where undocumented microarchitectural behaviour drives code generation.
 - [[Constant-Time Code Generation]] — Why value-dependent latency (division, some multipliers) matters for cryptography, and the DIT, DOIT and Zkt instruction lists.
 - [[Division by Constants and Strength Reduction]] — What divider latencies mean for compilers, from Skylake to Zen 5.
+- [[Bit Permutation Code Generation]] — `PEXT` as a case where the feature flag says yes and the measurement says no: 3 cycles on most chips, microcode on AMD before Zen 3.

@@ -469,3 +469,4 @@ flowchart LR
 - [[Kernel Security Hardening]] — Where DIT is turned on for kernel code.
 - [[CRC and GF(2) Code Generation]] — Table lookups indexed by data, and the multiply- or shift-based forms that avoid them.
 - [[Division by Constants and Strength Reduction]] — When a compiler keeps the real divide, the choice behind KyberSlash.
+- [[Bit Permutation Code Generation]] — Table-free ways to permute bits, and `PEXT` on older AMD chips, whose running time depends on the mask.

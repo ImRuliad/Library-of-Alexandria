@@ -523,3 +523,4 @@ Open questions:
 - [[SIMD Parsing and Validation]] — Planned: simdjson, UTF-8 validation and CSV parsing built on these primitives.
 - [[Loop Idiom Recognition]] — Planned: memset, memcpy, strlen and find-first-of idioms turned into library calls or vector loops.
 - [[CRC and GF(2) Code Generation]] — Carry-less multiply and `GF2P8AFFINEQB`, the bit-level companions of the byte shuffle.
+- [[Bit Permutation Code Generation]] — Moving single bits where the byte shuffle moves bytes: delta swaps, compress and expand, and one-instruction vector bit shuffles.
