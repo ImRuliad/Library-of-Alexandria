@@ -30,7 +30,7 @@ sources:
   - https://engineering.purdue.edu/tgrogers/publication/chou-micro-2020/
   - https://github.com/MatthewBonanni/mallard/pull/119
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -436,3 +436,4 @@ Open problems:
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the dependency-ordered cousin of coloring.
 - [[Kernel Launch Internals and Launch Overhead]] — The cost of one launch per global color.
 - [[Performance Portability Layers - Kokkos, RAJA and C++ stdpar]] — Kokkos `ScatterView`.
+- [[Contact Matrix Assembly on GPUs]] — A scatter-add whose targets change every step, and how often atomics change its last bits.

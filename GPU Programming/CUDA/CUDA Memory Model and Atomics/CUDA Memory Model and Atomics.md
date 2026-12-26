@@ -42,7 +42,7 @@ sources:
   - https://os.itec.kit.edu/65_4068.php
   - https://docs.pytorch.org/docs/main/notes/randomness.html
 created: 2026-11-26
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -459,3 +459,4 @@ Open problems:
 - [[GPU-Initiated Communication with NVSHMEM]] — fence, quiet and put-with-signal: the memory model extended across GPUs.
 - [[Compute Fabric Transport and Logical Endpoints]] — The fabric proxy and the generic-fabric fences for NVLink transfers.
 - [[Group-By Aggregation Kernels on GPUs]] — Contention, warp aggregation and CAS loops in by-key aggregation.
+- [[Contact Matrix Assembly on GPUs]] — Atomic block adds and slot claiming when many contacts write one matrix.

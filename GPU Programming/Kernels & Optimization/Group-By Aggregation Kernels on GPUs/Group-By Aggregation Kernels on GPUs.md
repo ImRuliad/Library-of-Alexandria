@@ -34,7 +34,7 @@ sources:
   - https://arxiv.org/pdf/2505.04153
   - https://pola.rs/posts/gpu-streaming-backend
 created: 2026-12-13
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -442,3 +442,4 @@ libcudf implements the top of this tree: it uses sort if a sort helper is alread
 - [[Rounding-Error Analysis for GPU Kernels]] — Error bounds for float aggregates.
 - [[Mixture of Experts]] — Token routing as a group-by on expert id.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Deterministic scatter-adds by coloring, gather or sorting when the key pattern is fixed.
+- [[Contact Matrix Assembly on GPUs]] — The same group-and-sum problem with matrix blocks as values and last step's keys as a hint.

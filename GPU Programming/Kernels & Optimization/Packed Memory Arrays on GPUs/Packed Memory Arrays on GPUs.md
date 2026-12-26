@@ -40,7 +40,7 @@ sources:
   - https://docs.nvidia.com/cugraph/26.10/api_docs/cugraph_cpp/graph_functions_cpp/
   - https://www.vldb.org/pvldb/vol19/p1740-sun.pdf
 created: 2026-12-09
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -439,3 +439,4 @@ Open problems:
 - [[GPU Data Compression]] — What a GPU version of CPMA's compressed leaves would build on.
 - [[LSM Trees]] — The out-of-place answer to keeping data sorted under inserts.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Communication limits in multi-GPU GPMA+.
+- [[Contact Matrix Assembly on GPUs]] — A sparse matrix that changes every step, rebuilt from last step's columns instead of updated in place.

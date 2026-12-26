@@ -47,7 +47,7 @@ sources:
   - https://glennklockwood.com/garden/processors/b200
   - https://arxiv.org/pdf/2611.13332
 created: 2026-11-28
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -502,3 +502,4 @@ Open problems:
 - [[Batched Sparse Direct Solvers on GPUs]] — The direct alternative for many small systems, and a worked direct-vs-BiCGSTAB comparison.
 - [[Masked and Early-Exit Batched Solvers]] — Per-system stopping in batched Krylov solves.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — Contact stiffness as the source of ill-conditioning in FP32 PCG, with measured CG iteration counts.
+- [[Contact Matrix Assembly on GPUs]] — When assembling the contact matrix pays for itself in the solve, and when to stay matrix-free.

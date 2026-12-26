@@ -29,7 +29,7 @@ sources:
   - https://arxiv.org/pdf/2512.12151v3
   - https://arxiv.org/pdf/2308.09400
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -222,7 +222,7 @@ The paper's solver builds an explicit sparse matrix of $3 \times 3$ blocks and s
 | Linear solve | FP32 vectors; the scalars $\alpha, \beta$ of CG on the host in FP64 | A few scalars cost nothing in FP64 |
 | Line search | Additive CCD on contacts, plus a limit on stretch | Keeps every accepted step intersection-free |
 
-**The cached index table is what makes the size possible.** Without it, one matrix entry per contact contribution is written before duplicates are merged, roughly an order of magnitude more than the final matrix. On the scene with 168 million contacts, the paper says memory would not fit in the RTX 4090's 24 GB. The general pattern, scatter with atomics into a known sparsity and append the rest, is in [[Sparse Linear Algebra on GPUs]] and [[CUDA Memory Model and Atomics]].
+**The cached index table is what makes the size possible.** Without it, one matrix entry per contact contribution is written before duplicates are merged, roughly an order of magnitude more than the final matrix. On the scene with 168 million contacts, the paper says memory would not fit in the RTX 4090's 24 GB. How the cached scheme works, what it costs and how it compares with sorting is in [[Contact Matrix Assembly on GPUs]].
 
 A sketch of the stiffness step (this note's code, not the project's), for a contact over up to four vertices:
 
@@ -284,7 +284,7 @@ The key row is the second. The dynamic stiffness bounds the curvature *for a giv
 | Fig. 4 animal well | 23.30 | 6.571 (28%) | 14.56 (62%) | 433 vs 54 | 1.300 | 17.9x |
 | Fig. 23 trapped balls | 2.930 | 0.686 (23%) | 2.039 (70%) | 506 vs 45 | 0.580 | 5.05x |
 
-- **The 84.4x is mostly assembly, not the barrier.** At 1.15 million contacts, matrix assembly takes 91% of the time in the tested version. With assembly left out of both solvers, the gap on that scene is about 8x. On PCG alone the paper gives 23.9x.
+- **The 84.4x is mostly assembly, not the barrier.** At 1.15 million contacts, matrix assembly takes 91% of the time in the tested version. In the solver's 2024 code that timer also contains the contact search, run twice ([[Contact Matrix Assembly on GPUs]]). With assembly left out of both solvers, the gap on that scene is about 8x. On PCG alone the paper gives 23.9x.
 - **The conditioning cost is real.** CG needs 5 to 11 times more iterations per solve on every scene, which is what the theory predicts.
 - **The settings were not the solver's own.** The shared $10^{-3}$ rule is much tighter than its default of 25% covered. The default takes fewer steps but also advances less time, so this table does not say how the two would compare in normal use (this note's caution).
 - **The version is old.** The same figures are already in v2, from January 2026, so the tested code predates the June 2026 speedup.
@@ -318,7 +318,7 @@ The key row is the second. The dynamic stiffness bounds the curvature *for a giv
 - **Large steps.** At $\Delta t = 100$ ms the motion "tends to become stiffened". The paper recommends 1 to 10 ms.
 - **A fair rematch is missing.** The sources read here have no comparison of the current solver, at its own defaults, with barrier-free IPC per second of simulated time (this note's observation).
 - **Could the pieces be mixed?** The elastic term is close in spirit to barrier-free IPC's $\mu$, which is also set from the elastic Hessian, but once for the whole mesh. A per-contact $\mu$ from $\mathbf n \cdot (H\mathbf n)$ is not tested in the papers read here (this note's observation).
-- **Not checked for this note.** The paper's supplementary PDF, which holds the line-search and assembly details, and the solver's source code.
+- **Not checked for this note.** The line-search details in the paper's supplementary PDF, and the solver's source code beyond its matrix assembly (read for [[Contact Matrix Assembly on GPUs]]).
 
 ## ***Resources***
 ---
@@ -348,3 +348,4 @@ The key row is the second. The dynamic stiffness bounds the curvature *for a giv
 - [[Sparse Linear Algebra on GPUs]] — Block sparse storage and SpMV.
 - [[CUDA Memory Model and Atomics]] — Atomic adds into the cached contact matrix.
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Another way to get accuracy from FP32 solves.
+- [[Contact Matrix Assembly on GPUs]] — How that matrix is built, and why it took 91% of one benchmark.

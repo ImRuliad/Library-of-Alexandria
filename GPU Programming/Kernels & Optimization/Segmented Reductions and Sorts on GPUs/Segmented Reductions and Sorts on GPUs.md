@@ -38,7 +38,7 @@ sources:
   - https://www.nvidia.com/en-us/data-center/h100/
   - https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -469,3 +469,4 @@ Open problems:
 - [[Group-By Aggregation Kernels on GPUs]] — Sort-then-segmented-reduce group-by versus hash and partition strategies.
 - [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Overlapping segments: summing reaction rates into species by scatter, gather or matrix product.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Conflict-free rounds versus gather and sort-then-reduce for deterministic scatter-adds.
+- [[Contact Matrix Assembly on GPUs]] — Sorting 64-bit block keys and summing $3 \times 3$ matrices per run.

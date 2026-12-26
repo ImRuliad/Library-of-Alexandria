@@ -40,7 +40,7 @@ sources:
   - https://docs.nvidia.com/deeplearning/cudnn/latest/fe-oss-apis/dsa.html
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -477,3 +477,4 @@ Net: in late 2026, [[Quantization]] and [[Low-Precision Formats - FP8, FP4 and M
 - [[Merge Path Partitioning]] — Merge-based CSR SpMV, its fix-up pass and when it loses to row split.
 - [[Batched Sparse Direct Solvers on GPUs]] — cuDSS uniform and non-uniform batches, refactorization and when batched iterative wins.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — Assembling a contact matrix with over 100 million contacts by reusing last step's index table.
+- [[Contact Matrix Assembly on GPUs]] — Building a block matrix whose pattern changes every step: caching, sorting, symmetric storage.

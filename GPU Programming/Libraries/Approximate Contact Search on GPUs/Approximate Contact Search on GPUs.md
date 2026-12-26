@@ -493,3 +493,4 @@ flowchart TD
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Old answers as a head start for an exact search, and what that is worth.
 - [[Contact Filtering on GPUs]] — Which pairs should not count at all.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries themselves.
+- [[Contact Matrix Assembly on GPUs]] — What happens to the contacts once they are found.
