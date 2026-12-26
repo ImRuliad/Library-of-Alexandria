@@ -25,6 +25,8 @@ sources:
   - https://arxiv.org/pdf/2305.18356
   - https://arxiv.org/pdf/2201.01366
   - https://ar5iv.labs.arxiv.org/html/2210.12859
+  - https://github.com/ingowald/cudaKDTree
+  - https://raw.githubusercontent.com/ingowald/cudaKDTree/master/cukd/knn.h
   - https://core.ac.uk/download/524926769.pdf
   - https://www.cvl.iis.u-tokyo.ac.jp/class2014/2014w/paper/4.3DdataProcessing/20080109_05_Nuchter_Cached_k-dtree_3DIM2007.pdf
   - https://www.cs.ucdavis.edu/~amenta/pubs/shiftedSorting.pdf
@@ -250,9 +252,17 @@ For $k$ neighbors the near-first walk is further from the floor, because the rad
 |---|---|---|
 | Sorted array in registers | Jakob and Guthe | Insertion sort, unrolled for each $k$. Together with a better tree and walk, instructions per cycle rose from 0.15 to 2.82 ([paper](https://epub.uni-bayreuth.de/5288/1/cgf.14177.pdf)) |
 | Heap in device memory | ArborX | Works for any $k$. The radius starts at infinity ([source](https://raw.githubusercontent.com/arborx/ArborX/master/src/spatial/detail/ArborX_TreeTraversal.hpp)) |
+| Sorted array or heap, chosen by type | cudaKDTree | `FixedCandidateList<k>` for small $k$, `HeapCandidateList<k>` for large. Each entry packs distance and id into 64 bits ([source](https://raw.githubusercontent.com/ingowald/cudaKDTree/master/cukd/knn.h)) |
 | Gather, then sort | CVTSplat | One warp per query collects everything within the radius into shared memory and sorts once ([paper](https://arxiv.org/pdf/2610.35347)) |
 
-The third choice has no shrinking radius at all, so it depends completely on its seed. See [[Top-k and Sampling Kernels]] and [[Register Sorting Networks and Small Sorts]] for the sorting side.
+The last choice has no shrinking radius at all, so it depends completely on its seed.
+
+**A seed can be a full list of placeholders.** cudaKDTree fills all $k$ entries with the squared starting radius and id $-1$ before the walk. The current radius is then always the largest entry, and no "is the list full yet?" test is needed ([source](https://raw.githubusercontent.com/ingowald/cudaKDTree/master/cukd/knn.h)). Two consequences, by this note's reading:
+
+- If the radius was too small, the leftover $-1$ entries show it. Check for them before you trust a guessed seed.
+- The radius goes in as a distance and is squared inside. Taking a square root of a stored squared distance and squaring it again can round down and lose the point it came from, so enlarge the seed slightly.
+
+Its readme warns that the heap is indexed at run time and "will thus generate some gmem traffic", so the plain sorted list is better for small $k$ ([readme](https://github.com/ingowald/cudaKDTree)). See [[Top-k and Sampling Kernels]] and [[Register Sorting Networks and Small Sorts]] for the sorting side.
 
 ### The Kernel
 
@@ -375,10 +385,11 @@ flowchart TD
 |---|---|---|
 | NVIDIA Warp, mesh queries | `max_dist` argument, strict comparison | You |
 | cuBQL | Argument of the shrinking-radius template | You |
+| cudaKDTree | Argument of the candidate list | You |
 | ArborX, nearest queries | Infinity | Nobody. Its spanning-tree code seeds itself |
 | JZ-Tree (Apr 2026) | Computed from counts and node distances | The library |
 
-Sources: [Warp code](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/native/mesh.h), [cuBQL readme (mirror by Gitee)](https://gitee.com/mirrors_NVIDIA/cuBQL), [ArborX code](https://raw.githubusercontent.com/arborx/ArborX/master/src/spatial/detail/ArborX_TreeTraversal.hpp), [JZ-Tree paper](https://arxiv.org/html/2604.05885).
+Sources: [Warp code](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/native/mesh.h), [cuBQL readme (mirror by Gitee)](https://gitee.com/mirrors_NVIDIA/cuBQL), [cudaKDTree code](https://raw.githubusercontent.com/ingowald/cudaKDTree/master/cukd/knn.h), [ArborX code](https://raw.githubusercontent.com/arborx/ArborX/master/src/spatial/detail/ArborX_TreeTraversal.hpp), [JZ-Tree paper](https://arxiv.org/html/2604.05885).
 
 - **Bounds without measuring points.** JZ-Tree walks groups of queries against groups of points. It knows how many points each tree node holds and the largest possible distance to them. The smallest radius that surely contains $k$ points is a safe start. For 10 million uniform points and $k = 30$ it reports 73 ms against ArborX's 406 ms on an A100. The whole design contributes to that, not the bound alone ([paper](https://arxiv.org/html/2604.05885)).
 - **Remembered radii pay in fixed-radius designs.** CVTSplat's stored radii spare it a trial-and-error search for the right one. With 4 million points and $k = 32$ on what appears to be an RTX 5090, queries took 13.7 ms with them and 46.8 ms without ([paper](https://arxiv.org/pdf/2610.35347)).
@@ -411,7 +422,7 @@ Sources: [Warp code](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/nat
 - [Scalable GPU Construction of 3D Voronoi and Power Diagrams](https://arxiv.org/html/2605.06408v1) (2026): an optional warm start, on or off by GPU.
 - [Wald, A Stack-Free Traversal Algorithm for Left-Balanced k-d Trees](https://ar5iv.labs.arxiv.org/html/2210.12859) (2022): shrinking radii and cutoffs.
 - [NVIDIA Warp mesh.h](https://raw.githubusercontent.com/NVIDIA/warp/main/warp/native/mesh.h), [mesh_query_point](https://nvidia.github.io/warp/latest/language_reference/_generated/warp.mesh_query_point.html) and the [query tuning walkthrough](https://ankachan.github.io/reports/bvh-query-perf-walkthrough/): strict limits, near-first order, distances on the stack.
-- **Not read:** Wald's cudaKDTree repository, which has ready-made candidate lists. GitHub pages could not be fetched during this run.
+- [Wald, cudaKDTree](https://github.com/ingowald/cudaKDTree): ready-made candidate lists, stack-based and stack-free walks. The readme and [knn.h](https://raw.githubusercontent.com/ingowald/cudaKDTree/master/cukd/knn.h) were read on Dec 26, 2026; the traversal files were not.
 - The counts come from this note's own CPU model in C++: 200,000 points or triangles (100,000 for remembered $k$-nearest lists), synthetic scenes, 63-bit Morton codes.
 
 ## ***Related Notes***
