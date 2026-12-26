@@ -408,4 +408,5 @@ On pay, the EIP says "there are currently no explicit protocol rewards or penalt
 - [[Based Preconfirmations and Proposer Lookahead]]: Taiko's other half, the whitelisted preconfers that sequence what its provers prove.
 - [[Synchronous Composability Across Rollups]]: the newest demand for realtime proofs, a rollup leg proven inside the L1 slot it settles in.
 - [[Rollup Escape Hatches and Forced Inclusion]]: permissionless modes that only work if someone outside the operator can run a prover.
+- [[Blockspace Auctions and Builder Markets]]: the auction for the block itself, where sellers differ by private order flow and one firm leads.
 - [[Bundler and Paymaster Markets]]: another open inclusion market that ended up concentrated, with on-chain margins near zero and revenue made off chain.

@@ -312,7 +312,7 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - **Fair exchange.** "Given a promise request, a preconfer may collect the preconf tip without sharing the promise to the user" ([Drake](https://ethresear.ch/t/based-preconfirmations/17353)); the SoK notes fair exchange is impossible without a trusted third party, so relays or overseers become trusted ([SoK](https://arxiv.org/html/2510.02947)).
 - **Proving a broken promise.** Execution violations need one counterexample; inclusion violations need proof of absence across every relevant block, which is costlier to verify on-chain ([SoK](https://arxiv.org/html/2510.02947)).
 - **Collateral.** Restaked collateral risks cascading slashes across protocols; restitution versus deterrence is a design choice (Taiko pays users nothing, mev-commit and ETHGas compensate them).
-- **Centralization.** Preconfer competition favours sophisticated operators; the SoK compares gateways to MEV-Boost, where three builders win over 90% of auctions ([SoK](https://arxiv.org/html/2510.02947)).
+- **Centralization.** Preconfer competition favours sophisticated operators; the SoK compares gateways to MEV-Boost, where three builders win over 90% of auctions ([SoK](https://arxiv.org/html/2510.02947); newer shares in [[Blockspace Auctions and Builder Markets]]).
 - **Bootstrapping.** At 1% opt-in, most of the time there is no preconfer within 12.8 minutes ([[#Worked Example, How Many Opted-In Proposers Are Enough|worked example]]), so production systems start permissioned and must later open up without losing availability.
 
 ## ***Resources***
@@ -359,6 +359,7 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Proving Markets and Prover Incentives]] — Taiko's provers, the other half of a based rollup.
 - [[Succinct Light Clients]] — how a contract or wallet learns which beacon state to prove against.
 - [[Enshrined Proposer-Builder Separation]] — EIP-7732: builders build the payload in-protocol, which is why proposer preconfs need builders bound to them.
+- [[Blockspace Auctions and Builder Markets]] — the auction that decides which builder has to honour a preconfirmation.
 - [[Restaking and Shared Security]] — reusing stake as collateral, cascading slashes, and why the URC takes ETH only.
 - [[Shared Sequencers]] — the non-L1 way to share ordering: Espresso, Astria (shut down Dec 2025) and Compose.
 - [[Synchronous Composability Across Rollups]] — atomic calls between L1 and rollups: SCOPE buys a top-of-block preconfirmation, Buterin's design hands the rollup to L1 builders at slot end, the Ethereum Economic Zone's first mainnet transaction (Oct 2026).

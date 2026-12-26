@@ -41,6 +41,7 @@ sources:
   - https://arxiv.org/html/2603.27739v1
   - https://ben-weintraub.com/files/flashbots.pdf
   - https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.AFT.2026.22
+  - https://greenfieldcapital.com/2026/08/10/the-state-of-ethereum-block-building-since-2024-part-ii-the-supply-side-builder-economics-and-orderflow-relationships/
 created: 2026-12-25
 updated: 2026-12-26
 ---
@@ -330,7 +331,7 @@ The authors call all of these lower bounds, because private routing is mostly in
 - **Privacy vs refund.** A refund needs searchers to see enough to price a backrun; full privacy pays nothing. Hints and decoys try to give searchers just enough, and the 2026 audit shows that combining feeds can undo the trimming.
 - **Privacy vs inclusion.** Fewer builders means a smaller exposure set but slower inclusion and a single point of censorship. More builders means faster landing and more parties to trust.
 - **Trust is contractual.** Refund conditions, "no front-running" promises, searcher curation and TEE attestations are enforced by reputation, bonds and hardware vendors, not by consensus. A dishonest member of the exposure set leaves no protocol-visible trace.
-- **Concentration.** Private flow rewards builders who already win, which threatens censorship resistance and lowers proposer revenue in Wang et al.'s model ([arXiv 2410.12352](https://arxiv.org/html/2410.12352v3)). BuilderNet's flow sharing was one counter, but its share of blocks roughly halved in the year to October 2026 ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/)); why is a question for [[Blockspace Auctions and Builder Markets]].
+- **Concentration.** Private flow rewards builders who already win, which threatens censorship resistance and lowers proposer revenue in Wang et al.'s model ([arXiv 2410.12352](https://arxiv.org/html/2410.12352v3)). BuilderNet's flow sharing was one counter, but its share of blocks roughly halved in the year to October 2026 ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/)); Greenfield suggests slower blocks and lost flow relationships, as a hypothesis ([Greenfield](https://greenfieldcapital.com/2026/08/10/the-state-of-ethereum-block-building-since-2024-part-ii-the-supply-side-builder-economics-and-orderflow-relationships/); see [[Blockspace Auctions and Builder Markets]]).
 - **Vertical integration.** A wallet company owning an OFA (Consensys and MEV Blocker), or an OFA operator also running builders or searchers, raises the question of whose interest the routing serves.
 - **Reorgs as a leak.** Any private transaction in a block that later reorgs becomes public. Reducing reorgs ([[Reorg-Resilient Fork Choice]]) is also a privacy fix.
 - **Dual use.** The same channels protect users from sandwiches and help freeze targets outrun issuers. Neutral ordering and censorship resistance can't tell the two apart ([[Stablecoin Freezes and Issuer Blacklists]]).
@@ -370,7 +371,7 @@ The authors call all of these lower bounds, because private routing is mostly in
 
 - [[Fair Ordering]] — why transaction order is worth money, sandwiches, and protocol-level fixes including encrypted mempools and FOCIL.
 - [[Enshrined Proposer-Builder Separation]] — the builder auction moving into Ethereum's protocol; private flow is what builders compete on.
-- [[Blockspace Auctions and Builder Markets]] — (planned) how the block auction works and why exclusive flow concentrates it.
+- [[Blockspace Auctions and Builder Markets]] — how the block auction works, why exclusive flow concentrates it, and the merging that gives losing builders a share.
 - [[Stablecoin Freezes and Issuer Blacklists]] — freezes as an ordering race, with both issuers and evaders going private.
 - [[Based Preconfirmations and Proposer Lookahead]] — private order-flow and inclusion deals with proposers.
 - [[Intent-Based Interop and Solvers]] — solvers and batch auctions, another way to hide trades and share surplus.

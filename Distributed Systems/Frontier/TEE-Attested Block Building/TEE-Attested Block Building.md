@@ -435,6 +435,7 @@ None of these removes trust. They name who is trusted, the cloud operator, and m
 - [[Confidential Computing]] — how SGX, TDX and SEV-SNP work, and the running list of attacks on them.
 - [[Private Order Flow and Protected Transactions]] — whom you trust when you send a transaction privately, and how refunds work.
 - [[Shared Sequencers]] — Espresso's consensus, and why rollups keep their own sequencer.
+- [[Blockspace Auctions and Builder Markets]] — the auction these builders compete in, and why it concentrates.
 - [[Enshrined Proposer-Builder Separation]] — the economic answer, moving the builder auction into Ethereum.
 - [[Fair Ordering]] — what a good order is, and protocol-level ways to get one.
 - [[Rollup Escape Hatches and Forced Inclusion]] — the remedy for censorship, which a TEE can't provide.
@@ -446,4 +447,4 @@ None of these removes trust. They name who is trusted, the cloud operator, and m
 - [[Optimistic Oracles and Challenge Windows]] — systems that only work if someone keeps watching.
 - [[Upgradeable Contracts and Admin Keys]] — who can change the list of approved code.
 - [[Synchronous Composability Across Rollups]] and [[Proving Markets and Prover Incentives]] — TEEs used as fast provers of state, a different job.
-- Planned: [[Encrypted Mempools and Threshold Decryption]] (the cryptographic alternative), [[Blockspace Auctions and Builder Markets]] (why the builder market concentrates) and [[Hardware-Enabled Compute Governance]] (attestation used to police AI chips).
+- Planned: [[Encrypted Mempools and Threshold Decryption]] (the cryptographic alternative) and [[Hardware-Enabled Compute Governance]] (attestation used to police AI chips).

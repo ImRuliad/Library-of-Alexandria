@@ -47,7 +47,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://etherworld.co/ethereum-protocol-update-acde-251/
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -467,6 +467,7 @@ Open problems:
 - [[Based Preconfirmations and Proposer Lookahead]] — based rollups and preconfirmations, and why the proposer schedule is stored in the beacon state since Fusaka (EIP-7917).
 - [[Hash-Based One-Time and Few-Time Signatures]] — Lamport, Winternitz, HORS and SLH-DSA, the one-time keys behind post-quantum validator signatures.
 - [[Stateful Signature Key Management for Validators]] — why slashing protection alone can't keep a stateful validator key safe.
+- [[Blockspace Auctions and Builder Markets]] — how proposers sell their block today, and how concentrated the buyers are.
 - [[Enshrined Proposer-Builder Separation]] — Glamsterdam's ePBS: builders as a staked role, the Payload Timeliness Committee and full/empty fork choice.
 - [[Succinct Light Clients]] — how readers that cannot run a node follow finality: the sync committee, CometBFT skipping verification, ZK bridges, and Mina's chain-as-a-proof.
 - [[Fast Confirmation Rules]] — counting LMD-GHOST votes to confirm a block in about a slot under synchrony and a 25% adversary, served through the `safe` tag.

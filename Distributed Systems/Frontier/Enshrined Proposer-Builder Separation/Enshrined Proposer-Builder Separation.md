@@ -38,6 +38,9 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://thedefiant.io/news/blockchains/ethereum-targets-jan-26-for-glamsterdam-mainnet-upgrade
   - https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026
+  - https://relay-docs.ultrasound.money/epbs/post-epbs/
+  - https://research.lido.fi/t/ethereum-mev-extraction-and-rewards-part-2-revisiting-stance-in-light-of-epbs/11818
+  - https://blog.stake.fish/mev-boost-relays-2026/
 created: 2026-12-19
 updated: 2026-12-26
 ---
@@ -309,7 +312,7 @@ EIP-7732 lists the free option under security considerations and mentions variab
 ePBS removes the *need* for relays, not relays themselves. The two 2026 analyses agree on the direction:
 
 - **Neuder (Aug 2026):** relays will register as in-protocol builders, and "the vertical integration of builders and relays... is probably the inevitable endgame"; peer-to-peer bids "will not be relevant" because bids are latency-sensitive and gossip allows one bid per builder per slot; builders will authenticate bid requests, which could turn today's open auction into a sealed one ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)). Commenters pushed back: p2p bids may be a useful floor for proposers who don't connect directly.
-- **Flashbots (Jun 2026):** "we dare to predict that relays will remain to exist in some shape or form post Glamsterdam," for uncollateralized or under-collateralized bids, extra services and block merging; a second-price relay alongside the first-price in-protocol channel would unravel ([Flashbots Collective](https://collective.flashbots.net/t/trustless-payments-and-relays/5761)).
+- **Flashbots (Jun 2026):** "we dare to predict that relays will remain to exist in some shape or form post Glamsterdam," for uncollateralized or under-collateralized bids, extra services and block merging; a second-price relay alongside the first-price in-protocol channel would unravel ([Flashbots Collective](https://collective.flashbots.net/t/trustless-payments-and-relays/5761); [[Blockspace Auctions and Builder Markets#What a Sealed In-Protocol Channel Does|worked example]]). Block merging has been live since September 2026 ([[Blockspace Auctions and Builder Markets#Block Merging and Multi-Party Blocks|details]]).
 - **Concentration.** Wang et al.'s simulation has the Gini coefficient of profits rising from 0.17 without ePBS to 0.84 with it, with 95.4% of block value going to proposers and a few efficient builders capturing most of the rest ([arXiv 2601.12989](https://arxiv.org/abs/2601.12989)). This is a model, not a measurement.
 
 ### What Happens to Preconfirmations
@@ -338,7 +341,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - **[[Testnet Lifecycle and Shadow Forks|Testnets]].** Live on Sepolia since **Oct 6, 2026** ([ethereum.org](https://ethereum.org/roadmap/glamsterdam/)). Hoodi was postponed in October to study a gas change, then forked on **Dec 15** at epoch 143,616 and finalized, but with 13 missed slots in each of the first two epochs (1 the epoch before) and stake-weighted participation down from 93.5% to 83.7% and 84.3% ([The Defiant](https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet)). I found no public explanation of the missed slots.
 - **Mainnet.** Developers first set Jan 26, 2027 as a target on Dec 3 ([The Defiant, Dec 3](https://thedefiant.io/news/blockchains/ethereum-targets-jan-26-for-glamsterdam-mainnet-upgrade)); EtherWorld reports it "confirmed" on All Core Devs Execution #251 on Dec 17 ([EtherWorld](https://etherworld.co/ethereum-protocol-update-acde-251/)). ethereum.org (site updated Dec 17) still says "Date not yet confirmed," and I found no mainnet epoch.
 - **Penalties.** No penalty for withheld payloads beyond the bid is in the spec; client-side circuit breakers and builder deny-lists are the planned defence ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)).
-- **Market.** No relay or builder I found has published a post-Glamsterdam plan; the predictions above are from researchers.
+- **Market.** Relays have begun to publish plans. Ultra Sound's docs offer builders three ways to bid through it after the fork and prefer an open auction among authenticated builders, with a sealed second-price auction as the backup ([Ultra Sound](https://relay-docs.ultrasound.money/epbs/post-epbs/)). A Titan representative said in September that it isn't planning a direct builder endpoint and expects relays to register as builders ([Lido forum](https://research.lido.fi/t/ethereum-mev-extraction-and-rewards-part-2-revisiting-stance-in-light-of-epbs/11818)). See [[Blockspace Auctions and Builder Markets]].
 - **Staking pools** need changes to monitor builders trustlessly ([ethereum.org](https://ethereum.org/roadmap/glamsterdam/)).
 
 ## ***Trade-offs & Open Problems***
@@ -358,8 +361,8 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 
 - **Free option.** Penalties deter withholding but raise the bar for new builders; a shorter window reduces it but eats into the execution and blob time ePBS was meant to create ([arXiv 2509.24849](https://arxiv.org/html/2509.24849)). Shorter slots would shrink it too: with the same bps at 10 s the payload deadline is 5 s ([[Quick Slots and Slot Deadlines]]).
 - **Honest refusal vs abuse.** Builders have legitimate reasons to withhold (a weak beacon block), so circuit breakers that punish withholding can punish the wrong thing ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)).
-- **Auction format.** Authenticated, direct bids may make the auction sealed; open auctions leak information to rivals, sealed ones favour builders with private order flow ([Flashbots Collective](https://collective.flashbots.net/t/trustless-payments-and-relays/5761)).
-- **Concentration.** Builder concentration is already high (preconfirmation research cites three builders winning over 90% of auctions, see [[Based Preconfirmations and Proposer Lookahead]]); simulations suggest ePBS raises profit inequality ([arXiv 2601.12989](https://arxiv.org/abs/2601.12989)).
+- **Auction format.** Authenticated, direct bids may make the auction sealed; open auctions leak information to rivals, sealed ones favour builders with private order flow ([Flashbots Collective](https://collective.flashbots.net/t/trustless-payments-and-relays/5761)). The theory is in [[Blockspace Auctions and Builder Markets#What a Sealed In-Protocol Channel Does|Blockspace Auctions and Builder Markets]].
+- **Concentration.** Builder concentration is already high: one builder, Titan, made 52.4% of MEV-Boost blocks in October 2026 ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/); see [[Blockspace Auctions and Builder Markets]] for why); simulations suggest ePBS raises profit inequality ([arXiv 2601.12989](https://arxiv.org/abs/2601.12989)).
 - **Censorship.** ePBS doesn't stop a builder from leaving transactions out; that is FOCIL's job ([[Fair Ordering]]).
 - **Preconfirmations.** Proposer preconfs need builders bound to proposer constraints, which EIP-7732 doesn't provide ([[Based Preconfirmations and Proposer Lookahead]]).
 - **Formal treatment.** Neuder asks for "a more formal theoretical treatment" of the payment and fork-choice guarantees ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)).
@@ -417,6 +420,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - [[Bundler and Paymaster Markets]] — ERC-4337 bundlers as small builders, bundle frontrunning, and the bundler-as-builder argument.
+- [[Blockspace Auctions and Builder Markets]] — how the block auction runs, why one builder wins half of it, and what the new sealed channel does to relays.
 - [[Private Order Flow and Protected Transactions]] — the private and exclusive flow builders compete on, and why it concentrates the market ePBS leaves in place.
 - [[TEE-Attested Block Building]] — the hardware route to a trustworthy builder, and why BuilderNet's nodes left it in 2026.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

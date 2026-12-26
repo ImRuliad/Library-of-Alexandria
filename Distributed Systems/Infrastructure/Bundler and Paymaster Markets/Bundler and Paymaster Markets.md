@@ -40,7 +40,7 @@ sources:
   - https://etherspot.io/blog/wallet-led-privacy-paymasters-emerge-gasliteaa-eip-8141-tightens-frame-transaction-design-privacy-path-for-frame-transactions-ethgas-etherfi-3b-blockspace-deal/
   - https://ethereum.org/roadmap/hegota/
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -410,6 +410,7 @@ How this changes the market is my reading, not a claim from the spec:
 
 - [[Account Abstraction and Smart Accounts]] — UserOperations, the EntryPoint, ERC-7562 rules, reputation, EIP-7702 and EIP-8141 mechanics.
 - [[EIP-7702 Delegation Phishing and Wallet Defenses]] — ERC-4337 remote triggering with sponsored gas, and bundler-side defences.
+- [[Blockspace Auctions and Builder Markets]] — the block auction bundles end up in, and who wins it.
 - [[Enshrined Proposer-Builder Separation]] — the block builders that include bundles on L1, and where bundler-as-builder leads.
 - [[Shared Sequencers]] — the L2 sequencers that include bundles, and Rezzoli and Monnot's shared-sequencer option.
 - [[Fair Ordering]] — frontrunning and who decides order.

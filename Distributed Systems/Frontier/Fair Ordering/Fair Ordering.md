@@ -389,6 +389,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Reliable Broadcast]]: fair ordering needs transactions to reach enough honest nodes first.
 - [[Proof-of-Stake Consensus]]: Ethereum's slots, proposers and the forks that carry FOCIL.
 - [[Enshrined Proposer-Builder Separation]]: Ethereum's builder market moved in-protocol (EIP-7732); FOCIL is its censorship-resistance complement.
+- [[Blockspace Auctions and Builder Markets]]: who wins the right to order an Ethereum block, what they pay, and how open and sealed auctions compare.
 - [[Based Preconfirmations and Proposer Lookahead]]: based rollups hand L2 ordering to L1 proposers, and preconfirmations sell early, slashable promises about it.
 - [[Accountability and BFT Forensics]]: proving misbehaviour, which ordering manipulation usually escapes.
 - [[Shared Sequencers]]: one ordering service for many rollups, and why it makes latency races more wasteful under first-come ordering.

@@ -250,7 +250,7 @@ sequenceDiagram
 3. **The end isn't fixed.** The auction closes when the proposer asks for a header and signs it. Builders have to guess that moment. Ultra Sound now sells a stream of predicted deadlines ([docs](https://relay-docs.ultrasound.money/builders/)).
 4. **Several relays at once.** In one October week, 90.6% of MEV-Boost blocks reached the proposer through more than one relay ([stake.fish](https://blog.stake.fish/mev-boost-relays-2026/)). Relay shares therefore overlap and don't add up to 100%.
 
-**Timing games.** Because value keeps arriving, a proposer gains by asking late. A 2024 estimate put the network-wide best delay at about 1.4 s, worth 8.5% more yield, with growing risk that the block is late and gets orphaned ([Data Always](https://hackmd.io/@dataalways/latency-is-money)). [[Proposer Boost and Reorg Attacks]] covers what keeps this in check.
+**Timing games.** Because value keeps arriving, a proposer gains by asking late. A 2024 estimate found that shifting the whole network's requests about 1.4 s later would raise yield by about 8.5%, with a sharply growing risk of orphaned blocks past that ([Data Always](https://hackmd.io/@dataalways/latency-is-money)). [[Proposer Boost and Reorg Attacks]] covers what keeps this in check.
 
 ### Cancellations and the Floor
 
