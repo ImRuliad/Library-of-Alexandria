@@ -7,7 +7,7 @@ tags:
   - floating-point
   - ieee-754
   - decision-procedures
-status: draft
+status: complete
 sources:
   - https://smt-lib.org/theories-FloatingPoint.shtml
   - https://homepage.cs.uiowa.edu/~tinelli/papers/BraEtAl-ARITH-15.pdf
@@ -402,7 +402,7 @@ On 1,980 conditions from SPARK programs this proved 41%, against 36% for Z3 and 
 
 *Turn the formula into a number that is zero exactly at a solution, and minimize it with real hardware floats. Very fast at finding solutions, and silent when there are none.*
 
-- **JFS** compiles the formula to a C++ program that reaches a certain line only for a solution, and lets the fuzzer LibFuzzer look for it. It solved 114 of 160 satisfiable floating-point problems, against 125 for MathSAT, 104 for COLIBRI and 102 for Z3 ([FSE 2019](https://www.doc.ic.ac.uk/~afd/homepages/papers/pdfs/2019/FSE.pdf)). See [[Compiler Testing and Fuzzing]].
+- **JFS** compiles the formula to a C++ program that reaches a certain line only for a solution, and lets the fuzzer LibFuzzer look for it. On 160 floating-point problems, none known to be unsolvable, it found 114 solutions, against 125 for MathSAT, 104 for COLIBRI and 102 for Z3 ([FSE 2019](https://www.doc.ic.ac.uk/~afd/homepages/papers/pdfs/2019/FSE.pdf)). See [[Compiler Testing and Fuzzing]].
 - **StageSAT** minimizes in three stages: a smooth objective to get close, then distance counted in units in the last place, then single steps between neighbouring floats. On 26 hard satisfiable problems it found 24, Bitwuzla and cvc5 19 each ([PLDI 2026](https://ssrg.ece.vt.edu/papers/pldi26.pdf)).
 
 A result of "no solution" from these tools is a guess. StageSAT says so in its output: `unsat-guess`. For a compiler that means they can find a miscompile but never clear a rewrite.
@@ -464,7 +464,7 @@ The rows come from the [Alive2](https://users.cs.utah.edu/~regehr/alive2-pldi21.
 - **Optimization moves to GPUs.** GradSAT, a single-author preprint from October 2026, runs the first search stage on a GPU and finds as many solutions on the hard set as StageSAT. It doesn't isolate how much its new weighting scheme contributes ([paper](https://arxiv.org/pdf/2610.08808)).
 - **A shared component had a bug.** SymFPU produced wrong encodings for some very small, non-standard formats, for example with 2 or 3 exponent bits. Bitwuzla fixed it in 0.10.0 ([November 13](https://releasealert.dev/github/bitwuzla/bitwuzla)) and cvc5 merged the same patches on [November 4](https://github.com/cvc5/cvc5/pull/13135). `Float16`, `Float32`, `Float64` and `Float128` were not affected ([notes](https://github.com/bitwuzla/bitwuzla/releases)). It matters to anyone who tests ideas on toy formats, as this note does (with its own circuits).
 - **No proofs yet.** cvc5's 2026 proof format covers every SMT-LIB logic *except* those with floating point. The missing piece is proofs for the SymFPU translation ([CAV 2026](https://hanielbarbosa.com/papers/2026cav.pdf)). RelLens doesn't produce proofs either. See [[Kernel-Checked SMT Proofs in Proof Assistants]].
-- **Proof assistants fill part of the gap.** FloatLib for Lean proves its operations correctly rounded and checked 39,994 concrete float test cases in Lean's kernel, but it doesn't search for solutions ([paper](https://arxiv.org/pdf/2609.19352)). A 2026 hardware library verified 32-bit addition for all inputs with an SMT solver. For multiplication and fused multiply-add "z3, cvc5, and the Lean tactic bv_decide stall", so those were proved by hand-structured Lean proofs that never open the multiplier ([ARCH](https://arxiv.org/pdf/2607.23715)).
+- **Proof assistants fill part of the gap.** FloatLib for Lean proves its operations correctly rounded and checked 39,994 concrete float test cases in Lean's kernel, but it doesn't search for solutions ([paper](https://arxiv.org/pdf/2609.19352)). A 2026 hardware library verified 32-bit addition for all inputs with an SMT solver. On multiplication and fused multiply-add, Z3, cvc5 and `bv_decide` "all stall", so those were proved by hand-structured Lean proofs that never open the multiplier ([ARCH](https://arxiv.org/pdf/2607.23715)).
 
 ---
 
