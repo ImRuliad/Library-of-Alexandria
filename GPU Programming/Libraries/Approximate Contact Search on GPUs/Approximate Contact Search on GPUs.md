@@ -28,6 +28,7 @@ sources:
   - https://www.comp.nus.edu.sg/~tants/jfa.html
   - https://www.cs.princeton.edu/cass/papers/www11.pdf
   - https://courant.nyu.edu/gcl/papers/2020-IPC-A-Technical.pdf
+  - https://huggingface.co/darkaIO/nedo-full-cpu
   - https://isaac-sim.github.io/IsaacLab/develop/source/how-to/solver_tuning_vbd.html
 created: 2026-12-26
 updated: 2026-12-26
@@ -345,7 +346,7 @@ It depends on what the solver uses contacts for:
 - **This solver is forgiving.** It needs only the *nearest* surface, which the method rarely gets wrong. It also limits motion to 2.25 mm per step, so nothing arrives by surprise.
 - **Zero in one test is not a proof.** It is one scene and one random seed, with vertices against triangles only.
 
-**A solver that needs every pair is less forgiving.** The project replaced the contact search in a GPU cloth solver called NeDO and counted runs in which two layers of cloth crossed, on an H100 ([CUDA docs](https://raw.githubusercontent.com/LuckyIYI/fast-collision-detection/main/docs/cuda.md)):
+**A solver that needs every pair is less forgiving.** NeDO, the Neural Deformable Optimizer of December 2026, is such a solver according to the project. The project put its own search into it and counted the runs in which two layers of cloth crossed, on an H100 ([CUDA docs](https://raw.githubusercontent.com/LuckyIYI/fast-collision-detection/main/docs/cuda.md)):
 
 | Search | Kept per query | Runs with a crossing |
 |---|---|---|
@@ -356,6 +357,8 @@ It depends on what the solver uses contacts for:
 | NeDO's own exact grid | not stated | 0 of 60 |
 
 This is the most useful table in the project. Keeping four was fatal with either search. Going from the approximate search with 8 to the exact one with 16 removed the last failures, but both things changed at once, so it does not say which one did it.
+
+Why would a solver need more than the nearest surface? One page on NeDO lists a **Divide and Truncate** part taken from Newton ([model page](https://huggingface.co/darkaIO/nedo-full-cpu)). That method puts a separating plane between each close pair ([[Planar Divide-and-Truncate vs Convex Collision-Free Regions]]). A pair that is not in the list gets no plane. That this explains the crossings is this note's inference.
 
 ### Getting the Guarantee Back
 
@@ -393,7 +396,7 @@ The grid's own cost comes on top and favors fewer searches. The lesson: a strict
 
 **3. Limit the motion.** If the solver caps how far a vertex moves per step, you can choose the cap so that no birth goes unseen. Per-vertex limits do this as a side effect.
 
-**4. Always count what you drop.** One counter per buffer costs next to nothing. A step with an overflow should not be accepted silently.
+**4. Always count what you drop.** The project's kernels raise the pair counter first and write only while there is room. So the counter can end up above the capacity, and that shows the loss ([source](https://raw.githubusercontent.com/LuckyIYI/fast-collision-detection/main/cuda/src/st_knn.cu)). It costs nothing extra. A step with an overflow should not be accepted silently.
 
 ### Choosing
 
@@ -464,7 +467,8 @@ flowchart TD
 - [Rong and Tan, Jump Flooding](https://www.comp.nus.edu.sg/~tants/jfa.html) (2006) and [NN-Descent](https://www.cs.princeton.edu/cass/papers/www11.pdf) (2011): the two ancestors of passing answers around.
 - [IPC supplement](https://courant.nyu.edu/gcl/papers/2020-IPC-A-Technical.pdf): why the list must be complete.
 - [Isaac Lab VBD guide](https://isaac-sim.github.io/IsaacLab/develop/source/how-to/solver_tuning_vbd.html): buffer sizes and detection intervals.
-- **Not read:** the last sixth of `st_knn.cu` (the page was cut), PR 68 with the Newton measurements (fetch limit; its results page was read instead), and the 2010 paper "Hierarchy Accelerated Stochastic Collision Detection" (its page asked for a browser check).
+- [NeDO model page](https://huggingface.co/darkaIO/nedo-full-cpu) (a third party's CPU version): what the solver is and who wrote it.
+- **Not read:** PR 68 with the Newton measurements (fetch limit; its results page was read instead), and the 2010 paper "Hierarchy Accelerated Stochastic Collision Detection" (its page asked for a browser check).
 - **This note's own numbers** come from a CPU model in C++ with synthetic scenes, vertex-triangle pairs only. They are counts, not timings. The model is a simplified copy of the method, not the project's code.
 
 ## ***Related Notes***
@@ -477,6 +481,7 @@ flowchart TD
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once.
 - [[Per-Vertex Displacement Bounds Instead of Global CCD]] — A solver that needs only the nearest distance.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver that needs every pair.
+- [[Planar Divide-and-Truncate vs Convex Collision-Free Regions]] — Another one: a plane or constraint per pair.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — An exact check of the path between steps.
 - [[TOI Locking and Barrier-Free Penetration-Free Solvers]] — More solvers with a no-crossing promise.
 - [[Speculative Contacts and Contact Margins on GPUs]] — Margins as a way to see contacts early.
