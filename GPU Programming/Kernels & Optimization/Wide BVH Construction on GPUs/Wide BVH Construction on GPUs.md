@@ -476,6 +476,7 @@ Two shortcuts skip collapsing altogether:
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Wide trees without links, and refit cost.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The older way to a good tree, now a way to repair one.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — What sits in the leaves, and how pairing shrinks the input of every build phase.
+- [[Leaf Size for Overlap and Contact Queries]] — Turning small subtrees into leaves for contact queries.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The binary alternative that needs no collapse.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary stage in detail.
 - [[Ray-Tracing-Core Collision Detection]] — Trees built by the driver, and when to rebuild them.

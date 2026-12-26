@@ -350,6 +350,7 @@ Open problems:
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Postponing leaf tests and refilling idle lanes in a tree walk.
 - [[Wide BVH Construction on GPUs]] — A whole warp merging one short cluster list.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — A pairing kernel made only of shuffles, with no atomics.
+- [[Leaf Size for Overlap and Contact Queries]] — Why lockstep walks favor bigger leaves.
 - [[Memory Coalescing]] — Lanes of a warp combining their memory accesses.
 - [[Warp Specialization]] — Producer and consumer warps as deliberate divergence between warps.
 - [[Tensor Cores]] — Warp-level `mma`, warpgroup `wgmma` and single-thread `tcgen05`.

@@ -389,6 +389,8 @@ How to read it:
 | cuBQL | Binary by default; `WideBVH<N>` for any fixed width, by a wide builder or by collapsing every few binary levels ([README](https://github.com/NVIDIA/cuBQL), [source](https://raw.githubusercontent.com/NVIDIA/cuBQL/main/cuBQL/builder/cuda/wide_gpu_builder.h)) |
 | NVIDIA Warp, libuipc, ArborX | Binary ([[Escape Links and Ropes - Stackless Tree Layouts]]) |
 
+How many triangles or edges to put under each leaf is a separate choice, covered in [[Leaf Size for Overlap and Contact Queries]].
+
 ## ***Trade-offs & Open Problems***
 ---
 *An 8-wide tree is a good trade when the boxes are small and the tree is refreshed often. It does not fix stale trees, and nobody has isolated how much width itself contributes on a GPU.*
@@ -434,6 +436,7 @@ How to read it:
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once and choosing who asks.
 - [[Wide BVH Construction on GPUs]] — How to collapse a binary tree quickly, why its nodes end up half full, and when it pays.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Leaves with more than one triangle, and what that does to the tree above them.
+- [[Leaf Size for Overlap and Contact Queries]] — Groups of triangles or edges per leaf, and which groups survive sliding layers.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Fixing the stale parts of a refit tree, and why sliding sheets are the hard case.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.

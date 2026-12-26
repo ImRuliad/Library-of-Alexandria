@@ -483,6 +483,7 @@ In plain words: on the 15.3 µm grid, 26 µm. Add that to the contact margin and
 - [[Wide BVH Construction on GPUs]] — The tree above the blocks.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The same anchor-and-offset idea for boxes.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Collision trees that could read packed triangles.
+- [[Leaf Size for Overlap and Contact Queries]] — Connected patches as tree leaves for cloth contact.
 - [[Ray-Tracing-Core Collision Detection]] — Trees whose storage the driver controls.
 - [[Cluster Acceleration Structures for Dynamic Geometry]] — Planned: clusters in DirectX and OptiX.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Owning shared corners so that work is not repeated.

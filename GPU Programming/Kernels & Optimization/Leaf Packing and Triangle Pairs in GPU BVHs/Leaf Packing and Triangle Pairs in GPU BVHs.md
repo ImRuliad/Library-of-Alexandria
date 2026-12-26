@@ -448,7 +448,7 @@ Their blocks hold at most 8 triangles and 9 full-precision corners. The paper no
 
 - **Bytes are not time.** Fewer bytes per ray helped in the simulator of the Merged Nodes paper. On a software tracer, 31 triangle tests instead of 7 may cost more than the saved reads. This note has no GPU timing for either.
 - **Refits.** Pairs that share an edge stay together when a mesh deforms. Prefixes do not survive so easily: if a corner moves, the shared bits can change and the block may no longer fit. A format for moving meshes needs spare room. [[Meshlet and Vertex Compression for GPU Kernels]] measures how much.
-- **Overlap queries.** [[8-Wide BVHs for Collision and Overlap Queries|Collision trees]] usually keep one triangle per leaf. With pairs, each hit stands for two triangles, and the exact test has to sort out which one it was. The effect on candidate counts was not measured here.
+- **Overlap queries.** [[8-Wide BVHs for Collision and Overlap Queries|Collision trees]] in research code often keep one triangle per leaf, while some libraries default to about four for meshes. With pairs, each hit stands for two triangles, and the exact test has to sort out which one it was. [[Leaf Size for Overlap and Contact Queries]] counts the effect: pairs that share an edge add few candidates, loose pairs add many.
 - **Which partner is best?** The smallest joint box is the obvious choice. A better rule might also look at how the pair fits its neighbors. No comparison on GPUs was found.
 - **Fast builds for full blocks.** The Merged Nodes build times come from one CPU thread. Checking the fit needs a small set of distinct corners per candidate, which is an awkward job for a warp.
 
@@ -477,6 +477,7 @@ Their blocks hold at most 8 triangles and 9 full-precision corners. The paper no
 - [[Wide BVH Construction on GPUs]] — The builder that pairing feeds, and why its nodes stay half empty.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The compressed node that made triangles the larger part.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Trees with one triangle per leaf, and grouping by eight.
+- [[Leaf Size for Overlap and Contact Queries]] — The same question for contact queries on moving meshes.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Improving the tree after it is built.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Binary trees with one item per leaf.
 - [[Ray-Tracing-Core Collision Detection]] — Trees whose leaves the driver controls.
