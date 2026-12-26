@@ -41,7 +41,7 @@ sources:
   - https://link.springer.com/article/10.1007/s10589-024-00632-1
   - https://arxiv.org/pdf/2605.22378
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -414,7 +414,7 @@ Data-movement *lower bounds* need cardinality reasoning too, but of a different 
 
 - **Dimension.** Polynomial for fixed $d$ hides an exponent of roughly $d \log d$ in the decomposition size ([Gribanov et al.](https://arxiv.org/pdf/2310.13788)). Loop nests are shallow, so this is usually fine; joint counts over several statements and existentials are where it bites.
 - **Chambers.** Each parameter adds hyperplanes that split parameter space; the output can be a long list of pieces, most of which a compiler never needs. Upper and lower *bounds* on the quasi-polynomial are often enough for a cost model and much smaller ([barvinok manual](https://barvinok.sourceforge.io/barvinok.pdf)).
-- **Existentials and images.** Footprints and Z-polytopes need projection, which in the worst case is as hard as the general Presburger problem; tools use special cases (few existentials, integer transformations).
+- **Existentials and images.** Footprints and Z-polytopes need projection, which in the worst case is as hard as the general [[Presburger Arithmetic and Quantifier Elimination|Presburger]] problem; tools use special cases (few existentials, integer transformations).
 - **Affine-only.** Data-dependent bounds, indirection (`A[B[i]]`) and non-affine subscripts leave the model; HayStack's partial enumeration is the pragmatic answer, and warping simulation sidesteps counting entirely.
 - **Production adoption.** The open question is less algorithmic than practical: will MLIR finish a built-in Barvinok so tensor and loop compilers can count without linking a separate library? The current code handles only unimodular tangent cones.
 
@@ -443,6 +443,7 @@ Data-movement *lower bounds* need cardinality reasoning too, but of a different 
 
 - [[Loop Optimizations]]: the polyhedral model, isl, Polly and Graphite; counting is the cardinality question over the same domains.
 - [[Loop Bound Analysis]]: per-loop bounds by ranking functions and abstract interpretation; the WCC analyzer counts polytope points with barvinok.
+- [[Presburger Arithmetic and Quantifier Elimination]]: how the projections and existentials are removed before anything is counted.
 - [[Worst-Case Execution Time Analysis]]: the main consumer of sound loop counts in real-time systems.
 - [[Amortized Resource Analysis]]: type-based cost bounds for programs outside the affine fragment.
 - [[Abstract Interpretation]]: convex polyhedra as an abstract domain, the same objects used for approximation instead of exact counting.

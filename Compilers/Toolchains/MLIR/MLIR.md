@@ -53,7 +53,7 @@ sources:
   - https://llvm.org/devmtg/2024-04/slides/Keynote/Amini-Niu-HowSlowIsMLIR.pdf
   - https://users.cs.utah.edu/~regehr/papers/pldi25.pdf
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -241,7 +241,7 @@ timeline
 |---|---|---|
 | ML graph | `tosa`; downstream `stablehlo`, `torch`, `ttir` | Whole-tensor ops with framework semantics |
 | Structured ops | `linalg`, `tensor` | Loop nests as indexing maps plus a scalar body; value semantics |
-| Loops | `affine`, `scf` | Structured loops; `affine` adds exact dependence info ([[Loop Optimizations]]) |
+| Loops | `affine`, `scf` | Structured loops; `affine` adds precise dependence info ([[Loop Optimizations]]), though its emptiness test may report a dependence that isn't there ([[Presburger Arithmetic and Quantifier Elimination#How isl and MLIR Do It\|details]]) |
 | Vectors | `vector`, `x86vector`, `arm_neon`, `arm_sve`, `arm_sme`, `amx` | Virtual n-D vectors and target intrinsics ([[Vectorization]]) |
 | Memory | `memref`, `bufferization` | Buffers with shapes, strides and layouts |
 | Scalars and CFG | `arith`, `math`, `index`, `cf`, `func` | Arithmetic; plain CFG with block arguments and calls |
@@ -466,6 +466,7 @@ ClangIR (`-fclangir`) puts a `cir` dialect between Clang's AST and LLVM IR; upst
 - [[ML Compilers]] — StableHLO, IREE, Torch-MLIR and XLA.
 - [[GPU Kernel Compilers]] — Triton, CUDA Tile IR and layout-aware lowering.
 - [[Loop Optimizations]] — Affine dialect, tiling and the Transform dialect.
+- [[Presburger Arithmetic and Quantifier Elimination]] — What the Presburger library (FPL) computes, and where the affine dialect uses approximate or exact emptiness checks.
 - [[Vectorization]] — The `vector` dialect and linalg vectorization.
 - [[Dataflow Analysis]] — MLIR's composable DataFlowSolver.
 - [[Classic Optimizations]] — Canonicalization, CSE and folding as patterns.

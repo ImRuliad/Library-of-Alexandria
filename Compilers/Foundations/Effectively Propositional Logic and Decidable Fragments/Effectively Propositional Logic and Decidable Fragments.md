@@ -409,6 +409,7 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 - [[Loop Invariants and Hoare Logic]]: the verification conditions these fragments are designed to decide.
 - [[Dependent and Refinement Types]]: decidable predicate languages as a type-system design choice.
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, triggers, matching loops and the other instantiation strategies used outside decidable fragments.
+- [[Presburger Arithmetic and Quantifier Elimination]]: the decidable logic of integers with quantifiers, and why adding one unknown predicate to it breaks decidability.
 - [[E-Graphs and Equality Saturation]]: the e-graph and e-matching shared with SMT quantifier instantiation.
 - [[Binary Decision Diagrams]]: the representation DPLL(SX) uses for sets of instances.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]] and [[Craig Interpolation in Synthesis and Verification]]: explanations that apply once a problem is propositional.

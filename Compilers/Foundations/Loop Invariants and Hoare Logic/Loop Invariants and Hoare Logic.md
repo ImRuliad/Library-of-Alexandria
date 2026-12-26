@@ -566,6 +566,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Dependent and Refinement Types]] — Refinement checkers generate VCs; liquid inference finds invariants.
 - [[Program Synthesis]] — Invariant inference as synthesis against a logical spec.
 - [[SMT Quantifier Instantiation and Triggers]] — How the solver uses quantified invariants and axioms, and why proofs become unstable.
+- [[Presburger Arithmetic and Quantifier Elimination]] — The decidable core of verification conditions about indices and counters.
 - [[Proof Assistant Kernels]] — The small-trusted-core alternative to trusting a VC generator and solver.
 - [[Undefined Behavior and Compiler Semantics]] — What the verifier's model of the machine must agree with.
 - [[Floating-Point Semantics]] — Why proofs over reals do not transfer to floats.

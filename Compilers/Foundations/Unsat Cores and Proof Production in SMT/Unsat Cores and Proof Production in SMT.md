@@ -581,7 +581,7 @@ Open problems:
 - [[Effectively Propositional Logic and Decidable Fragments]]: fragments where cores and proofs stay finite and simple.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolants computed from refutation proofs.
 - [[MaxSAT Algorithms]]: core-guided optimization built on repeated core extraction.
-- [[Presburger Arithmetic and Quantifier Elimination]] (planned): the quantifier-elimination steps that Z3's proof checker has to hand back to the solver.
+- [[Presburger Arithmetic and Quantifier Elimination]]: the quantifier-elimination steps that Z3's proof checker has to hand back to the solver.
 - [[Translation Validation]] and [[Verified Compilers]]: compiler correctness arguments that end in an SMT "unsat".
 - [[Pseudo-Boolean Proof Logging]]: the 0/1-inequality counterpart, for counting, symmetry and optimization.
 - [[Program Synthesis]], [[Type Error Localization]] and [[SAT-Based Design Debugging]]: tools that explain failures with cores.

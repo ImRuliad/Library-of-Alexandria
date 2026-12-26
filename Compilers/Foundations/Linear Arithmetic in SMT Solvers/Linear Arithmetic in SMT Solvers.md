@@ -143,7 +143,7 @@ One such set of inequalities is an ordinary linear program without an objective.
 | Linear real arithmetic (QF_LRA) | $\sum a_i x_i \le c$, rational $x_i$ | Polynomial | Simplex |
 | Linear integer arithmetic (QF_LIA) | same, integer $x_i$ | NP-complete | Simplex plus rounding, cuts and branching |
 
-The complexity entries for the last two rows are from [Bromberger's thesis](https://jahrbib.sulb.uni-saarland.de/bitstream/20.500.11880/28955/1/thesis_bromberger_v20200224.pdf). "QF" means quantifier-free. With quantifiers, the integer case is [[Presburger Arithmetic and Quantifier Elimination|Presburger arithmetic]] (planned note). Multiplying two variables leaves the linear world entirely, and solvers treat it as a separate, later stage.
+The complexity entries for the last two rows are from [Bromberger's thesis](https://jahrbib.sulb.uni-saarland.de/bitstream/20.500.11880/28955/1/thesis_bromberger_v20200224.pdf). "QF" means quantifier-free. With quantifiers, the integer case is [[Presburger Arithmetic and Quantifier Elimination|Presburger arithmetic]]. Multiplying two variables leaves the linear world entirely, and solvers treat it as a separate, later stage.
 
 ### Farkas' Lemma: What "Unsat" Looks Like
 
@@ -390,7 +390,7 @@ The diagram simplifies: solvers interleave these steps and differ on the order. 
 |---|---|---|
 | **Patching** | Move a non-basic variable slightly so that a dependent basic variable becomes an integer, without breaking bounds | sat |
 | **GCD test** | In a row with integer coefficients, the gcd of the coefficients must divide the constant left by the fixed variables | unsat |
-| **Diophantine solving** | Solve the tight equations over the integers by substitution, in the style of Pugh's Omega test; tighten bounds with the result | unsat, tighter bounds |
+| **Diophantine solving** | Solve the tight equations over the integers by substitution, in the style of Pugh's [[Presburger Arithmetic and Quantifier Elimination#The Omega Test: Real and Dark Shadows\|Omega test]]; tighten bounds with the result | unsat, tighter bounds |
 | **Unit cube test** | Look for a region big enough that rounding is safe | sat |
 | **Cuts** | Add an inequality that removes the fractional point but no integer point | nothing directly |
 | **Branching** | Split on $x \le \lfloor v \rfloor \,\vee\, x \ge \lfloor v \rfloor + 1$ | nothing directly |
@@ -617,7 +617,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[Hammers and Premise Selection]]: proof assistants that send goals to these solvers with facts picked from a library.
 - [[SMT Quantifier Instantiation and Triggers]]: the other main theory-side engine, for quantified formulas.
 - [[Effectively Propositional Logic and Decidable Fragments]]: what stays decidable once quantifiers enter.
-- [[Presburger Arithmetic and Quantifier Elimination]] (planned): integer arithmetic with quantifiers, Cooper's algorithm and the Omega test.
+- [[Presburger Arithmetic and Quantifier Elimination]]: integer arithmetic with quantifiers, Cooper's algorithm and the Omega test.
 - [[Pseudo-Boolean Proof Logging]]: cutting planes over 0/1 variables as a proof system.
 - [[Craig Interpolation in Synthesis and Verification]]: Farkas interpolants in context.
 - [[Minimal Unsatisfiable Subsets and Correction Sets]]: what "minimal" means for a conflict.

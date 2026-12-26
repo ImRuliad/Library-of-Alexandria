@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/html/2511.00592v1
   - https://arxiv.org/abs/2512.15766
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -182,7 +182,7 @@ $$
 \textbf{Banerjee:}\quad \min_{\text{bounds}} (a\,i - b\,j) \;\le\; c_2 - c_1 \;\le\; \max_{\text{bounds}} (a\,i - b\,j)
 $$
 
-**In plain English:** the Banerjee test adds the loop bounds. It computes the smallest and largest value the left side can take over the iteration space (real-valued, so it is still conservative), and if $c_2 - c_1$ falls outside that range there is no dependence. Production analyzers chain several such tests per subscript; exact answers need integer programming, which is what the polyhedral tools do.
+**In plain English:** the Banerjee test adds the loop bounds. It computes the smallest and largest value the left side can take over the iteration space (real-valued, so it is still conservative), and if $c_2 - c_1$ falls outside that range there is no dependence. Production analyzers chain several such tests per subscript; exact answers need integer programming, which is what the polyhedral tools do ([[Presburger Arithmetic and Quantifier Elimination]] works one through, down to a run-time condition on $N$).
 
 ## ***How We Got Here***
 ---
@@ -479,6 +479,7 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[Classic Optimizations]] — The scalar passes (GVN, PRE, DCE) that clean up after LICM and strength reduction.
 - [[Dataflow Analysis]] — Dominators and the analyses loop detection is built on.
 - [[Ehrhart Polynomials and Counting Integer Points]] — Counting the integer points of polyhedral domains: trip counts, footprints and cache misses as quasi-polynomials.
+- [[Presburger Arithmetic and Quantifier Elimination]] — The exact integer logic behind dependence tests and isl: Cooper's algorithm, the Omega test, and dependences as conditions on the loop bounds.
 - [[Loop-Nesting Forests]] — How compilers find loops and their nesting in any CFG, from natural loops to LLVM's CycleInfo.
 - [[SSA Form]] — Phi nodes, LCSSA and how induction variables appear in SSA.
 - [[Intermediate Representations]] — Why low-level IR makes dependence analysis hard and affine IR makes it easy.

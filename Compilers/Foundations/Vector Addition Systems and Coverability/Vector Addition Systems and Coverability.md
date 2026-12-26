@@ -34,7 +34,7 @@ sources:
   - https://arxiv.org/pdf/1011.0551
   - https://research.cs.wisc.edu/wpis/abstracts/popl17.abs.html
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -386,6 +386,7 @@ Details worth knowing from each:
 
 - [[Well-Structured Transition Systems]]: the general wqo framework this note's algorithms are instances of, with lossy channels, broadcast protocols, reset nets and their much higher complexity.
 - [[Petri Net Structural Reductions and Invariants]]: the incidence matrix, state equation and place invariants that coverability tools use for pruning.
+- [[Presburger Arithmetic and Quantifier Elimination]]: semilinear sets, the shape many reachable counter sets take, and the logic that defines them.
 - [[Partial Order Reduction]]: interleaving reduction for bounded systems; unbounded ones need the methods here.
 - [[Saturation and Decision Diagrams for State Spaces]] and [[Symbolic Model Checking]]: symbolic state-space methods for bounded nets.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation and IC3, which IIC adapts to well-structured systems.

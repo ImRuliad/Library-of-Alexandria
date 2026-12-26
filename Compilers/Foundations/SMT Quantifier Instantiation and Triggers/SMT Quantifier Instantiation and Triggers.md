@@ -486,7 +486,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 - [[Dependent and Refinement Types]]: refinement checkers that keep queries quantifier-free to avoid all of this.
 - [[Pattern Matching Compilation]]: the compilation idea behind code trees.
 - [[Inductive Invariant Inference for Distributed Protocols]]: quantified invariants checked by Z3, and where the solver diverges outside EPR.
-- [[Presburger Arithmetic and Quantifier Elimination]] (planned): deciding quantified integer arithmetic, which CEGQI does lazily.
+- [[Presburger Arithmetic and Quantifier Elimination]]: deciding quantified integer arithmetic, which CEGQI does lazily; Cooper's algorithm, the Omega test and QSAT's projection rules.
 - [[Program Synthesis]]: the SyGuS machinery reused for instantiation.
 - [[Verified Compilers]], [[Translation Validation]] and [[Proof Assistant Kernels]]: where SMT-backed proofs meet compilers, and the kernel-checked alternative.
 - [[Refinement Proofs from Protocol to Code]] (planned): IronFleet-style Dafny and Verus proofs that live with trigger tuning.
