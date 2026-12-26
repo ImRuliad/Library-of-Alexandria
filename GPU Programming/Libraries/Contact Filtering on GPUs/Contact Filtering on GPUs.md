@@ -82,7 +82,7 @@ updated: 2026-12-26
 - **Order depends on the broad phase.** Run first the test that rejects most per unit of cost. That is why PhysX tests world ids before boxes, while Newton's sweep tests boxes before its same-body rule and exclusion list.
 - **Exclusion lists are the usual memory problem.** One Newton scene asked for 92.2 GiB to list pairs of shapes on the same body ([issue 4217](https://github.com/newton-physics/newton/issues/4217)). A one-line "same body?" test replaced that list.
 - **Tree nodes can carry the rule.** If all primitives under a node share a group, one lookup rejects the subtree. In this note's count test that saves 6% to 33% of node visits when groups are separate in space, and nothing when 256 worlds sit on top of each other. There, giving each world its own root cut visits from 465 to 11 per query.
-- **32 mask bits cannot express every rule set.** Turning a list of allowed pairs into masks is a biclique-cover problem, which is NP-hard. Newton solves it exactly for up to 33 shapes and falls back to an approximation that "may allow extra contacts" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)).
+- **32 mask bits cannot express every rule set.** Turning a list of allowed pairs into masks is a biclique-cover problem, which is NP-hard. Newton solves it exactly for up to 33 shapes. If larger scenes do not fit, its last fallback is an approximation that "may allow extra contacts" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html); [[Biclique Covers and Bit-Mask Compilation]]).
 
 ## ***The Problem***
 ---
@@ -191,13 +191,14 @@ What can 32 bits express? Look at one bit. All shapes with it in `contype` colli
 
 **A good case: $n$ groups that all collide with each other but not with themselves.** Number the groups in binary. Put the number in `contype` and its complement in `conaffinity`. Two different numbers differ in some bit, so that bit fires. Two equal numbers never do. This takes $\lceil \log_2 n \rceil$ bits, so 1,024 groups need 10 bits. (Newton's compiler lists the same code among its candidates. This note checked it for all pairs with 5, 8, 100 and 1,024 groups.)
 
-**A bad case: irregular exceptions.** This note's greedy search on random graphs, where each pair is allowed with probability one half, used 12 bits for 20 shapes, 23 bits for 34 and 48 bits for 60. A 60-link chain where only neighbors are excluded needed just 7. These are upper bounds from a heuristic, but they show the pattern: structure is cheap and exceptions are not.
+**A bad case: irregular exceptions.** This note's greedy search on random graphs, where each pair is allowed with probability one half, used 12 bits for 20 shapes, 23 bits for 34 and 48 bits for 60. A 60-link chain where only neighbors are excluded needed just 7. These are upper bounds from a heuristic (the true minimum for that chain is at most 6). They show the pattern: structure is cheap and exceptions are not. [[Biclique Covers and Bit-Mask Compilation]] has the theory, a direct code for chains, and counts for real robots: 5 bits for a humanoid.
 
 **What Newton does.** Its MuJoCo solver has to translate groups and exclusions into masks. The [source](https://raw.githubusercontent.com/newton-physics/newton/main/newton/_src/solvers/mujoco/collision_masks.py) names this a biclique-cover problem and notes that the minimum is NP-hard to find. It runs a greedy cover from safe building blocks:
 
 - One star per shape always works, which needs at most $n - 1$ bits. That is why up to 33 shapes are guaranteed.
 - Above 256 shapes or 1,024 excluded pairs the search is skipped.
-- If the result does not fit, the solver uses "the established legacy graph-color approximation, which may allow extra contacts" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)).
+- If the search is skipped or does not fit, the solver first tries masks for the groups alone and leaves the excluded pairs to body-wide excludes. That is exact when every excluded pair is covered by one.
+- Only if that fails too does it use "the established legacy graph-color approximation, which may allow extra contacts" ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)).
 
 The safe way out is to let Newton's own collision pipeline produce the contacts (`use_mujoco_contacts=False`), which applies groups and pairs directly.
 
@@ -383,7 +384,7 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 - **Filters that change.** Picking up an object often means switching off contact between hand and object. Switching it on again is the harder half, because stale nodes and pair lists hide the pair ([[Changing Contact Filters While a Simulation Runs]]).
 - **Different rules per world.** MuJoCo Warp's pair list belongs to the model. Newton's MuJoCo solver raises an error when worlds disagree on groups or exclusions and native contacts are used ([docs](https://newton-physics.github.io/newton/latest/solvers/mujoco.html)). Randomizing geometry in training pushes against this.
 - **Hiding real problems.** A filter that removes a jittering contact also removes the evidence that two parts overlap. Filtered pairs deserve an occasional check with filters off.
-- **Mask compilation.** Whether a cheap exact method exists for typical robot graphs above 33 shapes is open. The chain example suggests that real robots need far fewer than 32 bits.
+- **Mask compilation.** Two robot models with 36 and 38 shapes each fit in 5 bits with better candidate blocks ([[Biclique Covers and Bit-Mask Compilation]]). A larger survey of real models is missing.
 
 ## ***Resources***
 ---
@@ -403,6 +404,7 @@ The sweep's comment gives the reason: "Most sweep intervals separate on another 
 *Filtering touches every broad phase, so these notes cover the machinery that the rules plug into.*
 
 - [[Changing Contact Filters While a Simulation Runs]] — What breaks when a rule changes, and how to repair it.
+- [[Biclique Covers and Bit-Mask Compilation]] — How a list of allowed pairs becomes 32-bit masks, and when it cannot.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Using the contact table to decide who searches.
 - [[Sweep and Prune Broad Phases on GPUs]] — The sweeps that produce the candidates filtered here.
 - [[Per-World Sweep Directions for Batched Simulators]] — Batched worlds in a sweep.
