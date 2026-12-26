@@ -33,7 +33,7 @@ sources:
   - https://arxiv.org/pdf/2509.16407
   - https://docs.nvidia.com/cugraph/26.10/api_docs/cugraph_cpp/graph_functions_cpp/
 created: 2026-11-28
-updated: 2026-12-10
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -416,3 +416,4 @@ Open problems:
 - [[GPU Databases and Dataframes]] — Where edge lists usually live, and the rebuild path through cuDF.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Cross-partition edges in multi-GPU dynamic graphs.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Includes DMG-MIS, which keeps an independent set valid under batched edge updates.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Batch merge against rebuild, for keys in simulations.

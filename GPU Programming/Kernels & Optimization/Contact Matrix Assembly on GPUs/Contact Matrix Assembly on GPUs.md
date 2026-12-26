@@ -368,7 +368,7 @@ Practical rules:
 Open questions:
 
 - **No shared benchmark.** The sources read here have no test of cached, sorted and matrix-free assembly on the same contacts and GPU.
-- **Reusing the sort.** If most contacts persist, most keys are already in order. Sorting only the new ones and merging ([[Merge Path Partitioning]]) should combine the two families. The ZOZO code does this per row. No source read here does it for a global triplet list.
+- **Reusing the sort.** If most contacts persist, most keys are already in order. Sorting only the new ones and merging ([[Merge Path Partitioning]]) should combine the two families. The ZOZO code does this per row. No source read here does it for a global triplet list. [[Incremental Sorting of Slowly Changing Keys on GPUs]] works out when it would pay: contacts arrive in random order, so finding the old ones costs a lookup each, and one random read costs about 40% of a full 64-bit sort per element.
 - **Hash tables.** A device hash from $(i, j)$ to slot would remove both the scan and the sort. No GPU contact solver among the sources uses one.
 - **Fast-sliding contact.** The cache's value falls just when contacts multiply, and no source reports hit rates from real scenes.
 - **Not confirmed.** Whether ZOZO's current code still searches for contacts twice. The kernel files read here do not include the driver that calls them.
@@ -397,6 +397,7 @@ Open questions:
 - [[Sparse Linear Algebra on GPUs]] — Block formats and the multiply that follows assembly.
 - [[Krylov Solvers on GPUs]] — The solve that decides whether assembling pays.
 - [[Segmented Reductions and Sorts on GPUs]] and [[Sorting and Hashing on GPUs]] — The two halves of sort-based assembly.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — When reusing last step's order beats sorting again.
 - [[Group-By Aggregation Kernels on GPUs]] — The same problem in databases, with hash tables compared to sorting.
 - [[CUDA Memory Model and Atomics]] — What the atomic adds cost and guarantee.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Getting the same bits every run.

@@ -27,7 +27,7 @@ sources:
   - https://arxiv.org/abs/2412.19437
   - https://docs.nvidia.com/cuda/cuda-programming-guide/05-appendices/compute-capabilities.html
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -376,3 +376,4 @@ Open problems and sharp edges:
 - [[Group-By Aggregation Kernels on GPUs]] — Sort-then-reduce aggregation over small groups.
 - [[ROCm and HIP]] — 64-lane wavefronts and rocPRIM.
 - [[Triton]] — Tile-level sort and top-k.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Overlapping windows, each sorted in one block, as a repair for nearly sorted lists.

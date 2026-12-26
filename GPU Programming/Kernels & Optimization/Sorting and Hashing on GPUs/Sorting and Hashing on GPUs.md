@@ -496,3 +496,4 @@ Open problems:
 - [[Register Sorting Networks and Small Sorts]] — Bitonic and merge networks in registers over warp shuffles; the small-sort tier and top-k core.
 - [[Group-By Aggregation Kernels on GPUs]] — Hash, sort and partition group-by built on these tables and sorts.
 - [[Sweep and Prune Broad Phases on GPUs]] — A radix or segmented sort along one axis, then a count-scan-expand sweep, as a collision broad phase.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — When last step's order lets you sort only what changed, and why a full radix sort usually still wins.

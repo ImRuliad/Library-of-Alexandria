@@ -470,3 +470,4 @@ Open problems:
 - [[Warp-Cooperative Rate Evaluation for Large Mechanisms]] — Overlapping segments: summing reaction rates into species by scatter, gather or matrix product.
 - [[Deterministic Scatter-Adds by Conflict-Free Scheduling]] — Conflict-free rounds versus gather and sort-then-reduce for deterministic scatter-adds.
 - [[Contact Matrix Assembly on GPUs]] — Sorting 64-bit block keys and summing $3 \times 3$ matrices per run.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Reusing order between steps instead of sorting every segment again.

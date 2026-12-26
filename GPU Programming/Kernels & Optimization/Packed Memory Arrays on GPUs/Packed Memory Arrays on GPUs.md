@@ -440,3 +440,4 @@ Open problems:
 - [[LSM Trees]] — The out-of-place answer to keeping data sorted under inserts.
 - [[Multi-GPU Communication - NVLink and NCCL]] — Communication limits in multi-GPU GPMA+.
 - [[Contact Matrix Assembly on GPUs]] — A sparse matrix that changes every step, rebuilt from last step's columns instead of updated in place.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Gapped bins for particles, next to split-and-merge and one-pass alternatives.

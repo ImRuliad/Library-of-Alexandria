@@ -328,7 +328,7 @@ The backlog asked whether a GPU should keep last step's order with a parallel in
 | Insertion sort per world (Genesis) | $O(n + s)$ per world, sequential | One thread per environment | Good for many small worlds; serial inside a world |
 | Split and merge (SIBGRAPI 2013) | Sort the $m$ moved keys, merge with $n - m$ unmoved | Sort + one merge | Won for 5% to 30% moved; needs a "did it move" test |
 
-Odd-even transposition finishes in at most $D$ passes because each pass can move an element one place. In this note's simulation below, $D$ was 45 positions (1% motion) and 166 (5% motion) for 200,000 endpoints, so 45 to 166 grid-wide passes. A radix sort of 200,000 32-bit keys needs a handful of passes. The estimate (this note's, untested) is that odd-even only wins inside one block's shared memory, for small worlds, where a pass needs only `__syncthreads()`. PhysX's choice, a full sort that records old positions, gets the crossing information without depending on how far things moved.
+Odd-even transposition finishes in at most $D$ passes because each pass can move an element one place. In this note's simulation below, $D$ was 45 positions (1% motion) and 166 (5% motion) for 200,000 endpoints, so 45 to 166 grid-wide passes. A radix sort of 200,000 32-bit keys needs a handful of passes. The estimate (this note's, untested) is that odd-even only wins inside one block's shared memory, for small worlds, where a pass needs only `__syncthreads()`. Sorting overlapping windows of $C$ elements instead of swapping neighbours needs only about $D/(C/2) + 1$ passes, so one or two when $D$ is below $C$ ([[Incremental Sorting of Slowly Changing Keys on GPUs#Window Repair for Depth Orders|window repair]]). PhysX's choice, a full sort that records old positions, gets the crossing information without depending on how far things moved.
 
 ### Worked Example - 100,000 Boxes
 
@@ -454,3 +454,4 @@ xychart-beta
 - [[Approximate Contact Search on GPUs]] — Reusing old pairs for cloth, at the risk of missing new ones.
 - [[Contact Filtering on GPUs]] — Filter groups, environment ids and the host-side filter shader.
 - [[Changing Contact Filters While a Simulation Runs]] — Why a pair ignored when found stays missing after the rule changes.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Split and merge, window repair and their break-even points.

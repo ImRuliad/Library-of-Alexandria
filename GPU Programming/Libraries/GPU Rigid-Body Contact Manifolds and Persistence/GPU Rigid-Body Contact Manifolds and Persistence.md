@@ -430,3 +430,4 @@ Open problems:
 - [[Contact Filtering on GPUs]] — Which pairs never get a manifold.
 - [[Changing Contact Filters While a Simulation Runs]] — When a filter reset throws the stored contact history away.
 - [[Contact Matrix Assembly on GPUs]] — Persistence used for matrix slots instead of warm starts.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — What a lookup per contact costs next to a full sort.

@@ -29,7 +29,7 @@ sources:
   - https://arxiv.org/pdf/2605.07391
   - https://ar5iv.labs.arxiv.org/html/2301.03598
 created: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -374,3 +374,4 @@ Open problems and sharp edges:
 - [[Warp Divergence and Warp-Level Primitives]] — The per-step branch and warp-level carry scans.
 - [[Reproducible Floating-Point Summation]] — Why fix-up order matters for floating-point results.
 - [[Roofline Model and Arithmetic Intensity]] — Merge is bandwidth-bound; the bound used above.
+- [[Incremental Sorting of Slowly Changing Keys on GPUs]] — Merging a few changed keys back into last step's sorted array.
