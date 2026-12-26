@@ -37,7 +37,7 @@ sources:
   - https://lawrencecpaulson.github.io/2026/12/11/Brain_Surgery.html
   - https://isabelle.in.tum.de/
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -358,3 +358,4 @@ Encouraged by the find, Dmitriy Traytel used AI to write a verification of the u
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — How Isabelle, Lean and Rocq replay or certify SMT solver proofs in these kernels: `smt`, lean-smt, SMTCoq, `bv_decide`.
 - [[Hammers and Premise Selection]] — Untrusted proof search made safe by the kernel: Sledgehammer, CoqHammer, LeanHammer.
 - [[Pseudo-Boolean Proof Logging]] — VeriPB and CakePB: a big convenient checker backed by a small verified one, the kernel idea applied to solvers.
+- [[Verified Assembly and Machine-Code Proofs]] — HOL Light and Lean at work on whole binaries, and why AI-written proof scripts get replayed in a second checker.

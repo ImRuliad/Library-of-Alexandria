@@ -581,7 +581,7 @@ Its paper is also the best witness against ordinary compilers. For P-256 its C c
 
 **CryptOpt** goes after that gap. It changes the instruction order, templates or registers at random, *runs the result on the real CPU*, and keeps it if it is faster. A proved checker then compares the assembly with Fiat's output, using [[E-Graphs and Equality Saturation|a simplified e-graph]]. Average gain over nine primes and eight machines: 1.42 times against GCC 11, 1.19 against Clang 14. It is a cousin of [[Superoptimization]], whose best-known result (STOKE, 2013) was also a Montgomery multiply.
 
-**s2n-bignum** proves the actual bytes of hand-tuned assembly. With Karatsuba, SIMD multiplies and careful [[Instruction Scheduling|scheduling]], RSA signing on Graviton2 got [33 to 94% faster](https://www.amazon.science/blog/formal-verification-makes-rsa-faster-and-faster-to-deploy), depending on key size. Since late 2025 there are also [constant-time proofs](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md) for the functions AWS-LC uses.
+**s2n-bignum** proves the actual bytes of hand-tuned assembly ([[Verified Assembly and Machine-Code Proofs]] explains how). With Karatsuba, SIMD multiplies and careful [[Instruction Scheduling|scheduling]], RSA signing on Graviton2 got [33 to 94% faster](https://www.amazon.science/blog/formal-verification-makes-rsa-faster-and-faster-to-deploy), depending on key size. Since late 2025 there are also [constant-time proofs](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md) for the functions AWS-LC uses.
 
 **Compilers for whole domains** now treat modular arithmetic as a type:
 
@@ -677,3 +677,4 @@ Its paper is also the best witness against ordinary compilers. For P-256 its C c
 - [[Formally Verified OS Components]]: verified curve arithmetic in the Linux kernel.
 - [[Floating-Point Emulation on Tensor Cores]]: wide integers used to build floats on GPUs.
 - [[Bit-Slicing Compilers]] (planned): the other classic crypto code style.
+- [[Verified Assembly and Machine-Code Proofs]]: how the proofs behind s2n-bignum, CryptOpt and Jasmin work, and what they leave out.

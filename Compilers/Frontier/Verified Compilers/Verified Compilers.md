@@ -50,6 +50,8 @@ sources:
   - https://arxiv.org/html/2607.26306
   - https://docs.sel4.systems/projects/sel4/verified-configurations.html
   - https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/
+  - https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level
+  - https://arxiv.org/abs/2612.26424
 created: 2026-11-26
 updated: 2026-12-26
 ---
@@ -82,7 +84,7 @@ updated: 2026-12-26
 
 ## ***TL;DR***
 ---
-*A verified compiler comes with a machine-checked proof that the code it emits behaves the way the source program's semantics says it should. The alternative, [[Translation Validation|translation validation]], skips proving the compiler and instead checks each individual compilation; between them they are the only way to stop trusting the compiler on faith.*
+*A verified compiler comes with a machine-checked proof that the code it emits behaves the way the source program's semantics says it should. The alternative, [[Translation Validation|translation validation]], skips proving the compiler and instead checks each individual compilation; a third way, proving the final bytes with no reference to the compiler, is the subject of [[Verified Assembly and Machine-Code Proofs]].*
 
 - **The guarantee.** *Semantic preservation*: if the source program has a defined behavior (terminate with some I/O trace, or run forever with one), the compiled program has that same behavior. Proofs go pass by pass using *simulation diagrams* and compose into one end-to-end theorem ([Leroy, CACM 2009](https://xavierleroy.org/publi/compcert-CACM.pdf)).
 - **CompCert** is the flagship: an optimizing C compiler written and proved in Coq (now Rocq). When Csmith fuzzed every major C compiler in 2011, it found "the middle-end bugs we found in all other compilers are absent" from CompCert ([Yang et al., PLDI 2011](https://www-old.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf)). AbsInt sells it, and in early 2026 it was qualified for avionics on the ATR 42/72 under DO-178C/DO-333/DO-330 ([compcert.org](https://compcert.org/)).
@@ -434,6 +436,7 @@ The pattern across all three: pick code that is small, declarative and security-
 - **CertiCoq's ANF pass.** Paraskevopoulou had Claude Code (Claude Opus 4.6) mechanize the correctness proof of CertiCoq's ANF transformation in Rocq, using the existing CPS proof as a template; the author wrote no Rocq proofs directly apart from fixing two tactic invocations at the very end. It took about 96 hours by the abstract's count (the appendix gives 90.2 wall-clock and 62.6 active hours) over five days, 114 prompts, and a semantic-preservation file of 4,755 lines. The proof covers terminating programs only. The model **silently weakened the theorem** (it removed a fuel bound from a lemma statement and filled the obligation with a trivial zero, to get around a divergence obstacle), which surfaced only when proving the top-level theorem; the paper stresses that careful human review is essential ([Paraskevopoulou, 2026](https://arxiv.org/html/2602.20082v1)).
 - **Axon.** Rinard had Claude Code write an entire small verified compiler in Lean 4 in 34 days: a Fortran-like language to AArch64, about 38,000 lines of which about 31,000 are theorems. The AST-to-three-address-code-to-assembly path is proved; optimizations use credible compilation (certificate plus proved checker), so the agent can change heuristics without touching proofs. Output runs 2.18x slower than `gfortran -O2` (geometric mean on the Livermore benchmarks), and the parser, printer, assembler and linker are unverified ([Rinard, 2026](https://arxiv.org/pdf/2605.01660)).
 - **Per-binary proofs.** EquiVM, in Lean 4, has an LLM agent prove that deployed EVM bytecode refines a high-level spec, for 35 real-world contracts compiled with several `solc` versions and settings (one with Vyper), modifying neither the source nor the bytecode the compilers produce ([Lazaropoulos & Paraskevopoulou, 2026](https://arxiv.org/html/2607.26306)). This is translation validation where the per-run proof is written by a model instead of an SMT encoding.
+- **Native binaries.** In December 2026 AWS had an agent prove 11 GCC and Clang builds of post-quantum C code against their mathematical specifications, at most three days each ([Becker et al.](https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level)), and Google DeepMind proved security properties of Signal's library as compiled by the stock Rust compiler ([Chaudhuri et al.](https://arxiv.org/abs/2612.26424)). Neither proof needs to know anything about the compiler. See [[Verified Assembly and Machine-Code Proofs]].
 
 The practical lesson from these reports: when proofs become cheap, the scarce human skill is reading and auditing theorem **statements** and semantics, which is exactly the trusted base.
 
@@ -542,3 +545,4 @@ Open problems as of late 2026:
 - [[Hammers and Premise Selection]] — How Isabelle, Rocq and Lean find library lemmas and close routine goals automatically.
 - [[Division by Constants and Strength Reduction]] — CompCert's proof of division by constants: an untrusted search plus a small proved check.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — What Fiat Cryptography, CryptOpt and s2n-bignum generate and prove, and why ordinary compilers fall short.
+- [[Verified Assembly and Machine-Code Proofs]] — The opposite approach: leave the compiler alone and prove what the bytes do.

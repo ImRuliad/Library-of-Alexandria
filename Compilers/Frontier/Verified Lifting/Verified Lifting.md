@@ -31,7 +31,7 @@ sources:
   - https://arxiv.org/html/2604.13523v2
   - https://arxiv.org/pdf/2511.12638
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -449,3 +449,4 @@ Sources: as cited in [[#How We Got Here|How We Got Here]]; DL operators from [Zh
 - [[Formal Methods in Practice]] — The SMT solvers (Z3, cvc5) the proofs run on.
 - [[Binary Lifting and Decompilation]] — Lifting machine code back to IR or C; Helium's trace-based pipeline and the machine-level lifters.
 - [[Loop Invariants and Hoare Logic]] — The Init, Preserve and Exit conditions, weakest preconditions, and how invariants are inferred.
+- [[Verified Assembly and Machine-Code Proofs]] — The opposite direction: start from the low-level code and prove that it meets a specification.

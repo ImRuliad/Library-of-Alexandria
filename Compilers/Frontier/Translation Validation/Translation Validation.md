@@ -38,6 +38,7 @@ sources:
   - https://easychair.org/publications/preprint/LjP7/open
   - https://www2.cs.utah.edu/~regehr/papers/pldi25.pdf
   - https://arxiv.org/pdf/2607.02684
+  - https://arxiv.org/pdf/2505.14348
 created: 2026-11-26
 updated: 2026-12-26
 ---
@@ -426,6 +427,7 @@ Other binary-level validators make different choices of what to check:
 
 - **seL4** validates the compiled binary against the verified C: both are translated into a common control-flow intermediate language and SMT solvers check them equivalent "one short code sequence at a time". After 32-bit Armv7, RISC-V 64 became in May 2021 "the first 64-bit architecture" with this binary-level proof, which needed significant scalability work; the post does not name the compiler or optimization level ([Heiser, 2021](https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/)). As of November 2026, though, seL4's [verified-configurations page](https://docs.sel4.systems/projects/sel4/verified-configurations.html) lists binary correctness only for the AArch32 (`ARM`) configuration, not for `RISCV64`, so check that page before relying on RISC-V binary-level assurance. The original PLDI 2013 method is in [[Verified Compilers]] and [[Microkernels and seL4]].
 - **End-to-end C to assembly.** Rose and Bansal validate C procedures (100+ lines) against optimized assembly (200+ instructions), black-box and including loop and vectorizing transformations; their contribution is a refinement definition and SMT encoding for programs that take addresses of locals, use variable-length arrays, variadic calls and `alloca` ([OOPSLA 2024](https://arxiv.org/abs/2403.05302)).
+- **Machine code against machine code.** For hand-tuned assembly the reference isn't IR but a readable, already proved version of the same routine. AWS checks scheduled code this way with a relational Hoare logic in HOL Light, on 15 pairs of routines ([Mazzucato et al., CAV 2025](https://arxiv.org/pdf/2505.14348)). See [[Verified Assembly and Machine-Code Proofs]].
 - **VeriWasm** checks one *safety property* (sandbox isolation) of native code produced from [[WebAssembly]], rather than full refinement; see [[Software Fault Isolation]].
 - **Cranelift** verifies its ISLE lowering *rules* (Crocus, Arrival) rather than validating each run; see [[Verified Compilers]] and [[Instruction Selection]].
 
@@ -586,3 +588,4 @@ Open problems:
 - [[Proof Complexity for Solver Builders]] — How to tell a timeout that tuning can fix from one that it can't.
 - [[CRC and GF(2) Code Generation]] — CRC loop replacement as a case study: a poison-address bug that a refinement check catches.
 - [[Division by Constants and Strength Reduction]] — Rewrites whose correctness rests on a number-theory lemma rather than on a solver.
+- [[Verified Assembly and Machine-Code Proofs]] — Equivalence proofs between two assembly versions, and proofs that skip the source altogether.

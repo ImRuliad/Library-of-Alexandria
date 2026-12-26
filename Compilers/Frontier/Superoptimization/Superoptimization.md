@@ -620,3 +620,4 @@ Open problems as of late 2026:
 - [[Division by Constants and Strength Reduction]] — The reciprocal trick Massalin's search rediscovered, with the theory behind it.
 - [[Bit Permutation Code Generation]] — Byte swaps and bit shuffles, where the shape of the program is easy and the masks are the puzzle.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — The Montgomery multiply behind STOKE's best-known result, and CryptOpt, which searches by timing real runs.
+- [[Verified Assembly and Machine-Code Proofs]] — CryptOpt's proved equivalence checker, and proofs for code that a constraint solver scheduled.

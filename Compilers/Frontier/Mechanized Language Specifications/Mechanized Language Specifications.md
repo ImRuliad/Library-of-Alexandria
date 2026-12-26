@@ -46,8 +46,9 @@ sources:
   - https://users.cs.northwestern.edu/~robby/lightweight-metatheory
   - https://www.cl.cam.ac.uk/~pes20/papers/topic.ott_abstracts.html
   - https://researchr.org/publication/LeeCH07%3A0
+  - https://arxiv.org/html/2611.40606
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -352,7 +353,9 @@ The type checker is in production: tc39/ecma262 runs an `esmeta-typecheck` workf
 
 ### Below the Compiler - ISA Specifications
 
-The same idea one level down: the **Sail** RISC-V model is "a formal specification of the RISC-V architecture", covering instruction formats, encoders, decoders and semantics. It "has been adopted by RISC-V International", compiles to a C++ emulator that can boot Linux, FreeBSD and seL4, generates Isabelle, Rocq and Lean definitions, and emits documentation snippets ([sail-riscv](https://github.com/riscv/sail-riscv)). ISA specs like this are what verified instruction selectors and lifters check against; see [[Instruction Selection]] and [[Verified Lifting]].
+The same idea one level down: the **Sail** RISC-V model is "a formal specification of the RISC-V architecture", covering instruction formats, encoders, decoders and semantics. It "has been adopted by RISC-V International", compiles to a C++ emulator that can boot Linux, FreeBSD and seL4, generates Isabelle, Rocq and Lean definitions, and emits documentation snippets ([sail-riscv](https://github.com/riscv/sail-riscv)). ISA specs like this are what verified instruction selectors and lifters check against; see [[Instruction Selection]] and [[Verified Lifting]]. Proofs about compiled programs rest on them too; see [[Verified Assembly and Machine-Code Proofs]].
+
+x86-64 long lacked a comparable model. **sail-x86** (November 2026) covers 4,043 of the 4,218 instructions in Intel's manual, boots Linux, and was compared with real AMD and Intel chips in about 140,000 tests on each. It turned up an error in the manual's pseudocode for shifts by zero, which Intel has since corrected ([Ueyama & Shinagawa](https://arxiv.org/html/2611.40606)).
 
 ## ***Where It Is Now***
 ---
@@ -368,6 +371,7 @@ The same idea one level down: the **Sail** RISC-V model is "a formal specificati
 | **Rust: executable spec** | Goal accepted (tracking rust-lang/goals#749); first chapter and "baby desugarings" demoed; asks for one full-time contributor for a year, not yet funded. The goal page notes an LLM wrote part of the demo tooling and the temporary MiniRust mapping | [executable-spec goal](https://goals.rust-lang.org/2026/executable-spec.html) |
 | **C** | Cerberus and K's C semantics remain research tools; Cerberus's front end underpins the CN and RefinedC verifiers | [Cerberus](https://www.cl.cam.ac.uk/~pes20/cerberus/) |
 | **RISC-V** | Sail model adopted by RISC-V International; prover outputs for Isabelle, Rocq and Lean | [sail-riscv](https://github.com/riscv/sail-riscv) |
+| **x86-64** | sail-x86, a research model with 96% of Intel's instruction list (Nov 2026); floating-point arithmetic and multiprocessor behavior are outside it | [arXiv 2611.40606](https://arxiv.org/html/2611.40606) |
 
 Two patterns stand out:
 
@@ -444,3 +448,4 @@ Open problems:
 - [[Dependent and Refinement Types]] — Mechanized type theories such as McTT; the same proof techniques at smaller scale.
 - [[Formal Methods in Practice]] — The distributed-systems side: TLA+ specs and conformance checking against implementations, the same "spec as oracle" idea for protocols.
 - [[Binary Lifting and Decompilation]] — Lifters built from ISA specs such as Arm's ASL, and why instruction semantics are a lifter's trusted base.
+- [[Verified Assembly and Machine-Code Proofs]] — What ISA models are for: theorems about the bytes a processor runs, and how the models are tested.

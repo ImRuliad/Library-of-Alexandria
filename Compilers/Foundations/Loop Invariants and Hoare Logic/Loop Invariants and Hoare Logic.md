@@ -36,7 +36,7 @@ sources:
   - https://arxiv.org/html/2406.03003v1
   - https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny
 created: 2026-11-29
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -583,3 +583,4 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Formally Verified OS Components]] — Auto-active verifiers (Dafny, Verus) on systems code, and proof stability.
 - [[Proof Stability in Auto-Active Verifiers]] — Why VC proofs flip after harmless edits or solver upgrades, and the opacity, fuel and pruning fixes.
 - [[Neural Network Verification]] — Another verification problem where soundness and scale pull against each other.
+- [[Verified Assembly and Machine-Code Proofs]] — The same before-and-after reasoning with a processor in place of a programming language.

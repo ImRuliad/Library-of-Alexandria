@@ -71,8 +71,9 @@ sources:
   - https://ar5iv.arxiv.org/html/2107.14210
   - https://ar5iv.labs.arxiv.org/html/2210.03894
   - https://github.com/google/gematria
+  - https://eprint.iacr.org/2022/1303
 created: 2026-11-26
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -555,7 +556,7 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 | RL / learned search | Kernel or block | Training plus measurement | Research (CuAsmRL) |
 
 - **Models are approximations.** A wrong latency or missing fusion rule misleads every pass that reads the model, and validating models is manual work (llvm-mca timelines, microbenchmarks; see [[CPU Microbenchmarking and Instruction Tables]]). The gap between llvm-mca and uiCA on the same blocks is a measure of how much is missing.
-- **Phase ordering with allocation.** Pre-RA scheduling guesses at pressure; post-RA scheduling inherits false dependences. Combinatorial approaches solve both together but are too slow for production; see [[Register Allocation]] and [[Superoptimization]].
+- **Phase ordering with allocation.** Pre-RA scheduling guesses at pressure; post-RA scheduling inherits false dependences. Combinatorial approaches solve both together but are too slow for production; see [[Register Allocation]] and [[Superoptimization]]. Hand-written cryptographic kernels are the exception: SLOTHY schedules and allocates registers for them with a constraint solver ([Abdulrahman et al.](https://eprint.iacr.org/2022/1303)), and the result can be proved equal to the readable version (see [[Verified Assembly and Machine-Code Proofs]]).
 - **Pipelining's mixed record.** Even on SGI's production compiler, the heuristic and the ILP-optimal pipeliner differed in II on only one loop, and short trip counts and large loops under register pressure were left open ([Ruttenberg et al.](https://cs.utexas.edu/~less/reading/spring00/ruttenberg.pdf)). On out-of-order AArch64, the same pass gives double-digit wins on some loops and regressions on others, so it stays opt-in.
 - **"Generic" is a policy choice.** A single binary may run on in-order and out-of-order cores; which model `-mtune=generic` uses decides who pays. RISC-V's move to the X60 model is a bet on in-order cores ([PR #167008](https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20251103/1774413.html)).
 - **Memory dependences.** Without strong [[Pointer and Alias Analysis]], every store fences every load and the DAG is mostly a chain.
@@ -629,3 +630,4 @@ uiCA's authors attribute llvm-mca's error to what LLVM models omit: front-end bo
 - [[AI Accelerators]] — Statically scheduled, VLIW-like datapaths where compiler scheduling is everything.
 - [[High-Level Synthesis from Functional Languages]] — Scheduling for hardware: SDC formulations and loop pipelining where the compiler also chooses how many units to build.
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — Hardware without a schedule: valid/ready circuits that fire when data arrives, the out-of-order answer to static HLS.
+- [[Verified Assembly and Machine-Code Proofs]] — How a reordered routine is proved equal to the original, so that the scheduler needn't be trusted.

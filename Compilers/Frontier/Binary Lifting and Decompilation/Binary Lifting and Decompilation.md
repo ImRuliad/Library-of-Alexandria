@@ -554,3 +554,4 @@ The failure mode is qualitative, not just statistical. Classical decompilers lea
 - [[CUDA Binary Compatibility and Fatbins]] — Where SASS lives inside a CUDA binary.
 - [[Inlining]] — How much code compilers inline at each optimization level, which decompilers and binary similarity tools must undo.
 - [[Division by Constants and Strength Reduction]] — What the magic numbers in disassembly mean and how to get the divisor back.
+- [[Verified Assembly and Machine-Code Proofs]] — Lifting with a proof attached: decompilation into logic, Isla traces, and what can be proved about a binary.

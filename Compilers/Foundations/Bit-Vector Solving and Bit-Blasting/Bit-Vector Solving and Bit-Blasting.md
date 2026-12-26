@@ -590,3 +590,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Division by Constants and Strength Reduction]]: where constant multiplications come from, and the inequality that proves them right without a solver.
 - [[Bit Permutation Code Generation]]: fixed permutations are free for a bit-blaster (renamed variables) and awkward for a CPU.
 - [[Multiword Arithmetic and Montgomery Multiplication]]: wide multiplication in real code, proved with proof assistants because solvers struggle with it.
+- [[Verified Assembly and Machine-Code Proofs]]: proofs about real instruction sequences, where solvers do the small steps and people or agents the rest.

@@ -50,6 +50,7 @@ sources:
   - https://cedarcrypt.org/res/slides/Anjan.pdf
   - https://arxiv.org/pdf/2610.20754
   - https://eprint.iacr.org/2026/2653
+  - https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md
 created: 2026-11-29
 updated: 2026-12-26
 ---
@@ -382,7 +383,7 @@ flowchart LR
 - **Measurement.** CTGREP (October 2026) extends Breaking Bad's binary profiling to the whole compilation chain, finds seven problematic LLVM passes, and led to 48 fixes in seven libraries ([ePrint 2026/2653](https://eprint.iacr.org/2026/2653)).
 - **Source slips continue.** RustCrypto's ML-DSA had `r1.0 /= TwoGamma2::U32;` on secret data, CVE-2026-22705; as Kannwischer put it, "You can't really blame the compiler" for a division the developer wrote, and the fix is a lint against division and remainder ([pqc-forum, Jan 2026](https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/4zmi10if7_k)).
 - **Hardware.** Arm DIT is usable and used (Linux kernel, Go); RISC-V Zkt is always on where implemented; Intel's DOITM is stalled for Linux ([LKML, Mar 2026](https://lkml.iu.edu/hypermail/linux/kernel/2603.2/06523.html)). Practitioner advice in July 2026: use a barrier library such as `subtle`, enable DIT on arm64, enable Spectre mitigations because "A constant-time program alone won't save!", and run several tools because "None of them is a silverbullet!" ([Cedarcrypt 2026](https://cedarcrypt.org/res/slides/Anjan.pdf)).
-- **Verified stacks.** Jasmin (Libjade), HACL* and [[Multiword Arithmetic and Montgomery Multiplication#Generators and Proofs|Fiat-Crypto]] remain the strongest guarantees, though Breaking Bad found that HACL*'s verified C still leaked after compilation by a mainstream compiler, which is exactly the gap a constant-time-preserving backend would close ([Schneider et al.](https://arxiv.org/html/2410.13489v2)).
+- **Verified stacks.** Jasmin (Libjade), HACL* and [[Multiword Arithmetic and Montgomery Multiplication#Generators and Proofs|Fiat-Crypto]] remain the strongest guarantees, though Breaking Bad found that HACL*'s verified C still leaked after compilation by a mainstream compiler, which is exactly the gap a constant-time-preserving backend would close ([Schneider et al.](https://arxiv.org/html/2410.13489v2)). The other way to close it is to prove the final bytes: the s2n-bignum functions that AWS-LC uses now have constant-time proofs on Arm and x86 machine code ([s2n-bignum](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md); see [[Verified Assembly and Machine-Code Proofs]]).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -473,3 +474,4 @@ flowchart LR
 - [[Division by Constants and Strength Reduction]] — When a compiler keeps the real divide, the choice behind KyberSlash.
 - [[Bit Permutation Code Generation]] — Table-free ways to permute bits, and `PEXT` on older AMD chips, whose running time depends on the mask.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — Why big-number code loses its carries in a compiler, and a masked subtraction that LLVM 23 turns into a branch.
+- [[Verified Assembly and Machine-Code Proofs]] — How the property is stated and proved for finished machine code, as two runs with the same event list.
