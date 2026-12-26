@@ -14,10 +14,9 @@ sources:
   - https://github.com/awslabs/s2n-bignum
   - https://arxiv.org/pdf/2505.14348
   - https://www.amazon.science/blog/formal-verification-makes-rsa-faster-and-faster-to-deploy
-  - https://nwquantum.uw.edu/?p=2143
-  - https://nwquantum.uw.edu/?p=2154
+  - https://www.amazon.science/blog/formally-verified-aes-xts-the-first-aes-algorithm-to-join-s2n-bignum
+  - https://www.amazon.science/blog/verifying-and-optimizing-post-quantum-cryptography-at-amazon
   - https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md
-  - https://newreleases.io/project/github/pq-code-package/mlkem-native/release/v2.1.0
   - https://github.com/pq-code-package/mldsa-native
   - https://arxiv.org/abs/2612.26424
   - https://google-deepmind.github.io/code-verification/
@@ -310,7 +309,7 @@ That is the whole pattern. **Symbolic execution** turns code into equations. The
 Details that make it work in practice:
 
 - **It starts from the bytes.** The proof script contains the machine code as numbers. The framework [checks that they match](https://github.com/awslabs/s2n-bignum) the object file from the build. So neither the assembler nor any text is trusted.
-- **Proofs run in continuous integration.** A change can't be merged unless its proof [still passes](https://nwquantum.uw.edu/?p=2143).
+- **Proofs run in continuous integration.** A change can't be merged unless its proof [still passes](https://www.amazon.science/blog/formally-verified-aes-xts-the-first-aes-algorithm-to-join-s2n-bignum).
 - **It isn't cheap.** Inverting a number for Curve25519 takes 1,033 instructions and [2,303 lines of proof](https://arxiv.org/pdf/2505.14348). Copying a buffer takes 16 instructions and 180 lines.
 
 Why not hand it all to a solver? Because the hard part is wide multiplication, where solvers do badly. See [[Bit-Vector Solving and Bit-Blasting]].
@@ -349,7 +348,7 @@ The answer came in 2025, a [Hoare logic for *two* programs](https://arxiv.org/pd
 
 They used it on 15 pairs, for up to 38% more speed on field operations. The scheduler itself never has to be trusted.
 
-A second style avoids even that. In mlkem-native the proofs are written so that they [don't depend](https://nwquantum.uw.edu/?p=2154) on instruction order or register names. Re-tune for a new chip, run the same proof again.
+A second style avoids even that. In mlkem-native the proofs are written so that they [don't depend](https://www.amazon.science/blog/verifying-and-optimizing-post-quantum-cryptography-at-amazon) on instruction order or register names. Re-tune for a new chip, run the same proof again.
 
 **CryptOpt** checks equivalence for code found by random search. It runs both programs symbolically into one shared graph, in which equal expressions get the same node. If the outputs land on the same nodes, the programs agree. It is an [[E-Graphs and Equality Saturation|e-graph]] with most of the machinery removed, because this domain doesn't need it. For P-256 the check takes [about a second](https://cs.adelaide.edu.au/~yval/pdfs/KuepperEGCSTWCCGWY23.pdf). For a 434-bit prime, five minutes.
 
@@ -478,7 +477,7 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 
 | When | What was proved | Size and time |
 |---|---|---|
-| **March** | [AES-XTS on Arm](https://nwquantum.uw.edu/?p=2143), the largest s2n-bignum proof at that point | By specialists |
+| **March** | [AES-XTS on Arm](https://www.amazon.science/blog/formally-verified-aes-xts-the-first-aes-algorithm-to-join-s2n-bignum), the largest s2n-bignum proof at that point | By specialists |
 | **September** | [The xv6 kernel](https://arxiv.org/pdf/2609.04043), from its binary, on the Sail RISC-V model | 8,725 instructions, 1.6 million lines of proof, 102 days |
 | **November** | [SafeJIT](https://arxiv.org/html/2611.28436v1), a small JavaScript engine *and the code it generates*, never gets stuck | 485,000 lines, four weeks |
 | **December** | [11 compiled binaries](https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level) of ML-KEM and ML-DSA, built with GCC and Clang | At most three days each |
@@ -495,7 +494,7 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 
 **Elsewhere**
 
-- **mlkem-native** has [all its Arm and x86-64 assembly proved](https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md): correct, safe in memory, and (except for sampling from public data) with timing that doesn't depend on secrets in the model. [Version 2.1](https://newreleases.io/project/github/pq-code-package/mlkem-native/release/v2.1.0) records every proof step so that a second checker can replay it. [mldsa-native](https://github.com/pq-code-package/mldsa-native) reports the same for its assembly.
+- **mlkem-native** has [all its Arm and x86-64 assembly proved](https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md): correct, safe in memory, and (except for sampling from public data) with timing that doesn't depend on secrets in the model. The project can also record every proof step and replay it, so that nobody has to trust the proof scripts. [mldsa-native](https://github.com/pq-code-package/mldsa-native) reports the same for its assembly.
 - **How good are models without help?** In March, one tried [2,284 goals from s2n-bignum](https://arxiv.org/html/2603.14628) with a single attempt each. It solved 5.3%, and none of the full correctness theorems. The successes above come from agents that can try, fail and look things up for days.
 
 ---
