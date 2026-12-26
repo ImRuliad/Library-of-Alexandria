@@ -43,7 +43,7 @@ sources:
   - https://thedefiant.io/news/blockchains/ethereum-s-glamsterdam-goes-live-on-final-testnet
   - https://etherworld.co/ethereum-protocol-update-acde-251/
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -89,7 +89,7 @@ updated: 2026-12-25
 
 *Users want a confirmation in well under a second. A rollup can give one cheaply by trusting a single sequencer, or it can inherit Ethereum's decentralization by letting L1 proposers sequence, and then wait for L1. Preconfirmations try to get both, and they need a schedule of who is allowed to promise.*
 
-A rollup executes transactions off-chain and posts them (or proofs of them) to Ethereum. Someone has to decide the order. Almost every large rollup uses one centralized **sequencer**: it answers instantly with a soft confirmation because it alone decides what comes next. The SoK by Stouka et al. describes Optimism's sequencer issuing execution preconfirmations, including a post-transaction state root, where breaking them costs only reputation ([SoK, ICBC 2026](https://arxiv.org/html/2510.02947)). That is fast, but it is a single point of censorship and failure, which is why rollups bolt on escape hatches.
+A rollup executes transactions off-chain and posts them (or proofs of them) to Ethereum. Someone has to decide the order. Almost every large rollup uses one centralized **sequencer**: it answers instantly with a soft confirmation because it alone decides what comes next. The SoK by Stouka et al. describes Optimism's sequencer issuing execution preconfirmations, including a post-transaction state root, where breaking them costs only reputation ([SoK, ICBC 2026](https://arxiv.org/html/2510.02947)). That is fast, but it is a single point of censorship and failure, which is why rollups bolt on [[Rollup Escape Hatches and Forced Inclusion|escape hatches]].
 
 A **based** rollup removes the sequencer: whoever proposes the next Ethereum block can include the next rollup block, using the same searchers and builders. Drake lists what it buys: L1 liveness, L1 decentralization, no sequencer signatures or escape hatch, and MEV flowing to L1. He also lists what it costs: no MEV income for the rollup and "constrained sequencing", above all no **preconfirmations**, which he called "an open problem" ([Drake, Mar 2023](https://ethresear.ch/t/based-rollups-superpowers-from-l1-sequencing/15016)). Without them a based rollup confirms at L1 speed, one 12-second slot at best.
 
@@ -366,4 +366,5 @@ Taiko Alethia is the only based rollup I found running preconfirmations on Ether
 - [[Fast Confirmation Rules]] — the attester-vote confirmation that comes a slot after a preconfirmation, with a proof under synchrony.
 - [[Proposer Boost and Reorg Attacks]] — how a late or withheld L1 block gets reorged, the risk a preconfirmer carries.
 - [[Private Order Flow and Protected Transactions]] — private channels and order-flow auctions that route transactions around the public mempool today.
+- [[Rollup Escape Hatches and Forced Inclusion]] — the fallback that non-based rollups need, and Taiko's forced queue beside the others.
 - Planned: [[Encrypted Mempools and Threshold Decryption]], [[Distributed Validator Technology]].

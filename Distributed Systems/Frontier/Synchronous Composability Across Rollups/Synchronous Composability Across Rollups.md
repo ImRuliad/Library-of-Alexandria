@@ -47,7 +47,7 @@ sources:
   - https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain
   - https://www.kucoin.com/blog/ethereum-economic-zone-rollup-x-l2-fragmentation
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -374,7 +374,7 @@ Two large efforts deliberately give up synchrony:
 | Pessimistic reads (state-root proofs) | Failures caught at execution time | Proof per read; needs a precompile |
 | Async messaging / intents | Ships today, no realtime proving | No mid-execution reads, no flash loans across chains |
 
-- **The trilemma.** Gnosis says a chain gets "only two of three": fast blocks, synchronous composability with Ethereum, decentralized sequencing ([Gnosis](https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain)). Buterin's design and SCOPE both keep a privileged sequencer and add an escape hatch (forced inclusion, an on-chain fallback to based mode); Buterin admits the sequencer "can't be prevented from stalling", only made to regret it ([thread](https://ethresear.ch/t/combining-preconfirmations-with-based-rollups-for-synchronous-composability/23863/1)).
+- **The trilemma.** Gnosis says a chain gets "only two of three": fast blocks, synchronous composability with Ethereum, decentralized sequencing ([Gnosis](https://www.gnosis.io/blog/building-one-ethereum-at-gnosis-chain)). Buterin's design and SCOPE both keep a privileged sequencer and add an escape hatch ([[Rollup Escape Hatches and Forced Inclusion|forced inclusion]], an on-chain fallback to based mode); Buterin admits the sequencer "can't be prevented from stalling", only made to regret it ([thread](https://ethresear.ch/t/combining-preconfirmations-with-based-rollups-for-synchronous-composability/23863/1)).
 - **Reorg coupling.** A rollup that composes with L1 must reorg with L1. kladkogex warned that a reorg dropping a based block forces a large recomputation; ranchalp answered that the replacement block will usually hold the same transactions ([thread](https://ethresear.ch/t/combining-preconfirmations-with-based-rollups-for-synchronous-composability/23863/1)). Users of the L2's fast confirmations carry L1 reorg risk they didn't have before.
 - **Builders become provers.** If the builder must prove in realtime, only builders with proving clusters can include composed transactions. TimTinkers worried that synchronous composability could be "left out of the public mempool" and routed to a builder duopoly, and that self-building proposers would get no composability in their slots ([thread](https://ethresear.ch/t/synchronous-composability-between-rollups-via-realtime-proving/23998)). The preconfirmations SoK already counts three builders winning over 90% of MEV-Boost auctions (see [[Based Preconfirmations and Proposer Lookahead#Trade-offs & Open Problems|Based Preconfirmations]]).
 - **Cross-domain MEV.** "The execution table is strictly more valuable than a single-domain mempool", and since "The builder is the execution table constructor", commit-reveal doesn't help (e3o8o, Feb 27) ([thread](https://ethresear.ch/t/synchronous-composability-between-rollups-via-realtime-proving/23998)). See [[Fair Ordering]].
@@ -438,4 +438,5 @@ Two large efforts deliberately give up synchrony:
 - [[Confidential Computing]] — the TEEs used as interim realtime provers.
 - [[Intent-Based Interop and Solvers]] — the asynchronous path that ships today: solvers, ERC-7683, the OIF and EIL.
 - [[Fast Confirmation Rules]] — how soon an L1 block can be treated as settled, and why it doesn't remove reorg coupling.
+- [[Rollup Escape Hatches and Forced Inclusion]] — how the fallback works in today's rollups, and how long each lock takes to open.
 - Planned: [[Cross-Chain Bridge Security]], [[Execution Tickets and Attester-Proposer Separation]].

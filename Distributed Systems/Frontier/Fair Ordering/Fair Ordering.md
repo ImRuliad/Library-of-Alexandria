@@ -43,7 +43,7 @@ sources:
   - https://ethereum.org/roadmap/hegota/
   - https://cryptonews.net/news/ethereum/33851392/
 created: 2026-12-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -393,6 +393,7 @@ Fault tolerance and complexity rows for BFT protocols follow the SoK's Tables 2 
 - [[Accountability and BFT Forensics]]: proving misbehaviour, which ordering manipulation usually escapes.
 - [[Shared Sequencers]]: one ordering service for many rollups, and why it makes latency races more wasteful under first-come ordering.
 - [[Synchronous Composability Across Rollups]]: one builder ordering L1 and several rollups at once, and the cross-domain MEV that creates.
+- [[Rollup Escape Hatches and Forced Inclusion]]: rollups' version of guaranteed inclusion, and why a forced transaction can still be made to fail.
 - [[Tail Latency and Hedging]]: hedged multicast in Jasper.
 - [[Intent-Based Interop and Solvers]]: CoW's batch auctions with uniform clearing prices, and solvers seeing order flow first.
 - [[Stablecoin Freezes and Issuer Blacklists]]: issuer freezes are transactions too, and targets now pay proposers to get their escape ordered first.

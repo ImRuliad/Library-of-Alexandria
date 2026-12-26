@@ -80,7 +80,7 @@ sources:
   - https://www.github.com/circlefin/stablecoin-evm/blob/master/doc/tokendesign.md
   - https://rya-sge.github.io/access-denied/2025/07/06/tether-stablecoin-overview
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -456,7 +456,7 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 
 - **The category has a name.** OWASP's 2026 Smart Contract Top 10 includes "Proxy and Upgradeability Vulnerabilities" as SC10. It recommends timelocks, multi-step upgrades, layout checks and no single-key admins ([OWASP](https://scs.owasp.org/sctop10/SC10-ProxyAndUpgradeabilityVulnerabilities/)).
 - **Rollups are upgradeable contracts too.** The bridge holding a rollup's deposits is one. ETHBEAT (formerly L2BEAT) requires, for Stage 1, that upgrades from outside the Security Council give at least a 7-day exit window, and that blocking withdrawals would need at least 75% of the council. Stage 2 asks for 30 days, except for bugs proven on chain ([Stages](https://ethbeat.org/stages)).
-- **Most don't get there.** Of the 23 projects in its summary table on December 25, 13 were Stage 0, 6 Stage 1 and 4 Stage 2. **Twelve listed no exit window at all**, including the Stage 1 chains Base, OP Mainnet, Ink and Unichain. Arbitrum One and Starknet listed 10 and 7 days for regular upgrades and none for emergency ones ([ETHBEAT](https://ethbeat.org/layer2s/summary); its Arbitrum page also gives about 17.4 days in another section). See [[Rollup Escape Hatches and Forced Inclusion]] (planned) for what users can do then.
+- **Most don't get there.** Of the 23 projects in its summary table on December 25, 13 were Stage 0, 6 Stage 1 and 4 Stage 2. **Twelve listed no exit window at all**, including the Stage 1 chains Base, OP Mainnet, Ink and Unichain. Arbitrum One and Starknet listed 10 and 7 days for regular upgrades and none for emergency ones ([ETHBEAT](https://ethbeat.org/layer2s/summary); its Arbitrum page also gives about 17.4 days in another section). See [[Rollup Escape Hatches and Forced Inclusion]] for what users can do then, and for Loopring, whose team used a no-delay upgrade in June 2026 to replace its self-service exit with a team-run payout.
 - **Rules are being tightened.** A December 2025 proposal would require Stage 1 guarantees to hold "even if the Security Council is permanently inactive". ETHBEAT's [Arbitrum page](https://ethbeat.org/layer2s/projects/arbitrum) now says it "passes the walkaway test"; I couldn't confirm when the rule formally took effect. ([Proposal thread](https://forum.ethbeat.org/t/stage-1-requirements-update-security-council-walkaway-test/412).)
 
 ## ***Trade-offs & Open Problems***
@@ -522,4 +522,5 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 - [[Failure Models]] — why keys that fail together shouldn't be counted separately.
 - [[Distributed Transactions]] — the danger in the gap between two steps that belong together.
 - [[Formal Methods in Practice]] — proving properties that every version must keep.
-- Planned: [[Rollup Escape Hatches and Forced Inclusion]], [[Cross-Chain Bridge Security]].
+- [[Rollup Escape Hatches and Forced Inclusion]] — what an upgrade delay has to cover before it counts as an exit window.
+- Planned: [[Cross-Chain Bridge Security]].

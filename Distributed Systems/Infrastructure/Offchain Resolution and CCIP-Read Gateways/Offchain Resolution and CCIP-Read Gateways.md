@@ -54,7 +54,7 @@ sources:
   - https://eips.ethereum.org/EIPS/eip-8309
   - https://eips.ethereum.org/EIPS/eip-8446
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -431,4 +431,5 @@ Practical consequences:
 - [[Service Discovery]] and [[DNS]] — name lookup where the server is trusted and the hard part is staleness.
 - [[Address Poisoning and Lookalike Addresses]] — the raw-address problem that made cheap names worth issuing by the million.
 - [[Upgradeable Contracts and Admin Keys]] — immutable versus upgradeable contracts, timelocks, and who can move the pointer.
-- Planned: [[Rollup Escape Hatches and Forced Inclusion]], [[Cross-Chain Bridge Security]].
+- [[Rollup Escape Hatches and Forced Inclusion]] — who can still post the state roots these gateways prove against when a rollup's operator stops.
+- Planned: [[Cross-Chain Bridge Security]].

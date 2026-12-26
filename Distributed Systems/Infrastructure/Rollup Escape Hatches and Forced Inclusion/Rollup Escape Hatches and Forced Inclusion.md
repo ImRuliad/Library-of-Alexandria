@@ -21,7 +21,7 @@ tags:
   - censorship-resistance
   - liveness
   - availability
-status: draft
+status: complete
 sources:
   - https://docs.arbitrum.io/how-arbitrum-works/deep-dives/forced-transactions
   - https://docs.arbitrum.io/sequencer
@@ -206,7 +206,7 @@ timeline
 ```
 
 - **Plasma's limit.** Plasma kept transaction data off Ethereum, so when the operator hid data everyone had to leave at once. Dziembowski and co-authors proved that this family of designs always leaves a costly case, a mass exit or a large on-chain data dump by an honest user, with no way to identify and charge the attacker ([ePrint 2020/175](https://eprint.iacr.org/2020/175/20200214:082136)). Rollups post their data on Ethereum, so anyone can rebuild the state and nobody has to run at the first sign of trouble. [[Data Availability Sampling]] covers that side.
-- **What a good hatch looks like.** Gorzny, Lin and Derka's 2022 wish list: a user should escape with *any* state and not only token balances, the hatch should be built in and trigger automatically, and a mass exit should stay possible when Ethereum is congested. Of the 18 systems they surveyed, only Fuel v1 kept the full state rather than balances, and StarkNet then had no hatch at all ([Gorzny et al.](https://dicg-workshop.github.io/2022/papers/gorzny.pdf)).
+- **What a good hatch looks like.** Gorzny, Lin and Derka's 2022 wish list: a user should escape with *any* state and not only token balances, the hatch should be built in and trigger automatically, and a mass exit should stay possible when Ethereum is congested. Of the 18 systems they surveyed, only Fuel v1 could carry the whole rollup state out, and StarkNet left hatches to each app's developers ([Gorzny et al.](https://dicg-workshop.github.io/2022/papers/gorzny.pdf)).
 - **A real bypass.** Sony's Soneium, an OP Stack chain, launched on January 14, 2025 and its sequencer blocked memecoin contracts over intellectual property. Users "were able to trigger" inclusion through the OptimismPortal contract on Ethereum ([Blockworks](https://blockworks.com/news/soneium-mainnet-censorship-complaints), paraphrased). I found no published count of how many did.
 - **Inclusion becomes a rating rule.** On January 29, 2025 L2BEAT (renamed ETHBEAT in November 2026) proposed that a Stage 1 rollup is one where, bugs aside, the only way to block an L2-to-L1 message indefinitely is to compromise at least 75% of the Security Council. It follows that the chain needs either a forced transaction path or a council minority that can include for you ([forum](https://forum.ethbeat.org/t/stages-update-a-high-level-guiding-principle-for-stage-1/338)).
 
@@ -289,7 +289,7 @@ $$
 | 4 | 51.4 h | 199 | 40 min | 52.1 h |
 | 5 | 52.1 h | 159 | 32 min | 52.6 h |
 
-So the first two waits cost a full day each, and from then on the chain runs through Ethereum with a delay near 30 minutes. A sequencer that wants its 24 hours back has to behave: the buffer refills one day for every 20 days without long delays.
+So the first two waits cost a full day each and the third a few hours, and from then on the chain runs through Ethereum with a delay near 30 minutes. A sequencer that wants its 24 hours back has to behave: the buffer refills one day for every 20 days without long delays.
 
 ### ZK Rollups, Process the Queue or Stop
 

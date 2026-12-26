@@ -51,7 +51,7 @@ sources:
   - https://docs.starknet.io/resources/version-notes/
   - https://www.optimism.io/blog/optimism-partners-with-flashbots
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -99,7 +99,7 @@ updated: 2026-12-19
 
 A rollup executes transactions off Ethereum and posts them to Ethereum. Before it can execute anything it needs an order, and the party that sets that order is the **sequencer**. In practice the sequencer is one operator. Arbitrum's docs describe production as "several Sequencer nodes run under a single logical Sequencer", with a coordinator electing one active leader through Redis ([Arbitrum docs](https://docs.arbitrum.io/sequencer)). That buys crash tolerance, not decentralization: one company still decides what goes in and in what order.
 
-Two costs follow. **Trust:** the sequencer can censor, delay or reorder, and users fall back on slow escape hatches (on Arbitrum, forcing a transaction in through Ethereum takes up to 24 hours by default). **Fragmentation:** two rollups with two sequencers have two unrelated orders, so nothing can guarantee that a trade on rollup A and its hedge on rollup B land together. [[Synchronous Composability Across Rollups]] covers the size of that fragmentation.
+Two costs follow. **Trust:** the sequencer can censor, delay or reorder, and users fall back on slow [[Rollup Escape Hatches and Forced Inclusion|escape hatches]] (on Arbitrum, forcing a transaction in through Ethereum takes up to 24 hours by default). **Fragmentation:** two rollups with two sequencers have two unrelated orders, so nothing can guarantee that a trade on rollup A and its hedge on rollup B land together. [[Synchronous Composability Across Rollups]] covers the size of that fragmentation.
 
 The 2023 pitch was that one service could fix both. Decentralize sequencing once, with a proper validator set, and let every rollup plug in. Because one service orders all of them, it can also promise that a bundle spanning several rollups is included everywhere or nowhere. And because a BFT validator set finalizes in seconds, rollups get a confirmation that is stronger than one operator's word and faster than Ethereum's roughly 15-minute finality ([Arbitrum blog](https://blog.arbitrum.io/how-espresso-powers-arbitrum-chains/)).
 
@@ -118,7 +118,7 @@ The 2023 pitch was that one service could fix both. Decentralize sequencing once
 | **Publish** | Post the ordered batch to Ethereum (or another data layer) | A batch poster, usually the same operator |
 | **Escape hatch** | Let users bypass a censoring sequencer through L1 | Arbitrum: a delayed inbox with forced inclusion |
 
-Arbitrum's escape hatch shows what "slow" means in practice. A transaction sent through Ethereum's delayed inbox can be forced in by anyone after 7,200 L1 blocks (24 hours). The BoLD release added a **censorship timeout** that shrinks this window when the sequencer has recently been delaying things; the proposed parameters are a 150-block (30-minute) threshold on Arbitrum One and a 14,400-block (2-day) delay buffer ([Arbitrum docs](https://docs.arbitrum.io/sequencer)). Those numbers are why fast, *trustworthy* confirmation is worth something.
+Arbitrum's escape hatch shows what "slow" means in practice. A transaction sent through Ethereum's delayed inbox can be forced in by anyone after 7,200 L1 blocks (24 hours). The BoLD release added a **censorship timeout** that shrinks this window when the sequencer has recently been delaying things; the proposed parameters are a 150-block (30-minute) threshold on Arbitrum One and a 14,400-block (2-day) delay buffer ([Arbitrum docs](https://docs.arbitrum.io/sequencer)). [[Rollup Escape Hatches and Forced Inclusion#Worked Example, Draining Arbitrum's Delay Buffer|A worked example]] shows how fast the window shrinks. Those numbers are why fast, *trustworthy* confirmation is worth something.
 
 ### Lazy Sequencing, Order Bytes and Execute Later
 
@@ -428,4 +428,5 @@ $$
 - [[Confidential Computing]] — the TEE batch poster's trust base.
 - [[Intent-Based Interop and Solvers]] — cross-rollup transfers without shared ordering: solvers front funds and settle later.
 - [[Optimistic Oracles and Challenge Windows]] — fault-proof windows (OP Stack, BoLD) and ETHBEAT's 5-day Stage 1 minimum.
+- [[Rollup Escape Hatches and Forced Inclusion]] — what users can do when the one sequencer censors, halts or closes down.
 - Planned: [[Cross-Chain Bridge Security]].

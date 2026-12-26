@@ -37,7 +37,7 @@ sources:
   - https://occ.gov/news-issuances/news-releases/2026/nr-occ-2026-9.html
   - https://news.bloomberglaw.com/banking-law/stablecoin-platforms-face-a-genius-act-test-in-january-not-2028
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 - [[#TL;DR|TL;DR]]
@@ -360,7 +360,7 @@ In systems terms, the law turns a freeze function from a product choice into a r
 - [[Fair Ordering]] — who decides transaction order, and therefore who wins a freeze race.
 - [[Enshrined Proposer-Builder Separation]] — the builder and proposer roles that targets now pay to go first.
 - [[Based Preconfirmations and Proposer Lookahead]] — knowing the next proposers in advance, which also helps anyone buying ordering.
-- [[Rollup Escape Hatches and Forced Inclusion]] — guarantees of inclusion that say nothing about position.
+- [[Rollup Escape Hatches and Forced Inclusion]] — guarantees of inclusion that say nothing about position, and the chain-level freezes Arbitrum's Security Council sent through the same inbox in 2026.
 - [[Distributed Transactions]] — why a two-phase operation leaks intent between its phases.
 - [[Intent-Based Interop and Solvers]] — cross-chain routes that move value out of an issuer's reach.
 - [[Account Abstraction and Smart Accounts]] — smart accounts and paymasters that hold and spend stablecoins.

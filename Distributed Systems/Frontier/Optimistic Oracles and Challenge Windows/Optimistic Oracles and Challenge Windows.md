@@ -51,7 +51,7 @@ sources:
   - https://hoge.gg/silence-is-a-yes-1inch-neutron-governance-attack-2026/
   - https://crypto.news/safedao-8-suspected-governance-attacks/
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -363,7 +363,7 @@ $$L = \lambda \cdot W, \qquad W = W_{\text{bundle}} + W_{\text{window}}.$$
 - **Managed resolution.** MOOV2 now has resolver and resolver-admin roles ("Only resolvers can settle"), a bounded `minimumDisputeWindow`, and a DisputeRouter that lets a council resolve locally or escalate. OpenZeppelin found no critical or high issues and recommended clearer documentation of "the dispute router's trust assumptions, especially around oracle fallback" ([audit, Mar 2, 2026](https://www.openzeppelin.com/news/uma-and-across-incremental-audit)). Which markets actually route to a council was not found in public docs.
 - **AI proposers.** UMA's Optimistic Truth Bot proposes answers off-chain to Polymarket with an "Overseer" that rejects low-confidence answers; about 95% accuracy on specialized markets and 78% across all types, "still in its experimental phase and not actively proposing onchain" as of June 30, 2025; UMA's stated aim is "a hybrid model where AI proposes and humans decide" ([UMA](https://blog.uma.xyz/articles/ai-is-helping-us-find-the-truth)). Whether it proposes on-chain by late 2026 was not confirmed.
 - **Across** keeps the roughly one-hour window and restricted proposers; its January 2026 audit scope was SpokePool and deposit-handler changes, not the dispute path ([audit](https://www.openzeppelin.com/news/uma-and-across-incremental-audit)).
-- **Rollups.** Stage 1 optimistic rollups (Arbitrum One, Base, OP Mainnet, Ink, Unichain) "can now reduce" to 5 days; Arbitrum One's 6 days 8 hours, described as a configuration error, already meets it ([forum](https://forum.ethbeat.org/t/stage-1-update-minimum-challenge-period-reduction-from-7d-to-5d/425)). Which chains have actually shortened their windows was not checked.
+- **Rollups.** Stage 1 optimistic rollups (Arbitrum One, Base, OP Mainnet, Ink, Unichain) "can now reduce" to 5 days; Arbitrum One's 6 days 8 hours, described as a configuration error, already meets it ([forum](https://forum.ethbeat.org/t/stage-1-update-minimum-challenge-period-reduction-from-7d-to-5d/425)). Base has: its proposals resolve after 5 days, or 1 day when both of its proof types back the same root. OP Mainnet's delays still add up to 7 days (ETHBEAT's [Base](https://ethbeat.org/layer2s/projects/base) and [OP Mainnet](https://ethbeat.org/layer2s/projects/op-mainnet) pages, read December 26, 2026). Ink and Unichain were not checked.
 - **Theory.** The rollup community still has no agreed lower bound for strong censorship; replies to donnoh's thread through October 2025 argue for formal justification, multi-chain dispute publication, or an enshrined censorship oracle ([ethresear.ch](https://ethresear.ch/t/optimistic-rollups-the-challenge-period-and-strong-censorship-attacks/21721)). [[Fast Confirmation Rules]] and FOCIL-style inclusion lists, which donnoh says could cut soft-censorship bounds to "a couple of days", are the L1 changes that would move these numbers.
 
 ## ***Trade-offs & Open Problems***
