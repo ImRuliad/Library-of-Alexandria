@@ -288,9 +288,9 @@ Now suppose the rational nodes aren't lazy but greedy. A coalition of $k$ ration
 1. Every node posts a deposit $L$.
 2. Nodes run an *accountable* consensus, one that yields proof of guilt if it forks ([[Accountability and BFT Forensics]]). Its result is only a **predecision**.
 3. Before the predecision becomes final, nodes run a *commit-reveal* round. Each commits, in encrypted form, either to its predecision or to a **proof of fraud**. Then all commitments are opened.
-4. If a proof of fraud appears, the culprits lose their deposits, one baiter is picked at random and paid $R$, and the two predecisions are merged into one.
+4. If a proof of fraud appears, the culprits lose their deposits, one baiter is picked at random and paid $R$, and a fixed rule picks one of the two predecisions (or merges them, if the application can).
 
-The encryption matters. If a conspirator could see that someone had already baited, everyone would rush to bait too and claim the same reward.
+The encryption matters. If conspirators could see that someone had already baited, they could switch sides once the fork had plainly failed and still compete for the reward.
 
 It works when
 
