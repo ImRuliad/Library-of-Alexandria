@@ -36,7 +36,7 @@ sources:
   - https://rocm.docs.amd.com/projects/hipVS/en/latest
   - https://www.nvidia.com/en-us/data-center/h100/
 created: 2026-11-28
-updated: 2026-12-13
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -476,3 +476,4 @@ Open problems:
 - [[Vector Quantization Kernels for Search]] — PQ lookup-table scans, binary popcount, RaBitQ estimators and the fused IVF-RaBitQ kernel.
 - [[Register Sorting Networks and Small Sorts]] — Warp bitonic sorts and merges for top-M candidate buffers.
 - [[Filtered and Streaming Vector Search on GPUs]] — Bitset, Bloom and Roaring filters, label and range-filtered indexes, and streaming inserts, deletes and merges.
+- [[Approximate Contact Search on GPUs]] — The same recall-for-time trade in 3D physics, where a miss can let cloth pass through itself.

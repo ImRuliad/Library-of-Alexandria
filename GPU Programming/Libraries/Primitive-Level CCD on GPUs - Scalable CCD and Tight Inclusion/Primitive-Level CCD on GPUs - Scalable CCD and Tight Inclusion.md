@@ -357,3 +357,4 @@ Open problems:
 - [[Collision-Free Line Searches in GPU IPC]] — How the per-pair TOI becomes IPC's global step bound, and what it costs.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Sharing and reusing candidate lists between solver iterations.
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A single-precision solver that relies on ACCD, and its author's warning about rounding at tight gaps.
+- [[Approximate Contact Search on GPUs]] — Approximate lists inside the solver loop, with an exact check such as this one at the end.

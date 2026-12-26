@@ -38,7 +38,7 @@ sources:
   - https://www.cs.princeton.edu/courses/archive/spr01/cs598b/papers/cohen95.pdf
   - https://mathweb.ucsd.edu/~sbuss/ResearchWeb/EnhancedSweepPrune/SAP_paper_online.pdf
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -451,3 +451,4 @@ xychart-beta
 - [[CUDA Memory Model and Atomics]] — Reserving output space with one atomic per block.
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical order for event lists.
 - [[Ray-Tracing-Core Collision Detection]] — RT-core broad phases as another option; they keep no state between steps.
+- [[Approximate Contact Search on GPUs]] — Reusing old pairs for cloth, at the risk of missing new ones.

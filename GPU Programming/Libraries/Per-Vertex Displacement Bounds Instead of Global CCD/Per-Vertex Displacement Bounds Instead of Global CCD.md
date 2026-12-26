@@ -166,7 +166,7 @@ OGC's GPU version in Warp uses a BVH over the original faces (not the offset one
 | Edge-edge | Edge | Sphere at the edge midpoint, radius $r_q + l/2$, against the edge BVH | $d_{\min,e}$ |
 | Gather | Vertex | None: read the vertex's incident edges and facets | $b_v$ from the three minima |
 
-The scatter into $d_{\min,t}$ is why atomics appear: many vertices can find the same facet. A float minimum over non-negative values can use integer `atomicMin` on the bit pattern ([[CUDA Memory Model and Atomics]]). The contact pairs found in the same queries go into fixed-size per-vertex and per-edge buffers; in Newton the defaults are 32 vertex-triangle and 64 edge-edge slots, and pairs beyond capacity "are silently dropped" ([Newton docs](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverVBD.html)). A dropped pair loses its contact force, and a bound computed from incomplete data could be too large (this note's reading: the minimum is only safe if every close primitive was seen). Building and refitting the BVH is covered in [[GPU Contact Detection for Cloth and Soft Bodies]].
+The scatter into $d_{\min,t}$ is why atomics appear: many vertices can find the same facet. A float minimum over non-negative values can use integer `atomicMin` on the bit pattern ([[CUDA Memory Model and Atomics]]). The contact pairs found in the same queries go into fixed-size per-vertex and per-edge buffers; in Newton the defaults are 32 vertex-triangle and 64 edge-edge slots, and pairs beyond capacity "are silently dropped" ([Newton docs](https://newton-physics.github.io/newton/latest/api/_generated/newton.solvers.SolverVBD.html)). A dropped pair loses its contact force, and a bound computed from incomplete data could be too large (this note's reading: the minimum is only safe if every close primitive was seen; [[Approximate Contact Search on GPUs]] tests what happens when it was not). Building and refitting the BVH is covered in [[GPU Contact Detection for Cloth and Soft Bodies]].
 
 ### One Kernel - Truncate and Count
 
@@ -338,3 +338,4 @@ Open problems:
 - [[Cubic Barrier and Dynamic Contact Stiffness]] — A barrier solver that keeps the global step but stops after covering 25% of it.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — When finding a pair from one side is enough, and why this method wants both.
 - [[Meshlet and Vertex Compression for GPU Kernels]] — Bit widths that must hold while vertices move.
+- [[Approximate Contact Search on GPUs]] — What a missed contact or a full buffer does to these bounds.

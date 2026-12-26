@@ -364,11 +364,13 @@ This follows from counts. Time both on your own scenes before committing.
 | Newton / Warp (reference) | 41.8 ms | 6.2x slower |
 | GIPC's LBVH, in 64-bit (reference) | 299 ms | 44x slower |
 
+**Newer figures.** The project's leaderboard, read on December 26, 2026, uses 13 scenes. On the T4 the exact tree now takes 5.71 ms and `st-knn` with s = 2 takes 4.58 ms, so the gap shrank from 2.3 to 1.2 times. On the M5 it is 5.55 against 4.15 ms ([leaderboard](https://raw.githubusercontent.com/LuckyIYI/fast-collision-detection/main/LEADERBOARD.md)). The scenes changed too, so do not mix the two sets.
+
 How to read it:
 
 - **These are the project's own numbers.** A later change titled "independent Tesla T4 replication of Suite v3" (PR 259) exists, but its page could not be opened for this note.
-- **The references are not matched trees.** The GIPC run uses 64-bit arithmetic, and the README does not say how the Newton one was set up. So 6.2 times is the gap between two whole implementations, not the effect of eight children.
-- **The faster method misses contacts.** On an Apple M5, over 12 scenes, `st-knn` with s = 2 finds 98.6% of the critical edge-edge contacts. These are pairs closer than half the query radius. The exact tree finds 100%. In an intersection-free solver, one missed contact can let the cloth pass through itself ([[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]]).
+- **The references are not matched trees.** The GIPC run uses 64-bit arithmetic, and the README copy of December 8 does not say how the Newton one was set up. So 6.2 times is the gap between two whole implementations, not the effect of eight children.
+- **The faster method misses contacts.** On an Apple M5, over 12 scenes, `st-knn` with s = 2 finds 98.6% of the critical edge-edge contacts. These are pairs closer than half the query radius. The exact tree finds 100%. The newer 13-scene table gives `st-knn` 99.9%. In an intersection-free solver, one missed contact can let the cloth pass through itself ([[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]]).
 - **Reuse has a price too.** The tree's amortized mode takes 6.2 ms instead of 8.7 ms on the M5, and critical edge-edge recall falls to 98.2%.
 
 **The same idea in plain Warp.** A change merged on Dec 12, 2026 writes the 8-wide search in NVIDIA Warp, with no CUDA extension, 32-bit boxes, Morton grouping, packed child masks and a refit every frame. On an RTX PRO 6000 Blackwell Server Edition, over 13 scenes ([PR 196](https://github.com/LuckyIYI/fast-collision-detection/pull/196)):
@@ -437,6 +439,7 @@ How many triangles or edges to put under each leaf is a separate choice, covered
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once and choosing who asks.
 - [[Wide BVH Construction on GPUs]] — How to collapse a binary tree quickly, why its nodes end up half full, and when it pays.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Leaves with more than one triangle, and what that does to the tree above them.
+- [[Approximate Contact Search on GPUs]] — The faster method that can miss contacts: what it finds, what it misses, and how to use it safely.
 - [[Leaf Size for Overlap and Contact Queries]] — Groups of triangles or edges per leaf, and which groups survive sliding layers.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Fixing the stale parts of a refit tree, and why sliding sheets are the hard case.
 - [[Component-Aware Trees for Sliding and Layered Cloth]] — Keeping sliding layers apart without paying for separate trees.

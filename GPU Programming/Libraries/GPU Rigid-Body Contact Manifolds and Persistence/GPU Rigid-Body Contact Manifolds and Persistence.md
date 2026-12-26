@@ -48,7 +48,7 @@ sources:
   - https://arxiv.org/html/2604.17538
   - https://images.nvidia.com/aem-dam/Solutions/geforce/ada/nvidia-ada-gpu-architecture.pdf
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -426,3 +426,4 @@ Open problems:
 - [[Velocity-Predicted Contact Matching for Sliding Contacts]] — Planned: matching against where the old point would be now.
 - [[Sweep and Prune Broad Phases on GPUs]] — The broad phase that hands pairs to the narrow phase, and PhysX's incremental GPU SAP with found and lost pairs.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — How PhysX's GPU broad phase produces found and lost pairs, and the sorted-key diff alternative.
+- [[Approximate Contact Search on GPUs]] — Carrying contacts from step to step for cloth.

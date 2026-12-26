@@ -429,3 +429,4 @@ Grouping by the rest shape is the cheap cousin of the patches above. This note's
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: better first guesses for closest-point queries.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the whole detection step.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: building the binary tree.
+- [[Approximate Contact Search on GPUs]] — Skipping most of the tree search by repairing last step's contacts.

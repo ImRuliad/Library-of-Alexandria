@@ -30,7 +30,7 @@ sources:
   - https://graphics.cs.utah.edu/research/projects/ogc/Offset_Geometric_Contact-SIGGRAPH2025.pdf
   - https://arxiv.org/pdf/2611.39802
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -368,3 +368,4 @@ AL-IPC's weight "starts at one and ... stays at one for the first `K_min - 1` co
 - [[Masked and Early-Exit Batched Solvers]] — Per-environment stopping when many scenes share a launch.
 - [[Colored Gauss-Seidel in GPU Physics Solvers]] — The local-solver family that uses per-vertex bounds instead.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Cutting the cost of the BVH queries that dominate CCD here.
+- [[Approximate Contact Search on GPUs]] — What happens to a no-crossing promise when the contact list has gaps.

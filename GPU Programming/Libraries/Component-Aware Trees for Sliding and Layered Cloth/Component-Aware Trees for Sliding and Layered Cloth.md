@@ -502,6 +502,7 @@ The code follows the documentation and was not run.
 - [[Sorting and Hashing on GPUs]] — Morton codes and the sort.
 - [[Warp Divergence and Warp-Level Primitives]] — Why fewer reads need not mean less time.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: how a sorted key becomes a tree.
+- [[Approximate Contact Search on GPUs]] — Following sliding contacts from step to step instead of searching a tree.
 - [[Contact Filtering on GPUs]] — Planned: skipping pairs by group.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries themselves.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: another way to reuse the last search.

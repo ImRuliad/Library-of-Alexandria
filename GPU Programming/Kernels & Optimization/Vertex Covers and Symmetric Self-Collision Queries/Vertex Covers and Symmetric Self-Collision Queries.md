@@ -396,3 +396,4 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Sorting and Hashing on GPUs]] — The Morton sort behind leaf ranks.
 - [[Reproducible Floating-Point Summation]] — Why pair order matters for the last bits.
 - [[Meshlet and Vertex Compression for GPU Kernels]] — Blocks that repeat shared corners, and what that costs when the mesh moves.
+- [[Approximate Contact Search on GPUs]] — Hints sent back to the other side of a pair, and lists that may be incomplete.
