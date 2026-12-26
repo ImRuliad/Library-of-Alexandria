@@ -481,4 +481,5 @@ CoBRA's refund step goes further than its normal limits. The abstract claims ful
 - [[Fair Ordering]] and [[Rollup Escape Hatches and Forced Inclusion]] — other answers to censorship.
 - [[Succinct Light Clients]] — clients that rely on certificates alone.
 - [[Proofs of Storage and Retrievability]] — keeping storage nodes honest, the job BAR-B did with audits.
+- [[Synchronous BFT]] (planned) — Dolev-Strong, and what a known delay bound buys.
 - [[Peer Prediction and Truthful Reporting]] (planned) — paying for honest answers nobody can check.
