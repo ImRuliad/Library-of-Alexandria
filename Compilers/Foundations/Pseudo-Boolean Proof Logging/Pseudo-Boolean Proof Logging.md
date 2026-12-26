@@ -480,3 +480,4 @@ These come from different papers, machines and time limits, so read down the "wh
 - [[Register Allocation]] and [[Instruction Scheduling]]: compiler problems with exact, solver-based formulations.
 - [[Binary Decision Diagrams]]: the route used to translate these proofs into clauses.
 - [[Translation Validation]]: the same check-the-answer-not-the-tool pattern for compilers.
+- [[Proof Complexity for Solver Builders]]: cutting planes compared with its neighbors, and why solvers lose that strength on plain clauses.

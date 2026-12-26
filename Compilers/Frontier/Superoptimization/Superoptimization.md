@@ -614,3 +614,4 @@ Open problems as of late 2026:
 - [[Compiler Benchmarking Methodology]] — How the SPEC functions and timings that superoptimizers report against are produced and summarized.
 - [[Exact Logic Synthesis]] — The same smallest-program search for Boolean circuits, with SAT queries per size and precomputed NPN libraries.
 - [[Floating-Point Decision Procedures]] — The solvers behind Minotaur's float rewrites.
+- [[Proof Complexity for Solver Builders]] — Why rewrites that regroup products should be normalized before the solver sees them.

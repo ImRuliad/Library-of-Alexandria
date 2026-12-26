@@ -590,3 +590,4 @@ Open problems:
 - [[Program Synthesis]], [[Type Error Localization]] and [[SAT-Based Design Debugging]]: tools that explain failures with cores.
 - [[Loop Invariants and Hoare Logic]] and [[Dependent and Refinement Types]]: where the verification conditions come from.
 - [[Formal Methods in Practice]]: industrial use of the solvers and verifiers named here.
+- [[Proof Complexity for Solver Builders]]: how short an SMT proof can be, depending on the theory and on new atoms.

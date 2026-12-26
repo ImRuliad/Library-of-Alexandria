@@ -567,3 +567,4 @@ Open problems:
 - [[Loop Invariants and Hoare Logic]], [[Proof Stability in Auto-Active Verifiers]] and [[Verified Compilers]]: where the goals come from.
 - [[Saturation and Decision Diagrams for State Spaces]]: the same word for a different algorithm.
 - [[ML-Guided Optimization]]: learned heuristics under the same time pressure.
+- [[Proof Complexity for Solver Builders]]: resolution's limits in the propositional case.

@@ -551,3 +551,4 @@ The rows come from the [Alive2](https://users.cs.utah.edu/~regehr/alive2-pldi21.
 - [[Logic Equivalence Checking]]: the same circuits, checked for hardware.
 - [[Compiler Testing and Fuzzing]]: finding wrong float rewrites without a proof.
 - [[Certified Floating-Point Decisions on GPUs]]: run-time sign checks, despite the similar name.
+- [[Proof Complexity for Solver Builders]]: why swapping the operands of a float addition has short proofs even at bit level.

@@ -473,3 +473,4 @@ Open problems:
 - [[Autoformalization]]: AI-written proofs that lean on these tactics.
 - [[Formal Methods in Practice]]: industrial use of proof assistants and solvers.
 - [[Floating-Point Decision Procedures]]: the theory cvc5 has no full proofs for yet.
+- [[Proof Complexity for Solver Builders]]: why some proofs are too long to replay, whatever the checker.

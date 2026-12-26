@@ -317,7 +317,7 @@ Take the simplest possible question, whether $x \cdot y \ne y \cdot x$ has a sol
 
 *In words: every extra bit costs about four times as much work.* For contrast, the same solver proves the 64-bit identity $x + y = (x \oplus y) + 2(x \wedge y)$ with 2,060 conflicts. Chained adders are fine; grids of adders are not.
 
-Good solvers have the same problem further out. Armin Biere wrote in 2016 that no known technique handled this beyond 16 bits when the problem arrives as plain clauses. Beame and Liew then proved that short proofs exist, so the trouble is in finding them ([arXiv 1705.04302](https://arxiv.org/pdf/1705.04302)).
+Good solvers have the same problem further out. Armin Biere wrote in 2016 that no known technique handled this beyond 16 bits when the problem arrives as plain clauses. Beame and Liew then proved that short proofs exist, so the trouble is in finding them ([arXiv 1705.04302](https://arxiv.org/pdf/1705.04302)). Regrouping is worse than swapping: an October 2026 preprint shows that $(a \cdot b) \cdot c = a \cdot (b \cdot c)$ has no polynomial resolution proof for common multiplier circuits ([Liew](https://arxiv.org/html/2610.08988)). See [[Proof Complexity for Solver Builders]].
 
 A 2026 study by Biere, Brain, Kroening, Manthey and Tautschnig takes the proofs apart ([Pragmatics of SAT](https://ceur-ws.org/Vol-4289/paper6.pdf)):
 
@@ -583,3 +583,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Classic Optimizations]] and [[Bounds Check Elimination]]: the rewrites being checked.
 - [[Proof Stability in Auto-Active Verifiers]]: what slow queries do to a verified project.
 - [[Floating-Point Decision Procedures]]: floats turned into bit-vector formulas, with a wide product inside every multiplication.
+- [[Proof Complexity for Solver Builders]]: why regrouping a product should happen before bit-blasting.

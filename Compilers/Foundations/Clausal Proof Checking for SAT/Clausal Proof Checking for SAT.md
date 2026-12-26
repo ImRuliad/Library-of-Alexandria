@@ -440,3 +440,4 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - [[Effectively Propositional Logic and Decidable Fragments]]: first-order fragments that reduce to SAT-like reasoning.
 - [[Linear Arithmetic in SMT Solvers]]: Farkas certificates, the arithmetic counterpart of a RUP step.
 - [[Hammers and Premise Selection]]: proof assistants calling external provers and reconstructing their proofs.
+- [[Proof Complexity for Solver Builders]]: where RAT, PR and SR sit among proof systems, and how much shorter proofs with new variables get.

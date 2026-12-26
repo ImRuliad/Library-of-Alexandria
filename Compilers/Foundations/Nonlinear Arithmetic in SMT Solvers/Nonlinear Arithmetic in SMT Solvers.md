@@ -634,3 +634,4 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 - [[Hammers and Premise Selection]]: proof assistants that call these solvers.
 - [[Pseudo-Boolean Proof Logging]]: another arithmetic proof system, over 0/1 variables.
 - [[Floating-Point Decision Procedures]]: what changes when every operation also rounds.
+- [[Proof Complexity for Solver Builders]]: what is known about proofs of product identities at bit level.

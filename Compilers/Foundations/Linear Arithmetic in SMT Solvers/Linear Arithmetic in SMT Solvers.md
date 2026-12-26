@@ -631,3 +631,4 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[Proof Stability in Auto-Active Verifiers]]: why small changes to such queries can change the outcome.
 - [[Translation Validation]]: the bit-vector side of the same questions.
 - [[Floating-Point Decision Procedures]]: interval solvers for floats that call exact simplex to find joint conflicts.
+- [[Proof Complexity for Solver Builders]]: why a counting argument stays short in arithmetic and explodes in clauses.

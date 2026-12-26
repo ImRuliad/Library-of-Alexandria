@@ -442,3 +442,4 @@ Open problems:
 - [[Unsat Cores and Proof Production in SMT]]: the refutation proofs SMT solvers emit, which interpolation reads.
 - [[Clausal Proof Checking for SAT]]: DRUP/DRAT proofs and backward trimming, the clausal proofs that DRUP-based interpolation replays.
 - [[Pseudo-Boolean Proof Logging]]: cutting planes as a practical proof format, and where its lower bounds matter.
+- [[Proof Complexity for Solver Builders]]: what lower bounds from interpolation say about solvers.

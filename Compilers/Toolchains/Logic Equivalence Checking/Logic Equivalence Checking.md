@@ -513,3 +513,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Binary Decision Diagrams]]: the canonical representation early LEC relied on, and why variable order made it fragile.
 - [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
 - [[SAT-Based Design Debugging]]: finding which gates or statements explain a counterexample, once a true NEQ is confirmed.
+- [[Proof Complexity for Solver Builders]]: which circuit identities have short proofs, and why finding matching nodes matters.

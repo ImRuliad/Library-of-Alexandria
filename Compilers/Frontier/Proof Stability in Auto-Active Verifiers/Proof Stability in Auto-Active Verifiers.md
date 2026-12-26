@@ -555,3 +555,4 @@ Two details from the tools' own documentation:
 - [[Formally Verified OS Components]]: Dafny and Verus proofs of systems code, the projects whose queries fill the stability benchmarks.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: the interactive side of the same solvers, where stored certificates and hint-based proofs take the solver out of the build.
 - [[Hammers and Premise Selection]]: the proof-assistant version of context pruning, with symbol-based and learned selectors; Shake's distance rounds resemble MePo's.
+- [[Proof Complexity for Solver Builders]]: the difference between a proof that is hard to find and one that is long in every form.

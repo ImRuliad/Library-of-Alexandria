@@ -675,4 +675,4 @@ Row four is the one verifiers run into. A read-only Boolean array indexed by int
 - [[Regular Expression Engines]]: the automaton operations (subset construction, minimization) used by the bit-by-bit method.
 - [[Translation Validation]] and [[Program Synthesis]]: checking a transformation, and building the witness function.
 - [[Nonlinear Arithmetic in SMT Solvers]]: what solvers do once variables get multiplied.
-- [[Proof Complexity for Solver Builders]] (planned): lower bounds on proof length, of which Fischer and Rabin's is an extreme case.
+- [[Proof Complexity for Solver Builders]]: lower bounds on proof length, of which Fischer and Rabin's is an extreme case.

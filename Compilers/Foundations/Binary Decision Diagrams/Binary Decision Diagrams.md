@@ -446,3 +446,4 @@ Open problems:
 - [[MaxSAT Algorithms]]: BDD-based cardinality encodings.
 - [[Pseudo-Boolean Proof Logging]]: BDDs as the bridge that turns pseudo-Boolean proofs into clausal ones.
 - [[Dataflow Analysis]]: fixed points over lattices, the same iteration pattern as BDD reachability.
+- [[Proof Complexity for Solver Builders]]: BDD operations as extended-resolution proofs, which can count when the order is right.

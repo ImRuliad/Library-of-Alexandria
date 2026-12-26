@@ -492,7 +492,7 @@ They add a useful distinction. Learning and watched literals helped consistently
 
 *For some formulas there is a proof that CDCL must be slow. For the rest we can mostly tell afterwards.*
 
-**The proven limit.** Plain CDCL builds resolution proofs, so it is never faster than the shortest one. Haken showed in 1985 that "$n+1$ pigeons don't fit into $n$ holes" has only exponentially long resolution proofs (as described by [Mikša and Nordström](https://www.csc.kth.se/~miksa/papers/LongProofs_SAT.pdf)). The small solver shows it: 5,109 conflicts for 7 holes, 24,766 for 8, 147,695 for 9. A person proves it by counting. CDCL can't count.
+**The proven limit.** Plain CDCL builds resolution proofs, so it is never faster than the shortest one. Haken showed in 1985 that "$n+1$ pigeons don't fit into $n$ holes" has only exponentially long resolution proofs (as described by [Mikša and Nordström](https://www.csc.kth.se/~miksa/papers/LongProofs_SAT.pdf)). The small solver shows it: 5,109 conflicts for 7 holes, 24,766 for 8, 147,695 for 9. A person proves it by counting. CDCL can't count. [[Proof Complexity for Solver Builders]] puts this limit next to those of other solver families.
 
 **What gets around it.** New variables (BVA, [[Clausal Proof Checking for SAT|extended resolution]]), [[Pseudo-Boolean Proof Logging|counting arguments]], or symmetry breaking, which says "assume pigeon 1 sits in hole 1, since all holes look alike".
 
@@ -612,3 +612,4 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 - [[E-Graphs and Equality Saturation]]: congruence closure as the main engine.
 - [[Proof Stability in Auto-Active Verifiers]]: living with unpredictable solving times.
 - [[Floating-Point Decision Procedures]]: the same learning loop, run on intervals of floats.
+- [[Proof Complexity for Solver Builders]]: which formulas no tuning can fix, and which language would.

@@ -39,7 +39,7 @@ sources:
   - https://www2.cs.utah.edu/~regehr/papers/pldi25.pdf
   - https://arxiv.org/pdf/2607.02684
 created: 2026-11-26
-updated: 2026-12-18
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -583,3 +583,4 @@ Open problems:
 - [[LLM-Generated RTL]] — Logical equivalence checking of LLM-written Verilog against a reference, the hardware form of per-run validation.
 - [[Logic Equivalence Checking]] — The hardware twin: proving each synthesized netlist equal to its RTL, with SAT sweeping, sequential induction and X refinement.
 - [[Floating-Point Decision Procedures]] — Why Alive2's float queries are slow or can't be asked.
+- [[Proof Complexity for Solver Builders]] — How to tell a timeout that tuning can fix from one that it can't.

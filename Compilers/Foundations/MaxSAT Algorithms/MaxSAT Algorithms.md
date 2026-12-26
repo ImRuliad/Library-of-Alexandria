@@ -475,3 +475,4 @@ Open problems and caveats:
 - [[Unsat Cores and Proof Production in SMT]]: how the cores that core-guided algorithms relax are extracted, and why they come out non-minimal.
 - [[Pseudo-Boolean Proof Logging]]: how a MaxSAT solver can prove its optimum to an independent checker.
 - [[Formal Methods in Practice]]: SMT solvers and verifiers whose optimization modes expose MaxSMT.
+- [[Proof Complexity for Solver Builders]]: the limits that the SAT calls inside these loops inherit.
