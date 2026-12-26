@@ -49,7 +49,7 @@ sources:
   - https://eth-fabric.github.io/website/education/l1-reorgs
   - https://arxiv.org/html/2512.20715v2
 created: 2026-12-19
-updated: 2026-12-20
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -358,6 +358,7 @@ No rollup, exchange or Circle product was found to have adopted it. Circle's 202
 - [[Intent-Based Interop and Solvers]] — solvers pricing reorg risk on deposits.
 - [[Synchronous Composability Across Rollups]] — rollups that must reorg with L1.
 - [[Optimistic Oracles and Challenge Windows]] — where faster L1 confirmation does and doesn't shorten windows.
+- [[Prediction Market Resolution]] — paid is not the same as final: exchanges that reversed settled markets.
 - [[Succinct Light Clients]] — light clients that follow finalized headers, the slower guarantee FCR sits beside.
 - [[Transaction Simulation for Wallet Security]] — why simulating against `safe` doesn't protect a pending transaction from state changes ahead of it.
 - [[Cross-Chain Bridge Security]] — (planned) what bridges risk when they act before finality.

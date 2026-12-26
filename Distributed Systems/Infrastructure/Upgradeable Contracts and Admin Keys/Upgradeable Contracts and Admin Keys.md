@@ -516,6 +516,7 @@ Unlock's loss in dollars was small. Even so, Unlock Labs announced its wind-down
 - [[Transaction Simulation for Wallet Security]] — previews go stale if the code changes between the check and the block.
 - [[Onchain Threat Monitoring and Shared Blocklists]] — watching for pointer changes and role grants.
 - [[Optimistic Oracles and Challenge Windows]] — sizing a window so that honest people can act inside it.
+- [[Prediction Market Resolution]] — admin overrides that can set a market's result.
 - [[Offchain Resolution and CCIP-Read Gateways]] — immutable verifiers against upgradeable ones, in ENS.
 - [[Restaking and Shared Security]] — contracts where slashing rules and withdrawal delays meet upgrade power.
 - [[Liquid Staking and Stake Concentration]] — staking pools, where the contract layer reaches more stake than any operator.

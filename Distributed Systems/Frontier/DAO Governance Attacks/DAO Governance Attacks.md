@@ -578,4 +578,5 @@ Both readings fit the facts. One is that a DAO defended itself against a single 
 - [[MVCC and Version Garbage Collection]] — reading at a past version, the idea behind vote snapshots.
 - [[Bribery and Commitment Attacks on Consensus]] — the same trade over blocks instead of treasuries: P + ε, bribery contracts and why slashing sets the price.
 - [[Subjective Slashing and Dispute Resolution]] — veto windows, juries and token forks for judging what no contract can prove.
-- Planned: [[Prediction Market Resolution]], [[Cross-Chain Bridge Security]], [[Proof of Personhood and Sybil-Resistant Rate Limiting]].
+- [[Prediction Market Resolution]] — token votes deciding payouts, with a council screening what reaches them.
+- Planned: [[Cross-Chain Bridge Security]], [[Proof of Personhood and Sybil-Resistant Rate Limiting]].

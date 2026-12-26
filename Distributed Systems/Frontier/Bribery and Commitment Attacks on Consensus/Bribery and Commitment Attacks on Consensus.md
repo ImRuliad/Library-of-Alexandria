@@ -454,6 +454,7 @@ The paper proves that, in its idealized model, there is an equilibrium where the
 - [[Subjective Slashing and Dispute Resolution#Drawn Juries|Subjective Slashing and Dispute Resolution]] — jury votes, the kind of vote P plus epsilon was first aimed at, and how appeals raise the price.
 - [[Liquid Staking and Stake Concentration]] — how large the pools in these games are.
 - [[Optimistic Oracles and Challenge Windows]] — bribing block proposers to run out a clock.
+- [[Prediction Market Resolution]] — a live token vote whose stake is small next to the money it decides.
 - [[Verifiable Delay Functions and Randomness Beacons]] — the randomness PayToBias sells.
 - [[Inactivity Leak Attacks and Partition Safety]] — what makes long abstention expensive.
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — hiding who to approach.

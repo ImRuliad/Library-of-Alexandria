@@ -435,6 +435,7 @@ Open problems:
 - [[Zonal Isolation and Cell-Based Architecture]] — the same isolation-versus-efficiency trade-off in infrastructure: shared capacity is cheap until one failure spreads.
 - [[Intent-Based Interop and Solvers]] — solver bonds (CoW) and EIL's per-network L1 stake, and Across's UMA-arbitrated bundles.
 - [[Optimistic Oracles and Challenge Windows]] — UMA's bonded proposals and token-holder vote, one of the resolvers a Symbiotic network can pick.
+- [[Prediction Market Resolution]] — cost of corruption worked out for a real token vote.
 - [[Upgradeable Contracts and Admin Keys]] — why Symbiotic's non-upgradeable core is a security choice, and what an upgrade path adds to the trust list.
 - [[Subjective Slashing and Dispute Resolution]] — who judges faults with no proof: committees, arbitrators, juries and token forks.
 - [[DAO Governance Attacks]] — cost against profit for buying a vote, and how veto councils fail or get disputed.

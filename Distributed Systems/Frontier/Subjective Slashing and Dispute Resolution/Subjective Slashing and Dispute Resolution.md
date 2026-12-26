@@ -493,7 +493,7 @@ Edmund Edgar's Reality.eth project explored a close relative: a whole rollup tha
 - **AI jurors.** Kleros's Agentic Commerce Court decided 139 cases on Arbitrum between August 19 and October 14, 2026: 100 were unanimous, 33 split and 6 tied. The jurors were test agents run by team members and early participants, and no case had been appealed ([Kleros, Oct 2026](https://blog.kleros.io/kleros-live-stream-14-october-2026-ai-jurors-on-prediction-market-disputes-a-permissionless-agentic-court-on-gnosis-and-william-at-4s/)). In December the cooperative elected co-founder Federico Ast as president, on a plan where AI agents rule first and people hear appeals ([CryptoSlate, Dec 22](https://cryptoslate.com/kleros-already-has-courts-for-ai-agents-and-now-wants-them-to-become-judges/)). Kleros's older court has resolved over 1,500 disputes since 2018, and its version 2 is still in beta ([docs](https://docs.kleros.io/court/overview)).
 - **Fewer people exposed.** Polkadot stopped slashing nominators, the people who only delegate, on July 6, 2026. Validators' own stake still is ([Polkadot forum](https://forum.polkadot.network/t/staking-updates-nominators-no-longer-slashable-2-day-unbonding/18063)). If judges make mistakes, one answer is to let fewer bystanders pay for them.
 - **Is it judging at all?** Two law scholars argued in 2026 that jurors who are paid to match the crowd are guessing, not judging. Kleros's founders replied that real courts also sit somewhere between the two ([Oxford Business Law Blog, Sep 22](https://blogs.law.ox.ac.uk/oblb/blog-post/2026/09/guessing-really-not-judging-reply-eidenmuller-and-hochgurtel)). They describe an alternative design where jurors must give reasons and aren't punished for dissent.
-- **How much stake a vote needs.** A November 2026 paper studied 3,029 disputed markets that relied on UMA, and had to set aside 24 where more money rode on the answer than all of UMA's stake could secure ([arXiv 2611.31866](https://arxiv.org/html/2611.31866)). How markets deal with that belongs in [[Prediction Market Resolution]] (planned).
+- **How much stake a vote needs.** A November 2026 paper studied 3,029 disputed markets that relied on UMA, and had to set aside 24 where more money rode on the answer than all of UMA's stake could secure ([arXiv 2611.31866](https://arxiv.org/html/2611.31866)). [[Prediction Market Resolution#What a Vote Can Secure|Prediction Market Resolution]] works through the numbers.
 
 ## ***Trade-offs & Open Problems***
 
@@ -555,4 +555,5 @@ Edmund Edgar's Reality.eth project explored a close relative: a whole rollup tha
 - [[Validator Reward Design and Anti-Correlation Penalties]] — penalties that scale automatically, with no judge.
 - [[Proof-of-Stake Consensus]] — objective slashing and the social layer beneath it.
 - [[Upgradeable Contracts and Admin Keys]] — security councils, another group that holds the last word.
-- Planned: [[Prediction Market Resolution]], [[Verifier's Dilemma and Watcher Incentives]].
+- [[Prediction Market Resolution]] — councils, votes and committees deciding real money outcomes every day.
+- Planned: [[Verifier's Dilemma and Watcher Incentives]].
