@@ -38,7 +38,6 @@ sources:
   - https://docs.arbitrum.io/how-arbitrum-works/timeboost/how-to-use-timeboost
   - https://arxiv.org/html/2511.18328v1
   - https://eips.ethereum.org/EIPS/eip-7805
-  - https://ethereum.org/en/roadmap/hegota/
   - https://www.theblock.co/news/ecosystems/2026-01-28-ethereum-researchers-propose-focil-as-censorship-resistance-headliner-for-hegota-upgrade-387368
   - https://www.theblock.co/amp/post/305028/gnosis-shutter-mev
   - https://ethereum.org/roadmap/hegota/
