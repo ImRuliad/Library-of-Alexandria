@@ -493,3 +493,4 @@ The authors put the treelet method's cost down to redundant work, since its patc
 - [[Deterministic and Batch-Invariant Kernels]] — Why order-independent choices give the same tree each run.
 - [[Shared Memory and Bank Conflicts]] — Where a warp keeps its 127 subsets.
 - [[Incremental Recoloring for Changing Scatter Patterns]] — The same question for colorings: patch the old one or start over.
+- [[Changing Contact Filters While a Simulation Runs]] — Repairing group ids in nodes when the shapes have not moved.

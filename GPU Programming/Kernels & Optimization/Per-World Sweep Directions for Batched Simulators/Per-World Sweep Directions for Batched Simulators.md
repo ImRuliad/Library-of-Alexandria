@@ -457,3 +457,4 @@ The cost grows with $n$ (one pass over the centres), while the saving grows with
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Broad phases with state across steps (PhysX eGPU).
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the BVH alternative for big dense worlds.
 - [[Contact Filtering on GPUs]] — Keeping worlds apart by index, sort key or tree root.
+- [[Changing Contact Filters While a Simulation Runs]] — Giving each world its own temporary rule.

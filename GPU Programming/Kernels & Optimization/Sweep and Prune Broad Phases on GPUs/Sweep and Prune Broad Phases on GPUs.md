@@ -421,3 +421,4 @@ Two things push GPUs toward full sorts. A radix sort costs the same for nearly s
 - [[Deterministic and Batch-Invariant Kernels]] — Canonical pair order.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — How tree queries avoid reporting a pair twice.
 - [[Contact Filtering on GPUs]] — The masks and exclusion lists behind the filter stage, and which test to run first.
+- [[Changing Contact Filters While a Simulation Runs]] — Why a stateless sweep needs no repair after a rule change.

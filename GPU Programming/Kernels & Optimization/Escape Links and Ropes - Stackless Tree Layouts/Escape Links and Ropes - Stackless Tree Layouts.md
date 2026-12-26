@@ -465,3 +465,4 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[Register Pressure and Spilling]] — Why a stack array ends up in local memory.
 - [[Warp Divergence and Warp-Level Primitives]] — Lanes that finish early.
 - [[Contact Filtering on GPUs]] — Group ids and masks in nodes that let a walk skip a subtree early.
+- [[Changing Contact Filters While a Simulation Runs]] — Keeping the ids in tree nodes correct when groups change.

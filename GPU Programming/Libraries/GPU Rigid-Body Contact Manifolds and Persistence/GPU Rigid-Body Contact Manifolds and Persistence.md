@@ -428,3 +428,4 @@ Open problems:
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — How PhysX's GPU broad phase produces found and lost pairs, and the sorted-key diff alternative.
 - [[Approximate Contact Search on GPUs]] — Carrying contacts from step to step for cloth.
 - [[Contact Filtering on GPUs]] — Which pairs never get a manifold.
+- [[Changing Contact Filters While a Simulation Runs]] — When a filter reset throws the stored contact history away.
