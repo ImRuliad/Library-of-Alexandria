@@ -474,6 +474,7 @@ Open problems:
 - [[Memory Coalescing]] — Why radix scatter and hash probes are the hard access patterns.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Trees over Morton-sorted objects, where sorted order also sets the links.
 - [[Wide BVH Construction on GPUs]] — What follows the Morton sort when a wide tree is needed.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — A Morton key with a sheet number in the middle.
 - [[Shared Memory and Bank Conflicts]] — Per-block histograms, local sorts and block-local hash sets live there.
 - [[Roofline Model and Arithmetic Intensity]] — Both workloads are bandwidth-bound; traffic counts predict speed.
 - [[Sparse Linear Algebra on GPUs]] — Merge-path load balancing and segmented sorts.

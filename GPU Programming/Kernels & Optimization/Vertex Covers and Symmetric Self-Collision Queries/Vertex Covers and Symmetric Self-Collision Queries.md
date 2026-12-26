@@ -386,6 +386,7 @@ Read these as counts of work, not as GPU timings. The model ignores caches, the 
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — How escape links are built, what they cost, and when a stack is better.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — Wider nodes as another way to cut reads in overlap queries.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Self-collision with eight children per node, and its measured times.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Trees that stay good when cloth layers slide, and skipping your own sheet.
 - [[Leaf Size for Overlap and Contact Queries]] — Letting a whole patch ask at once, and removing repeated contacts at shared edges.
 - [[Recursive and Adaptive Algorithms on GPUs]] — Explicit-stack walks and other ways to run recursion.
 - [[Warp Divergence and Warp-Level Primitives]] — Votes, ballots and why lanes idle.

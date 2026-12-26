@@ -344,6 +344,7 @@ Open problems:
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A tree that is cheaper to refit, and when a refit stops paying.
 - [[Leaf Size for Overlap and Contact Queries]] — Grouping edges and triangles to make the contact search cheaper.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — What to do when many refits have worn a tree out.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Avoiding that wear for layers that slide.
 - [[Incremental GPU Broad Phases with Found and Lost Pairs]] — Reusing broad-phase work across steps.
 - [[Ray-Tracing-Core Collision Detection]] — RT cores as a broad phase for CCD.
 - [[Parallel Reduction and Scan]] — The warp and block minimum behind the global step.

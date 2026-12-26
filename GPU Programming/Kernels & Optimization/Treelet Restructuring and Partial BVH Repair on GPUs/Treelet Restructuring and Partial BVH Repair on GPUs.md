@@ -410,7 +410,7 @@ flowchart TD
 
 - **First try the simple thing.** Rebuilding on a schedule needs no new code. [[Ray-Tracing-Core Collision Detection]] has a formula for the interval.
 - **Rigid objects need no repair at all** if each has its own tree and a small top tree is rebuilt every frame. The spheres in this test are the case where someone put everything into one tree.
-- **Connected sheets** can also get a subtree each ([[8-Wide BVHs for Collision and Overlap Queries]]).
+- **Connected sheets** can also get a subtree each ([[8-Wide BVHs for Collision and Overlap Queries]]), or a sheet number inside the sort key, which starts faster ([[Component-Aware Trees for Sliding and Layered Cloth]]).
 
 ## ***Where It Is Now***
 ---
@@ -486,7 +486,7 @@ The authors put the treelet method's cost down to redundant work, since its patc
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Self-collision searches that run on these trees.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver that refits many times per step.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary builders in detail.
-- [[Component-Aware Trees for Sliding and Layered Cloth]] — Planned: avoiding the damage in the sheet scene.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Avoiding the damage in the sheet scene by changing the sort key.
 - [[Cluster Acceleration Structures for Dynamic Geometry]] — Planned: the hardware route.
 - [[Parallel Graph Coloring, MIS and Matching on GPUs]] — Picking a set of non-overlapping patches is an independent-set problem.
 - [[CUDA Memory Model and Atomics]] — Publishing boxes through a counter, and atomic maximum.

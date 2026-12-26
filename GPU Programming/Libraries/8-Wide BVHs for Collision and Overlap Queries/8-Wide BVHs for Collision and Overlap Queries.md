@@ -319,7 +319,7 @@ A formula for the best interval, from the cost of a rebuild, a refit and the slo
 | Groups mix the sheets | **21.4** | 69.0 | 170 | 487 |
 | One subtree per sheet | 56.8 | **55.4** | **54.4** | **51.3** |
 
-Separate subtrees never go stale in this scene, because each sheet moves as a whole. They start 2.7 times slower, because four overlapping trees must each be searched. The project's tree uses "component-aware spatial-median splits" ([README](https://github.com/LuckyIYI/fast-collision-detection)). It does not say why, but this trade is one good reason to care about components.
+Separate subtrees never go stale in this scene, because each sheet moves as a whole. They start 2.7 times slower, because four overlapping trees must each be searched. The project's tree uses "component-aware spatial-median splits" ([README](https://github.com/LuckyIYI/fast-collision-detection)). It does not say why, but this trade is one good reason to care about components. A sort key with the sheet number in the middle gets most of both, as [[Component-Aware Trees for Sliding and Layered Cloth]] shows.
 
 ### Nearest Contacts Still Want Order
 
@@ -403,6 +403,7 @@ How many triangles or edges to put under each leaf is a separate choice, covered
 | 8-bit boxes | Smallest | The grid must be recomputed at every refit |
 | Mixing components | Fast when fresh | Goes stale when parts slide |
 | One subtree per component | Refits well | Slow where components overlap |
+| Component number inside the sort key | Fast when fresh, goes stale slowly | A cell size to choose ([[Component-Aware Trees for Sliding and Layered Cloth]]) |
 
 - **No isolated measurement.** The fair test is the same kernel, precision and sort order with 2, 4 and 8 children on one GPU. No published one turned up.
 - **Divergence is missing from the counts.** Threads of a warp finish at different times ([[Warp Divergence and Warp-Level Primitives]]). Fewer, larger steps should help, but this note did not measure it.
@@ -438,6 +439,7 @@ How many triangles or edges to put under each leaf is a separate choice, covered
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Leaves with more than one triangle, and what that does to the tree above them.
 - [[Leaf Size for Overlap and Contact Queries]] — Groups of triangles or edges per leaf, and which groups survive sliding layers.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Fixing the stale parts of a refit tree, and why sliding sheets are the hard case.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Keeping sliding layers apart without paying for separate trees.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: starting from last step's contacts.

@@ -368,6 +368,7 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The software version of what an RT core does: wide compressed nodes and a small stack.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A software wide tree for collision, and how fast it goes stale under refits.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The software option between refit and rebuild, which the driver does not offer.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Merge or separate overlapping objects, and a rebuild rule that needs no tuning.
 - [[Wide BVH Construction on GPUs]] — What a driver has to do to build a wide tree, seen in open code.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — What drivers store in the leaves of these trees, and bytes per triangle by vendor.
 - [[Leaf Size for Overlap and Contact Queries]] — Choosing the leaf size yourself in a software collision tree.

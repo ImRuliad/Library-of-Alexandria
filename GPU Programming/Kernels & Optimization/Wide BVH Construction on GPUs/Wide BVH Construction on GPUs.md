@@ -474,6 +474,7 @@ Two shortcuts skip collapsing altogether:
 
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The 80-byte node and the search that this builder feeds.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Wide trees without links, and refit cost.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Changing the sort key so that layers separate at a chosen level.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The older way to a good tree, now a way to repair one.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — What sits in the leaves, and how pairing shrinks the input of every build phase.
 - [[Leaf Size for Overlap and Contact Queries]] — Turning small subtrees into leaves for contact queries.

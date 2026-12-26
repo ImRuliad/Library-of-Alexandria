@@ -389,7 +389,7 @@ Grouping by the rest shape is the cheap cousin of the patches above. This note's
 - **Strongly stretched or torn cloth.** Patches rely on fixed connections. Tearing or remeshing needs new groups. Tight folds inside a patch also loosen its box.
 - **Contact filters.** Excluding pairs by body or by neighborhood works per item. A group can be skipped early only if all its members share the same rule ([[Contact Filtering on GPUs]]).
 - **Wide trees.** An 8-wide node over single triangles does a similar job: one read, eight boxes. Patches under wide nodes would combine both, and no test of that was found ([[8-Wide BVHs for Collision and Overlap Queries]]).
-- **Sheets as subtrees.** Patches fix the leaves. Giving each sheet its own subtree goes one step further ([[Component-Aware Trees for Sliding and Layered Cloth]]).
+- **Sheets as subtrees.** Patches fix the leaves. Giving each sheet its own subtree goes one step further, and larger patches of 32 under a new top tree work too ([[Component-Aware Trees for Sliding and Layered Cloth]]).
 
 ## ***Resources***
 ---
@@ -424,7 +424,7 @@ Grouping by the rest shape is the cheap cousin of the patches above. This note's
 - [[Sorting and Hashing on GPUs]] — The sort that groups make smaller.
 - [[Warp Divergence and Warp-Level Primitives]] — Why waiting favors shorter walks.
 - [[Work Stealing and Dynamic Load Balancing]] — Queues between the walk and the pair tests.
-- [[Component-Aware Trees for Sliding and Layered Cloth]] — Planned: one subtree per sheet.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — One subtree per sheet, larger patches, and a sort key in between.
 - [[Contact Filtering on GPUs]] — Planned: skipping pairs that may not touch.
 - [[Seeding Nearest-Neighbor Searches on GPUs]] — Planned: better first guesses for closest-point queries.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the whole detection step.

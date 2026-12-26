@@ -448,6 +448,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The other way to shrink per-thread state: a few entries, a restart trail and masks for 8-wide nodes.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repair rewires nodes, so the links in a repaired patch must be set again.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A wide tree with no links at all, whose walk keeps one 64-bit integer.
+- [[Component-Aware Trees for Sliding and Layered Cloth]] — Subtrees per garment, which a walk can start from directly.
 - [[Wide BVH Construction on GPUs]] — The extra step that a binary rope tree avoids.
 - [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Putting more than one triangle in a leaf, which removes tree nodes.
 - [[Leaf Size for Overlap and Contact Queries]] — What bigger leaves do to overlap walks, in reads and false candidates.
