@@ -53,7 +53,7 @@ sources:
   - https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906
   - https://layerzero.network/blog/can-simplex-keep-a-secret
 created: 2026-12-12
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -469,6 +469,7 @@ Open problems:
 - [[Post-Quantum Signature Aggregation]]: replacing BLS votes with leanXMSS and proof-based aggregation, the same quantum migration on the signature side.
 - [[Secret Leader Election]]: hiding who leads next; Whisk's two RANDAO-seeded selection points are where its bias bites.
 - [[Based Preconfirmations and Proposer Lookahead]]: the RANDAO-seeded proposer schedule, fixed two epochs ahead since EIP-7917.
+- [[Execution Tickets and Attester-Proposer Separation]]: drawing the next block producer at the last moment would need randomness RANDAO can't give safely.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Incentive Attacks on Ethereum Consensus]]: a 2025 proposal that uses RANDAO choice plus a staircase-style release as a liveness attack.
 - [[Address Poisoning and Lookalike Addresses]]: slow, VDF-style address derivation is one proposed way to make lookalike-address grinding expensive.

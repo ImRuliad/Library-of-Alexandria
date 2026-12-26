@@ -439,4 +439,5 @@ Two large efforts deliberately give up synchrony:
 - [[Intent-Based Interop and Solvers]] — the asynchronous path that ships today: solvers, ERC-7683, the OIF and EIL.
 - [[Fast Confirmation Rules]] — how soon an L1 block can be treated as settled, and why it doesn't remove reorg coupling.
 - [[Rollup Escape Hatches and Forced Inclusion]] — how the fallback works in today's rollups, and how long each lock takes to open.
-- Planned: [[Cross-Chain Bridge Security]], [[Execution Tickets and Attester-Proposer Separation]].
+- [[Execution Tickets and Attester-Proposer Separation]] — selling control of a future L1 slot, the kind of control cross-chain blocks need.
+- Planned: [[Cross-Chain Bridge Security]].

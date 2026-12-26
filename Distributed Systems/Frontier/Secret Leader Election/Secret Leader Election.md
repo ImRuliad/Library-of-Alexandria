@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/abs/2409.04366v2
   - https://www.usenix.org/conference/usenixsecurity25/presentation/heimbach
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -306,7 +306,7 @@ Whisk's security rests on DDH, which a quantum computer breaks ([EF Cryptography
 
 - **Ethereum mainnet: the schedule is public, by design.** [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917) (Final) stores the proposer lookahead for the current and next epoch in the beacon state, mainly so [[Based Preconfirmations and Proposer Lookahead|based-preconfirmation]] protocols can rely on it; it shipped in Fusaka on Dec 3, 2025 ([EIP-7607](https://eips.ethereum.org/EIPS/eip-7607)). A draft from Oct 2026, [EIP-8449](https://eips.ethereum.org/EIPS/eip-8449), would pass that schedule to execution clients so they can prepare for upcoming proposals. EIP-7917 notes a future SSLE could reuse the field with encrypted indices.
 - **Whisk is parked.** [EIP-7441](https://eips.ethereum.org/EIPS/eip-7441) is marked Stagnant. ethereum.org (updated Jun 24, 2026) lists SSLE and non-single SnSLE as competing proposals still "in the research phase", with no specification or timeline ([ethereum.org](https://ethereum.org/roadmap/secret-leader-election/)).
-- **The case against, from inside Ethereum.** Complexity and new assumptions; a quantum-resistant version is open; out-of-protocol (P2P-layer) DoS mitigations may be enough; with attester-proposer separation only consensus blocks would still need it ([Buterin, Oct 2024](https://vitalik.eth.limo/general/2024/10/14/futures1.html)).
+- **The case against, from inside Ethereum.** Complexity and new assumptions; a quantum-resistant version is open; out-of-protocol (P2P-layer) DoS mitigations may be enough; with [[Execution Tickets and Attester-Proposer Separation|attester-proposer separation]] only consensus blocks would still need it ([Buterin, Oct 2024](https://vitalik.eth.limo/general/2024/10/14/futures1.html)).
 - **The empirical study.** Burianová, Perešíni and Homoliak (arXiv Sep 2025; extended abstract at ETHReS 2026, CEUR published Dec 9, 2026) simulate Ethereum with Rust. Against an attacker targeting known leaders, both Whisk and Homomorphic Sortition cut missed blocks from 64% to near zero. Against a budgeted attacker who floods a set of nodes, Whisk misses 28.2% of slots versus 6.2% for today's schedule, because of its public candidate list; persistently censoring a group would take about 1,600 validators under Whisk versus about 90,000 under the status quo or HS ([arXiv](https://arxiv.org/html/2509.24955v1); [ETHReS 2026](https://ceur-ws.org/Vol-4353/paper7.pdf)). Their conclusion: SSLE is a deterrent layer, not a complete defence.
 - **Post-quantum Ethereum doesn't include it yet.** [EIP-8321](https://eips.ethereum.org/EIPS/eip-8321) (Draft, Jul 2026) replaces BLS RANDAO reveals with hash-chain reveals that open a per-validator commitment, which identifies the proposer; hiding it would need a set-membership proof ([discussion](https://ethresear.ch/t/randao-breaks-at-l-a-post-quantum-vrf-for-ethereum/24906)). [EIP-7998](https://eips.ethereum.org/EIPS/eip-7998) (Draft) would make the BLS reveal a per-slot VRF that "paves the way" for secret election, but BLS itself retires in the post-quantum plan.
 - **Elsewhere.** VRF-lottery chains (Algorand, Ouroboros Praos) keep leaders private by construction. Polkadot's Sassafras RFC is approved; the RFC leaves deployment to a separate RFC, and I couldn't confirm it is live.
@@ -380,5 +380,6 @@ Open problems:
 - [[Leaderless Consensus]] — avoiding a single leader altogether.
 - [[Validator Network Anonymity]] — hiding the leader's IP instead of its identity: the subnet deanonymization attack, Dandelion, Tor-push, mixnets, SPREAD, sentries and DVT.
 - [[Based Preconfirmations and Proposer Lookahead]] — why Ethereum's schedule got more public: based rollups, preconfirmations, EIP-7917 and EIP-8449, and how preconfs could live with SSLE.
+- [[Execution Tickets and Attester-Proposer Separation]] — if the protocol sells the valuable half of the slot to someone else, there is less reason to attack, or hide, the validator.
 - Planned: [[Threshold Cryptography for Consensus]], [[Encrypted Mempools and Threshold Decryption]].
 - [[Peer Discovery and Kademlia DHTs]]: how validators find peers, and its [[Peer Discovery and Kademlia DHTs#Eclipse Attacks and Peer Selection|eclipse attacks and peer selection]] section.

@@ -321,12 +321,14 @@ Proposer preconfirmations assume the proposer decides what goes in its block. Un
 
 ### Beyond ePBS, APS and Execution Tickets
 
-EIP-7732 is a **block auction**: the proposer still picks the builder, just in protocol. The longer research path separates who attests from who earns MEV entirely:
+EIP-7732 is a **block auction**: the proposer still picks the builder, just in protocol. The longer research path separates who attests from who earns MEV entirely. [[Execution Tickets and Attester-Proposer Separation]] covers the designs, the economics and the objections; in short:
 
 - **Attester-proposer separation (APS).** Drake's name for the general idea; the execution-tickets post says it was first presented under that name ([ethresear.ch](https://ethresear.ch/t/execution-tickets/17944)).
 - **Execution tickets.** The protocol sells one-time tickets; a lottery picks a ticket holder to propose the execution block, while a validator still proposes the beacon block with an inclusion list. The ticket price is burned. The authors call tickets "orthogonal to PBS" ([ethresear.ch](https://ethresear.ch/t/execution-tickets/17944)).
 - **Execution auctions.** Sell execution rights 32 slots ahead, which Monnot argues helps with long-lived preconfirmations ([Paragraph](https://paragraph.com/@barnab%C3%A9/gDzCJKmCp0fA7IEonJoq)).
 - **Tension with preconfs.** APS forces a choice "between a property known as *multi-slot MEV prevention* and *compatibility with preconfirmations*" ([Future-proofing](https://ethresear.ch/t/future-proofing-preconfirmations/22618)).
+
+- **The main objection.** Selling early favours whoever is strongest on average, who then resells at a markup ([[Execution Tickets and Attester-Proposer Separation#Why Selling Early Concentrates the Market|worked example]]).
 
 I found no scheduled EIP for APS or execution tickets as of December 2026; the Ethereum Foundation's 2026 priorities don't mention them ([EF, Feb 2026](https://blog.ethereum.org/2026/02/18/protocol-priorities-update-2026)). FOCIL, which EIP-7732 says it is "fully compatible" with, was due to be the next block-production change in Hegotá but was declined on December 10, 2026 (see [[Fair Ordering#Where It Is Now|Fair Ordering]]).
 
@@ -420,6 +422,7 @@ I found no scheduled EIP for APS or execution tickets as of December 2026; the E
 - [[Restaking and Shared Security]] — dedicated builder stake versus restaked collateral, and the cascade risk of reusing it.
 - [[Synchronous Composability Across Rollups]] — Buterin's sequenced-plus-based design assumes an ePBS L1 and sells the rollup's slot-end block into the builder market.
 - [[Bundler and Paymaster Markets]] — ERC-4337 bundlers as small builders, bundle frontrunning, and the bundler-as-builder argument.
+- [[Execution Tickets and Attester-Proposer Separation]] — the step beyond ePBS: the protocol, not the validator, sells the right to build.
 - [[Blockspace Auctions and Builder Markets]] — how the block auction runs, why one builder wins half of it, and what the new sealed channel does to relays.
 - [[Private Order Flow and Protected Transactions]] — the private and exclusive flow builders compete on, and why it concentrates the market ePBS leaves in place.
 - [[TEE-Attested Block Building]] — the hardware route to a trustworthy builder, and why BuilderNet's nodes left it in 2026.

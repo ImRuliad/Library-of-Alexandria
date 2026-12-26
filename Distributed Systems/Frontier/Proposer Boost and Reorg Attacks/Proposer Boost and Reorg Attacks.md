@@ -382,6 +382,7 @@ The 2024 and 2025 figures disagree by about 3x; they count different things (reo
 - [[Enshrined Proposer-Builder Separation]] — Gloas, the 3 s deadline, PTC votes and payload reorgs.
 - [[Based Preconfirmations and Proposer Lookahead]] — promises made at the head, and the deterministic lookahead.
 - [[Fair Ordering]] — MEV, the money behind timing games.
+- [[Execution Tickets and Attester-Proposer Separation]] — taking the reason to publish late away from validators altogether.
 - [[Blockspace Auctions and Builder Markets]] — the builder auction whose late, rising bids make waiting pay.
 - [[Gossipsub and Its Successors]] — the propagation delays every attack exploits.
 - [[Secret Leader Election]] and [[Validator Network Anonymity]] — keeping proposers from being targeted at their slot.

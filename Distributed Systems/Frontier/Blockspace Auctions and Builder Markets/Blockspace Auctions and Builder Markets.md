@@ -430,7 +430,7 @@ The twist is that a proposer who could *promise* never to leak would earn at lea
 - **Will relays stay neutral?** A company with a builder and a relay sees rivals' bids. Neuder calls that integration "probably the inevitable endgame" ([ePBS, distilled](https://ethresear.ch/t/epbs-distilled/25800)). Ultra Sound says it is seriously considering its own builder.
 - **Trusted or collateral-backed payments?** Collateral removes trust and caps the bid. In Ultra Sound's example, a block worth 300 ETH with a runner-up limited to 100 ETH leaves the winner about 200. Requiring trustless bids can therefore favour the richest builder.
 - **Is one format right for every block?** Quiet blocks and crash blocks are different markets. Most of the theory assumes equal bidders and one round; real builders are unequal and meet 7,200 times a day, so reputation and tacit collusion matter and are barely modelled.
-- **Selling execution rights ahead of time** would replace this auction with a different one, in which speed matters less and forecasting more ([[Execution Tickets and Attester-Proposer Separation]]).
+- **Selling execution rights ahead of time** would replace this auction with a different one, in which speed matters less and forecasting more. The main objection is concentration: in one model, a builder with a modest edge wins every early sale ([[Execution Tickets and Attester-Proposer Separation]]).
 
 ## ***Resources***
 
@@ -485,4 +485,5 @@ The twist is that a proposer who could *promise* never to leak would earn at lea
 - [[Optimistic Oracles and Challenge Windows]] — accept first, punish later, in another setting.
 - [[Bundler and Paymaster Markets]] — a smaller market feeding this one.
 - [[Proof-of-Stake Consensus]] — slots and proposers.
-- Planned: [[Execution Tickets and Attester-Proposer Separation]], [[Application-Controlled Ordering]], [[Encrypted Mempools and Threshold Decryption]].
+- [[Execution Tickets and Attester-Proposer Separation]] — selling the right to build before anyone knows what the block is worth.
+- Planned: [[Application-Controlled Ordering]], [[Encrypted Mempools and Threshold Decryption]].
