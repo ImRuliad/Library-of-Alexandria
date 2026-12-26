@@ -7,7 +7,7 @@ tags:
   - bit-vectors
   - sat
   - decision-procedures
-status: draft
+status: complete
 sources:
   - https://bitwuzla.github.io/data/NiemetzP-CAV23.pdf
   - https://yoni206.github.io/cav24.pdf
@@ -461,7 +461,7 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 
 **Constants are fine.** Most multiplications in compiler output are by a constant, and those are far cheaper: 32-bit `x * 0xAB` takes 988 gates in the textbook circuit instead of 4,837. That covers strength reduction and division by constants, such as $\lfloor x/3 \rfloor = (171x) \gg 9$ for 8-bit $x$ computed in 16 bits (checked for all 256 values).
 
-**A width as a variable.** Checking a rule at every combination of widths multiplies the work. In an April 2026 LLVM talk, Bhat, Stefanesco, Rennie, Regehr and Grosser encoded the width itself as a bit-vector and masked every operand to it. One example with zero- and sign-extension took about 18.5 hours over 262,144 width combinations with Alive and about 1 second as a single Bitwuzla call ([slides](https://www.llvm.org/devmtg/2026-04/slides/technical_talk/technical_talk_bhat.pdf)).
+**A width as a variable.** Checking a rule at every combination of widths multiplies the work. In an April 2026 LLVM talk, Bhat, Stefanesco, Rennie, Regehr and Grosser encoded the width itself as a bit-vector and masked every operand to it. One rule about zero- and sign-extension needs about 18.5 hours with Alive, which has to try 262,144 width combinations. With widths as variables such a family is a single Bitwuzla call; the slides show one second for their simplest rule ([slides](https://www.llvm.org/devmtg/2026-04/slides/technical_talk/technical_talk_bhat.pdf)).
 
 ---
 
