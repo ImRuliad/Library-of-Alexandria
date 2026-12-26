@@ -13,7 +13,7 @@ aliases:
   - Grouped BVH
   - Layered Cloth BVH
   - BVTT Front Tracking
-status: draft
+status: complete
 sources:
   - https://github.com/LuckyIYI/fast-collision-detection
   - https://github.com/LuckyIYI/fast-collision-detection/pull/94
