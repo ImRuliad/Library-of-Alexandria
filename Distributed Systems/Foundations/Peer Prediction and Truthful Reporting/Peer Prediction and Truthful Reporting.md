@@ -35,6 +35,7 @@ sources:
   - https://arxiv.org/pdf/2409.07277
   - https://arxiv.org/html/2601.20299v1
   - https://arxiv.org/pdf/2608.25267
+  - https://arxiv.org/abs/2609.20789
   - https://pith.science/paper/2609.20789
   - https://arxiv.org/pdf/2610.35888
   - https://arxiv.org/pdf/2611.08366
@@ -430,7 +431,7 @@ flowchart TD
 - **Agent swarms: the limits, measured.** Witt and Klinger (December 2026) pay language-model agents by excess agreement. When all six agents rotate their answer labels, group accuracy falls from 80.8% to 1.4% and the peer score doesn't move at all. In a short live test the payment rule made no clear difference to accuracy ([arXiv 2612.14735](https://arxiv.org/html/2612.14735v1)).
 - **Auditing for cheap signals.** *Speakeasy* (Yu and Zhang, NeurIPS 2026) adds an audit to any peer-prediction rule. Its abstract says that several classic rules stop being truthful once raters can ask a language model, and that the audit restores them on a set of ICLR reviews ([abstract](https://neurips.cc/virtual/2026/poster/155068)). I could read only the abstract, because arXiv's fetch limit was reached.
 - **Rankings.** Chen, Feng, Schoenebeck and Yu show that paying for pairwise agreement between *rankings* is truthful for a broad family of models, even for raters who dislike risk ([arXiv 2611.08366](https://arxiv.org/pdf/2611.08366), November 2026).
-- **One rater, many copies.** A September 2026 preprint by Zachary Robertson replaces peers with repeated runs of the same worker. It needs the runs to be independent draws ([summary](https://pith.science/paper/2609.20789); I read a third-party summary and not the paper).
+- **One rater, many copies.** A September 2026 preprint by Zachary Robertson replaces peers with repeated runs of the same worker. It needs the runs to be independent draws ([arXiv 2609.20789](https://arxiv.org/abs/2609.20789); I read the abstract and a [third-party summary](https://pith.science/paper/2609.20789)).
 - **In networks.** I found research designs and no large live oracle that pays by peer prediction. A search can miss one.
 
 ## ***Trade-offs & Open Problems***
