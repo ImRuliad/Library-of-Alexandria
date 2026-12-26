@@ -33,7 +33,7 @@ sources:
   - https://pypi.org/project/oxidd
   - https://arxiv.org/pdf/1107.0020
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -447,3 +447,4 @@ Open problems:
 - [[Pseudo-Boolean Proof Logging]]: BDDs as the bridge that turns pseudo-Boolean proofs into clausal ones.
 - [[Dataflow Analysis]]: fixed points over lattices, the same iteration pattern as BDD reachability.
 - [[Proof Complexity for Solver Builders]]: BDD operations as extended-resolution proofs, which can count when the order is right.
+- [[XOR and Algebraic Reasoning in Solvers]]: parity as linear equations, and these diagrams as a way to justify each step in a proof.

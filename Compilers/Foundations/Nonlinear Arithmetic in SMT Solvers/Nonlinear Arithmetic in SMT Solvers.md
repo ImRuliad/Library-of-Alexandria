@@ -46,7 +46,7 @@ sources:
   - https://cs.stanford.edu/~niemetz/publications/2022/ZoharIMNNPRBT-VMCAI22.pdf
   - https://arxiv.org/pdf/1705.04302
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -392,7 +392,7 @@ The row on SAT cores is my reading of the designs; the authors describe their me
 
 *Two inexpensive helpers. Gröbner bases handle equations by rewriting; intervals handle ranges by plain arithmetic. Neither is complete, and both are often enough.*
 
-**Gröbner bases** treat each equation as a rewrite rule and add missing rules until every polynomial has one normal form. This is completion, as in [[Superposition and Saturation Theorem Proving]], for polynomials. If $1 = 0$ falls out, the equations are contradictory.
+**Gröbner bases** treat each equation as a rewrite rule and add missing rules until every polynomial has one normal form. This is completion, as in [[Superposition and Saturation Theorem Proving]], for polynomials. (With 0/1 variables it checks circuits: [[XOR and Algebraic Reasoning in Solvers]].) If $1 = 0$ falls out, the equations are contradictory.
 
 They shine where the reasoning is pure algebra. From $x - y = m \cdot k$ (so $m$ divides $x - y$) conclude $xz - yz = m \cdot (kz)$: multiply the hypothesis by $z$ and nothing else is needed. The same works modulo $2^8$. Lean's `grind` proves `(x + 16) * (x - 16) = x ^ 2` for `UInt8`, because it knows $16 \cdot 16 = 256$ is zero there ([Lean reference](https://lean-lang.org/doc/reference/latest/The--grind--tactic/Algebraic-Solver-_LPAR_Commutative-Rings___-Fields_RPAR_)). The limits: Gröbner bases know nothing about $<$, and they can blow up, so Z3 only runs a "best effort" version with a bounded number of steps ([CAV 2024](https://link.springer.com/chapter/10.1007/978-3-031-65627-9_2)).
 
@@ -635,3 +635,4 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 - [[Pseudo-Boolean Proof Logging]]: another arithmetic proof system, over 0/1 variables.
 - [[Floating-Point Decision Procedures]]: what changes when every operation also rounds.
 - [[Proof Complexity for Solver Builders]]: what is known about proofs of product identities at bit level.
+- [[XOR and Algebraic Reasoning in Solvers]]: the same polynomial methods where every variable is 0 or 1.

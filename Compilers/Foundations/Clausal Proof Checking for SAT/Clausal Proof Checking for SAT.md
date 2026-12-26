@@ -345,6 +345,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 | LRAT | numbered RUP/RAT additions, deletions | yes, required | DRAT-trim `-L`, FRAT elaborator, CaDiCaL natively | cake_lpr, acl2-lrat, coq-lrat, lrat-trim, Lean `bv_decide` |
 | GRAT | elaborated RUP/RAT | yes | gratgen | gratchk |
 | FRAT | numbered additions, deletions, final clauses | optional | modified CaDiCaL and others | elaborator to LRAT |
+| XLRUP | LRAT-style RUP steps plus XOR additions, from [[XOR and Algebraic Reasoning in Solvers#Writing It Down as a Proof\|XOR-aware solvers]] | yes | CryptoMiniSat | cake_xlrup |
 | LPR | LRAT plus PR witnesses | yes | dpr-trim | cake_lpr |
 | LSR | LPR plus substitution witnesses | yes | dsr-trim | verified Lean checker, lsr-check |
 | VeriPB | pseudo-Boolean cutting planes, redundance, dominance | elaborated to kernel format | PB-logging solvers | VeriPB then CakePB |
@@ -442,3 +443,4 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - [[Hammers and Premise Selection]]: proof assistants calling external provers and reconstructing their proofs.
 - [[Proof Complexity for Solver Builders]]: where RAT, PR and SR sit among proof systems, and how much shorter proofs with new variables get.
 - [[Symmetry Breaking in SAT]]: what SR proofs are mostly used for, and how the short clauses they justify are chosen.
+- [[XOR and Algebraic Reasoning in Solvers]]: the solvers that write XOR steps, and what the detour through clauses costs.

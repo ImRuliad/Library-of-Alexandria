@@ -457,3 +457,4 @@ Open problems:
 - [[MaxSAT Algorithms]]: the other SAT-based optimization loop, minimizing a weighted cost by tightening bounds until UNSAT.
 - [[Pseudo-Boolean Proof Logging]]: a proof format that can certify symmetry breaking and "nothing smaller exists" claims together.
 - [[Symmetry Breaking in SAT]]: the general theory behind the six rules above, and tools that find such symmetries by themselves.
+- [[XOR and Algebraic Reasoning in Solvers]]: why XOR-heavy circuits are hard for the solver underneath.

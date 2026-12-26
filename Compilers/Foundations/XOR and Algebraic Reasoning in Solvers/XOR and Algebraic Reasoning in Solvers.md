@@ -453,7 +453,7 @@ So for a rewrite of this kind, a complete check costs about as much as one unit 
 | Solver | XOR reasoning |
 |---|---|
 | **CryptoMiniSat 5.20.0** (December 25) | Gauss-Jordan in the search. A busy year: rebuilt search core and native XOR local search (5.15, September), cheaper matrices (5.17, October). 5.20 fixes a matrix left half-updated after an XOR conflict ([releases](https://github.com/msoos/cryptominisat/releases)) |
-| **CaDiCaL 3.0, Kissat** | No Gauss-Jordan that I found. They detect small XOR *gates* to find [equal signals](https://cca.informatik.uni-freiburg.de/papers/BiereFazekasFleuryFroleyks-SAT24.pdf), up to 4 inputs in the Kissat paper |
+| **[CaDiCaL 3.0](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf), Kissat** | No Gauss-Jordan that I found. They detect small XOR *gates* to find [equal signals](https://cca.informatik.uni-freiburg.de/papers/BiereFazekasFleuryFroleyks-SAT24.pdf), up to 4 inputs in the Kissat paper |
 | **CaDiCaL-FX, CaDiCaL-PP** (research versions) | Name XORs with new variables, also from learned clauses. On one Tseitin family CaDiCaL solved 0, FX 5, PP 18 ([Bryant et al.](https://www.cs.cmu.edu/~bryant/pubdir/sat26.pdf)) |
 | **Xorcle 0.1, Xorricane** | Learn clauses of XORs. In Xorcle, restarts, clause deletion and simplification aren't fully built yet |
 

@@ -46,7 +46,7 @@ sources:
   - https://arxiv.org/pdf/1811.01510
   - https://en.wikipedia.org/wiki/Fourier%E2%80%93Motzkin_elimination
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -632,3 +632,4 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 - [[Translation Validation]]: the bit-vector side of the same questions.
 - [[Floating-Point Decision Procedures]]: interval solvers for floats that call exact simplex to find joint conflicts.
 - [[Proof Complexity for Solver Builders]]: why a counting argument stays short in arithmetic and explodes in clauses.
+- [[XOR and Algebraic Reasoning in Solvers]]: the same tableau idea over 0 and 1, where addition is XOR.

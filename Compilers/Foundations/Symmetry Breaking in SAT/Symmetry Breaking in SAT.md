@@ -354,7 +354,7 @@ After that, unit propagation finishes: hole 1 is taken, so pigeon 2 must be in h
 - **Clausal fixing:** if all literals of a clause lie in one orbit, one of them must be true, and it may as well be this one. Fix it.
 - **Negation fixing:** if some symmetry sends $x$ to $\neg x$, fix $x$ to true.
 
-The second one is fatal to parity formulas. Take the smallest [[Proof Complexity for Solver Builders#Three Test Formulas|Tseitin formula]], three variables that all have to differ from each other. Flipping all three changes nothing, so set $x$ to true. Then $y$ is false, $z$ is false, and $y$ and $z$ don't differ. For larger graphs, flipping the variables along any closed loop is a symmetry:
+The second one is fatal to parity formulas. Take the smallest [[Proof Complexity for Solver Builders#Three Test Formulas|Tseitin formula]], three variables that all have to differ from each other. Flipping all three changes nothing, so set $x$ to true. Then $y$ is false, $z$ is false, and $y$ and $z$ don't differ. (Solving the [[XOR and Algebraic Reasoning in Solvers|equations]] directly is the other way.) For larger graphs, flipping the variables along any closed loop is a symmetry:
 
 | Nodes | Variables | Conflicts, plain (3 graphs) | Units needed | Conflicts after |
 |---|---|---|---|---|
@@ -600,3 +600,4 @@ The middle rows look to me like orbitopal fixing under other names. "First-use o
 - [[SMT Quantifier Instantiation and Triggers]] and [[Linear Arithmetic in SMT Solvers]]: the theories around the Boolean core.
 - [[Symmetry Reduction]] (planned): the same idea for states of a model checker.
 - [[Partial Order Reduction]]: skipping reorderings instead of renamings.
+- [[XOR and Algebraic Reasoning in Solvers]]: the direct way to handle parity, by solving the equations.

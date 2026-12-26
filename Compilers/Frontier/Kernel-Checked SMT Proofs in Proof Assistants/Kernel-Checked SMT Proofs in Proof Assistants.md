@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2512.20486v1
   - https://www.cl.cam.ac.uk/research/hvg/Isabelle/dist/Isabelle2026/doc/NEWS.html
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -474,3 +474,4 @@ Open problems:
 - [[Formal Methods in Practice]]: industrial use of proof assistants and solvers.
 - [[Floating-Point Decision Procedures]]: the theory cvc5 has no full proofs for yet.
 - [[Proof Complexity for Solver Builders]]: why some proofs are too long to replay, whatever the checker.
+- [[XOR and Algebraic Reasoning in Solvers]]: a multiplier theorem in Lean put together from a SAT proof and an algebraic one.

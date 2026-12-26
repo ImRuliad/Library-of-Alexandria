@@ -403,7 +403,7 @@ $$
 2c + s = 2ab + (a + b - 2ab) = a + b
 $$
 
-*In words: the messy product terms of the carry and the sum cancel exactly.* A whole multiplier is a grid of such adders. Start from "output word minus product of input words", substitute gate by gate from outputs to inputs, and the circuit is correct exactly when nothing is left ([Ritirc, Biere, Kauers, FMCAD 2017](https://cs.utexas.edu/~hunt/FMCAD/FMCAD17/preprints/s1p3.pdf)). This is a Gröbner basis computation in which the basis comes for free.
+*In words: the messy product terms of the carry and the sum cancel exactly.* A whole multiplier is a grid of such adders. Start from "output word minus product of input words", substitute gate by gate from outputs to inputs, and the circuit is correct exactly when nothing is left ([Ritirc, Biere, Kauers, FMCAD 2017](https://cs.utexas.edu/~hunt/FMCAD/FMCAD17/preprints/s1p3.pdf)). This is a Gröbner basis computation in which the basis comes for free. How large the polynomial gets on the way depends on the adder in the last stage: [[XOR and Algebraic Reasoning in Solvers#Rewriting a Multiplier to Zero|measured here]].
 
 It scales far beyond SAT: the AMulet2 tool verified all 384 architectures of a 64-bit benchmark set within 300 seconds each, and was tested on simple multipliers of up to 2,048 bits. The catch is the fast adder in the last stage of real multipliers. Its chains of OR gates turn into polynomials with exponentially many terms. AMulet2 cuts that adder out, puts a simple one in, and lets a SAT solver prove the two adders equal, which SAT does well ([Kaufmann and Biere](https://cca.informatik.uni-freiburg.de/papers/KaufmannBiere-STTT23.pdf)).
 
@@ -585,3 +585,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Floating-Point Decision Procedures]]: floats turned into bit-vector formulas, with a wide product inside every multiplication.
 - [[Proof Complexity for Solver Builders]]: why regrouping a product should happen before bit-blasting.
 - [[Symmetry Breaking in SAT]]: the preprocessing that helps when a query has many interchangeable parts, which arithmetic identities mostly don't.
+- [[XOR and Algebraic Reasoning in Solvers]]: algebra on circuits in more depth: term counts, guess and prove, and proofs in Lean.

@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2512.20823v1
   - https://arxiv.org/html/2505.20302v3
 created: 2026-12-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -514,3 +514,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[Don't-Cares and Boolean Relations]]: the same miter, simulation and SAT machinery used to find care sets instead of to prove equivalence.
 - [[SAT-Based Design Debugging]]: finding which gates or statements explain a counterexample, once a true NEQ is confirmed.
 - [[Proof Complexity for Solver Builders]]: which circuit identities have short proofs, and why finding matching nodes matters.
+- [[XOR and Algebraic Reasoning in Solvers]]: how multipliers are checked with polynomials when SAT sweeping finds no matching nodes.

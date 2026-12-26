@@ -44,7 +44,7 @@ sources:
   - https://arxiv.org/html/2511.00592v1
   - https://arxiv.org/abs/2512.15766
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -503,3 +503,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[Irreducible Control Flow]] — Multi-entry cycles that loop passes skip, and how compilers rewrite them into natural loops.
 - [[Concurrency Memory Models]] — Why LICM may not introduce a store on a path that never stored: another thread could see it.
 - [[Loop Invariants and Hoare Logic]] — The other meaning of "loop invariant": a predicate true at the loop head, used in proofs.
+- [[XOR and Algebraic Reasoning in Solvers]] — How GCC and LLVM recognize a bit-by-bit CRC loop and prove the replacement right.

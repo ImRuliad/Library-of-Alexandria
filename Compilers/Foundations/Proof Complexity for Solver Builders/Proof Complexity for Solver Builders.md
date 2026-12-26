@@ -283,7 +283,7 @@ Measured for this note:
 | 50 | 75 | 13,153 | 49 |
 | 60 | 90 | 52,800 | 59 |
 
-*A formula with 90 variables already costs tens of thousands of conflicts. Whoever sees the equations needs one addition per node.* Solvers with XOR support, such as CryptoMiniSat, exist for this reason.
+*A formula with 90 variables already costs tens of thousands of conflicts. Whoever sees the equations needs one addition per node.* Solvers with XOR support, such as CryptoMiniSat, exist for this reason; see [[XOR and Algebraic Reasoning in Solvers]].
 
 ### Why Short Proofs Are Narrow
 
@@ -415,7 +415,7 @@ This table is my own summary of the sections above and the linked notes.
 |---|---|---|---|
 | Counting, "at most k" | Exponential | State it as inequalities, not clauses; pseudo-Boolean solver or linear arithmetic | [[Pseudo-Boolean Proof Logging]] |
 | "All of these look alike" | Often exponential | Symmetry breaking before solving | [[Symmetry Breaking in SAT]] |
-| Parity, checksums, ciphers | Exponential | Gaussian elimination, or a solver that detects XORs | [[CDCL SAT Solving]] |
+| Parity, checksums, ciphers | Exponential | Gaussian elimination, or a solver that detects XORs | [[XOR and Algebraic Reasoning in Solvers]] |
 | "Both circuits compute the same intermediate values" | Short, if it finds them | Merge equal nodes bottom-up | [[Logic Equivalence Checking]] |
 | Regrouping products | Exponential | Normalize at word level first | [[Bit-Vector Solving and Bit-Blasting]] |
 | Induction over time or size | Grows with the bound | Find an invariant instead of unrolling | [[Symbolic Model Checking]] |
@@ -534,3 +534,4 @@ The pattern is the same in all three rows: large gains on formulas made to be ha
 - [[Superposition and Saturation Theorem Proving]]: resolution lifted to first-order logic.
 - [[Proof Stability in Auto-Active Verifiers]]: the search gap as a daily nuisance.
 - [[Symmetry Breaking in SAT]]: the usual cure for pigeonhole-like formulas, and for parity on graphs.
+- [[XOR and Algebraic Reasoning in Solvers]]: the solvers behind the Res(⊕) and polynomial calculus rungs: Gauss-Jordan, XOR clauses, multipliers as polynomials.

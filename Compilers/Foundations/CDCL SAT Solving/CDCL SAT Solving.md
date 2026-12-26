@@ -494,7 +494,7 @@ They add a useful distinction. Learning and watched literals helped consistently
 
 **The proven limit.** Plain CDCL builds resolution proofs, so it is never faster than the shortest one. Haken showed in 1985 that "$n+1$ pigeons don't fit into $n$ holes" has only exponentially long resolution proofs (as described by [Mikša and Nordström](https://www.csc.kth.se/~miksa/papers/LongProofs_SAT.pdf)). The small solver shows it: 5,109 conflicts for 7 holes, 24,766 for 8, 147,695 for 9. A person proves it by counting. CDCL can't count. [[Proof Complexity for Solver Builders]] puts this limit next to those of other solver families.
 
-**What gets around it.** New variables (BVA, [[Clausal Proof Checking for SAT|extended resolution]]), [[Pseudo-Boolean Proof Logging|counting arguments]], or [[Symmetry Breaking in SAT|symmetry breaking]], which says "assume pigeon 1 sits in hole 1, since all holes look alike".
+**What gets around it.** New variables (BVA, [[Clausal Proof Checking for SAT|extended resolution]]), [[Pseudo-Boolean Proof Logging|counting arguments]], [[XOR and Algebraic Reasoning in Solvers|linear algebra]] for parity, or [[Symmetry Breaking in SAT|symmetry breaking]], which says "assume pigeon 1 sits in hole 1, since all holes look alike".
 
 **The other direction.** With enough restarts, and ideal guesses, CDCL can find any resolution proof with only polynomial overhead (Pipatsrisawat and Darwiche). Even with random guesses it finds the proofs in which all clauses stay short: with clauses of at most $k$ literals, about $n^{2k+2}$ conflicts are enough ([Atserias, Fichte, Thurley](https://arxiv.org/pdf/1401.3868)). *In words: if short lemmas are enough, CDCL gets there. It is one explanation for why keeping short clauses works.* Backtracking without learning is exponentially weaker. A 2026 result shows this for a concrete, fully deterministic setup with VSIDS, not only for ideal guessing ([arXiv 2603.16156](https://arxiv.org/pdf/2603.16156v1)).
 
@@ -614,3 +614,4 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 - [[Floating-Point Decision Procedures]]: the same learning loop, run on intervals of floats.
 - [[Proof Complexity for Solver Builders]]: which formulas no tuning can fix, and which language would.
 - [[Symmetry Breaking in SAT]]: the preprocessing step that won the 2026 competition, and why it mostly helps on *unsat*.
+- [[XOR and Algebraic Reasoning in Solvers]]: what to add to this loop when a formula is full of parity.
