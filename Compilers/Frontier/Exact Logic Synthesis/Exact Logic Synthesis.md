@@ -31,7 +31,7 @@ sources:
   - https://www.cda.cit.tum.de/files/eda/2026_date_exact_synthesis_with_optimal_switching_activity.pdf
   - https://www.arxiv.org/pdf/2408.09858
 created: 2026-12-18
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -248,7 +248,7 @@ None wins everywhere. On the 222 4-input classes, the best SSV setting was 30% f
 
 ### Symmetry Breaking
 
-Many chains are the same circuit with steps renumbered or operands swapped, and the solver would otherwise refute each copy separately. Six standard rules prune them ([TCAD 2020](https://infoscience.epfl.ch/record/271569/files/WH-IEEE-SAT-Based.pdf)):
+Many chains are the same circuit with steps renumbered or operands swapped, and the solver would otherwise refute each copy separately (see [[Symmetry Breaking in SAT]] for the general method). Six standard rules prune them ([TCAD 2020](https://infoscience.epfl.ch/record/271569/files/WH-IEEE-SAT-Based.pdf)):
 
 | Rule | Says |
 |---|---|
@@ -456,3 +456,4 @@ Open problems:
 - [[Instruction Selection]]: covering with precomputed patterns, the software version of library-based rewriting.
 - [[MaxSAT Algorithms]]: the other SAT-based optimization loop, minimizing a weighted cost by tightening bounds until UNSAT.
 - [[Pseudo-Boolean Proof Logging]]: a proof format that can certify symmetry breaking and "nothing smaller exists" claims together.
+- [[Symmetry Breaking in SAT]]: the general theory behind the six rules above, and tools that find such symmetries by themselves.

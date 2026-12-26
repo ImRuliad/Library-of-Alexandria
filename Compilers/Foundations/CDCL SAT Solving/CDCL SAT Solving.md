@@ -47,7 +47,7 @@ sources:
   - https://clang.llvm.org/doxygen/WatchedLiteralsSolver_8cpp_source.html
   - https://dart.googlesource.com/pub.git/+/764500b8/doc/solver.md
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -494,7 +494,7 @@ They add a useful distinction. Learning and watched literals helped consistently
 
 **The proven limit.** Plain CDCL builds resolution proofs, so it is never faster than the shortest one. Haken showed in 1985 that "$n+1$ pigeons don't fit into $n$ holes" has only exponentially long resolution proofs (as described by [Mikša and Nordström](https://www.csc.kth.se/~miksa/papers/LongProofs_SAT.pdf)). The small solver shows it: 5,109 conflicts for 7 holes, 24,766 for 8, 147,695 for 9. A person proves it by counting. CDCL can't count. [[Proof Complexity for Solver Builders]] puts this limit next to those of other solver families.
 
-**What gets around it.** New variables (BVA, [[Clausal Proof Checking for SAT|extended resolution]]), [[Pseudo-Boolean Proof Logging|counting arguments]], or symmetry breaking, which says "assume pigeon 1 sits in hole 1, since all holes look alike".
+**What gets around it.** New variables (BVA, [[Clausal Proof Checking for SAT|extended resolution]]), [[Pseudo-Boolean Proof Logging|counting arguments]], or [[Symmetry Breaking in SAT|symmetry breaking]], which says "assume pigeon 1 sits in hole 1, since all holes look alike".
 
 **The other direction.** With enough restarts, and ideal guesses, CDCL can find any resolution proof with only polynomial overhead (Pipatsrisawat and Darwiche). Even with random guesses it finds the proofs in which all clauses stay short: with clauses of at most $k$ literals, about $n^{2k+2}$ conflicts are enough ([Atserias, Fichte, Thurley](https://arxiv.org/pdf/1401.3868)). *In words: if short lemmas are enough, CDCL gets there. It is one explanation for why keeping short clauses works.* Backtracking without learning is exponentially weaker. A 2026 result shows this for a concrete, fully deterministic setup with VSIDS, not only for ideal guessing ([arXiv 2603.16156](https://arxiv.org/pdf/2603.16156v1)).
 
@@ -526,7 +526,7 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 | 2 | Kissat-MAB-HyPre | 255 | Kissat picking between heuristics at run time (MAB: multi-armed bandit) |
 | 3 | EDA-Kissat-v2 | 240 | Keeps clauses by recent use and length; classifiers pick the settings |
 
-- **Symmetry was the difference.** On unsatisfiable problems the winner solved 149, the next one 121. Its preprocessor finds symmetries, adds only one- and two-literal clauses, simplifies, and repeats. It also writes proofs in the SR format covered in [[Clausal Proof Checking for SAT]]. All results depend on that year's selection of problems, so read this as "this set had symmetric problems", not "symmetry matters most".
+- **[[Symmetry Breaking in SAT|Symmetry]] was the difference.** On unsatisfiable problems the winner solved 149, the next one 121. Its preprocessor finds symmetries, adds only one- and two-literal clauses, simplifies, and repeats. It also writes proofs in the SR format covered in [[Clausal Proof Checking for SAT]]. All results depend on that year's selection of problems, so read this as "this set had symmetric problems", not "symmetry matters most".
 - **CaDiCaL 3.0** took over Kissat's recent passes: congruence closure, equivalence sweeping and BVA. On the 400 problems of 2025 it solved 326, against 307 for version 2.0 and 334 for the 2024 Kissat. When the proof has to be checked as well it leads: 166 certified *unsat* answers against 146, because its proofs need no expensive conversion ([SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf)). Version 3.1.1 came out on [December 16](https://zenodo.org/records/25298565).
 - **LBD is losing its place.** The Kissat version sent to the 2026 competition uses clause size "as main metric", where "before it was LBD" ([proceedings](https://repositum.tuwien.at/bitstream/20.500.12708/232006/2/Fazekas-2026-Proceedings%20of%20SAT%20Competition%202026%20%20Solver%20and%20Benchmark%20De...-vor.pdf)). Independently, Cai and colleagues found that on multiplier circuits LBD "has nearly degraded into a simple clause length measure". They replaced it by counting recent uses and then sorting by length. Kissat went from 56 to 60 of 60 circuit problems and about 40% less penalized time, and from 297 to 301 on the 2022 competition set ([2026](https://arxiv.org/pdf/2602.20829)).
 - **Tuning by language models.** AE-Kissat-MAB, with heuristics evolved by a language model, won the main track in 2025 with 327 of 400 ([IJCAI 2026](https://ijcai.org/proceedings/2026/257), [2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)). In 2026 such solvers got categories of their own. One of them, Lymphosat, solved the most satisfiable problems (146) with over 100 generated solvers for specific problem families. The organizers ask openly whether that measures generalization or recognition. NVIDIA's SATLUTION reports 347 problems on the 2025 set against 334 for that year's winner. Those are the authors' own runs, not a competition result ([arXiv](https://arxiv.org/pdf/2509.07367v1)).
@@ -547,7 +547,7 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 | Restart often | *unsat*, escaping bad early guesses | *sat*, where a good assignment gets disturbed |
 | More inprocessing | Smaller formula, recovered structure | Time on easy queries, harder incremental use and proofs |
 | New variables (BVA) | Shorter proofs, sometimes exponentially | Side conditions when solving incrementally |
-| Symmetry breaking | Counting-type problems | Useless without symmetry, needs stronger proof formats |
+| [[Symmetry Breaking in SAT\|Symmetry breaking]] | Counting-type problems, mostly *unsat* ones | Useless without symmetry, can slow down *sat*, needs stronger proof formats |
 | One persistent solver with assumptions | Reuses learned clauses | State builds up, order of calls changes the time |
 
 - **Small queries are a different problem.** Competitions reward solving one more hard instance in 5,000 seconds. A compiler or verifier sends thousands of queries that take milliseconds, where start-up cost and incremental reuse count. The incremental tests in the [CaDiCaL 2.0 paper](https://cca.informatik.uni-freiburg.de/papers/BiereFallerFazekasFleuryFroleyksPollitt-CAV24.pdf) show much smaller gains between versions: 133 to 140 of 300.
@@ -613,3 +613,4 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 - [[Proof Stability in Auto-Active Verifiers]]: living with unpredictable solving times.
 - [[Floating-Point Decision Procedures]]: the same learning loop, run on intervals of floats.
 - [[Proof Complexity for Solver Builders]]: which formulas no tuning can fix, and which language would.
+- [[Symmetry Breaking in SAT]]: the preprocessing step that won the 2026 competition, and why it mostly helps on *unsat*.

@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/pdf/2609.19583
   - https://arxiv.org/pdf/2605.15163
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -584,3 +584,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Proof Stability in Auto-Active Verifiers]]: what slow queries do to a verified project.
 - [[Floating-Point Decision Procedures]]: floats turned into bit-vector formulas, with a wide product inside every multiplication.
 - [[Proof Complexity for Solver Builders]]: why regrouping a product should happen before bit-blasting.
+- [[Symmetry Breaking in SAT]]: the preprocessing that helps when a query has many interchangeable parts, which arithmetic identities mostly don't.

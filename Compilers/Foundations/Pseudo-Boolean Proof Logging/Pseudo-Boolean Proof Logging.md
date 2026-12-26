@@ -37,7 +37,7 @@ sources:
   - https://www.cril.univ-artois.fr/PB26/details.html
   - https://theses.gla.ac.uk/86049/
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -180,7 +180,7 @@ timeline
 
 **Then parity (2021).** Gocht and Nordström added substitution redundancy, making the system a strict generalization of DRAT, and used it for Gaussian elimination. On 39 SAT competition instances, average checking time was 1.71 s against 3,291 s with DRAT ([AAAI 2021](https://www.csc.kth.se/~jakobn/research/CertifyingParityReasoning_AAAI.pdf)).
 
-**Then symmetry (2022 to 2023).** Symmetry breaking had been the best-known hole in certified SAT solving. The dominance rule closed it, and BreakID-kissat, by Bogaerts, Nordström, Oertel and Yıldırımoğlu, won a special prize at the 2023 SAT Competition, the year VeriPB/CakePB was one of three verified checkers entrants could choose ([SAT Competition 2023 slides](https://satcompetition.github.io/2023/downloads/satcomp23slides.pdf)).
+**Then symmetry (2022 to 2023).** [[Symmetry Breaking in SAT|Symmetry breaking]] had been the best-known hole in certified SAT solving. The dominance rule closed it, and BreakID-kissat, by Bogaerts, Nordström, Oertel and Yıldırımoğlu, won a special prize at the 2023 SAT Competition, the year VeriPB/CakePB was one of three verified checkers entrants could choose ([SAT Competition 2023 slides](https://satcompetition.github.io/2023/downloads/satcomp23slides.pdf)).
 
 **Then trust in the checker itself (2024 on).** CakePB gave the format a verified back end, and later work widened the set of solvers and cut the cost, as the next sections describe.
 
@@ -481,3 +481,4 @@ These come from different papers, machines and time limits, so read down the "wh
 - [[Binary Decision Diagrams]]: the route used to translate these proofs into clauses.
 - [[Translation Validation]]: the same check-the-answer-not-the-tool pattern for compilers.
 - [[Proof Complexity for Solver Builders]]: cutting planes compared with its neighbors, and why solvers lose that strength on plain clauses.
+- [[Symmetry Breaking in SAT]]: where the lex-leader constraints come from that dominance certifies.

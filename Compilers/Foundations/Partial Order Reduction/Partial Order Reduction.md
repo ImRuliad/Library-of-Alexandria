@@ -35,7 +35,7 @@ sources:
   - https://vbn.aau.dk/ws/files/307431685/Stubborn_Versus_Structural_Reductions_for_Petri_Nets.pdf
   - https://en.wikipedia.org/wiki/Partial_order_reduction
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -392,3 +392,4 @@ A different route is to give up on interleavings altogether: **unfolding-based P
 - [[Sanitizers]]: happens-before race detection in ThreadSanitizer, the same idea DPOR uses to find races.
 - [[Instruction Scheduling]]: reordering independent instructions, the compiler-side use of the same dependence relation.
 - [[Deterministic Simulation Testing]]: controlling the scheduler to reproduce concurrency bugs, without exhaustive exploration.
+- [[Symmetry Breaking in SAT]]: skipping renamed copies instead of reordered ones, for formulas rather than state spaces.

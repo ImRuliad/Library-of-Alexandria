@@ -45,7 +45,7 @@ sources:
   - https://arxiv.org/html/2609.27214
   - https://zwang4.github.io/publication/oopsla26/
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -615,3 +615,4 @@ Open problems as of late 2026:
 - [[Exact Logic Synthesis]] — The same smallest-program search for Boolean circuits, with SAT queries per size and precomputed NPN libraries.
 - [[Floating-Point Decision Procedures]] — The solvers behind Minotaur's float rewrites.
 - [[Proof Complexity for Solver Builders]] — Why rewrites that regroup products should be normalized before the solver sees them.
+- [[Symmetry Breaking in SAT]] — Canonical register naming as a special case of keeping one of many look-alikes.

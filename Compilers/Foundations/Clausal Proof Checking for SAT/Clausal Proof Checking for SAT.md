@@ -30,7 +30,7 @@ sources:
   - https://github.com/satcompetition/2026
   - https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf
 created: 2026-12-20
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -383,7 +383,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - **Proof size.** The Pythagorean triples proof needed almost 200 TB in DRAT and 16,000 CPU hours to check ([arXiv 1605.00723](https://arxiv.org/pdf/1605.00723)). Short of richer proof systems, the answer has been certificates that regenerate the proof (cubes) rather than store it.
 - **Spec drift.** The unit-deletion gap shows that "DRAT" was defined twice, by paper and by checker ([FMCAD 2018](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD18/papers/paper58.pdf)). Verified checkers fix one definition, but each verified pipeline fixes its own.
 - **Trusting the input.** A verified checker proves that the DIMACS file it parsed is unsatisfiable. Whether that file encodes the user's question (the bit-blaster, the Tseitin encoding, the circuit miter) is a separate trust problem, which is why proof assistants check the encoding in-kernel ([[Kernel-Checked SMT Proofs in Proof Assistants]]).
-- **Techniques without rules.** Gaussian elimination, cardinality detection and symmetry breaking need a stronger format than DRAT: [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] for all three, or SR proofs for symmetry breaking, as the winner of the 2026 Main track used ([slides](https://satcompetition.github.io/2026/downloads/satcomp26slides.pdf), [solver descriptions](https://repositum.tuwien.at/bitstream/20.500.12708/232006/2/Fazekas-2026-Proceedings%20of%20SAT%20Competition%202026%20%20Solver%20and%20Benchmark%20De...-vor.pdf)). Otherwise they are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
+- **Techniques without rules.** Gaussian elimination, cardinality detection and [[Symmetry Breaking in SAT|symmetry breaking]] need a stronger format than DRAT: [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] for all three, or SR proofs for symmetry breaking, as the winner of the 2026 Main track used ([slides](https://satcompetition.github.io/2026/downloads/satcomp26slides.pdf), [solver descriptions](https://repositum.tuwien.at/bitstream/20.500.12708/232006/2/Fazekas-2026-Proceedings%20of%20SAT%20Competition%202026%20%20Solver%20and%20Benchmark%20De...-vor.pdf)). Otherwise they are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
 - **Theories.** Only RUP carries over to SMT; theory lemmas need their own certificates ([[Unsat Cores and Proof Production in SMT]]; [[Linear Arithmetic in SMT Solvers]] for Farkas certificates).
 - **What counts as solved.** The 2025 organizers' open question, whether a track should charge solver and checker time together, would reward solvers whose proofs check quickly, not just solvers that answer quickly ([2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)).
 
@@ -441,3 +441,4 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - [[Linear Arithmetic in SMT Solvers]]: Farkas certificates, the arithmetic counterpart of a RUP step.
 - [[Hammers and Premise Selection]]: proof assistants calling external provers and reconstructing their proofs.
 - [[Proof Complexity for Solver Builders]]: where RAT, PR and SR sit among proof systems, and how much shorter proofs with new variables get.
+- [[Symmetry Breaking in SAT]]: what SR proofs are mostly used for, and how the short clauses they justify are chosen.

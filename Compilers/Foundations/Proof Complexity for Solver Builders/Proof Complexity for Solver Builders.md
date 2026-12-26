@@ -40,7 +40,7 @@ sources:
   - https://ilariobonacina.github.io/publications/2026-BBKL-sat.pdf
   - https://arxiv.org/html/2612.06123
 created: 2026-12-25
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -236,7 +236,7 @@ Three things to read off:
 2. **Lower bounds stop at Frege.** It is open whether *every* tautology has a polynomial Frege proof. Limiting formulas to a fixed nesting depth brings the bounds back: pigeonhole is then exponential again ([Columbia, lecture 6](https://www.cs.columbia.edu/~toni/Courses/ProofComplexity2025/ScribeNotes/l6-scribe.pdf)).
 3. **New variables are the strongest tool.** Naming intermediate results takes plain clauses from the bottom rung nearly to the top. That is what the RAT rule in [[Clausal Proof Checking for SAT|DRAT]] allows, and why the format never had to change when solvers got cleverer.
 
-Between resolution and extended resolution there is a practical halfway house. **PR clauses** allow "without loss of generality" steps but no new variables, and pigeonhole gets proofs linear in the size of the formula, made of clauses with at most two literals ([Heule, Kiesl, Biere](https://pmc.ncbi.nlm.nih.gov/articles/PMC7089731/)). They look like the clauses a symmetry breaker would add.
+Between resolution and extended resolution there is a practical halfway house. **PR clauses** allow "without loss of generality" steps but no new variables, and pigeonhole gets proofs linear in the size of the formula, made of clauses with at most two literals ([Heule, Kiesl, Biere](https://pmc.ncbi.nlm.nih.gov/articles/PMC7089731/)). They look like the clauses a [[Symmetry Breaking in SAT|symmetry breaker]] would add.
 
 **G1** and how dominance reaches it are covered in [[Pseudo-Boolean Proof Logging#Dominance: Breaking Many Symmetries|Pseudo-Boolean Proof Logging]].
 
@@ -414,7 +414,7 @@ This table is my own summary of the sections above and the linked notes.
 | If the argument needs | Resolution alone | Try | Note |
 |---|---|---|---|
 | Counting, "at most k" | Exponential | State it as inequalities, not clauses; pseudo-Boolean solver or linear arithmetic | [[Pseudo-Boolean Proof Logging]] |
-| "All of these look alike" | Often exponential | Symmetry breaking before solving | [[Clausal Proof Checking for SAT]] |
+| "All of these look alike" | Often exponential | Symmetry breaking before solving | [[Symmetry Breaking in SAT]] |
 | Parity, checksums, ciphers | Exponential | Gaussian elimination, or a solver that detects XORs | [[CDCL SAT Solving]] |
 | "Both circuits compute the same intermediate values" | Short, if it finds them | Merge equal nodes bottom-up | [[Logic Equivalence Checking]] |
 | Regrouping products | Exponential | Normalize at word level first | [[Bit-Vector Solving and Bit-Blasting]] |
@@ -533,4 +533,4 @@ The pattern is the same in all three rows: large gains on formulas made to be ha
 - [[Logic Equivalence Checking]], [[Symbolic Model Checking]], [[Translation Validation]] and [[Superoptimization]]: where stuck queries come from.
 - [[Superposition and Saturation Theorem Proving]]: resolution lifted to first-order logic.
 - [[Proof Stability in Auto-Active Verifiers]]: the search gap as a daily nuisance.
-- [[Symmetry Breaking in SAT]] (planned): the usual cure for pigeonhole-like formulas.
+- [[Symmetry Breaking in SAT]]: the usual cure for pigeonhole-like formulas, and for parity on graphs.

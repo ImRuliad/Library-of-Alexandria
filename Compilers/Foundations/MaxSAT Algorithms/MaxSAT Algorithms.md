@@ -38,7 +38,7 @@ sources:
   - https://arxiv.org/pdf/1011.1589
   - https://cs.nyu.edu/~wies/publ/finding_minimum_type_error_sources.pdf
 created: 2026-12-19
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -476,3 +476,4 @@ Open problems and caveats:
 - [[Pseudo-Boolean Proof Logging]]: how a MaxSAT solver can prove its optimum to an independent checker.
 - [[Formal Methods in Practice]]: SMT solvers and verifiers whose optimization modes expose MaxSMT.
 - [[Proof Complexity for Solver Builders]]: the limits that the SAT calls inside these loops inherit.
+- [[Symmetry Breaking in SAT]]: removing look-alike solutions before the loop starts.

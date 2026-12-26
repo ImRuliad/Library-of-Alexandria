@@ -62,7 +62,7 @@ sources:
   - https://android.googlesource.com/platform/libcore/+/b7d483c7d5f/src/hotspot/share/c1/c1_LinearScan.hpp
   - https://chromium.googlesource.com/external/v8/+/refs/heads/master/src/compiler/register-allocator.cc
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -302,7 +302,7 @@ Cranelift's **regalloc2** follows the same "backtracking" pattern, inspired by F
 
 - **ILP spilling (Appel & George, 2001):** split allocation into an optimal spill decision, solved as an integer linear program over program points, and a separate coalescing/coloring phase that assumes enough registers remain ([Appel & George](https://www.cs.princeton.edu/~appel/papers/spill.pdf)).
 - **PBQP (Scholz & Eckstein, 2002):** model each virtual register's choice as a vector of costs (one per register plus spill) and each interference as a cost matrix, then solve a *partitioned boolean quadratic problem*. Good at irregular architectures with register pairs and odd constraints. LLVM includes a PBQP allocator (`-regalloc=pbqp`) ([RegAllocPBQP.cpp](https://src.rcs.uwaterloo.ca/source/xref/llvm-project/llvm/lib/CodeGen/RegAllocPBQP.cpp)).
-- **Combinatorial (constraint programming)** approaches solve allocation together with [[Instruction Scheduling]]; proven-optimal on small functions but far slower, they mostly serve to measure heuristics, much like [[Superoptimization]] does for instruction sequences.
+- **Combinatorial (constraint programming)** approaches solve allocation together with [[Instruction Scheduling]]; proven-optimal on small functions but far slower, they mostly serve to measure heuristics, much like [[Superoptimization]] does for instruction sequences. Interchangeable registers give every solution many copies, so these models add [[Symmetry Breaking in SAT|symmetry-breaking]] constraints.
 
 ### Worked Example
 
@@ -492,3 +492,4 @@ With RISC-V's real register file, a compiler would keep everything in registers;
 - [[Calling Conventions and ABIs]] — Where pre-colored argument registers and the caller/callee-saved split come from.
 - [[Stack Frame Layout and Slot Coloring]] — Where spill slots go: spill-slot coloring, frame object ordering and the rest of the frame.
 - [[Pseudo-Boolean Proof Logging]] — How an exact graph-coloring solver can prove that no smaller coloring exists.
+- [[Symmetry Breaking in SAT]] — What interchangeable registers cost an exact solver, and why coloring a clique first helps so much.
