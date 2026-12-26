@@ -6,7 +6,7 @@ tags:
   - sat
   - symmetry
   - decision-procedures
-status: draft
+status: complete
 sources:
   - https://ix.cs.uoregon.edu/~luks/symmetry.pdf
   - https://web.eecs.umich.edu/~imarkov/pubs/conf/dac03-shatter.pdf
@@ -192,10 +192,10 @@ timeline
 ```
 
 - **Crawford, Ginsberg, Luks and Roy (KR 1996)** gave the recipe still in use: reduce symmetry finding to graph automorphism, then demand the first assignment of each orbit in dictionary order. They also showed that computing a predicate that is true *only* of that first one is NP-hard ([as summarized in 2024](https://arxiv.org/html/2407.04419v1)).
-- **Shatter (DAC 2003)** made it practical in two steps. The constraint for one symmetry became linear in size instead of quadratic, and only generators got one. On its benchmarks, Chaff's total time went from 6,854 seconds to 3.4. Adding the 5,402 pairwise combinations of generators as well made it *slower*: 29 seconds ([paper](https://web.eecs.umich.edu/~imarkov/pubs/conf/dac03-shatter.pdf)). More breaking isn't better.
-- **BreakID (from 2013, paper in 2016)** noticed that the choice of generators matters, and went looking for groups of interchangeable rows, which can be broken completely with a formula of linear size ([paper](https://lirias.kuleuven.be/retrieve/440155)).
+- **Shatter (DAC 2003)** made it practical in two steps. The constraint for one symmetry became linear in size instead of quadratic, and only generators got one. On its benchmarks, Chaff's total time went from 6,854 seconds to 3.4. Adding 5,402 combinations of generators as well made it *slower*: 29 seconds ([paper](https://web.eecs.umich.edu/~imarkov/pubs/conf/dac03-shatter.pdf)). More breaking isn't better.
+- **BreakID (from 2013, paper in 2016)** noticed that the choice of generators matters, and went looking for groups of interchangeable rows, which can be broken completely with a formula of linear size ([Devriendt's thesis](https://lirias.kuleuven.be/retrieve/440155)).
 - **satsuma (SAT 2024, journal version JAIR 2026)** made shape recognition systematic ([paper](https://www.jair.org/index.php/jair/article/download/18744/27261/52402)).
-- **Trust** was the brake throughout. Competitions want a checkable proof for every *unsat*, and nobody knew how to write one for several symmetries at once. "It is hard to implement correctly" is how a [2025 paper](https://arxiv.org/html/2511.16637v1) sums up why it stayed out of the mainstream.
+- **Trust** was the brake throughout. Competitions want a checkable proof for every *unsat*, and nobody knew how to write one for several symmetries at once. Symmetry breaking is also "notoriously difficult to implement correctly", as a [2025 paper](https://arxiv.org/html/2511.16637v1) on certifying it says, and the SAT community insists on proofs.
 
 ---
 
@@ -388,7 +388,7 @@ Three design choices carry it:
 2. **Order by cliques.** When fixing colors, start with a set of nodes that are all connected to each other. The example below shows why.
 3. **Pick connected literals.** For SST cuts, prefer literals that share clauses with those already handled.
 
-With CaDiCaL 3.0 behind it. PAR-2 is the average time, with a timeout counted as twice the limit of 5,000 seconds:
+With CaDiCaL 3.0 behind it. PAR-2 is the average time in seconds, with a timeout counted double (the limit is 5,000):
 
 | Preprocessor | Anniversary set (5,344) | 2025 competition (386) | Synthetic (236) |
 |---|---|---|---|
@@ -430,7 +430,7 @@ With CaDiCaL 3.0 behind it. PAR-2 is the average time, with a timeout counted as
 
 - **For SR** see [[Clausal Proof Checking for SAT#Beyond RAT: PR and SR|Clausal Proof Checking]]. The repair must respect *everything added so far*. Fixing lends itself to that, since the units are added in a suitable order: column by column, top to bottom.
 - **For dominance** see [[Pseudo-Boolean Proof Logging#Dominance: Breaking Many Symmetries|Pseudo-Boolean Proof Logging]], which also has the newer, faster encoding.
-- **Why two?** One symmetry can always be broken inside DRAT. For several at once nobody knows a general way, and there are reasons to doubt that one exists ([Kołodziejczyk and Thapen](https://arxiv.org/pdf/2406.13657)). Dominance covers every lex-leader constraint. SR covers less and is simpler to check.
+- **Why two?** One symmetry can always be broken inside DRAT. For several at once, with general lex-leader constraints, nobody knows a way, and there are reasons to doubt that one exists ([Kołodziejczyk and Thapen](https://arxiv.org/pdf/2406.13657)). Dominance covers every lex-leader constraint. SR covers less and is simpler to check.
 
 Of the 5,344 anniversary formulas, 4,801 of the loop's SR proofs were accepted, with a median of 0.2 seconds. The rest ran out of time or memory; none was rejected.
 
@@ -492,7 +492,7 @@ For registers there is a twist. In [[SSA Form]] the interference graph is chorda
 | SMT with nonlinear integers | Whatever is found on the Boolean level | 905 more problems solved than plain CVC4 on the 2018 set, in a setup that drops the constraints again after a time limit ([2019](https://arxiv.org/pdf/1908.00860)) |
 | Model finding with Kodkod, the engine behind Alloy | Atoms of the same type | Built in; naming individual atoms makes detection as hard as graph automorphism ([overview](https://projects.csail.mit.edu/publications/abstracts/abstracts07/emina/emina.html)) |
 
-The middle rows are orbitopal fixing under other names. "First-use order", "canonical register names" and "the $i$-th term uses only the first $i$ constants" all say: *number things in the order in which you meet them*.
+The middle rows look to me like orbitopal fixing under other names. "First-use order", "canonical register names" and "the $i$-th term uses only the first $i$ constants" all say: *number things in the order in which you meet them*.
 
 **When you write an encoding yourself** (my own summary of the above):
 
@@ -553,14 +553,14 @@ The middle rows are orbitopal fixing under other names. "First-use order", "cano
 
 ---
 
-*Start with the SAT 2026 paper for the current method and the BreakID paper for the classical one. The complexity papers explain why nobody has a perfect answer.*
+*Start with the SAT 2026 paper for the current method and the BreakID chapter for the classical one. The complexity papers explain why nobody has a perfect answer.*
 
 **Finding and breaking**
 
 - Luks and Roy, [The Complexity of Symmetry-Breaking Formulas](https://ix.cs.uoregon.edu/~luks/symmetry.pdf): even *testing* whether an assignment is the lex-leader is coNP-complete.
 - Aloul, Markov, Sakallah, [Shatter](https://web.eecs.umich.edu/~imarkov/pubs/conf/dac03-shatter.pdf) (DAC 2003); the [IJCAI 2003](https://web.eecs.umich.edu/~imarkov/pubs/conf/ijcai03-symbrk.pdf) and [2006 journal](https://web.eecs.umich.edu/~imarkov/pubs/jour/tc06-sym.pdf) versions.
 - Katebi, Sakallah, Markov, [Symmetry and Satisfiability: An Update](https://web.eecs.umich.edu/~imarkov/pubs/conf/sat10-sym.pdf): how much symmetry real formulas have.
-- Devriendt, Bogaerts, Bruynooghe, Denecker, [BreakID](https://lirias.kuleuven.be/retrieve/440155) (SAT 2016).
+- Devriendt, [Exploiting Symmetry in Model Expansion for Predicate and Propositional Logic](https://lirias.kuleuven.be/retrieve/440155) (KU Leuven, 2017): the thesis with the full account of BreakID, first published with Bogaerts, Bruynooghe and Denecker at SAT 2016.
 - Anders, Brenner, Rattan, [Satsuma: Structure-Based Symmetry Breaking in SAT](https://www.jair.org/index.php/jair/article/download/18744/27261/52402) (JAIR 2026).
 - Anders, Codel, Heule, [Orbitopal Fixing in SAT](https://arxiv.org/html/2601.16855v1) (January 2026) and [Simplify, Order, Break, Repeat](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.4/LIPIcs.SAT.2026.4.pdf) (SAT 2026).
 - Kaibel, Peinhardt, Pfetsch, [Orbitopal Fixing](https://arxiv.org/abs/math/0611531v5): the original, for integer programs.
