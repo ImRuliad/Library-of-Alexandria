@@ -110,7 +110,7 @@ This note measured both on a CPU. The first case is 2.1 million random particles
 | Depth, 20,000 splats in a tile | 0.5° | 100% | 1 | 12 |
 | Depth, 2 million splats, one list | 0.5° | 100% | 3,844 | 15,202 |
 
-Motion for the particles is the standard deviation along each axis.
+Motion for the particles is the standard deviation along each axis. The tile lists come from a narrow strip of the view, so their depths also shift more evenly than those of the whole scene.
 
 Read the first and third rows together:
 
@@ -329,7 +329,7 @@ This note's CPU runs with $C = 256$:
 One window pass moves 16 bytes per 32-bit pair. Four of them equal a full four-digit sort. So:
 
 - **Repair works while $D$ is not much larger than $C$.** That means many short lists, such as one per screen tile. Neo measured a shift of only 31 positions at the 99th percentile.
-- **One long list breaks it.** The same camera turn moves elements 1,000 times further in a list 2,000 times longer.
+- **One long list breaks it.** With the same small random change in depth, the greatest shift was 7 positions among 1,000 splats and 12,792 among 2 million. The shift grows with the list, because more neighbours fit into the same depth range.
 - **It is hopeless for cell keys,** where a single jump can cross the whole array.
 
 For small worlds of a few hundred items, the same idea runs inside one block's shared memory ([[Incremental GPU Broad Phases with Found and Lost Pairs#Re-Sorting from Last Order - Radix, Odd-Even or Split and Merge|repair options for sweep and prune]]).
@@ -365,7 +365,7 @@ This note checked the lookup version on a CPU with a million 40-bit keys. With 9
 - **Plasma codes are split.** WarpX's 2021 paper gives a default of one sort by cell every 4 steps. In its uniform plasma test, the best sorting setup ran about 7.5 times faster than never sorting ([paper](https://arxiv.org/pdf/2101.12149)). The 2026 GPU port of dHybridR does a full counting sort every step and lists reuse as future work: "Particle sorting could exploit the largely preserved cell ordering between timesteps" ([dHybridR](https://arxiv.org/pdf/2609.28422)).
 - **Splat rendering.** Neo's GPU software version on a Jetson Orin cut traffic by 82.8% in the sort and time by 1.54x, because insertions and deletions cause "irregular memory access patterns". The whole frame gained 1.1x. Its custom chip gained far more ([Neo](https://arxiv.org/pdf/2511.12930)). On desktop GPUs, a November 2026 paper says a radix sort orders millions of splats "in well under a millisecond" ([AbacusGS](https://arxiv.org/pdf/2611.01534)), which leaves little to save.
 - **Physics engines.** Newton sorts all contacts by a 64-bit key and binary-searches last step's keys to match them ([[GPU Rigid-Body Contact Manifolds and Persistence]]). PhysX starts its sweep axes from last step's order but runs a full radix sort on them.
-- **Libraries.** CUB has the parts (partition, radix sort, merge) and no "update this sorted array" call. CCCL 3.5.0 (October 2026) lets `DeviceReduce` take a count that is still on the GPU, so that "a preceding kernel can produce the element count without a round trip to the host" ([release notes](https://github.com/NVIDIA/cccl/releases/tag/v3.5.0)). The part of the notes read here does not list this for the radix sort. Without it, the mover count needs one trip to the CPU per step.
+- **Libraries.** CUB has the parts (partition, radix sort, merge) and no "update this sorted array" call. CCCL 3.5.0 (October 2026) lets `DeviceReduce` take a count that is still on the GPU, so that "a preceding kernel can produce the element count without a round trip to the host" ([release notes](https://github.com/NVIDIA/cccl/releases/tag/v3.5.0)). The notes list no such option for the radix sort. A [pull request for it](https://github.com/NVIDIA/cccl/pull/12397) turned up in a search, but its page could not be opened, so whether it has merged is not confirmed. Without it, the mover count needs one trip to the CPU per step.
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -394,7 +394,7 @@ Open questions:
 - **No modern benchmark.** No source read here compares split and merge with Onesweep on a current data-centre GPU. The estimate above is a stand-in.
 - **A fused version.** Classify, split and merge read the same data three times. One kernel could merge "kept" and "moved" on the fly, in the style of decoupled look-back. By this note's count, reading once would lower 36 bytes to about 20 to 24 for 32-bit pairs. None was found.
 - **Payload.** All counts here cover keys and indices. If a 48-byte particle must also be moved, that copy can cost more than either sort, and only gapped bins avoid it.
-- **Not read.** Two GitHub pages with recent measurements of incremental particle sorts could not be opened during this run, because of a fetch limit.
+- **Not read.** A pull request to ParticleMesh.jl that adds a sort "from the order of the last sort" could not be opened during this run, because of a fetch limit.
 
 ## ***Resources***
 ---
