@@ -67,7 +67,7 @@ updated: 2026-12-25
 - **The trick is to log the learned clauses, not the reasoning.** Each logged clause must be checkable by unit propagation alone (the RUP property). The checker redoes a tiny amount of reasoning per clause instead of trusting the solver's ([Heule, Hunt, Wetzler, FMCAD 2013](https://www.cs.utexas.edu/~marijn/publications/druptrim.pdf)).
 - **DRAT** (clause additions plus deletions, with the RAT rule for clauses that are redundant but not implied) has been the standard text format since 2014, and DRAT-trim its checker ([Wetzler, Heule, Hunt, SAT 2014](https://link.springer.com/doi/10.1007/978-3-319-09284-3_31)).
 - **LRAT** adds hints that name the clauses each step uses, so checking becomes a cheap linear replay, cheap enough for checkers proved correct in ACL2, Coq, Isabelle, CakeML and Lean ([Cruz-Filipe et al., CADE 2017](https://arxiv.org/pdf/1612.02353)).
-- **As of December 2026**, the SAT Competition Main track requires every UNSAT answer to come with a proof checked by a formally verified pipeline (cake_lpr, GRAT or VeriPB/CakePB) ([SAT Competition 2026](https://satcompetition.github.io/2026/output.html)), and CaDiCaL 3.0 emits LRAT directly, which its authors call "instant" to check ([CaDiCaL 3.0, SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf)).
+- **As of December 2026**, the SAT Competition Main track requires every UNSAT answer to come with a proof checked by a formally verified pipeline (cake_lpr, GRAT, VeriPB/CakePB or verified SR checking) ([SAT Competition 2026](https://satcompetition.github.io/2026/output.html)), and CaDiCaL 3.0 emits LRAT directly, which its authors call "instant" to check ([CaDiCaL 3.0, SAT 2026](https://drops.dagstuhl.de/storage/00lipics/lipics-vol377-sat2026/LIPIcs.SAT.2026.40/LIPIcs.SAT.2026.40.pdf)).
 - **The RAT rule only works for pure SAT.** It preserves satisfiability, not models, so a solver for [[Unsat Cores and Proof Production in SMT|SMT]] may only use the RUP part ([Hitarth et al., FMCAD 2024](https://repositum.tuwien.at/bitstream/20.500.12708/200775/1/Hitharth-2024-Extending%20DRAT%20to%20SMT-vor.pdf)).
 
 ---
@@ -130,7 +130,7 @@ RAT is **satisfiability-preserving, not equivalence-preserving**: $F$ and $F \we
 
 | Rule | Witness that "adding $C$ keeps $F$ satisfiable" | Example use | Checked by |
 |---|---|---|---|
-| RUP | none needed: $C$ is implied | every CDCL learned clause | DRAT-trim, any LRAT checker |
+| RUP | none needed: $C$ is implied | every [[CDCL SAT Solving\|CDCL]] learned clause | DRAT-trim, any LRAT checker |
 | RAT | the pivot literal | extended resolution, blocked clauses, bounded variable addition | DRAT-trim; LRAT with negative hints |
 | PR | a partial assignment $\omega$ that satisfies $C$, with $F\vert_{\bar C} \vdash_1 F\vert_\omega$ | short proofs of mutilated chessboard problems; PR-based preprocessing in the 2nd- and 8th-place 2023 SAT Competition solvers | dpr-trim, cake_lpr (LPR format) |
 | SR | a substitution $\sigma$ with $F \wedge \bar C \vdash_1 (F \wedge C)\vert_\sigma$ | symmetry breaking that PR cannot express | dsr-trim and a verified Lean checker (LSR format) |
@@ -383,7 +383,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 - **Proof size.** The Pythagorean triples proof needed almost 200 TB in DRAT and 16,000 CPU hours to check ([arXiv 1605.00723](https://arxiv.org/pdf/1605.00723)). Short of richer proof systems, the answer has been certificates that regenerate the proof (cubes) rather than store it.
 - **Spec drift.** The unit-deletion gap shows that "DRAT" was defined twice, by paper and by checker ([FMCAD 2018](https://www.cs.utexas.edu/users/hunt/FMCAD/FMCAD18/papers/paper58.pdf)). Verified checkers fix one definition, but each verified pipeline fixes its own.
 - **Trusting the input.** A verified checker proves that the DIMACS file it parsed is unsatisfiable. Whether that file encodes the user's question (the bit-blaster, the Tseitin encoding, the circuit miter) is a separate trust problem, which is why proof assistants check the encoding in-kernel ([[Kernel-Checked SMT Proofs in Proof Assistants]]).
-- **Techniques without rules.** Gaussian elimination, cardinality detection and symmetry breaking either go through [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] or are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
+- **Techniques without rules.** Gaussian elimination, cardinality detection and symmetry breaking need a stronger format than DRAT: [[Pseudo-Boolean Proof Logging|pseudo-Boolean proofs]] for all three, or SR proofs for symmetry breaking, as the winner of the 2026 Main track used ([slides](https://satcompetition.github.io/2026/downloads/satcomp26slides.pdf), [solver descriptions](https://repositum.tuwien.at/bitstream/20.500.12708/232006/2/Fazekas-2026-Proceedings%20of%20SAT%20Competition%202026%20%20Solver%20and%20Benchmark%20De...-vor.pdf)). Otherwise they are switched off in certified runs, and the 2026 VeriPB description says PB logging "becomes relevant only if the solver uses more advanced techniques" ([VeriPB/CakePB](https://satcompetition.github.io/2026/downloads/checkers/veripb.pdf)).
 - **Theories.** Only RUP carries over to SMT; theory lemmas need their own certificates ([[Unsat Cores and Proof Production in SMT]]; [[Linear Arithmetic in SMT Solvers]] for Farkas certificates).
 - **What counts as solved.** The 2025 organizers' open question, whether a track should charge solver and checker time together, would reward solvers whose proofs check quickly, not just solvers that answer quickly ([2025 slides](https://satcompetition.github.io/2025/satcomp25slides.pdf)).
 
@@ -424,6 +424,7 @@ The unit clause $p$ is RAT for $\varphi$ (the only clause with $\neg p$ is $\neg
 
 *Where SAT proofs are consumed, extended to theories, or checked inside a proof assistant.*
 
+- [[CDCL SAT Solving]]: the solver that writes these proofs: learning, forgetting and the simplifications that need RAT.
 - [[Unsat Cores and Proof Production in SMT]]: SMT proof formats (CPC, Alethe, Z3 logs, eDRAT) built on top of RUP, and how theory lemmas are certified.
 - [[Bit-Vector Solving and Bit-Blasting]]: where many of these clauses come from, and why the translation needs its own proof.
 - [[Pseudo-Boolean Proof Logging]]: proofs over 0/1 inequalities, which cover the counting, parity, symmetry and optimality steps that clauses handle badly.

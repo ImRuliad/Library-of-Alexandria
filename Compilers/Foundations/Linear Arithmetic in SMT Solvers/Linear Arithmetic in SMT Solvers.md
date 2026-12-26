@@ -83,7 +83,7 @@ updated: 2026-12-25
 
 *Almost every SMT solver decides linear arithmetic with the same design: a simplex tableau that is set up once, bounds that come and go with the SAT search, and conflicts that can be read straight off a tableau row. Rationals are the easy part; integers are layered on top with rounding, cuts and case splits.*
 
-- **The core design** is Dutertre and de Moura's 2006 "general simplex". Every linear term gets a name, the equations between names never change during search, and the SAT solver only asserts and retracts **bounds** on names. Backtracking therefore restores bounds and values without undoing any pivots ([CAV 2006 abstract](https://link.springer.com/doi/10.1007/11817963_11); [Janota and Jakubův 2026, section 2.2](https://arxiv.org/html/2609.16706v1)).
+- **The core design** is Dutertre and de Moura's 2006 "general simplex". Every linear term gets a name, the equations between names never change during search, and the [[CDCL SAT Solving|SAT solver]] only asserts and retracts **bounds** on names. Backtracking therefore restores bounds and values without undoing any pivots ([CAV 2006 abstract](https://link.springer.com/doi/10.1007/11817963_11); [Janota and Jakubův 2026, section 2.2](https://arxiv.org/html/2609.16706v1)).
 - **Conflicts come with a certificate.** When a row can't be repaired, its coefficients are the **Farkas multipliers**: weights that add the violated bounds up to $0 \le$ (something negative). The same row gives the SAT solver its learned clause and a proof checker its evidence ([[Unsat Cores and Proof Production in SMT]]).
 - **Integers are handled in layers**, cheapest first: solve over the rationals, then try to nudge the solution to integers, then divisibility tests, the unit cube test, cuts, and finally branching ([Bjørner and Nachmanson, CAV 2024](https://link.springer.com/chapter/10.1007/978-3-031-65627-9_2)). Rational feasibility is polynomial; integer feasibility is NP-complete ([Bromberger's thesis](https://jahrbib.sulb.uni-saarland.de/bitstream/20.500.11880/28955/1/thesis_bromberger_v20200224.pdf)).
 - **Proofs are solid for reals and patchy for integers.** Real-arithmetic lemmas check by adding up inequalities. Integer reasoning needs rounding steps too, and solvers still sometimes print a bare "this follows by integer arithmetic" ([Barbosa et al., 2023](https://ceur-ws.org/Vol-3455/invited1.pdf)).
@@ -610,6 +610,7 @@ Sequential scores of selected competing solvers from the [real](https://smt-comp
 
 *Where arithmetic queries come from, what happens to their answers, and the neighbouring decision procedures.*
 
+- [[CDCL SAT Solving]]: the search loop that asserts the bounds, and the interface a theory solver plugs into.
 - [[Superposition and Saturation Theorem Proving]]: provers strong on quantifiers and equality that borrow or rebuild this arithmetic.
 - [[Bit-Vector Solving and Bit-Blasting]]: how solvers handle integers that overflow.
 - [[Unsat Cores and Proof Production in SMT]]: how arithmetic lemmas fit into a full SMT refutation.

@@ -359,7 +359,7 @@ Since then the work has gone into the *explain* step:
 
 - **Levelwise construction** builds the cell around the sample one variable at a time, choosing among several valid projections at each level ([JSC 2024](https://pureportal.coventry.ac.uk/en/publications/levelwise-construction-of-a-single-cylindrical-algebraic-cell/)). Z3's NLSAT switched to it in 4.15.5, February 2026 ([release notes](https://github.com/Z3Prover/z3/blob/master/RELEASE_NOTES.md)).
 - **Deliberately smaller cells.** When a high-degree polynomial bounds the cell, put a simple linear bound just inside it and avoid an expensive resultant. More cells, each much cheaper: the best version solved 58 more of 1,684 hard instances ([Promies et al. 2025](https://arxiv.org/html/2512.14269v1)). Z3 5.0.0 ships a version of this as "Nl2Lin".
-- **Decision heuristics.** Ordering variables by activity and remembering their last good values, both standard in SAT solvers, clearly beat a fixed order in Yices2 ([CAV 2025](https://link.springer.com/chapter/10.1007/978-3-031-98682-6_3)).
+- **Decision heuristics.** Ordering variables by activity and remembering their last good values, both standard in [[CDCL SAT Solving#Which Variable Next|SAT solvers]], clearly beat a fixed order in Yices2 ([CAV 2025](https://link.springer.com/chapter/10.1007/978-3-031-98682-6_3)).
 
 ### Cylindrical Algebraic Coverings
 
@@ -617,6 +617,7 @@ Sequential scores from the [real](https://smt-comp.github.io/2026/results/qf_non
 
 *The linear solver underneath, the neighbours that also sit at the edge of decidability, and the tools that suffer when this part misbehaves.*
 
+- [[CDCL SAT Solving]]: guess, propagate, learn on Booleans; NLSAT does the same on real numbers.
 - [[Linear Arithmetic in SMT Solvers]]: the simplex core that every method here feeds with lemmas.
 - [[Bit-Vector Solving and Bit-Blasting]]: the same products with wraparound, turned into circuits.
 - [[Presburger Arithmetic and Quantifier Elimination]]: integers with quantifiers but no products, the decidable side of the border.

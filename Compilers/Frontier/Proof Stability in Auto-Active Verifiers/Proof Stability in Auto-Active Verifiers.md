@@ -535,6 +535,7 @@ Two details from the tools' own documentation:
 
 *The solver mechanics underneath, the verification and compiler topics that inherit the problem, and the engineering disciplines its fixes borrow from.*
 
+- [[CDCL SAT Solving]]: why renaming variables is enough to change the running time.
 - [[Superposition and Saturation Theorem Proving]]: provers that need no triggers, as an alternative back end for quantifier-heavy goals.
 - [[Nonlinear Arithmetic in SMT Solvers]]: what the nonlinear switches turn off, and why a solver upgrade can lose a product lemma.
 - [[SMT Quantifier Instantiation and Triggers]]: E-matching, triggers, matching loops and the solver-side view of instability; read first.

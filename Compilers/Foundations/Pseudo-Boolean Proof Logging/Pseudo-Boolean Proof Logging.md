@@ -153,7 +153,7 @@ $$
 
 *In words: how much weight can still be lost before the constraint fails.* Negative slack is a conflict. If an unassigned literal has a coefficient larger than the slack, it must be true. On clauses this is ordinary unit propagation.
 
-A constraint $C$ is **RUP** when $F \wedge \neg C$ propagates to a conflict, just as in [[Clausal Proof Checking for SAT#RUP: Checking a Clause by Unit Propagation|clausal proofs]]. So a SAT solver can log each learned clause as one `rup` line and use explicit arithmetic only where it did something cleverer.
+A constraint $C$ is **RUP** when $F \wedge \neg C$ propagates to a conflict, just as in [[Clausal Proof Checking for SAT#RUP: Checking a Clause by Unit Propagation|clausal proofs]]. So a [[CDCL SAT Solving|SAT solver]] can log each learned clause as one `rup` line and use explicit arithmetic only where it did something cleverer.
 
 ---
 
@@ -465,6 +465,7 @@ These come from different papers, machines and time limits, so read down the "wh
 
 *The clausal proofs this extends, the solvers that use it, and the checkers it rests on.*
 
+- [[CDCL SAT Solving]]: the clause-based search, and why it can't count.
 - [[Clausal Proof Checking for SAT]]: DRUP, DRAT, LRAT, PR and SR, the clause-based system that VeriPB generalizes.
 - [[Bit-Vector Solving and Bit-Blasting]]: multiplier circuits, where counting arguments beat clauses.
 - [[MaxSAT Algorithms]]: the core-guided, hitting-set and branch-and-bound solvers whose optimality claims these proofs certify.

@@ -144,7 +144,7 @@ In SMT-LIB the user marks assertions with `:named` and turns on `:produce-unsat-
 
 *An SMT proof is a propositional refutation stitched to theory lemmas. The Boolean part is classic resolution; each theory lemma needs its own certificate, such as Farkas coefficients for linear arithmetic.*
 
-A CDCL(T) solver works on the Boolean skeleton of the formula and asks theory solvers for lemmas: clauses that are valid in the theory, like $\neg(x > 5) \vee \neg(x < 3)$. Its refutation therefore has two kinds of step.
+A [[CDCL SAT Solving#Inside an SMT Solver|CDCL(T)]] solver works on the Boolean skeleton of the formula and asks theory solvers for lemmas: clauses that are valid in the theory, like $\neg(x > 5) \vee \neg(x < 3)$. Its refutation therefore has two kinds of step.
 
 **Boolean steps.** The basic rule is resolution:
 
@@ -569,6 +569,7 @@ Open problems:
 
 *Where cores get minimized, where proofs get replayed, and the verification tools that consume both.*
 
+- [[CDCL SAT Solving]]: the Boolean search whose learned clauses make up most of a proof.
 - [[Superposition and Saturation Theorem Proving]]: proofs from first-order provers, where every inference step is recorded.
 - [[Bit-Vector Solving and Bit-Blasting]]: proofs for the theory that is mostly solved by SAT.
 - [[Nonlinear Arithmetic in SMT Solvers]]: which nonlinear lemmas have checkable proofs and which don't.

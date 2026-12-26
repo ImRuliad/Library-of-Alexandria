@@ -236,7 +236,7 @@ timeline
 
 ### Clause Selectors and Assumptions
 
-Rewrite each soft constraint $c_i$ as $(\neg s_i \vee c_i)$ with a fresh selector variable $s_i$. Assuming $s_i$ true switches $c_i$ on; leaving it free switches it off. A modern SAT solver's *solve under assumptions* call then checks any subset without rebuilding the solver, and on UNSAT it reports which assumptions it used, which is an unsat core over the selectors ([PySAT MUSX docs](https://pysathq.github.io/docs/html/api/examples/musx.html); CAMUS uses the same encoding with clause selectors $y_i$, [JAR 2008](https://markliffiton.com/publications/jar_liffiton_CAMUS.pdf)).
+Rewrite each soft constraint $c_i$ as $(\neg s_i \vee c_i)$ with a fresh selector variable $s_i$. Assuming $s_i$ true switches $c_i$ on; leaving it free switches it off. A modern SAT solver's [[CDCL SAT Solving#Assumptions and Failed Assumptions|*solve under assumptions*]] call then checks any subset without rebuilding the solver, and on UNSAT it reports which assumptions it used, which is an unsat core over the selectors ([PySAT MUSX docs](https://pysathq.github.io/docs/html/api/examples/musx.html); CAMUS uses the same encoding with clause selectors $y_i$, [JAR 2008](https://markliffiton.com/publications/jar_liffiton_CAMUS.pdf)).
 
 The same idea at the SMT level is a named assertion. The SMT-LIB form below is the standard interface; it is a hand sketch, not run here:
 
@@ -455,6 +455,7 @@ Open problems and caveats:
 
 *The uses of MUSes and MCSes in hardware and software debugging, the other proof-mining technique, and the checkers whose errors they explain.*
 
+- [[CDCL SAT Solving]]: how one solver answers many related queries and hands back a first core.
 - [[MaxSAT Algorithms]]: how solvers find the minimum-weight correction set: linear search, core-guided OLL and RC2, implicit hitting sets, branch and bound, and anytime hybrids.
 - [[SAT-Based Design Debugging]]: the hardware application in depth; suspects are MCSes, and Reiter's diagnoses are this note's duality.
 - [[Functional ECO and Patch Generation]]: what follows localization, turning a correction site into a patch.

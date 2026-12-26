@@ -452,6 +452,7 @@ Open problems:
 
 *Where the proofs come from, what checks them, and the verification tools that would benefit from kernel-checked automation.*
 
+- [[CDCL SAT Solving]]: what CaDiCaL does before it writes the LRAT proof.
 - [[Superposition and Saturation Theorem Proving]]: the provers beside the SMT solvers, and replaying Vampire's proofs in Lean.
 - [[Bit-Vector Solving and Bit-Blasting]]: how the solver behind `bv_decide` works.
 - [[Unsat Cores and Proof Production in SMT]]: the proof formats (CPC, Alethe, Z3 logs) and standalone checkers (Ethos, Logos, Carcara) this note's tools consume.

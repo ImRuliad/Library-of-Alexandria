@@ -409,7 +409,7 @@ Ingredients of modern BaB, all visible in α,β-CROWN ([README](https://github.c
 - **Cutting planes and MIP** for networks small enough that an exact solver helps (GCP-CROWN, BICCOS).
 - **Attacks first**: PGD-style falsification before and during the search, since a counterexample ends the problem.
 
-The NeuralSAT team frames the same search as CDCL: ReLU phases are Boolean variables, bound propagation is the theory solver, and conflicts are learned as clauses ([VNN-COMP 2025](https://arxiv.org/pdf/2512.19007)). Reluplex, MILP and GPU BaB are three implementations of one idea: search over activation patterns, prune with bounds.
+The NeuralSAT team frames the same search as [[CDCL SAT Solving|CDCL]]: ReLU phases are Boolean variables, bound propagation is the theory solver, and conflicts are learned as clauses ([VNN-COMP 2025](https://arxiv.org/pdf/2512.19007)). Reluplex, MILP and GPU BaB are three implementations of one idea: search over activation patterns, prune with bounds.
 
 ### Inputs and Outputs - ONNX and VNN-LIB
 
@@ -623,6 +623,7 @@ quadrantChart
 ---
 *The vault notes nearest to Neural Network Verification: the ideas it builds on and the ones that build on it.*
 
+- [[CDCL SAT Solving]]: the guess, propagate and learn loop that NeuralSAT applies to ReLU phases.
 - [[Linear Arithmetic in SMT Solvers]]: the simplex core that Reluplex extended.
 - [[Abstract Interpretation]] — The theory under every incomplete verifier; DeepPoly, zonotopes and CROWN are abstract domains with ReLU transformers.
 - [[Dataflow Analysis]] — Same transfer-function machinery, but here on an acyclic graph with no widening.

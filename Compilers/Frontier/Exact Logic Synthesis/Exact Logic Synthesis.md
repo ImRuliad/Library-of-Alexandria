@@ -164,7 +164,7 @@ f  = !(!n1 & !n2)                n3 = a & b
                                  f  = !(!n2 & !n3)   // n2 | n3
 ```
 
-The search also shows how fast states grow: 12 distinct gate sets at size 1, 8,291 at size 4 and 553,974 at size 6, for only three inputs. That growth is why real tools use SAT solvers and canonical forms instead of naive enumeration. Both chains above were checked against their truth tables (`0x66` and `0xE8`) in the same script; no synthesis tool was run.
+The search also shows how fast states grow: 12 distinct gate sets at size 1, 8,291 at size 4 and 553,974 at size 6, for only three inputs. That growth is why real tools use [[CDCL SAT Solving|SAT solvers]] and canonical forms instead of naive enumeration. Both chains above were checked against their truth tables (`0x66` and `0xE8`) in the same script; no synthesis tool was run.
 
 ---
 
@@ -442,6 +442,7 @@ Open problems:
 
 *The fast heuristic flow that exact synthesis serves, its software twins, and the checkers and IRs around it.*
 
+- [[CDCL SAT Solving]]: what answers "is there a circuit with r gates?".
 - [[Logic Synthesis with And-Inverter Graphs]]: the AIG, cuts, NPN classes and the rewriting library that exact answers feed.
 - [[Superoptimization]]: the same "smallest program" problem for instruction sequences, with the same SAT/SMT machinery.
 - [[Program Synthesis]]: CEGIS, sketches and enumeration, the general framework both belong to.

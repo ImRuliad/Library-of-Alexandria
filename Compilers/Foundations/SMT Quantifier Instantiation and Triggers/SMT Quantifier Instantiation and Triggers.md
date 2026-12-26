@@ -476,6 +476,7 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 
 *The decidable alternative, the data structure E-matching runs on, and the verification work that depends on good triggers.*
 
+- [[CDCL SAT Solving]]: the search that decides which ground terms are around to match.
 - [[Superposition and Saturation Theorem Proving]]: the other way to use "for all" facts: keep the variables, unify, and never pick a trigger.
 - [[Nonlinear Arithmetic in SMT Solvers]]: the other undecidable part of a typical verifier query.
 - [[Linear Arithmetic in SMT Solvers]]: the ground arithmetic solver that instances are handed to.

@@ -30,7 +30,7 @@ sources:
   - https://arxiv.org/pdf/2611.31709
   - https://past.date-conference.com/date15/files/proceedings/2012/pdffiles/12.6_1.pdf
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -202,7 +202,7 @@ timeline
     2024 to 2026 : LLM bug localization and agentic RTL debugging (arXiv)
 ```
 
-- **AI diagnosis.** Reiter's paper gives the definitions and the HS-tree algorithm, with conflicts produced on demand by a theorem prover treated as a black box ([AIJ 1987](https://cse.sc.edu/~mgv/csce580sp14/reiter-diagnosis.pdf)). A SAT solver is that black box.
+- **AI diagnosis.** Reiter's paper gives the definitions and the HS-tree algorithm, with conflicts produced on demand by a theorem prover treated as a black box ([AIJ 1987](https://cse.sc.edu/~mgv/csce580sp14/reiter-diagnosis.pdf)). A [[CDCL SAT Solving|SAT solver]] is that black box.
 - **SAT arrives.** Ali, Veneris, Safarpour, Drechsler, Smith and Abadir unrolled sequential circuits and put a multiplexer on each line in every cycle with one shared select; on ISCAS'89 and ITC'99 circuits of about 4,000 gates single errors took a few seconds on average, and the largest double-error case (s35932) took 95.8 s for the first, dominator-only pass ([ICCAD 2004](https://www.eecg.utoronto.ca/~veneris/4iccad.pdf); venue from the [Veneris publication list](https://www.eecg.utoronto.ca/~veneris/pubs.html)). Smith et al. published the full formulation the next year ([TCAD 2005](https://www.eecg.utoronto.ca/~veneris/tcad5.pdf)).
 - **Shrinking the formula.** Most of the next decade went into making the formula smaller: abstracting state ([DATE 2007](https://www.eecg.utoronto.ca/~veneris/7date2.pdf)), filtering suspects with MaxSAT ([FMCAD 2007](https://www.eecg.utoronto.ca/~veneris/7fmcad.pdf)) or unsat cores ([GLSVLSI 2008](https://tugraz.elsevierpure.com/ws/portalfiles/portal/82876871/glvlsi08.pdf)), QBF encodings that avoid copying the circuit per cycle (Mangassarian et al., ICCAD 2007, from the [publication list](https://www.eecg.utoronto.ca/~veneris/pubs.html)), and debugging only a suffix of the trace ([ASP-DAC 2010](https://www.eecg.utoronto.ca/~veneris/10aspdac.pdf)).
 - **A product.** Vennsa Technologies, which Safarpour worked for, sold OnPoint for failed-assertion debugging; in 2010 the company described it as mostly formal, "along with sat solvers" ([EE Journal](https://eejournal.com/article/20100810-vennsa); [ASP-DAC 2010 author line](https://www.eecg.utoronto.ca/~veneris/10aspdac.pdf)).
@@ -407,6 +407,7 @@ Two observations.
 
 *The checker that produces the failures, the theory the suspects come from, and the patching that follows them.*
 
+- [[CDCL SAT Solving]]: how the solver behind these queries searches and reports cores.
 - [[Functional ECO and Patch Generation]]: what happens after localization; suspects become rectification points and patches.
 - [[Craig Interpolation in Synthesis and Verification]]: how a fix function is read off the two-copy SAT proof once a site is chosen.
 - [[Don't-Cares and Boolean Relations]]: the flexibility at a suspect line, the set of values a fix may take.

@@ -211,7 +211,7 @@ The prefix is $\exists^*\forall^*$, so it is EPR. Skolemize $c$ as a constant. T
 | $\mathit{up}(x) \to \mathit{trusts}(x, c)$ | $\mathit{up}(c) \to \mathit{trusts}(c, c)$ |
 | $\neg\mathit{trusts}(y, y)$ | $\neg\mathit{trusts}(c, c)$ |
 
-Treat each ground atom as a Boolean variable and a SAT solver finds the contradiction in one propagation: $\mathit{up}(c)$ forces $\mathit{trusts}(c,c)$, which the third clause forbids. The spec is inconsistent, and the proof used exactly the finitely many instances the fragment promised.
+Treat each ground atom as a Boolean variable and a [[CDCL SAT Solving|SAT solver]] finds the contradiction in one propagation: $\mathit{up}(c)$ forces $\mathit{trusts}(c,c)$, which the third clause forbids. The spec is inconsistent, and the proof used exactly the finitely many instances the fragment promised.
 
 With $k$ constants, a clause with $n$ universal variables has $k^n$ instances. That exponent is where the NEXPTIME cost lives, and why DPLL(SX) and instantiation-based provers try to avoid grounding everything up front.
 
@@ -401,6 +401,7 @@ Note what decidability does **not** give. Checking a candidate invariant is deci
 
 *Where this logic is used, the solver machinery around it, and the decidability results it echoes.*
 
+- [[CDCL SAT Solving]]: what decides the formula once it is grounded.
 - [[Superposition and Saturation Theorem Proving]]: the first-order provers in the CASC results, and what they do outside this fragment.
 - [[Inductive Invariant Inference for Distributed Protocols]]: Ivy, Paxos Made EPR's derived relations, and the tools that search for invariants whose checks land in EPR.
 - [[Liveness Proofs for Distributed Protocols]]: liveness-to-safety in first-order logic, kept in EPR, and Veil's temporal mode.

@@ -39,7 +39,7 @@ sources:
   - https://arxiv.org/html/2512.20823v1
   - https://arxiv.org/html/2505.20302v3
 created: 2026-12-18
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -78,7 +78,7 @@ updated: 2026-12-19
 *Logic equivalence checking (LEC) proves that two versions of a circuit, usually the RTL a designer wrote and the netlist a synthesis tool produced, compute the same outputs for every input. It is the hardware world's oldest production use of formal methods, and it works for the same reason [[Translation Validation]] works for software compilers: the two sides are structurally similar, so the proof can be broken into many small pieces.*
 
 - **What it checks.** Each version of a design between RTL and the final netlist can be checked against the one before, including late hand edits (ECOs). Cadence describes coverage from "RTL to the final LVS netlist", with no test vectors, because a solver covers every input ([Cadence Conformal](https://www.cadence.com/en_US/home/tools/digital-design-and-signoff/logic-equivalence-checking.html)).
-- **How.** Pair up the registers and outputs of the two designs (the *compare points*), then prove that the combinational logic feeding each pair is the same. Each proof is a **miter**: XOR the two outputs and ask a SAT solver whether the XOR can ever be 1.
+- **How.** Pair up the registers and outputs of the two designs (the *compare points*), then prove that the combinational logic feeding each pair is the same. Each proof is a **miter**: XOR the two outputs and ask a [[CDCL SAT Solving|SAT solver]] whether the XOR can ever be 1.
 - **Why it scales.** Engines don't prove the outputs equal in one shot. They find the many internal signals that are already equal, by random simulation, prove those with small SAT calls and merge them. This is **SAT sweeping**, or **fraiging** in Berkeley's ABC ([Mishchenko et al., ICCAD 2006](https://websrv.cecs.uci.edu/~papers/iccad06/papers/11B_1.pdf)).
 - **Where it gets hard.** If synthesis moves registers (retiming) or re-encodes state machines, the register pairing breaks. Then you need **sequential** equivalence: bounded checks, k-induction, signal correspondence or IC3 ([van Eijk, 2000](https://people.eecs.berkeley.edu/~alanmi/courses/2008_290A/papers/vaneijk_tcad00.pdf); [Seufert & Scholl, 2026](https://arxiv.org/pdf/2607.27498)).
 - **Late 2026.** Cadence's Conformal AI Studio and Synopsys Formality both market ML-guided, distributed engines with "up to 5X" runtime claims. Academic work has moved to *certified* sequential proofs, and LEC has become the bar for grading [[LLM-Generated RTL]]: in one study, 35 of 93 LLM designs that passed their testbench failed LEC ([Homs et al., NeurIPS 2026 workshop](https://neurips.cc/virtual/2026/161616)).
@@ -491,6 +491,7 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 
 *The software twin of LEC, the hardware flows it checks, and the solvers and proof ideas it shares with the rest of the vault.*
 
+- [[CDCL SAT Solving]]: the engine for each miter, now with congruence closure of its own.
 - [[Translation Validation]]: the same per-run equivalence idea for software compilers, including refinement with undefined values.
 - [[Bit-Vector Solving and Bit-Blasting]]: word-level queries turned into the same and-inverter graphs.
 - [[Verified Compilers]]: proving the tool once instead of checking every output.

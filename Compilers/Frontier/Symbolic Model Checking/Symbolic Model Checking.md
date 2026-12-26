@@ -37,7 +37,7 @@ sources:
   - https://projects.laas.fr/tina/manuals/tedd.html
   - https://arxiv.org/pdf/2602.03565
 created: 2026-12-19
-updated: 2026-12-19
+updated: 2026-12-25
 ---
 
 ## Table Of Contents
@@ -330,7 +330,7 @@ The states are vectors of small integers, so LTSmin uses **list decision diagram
 
 Biere, Cimatti, Clarke and Zhu named the problems their SAT approach was meant to fix: "For larger systems the BDDs generated during model checking become too large", "selecting the right ordering of BDD variables is very important", and "For many examples no space efficient variable ordering exists". Their results ([TACAS 1999](https://fmv.jku.at/papers/BiereCimattiClarkeZhu-TACAS99.pdf)):
 
-- **16x16 sequential multiplier:** SMV took 43,983 s for bit 6 and over 17 hours for bit 7; the SAT solver SATO took 208 s for bit 6, PROVE 2 s.
+- **16x16 sequential multiplier:** SMV took 43,983 s for bit 6 and over 17 hours for bit 7; the [[CDCL SAT Solving|SAT solver]] SATO took 208 s for bit 6, PROVE 2 s.
 - **DME liveness, 8 cells:** SMV took 19,595 s; SATO 1 s at bound 5. But BMC "could not verify the liveness property completely": without a bound on counterexample length, it only finds bugs.
 
 That gap (incompleteness) is what interpolation (2003, see [[Craig Interpolation in Synthesis and Verification]]) and IC3 later closed. Somenzi and Bradley describe BDD reachability as "monolithic": it "spend[s] all of [its] resources in computing one inductive assertion", which "often entails prohibitively large BDDs"; IC3 keeps per-step over-approximations but builds them from small clauses with no unrolling ([FMCAD 2011](https://www.cs.utexas.edu/~hunt/FMCAD/fmcad11/papers/inv3.pdf)). Even CTL, once BDD territory, has a SAT-based checker: IICTL maps EX to a SAT query, EU to IC3 and EG to the FAIR algorithm ([CAV 2012](https://plv.colorado.edu/papers/iictl-cav12.html)). See [[Hardware Model Checking with IC3 and k-Induction]].
@@ -425,6 +425,7 @@ Open problems:
 
 *The data structure underneath, the SAT methods that replaced it on hardware, and the fixpoint analyses that share its shape.*
 
+- [[CDCL SAT Solving]]: the engine of bounded model checking, called once per time step.
 - [[Binary Decision Diagrams]]: canonical form, Apply, the relational product, reordering and today's libraries.
 - [[Craig Interpolation in Synthesis and Verification]]: interpolation-based model checking, the first complete SAT method.
 - [[Hardware Model Checking with IC3 and k-Induction]] (planned): BMC, k-induction and IC3, the engines that won hardware safety.

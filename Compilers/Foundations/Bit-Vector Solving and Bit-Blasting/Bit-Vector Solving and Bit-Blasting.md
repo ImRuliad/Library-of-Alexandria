@@ -84,7 +84,7 @@ updated: 2026-12-25
 
 *A machine integer is a row of bits, so any question about it can be turned into a circuit and handed to a SAT solver. That translation, bit-blasting, is still the best general method. Multiplication is where it hurts, and most new work is about not building the multiplier.*
 
-- **The standard recipe** is: simplify the formula while it still talks about whole words, translate what is left into gates, convert the gates to clauses, run a SAT solver.
+- **The standard recipe** is: simplify the formula while it still talks about whole words, translate what is left into gates, convert the gates to clauses, run a [[CDCL SAT Solving|SAT solver]].
 - **It is exact.** Overflow, shifts and masks mean what the hardware does, which is why [[Translation Validation]] and [[Superoptimization]] tools use bit-vectors and not mathematical integers.
 - **Size grows with the operator.** In a plain textbook encoding, a 64-bit addition takes 571 two-input AND gates and a 64-bit multiplication 19,909 (counted for this note).
 - **Size is not the main problem.** Multipliers are hard for SAT solvers even when small: in a 2026 study, showing $a \cdot b = b \cdot a$ with the simplest encoding went from 2 seconds at 9 bits to a timeout at 13 ([Biere et al.](https://ceur-ws.org/Vol-4289/paper6.pdf)).
@@ -251,7 +251,7 @@ timeline
 
 *First the pipeline and the cheap steps, then why multiplication breaks it, then four ways around the multiplier, and finally how an answer can be checked.*
 
-Numbers marked "for this note" come from small scripts written for it, among them a basic SAT solver of about 60 lines. None of them is output from an SMT solver.
+Numbers marked "for this note" come from small scripts written for it, among them a basic SAT solver of about 60 lines ([[CDCL SAT Solving]] explains how one works). None of them is output from an SMT solver.
 
 ### The Pipeline
 
@@ -567,6 +567,7 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 
 *The tools that ask these questions, the solvers next door, and the proof formats that make the answers checkable.*
 
+- [[CDCL SAT Solving]]: the engine that gets the clauses, and why it learns so little from multipliers.
 - [[Translation Validation]], [[Superoptimization]] and [[Program Synthesis]]: the main sources of bit-vector queries in compilers.
 - [[Nonlinear Arithmetic in SMT Solvers]]: the same products over the integers, and the lemma loop that abstraction borrows.
 - [[Linear Arithmetic in SMT Solvers]]: fast, but blind to wraparound.

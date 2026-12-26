@@ -130,7 +130,7 @@ The gap between them is freedom. In synthesis it is exactly the don't-care set o
 
 ### Interpolants from Resolution Proofs
 
-A CDCL SAT solver that says UNSAT can log a **resolution refutation**: a DAG whose leaves are input clauses, whose inner nodes resolve two clauses on a pivot variable, and whose root is the empty clause. McMillan's system attaches a partial interpolant $p(c)$ to every node ([CAV 2003](https://ai.dmi.unibas.ch/research/reading_group/mcmillan-cav2003.pdf)):
+A [[CDCL SAT Solving|CDCL SAT solver]] that says UNSAT can log a **resolution refutation**: a DAG whose leaves are input clauses, whose inner nodes resolve two clauses on a pivot variable, and whose root is the empty clause. McMillan's system attaches a partial interpolant $p(c)$ to every node ([CAV 2003](https://ai.dmi.unibas.ch/research/reading_group/mcmillan-cav2003.pdf)):
 
 | Proof node | McMillan's $p(c)$ |
 |---|---|
@@ -418,6 +418,7 @@ Open problems:
 
 *Where interpolants are consumed, and the neighbouring techniques that compete with or feed them.*
 
+- [[CDCL SAT Solving]]: where the resolution proof comes from, one learned clause at a time.
 - [[Nonlinear Arithmetic in SMT Solvers]]: the same refinement loop, applied to multiplication.
 - [[Linear Arithmetic in SMT Solvers]]: Farkas interpolants, read off a simplex conflict.
 - [[Presburger Arithmetic and Quantifier Elimination]]: exact quantifier elimination for integers, the operation interpolation sidesteps.

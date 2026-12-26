@@ -448,6 +448,7 @@ Open problems as of late 2026:
 ---
 *The vault notes nearest to E-Graphs and Equality Saturation: the ideas it builds on and the ones that build on it.*
 
+- [[CDCL SAT Solving]] — SAT solvers now run congruence closure too, on gates recovered from clauses.
 - [[Superposition and Saturation Theorem Proving]] — Rewriting that orients each equation and keeps only the smaller side; Knuth-Bendix completion and critical pairs.
 - [[Classic Optimizations]] — The destructive passes and the phase-ordering problem equality saturation sidesteps.
 - [[Compiler Pipeline]] — Pass managers and why their order is hand-tuned.

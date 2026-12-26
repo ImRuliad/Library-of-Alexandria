@@ -405,7 +405,7 @@ The E column is from its [CASC-J13 description](https://tptp.org/CASC/J13/Procee
 
 If a clause falls into parts that share no variables, like $P(x) \lor Q(y)$, then one of the parts holds for all values. AVATAR gives each part a propositional name and works like this ([Voronkov, CAV 2014](https://link.springer.com/content/pdf/10.1007/978-3-319-08867-9_46.pdf)):
 
-1. Send $[P(x)] \lor [Q(y)]$ to an incremental SAT solver.
+1. Send $[P(x)] \lor [Q(y)]$ to an incremental [[CDCL SAT Solving|SAT solver]].
 2. The SAT solver returns a model, say $[P(x)]$ is true. The prover assumes the much shorter clause $P(x)$, tagged with that assertion.
 3. Inferences collect the tags of their premises. If the empty clause appears with tags $[P(x)], [R]$, the clause $\lnot[P(x)] \lor \lnot[R]$ goes back to the SAT solver.
 4. The solver finds a new model and the prover switches to it. Clauses whose tags are no longer true are set aside, not deleted.
@@ -550,6 +550,7 @@ Open problems:
 
 *Who calls these provers, who competes with them, and where the same ideas appear in compilers.*
 
+- [[CDCL SAT Solving]]: resolution without quantifiers, steered by conflicts.
 - [[Hammers and Premise Selection]]: the main customer, and the filter that makes large libraries usable.
 - [[SMT Quantifier Instantiation and Triggers]]: the other way to handle "for all" facts.
 - [[E-Graphs and Equality Saturation]]: rewriting that keeps every form instead of the smallest.
