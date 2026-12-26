@@ -225,7 +225,7 @@ if (m) emit(query, id, m);                           // one record for up to 8 p
 - **`mask`** has bit $k$ set if triangle $k$ is a real candidate.
 - **`emit`** writes one record per leaf. A second kernel opens the masks and runs the exact tests, with full warps.
 
-The code reads corners through an index, so a refit only has to update boxes. The byte counts above assume copies inside the leaf instead, which are read faster but must be rewritten every frame. The code was not compiled or run on a GPU, and `__device__` marks are left out.
+The code reads corners through an index, so a refit only has to update boxes. The byte counts above assume copies inside the leaf instead, which are read faster but must be rewritten every frame. The function gave the right masks as C++ on the CPU, for 200,000 random leaves. It was not run on a GPU, and `__device__` marks are left out.
 
 **The mask also shortens the list.** On the crumpled sheet each query has 55 candidates. As (query, triangle) pairs of 8 bytes that is 440 bytes. In patches of eight they sit in at most 15 leaves. With 24 bits for the leaf and 8 for the mask, each record is still 8 bytes, so at most 120 bytes.
 
