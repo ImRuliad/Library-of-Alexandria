@@ -6,7 +6,7 @@ tags:
   - hyperproperties
   - program-equivalence
   - information-flow
-status: draft
+status: complete
 sources:
   - https://ecommons.cornell.edu/bitstream/1813/11660/4/hyperproperties-tr.pdf
   - https://arxiv.org/pdf/2007.06421v1
@@ -164,6 +164,8 @@ A **k-safety** hyperproperty is one where the bad thing [never involves more tha
 | Average response time is below 1 s | No fixed number is enough |
 
 Several of these are things a compiler quietly relies on. [[Dataflow Analysis]] terminates because its transfer functions are monotone. A reduction loop can be split across [[Vectorization|vector lanes]] only if the operation is associative.
+
+The two rows on determinism and secrets assume that you ignore runs that never finish. Whether a run finishes can leak something too, and that stronger statement is [no longer k-safety](https://ecommons.cornell.edu/bitstream/1813/11660/4/hyperproperties-tr.pdf), because no finite piece of a run shows that it goes on forever.
 
 Associativity needs four because `(x+y)+z` against `x+(y+z)` is four calls of the operation.
 

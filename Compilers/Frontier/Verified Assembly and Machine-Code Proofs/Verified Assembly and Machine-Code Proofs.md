@@ -394,7 +394,7 @@ It pays where the odd corners matter: exception handlers, system registers, relo
 
 > Two runs with the same public inputs and different secrets produce the same list.
 
-This compares two runs of one program, so it uses the same logic as Route 3. It adds little when done together with correctness: for the copy routine, [277 lines in place of 180](https://arxiv.org/pdf/2505.14348). What the property does and doesn't promise is in [[Constant-Time Code Generation]].
+This compares two runs of one program, so it uses the same logic as Route 3 (more on it in [[Relational Verification and Hyperproperties]]). It adds little when done together with correctness: for the copy routine, [277 lines in place of 180](https://arxiv.org/pdf/2505.14348). What the property does and doesn't promise is in [[Constant-Time Code Generation]].
 
 **Memory.** This one surprises people. s2n-bignum's model is ["a flat byte-addressed array with no notion of 'valid' or 'allocated' addresses"](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md). So a correctness proof says that nothing outside the frame was *written*. It says nothing about stray *reads*. A routine that reads past the end of a buffer and ignores the result would pass, and crash on real hardware. That needs its own proof.
 
@@ -574,3 +574,4 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 - [[Undefined Behavior and Compiler Semantics]]: the source-level cousin of undefined flags.
 - [[Formally Verified OS Components]]: xv6, seL4 and pieces of Linux.
 - [[Formal Methods in Practice]]: the wider picture.
+- [[Relational Verification and Hyperproperties]]: the logic for two programs in general, and how tools find the alignment.

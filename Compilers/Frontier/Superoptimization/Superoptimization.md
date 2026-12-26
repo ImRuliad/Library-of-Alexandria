@@ -621,3 +621,4 @@ Open problems as of late 2026:
 - [[Bit Permutation Code Generation]] — Byte swaps and bit shuffles, where the shape of the program is easy and the masks are the puzzle.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — The Montgomery multiply behind STOKE's best-known result, and CryptOpt, which searches by timing real runs.
 - [[Verified Assembly and Machine-Code Proofs]] — CryptOpt's proved equivalence checker, and proofs for code that a constraint solver scheduled.
+- [[Relational Verification and Hyperproperties]] — How to prove a found program equal to the original when loops are involved.

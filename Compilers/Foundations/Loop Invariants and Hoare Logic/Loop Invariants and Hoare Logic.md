@@ -468,7 +468,7 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 |---|---|
 | [[Abstract Interpretation]], [[Dataflow Analysis]] | The compiler computes invariants automatically in a fixed domain (constants, intervals, nullness) |
 | [[Bounds Check Elimination]] | Removes a check when an inferred invariant such as $0 \le i < \text{len}$ proves it redundant |
-| [[Translation Validation]] | Validating a loop transformation needs a *relational* invariant linking the two programs' states; without one, validators fall back to unrolling |
+| [[Translation Validation]] | Validating a loop transformation needs a *relational* invariant linking the two programs' states (see [[Relational Verification and Hyperproperties]]); without one, validators fall back to unrolling |
 | [[Verified Lifting]] | Searches for a program summary *and* the invariants that prove it, using the same grammar for both |
 | [[Verified Compilers]] | A CPP 2026 paper builds a verified VC generator for a Dafny subset, so the step from invariants to formulas is itself proved ([CPP 2026](https://popl26.sigplan.org/details/CPP-2026-papers/9/Verified-VCG-and-Verified-Compiler-for-Dafny)) |
 | [[Dependent and Refinement Types]] | Liquid types and Flux turn refinements into VCs; liquid type inference is predicate-abstraction invariant inference in type form |
@@ -584,3 +584,4 @@ Soundness never depends on the model: a wrong invariant fails a VC. What the mod
 - [[Proof Stability in Auto-Active Verifiers]] — Why VC proofs flip after harmless edits or solver upgrades, and the opacity, fuel and pruning fixes.
 - [[Neural Network Verification]] — Another verification problem where soundness and scale pull against each other.
 - [[Verified Assembly and Machine-Code Proofs]] — The same before-and-after reasoning with a processor in place of a programming language.
+- [[Relational Verification and Hyperproperties]] — Hoare logic for two programs at once, where the invariant links both loops.

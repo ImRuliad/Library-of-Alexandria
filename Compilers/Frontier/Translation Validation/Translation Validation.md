@@ -152,7 +152,7 @@ Alive2's engineering compromises around this: it gives each use of an `undef` va
 
 *For anything bigger than a peephole, the validator needs to know which point in the target corresponds to which point in the source, and what holds there. That map is a simulation relation; finding it is the hard part.*
 
-Pnueli's recipe had three ingredients: a common semantic model for source and target, refinement as the correctness notion, and a syntactic, simulation-based proof method ([TACAS 1998](https://link.springer.com/chapter/10.1007/BFb0054170)). A simulation relation is a set of pairs (source program point, target program point) with a formula relating the two states at each pair. If the relation holds at entry, is preserved along every pair of matched paths, and implies equal observable behavior at exits, the target refines the source.
+Pnueli's recipe had three ingredients: a common semantic model for source and target, refinement as the correctness notion, and a syntactic, simulation-based proof method ([TACAS 1998](https://link.springer.com/chapter/10.1007/BFb0054170)). A simulation relation is a set of pairs (source program point, target program point) with a formula relating the two states at each pair. How to choose the pairs is the *alignment* problem; see [[Relational Verification and Hyperproperties]]. If the relation holds at entry, is preserved along every pair of matched paths, and implies equal observable behavior at exits, the target refines the source.
 
 ```mermaid
 flowchart LR
@@ -589,3 +589,4 @@ Open problems:
 - [[CRC and GF(2) Code Generation]] — CRC loop replacement as a case study: a poison-address bug that a refinement check catches.
 - [[Division by Constants and Strength Reduction]] — Rewrites whose correctness rests on a number-theory lemma rather than on a solver.
 - [[Verified Assembly and Machine-Code Proofs]] — Equivalence proofs between two assembly versions, and proofs that skip the source altogether.
+- [[Relational Verification and Hyperproperties]] — Relational logic, product programs and alignment: the theory behind relating two programs, and tools that validate loops without unrolling.

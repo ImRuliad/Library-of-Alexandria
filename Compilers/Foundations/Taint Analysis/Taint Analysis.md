@@ -470,3 +470,4 @@ Open problems worth watching:
 - [[String Analysis]] — What it takes to check that a sanitizer really neutralizes an attack.
 - [[Sanitizers]] — Compiler run-time checkers; MSan's shadow propagation is dynamic taint by another name.
 - [[Language Servers and IDE Tooling]] — Where taint findings and traces are shown to developers.
+- [[Relational Verification and Hyperproperties]] — Noninterference as a statement about two runs, and how it is proved.

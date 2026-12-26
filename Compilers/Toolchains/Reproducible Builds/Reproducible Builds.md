@@ -101,7 +101,7 @@ where $s$ is the source, $e$ the build environment (compiler versions, libraries
 
 $$s_1 = s_2 \;\wedge\; e_1 = e_2 \;\wedge\; i_1 = i_2 \;\Rightarrow\; \mathrm{hash}(a_1) = \mathrm{hash}(a_2).$$
 
-In plain English: if two people agree on the source, the tools and the recipe, they get byte-identical output, whatever their clock, username, directory, CPU count or locale says. Any byte that depends on something outside $(s, e, i)$ is a bug.
+In plain English: if two people agree on the source, the tools and the recipe, they get byte-identical output, whatever their clock, username, directory, CPU count or locale says. Any byte that depends on something outside $(s, e, i)$ is a bug. A statement about two runs like this one is a *hyperproperty*; see [[Relational Verification and Hyperproperties]].
 
 The definition deliberately includes the environment. A Debian package built with GCC 13 need not match one built with GCC 14; what matters is that the environment can be recorded and recreated. Go 1.21 goes further and makes the host irrelevant: "its only relevant input is the source code for that build" ([Go blog](https://go.dev/blog/rebuild)).
 
@@ -408,3 +408,4 @@ Open problems:
 - [[Boot Process]] — Measured boot records hashes of each stage; reproducible builds let anyone predict those hashes.
 - [[Deterministic and Batch-Invariant Kernels]] — Determinism of GPU kernel results, the run-time cousin of build determinism.
 - [[Determinism in ML Compilers]] — ML compilers that emit the same code but give batch-dependent numbers.
+- [[Relational Verification and Hyperproperties]] — Reproducibility as a statement about two runs, next to determinism, secrecy and timing.

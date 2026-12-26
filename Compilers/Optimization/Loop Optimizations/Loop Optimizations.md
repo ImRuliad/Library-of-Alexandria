@@ -507,3 +507,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[CRC and GF(2) Code Generation]] — What replaces a recognized CRC loop: table, carry-less multiply or CRC instruction, and why the endless-loop bug in GCC 16.1 happened.
 - [[Division by Constants and Strength Reduction]] — The other strength reduction, for operations with a constant operand.
 - [[Bit Permutation Code Generation]] — Bit-reversal loops are recognized only after full unrolling, so the unroller's size limit decides.
+- [[Relational Verification and Hyperproperties]] — Which loop passes can be proved by stepping two loops together, and why interchange and tiling need a different argument.

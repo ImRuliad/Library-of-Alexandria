@@ -546,3 +546,4 @@ Open problems as of late 2026:
 - [[Division by Constants and Strength Reduction]] — CompCert's proof of division by constants: an untrusted search plus a small proved check.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — What Fiat Cryptography, CryptOpt and s2n-bignum generate and prove, and why ordinary compilers fall short.
 - [[Verified Assembly and Machine-Code Proofs]] — The opposite approach: leave the compiler alone and prove what the bytes do.
+- [[Relational Verification and Hyperproperties]] — What a compiler correctness theorem preserves, and which statements about several runs it doesn't.

@@ -473,3 +473,4 @@ Open problems as of late 2026:
 - [[Floating-Point Error Analysis Tools]] — Herbie's rewriting in depth, its egglog backend, and eggshel's e-graph search for backward-error proofs.
 - [[Logic Synthesis with And-Inverter Graphs]] — ABC's structural choices as a bounded e-graph, and E-Syn's e-graph logic synthesis.
 - [[Verified Assembly and Machine-Code Proofs]] — CryptOpt's checker: an e-graph without union-find, proved in Coq.
+- [[Relational Verification and Hyperproperties]] — KestRel stores every way of interleaving two programs in one e-graph and extracts the easiest to verify.

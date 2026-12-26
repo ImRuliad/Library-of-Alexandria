@@ -120,7 +120,7 @@ $$
 P \text{ is constant-time} \iff \forall p, k_1, k_2.\; \mathrm{leak}(P, (p, k_1)) = \mathrm{leak}(P, (p, k_2))
 $$
 
-*In plain English: run the program twice with the same public inputs and different secrets; if the attacker-visible trace is identical, the program is constant-time.* It is a two-run ("relational") property, which is why tools that check it run the program twice symbolically or compare two traces.
+*In plain English: run the program twice with the same public inputs and different secrets; if the attacker-visible trace is identical, the program is constant-time.* It is a two-run ("relational") property (see [[Relational Verification and Hyperproperties]]), which is why tools that check it run the program twice symbolically or compare two traces.
 
 A compiler **preserves** constant time if
 
@@ -475,3 +475,4 @@ flowchart LR
 - [[Bit Permutation Code Generation]] — Table-free ways to permute bits, and `PEXT` on older AMD chips, whose running time depends on the mask.
 - [[Multiword Arithmetic and Montgomery Multiplication]] — Why big-number code loses its carries in a compiler, and a masked subtraction that LLVM 23 turns into a branch.
 - [[Verified Assembly and Machine-Code Proofs]] — How the property is stated and proved for finished machine code, as two runs with the same event list.
+- [[Relational Verification and Hyperproperties]] — Why leaks are statements about two runs, and why a correct compiler doesn't have to preserve them.

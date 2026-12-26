@@ -515,3 +515,4 @@ See [[LLM-Generated RTL]] for the benchmarks themselves and [[Reward Hacking in 
 - [[SAT-Based Design Debugging]]: finding which gates or statements explain a counterexample, once a true NEQ is confirmed.
 - [[Proof Complexity for Solver Builders]]: which circuit identities have short proofs, and why finding matching nodes matters.
 - [[XOR and Algebraic Reasoning in Solvers]]: how multipliers are checked with polynomials when SAT sweeping finds no matching nodes.
+- [[Relational Verification and Hyperproperties]]: the software version of comparing two designs, where matching up the steps is the hard part.
