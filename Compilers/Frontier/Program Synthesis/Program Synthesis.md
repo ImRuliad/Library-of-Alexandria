@@ -526,7 +526,7 @@ On the verified-code side, *vericoding*, defined as "LLM-generation of formally 
 | Choice | Buys | Costs |
 |---|---|---|
 | Examples as spec | Anyone can write them | Ambiguous; needs ranking or interaction; no guarantee off the examples |
-| Logical spec or reference code | A proof for all inputs | Someone must write a correct spec; verification can be slow (multiply, divide, floating point) |
+| Logical spec or reference code | A proof for all inputs | Someone must write a correct spec; verification can be slow (multiply, divide, [[Floating-Point Decision Procedures\|floating point]]) |
 | Sketches and grammars | Huge pruning, readable output | Human must guess the shape; wrong grammar means no solution (SyGuS paper's linear-grammar `max` example) |
 | Enumeration | Complete, finds smallest program | Exponential in program size; only small programs without strong pruning |
 | CEGIS | Few examples suffice | Each round is an SMT call; hard theories make the verifier the bottleneck |

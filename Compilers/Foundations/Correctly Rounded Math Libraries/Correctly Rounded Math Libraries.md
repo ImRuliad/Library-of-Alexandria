@@ -438,3 +438,4 @@ Notes on the glibc row: the 2.43 and 2.44 entries come from the NEWS file, which
 - [[Floating-Point Error Analysis Tools]] — Herbie, FPTaylor, Satire and Daisy: error bounds for whole expressions built from these calls.
 - [[Deterministic and Batch-Invariant Kernels]] — The other half of reproducible numerics, reduction order on GPUs.
 - [[Determinism in ML Compilers]] — The compiler side of reduction order: autotuning, split reductions and deterministic modes.
+- [[Floating-Point Decision Procedures]] — What solvers can decide about floats, and why `sin` and `exp` are outside it.

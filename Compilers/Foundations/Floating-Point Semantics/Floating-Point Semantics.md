@@ -402,7 +402,7 @@ A floating-point rewrite is correct only if it is correct for every input, inclu
 
 | Tool | Question it answers | How | Result |
 |---|---|---|---|
-| **Alive-FP** (SAS 2016), then Alive2 | Is this LLVM peephole bit-exact? | SMT floating-point theory (Z3); `nsz` as a nondeterministic sign; `nnan`/`ninf` as poison | 104 LLVM 3.8 FP optimizations checked; 7 wrong ones found, e.g. PR26746, wrong for $x = -0.0$ ([paper](https://people.cs.rutgers.edu/%7Esn349/papers/alive-fp-sas16.pdf)) |
+| **Alive-FP** (SAS 2016), then Alive2 | Is this LLVM peephole bit-exact? | SMT [[Floating-Point Decision Procedures\|floating-point theory]] (Z3); `nsz` as a nondeterministic sign; `nnan`/`ninf` as poison | 104 LLVM 3.8 FP optimizations checked; 7 wrong ones found, e.g. PR26746, wrong for $x = -0.0$ ([paper](https://people.cs.rutgers.edu/%7Esn349/papers/alive-fp-sas16.pdf)) |
 | **Herbie** (PLDI 2015) | Is there a *more accurate* way to write this? | Sample 256 inputs, compare to MPFR, rewrite with 126 rules in an e-graph, split input ranges | All 28 Hamming textbook examples improved; patches merged into Math.js ([paper](https://fpbench.cs.washington.edu/pldi15-paper.pdf)) |
 | **Differential testing with tolerances** | Does the output look close enough? | Run both versions, compare within an epsilon | Cheap, but the tolerance is a hole an optimizer can hide in ([[LLM-Written Kernels]]) |
 
@@ -464,7 +464,7 @@ Two results show the range of fixes:
 - **Contraction is non-local.** FMA formation after inlining or LTO means a function's results depend on its callers, the problem `-ffp-contract=local` targets. Clang's front-end `fmuladd` avoids this for `on`, but not for `fast`.
 - **Value flags are undefined-behavior generators.** `nnan` and `ninf` make a NaN `poison`, "a potent tool for exploiting undefined behavior" ([Cranmer](https://discourse.llvm.org/t/rfc-improving-ir-fast-math-semantics/78736)). The measured `has_nan` deletion is the floating-point version of the signed-overflow check that disappears in C.
 - **Global state leaks.** FTZ/DAZ and rounding modes are per-thread hardware state; one library built with `-ffast-math` can change another's results, and LLVM still cannot express per-instruction denormal handling.
-- **Oracles.** With reassociation there is no single right answer, so testing uses tolerances, and tolerances can hide real bugs or deliberate shortcuts ([[LLM-Written Kernels]]). Verification over reals misses rounding; verification over IEEE floats is expensive in SMT. Mixed approaches (Herbie-style sampling against high precision, bounded-error proofs) are not yet compiler-integrated; [[Floating-Point Error Analysis Tools]] covers the tools and the first prototype passes.
+- **Oracles.** With reassociation there is no single right answer, so testing uses tolerances, and tolerances can hide real bugs or deliberate shortcuts ([[LLM-Written Kernels]]). Verification over reals misses rounding; verification over IEEE floats is [[Floating-Point Decision Procedures|expensive in SMT]]. Mixed approaches (Herbie-style sampling against high precision, bounded-error proofs) are not yet compiler-integrated; [[Floating-Point Error Analysis Tools]] covers the tools and the first prototype passes.
 - **Low precision makes all of this worse.** With bfloat16's $u \approx 3.9 \times 10^{-3}$, summation order can change results in the second decimal place, so the order an ML compiler picks for a reduction is part of the model's numerics, not an implementation detail ([[ML Compilers]]).
 
 ## ***Resources***
@@ -532,3 +532,4 @@ Two results show the range of fixes:
 - [[Correctly Rounded Math Libraries]] — CORE-MATH, LLVM libc and glibc: one right answer for `exp` and `sin`, and how compilers fold them.
 - [[Determinism in ML Compilers]] — How TorchInductor and XLA pick reduction orders, and the switches that pin them.
 - [[Floating-Point Error Analysis Tools]] — How wrong a result is: Herbie, FPTaylor, Satire, Daisy and mixed-precision tuners.
+- [[Floating-Point Decision Procedures]] — Solvers that decide, for every input, whether a float rewrite is bit-exact.

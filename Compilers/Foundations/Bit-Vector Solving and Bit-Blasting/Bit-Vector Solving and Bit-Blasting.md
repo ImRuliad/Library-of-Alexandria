@@ -241,7 +241,7 @@ timeline
 - **Eager wins (2007).** STP did all word-level work up front and then called an unmodified SAT solver. Its principle was to "procrastinate when faced with hard problems": put off any transformation that could blow the formula up. It was built for the queries of EXE, a tool that generates tests for C programs ([Ganesh and Dill](https://link.springer.com/content/pdf/10.1007/978-3-540-73368-3_52.pdf)).
 - **Shrink, check, grow (2007).** UCLID gave each variable only a few free bits and sign-extended the rest. A solution of the small problem is a solution of the real one. If there is none, the unsat core shows which parts mattered, and the solver checks just those at full width ([Bryant et al.](https://www.cs.cmu.edu/~bryant/pubdir/tacas07.pdf)). The idea that wide problems often have narrow reasons returns below.
 - **Eager versus lazy (2014).** A *lazy* solver lets the main search pick a few constraints at a time and tries cheap reasoning on them first: equality, slicing, inequalities, and bit-blasting last. On 3,786 benchmarks CVC4's eager mode solved 2,912, the lazy mode 3,442, and both run side by side 3,549. Eager was better on hardware equivalence, lazy where the word structure mattered ([Hadarean et al.](http://theory.stanford.edu/~barrett/pubs/HBJ+14.pdf)).
-- **Eager again.** Today's leading solvers simplify hard, then bit-blast in one go. Bitwuzla, successor of Boolector, bit-blasts "eagerly" but keeps the other theories (arrays, functions, floating point) lazy: each is replaced by unknowns, with lemmas added when a model violates it ([CAV 2023](https://bitwuzla.github.io/data/NiemetzP-CAV23.pdf)).
+- **Eager again.** Today's leading solvers simplify hard, then bit-blast in one go. Bitwuzla, successor of Boolector, bit-blasts "eagerly" but keeps arrays and functions lazy: they are replaced by unknowns, with lemmas added when a model violates them. Floating point is translated eagerly as well, into bit-vectors ([[Floating-Point Decision Procedures|word-blasting]]) ([CAV 2023](https://bitwuzla.github.io/data/NiemetzP-CAV23.pdf)).
 
 ---
 
@@ -582,3 +582,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Craig Interpolation in Synthesis and Verification]] and [[Symbolic Model Checking]]: users of incremental bit-vector solving.
 - [[Classic Optimizations]] and [[Bounds Check Elimination]]: the rewrites being checked.
 - [[Proof Stability in Auto-Active Verifiers]]: what slow queries do to a verified project.
+- [[Floating-Point Decision Procedures]]: floats turned into bit-vector formulas, with a wide product inside every multiplication.

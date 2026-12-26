@@ -405,7 +405,7 @@ Open problems:
 
 - **The solver as a build dependency.** An Isabelle `smt` proof re-runs its solver on every build unless certificates are cached, and a Lean `smt` call re-runs cvc5. A solver upgrade can then break a proof that was fine yesterday, the same brittleness auto-active verifiers suffer from ([[Proof Stability in Auto-Active Verifiers]]). Stored certificates (`smt_certificates`, `bv_check`) and hint-based scripts are the two known escapes.
 - **Quantifiers.** Most published coverage is quantifier-free or light on quantifiers; SMTCoq excludes them by design. Real verification conditions are dominated by quantified axioms ([[SMT Quantifier Instantiation and Triggers]]).
-- **Theories still missing.** Isabelle's Alethe pipeline lists bit-vector rules as future work ([ITP 2025](https://drops.dagstuhl.de/storage/00lipics/lipics-vol352-itp2025/html/LIPIcs.ITP.2025.26/LIPIcs.ITP.2025.26.html)); lean-smt lists bit-vectors, floats and strings as future work ([lean-smt](https://arxiv.org/pdf/2505.15796)). Arithmetic certificates are covered in more depth in [[Linear Arithmetic in SMT Solvers]].
+- **Theories still missing.** Isabelle's Alethe pipeline lists bit-vector rules as future work ([ITP 2025](https://drops.dagstuhl.de/storage/00lipics/lipics-vol352-itp2025/html/LIPIcs.ITP.2025.26/LIPIcs.ITP.2025.26.html)); lean-smt lists bit-vectors, [[Floating-Point Decision Procedures|floats]] and strings as future work ([lean-smt](https://arxiv.org/pdf/2505.15796)). Arithmetic certificates are covered in more depth in [[Linear Arithmetic in SMT Solvers]].
 - **Translation soundness edge cases.** Empty sorts, `Nat` subtraction, partial functions such as division by zero: each needs a proved encoding or a reconstruction that fails safely.
 - **Auto-active to interactive.** No mainstream auto-active verifier yet sends its verification conditions to a kernel. Z3's F*/Pulse checker and the Dafny IPM are the nearest steps; the gap is the size and quantifier load of real VCs, not the idea.
 
@@ -472,3 +472,4 @@ Open problems:
 - [[Pseudo-Boolean Proof Logging]]: PBLean imports VeriPB certificates into Lean by reflection, the same trade-off as `bv_decide`.
 - [[Autoformalization]]: AI-written proofs that lean on these tactics.
 - [[Formal Methods in Practice]]: industrial use of proof assistants and solvers.
+- [[Floating-Point Decision Procedures]]: the theory cvc5 has no full proofs for yet.

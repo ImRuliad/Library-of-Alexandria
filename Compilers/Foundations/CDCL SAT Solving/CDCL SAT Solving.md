@@ -611,3 +611,4 @@ Learning saves 11 to 16%, where for the adder it turned $2^{24}$ into 347. Each 
 - [[Superposition and Saturation Theorem Proving]]: the first-order cousin, which can use a SAT solver inside.
 - [[E-Graphs and Equality Saturation]]: congruence closure as the main engine.
 - [[Proof Stability in Auto-Active Verifiers]]: living with unpredictable solving times.
+- [[Floating-Point Decision Procedures]]: the same learning loop, run on intervals of floats.

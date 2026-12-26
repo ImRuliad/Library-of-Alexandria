@@ -488,3 +488,4 @@ The research tools all take a single expression in FPCore and return a better on
 - [[Mixed-Precision Iterative Refinement and HPL-MxP]] — Recovering double accuracy from low-precision factorizations.
 - [[Low-Precision Formats - FP8, FP4 and MX]] — The formats precision tuners now target.
 - [[Reproducible Floating-Point Summation]] — Making sums order-independent, a different fix for the same rounding.
+- [[Floating-Point Decision Procedures]] — The other question: whether two float expressions are exactly equal, not how far off they are.

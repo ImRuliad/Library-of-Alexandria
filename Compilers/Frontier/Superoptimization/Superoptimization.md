@@ -544,7 +544,7 @@ quadrantChart
 Open problems as of late 2026:
 
 - **Scale beyond windows.** Loops, memory and calls are mostly out of reach. Lens's context-aware windows, K2's modular verification and STOKE's loop work for Native Client are partial answers; LLMs reach longer programs but give up proofs (SuperCoder, AsmEvo).
-- **Proof versus test.** Massalin, GSO and today's LLM assembly tools accept test-passing code; Souper, Minotaur and LLM-VeriOpt demand a proof. Undefined behaviour, `poison` and floating point make the proof side harder, and verifiers have bugs too (Lampo found one in Alive2).
+- **Proof versus test.** Massalin, GSO and today's LLM assembly tools accept test-passing code; Souper, Minotaur and LLM-VeriOpt demand a proof. Undefined behaviour, `poison` and [[Floating-Point Decision Procedures|floating point]] make the proof side harder, and verifiers have bugs too (Lampo found one in Alive2).
 - **Generalization and landing.** The bottleneck has moved from *finding* to *upstreaming*. Hydra and LPG automate generalization, but PeepholeBench shows agents still write patches that are too narrow, and InstCombine's guide rejects folds without real-world evidence.
 - **Profitability.** Souper made Clang 4.4% smaller but 2% slower; Bansal-Aiken and Minotaur gains are single-digit percent on SPEC. Cost models (static latency, uOps from LLVM-MCA) remain proxies, and [[Instruction Scheduling]] and [[Register Allocation]] effects are invisible to IR-level search.
 - **Which search?** Enumerative, stochastic, symbolic, rewrite-based and LLM-guided search each win somewhere; Lens's cooperative result and the 2026 showdown suggest combinations beat any one. Finding missed rules by search overlaps heavily with [[Compiler Testing and Fuzzing]].
@@ -613,3 +613,4 @@ Open problems as of late 2026:
 - [[Floating-Point Error Analysis Tools]] — Herbie as a numerical superoptimizer, and GrowLibm's search for new libm primitives.
 - [[Compiler Benchmarking Methodology]] — How the SPEC functions and timings that superoptimizers report against are produced and summarized.
 - [[Exact Logic Synthesis]] — The same smallest-program search for Boolean circuits, with SAT queries per size and precomputed NPN libraries.
+- [[Floating-Point Decision Procedures]] — The solvers behind Minotaur's float rewrites.

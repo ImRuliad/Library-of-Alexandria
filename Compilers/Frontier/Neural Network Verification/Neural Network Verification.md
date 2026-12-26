@@ -641,3 +641,4 @@ quadrantChart
 - [[Distributed Training]] — Tensor parallelism and FSDP reused to shard bound propagation across GPUs.
 - [[Compiler Testing and Fuzzing]] — Counterexample search and SoundnessBench play the role of differential testing for verifiers.
 - [[Floating-Point Semantics]] — IEEE 754, reduction order and fast-math: the gap between real-valued proofs and compiled networks.
+- [[Floating-Point Decision Procedures]] — Bit-exact reasoning about floats, and what it costs.

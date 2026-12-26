@@ -495,3 +495,4 @@ Leaving out `#[trigger]` makes Verus pick `s[i]` itself, and then the same asser
 - [[Formally Verified OS Components]] and [[Formal Methods in Practice]]: Verus and Dafny projects where proof stability is an engineering cost.
 - [[Kernel-Checked SMT Proofs in Proof Assistants]]: replaying solver proofs in Isabelle and Lean, and `grind`'s in-kernel E-matching.
 - [[Hammers and Premise Selection]]: choosing which quantified library facts reach the solver at all.
+- [[Floating-Point Decision Procedures]]: triggers that match on current bounds instead of syntax.
