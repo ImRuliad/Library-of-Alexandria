@@ -369,6 +369,7 @@ Now mixed radii from $1$ to $10$ with the old "largest radius for everyone" rule
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A software wide tree for collision, and how fast it goes stale under refits.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The software option between refit and rebuild, which the driver does not offer.
 - [[Wide BVH Construction on GPUs]] — What a driver has to do to build a wide tree, seen in open code.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — What drivers store in the leaves of these trees, and bytes per triangle by vendor.
 - [[Choosing NxN, SAP or BVH Per World]] — Planned: picking a broad phase per world.
 - [[Batched Continuous Collision Detection on GPUs]] — Where RT-CCD sits among CCD methods.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — Exact mesh CCD in software.

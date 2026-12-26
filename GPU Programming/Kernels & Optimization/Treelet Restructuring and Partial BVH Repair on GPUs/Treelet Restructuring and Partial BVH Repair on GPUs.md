@@ -477,6 +477,7 @@ The authors put the treelet method's cost down to redundant work, since its patc
 *Where the trees come from, how they are searched, and the parallel patterns that repair relies on.*
 
 - [[Wide BVH Construction on GPUs]] — The fast builders that repair has to beat.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Grouping at the leaves instead of in the middle of the tree.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — How fast a refit tree goes stale, and one subtree per component.
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The wide node that makes repair harder.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Links that a repair would break.

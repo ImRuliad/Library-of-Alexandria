@@ -449,6 +449,7 @@ The rebuild question matters because collapsing and compressing adds build work 
 - [[Ray-Tracing-Core Collision Detection]] — Letting fixed-function units do the walk.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Overlap queries that find each pair once.
 - [[Wide BVH Construction on GPUs]] — How the wide nodes are built, and which slot each child gets.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — How many triangles a leaf should hold, and how to store them in fewer bytes.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repairing a decayed tree piece by piece instead of rebuilding it.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — The same idea for collision queries: nodes without links, refit cost and measured times.
 - [[Batched Continuous Collision Detection on GPUs]] — Where BVH broad phases are used.

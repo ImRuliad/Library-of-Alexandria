@@ -409,7 +409,7 @@ For a tree in your own CUDA kernel, pairs are the safe first step. They need no 
 
 - **The last two rows are the same hardware.** Pairs are one reason for the gap. Smaller 16-bit boxes are another.
 - **NVIDIA's format is not public,** so nobody outside can say why it is so small.
-- **RDNA 4 was far from full.** The format could reach about 8 bytes per triangle for dense meshes, by the author's estimate. The author suspects that the driver limits triangles per leaf. Other testers saw "more than two triangle pairs" per node often, with results that "vary wildly" from game to game ([Chips and Cheese](https://old.chipsandcheese.com/?p=35892)).
+- **RDNA 4 was far from full.** The format could reach about 8 bytes per triangle for dense meshes, by the author's estimate. The author suspects that the driver limits triangles per leaf. Chips and Cheese often saw "more than two triangle pairs" per node, with an efficiency that "varies wildly" from game to game ([article](https://old.chipsandcheese.com/?p=35892)).
 
 **Mesa's RADV driver is catching up.**
 

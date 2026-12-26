@@ -411,6 +411,7 @@ Open problems:
 
 - [[Incremental Recoloring for Changing Scatter Patterns]] — Repairing colorings when the graph changes, and when to rebuild instead.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Atomic-maximum locks that choose non-overlapping tree patches by gain.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Pairing mesh triangles by mutual best choice inside a warp.
 - [[Algebraic Multigrid on GPUs]] — PMIS, MIS-2 and matching as coarsening, and the smoother choices that coloring enables.
 - [[Incomplete Factorization Preconditioners on GPUs]] — Multicolor ILU and the iteration cost of reordering.
 - [[Sparse Triangular Solve Kernels]] — Level scheduling, the alternative to coloring for triangular solves.

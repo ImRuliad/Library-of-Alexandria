@@ -433,6 +433,7 @@ How to read it:
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — Walking a binary tree without a stack.
 - [[Vertex Covers and Symmetric Self-Collision Queries]] — Finding each pair once and choosing who asks.
 - [[Wide BVH Construction on GPUs]] — How to collapse a binary tree quickly, why its nodes end up half full, and when it pays.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Leaves with more than one triangle, and what that does to the tree above them.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Fixing the stale parts of a refit tree, and why sliding sheets are the hard case.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary trees and their refit.
 - [[GPU Contact Detection for Cloth and Soft Bodies]] — Planned: the queries in a cloth solver.

@@ -449,6 +449,7 @@ Sources: [ArborX changelog](https://raw.githubusercontent.com/arborx/ArborX/mast
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — Repair rewires nodes, so the links in a repaired patch must be set again.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — A wide tree with no links at all, whose walk keeps one 64-bit integer.
 - [[Wide BVH Construction on GPUs]] — The extra step that a binary rope tree avoids.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — Putting more than one triangle in a leaf, which removes tree nodes.
 - [[Collision-Free Line Searches in GPU IPC]] — A solver step that walks these trees every iteration.
 - [[Active-Set-Aware CCD for Augmented Lagrangian Contact]] — Avoiding the walk by reusing its results.
 - [[Primitive-Level CCD on GPUs - Scalable CCD and Tight Inclusion]] — What happens to the pairs a walk finds.

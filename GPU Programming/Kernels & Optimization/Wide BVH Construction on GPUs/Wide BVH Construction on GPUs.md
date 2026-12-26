@@ -89,7 +89,7 @@ The fast GPU builders are **binary**. They sort triangles along a space-filling 
 
 Stage 2 reads the binary tree from the root down, so each level waits for the one above. Barbier and Paulin say that in practice it "is often more expensive than the binary hierarchy construction with a fast build algorithm" ([paper](https://wbrbr.org/publications/FusedCollapsing/data/paper.pdf)).
 
-**Where the time goes.** H-PLOC on a Radeon 7900 XT, including triangle pairing and sorting ([paper](https://gpuopen.com/download/publications/HPLOC.pdf)):
+**Where the time goes.** H-PLOC on a Radeon 7900 XT, including [[Leaf Packing and Triangle Pairs in GPU BVHs|triangle pairing]] and sorting ([paper](https://gpuopen.com/download/publications/HPLOC.pdf)):
 
 | Scene | Triangles | Whole build | Conversion to 4-wide | Share |
 |---|---|---|---|---|
@@ -431,7 +431,7 @@ Two shortcuts skip collapsing altogether:
 - **Rotated boxes as a last pass.** An AMD team builds an 8-wide tree with H-PLOC and top-down widening, then lets each node pick one of 104 rotations for its children's boxes. On an RX 9070 XT the build takes 8% to 18% longer. Bounce rays trace 32% faster on average ([2025 paper](https://arxiv.org/pdf/2506.22849)).
 - **Merged nodes.** A 2026 paper lets several half-empty nodes share one memory block. With a greedy collapse into blocks for seven children, that raises the average from about 4.0 to 5.2. Its trace results come from a simulator and its build times from a CPU ([paper](https://graphics.cs.utah.edu/research/projects/bvh-merged-nodes/Memory_Efficient_Bounding_Volume_Hierarchies_with_Merged_Nodes-HPG_2026.pdf)).
 - **Repair instead of rebuild.** Barbier's thesis (March 2026) adds a method that restructures a sampled set of small subtrees of a wide tree in parallel. Only its introduction could be read here, so no numbers ([thesis record](https://theses.fr/2026UTLSS039/abes)). The idea, and a test of it against periodic rebuilds, is in [[Treelet Restructuring and Partial BVH Repair on GPUs]].
-- **Memory still varies widely.** For the same 1.75-million-triangle scene, one test in March 2025 found 18.8 bytes per triangle on an RTX 5070 and 47.9 on a Radeon 9070 ([zeux.io](https://zeux.io/2025/03/31/measuring-acceleration-structures/)). Triangle storage is part of that, not only node fill.
+- **Memory still varies widely.** For the same 1.75-million-triangle scene, one test in March 2025 found 18.8 bytes per triangle on an RTX 5070 and 47.9 on a Radeon 9070 ([zeux.io](https://zeux.io/2025/03/31/measuring-acceleration-structures/)). Triangle storage is part of that, not only node fill ([[Leaf Packing and Triangle Pairs in GPU BVHs]]).
 
 ## ***Trade-offs & Open Problems***
 ---
@@ -462,7 +462,7 @@ Two shortcuts skip collapsing altogether:
 - [Karras and Aila, Fast Parallel Construction of High-Quality BVHs](https://research.nvidia.com/sites/default/files/pubs/2013-07_Fast-Parallel-Construction/karras2013hpg_paper.pdf) (HPG 2013): judging builders by build plus trace time.
 - [Mesa's 4-wide](https://fuchsia.googlesource.com/third_party/mesa/+/main/src/amd/vulkan/bvh/encode.comp) and [8-wide encoders](https://fuchsia.googlesource.com/third_party/mesa/+/main/src/amd/vulkan/bvh/encode_gfx12.comp): short, readable production shaders. Read from Google's copy of the Mesa tree, which may lag behind.
 - [cuBQL's wide builder](https://raw.githubusercontent.com/NVIDIA/cuBQL/main/cuBQL/builder/cuda/wide_gpu_builder.h): the simplest collapse, in CUDA.
-- [HIPRT slides](https://meistdan.github.io/publications/hiprt/slides.pdf), [2026 HIP ray tracing report](https://arxiv.org/pdf/2603.00292) and [HIPRT page](https://gpuopen.com/hiprt/): AMD's library. Version 3.2.0 came out in December 2026; the page says nothing about its conversion step.
+- [HIPRT slides](https://meistdan.github.io/publications/hiprt/slides.pdf), [2026 HIP ray tracing report](https://arxiv.org/pdf/2603.00292) and [HIPRT page](https://gpuopen.com/hiprt/): AMD's library. The page dates version 3.2.0 to December 2026, although [Phoronix](https://phoronix.com/news/AMD-HIPRT-3.2) reported its release on October 21. It says nothing about the conversion step.
 - [DOBB-BVH](https://arxiv.org/pdf/2506.22849) (2025) and [Merged Nodes](https://graphics.cs.utah.edu/research/projects/bvh-merged-nodes/Memory_Efficient_Bounding_Volume_Hierarchies_with_Merged_Nodes-HPG_2026.pdf) (HPG 2026): two extra passes on finished wide trees.
 - [Phoronix on RADV and H-PLOC](https://www.phoronix.com/news/RADV-Vulkan-Driver-HPLOC-Valve), the [small-build pull request](https://github.com/aurora-silicon/mesa/pull/870) and [zeux.io on memory](https://zeux.io/2025/03/31/measuring-acceleration-structures/): practice in drivers.
 - **Not read:** the full text of [Barbier's thesis](https://theses.fr/2026UTLSS039/abes), because its host refused the download.
@@ -475,6 +475,7 @@ Two shortcuts skip collapsing altogether:
 - [[Short Stacks and Wide BVH Traversal on GPUs]] — The 80-byte node and the search that this builder feeds.
 - [[8-Wide BVHs for Collision and Overlap Queries]] — Wide trees without links, and refit cost.
 - [[Treelet Restructuring and Partial BVH Repair on GPUs]] — The older way to a good tree, now a way to repair one.
+- [[Leaf Packing and Triangle Pairs in GPU BVHs]] — What sits in the leaves, and how pairing shrinks the input of every build phase.
 - [[Escape Links and Ropes - Stackless Tree Layouts]] — The binary alternative that needs no collapse.
 - [[GPU Tree Construction - LBVH, Radix Trees and Octrees]] — Planned: the binary stage in detail.
 - [[Ray-Tracing-Core Collision Detection]] — Trees built by the driver, and when to rebuild them.
