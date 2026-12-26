@@ -50,7 +50,7 @@ sources:
   - https://devblogs.microsoft.com/dotnet/performance-improvements-in-net-8/
   - https://arxiv.org/pdf/2010.02080
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -458,6 +458,7 @@ Open problems:
 - [[Trial Inlining and Context-Sensitive Profiles]] — Per-caller profiles in SpiderMonkey, Truffle and HotSpot (planned note).
 - [[Megamorphic Property Caches]] — What happens after a property site's feedback goes megamorphic (planned note).
 - [[JIT Compilation]] — The tiers that write and read feedback.
+- [[Verified JIT Compilers]] — Proofs that hold for any feedback, even feedback an attacker shaped.
 - [[Quickening and Interpreter Specialization]] — CPython's specializing interpreter, where rewritten instructions double as feedback.
 - [[Partial Evaluation and Self-Specializing Interpreters]] — Truffle nodes whose specializations are their own profiles.
 - [[Profile-Guided Optimization]] — The ahead-of-time version of the same idea.

@@ -528,6 +528,7 @@ Open problems as of late 2026:
 
 - [[Classic Optimizations]] — UB, poison and Alive2, the semantics that decide whether a test is valid and the gate on InstCombine changes.
 - [[Verified Compilers]] — The proof-based alternative; Csmith found nothing in CompCert's verified middle end.
+- [[Verified JIT Compilers]] — Proving the generator instead of testing it, and the corner cases that kernel test suites missed.
 - [[Formal Methods in Practice]] — SMT solvers behind translation validation.
 - [[LLVM]] — Home of llvm-opt-fuzzer, llvm-isel-fuzzer, OSS-Fuzz integration and the fuzzer-report policy.
 - [[MLIR]] — Target of MLIRSmith, dependency-guided fuzzing and DESIL.

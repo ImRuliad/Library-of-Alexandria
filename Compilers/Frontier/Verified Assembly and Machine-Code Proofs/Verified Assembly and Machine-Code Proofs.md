@@ -509,7 +509,7 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 - **The theorem is the new weak point.** A wrong statement can have a perfect proof. s2n-bignum's multiplication spec is one line. SHA-3's is ["more complex, program-like"](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md), so harder to be sure about. For Signal it is thousands of lines. Defenses: test vectors, a second independent specification, bugs planted on purpose.
 - **Don't trust the script either.** A proof script is a program, and an agent might find a shortcut in it. Hence the recorded steps and a [second checker](https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level). See [[Proof Assistant Kernels]].
 - **The seams are still manual.** In mlkem-native, the C code is checked by one tool and the assembly by another. A person [copies the contract](https://github.com/pq-code-package/mlkem-native/blob/main/SOUNDNESS.md) from one to the other. And someone who reassembles the source with another assembler may get different bytes. The project has an option that compares them.
-- **Safe, correct or secure?** Read which one was proved. SafeJIT never crashes, and may still compute the wrong answer. xv6's proof says nothing about whether the system ever answers, or about leaks between processes.
+- **Safe, correct or secure?** Read which one was proved. SafeJIT never crashes, and may still compute the wrong answer (more in [[Verified JIT Compilers]]). xv6's proof says nothing about whether the system ever answers, or about leaks between processes.
 - **Hardware promises little.** A proof of constant time holds in the model. Whether a multiply really takes the same time every time is for the chip maker to say. Arm and Intel offer a mode for it. AMD [has no equivalent](https://github.com/awslabs/s2n-bignum/blob/main/SOUNDNESS.md).
 - **Beyond arithmetic.** Cryptography suits this method: short, few pointers, a clear specification. Files, threads and system calls are the next step, and [the AWS team says](https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level) it isn't clear how far the approach carries.
 
@@ -560,6 +560,7 @@ Intel corrected the first in the manual's June 2026 edition. The second is offic
 *Verified Compilers is the sister note: same goal, opposite end of the pipeline.*
 
 - [[Verified Compilers]]: prove the compiler instead.
+- [[Verified JIT Compilers]]: when the bytes don't exist until the program runs.
 - [[Translation Validation]]: check each compilation, seL4's binary included.
 - [[Multiword Arithmetic and Montgomery Multiplication]]: the code these proofs are mostly about.
 - [[Constant-Time Code Generation]] and [[Spectre Mitigations in Compilers]]: what "doesn't leak" means, and where the model ends.

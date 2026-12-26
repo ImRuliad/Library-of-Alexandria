@@ -63,7 +63,7 @@ sources:
   - https://www.phoronix.com/news/Kage-Linux-Driver-Isolation
   - https://lpc.events/event/20/contributions/2398/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -553,6 +553,7 @@ It builds on **pointer compression**: V8 keeps heap pointers as 32-bit offsets i
 - [[Classic Optimizations]] — Redundant guard elimination and bound-load hoisting.
 - [[Loop Optimizations]] — Hoisting bounds checks out of loops relies on guard regions.
 - [[Verified Compilers]] — vWasm, RockSalt and VeriWasm verify the sandboxing step.
+- [[Verified JIT Compilers]] — Removing the JIT bugs that a sandbox is there to contain.
 - [[Translation Validation]] — Post-hoc binary verifiers are translation validation for one safety property.
 - [[Abstract Interpretation]] — The eBPF verifier and SFI binary verifiers are abstract interpreters over machine states.
 - [[Formal Methods in Practice]] — Where proof effort for sandboxes pays off.

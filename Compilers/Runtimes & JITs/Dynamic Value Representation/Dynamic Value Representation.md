@@ -42,7 +42,7 @@ sources:
   - https://v8.dev/blog/wasm-gc-porting
   - https://groups.google.com/g/sbcl-devel/c/f98Yg4UpK8Q/m/qa1yCFytAwAJ
 created: 2026-12-12
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -509,6 +509,7 @@ Open problems:
 - [[Inline Caches and Code Patching]] — Caching on the type a tag or header reveals.
 - [[Quickening and Interpreter Specialization]] — Interpreters specializing bytecodes on observed tags.
 - [[JIT Compilation]] — The tiers that unbox values.
+- [[Verified JIT Compilers]] — SafeJIT's NaN-boxing needs pointers below 2^47, an assumption that went unchecked until someone reviewed the proof's model.
 - [[Tiering Policies and Warm-up]] — When profiling has seen enough tags to optimize.
 - [[On-Stack Replacement]] — Entering and leaving the untagged world mid-loop.
 - [[Abstract Interpretation]] — The theory behind JSC's prediction propagation.

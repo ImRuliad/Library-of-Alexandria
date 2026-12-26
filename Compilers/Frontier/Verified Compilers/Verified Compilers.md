@@ -88,7 +88,7 @@ updated: 2026-12-26
 
 - **The guarantee.** *Semantic preservation*: if the source program has a defined behavior (terminate with some I/O trace, or run forever with one), the compiled program has that same behavior. Proofs go pass by pass using *simulation diagrams* and compose into one end-to-end theorem ([Leroy, CACM 2009](https://xavierleroy.org/publi/compcert-CACM.pdf)).
 - **CompCert** is the flagship: an optimizing C compiler written and proved in Coq (now Rocq). When Csmith fuzzed every major C compiler in 2011, it found "the middle-end bugs we found in all other compilers are absent" from CompCert ([Yang et al., PLDI 2011](https://www-old.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf)). AbsInt sells it, and in early 2026 it was qualified for avionics on the ATR 42/72 under DO-178C/DO-333/DO-330 ([compcert.org](https://compcert.org/)).
-- **Other verified compilers.** CakeML (Standard ML subset, HOL4, bootstrapped by running the verified compiler inside the logic), Vellvm (a Coq semantics for LLVM IR), CertiCoq/CertiRocq (compiles Rocq's own Gallina to C or WebAssembly).
+- **Other verified compilers.** CakeML (Standard ML subset, HOL4, bootstrapped by running the verified compiler inside the logic), Vellvm (a Coq semantics for LLVM IR), CertiCoq/CertiRocq (compiles Rocq's own Gallina to C or WebAssembly). Compilers that run inside the program have their own note: [[Verified JIT Compilers]].
 - **Translation validation in production.** Alive2 checks LLVM optimizations with an SMT solver; LLVM now requires an Alive2 proof for every new InstCombine fold ([LLVM docs](https://llvm.org/docs/InstCombineContributorGuide.html)). seL4 validated its gcc-compiled binary against the C it had proved correct ([Sewell et al., PLDI 2013](https://www.cl.cam.ac.uk/~mom22/pldi13.pdf)). Cranelift's lowering rules are verified by Crocus and Arrival, and Fiat Cryptography's proved-correct field arithmetic runs in BoringSSL.
 - **Late 2026.** Lean has become a second home for this work (bit-blasting LLVM rewrites, a full CompCert port), and LLM agents now write large parts of compiler correctness proofs. The proof checker removes most of the risk of trusting the model, but not the risk of proving the wrong theorem.
 
@@ -532,6 +532,7 @@ Open problems as of late 2026:
 - [[Compiler, Assembler, Linker, and Loader]] — The toolchain stages that usually stay in the trusted base.
 - [[Superoptimization]] — SMT-checked search for equivalent code, the same solver machinery as Alive2.
 - [[Translation Validation]] — Checking each compiler run instead of proving the compiler.
+- [[Verified JIT Compilers]] — What changes when the compiler runs alongside the program: Jitk and FM-JIT reuse CompCert, CakeML's `Eval` compiles at run time.
 - [[Undefined Behavior and Compiler Semantics]] — What UB, poison and provenance let the optimizer assume.
 - [[Proof Assistant Kernels]] — The trusted checkers under every verified compiler, and Candle, a kernel verified via CakeML.
 - [[Reproducible Builds]] — Trusting trust, diverse double-compiling and full-source bootstrapping: other ways to trust a compiler binary.

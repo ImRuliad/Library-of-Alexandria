@@ -42,7 +42,7 @@ sources:
   - https://lore.kernel.org/all/cover.1463158442.git.daniel@iogearbox.net/T/
   - https://www.ndss-symposium.org/ndss-paper/nojitsu-locking-down-javascript-engines
 created: 2026-12-10
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -448,13 +448,13 @@ Other code-shaping defenses:
 *The write window is a tiny piece of the problem. What goes through it, who can open it, and what the kernel does behind its back are the open questions.*
 
 - **Speed versus protection.** Turning off flip-based W^X improved some Firefox page-load measurements by about 4 to 7% in the 2023 Perfherder alerts (a few got worse), for protection both browser teams judged weak ([bug 1835876](https://bugzilla.mozilla.org/show_bug.cgi?id=1835876)). Per-thread schemes fix the cost but only on hardware that has them; on Windows and most Arm Linux machines today there is no cheap, race-free option.
-- **Validated writes are a compiler-verification problem.** Checking that emitted code "doesn't lead to arbitrary control-flow" means decoding and checking every instruction written, for every ISA, without making compilation slow. It is close to an SFI validator (see [[Software Fault Isolation]]) and to [[Translation Validation]], but for a moving target.
+- **Validated writes are a compiler-verification problem.** Checking that emitted code "doesn't lead to arbitrary control-flow" means decoding and checking every instruction written, for every ISA, without making compilation slow. It is close to an SFI validator (see [[Software Fault Isolation]]) and to [[Translation Validation]], but for a moving target. The alternative is to prove once that the JIT never emits bad code; see [[Verified JIT Compilers]].
 - **Inline caches and patching.** Every patch is a write; heavily patching designs pay at every IC transition. This is one reason engines moved IC state into data (see [[Inline Caches and Code Patching]]).
 - **Kernel as confused deputy.** PKU can be bypassed through `/proc/self/mem`, `mprotect`, signal frames and kernel threads that don't honor the key register ([PKU Pitfalls](https://www.usenix.org/conference/usenixsecurity20/presentation/connor), [kernel docs](https://docs.kernel.org/7.2/core-api/protection-keys.html)). Memory sealing and syscall filtering help but aren't universal.
 - **Constant blinding is incomplete by design.** Engines skip small constants and cheap tiers for speed, and optimizers can undo blinding ([DACHSHUND](https://www.ndss-symposium.org/wp-content/uploads/2017/09/ndss2017_05B-1_Maisuradze_paper.pdf)). Moving constants into data pages and CFI landing pads are the more robust answers.
 - **Execute-only memory.** Would stop reading code for gadgets (JIT-ROP) and for constant locations, but OS support is uneven, which is what is holding up SpiderMonkey's plan ([bug 1886557](https://bugzilla.mozilla.org/show_bug.cgi?id=1886557)).
 - **Out-of-process JIT** gives the strongest guarantee but costs IPC and a privileged compile server; Edge's version ended when Edge moved to Chromium.
-- **i-cache coherence still applies.** Whatever the scheme, after writing code the runtime must make it visible to instruction fetch (Apple's `sys_icache_invalidate`, Arm `ic ivau`, RISC-V `fence.i`); see [[Inline Caches and Code Patching]].
+- **i-cache coherence still applies.** Whatever the scheme, after writing code the runtime must make it visible to instruction fetch (Apple's `sys_icache_invalidate`, Arm `ic ivau`, on RISC-V Linux the `riscv_flush_icache` system call, because the default ABI [prohibits `fence.i` in user programs](https://docs.kernel.org/7.3/arch/riscv/cmodx.html)); see [[Inline Caches and Code Patching]]. That call can fail, and a review of [[Verified JIT Compilers|SafeJIT's proof]] caught an engine that ignored the result.
 
 ---
 
@@ -504,6 +504,7 @@ Other code-shaping defenses:
 - [[Deoptimization and Speculation]] — Invalidation patches that must go through the write window.
 - [[Control-Flow Integrity and Shadow Stacks]] — Planned: CET, BTI and PAC, which keep attackers from jumping to the write routine or into sprayed constants.
 - [[Software Fault Isolation]] — V8's heap sandbox and validators, the other half of making JIT bugs survivable.
+- [[Verified JIT Compilers]] — W^X and the instruction-cache flush as steps in a proof.
 - [[Spectre Mitigations in Compilers]] — The process-isolation side of browser hardening.
 - [[Hardened Allocators and Type Isolation]] — Making the memory-corruption primitive harder to get in the first place.
 - [[Closed-World AOT Compilation]] — Native AOT avoids the problem by never generating code at run time.

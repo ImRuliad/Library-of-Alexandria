@@ -45,7 +45,7 @@ sources:
   - https://docs.oracle.com/en/graalvm/jdk/21/docs/graalvm-as-a-platform/language-implementation-framework/OnStackReplacement/
   - https://chromium.googlesource.com/external/github.com/python/cpython/+/01a683a3d4dcc8fa2b28873dbe6f57183899ad31/InternalDocs/jit.md
 created: 2026-11-27
-updated: 2026-11-28
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -460,7 +460,7 @@ quadrantChart
 - [[Code Cache Management]] — Where per-loop OSR code lives and is retired.
 - [[Closure Conversion and Defunctionalization]] — Lambda lifting in source-level OSR.
 - [[Garbage Collection]] — Frames under construction must stay scannable.
-- [[Verified Compilers]] — Formal models of speculation, deopt and OSR.
+- [[Verified JIT Compilers]] — Machine-checked proofs of speculation and deopt, and an engine proved safe with OSR included.
 - [[Compiler Testing and Fuzzing]] — Stress modes for rarely run transitions.
 - [[Translation Validation]] — Checking OSR-compatible transformations case by case.
 - [[Irreducible Control Flow]] — Multi-entry loops that defeat loop reconstruction, and that OSR entries themselves create.

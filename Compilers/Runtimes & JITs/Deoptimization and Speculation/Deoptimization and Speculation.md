@@ -40,7 +40,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-dev/2016-February/095567.html
   - https://bernsteinbear.com/blog/launch-zjit/
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -383,7 +383,7 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 **Open problems.**
 
 - **Performance cliffs nobody can see.** A deopt loop shows up as "this function got slower", not as an error. JSC's thresholds, HotSpot's trap limits and Truffle's cycle detector are all heuristics, and JDK-8374307 shows that interactions between them can still produce storms after decades of tuning ([hotspot-compiler-dev](https://mail.openjdk.org/pipermail/hotspot-compiler-dev/2025-December/101194.html)). Developer-facing tools to explain deopts remain thin.
-- **Correctness and security.** A missing guard, a guard placed after a side effect, or a wrong frame state means optimized code runs on a false assumption or resumes in an impossible state. sourir proves the optimizations correct in a model ([POPL 2018](https://arxiv.org/pdf/1711.03050)), but production engines are tested, not verified; see [[Verified Compilers]] and [[Translation Validation]].
+- **Correctness and security.** A missing guard, a guard placed after a side effect, or a wrong frame state means optimized code runs on a false assumption or resumes in an impossible state. sourir proves the optimizations correct in a model ([POPL 2018](https://arxiv.org/pdf/1711.03050)), and [CoreJIT](https://aurele-barriere.github.io/papers/corejit.pdf) does so in Coq for a small JIT, up to native code generation, but production engines are tested, not verified; see [[Verified JIT Compilers]] and [[Translation Validation]].
 - **Metadata cost.** Frame states can exceed the code they describe ([PPPJ 2014](https://ssw.jku.at/General/Staff/GD/PPPJ-2014-duboscq-29.pdf)), which matters for memory-constrained devices and for AOT caches that want to store speculative code.
 - **Speculation across runs.** [[AOT Caches and Training Runs|AOT caches]] (Project Leyden, .NET ReadyToRun) want to reuse profiles from training runs, but a speculation that was safe in training may not be in production; that tension sits between [[JIT Compilation]] and [[Profile-Guided Optimization]].
 - **When to stop deopting.** Deoptless shows a different point in the design space ([PLDI 2022](https://arxiv.org/abs/2203.02340)); whether specialized continuations pay off in a production engine, with inlining and global invalidation, is untested.
@@ -428,7 +428,8 @@ Duboscq et al. measured Graal's deopt metadata at **1.7× to 1.9× the size of t
 - [[Bounds Check Elimination]] — Speculative range checks and loop predication.
 - [[Classic Optimizations]] — Speculative constant propagation and dead-code elimination after guards.
 - [[Compiler Testing and Fuzzing]] — Finding deopt correctness and performance bugs.
-- [[Verified Compilers]] — Formal models of speculation and deoptimization.
+- [[Verified Compilers]] — CompCert and CakeML: proving an ahead-of-time compiler, the starting point for proving a JIT.
+- [[Verified JIT Compilers]] — Machine-checked proofs that guards and exits keep a program's meaning, with a worked example of a badly placed guard.
 - [[Translation Validation]] — Checking JIT optimizations case by case.
 - [[CPS and ANF]] — Deopt targets and specialized continuations are continuations in the formal sense.
 - [[Safepoints and Stack Maps]] — The same per-safepoint records hold GC maps and deopt frame states.

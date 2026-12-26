@@ -598,6 +598,7 @@ Open problems as of late 2026:
 - [[Vectorization]] — Minotaur's SIMD domain.
 - [[Formal Methods in Practice]] — SMT solvers and bit-vector reasoning behind every equivalence check.
 - [[Verified Compilers]] — Translation validation and refinement, Alive2's core idea.
+- [[Verified JIT Compilers]] — JitSynth: a solver writes a BPF JIT, one instruction at a time.
 - [[Compiler Testing and Fuzzing]] — Missed-optimization hunting overlaps with fuzzing for bugs.
 - [[ML-Guided Optimization]] — LLM and learned guidance, now the main driver of new superoptimizers.
 - [[Dataflow Analysis]] — Known-bits and path facts that make Souper's rewrites legal.

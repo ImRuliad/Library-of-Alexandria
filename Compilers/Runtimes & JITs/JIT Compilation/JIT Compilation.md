@@ -62,7 +62,7 @@ sources:
   - https://daringfireball.net/2024/06/apple_disables_webkits_jit_in_lockdown_mode
   - https://developer.apple.com/tutorials/data/documentation/browserenginekit/protecting-code-compiled-just-in-time.md
 created: 2026-11-26
-updated: 2026-12-12
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -426,7 +426,7 @@ Because LLVM did the instruction selection and register allocation ahead of time
 **Open problems.**
 
 - **Warm-up and performance cliffs.** A tiny code change can move a site from monomorphic to megamorphic or trigger repeated deopts, with large slowdowns and no compiler message. Tooling to explain JIT decisions is still poor.
-- **Proving the optimizer safe.** Most browser JIT exploits start from an optimizer bug, a wrong range or a missing guard. Formal models of speculation and deopt exist ([Flückiger et al., POPL 2018](https://arxiv.org/pdf/1711.03050)), but production JITs are tested, not verified; fuzzing is the main defense ([[Compiler Testing and Fuzzing]], [[Verified Compilers]]).
+- **Proving the optimizer safe.** Most browser JIT exploits start from an optimizer bug, a wrong range or a missing guard. Formal models of speculation and deopt exist ([Flückiger et al., POPL 2018](https://arxiv.org/pdf/1711.03050)), and in November 2026 a small research engine was proved crash-free down to its machine code ([SafeJIT](https://arxiv.org/pdf/2611.28436)). Production JITs are still tested, not verified; fuzzing is the main defense ([[Compiler Testing and Fuzzing]], [[Verified JIT Compilers]]).
 - **Funding a JIT for a community language.** CPython's experience shows the engineering and maintenance cost of a JIT can outlast the funding that started it, and that a JIT needs a governance path, not just benchmarks.
 - **JIT versus AOT, again.** [[Closed-World AOT Compilation|Native Image, .NET Native AOT]] and [[AOT Caches and Training Runs|Leyden]] show the static languages moving partly back toward AOT for start-up, while dynamic languages still need run-time facts for peak speed.
 
@@ -472,7 +472,8 @@ Because LLVM did the instruction selection and register allocation ahead of time
 - [[ML Compilers]] — `torch.compile` and JAX `jit`: JIT compilation for tensor programs.
 - [[GPU Kernel Compilers]] — Drivers that JIT shaders and PTX at load time.
 - [[Compiler Testing and Fuzzing]] — The main defense against JIT optimizer bugs.
-- [[Verified Compilers]] — Formal models of speculation and deoptimization.
+- [[Verified Compilers]] — CompCert and CakeML: proving an ahead-of-time compiler, the starting point for proving a JIT.
+- [[Verified JIT Compilers]] — Proofs about the generator, the code it installs, and speculation: Jitterbug, CoreJIT, SafeJIT.
 - [[Profile-Guided Optimization]] — Offline PGO, AutoFDO and BOLT versus a JIT's online profiles.
 - [[Sea of Nodes]] — The graph IR of HotSpot C2, Graal and (until 2025) TurboFan.
 - [[Escape Analysis]] — Removing heap allocations that never escape a method.

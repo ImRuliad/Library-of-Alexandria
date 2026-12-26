@@ -564,6 +564,7 @@ Open problems:
 - [[Instruction Selection]] — Where arm-tv and riscv-tv find backend miscompilations.
 - [[Register Allocation]] — CompCert's verified validator for an unverified allocator.
 - [[JIT Compilation]] — TurboTV validates TurboFan reductions.
+- [[Verified JIT Compilers]] — Moving the check to development time: one proof for everything a JIT can emit.
 - [[Sea of Nodes]] — TurboFan's IR, which TurboTV must schedule before checking.
 - [[Loop Optimizations]] — The passes bounded validators handle worst.
 - [[Undefined Behavior and Compiler Semantics]] — The semantic questions that decide what refinement means.
