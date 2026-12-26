@@ -283,7 +283,7 @@ $$
 
 *In words: multiply by the "inverse" and drop the low $t$ bits to get the quotient. Multiply back. The low $n$ bits are the remainder.*
 
-- **Exact, always.** With integers, the estimated quotient can be off by one and needs a check. Here the error term has a negative degree, so it can't reach the part that is kept.
+- **Exact, always.** With integers, a rounded-down constant can give a quotient that is one too small, so Barrett's method ends with a check. (Compilers avoid the check by choosing a more precise constant: see [[Division by Constants and Strength Reduction#Three Things Called a Correction|the integer note]].) Here the error term has a negative degree, so it can't reach the part that is kept.
 - **No subtraction needed.** $a \cdot x^n$ has zeros in its low $n$ bits, so the low bits of $q \cdot G$ [already are the remainder](https://gbmc.googlesource.com/linux/+/refs/heads/master/lib/crc/riscv/crc-clmul-template.h).
 
 **By hand, for CRC-16/0x1021, one byte** (CRC 0, data 0x31):
@@ -400,7 +400,7 @@ q ^= q >> 4;                                     // a * 0x111, top part
 crc = (crc << 8) ^ (q << 12) ^ (q << 5) ^ q;     // q * 0x11021, low part
 ```
 
-Ten operations, no table and no special instruction. It agrees with the loop on all 16,777,216 inputs, and in my test it was a little *faster* than the table (0.42 against 0.35 GB/s). It is the polynomial twin of [[Classic Optimizations|strength reduction]], where multiplying by 5 becomes a shift and an add. LLVM developers named exactly this as a reason to [have carry-less multiply in the IR](https://github.com/llvm/llvm-project/pull/140301): the optimizer can expand it when the constant allows.
+Ten operations, no table and no special instruction. It agrees with the loop on all 16,777,216 inputs, and in my test it was a little *faster* than the table (0.42 against 0.35 GB/s). It is the polynomial twin of [[Division by Constants and Strength Reduction#Multiplying by a Constant|strength reduction]], where multiplying by 5 becomes a shift and an add. LLVM developers named exactly this as a reason to [have carry-less multiply in the IR](https://github.com/llvm/llvm-project/pull/140301): the optimizer can expand it when the constant allows.
 
 **The fewest XORs.** Now count gates. Given a matrix, find the shortest list of two-input XORs that produces all outputs. Sharing is the point, and *cancelling* is the surprise. Four outputs over $a, b, c, d$:
 
@@ -614,3 +614,4 @@ Both leave out anything with a polynomial that is only known at run time, tables
 - [[Hardened Allocators and Type Isolation]]: Scudo puts a CRC-32 based checksum in every chunk header.
 - [[End-to-End Data Integrity]] and [[Silent Data Corruption]]: what checksums are for, in storage and distributed systems.
 - [[Mixed Boolean-Arithmetic Simplification]] (planned): when XORs and additions are mixed and linearity is gone.
+- [[Division by Constants and Strength Reduction]] — the integer version of the Barrett step, where rounding matters.

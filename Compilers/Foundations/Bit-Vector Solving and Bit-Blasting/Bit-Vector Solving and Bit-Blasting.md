@@ -459,7 +459,7 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 | Try a second kind of solver (int-blasting for 256-bit words) | Simplicity |
 | Let a language model write a Lean proof | Minutes per rule; the kernel still checks the result |
 
-**Constants are fine.** Most multiplications in compiler output are by a constant, and those are far cheaper: 32-bit `x * 0xAB` takes 988 gates in the textbook circuit instead of 4,837. That covers strength reduction and division by constants, such as $\lfloor x/3 \rfloor = (171x) \gg 9$ for 8-bit $x$ computed in 16 bits (checked for all 256 values).
+**Constants are fine.** Most multiplications in compiler output are by a constant, and those are far cheaper: 32-bit `x * 0xAB` takes 988 gates in the textbook circuit instead of 4,837. That covers [[Division by Constants and Strength Reduction|strength reduction and division by constants]], such as $\lfloor x/3 \rfloor = (171x) \gg 9$ for 8-bit $x$ computed in 16 bits (checked for all 256 values).
 
 **A width as a variable.** Checking a rule at every combination of widths multiplies the work. In an April 2026 LLVM talk, Bhat, Stefanesco, Rennie, Regehr and Grosser encoded the width itself as a bit-vector and masked every operand to it. One rule about zero- and sign-extension needs about 18.5 hours with Alive, which has to try 262,144 width combinations. With widths as variables such a family is a single Bitwuzla call; the slides show one second for their simplest rule ([slides](https://www.llvm.org/devmtg/2026-04/slides/technical_talk/technical_talk_bhat.pdf)).
 
@@ -587,3 +587,4 @@ A *sat* answer needs none of this. Plug the values in and evaluate.
 - [[Symmetry Breaking in SAT]]: the preprocessing that helps when a query has many interchangeable parts, which arithmetic identities mostly don't.
 - [[XOR and Algebraic Reasoning in Solvers]]: algebra on circuits in more depth: term counts, guess and prove, and proofs in Lean.
 - [[CRC and GF(2) Code Generation]]: What carry-less multiplication is used for once it reaches machine code.
+- [[Division by Constants and Strength Reduction]]: where constant multiplications come from, and the inequality that proves them right without a solver.

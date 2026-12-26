@@ -239,7 +239,7 @@ loop:
 
 ### Strength Reduction and LSR
 
-*Replace a multiply by the induction variable with an add carried around the loop.*
+*Replace a multiply by the induction variable with an add carried around the loop. (For multiplying and dividing by constants, see [[Division by Constants and Strength Reduction]].)*
 
 Classic strength reduction turns a derived induction variable `j = c*i + d` into one initialized to `d` in the preheader and bumped by `c*e` each iteration, followed by copy propagation and dead-code elimination ([CS 6120](https://www.cs.cornell.edu/courses/cs6120/2025fa/lesson/8/)).
 
@@ -505,3 +505,4 @@ The pattern: keep the compiler's exact legality check (polyhedral dependence ana
 - [[Loop Invariants and Hoare Logic]] — The other meaning of "loop invariant": a predicate true at the loop head, used in proofs.
 - [[XOR and Algebraic Reasoning in Solvers]] — How GCC and LLVM recognize a bit-by-bit CRC loop and prove the replacement right.
 - [[CRC and GF(2) Code Generation]] — What replaces a recognized CRC loop: table, carry-less multiply or CRC instruction, and why the endless-loop bug in GCC 16.1 happened.
+- [[Division by Constants and Strength Reduction]] — The other strength reduction, for operations with a constant operand.

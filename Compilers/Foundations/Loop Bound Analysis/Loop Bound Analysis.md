@@ -32,7 +32,7 @@ sources:
   - https://llvm.org/doxygen/classllvm_1_1ScalarEvolution-members.html
   - https://www.absint.com/ait/features.htm
 created: 2026-12-12
-updated: 2026-12-19
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -487,3 +487,4 @@ flowchart LR
 - [[Amortized Resource Analysis]]: the full story of RAML, C4B and their successors, with the potential method worked by hand.
 - [[Linear and Uniqueness Types]] and [[Effect Types]]: other type systems that track resources.
 - [[Well-Structured Transition Systems]]: well-quasi-order termination arguments and the length function theorems that turn them into (very large) bounds.
+- [[Division by Constants and Strength Reduction]]: HotSpot wants fast unsigned division by constants to compute trip counts.

@@ -503,3 +503,4 @@ quadrantChart
 - [[Worst-Case Execution Time Analysis]] — Pipeline models that must be sound rather than accurate, and why timing anomalies break "assume the worst at each step".
 - [[Dynamically Scheduled HLS and Elastic Circuits]] — Load-store queues, speculation and tagged out-of-order execution rebuilt as FPGA circuits by a compiler.
 - [[CRC and GF(2) Code Generation]] — A latency-bound chain in practice: why one-byte carry-less steps can lose to a table and folding wins by two orders of magnitude.
+- [[Division by Constants and Strength Reduction]] — Seven dependent instructions against one multiply: a case where latency shows the gain and throughput mostly hides it.

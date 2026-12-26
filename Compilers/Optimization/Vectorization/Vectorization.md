@@ -42,7 +42,7 @@ sources:
   - https://llvm.org/pubs/2012-05-13-InPar-ispc.html
   - https://www-inf.telecom-sudparis.eu/COURS/CSC5001/Supports/Cours/OpenMP/OpenMP-4.0-C.pdf
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -520,3 +520,4 @@ The TSVC2 study found indirect accesses defeated GCC and Clang on all 8 such loo
 - [[Data Layout Optimization]] — Struct-of-arrays layouts and structure peeling that give the vectorizer unit-stride loads.
 - [[Control-Flow Structurization]] — Partial linearization and GPU structurization of divergent control flow.
 - [[OpenMP Compilation]] — How `omp parallel for` outlines the loop, and the overlap check that outlining can force on the vectorizer.
+- [[Division by Constants and Strength Reduction]] — Why dividing a vector by a constant takes two multiplies on AVX2.

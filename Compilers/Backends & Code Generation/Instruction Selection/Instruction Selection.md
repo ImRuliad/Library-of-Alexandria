@@ -481,3 +481,4 @@ Learned approaches that translate IR straight to assembly with LLMs are appearin
 - [[Floating-Point Error Analysis Tools]] — Chassis and Herbie platforms: selecting target operators with accuracy as a second cost.
 - [[Logic Synthesis with And-Inverter Graphs]] — Technology mapping in hardware synthesis: covering an and-inverter graph with LUTs or library cells by Boolean matching.
 - [[CRC and GF(2) Code Generation]] — Choosing between a table, a carry-less multiply and a dedicated instruction for one linear function.
+- [[Division by Constants and Strength Reduction]] — When `lea`, shifts or a wide multiply replace `imul` and `div`.

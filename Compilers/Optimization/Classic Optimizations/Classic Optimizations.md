@@ -49,7 +49,7 @@ sources:
   - https://arxiv.org/abs/2607.02684
   - https://users.cs.utah.edu/~regehr/generalization-oopsla24.pdf
 created: 2026-11-26
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -245,7 +245,7 @@ The folds involved are all textbook: multiply by 8 is canonicalized to a shift (
 
 GCC writes its peepholes declaratively in `match.pd`, a Lisp-like DSL that the `genmatch` generator turns into C++. The internals manual's example `(simplify (bit_and @0 integer_all_onesp) @0)` says that x AND all-ones is x ([GCC internals](https://softwarefreedom.sourceforge.io/gccint/The-Language.html)): `@0` captures an operand, `:c` on an operator also matches with operands swapped, and `(for op (plus minus) ...)` stamps a pattern out for several operators.
 
-**Scalar strength reduction** swaps expensive operations for cheap ones: unsigned `x/8` → `x>>3`, `x%8` → `x&7`, division by a constant → multiply-high by a "magic" reciprocal plus shifts, and on x86 `x*9` → `lea`. Godbolt's Advent of Compiler Optimisations walks through the multiply and divide cases in assembly ([AoCO 2025 archive](https://xania.org/AoCO2025-archive)); the loop form (`i*stride` → running sum) is in [[Loop Optimizations]].
+**Scalar strength reduction** swaps expensive operations for cheap ones: unsigned `x/8` → `x>>3`, `x%8` → `x&7`, division by a constant → multiply-high by a "magic" reciprocal plus shifts, and on x86 `x*9` → `lea`. [[Division by Constants and Strength Reduction]] shows how the magic number is found and why it is exact. Godbolt's Advent of Compiler Optimisations walks through the multiply and divide cases in assembly ([AoCO 2025 archive](https://xania.org/AoCO2025-archive)); the loop form (`i*stride` → running sum) is in [[Loop Optimizations]].
 
 ### Value Numbering, CSE and GVN
 
@@ -506,3 +506,4 @@ Open problems:
 - [[Virtual and Interface Dispatch]] — Vtables, itables and static and guarded devirtualization in depth.
 - [[Function Specialization]] — Cloning a callee per constant argument: LLVM's FunctionSpecialization inside IPSCCP and GCC's IPA-CP clones.
 - [[Inlining]] — The inliner's cost model in depth: LLVM's thresholds and bonuses, GCC's badness heap, and measured remarks.
+- [[Division by Constants and Strength Reduction]] — The arithmetic side of strength reduction in depth: magic numbers, exact division, divisibility tests, and the 2026 one-multiply form.

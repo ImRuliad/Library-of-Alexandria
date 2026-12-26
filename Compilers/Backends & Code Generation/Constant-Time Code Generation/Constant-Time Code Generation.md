@@ -201,7 +201,7 @@ The studies agree that a small set of transformations does most of the damage. G
 | **Loop vectorization** | LLVM | Needed disabling for LLVM's RSA-BearSSL benchmark ([[Vectorization]]) |
 | **Splitting compound conditions** | LLVM | In BoringSSL's P-256 point addition, one branch became several, leaking which sub-condition held ([Breaking Bad](https://arxiv.org/html/2410.13489v2)) |
 | **Arithmetic shortcuts** | LLVM, GCC | Botan's GHASH key schedule on RISC-V (LLVM 15, `-O2`) skipped an XOR when a carry was zero; GCC skipped carry addition for Botan's 128-bit type on MIPS and i386 even at `-O0` |
-| **Division lowering** | GCC, LLVM | Multiply-by-reciprocal at `-O3`, hardware or library divide at `-Os` ([KyberSlash](https://kyberslash.cr.yp.to/faq.html)) |
+| **Division lowering** | GCC, LLVM | [[Division by Constants and Strength Reduction\|Multiply-by-reciprocal]] at `-O3`. GCC may use a hardware or library divide at `-Os` ([KyberSlash](https://kyberslash.cr.yp.to/faq.html)). Clang 18 on x86-64 still multiplies at `-Os` but divides at `-Oz` (own test, Dec 26) |
 
 Breaking Bad profiled 8 libraries across GCC 5 to 13, LLVM 5 to 18, 7 optimization levels and 6 architectures. Five libraries had compiler-induced leaks (HACL*, Botan, BearSSL, BoringSSL, libsodium); 429 of 5,716 binaries (7.5%) had secret-dependent control flow and 368 (6.4%) secret-dependent memory access. LLVM 12 and later showed a spike, and "less commonly used processor architectures" (MIPS, RISC-V, i386) were hit hardest, while "mainstream processor architectures, such as x86-64 and aarch64" were less affected ([Schneider et al.](https://arxiv.org/html/2410.13489v2)). Not every leak is a branch: in BearSSL's modular exponentiation, LLVM turned a mask into a `cmov` that fed an *address* computation, leaking through memory access instead.
 
@@ -468,3 +468,4 @@ flowchart LR
 - [[Linking and LTO]] — Cross-module inlining exposes masks to more optimization.
 - [[Kernel Security Hardening]] — Where DIT is turned on for kernel code.
 - [[CRC and GF(2) Code Generation]] — Table lookups indexed by data, and the multiply- or shift-based forms that avoid them.
+- [[Division by Constants and Strength Reduction]] — When a compiler keeps the real divide, the choice behind KyberSlash.

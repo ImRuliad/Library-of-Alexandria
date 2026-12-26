@@ -37,7 +37,7 @@ sources:
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20250811/1706148.html
   - https://lists.llvm.org/pipermail/llvm-commits/Week-of-Mon-20180122/518116.html
 created: 2026-11-29
-updated: 2026-12-09
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -464,3 +464,4 @@ The SpacemiT X60 shows the whole loop. The core had no usable LLVM model, so Iga
 - [[Floating-Point Semantics]] — Why per-operand FMA latency matters for accumulator loops.
 - [[Spectre Mitigations in Compilers]] — Another place where undocumented microarchitectural behaviour drives code generation.
 - [[Constant-Time Code Generation]] — Why value-dependent latency (division, some multipliers) matters for cryptography, and the DIT, DOIT and Zkt instruction lists.
+- [[Division by Constants and Strength Reduction]] — What divider latencies mean for compilers, from Skylake to Zen 5.

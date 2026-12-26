@@ -585,3 +585,4 @@ Open problems:
 - [[Floating-Point Decision Procedures]] — Why Alive2's float queries are slow or can't be asked.
 - [[Proof Complexity for Solver Builders]] — How to tell a timeout that tuning can fix from one that it can't.
 - [[CRC and GF(2) Code Generation]] — CRC loop replacement as a case study: a poison-address bug that a refinement check catches.
+- [[Division by Constants and Strength Reduction]] — Rewrites whose correctness rests on a number-theory lemma rather than on a solver.

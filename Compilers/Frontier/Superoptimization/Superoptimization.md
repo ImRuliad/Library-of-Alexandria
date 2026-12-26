@@ -265,7 +265,7 @@ How Massalin found it:
 3. **Prune** sequences equivalent to a shorter one (for example `and #0,X` is just `clr X`) using bit tables.
 4. **Check by hand.** Passing the tests made correctness very likely but not certain; a human confirmed the winner. The longest search, 12 instructions, took several hours.
 
-Massalin also reported what did not work: pointers ("can point anywhere in memory"), and division by constants, where the search just rediscovered multiplying by the reciprocal.
+Massalin also reported what did not work: pointers ("can point anywhere in memory"), and [[Division by Constants and Strength Reduction|division by constants]], where the search just rediscovered multiplying by the reciprocal.
 
 ### GSO and Branch Elimination
 
@@ -617,3 +617,4 @@ Open problems as of late 2026:
 - [[Proof Complexity for Solver Builders]] — Why rewrites that regroup products should be normalized before the solver sees them.
 - [[Symmetry Breaking in SAT]] — Canonical register naming as a special case of keeping one of many look-alikes.
 - [[CRC and GF(2) Code Generation]] — Shortest XOR programs for linear functions, a corner where the search problem is well studied.
+- [[Division by Constants and Strength Reduction]] — The reciprocal trick Massalin's search rediscovered, with the theory behind it.

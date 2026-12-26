@@ -43,7 +43,7 @@ sources:
   - https://ghidradocs.com/12.1_PUBLIC/docs/WhatsNew.html
   - https://en.wikipedia.org/wiki/Ghidra
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -127,7 +127,7 @@ Most decompilers lift internally first: Ghidra lifts to its own p-code IR, and N
 | Variables | Allocated to registers and spill slots by [[Register Allocation]] | SSA and liveness |
 | Names | Stripped binaries keep none | Library signatures, learned models |
 | Function boundaries and calls | Inlining, tail calls, custom [[Calling Conventions and ABIs]] | Prologue patterns, call-site analysis |
-| Expressions | Strength reduction, `lea` tricks, idioms like `x / 10` as a multiply | Idiom recognition, expression simplification |
+| Expressions | Strength reduction, `lea` tricks, idioms like [[Division by Constants and Strength Reduction\|`x / 10` as a multiply]] | Idiom recognition, expression simplification |
 
 Some of this survives: symbol tables in unstripped binaries, DWARF debug info, unwind tables ([[Stack Unwinding and Exception Tables]]), and metadata such as Objective-C runtime structures, which Ghidra 12.1's analyzers read to resolve `objc_msgSend` targets ([Ghidra 12.1 notes](https://ghidradocs.com/12.1_PUBLIC/docs/WhatsNew.html)).
 
@@ -553,3 +553,4 @@ The failure mode is qualitative, not just statistical. Classical decompilers lea
 - [[PTX and SASS]] — The NVIDIA ISA that NVLift and CuLifter lift.
 - [[CUDA Binary Compatibility and Fatbins]] — Where SASS lives inside a CUDA binary.
 - [[Inlining]] — How much code compilers inline at each optimization level, which decompilers and binary similarity tools must undo.
+- [[Division by Constants and Strength Reduction]] — What the magic numbers in disassembly mean and how to get the divisor back.

@@ -51,7 +51,7 @@ sources:
   - https://docs.sel4.systems/projects/sel4/verified-configurations.html
   - https://microkerneldude.org/2021/05/05/sel4-on-risc-v-verified-to-binary-code/
 created: 2026-11-26
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 ## Table Of Contents
@@ -540,3 +540,4 @@ Open problems as of late 2026:
 - [[Kernel-Checked SMT Proofs in Proof Assistants]] — SMT automation checked by a proof assistant's kernel, including the `bv_decide` pipeline behind the LLVM rewrite proofs.
 - [[Pseudo-Boolean Proof Logging]] — CakePB, a proof checker carried down to machine code by CakeML.
 - [[Hammers and Premise Selection]] — How Isabelle, Rocq and Lean find library lemmas and close routine goals automatically.
+- [[Division by Constants and Strength Reduction]] — CompCert's proof of division by constants: an untrusted search plus a small proved check.
